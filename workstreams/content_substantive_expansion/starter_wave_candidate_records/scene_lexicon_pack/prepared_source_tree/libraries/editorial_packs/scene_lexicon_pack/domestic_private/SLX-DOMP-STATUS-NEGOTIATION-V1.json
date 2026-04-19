@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-STATUS-NEGOTIATION-V1",
-  "definition": "status negotiation within domestic private spaces models rank, deference, and entitlement contested in situ under ownership, familiarity, caregiving labor, trapped intimacy, and household logistics.",
+  "definition": "contesting rank and entitlement in real time is modeled here through ownership, caregiving labor, and trapped familiarity; outcomes depend on whether characters exploit that advantage before acting fast without shattering bonds that must persist tomorrow.",
   "scene_family": "domestic_private",
   "subtype": "status_negotiation",
-  "environment_type": "homes and private dwellings carrying shared routines and private history",
-  "narrative_function": "Use this record when scene intent requires reorder seating, access, and speaking turns to renegotiate rank while preserving ownership, familiarity, caregiving labor, trapped intimacy, and household logistics constraints.",
+  "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
+  "narrative_function": "This is for sequences where translate status posture into concrete access outcomes. Momentum should emerge from movement is constrained by room ownership, sleeping schedules, and care obligations; pressure spikes because acting fast without shattering bonds that must persist tomorrow.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: prestige contest with material consequences amplified by ownership, familiarity, caregiving labor, trapped intimacy, and household logistics.",
+    "baseline": "Begin from symbolic slights can trigger material retaliation; amplify through the local rule that acting fast without shattering bonds that must persist tomorrow.",
     "escalation_triggers": [
-      "Trigger when test boundaries through controlled slights and concessions fails.",
-      "Trigger when intimate knowledge enables precise psychological pressure and concealment becomes explicit.",
-      "Trigger when continuity burden rises: track status shifts and retaliation seeds."
+      "Tension jumps if coerce recognition without losing legitimacy, then doubles when records around key access, household routines, and shared history receipts no longer agree.",
+      "Escalates through operational failure: test boundaries with controlled concessions; then social rupture: lock gains through procedural or social acknowledgment.",
+      "Escalation point: translate status posture into concrete access outcomes. Next phase hits when the group realizes acting fast without shattering bonds that must persist tomorrow."
     ],
     "release_valves": [
-      "Release by granting bounded agency through reassign household tasks to reveal hidden power shifts.",
-      "Release by explicit role clarity tied to property control, tenancy status, and unpaid care burden."
+      "Pressure drops only after a concrete verification step, usually tied to key access, household routines, and shared history receipts.",
+      "Temporary relief arrives when roles are re-assigned through history shorthand, caregiving duties, and boundary-setting through space."
     ]
   },
   "sensory_channels": [
-    "appliance hum and domestic smell signatures tied to memory",
-    "soft-floor acoustics revealing who is awake or listening",
-    "personal objects creating emotional choke points in movement paths"
+    "appliance hum and kettle clicks revealing who is awake",
+    "laundry detergent, medicine, and cooked food anchoring memory",
+    "floorboard creaks exposing movement across rooms; in status negotiation, this cue tells characters when to reorder speaking turns, seating, or task ownership."
   ],
   "action_affordances": [
-    "reassign household tasks to reveal hidden power shifts",
-    "use room ownership boundaries to force or avoid disclosure",
-    "Subtype force: Reorder seating, access, and speaking turns to renegotiate rank."
+    "Reorder speaking turns, seating, or task ownership while respecting that movement is constrained by room ownership, sleeping schedules, and care obligations.",
+    "Test boundaries with controlled concessions with explicit reference to key access, household routines, and shared history receipts.",
+    "Lock gains through procedural or social acknowledgment before intimate knowledge enables precise manipulation and concealment becomes irreversible."
   ],
   "interaction_affordances": [
-    "weaponize shared history through shorthand references",
-    "perform care while negotiating betrayal in the same exchange",
-    "Subtype social logic: Test boundaries through controlled slights and concessions."
+    "Trade deference for access through history shorthand, caregiving duties, and boundary-setting through space.",
+    "Escalate from implication to explicit claim in ways legible to small-group compression with interruptions from dependents.",
+    "Coerce recognition without losing legitimacy without losing control of tenancy control, inheritance leverage, and unpaid care burden."
   ],
   "continuity_risks": [
-    "track who had access to keys, schedules, and private storage",
-    "Subtype ledger risk: track status shifts and retaliation seeds.",
-    "preserve household timeline details that constrain alibis and emotional reversals"
+    "Continuity must preserve status moves must carry forward into later alliances and sanctions.",
+    "Track key access, household routines, and shared history receipts so later chapters cannot hand-wave causality.",
+    "If acting fast without shattering bonds that must persist tomorrow, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic status negotiation beats that ignore domestic private constraints."
+    "Avoid generic status negotiation beats that ignore domestic private mechanics.",
+    "Avoid treating domestic private as backdrop; make movement is constrained by room ownership, sleeping schedules, and care obligations materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
+      "record_id": "PPP-CONFESS-CHECKBACK-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for status_negotiation turn-shape support in domestic_private."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
+      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when acting fast without shattering bonds that must persist tomorrow."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to domestic_private/status_negotiation distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled domestic_private constraints or incorrect status_negotiation sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ownership, caregiving labor, and trapped familiarity causality.",
+    "repair_guidance": "Rebuild the scene around movement is constrained by room ownership, sleeping schedules, and care obligations, then re-author beats so status moves must carry forward into later alliances and sanctions is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject domestic_private constraints plus status_negotiation pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with domestic_private mechanics: movement is constrained by room ownership, sleeping schedules, and care obligations + history shorthand, caregiving duties, and boundary-setting through space."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved track status shifts and retaliation seeds and track who had access to keys, schedules, and private storage."
+      "guidance": "Check generated chapters for continuity on key access, household routines, and shared history receipts and explicit handling of status moves must carry forward into later alliances and sanctions."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: translate status posture into concrete access outcomes."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-DOMP-STATUS-NEGOTIATION-V1; authored to enforce irreducible family logic (domestic_private) and subtype logic (status_negotiation) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-DOMP-STATUS-NEGOTIATION-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "early morning and late-night domestic transition windows",
-  "weather_bias": "outside weather leaks through windows, heating strain, and utility routines",
-  "crowding_profile": "small-group compression with intermittent family interruptions",
-  "class_or_institutional_signal": "property control, tenancy status, and unpaid care burden",
-  "threat_profile": "intimate knowledge enables precise psychological pressure and concealment",
-  "dialogue_effect": "Dialogue prioritizes test boundaries through controlled slights and concessions through the social rules of domestic private.",
-  "pacing_effect": "Pacing follows prestige contest with material consequences and is modulated by domestic private movement constraints."
+  "time_of_day_bias": "early-morning prep and late-night decompression windows",
+  "weather_bias": "storms expose roof/heating fragility and force co-location",
+  "crowding_profile": "small-group compression with interruptions from dependents",
+  "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
+  "threat_profile": "intimate knowledge enables precise manipulation and concealment",
+  "dialogue_effect": "Dialogue is shaped by history shorthand, caregiving duties, and boundary-setting through space and the subtype demand to trade deference for access.",
+  "pacing_effect": "Pacing oscillates between symbolic slights can trigger material retaliation and route constraints where movement is constrained by room ownership, sleeping schedules, and care obligations."
 }

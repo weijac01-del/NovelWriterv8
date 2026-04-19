@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-AFTERSHOCK-TRIAGE-V1",
-  "definition": "aftershock triage within subterranean enclosed spaces models sorting damage, priorities, survivability, and immediate post-event organization under compression, claustrophobia, acoustics, reduced escape options, hidden systems, and disorientation.",
+  "definition": "In compression, disorientation, and hidden systems, this entry captures sorting damage and scarce capacity immediately after rupture. The scene works when movement depends on chokepoints, vertical shafts, and limited lighting while keeping orientation and group cohesion when options collapse quickly.",
   "scene_family": "subterranean_enclosed",
   "subtype": "aftershock_triage",
-  "environment_type": "below-grade enclosed spaces with constrained egress and unstable orientation cues",
-  "narrative_function": "Use this record when scene intent requires rank casualties, assets, and decisions by survivability impact while preserving compression, claustrophobia, acoustics, reduced escape options, hidden systems, and disorientation constraints.",
+  "environment_type": "tunnels, service caverns, bunkers, and below-grade networks with constrained egress",
+  "narrative_function": "Narratively, this scene should foreground prioritize survivability while recording irreversible losses. Keep action grounded in movement depends on chokepoints, vertical shafts, and limited lighting, because keeping orientation and group cohesion when options collapse quickly.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: shock-to-organization pivot where compassion competes with urgency amplified by compression, claustrophobia, acoustics, reduced escape options, hidden systems, and disorientation.",
+    "baseline": "At baseline, shock converts into task triage before grief can settle. The family context makes that volatile: keeping orientation and group cohesion when options collapse quickly.",
     "escalation_triggers": [
-      "Trigger when force quick role assignment and conflict over who is saved first fails.",
-      "Trigger when orientation failure quickly compounds into entrapment becomes explicit.",
-      "Trigger when continuity burden rises: log irreversible losses and who made triage calls."
+      "Escalates when argue over triage ethics versus personal loyalty; once that slips, route marks, battery use, and blocked exits becomes disputed evidence.",
+      "Tension jumps if stabilize movement lanes for repeated returns, then doubles when records around route marks, battery use, and blocked exits no longer agree.",
+      "Escalates through operational failure: prioritize survivability while recording irreversible losses; then social rupture: sorting damage and scarce capacity immediately after rupture."
     ],
     "release_valves": [
-      "Release by granting bounded agency through map junction decisions in real time to prevent recursive loops.",
-      "Release by explicit role clarity tied to maintenance access privileges and unofficial tunnel knowledge economies."
+      "Relief comes from narrow task clarity: assign treatment or salvage priority in explicit rounds.",
+      "Partial release appears when someone secures one controllable lane: separate reversible damage from permanent loss."
     ]
   },
   "sensory_channels": [
-    "echo lag that obscures distance and speaker location",
-    "airflow shifts signaling unseen shafts or mechanical vents",
-    "mineral dampness and stale heat pockets affecting stamina"
+    "echo delay obscuring speaker distance",
+    "stale air pockets and metallic dampness signaling dead zones",
+    "dripping pipe resonance masking footfall direction; in aftershock triage, this cue tells characters when to assign treatment or salvage priority in explicit rounds."
   ],
   "action_affordances": [
-    "map junction decisions in real time to prevent recursive loops",
-    "prioritize breathable zones and light discipline over speed",
-    "Subtype force: Rank casualties, assets, and decisions by survivability impact."
+    "Assign treatment or salvage priority in explicit rounds while respecting that movement depends on chokepoints, vertical shafts, and limited lighting.",
+    "Separate reversible damage from permanent loss with explicit reference to route marks, battery use, and blocked exits.",
+    "Stabilize movement lanes for repeated returns before one wrong branch can trap the group before conflict resolves becomes irreversible."
   ],
   "interaction_affordances": [
-    "speak in clipped packets because echoes distort nuance",
-    "negotiate leadership through navigation competence",
-    "Subtype social logic: Force quick role assignment and conflict over who is saved first."
+    "Argue over triage ethics versus personal loyalty through short command packets, touch signals, and panic containment.",
+    "Delegate authority to whoever has best situational data in ways legible to small clusters forced into single-file segments.",
+    "Contain blame spirals long enough to execute decisions without losing control of maintenance-key authority and insider tunnel knowledge."
   ],
   "continuity_risks": [
-    "track route marks, spent light sources, and failed branch choices",
-    "Subtype ledger risk: log irreversible losses and who made triage calls.",
-    "preserve who knew hidden systems before entering"
+    "Continuity must preserve triage order, declared priorities, and deferred casualties must match later consequences.",
+    "Track route marks, battery use, and blocked exits so later chapters cannot hand-wave causality.",
+    "If keeping orientation and group cohesion when options collapse quickly, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic aftershock triage beats that ignore subterranean enclosed constraints."
+    "Avoid generic aftershock triage beats that ignore subterranean enclosed mechanics.",
+    "Avoid treating subterranean enclosed as backdrop; make movement depends on chokepoints, vertical shafts, and limited lighting materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REASSURE-MISREAD-SIGNAL-V1",
+      "record_id": "PPP-ALIGN-MISREAD-SIGNAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for aftershock_triage turn-shape support in subterranean_enclosed."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when keeping orientation and group cohesion when options collapse quickly."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to subterranean_enclosed/aftershock_triage distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled subterranean_enclosed constraints or incorrect aftershock_triage sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses compression, disorientation, and hidden systems causality.",
+    "repair_guidance": "Rebuild the scene around movement depends on chokepoints, vertical shafts, and limited lighting, then re-author beats so triage order, declared priorities, and deferred casualties must match later consequences is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject subterranean_enclosed constraints plus aftershock_triage pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with subterranean_enclosed mechanics: movement depends on chokepoints, vertical shafts, and limited lighting + short command packets, touch signals, and panic containment."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved log irreversible losses and who made triage calls and track route marks, spent light sources, and failed branch choices."
+      "guidance": "Check generated chapters for continuity on route marks, battery use, and blocked exits and explicit handling of triage order, declared priorities, and deferred casualties must match later consequences."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: prioritize survivability while recording irreversible losses."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-SUBE-AFTERSHOCK-TRIAGE-V1; authored to enforce irreducible family logic (subterranean_enclosed) and subtype logic (aftershock_triage) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-SUBE-AFTERSHOCK-TRIAGE-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "time blurs without natural light references",
-  "weather_bias": "surface storms can flood exits and alter airflow",
-  "crowding_profile": "small moving clusters with periodic forced single-file compression",
-  "class_or_institutional_signal": "maintenance access privileges and unofficial tunnel knowledge economies",
-  "threat_profile": "orientation failure quickly compounds into entrapment",
-  "dialogue_effect": "Dialogue prioritizes force quick role assignment and conflict over who is saved first through the social rules of subterranean enclosed.",
-  "pacing_effect": "Pacing follows shock-to-organization pivot where compassion competes with urgency and is modulated by subterranean enclosed movement constraints."
+  "time_of_day_bias": "clock drift from absence of daylight cues",
+  "weather_bias": "surface storms can flood routes and reverse airflow",
+  "crowding_profile": "small clusters forced into single-file segments",
+  "class_or_institutional_signal": "maintenance-key authority and insider tunnel knowledge",
+  "threat_profile": "one wrong branch can trap the group before conflict resolves",
+  "dialogue_effect": "Dialogue is shaped by short command packets, touch signals, and panic containment and the subtype demand to argue over triage ethics versus personal loyalty.",
+  "pacing_effect": "Pacing oscillates between shock converts into task triage before grief can settle and route constraints where movement depends on chokepoints, vertical shafts, and limited lighting."
 }

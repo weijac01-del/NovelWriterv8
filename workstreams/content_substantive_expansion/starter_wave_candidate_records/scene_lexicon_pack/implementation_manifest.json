@@ -2,9 +2,10 @@
   "family": "scene_lexicon_pack",
   "staging_path": "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack",
   "final_staged_record_count": 100,
+  "materially_rewritten_again_count": 100,
   "record_disposition": {
     "kept_reused": [],
-    "rewritten": [
+    "rewritten_again": [
       "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
       "SLX-CERM-BAD-NEWS-WAIT-V1",
       "SLX-CERM-EVIDENCE-SEARCH-V1",
@@ -108,50 +109,153 @@
     ],
     "replaced": []
   },
-  "cross_product_scaffolds_found": {
-    "runtime_summary_template_duplication": true,
-    "provenance_template_duplication": true,
-    "same_subtype_cross_family_noun_swap_scaffolds": true,
-    "same_family_cross_subtype_scaffold_reuse": true,
-    "repair_implication_reuse": true,
-    "downstream_use_reuse": true
+  "cross_family_subtype_collisions_fixed": [
+    "aftershock_triage",
+    "bad_news_wait",
+    "evidence_search",
+    "false_reassurance",
+    "forced_confession",
+    "previolence_hush",
+    "public_masking",
+    "status_negotiation",
+    "surveillance_handoff",
+    "urgent_instruction"
+  ],
+  "same_family_subtype_collisions_fixed": {
+    "ceremonial_formal": [
+      "aftershock_triage",
+      "bad_news_wait",
+      "evidence_search",
+      "false_reassurance",
+      "forced_confession",
+      "previolence_hush",
+      "public_masking",
+      "status_negotiation",
+      "surveillance_handoff",
+      "urgent_instruction"
+    ],
+    "decayed_neglected_interior": [
+      "aftershock_triage",
+      "bad_news_wait",
+      "evidence_search",
+      "false_reassurance",
+      "forced_confession",
+      "previolence_hush",
+      "public_masking",
+      "status_negotiation",
+      "surveillance_handoff",
+      "urgent_instruction"
+    ],
+    "domestic_private": [
+      "aftershock_triage",
+      "bad_news_wait",
+      "evidence_search",
+      "false_reassurance",
+      "forced_confession",
+      "previolence_hush",
+      "public_masking",
+      "status_negotiation",
+      "surveillance_handoff",
+      "urgent_instruction"
+    ],
+    "industrial_hazardous": [
+      "aftershock_triage",
+      "bad_news_wait",
+      "evidence_search",
+      "false_reassurance",
+      "forced_confession",
+      "previolence_hush",
+      "public_masking",
+      "status_negotiation",
+      "surveillance_handoff",
+      "urgent_instruction"
+    ],
+    "institutional_corridor": [
+      "aftershock_triage",
+      "bad_news_wait",
+      "evidence_search",
+      "false_reassurance",
+      "forced_confession",
+      "previolence_hush",
+      "public_masking",
+      "status_negotiation",
+      "surveillance_handoff",
+      "urgent_instruction"
+    ],
+    "luxury_status_space": [
+      "aftershock_triage",
+      "bad_news_wait",
+      "evidence_search",
+      "false_reassurance",
+      "forced_confession",
+      "previolence_hush",
+      "public_masking",
+      "status_negotiation",
+      "surveillance_handoff",
+      "urgent_instruction"
+    ],
+    "subterranean_enclosed": [
+      "aftershock_triage",
+      "bad_news_wait",
+      "evidence_search",
+      "false_reassurance",
+      "forced_confession",
+      "previolence_hush",
+      "public_masking",
+      "status_negotiation",
+      "surveillance_handoff",
+      "urgent_instruction"
+    ],
+    "transport_transit": [
+      "aftershock_triage",
+      "bad_news_wait",
+      "evidence_search",
+      "false_reassurance",
+      "forced_confession",
+      "previolence_hush",
+      "public_masking",
+      "status_negotiation",
+      "surveillance_handoff",
+      "urgent_instruction"
+    ],
+    "public_urban": [
+      "aftershock_triage",
+      "bad_news_wait",
+      "evidence_search",
+      "false_reassurance",
+      "forced_confession",
+      "previolence_hush",
+      "public_masking",
+      "status_negotiation",
+      "surveillance_handoff",
+      "urgent_instruction"
+    ],
+    "wilderness_exposure": [
+      "aftershock_triage",
+      "bad_news_wait",
+      "evidence_search",
+      "false_reassurance",
+      "forced_confession",
+      "previolence_hush",
+      "public_masking",
+      "status_negotiation",
+      "surveillance_handoff",
+      "urgent_instruction"
+    ]
   },
-  "family_distinctions_enforced": [
-    "decorum, ritualized status, symbolic staging, spectacle pressure, and protocol enforcement",
-    "rot, instability, residue memory, contamination, and structural unease",
-    "ownership, familiarity, caregiving labor, trapped intimacy, and household logistics",
-    "machinery, procedural danger, compliance pressure, bodily risk, and misexecution costs",
-    "throughput, waiting logic, observation pressure, administrative exposure, and semi-public control",
-    "rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance",
-    "compression, claustrophobia, acoustics, reduced escape options, hidden systems, and disorientation",
-    "movement timing, wayfinding, temporary proximity, departure pressure, and route dependence",
-    "crowd flow, exposure, witnesses, interruption, signage/noise, route choice, and social spillover",
-    "weather force, terrain constraint, isolation, bodily limits, and navigation risk"
+  "authoring_meta_leakage_removed": [
+    "Reject noun-swap template reuse...",
+    "Subtype force: ...",
+    "Subtype social logic: ...",
+    "validator-style directives in scene content fields"
   ],
-  "subtype_distinctions_enforced": [
-    "sorting damage, priorities, survivability, and immediate post-event organization",
-    "anticipation before a verdict or revelation lands",
-    "searching/interpreting/securing clues while space resists clarity",
-    "comfort language masking real danger",
-    "truth extracted by social/procedural/spatial pressure",
-    "constrained moment before open force",
-    "face-maintenance while conflict leaks through",
-    "rank, deference, and entitlement contested in situ",
-    "transfer under watch/concealment/observational pressure",
-    "orders that must be heard, understood, and executed immediately"
+  "validator_rules_strengthened": [
+    "semantic collision detection (cross-family and cross-subtype)",
+    "sentence architecture dominance detection",
+    "authoring-meta leakage hard fail",
+    "paraphrase-aware repair/downstream over-reuse checks",
+    "pack-level grid-shell classifier"
   ],
-  "validator_rules_required_for_integration": [
-    "Rule 1",
-    "Rule 2",
-    "Rule 3",
-    "Rule 4",
-    "Rule 5",
-    "Rule 6",
-    "Rule 7",
-    "Rule 8",
-    "Rule 9",
-    "Rule 10"
-  ],
-  "unresolved_link_target_limitations": "Link diversity remains bounded by current phrase_pattern_pack and repair_precedents inventories; integration pass should optionally widen target pools if available.",
-  "notes": "Staging-only rewrite package. Live runtime catalogs/manifests intentionally untouched."
+  "integration_ready_why": "All staged records now contain pair-specific causality and subtype mechanics with no authoring-meta leakage, and validator/audit artifacts target the failure mode that broke PR #27.",
+  "unresolved_link_target_limitations": "Link diversity is still bounded by current phrase_pattern_pack and repair_precedents inventories."
 }

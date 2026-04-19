@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-BAD-NEWS-WAIT-V1",
-  "definition": "bad news wait within industrial hazardous spaces models anticipation before a verdict or revelation lands under machinery, procedural danger, compliance pressure, bodily risk, and misexecution costs.",
+  "definition": "This record treats holding pattern before verdict, diagnosis, or confirmation lands as an environmental problem, not a mood note: movement follows lockout zones, line-of-fire geometry, and machine cadence, yet choosing speed without triggering catastrophic misexecution.",
   "scene_family": "industrial_hazardous",
   "subtype": "bad_news_wait",
-  "environment_type": "active or recently active industrial sites with machine and compliance risk",
-  "narrative_function": "Use this record when scene intent requires prepare contingency plans while lacking final confirmation while preserving machinery, procedural danger, compliance pressure, bodily risk, and misexecution costs constraints.",
+  "environment_type": "plants, yards, and machine floors where procedural safety governs survival",
+  "narrative_function": "Apply when the chapter requires show anticipation reshaping behavior before facts arrive; every turn should respect that movement follows lockout zones, line-of-fire geometry, and machine cadence and that choosing speed without triggering catastrophic misexecution.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: time dilation and anticipatory dread before confirmation amplified by machinery, procedural danger, compliance pressure, bodily risk, and misexecution costs.",
+    "baseline": "The emotional floor is silence stretches and minor cues become disproportionate signals, but stress climbs fast once choosing speed without triggering catastrophic misexecution.",
     "escalation_triggers": [
-      "Trigger when manage speculation, denial, and pre-emptive blame fails.",
-      "Trigger when equipment momentum punishes delay and communication drift becomes explicit.",
-      "Trigger when continuity burden rises: track promises made before the verdict arrives."
+      "Escalation point: negotiate who receives news first. Next phase hits when the group realizes choosing speed without triggering catastrophic misexecution.",
+      "A spike occurs when prepare contingencies without triggering panic; a second spike follows when readback protocol, role badges, and shift hierarchy disputes fractures.",
+      "Escalates when pre-news promises and assumptions must be reconciled after the reveal; once that slips, equipment state, permit authority, and incident chain becomes disputed evidence."
     ],
     "release_valves": [
-      "Release by granting bounded agency through sequence tasks by lockout/tagout realities instead of narrative convenience.",
-      "Release by explicit role clarity tied to badge access, certification tiers, and contractor-vs-staff hierarchy."
+      "Partial release appears when someone secures one controllable lane: monitor gatekeepers for pre-announcement tells.",
+      "Pressure drops only after a concrete verification step, usually tied to equipment state, permit authority, and incident chain."
     ]
   },
   "sensory_channels": [
-    "alarm tones and machine harmonics masking human voice",
-    "oil, ozone, and heated metal signaling operational state",
-    "vibration through grating floors indicating unseen active systems"
+    "alarm chirps and rotating beacons overriding conversation",
+    "ozone, coolant, and hot metal indicating active systems",
+    "grating vibration revealing hidden load cycles; in bad news wait, this cue tells characters when to prepare contingencies without triggering panic."
   ],
   "action_affordances": [
-    "sequence tasks by lockout/tagout realities instead of narrative convenience",
-    "secure kill-switch control before high-risk movement",
-    "Subtype force: Prepare contingency plans while lacking final confirmation."
+    "Prepare contingencies without triggering panic while respecting that movement follows lockout zones, line-of-fire geometry, and machine cadence.",
+    "Monitor gatekeepers for pre-announcement tells with explicit reference to equipment state, permit authority, and incident chain.",
+    "Occupy hands with rituals to keep panic functional before machine momentum punishes hesitation and misheard commands becomes irreversible."
   ],
   "interaction_affordances": [
-    "issue closed-loop commands requiring verbal readback",
-    "contest authority through certification and shift-role claims",
-    "Subtype social logic: Manage speculation, denial, and pre-emptive blame."
+    "Trade rumors while policing hope through readback protocol, role badges, and shift hierarchy disputes.",
+    "Negotiate who receives news first in ways legible to clustered crews rotating around active assets.",
+    "Use denial as temporary social glue without losing control of certification tiers, contractor status, and control-room authority."
   ],
   "continuity_risks": [
-    "track equipment state transitions and who authorized overrides",
-    "Subtype ledger risk: track promises made before the verdict arrives.",
-    "preserve injury mechanism details for legal/procedural consequences"
+    "Continuity must preserve pre-news promises and assumptions must be reconciled after the reveal.",
+    "Track equipment state, permit authority, and incident chain so later chapters cannot hand-wave causality.",
+    "If choosing speed without triggering catastrophic misexecution, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic bad news wait beats that ignore industrial hazardous constraints."
+    "Avoid generic bad news wait beats that ignore industrial hazardous mechanics.",
+    "Avoid treating industrial hazardous as backdrop; make movement follows lockout zones, line-of-fire geometry, and machine cadence materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-HOSTILE-STATUS-ASYMMETRY-V1",
+      "record_id": "PPP-DISCLOSE-PRIVATE-LOCK-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for bad_news_wait turn-shape support in industrial_hazardous."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when choosing speed without triggering catastrophic misexecution."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to industrial_hazardous/bad_news_wait distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled industrial_hazardous constraints or incorrect bad_news_wait sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses machinery, compliance, and bodily risk causality.",
+    "repair_guidance": "Rebuild the scene around movement follows lockout zones, line-of-fire geometry, and machine cadence, then re-author beats so pre-news promises and assumptions must be reconciled after the reveal is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject industrial_hazardous constraints plus bad_news_wait pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with industrial_hazardous mechanics: movement follows lockout zones, line-of-fire geometry, and machine cadence + readback protocol, role badges, and shift hierarchy disputes."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved track promises made before the verdict arrives and track equipment state transitions and who authorized overrides."
+      "guidance": "Check generated chapters for continuity on equipment state, permit authority, and incident chain and explicit handling of pre-news promises and assumptions must be reconciled after the reveal."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: show anticipation reshaping behavior before facts arrive."
     }
   ],
   "support_strength": "high",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-INDH-BAD-NEWS-WAIT-V1; authored to enforce irreducible family logic (industrial_hazardous) and subtype logic (bad_news_wait) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-INDH-BAD-NEWS-WAIT-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "shift-change overlap periods",
-  "weather_bias": "external weather affects runoff, visibility, and hazard controls",
-  "crowding_profile": "task-clustered crews moving on shift cadence",
-  "class_or_institutional_signal": "badge access, certification tiers, and contractor-vs-staff hierarchy",
-  "threat_profile": "equipment momentum punishes delay and communication drift",
-  "dialogue_effect": "Dialogue prioritizes manage speculation, denial, and pre-emptive blame through the social rules of industrial hazardous.",
-  "pacing_effect": "Pacing follows time dilation and anticipatory dread before confirmation and is modulated by industrial hazardous movement constraints."
+  "time_of_day_bias": "shift change and maintenance handoff windows",
+  "weather_bias": "heat or rain modifies traction, runoff hazards, and shutdown plans",
+  "crowding_profile": "clustered crews rotating around active assets",
+  "class_or_institutional_signal": "certification tiers, contractor status, and control-room authority",
+  "threat_profile": "machine momentum punishes hesitation and misheard commands",
+  "dialogue_effect": "Dialogue is shaped by readback protocol, role badges, and shift hierarchy disputes and the subtype demand to trade rumors while policing hope.",
+  "pacing_effect": "Pacing oscillates between silence stretches and minor cues become disproportionate signals and route constraints where movement follows lockout zones, line-of-fire geometry, and machine cadence."
 }

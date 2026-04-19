@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-EVIDENCE-SEARCH-V1",
-  "definition": "evidence search within decayed neglected interior spaces models searching/interpreting/securing clues while space resists clarity under rot, instability, residue memory, contamination, and structural unease.",
+  "definition": "finding and interpreting clues in a resistant environment is modeled here through decay, contamination, and unstable memory traces; outcomes depend on whether characters exploit that advantage before extracting reliable truth when the structure itself destroys evidence.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "evidence_search",
-  "environment_type": "abandoned interiors shaped by neglect, residue, and structural decay",
-  "narrative_function": "Use this record when scene intent requires probe, catalog, and secure traces without contamination while preserving rot, instability, residue memory, contamination, and structural unease constraints.",
+  "environment_type": "abandoned rooms, collapsed service floors, and neglected interiors marked by residue",
+  "narrative_function": "This is for sequences where turn search method into narrative conflict, not background activity. Momentum should emerge from movement depends on testing load-bearing paths and contamination boundaries; pressure spikes because extracting reliable truth when the structure itself destroys evidence.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: uncertainty and false positives under time/resource constraints amplified by rot, instability, residue memory, contamination, and structural unease.",
+    "baseline": "Begin from uncertainty rises as each clue can clarify or contaminate the case; amplify through the local rule that extracting reliable truth when the structure itself destroys evidence.",
     "escalation_triggers": [
-      "Trigger when argue over interpretation confidence and search priority fails.",
-      "Trigger when hidden structural failure plus biohazard exposure escalates with time in scene becomes explicit.",
-      "Trigger when continuity burden rises: track chain-of-custody and interpretation reversals."
+      "Tension jumps if coordinate handoffs between searchers and verifiers, then doubles when records around contamination transfer, collapse timing, and salvage handling no longer agree.",
+      "Escalates through operational failure: test competing interpretations against environmental constraints; then social rupture: decide when to stop searching and secure findings.",
+      "Escalation point: turn search method into narrative conflict, not background activity. Next phase hits when the group realizes extracting reliable truth when the structure itself destroys evidence."
     ],
     "release_valves": [
-      "Release by granting bounded agency through test load-bearing routes before committing body weight.",
-      "Release by explicit role clarity tied to ownership abandonment, utility shutoff, and informal squatter hierarchies."
+      "Pressure drops only after a concrete verification step, usually tied to contamination transfer, collapse timing, and salvage handling.",
+      "Temporary relief arrives when roles are re-assigned through trust forms through risk-sharing tasks rather than declarations."
     ]
   },
   "sensory_channels": [
-    "wet plaster and mold odor indicating long-term neglect",
-    "drip echoes and floor groans that mislead spatial judgment",
-    "dust plumes carrying residue from earlier violence or collapse"
+    "wet plaster odor and rust flakes marking long neglect",
+    "water drip echoes masking source direction",
+    "soft rot underfoot shifting route safety minute by minute; in evidence search, this cue tells characters when to segment search zones and preserve chain integrity."
   ],
   "action_affordances": [
-    "test load-bearing routes before committing body weight",
-    "improvise tools from salvage while avoiding contamination spread",
-    "Subtype force: Probe, catalog, and secure traces without contamination."
+    "Segment search zones and preserve chain integrity while respecting that movement depends on testing load-bearing paths and contamination boundaries.",
+    "Test competing interpretations against environmental constraints with explicit reference to contamination transfer, collapse timing, and salvage handling.",
+    "Decide when to stop searching and secure findings before structural failure and biohazard exposure escalate with occupancy time becomes irreversible."
   ],
   "interaction_affordances": [
-    "coordinate in short bursts because sound carries unpredictably through rot pockets",
-    "trade trust via practical risk-sharing rather than declarations",
-    "Subtype social logic: Argue over interpretation confidence and search priority."
+    "Challenge confidence levels in real time through trust forms through risk-sharing tasks rather than declarations.",
+    "Withhold partial findings for leverage or safety in ways legible to patchy occupancy; small groups avoid lingering in unstable sectors.",
+    "Coordinate handoffs between searchers and verifiers without losing control of property abandonment, squatter norms, and scavenger pecking order."
   ],
   "continuity_risks": [
-    "track contamination transfer across clothing and tools",
-    "Subtype ledger risk: track chain-of-custody and interpretation reversals.",
-    "preserve timeline of structural failures so later scenes cannot ignore prior damage"
+    "Continuity must preserve who found what, where, and in what condition must remain auditable.",
+    "Track contamination transfer, collapse timing, and salvage handling so later chapters cannot hand-wave causality.",
+    "If extracting reliable truth when the structure itself destroys evidence, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic evidence search beats that ignore decayed neglected interior constraints."
+    "Avoid generic evidence search beats that ignore decayed neglected interior mechanics.",
+    "Avoid treating decayed neglected interior as backdrop; make movement depends on testing load-bearing paths and contamination boundaries materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-DISCLOSE-MISREAD-SIGNAL-V1",
+      "record_id": "PPP-INSTRUCT-MISREAD-SIGNAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for evidence_search turn-shape support in decayed_neglected_interior."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-DICT-HIGH2-CASCADE-V1",
+      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when extracting reliable truth when the structure itself destroys evidence."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to decayed_neglected_interior/evidence_search distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled decayed_neglected_interior constraints or incorrect evidence_search sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses decay, contamination, and unstable memory traces causality.",
+    "repair_guidance": "Rebuild the scene around movement depends on testing load-bearing paths and contamination boundaries, then re-author beats so who found what, where, and in what condition must remain auditable is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject decayed_neglected_interior constraints plus evidence_search pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with decayed_neglected_interior mechanics: movement depends on testing load-bearing paths and contamination boundaries + trust forms through risk-sharing tasks rather than declarations."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved track chain-of-custody and interpretation reversals and track contamination transfer across clothing and tools."
+      "guidance": "Check generated chapters for continuity on contamination transfer, collapse timing, and salvage handling and explicit handling of who found what, where, and in what condition must remain auditable."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: turn search method into narrative conflict, not background activity."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-DECA-EVIDENCE-SEARCH-V1; authored to enforce irreducible family logic (decayed_neglected_interior) and subtype logic (evidence_search) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-DECA-EVIDENCE-SEARCH-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "dusk or low-light occupancy windows",
-  "weather_bias": "rain amplification through breaches and seepage",
-  "crowding_profile": "sparse, fragmented occupancy",
-  "class_or_institutional_signal": "ownership abandonment, utility shutoff, and informal squatter hierarchies",
-  "threat_profile": "hidden structural failure plus biohazard exposure escalates with time in scene",
-  "dialogue_effect": "Dialogue prioritizes argue over interpretation confidence and search priority through the social rules of decayed neglected interior.",
-  "pacing_effect": "Pacing follows uncertainty and false positives under time/resource constraints and is modulated by decayed neglected interior movement constraints."
+  "time_of_day_bias": "low-light windows when hidden residue becomes visible under raking light",
+  "weather_bias": "rain multiplies seepage, mold spread, and floor collapse risk",
+  "crowding_profile": "patchy occupancy; small groups avoid lingering in unstable sectors",
+  "class_or_institutional_signal": "property abandonment, squatter norms, and scavenger pecking order",
+  "threat_profile": "structural failure and biohazard exposure escalate with occupancy time",
+  "dialogue_effect": "Dialogue is shaped by trust forms through risk-sharing tasks rather than declarations and the subtype demand to challenge confidence levels in real time.",
+  "pacing_effect": "Pacing oscillates between uncertainty rises as each clue can clarify or contaminate the case and route constraints where movement depends on testing load-bearing paths and contamination boundaries."
 }

@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-EVIDENCE-SEARCH-V1",
-  "definition": "evidence search within subterranean enclosed spaces models searching/interpreting/securing clues while space resists clarity under compression, claustrophobia, acoustics, reduced escape options, hidden systems, and disorientation.",
+  "definition": "finding and interpreting clues in a resistant environment is modeled here through compression, disorientation, and hidden systems; outcomes depend on whether characters exploit that advantage before keeping orientation and group cohesion when options collapse quickly.",
   "scene_family": "subterranean_enclosed",
   "subtype": "evidence_search",
-  "environment_type": "below-grade enclosed spaces with constrained egress and unstable orientation cues",
-  "narrative_function": "Use this record when scene intent requires probe, catalog, and secure traces without contamination while preserving compression, claustrophobia, acoustics, reduced escape options, hidden systems, and disorientation constraints.",
+  "environment_type": "tunnels, service caverns, bunkers, and below-grade networks with constrained egress",
+  "narrative_function": "This is for sequences where turn search method into narrative conflict, not background activity. Momentum should emerge from movement depends on chokepoints, vertical shafts, and limited lighting; pressure spikes because keeping orientation and group cohesion when options collapse quickly.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: uncertainty and false positives under time/resource constraints amplified by compression, claustrophobia, acoustics, reduced escape options, hidden systems, and disorientation.",
+    "baseline": "Begin from uncertainty rises as each clue can clarify or contaminate the case; amplify through the local rule that keeping orientation and group cohesion when options collapse quickly.",
     "escalation_triggers": [
-      "Trigger when argue over interpretation confidence and search priority fails.",
-      "Trigger when orientation failure quickly compounds into entrapment becomes explicit.",
-      "Trigger when continuity burden rises: track chain-of-custody and interpretation reversals."
+      "Tension jumps if coordinate handoffs between searchers and verifiers, then doubles when records around route marks, battery use, and blocked exits no longer agree.",
+      "Escalates through operational failure: test competing interpretations against environmental constraints; then social rupture: decide when to stop searching and secure findings.",
+      "Escalation point: turn search method into narrative conflict, not background activity. Next phase hits when the group realizes keeping orientation and group cohesion when options collapse quickly."
     ],
     "release_valves": [
-      "Release by granting bounded agency through map junction decisions in real time to prevent recursive loops.",
-      "Release by explicit role clarity tied to maintenance access privileges and unofficial tunnel knowledge economies."
+      "Pressure drops only after a concrete verification step, usually tied to route marks, battery use, and blocked exits.",
+      "Temporary relief arrives when roles are re-assigned through short command packets, touch signals, and panic containment."
     ]
   },
   "sensory_channels": [
-    "echo lag that obscures distance and speaker location",
-    "airflow shifts signaling unseen shafts or mechanical vents",
-    "mineral dampness and stale heat pockets affecting stamina"
+    "echo delay obscuring speaker distance",
+    "stale air pockets and metallic dampness signaling dead zones",
+    "dripping pipe resonance masking footfall direction; in evidence search, this cue tells characters when to segment search zones and preserve chain integrity."
   ],
   "action_affordances": [
-    "map junction decisions in real time to prevent recursive loops",
-    "prioritize breathable zones and light discipline over speed",
-    "Subtype force: Probe, catalog, and secure traces without contamination."
+    "Segment search zones and preserve chain integrity while respecting that movement depends on chokepoints, vertical shafts, and limited lighting.",
+    "Test competing interpretations against environmental constraints with explicit reference to route marks, battery use, and blocked exits.",
+    "Decide when to stop searching and secure findings before one wrong branch can trap the group before conflict resolves becomes irreversible."
   ],
   "interaction_affordances": [
-    "speak in clipped packets because echoes distort nuance",
-    "negotiate leadership through navigation competence",
-    "Subtype social logic: Argue over interpretation confidence and search priority."
+    "Challenge confidence levels in real time through short command packets, touch signals, and panic containment.",
+    "Withhold partial findings for leverage or safety in ways legible to small clusters forced into single-file segments.",
+    "Coordinate handoffs between searchers and verifiers without losing control of maintenance-key authority and insider tunnel knowledge."
   ],
   "continuity_risks": [
-    "track route marks, spent light sources, and failed branch choices",
-    "Subtype ledger risk: track chain-of-custody and interpretation reversals.",
-    "preserve who knew hidden systems before entering"
+    "Continuity must preserve who found what, where, and in what condition must remain auditable.",
+    "Track route marks, battery use, and blocked exits so later chapters cannot hand-wave causality.",
+    "If keeping orientation and group cohesion when options collapse quickly, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic evidence search beats that ignore subterranean enclosed constraints."
+    "Avoid generic evidence search beats that ignore subterranean enclosed mechanics.",
+    "Avoid treating subterranean enclosed as backdrop; make movement depends on chokepoints, vertical shafts, and limited lighting materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REASSURE-PUBLIC-REVEAL-V1",
+      "record_id": "PPP-HOSTILE-CLOCK-PRESSURE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for evidence_search turn-shape support in subterranean_enclosed."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-DICT-HIGH2-CASCADE-V1",
+      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when keeping orientation and group cohesion when options collapse quickly."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to subterranean_enclosed/evidence_search distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled subterranean_enclosed constraints or incorrect evidence_search sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses compression, disorientation, and hidden systems causality.",
+    "repair_guidance": "Rebuild the scene around movement depends on chokepoints, vertical shafts, and limited lighting, then re-author beats so who found what, where, and in what condition must remain auditable is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject subterranean_enclosed constraints plus evidence_search pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with subterranean_enclosed mechanics: movement depends on chokepoints, vertical shafts, and limited lighting + short command packets, touch signals, and panic containment."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved track chain-of-custody and interpretation reversals and track route marks, spent light sources, and failed branch choices."
+      "guidance": "Check generated chapters for continuity on route marks, battery use, and blocked exits and explicit handling of who found what, where, and in what condition must remain auditable."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: turn search method into narrative conflict, not background activity."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-SUBE-EVIDENCE-SEARCH-V1; authored to enforce irreducible family logic (subterranean_enclosed) and subtype logic (evidence_search) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-SUBE-EVIDENCE-SEARCH-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "time blurs without natural light references",
-  "weather_bias": "surface storms can flood exits and alter airflow",
-  "crowding_profile": "small moving clusters with periodic forced single-file compression",
-  "class_or_institutional_signal": "maintenance access privileges and unofficial tunnel knowledge economies",
-  "threat_profile": "orientation failure quickly compounds into entrapment",
-  "dialogue_effect": "Dialogue prioritizes argue over interpretation confidence and search priority through the social rules of subterranean enclosed.",
-  "pacing_effect": "Pacing follows uncertainty and false positives under time/resource constraints and is modulated by subterranean enclosed movement constraints."
+  "time_of_day_bias": "clock drift from absence of daylight cues",
+  "weather_bias": "surface storms can flood routes and reverse airflow",
+  "crowding_profile": "small clusters forced into single-file segments",
+  "class_or_institutional_signal": "maintenance-key authority and insider tunnel knowledge",
+  "threat_profile": "one wrong branch can trap the group before conflict resolves",
+  "dialogue_effect": "Dialogue is shaped by short command packets, touch signals, and panic containment and the subtype demand to challenge confidence levels in real time.",
+  "pacing_effect": "Pacing oscillates between uncertainty rises as each clue can clarify or contaminate the case and route constraints where movement depends on chokepoints, vertical shafts, and limited lighting."
 }

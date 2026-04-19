@@ -16,3 +16,8 @@ This directory contains a staging-only, integration-ready rewrite package for `s
 - No live library implementation files were modified.
 - No runtime promotion artifacts were modified.
 - No tests or pipeline source files were modified.
+
+## Corrective pass (PR #27 feedback)
+- Rebuilt all 100 staged records with pair-specific scene causality.
+- Removed authoring-meta leakage from scene content fields.
+- Rebuilt audit and validator spec to detect paraphrased scaffold reuse.

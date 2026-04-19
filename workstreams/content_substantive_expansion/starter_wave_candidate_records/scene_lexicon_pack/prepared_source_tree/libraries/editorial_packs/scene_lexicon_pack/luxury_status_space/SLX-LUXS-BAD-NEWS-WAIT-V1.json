@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-LUXS-BAD-NEWS-WAIT-V1",
-  "definition": "bad news wait within luxury status space spaces models anticipation before a verdict or revelation lands under rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance.",
+  "definition": "This record treats holding pattern before verdict, diagnosis, or confirmation lands as an environmental problem, not a mood note: movement is filtered through hosts, reservations, and discreet staff choreography, yet protecting leverage while avoiding visible loss of face.",
   "scene_family": "luxury_status_space",
   "subtype": "bad_news_wait",
-  "environment_type": "high-polish status venues where service choreography and rank display govern behavior",
-  "narrative_function": "Use this record when scene intent requires prepare contingency plans while lacking final confirmation while preserving rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance constraints.",
+  "environment_type": "clubs, hotels, private galleries, and elite venues where polish is enforcement",
+  "narrative_function": "Apply when the chapter requires show anticipation reshaping behavior before facts arrive; every turn should respect that movement is filtered through hosts, reservations, and discreet staff choreography and that protecting leverage while avoiding visible loss of face.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: time dilation and anticipatory dread before confirmation amplified by rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance.",
+    "baseline": "The emotional floor is silence stretches and minor cues become disproportionate signals, but stress climbs fast once protecting leverage while avoiding visible loss of face.",
     "escalation_triggers": [
-      "Trigger when manage speculation, denial, and pre-emptive blame fails.",
-      "Trigger when social expulsion can trigger financial and legal fallout without overt violence becomes explicit.",
-      "Trigger when continuity burden rises: track promises made before the verdict arrives."
+      "Escalation point: negotiate who receives news first. Next phase hits when the group realizes protecting leverage while avoiding visible loss of face.",
+      "A spike occurs when prepare contingencies without triggering panic; a second spike follows when courtesy attacks, selective introductions, and velvet-rope exclusions fractures.",
+      "Escalates when pre-news promises and assumptions must be reconciled after the reveal; once that slips, seating maps, invitation trails, and staff witness memory becomes disputed evidence."
     ],
     "release_valves": [
-      "Release by granting bounded agency through use concierge pathways and reservation systems as leverage points.",
-      "Release by explicit role clarity tied to membership tiers, dress code enforcement, and discretionary access control."
+      "Partial release appears when someone secures one controllable lane: monitor gatekeepers for pre-announcement tells.",
+      "Pressure drops only after a concrete verification step, usually tied to seating maps, invitation trails, and staff witness memory."
     ]
   },
   "sensory_channels": [
-    "muted acoustics that magnify whispers and social snubs",
-    "curated scent and lighting controlling perceived legitimacy",
-    "glass, marble, and textiles that expose every uncontrolled movement"
+    "muted carpet acoustics magnifying whispers",
+    "champagne glass clink and piano bleed marking social tempo",
+    "perfume gradients and climate control signaling curated access; in bad news wait, this cue tells characters when to prepare contingencies without triggering panic."
   ],
   "action_affordances": [
-    "use concierge pathways and reservation systems as leverage points",
-    "convert etiquette rituals into timing delays or accelerants",
-    "Subtype force: Prepare contingency plans while lacking final confirmation."
+    "Prepare contingencies without triggering panic while respecting that movement is filtered through hosts, reservations, and discreet staff choreography.",
+    "Monitor gatekeepers for pre-announcement tells with explicit reference to seating maps, invitation trails, and staff witness memory.",
+    "Occupy hands with rituals to keep panic functional before social expulsion cascades into legal and financial isolation becomes irreversible."
   ],
   "interaction_affordances": [
-    "signal dominance through who gets introduced, seated, or deferred to",
-    "deliver threats as polished suggestions that preserve plausible deniability",
-    "Subtype social logic: Manage speculation, denial, and pre-emptive blame."
+    "Trade rumors while policing hope through courtesy attacks, selective introductions, and velvet-rope exclusions.",
+    "Negotiate who receives news first in ways legible to curated density with high reputational surveillance.",
+    "Use denial as temporary social glue without losing control of membership tiers, patron lineage, and service deference codes."
   ],
   "continuity_risks": [
-    "track invitations, seating order, and service staff witness chains",
-    "Subtype ledger risk: track promises made before the verdict arrives.",
-    "preserve micro-humiliations that drive later retaliation"
+    "Continuity must preserve pre-news promises and assumptions must be reconciled after the reveal.",
+    "Track seating maps, invitation trails, and staff witness memory so later chapters cannot hand-wave causality.",
+    "If protecting leverage while avoiding visible loss of face, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic bad news wait beats that ignore luxury status space constraints."
+    "Avoid generic bad news wait beats that ignore luxury status space mechanics.",
+    "Avoid treating luxury status space as backdrop; make movement is filtered through hosts, reservations, and discreet staff choreography materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-QUESTION-HIDDEN-RESISTANCE-V1",
+      "record_id": "PPP-REPAIR-CHECKBACK-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for bad_news_wait turn-shape support in luxury_status_space."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when protecting leverage while avoiding visible loss of face."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to luxury_status_space/bad_news_wait distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled luxury_status_space constraints or incorrect bad_news_wait sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses rank display, gatekeeping, and elegant exposure causality.",
+    "repair_guidance": "Rebuild the scene around movement is filtered through hosts, reservations, and discreet staff choreography, then re-author beats so pre-news promises and assumptions must be reconciled after the reveal is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject luxury_status_space constraints plus bad_news_wait pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with luxury_status_space mechanics: movement is filtered through hosts, reservations, and discreet staff choreography + courtesy attacks, selective introductions, and velvet-rope exclusions."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved track promises made before the verdict arrives and track invitations, seating order, and service staff witness chains."
+      "guidance": "Check generated chapters for continuity on seating maps, invitation trails, and staff witness memory and explicit handling of pre-news promises and assumptions must be reconciled after the reveal."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: show anticipation reshaping behavior before facts arrive."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-LUXS-BAD-NEWS-WAIT-V1; authored to enforce irreducible family logic (luxury_status_space) and subtype logic (bad_news_wait) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-LUXS-BAD-NEWS-WAIT-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "evening peak for ceremonies and deal-making",
-  "weather_bias": "weather alters arrivals, wardrobe vulnerability, and entry gating",
-  "crowding_profile": "curated density with high witness value per observer",
-  "class_or_institutional_signal": "membership tiers, dress code enforcement, and discretionary access control",
-  "threat_profile": "social expulsion can trigger financial and legal fallout without overt violence",
-  "dialogue_effect": "Dialogue prioritizes manage speculation, denial, and pre-emptive blame through the social rules of luxury status space.",
-  "pacing_effect": "Pacing follows time dilation and anticipatory dread before confirmation and is modulated by luxury status space movement constraints."
+  "time_of_day_bias": "cocktail arrivals and late-evening deal windows",
+  "weather_bias": "rain/snow alter entry optics, wardrobe control, and valet timing",
+  "crowding_profile": "curated density with high reputational surveillance",
+  "class_or_institutional_signal": "membership tiers, patron lineage, and service deference codes",
+  "threat_profile": "social expulsion cascades into legal and financial isolation",
+  "dialogue_effect": "Dialogue is shaped by courtesy attacks, selective introductions, and velvet-rope exclusions and the subtype demand to trade rumors while policing hope.",
+  "pacing_effect": "Pacing oscillates between silence stretches and minor cues become disproportionate signals and route constraints where movement is filtered through hosts, reservations, and discreet staff choreography."
 }

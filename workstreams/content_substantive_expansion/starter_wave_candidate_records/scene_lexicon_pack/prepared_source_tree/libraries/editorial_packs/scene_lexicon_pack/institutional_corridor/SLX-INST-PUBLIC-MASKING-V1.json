@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-PUBLIC-MASKING-V1",
-  "definition": "public masking within institutional corridor spaces models face-maintenance while conflict leaks through under throughput, waiting logic, observation pressure, administrative exposure, and semi-public control.",
+  "definition": "This record treats maintaining social face while conflict leaks underneath as an environmental problem, not a mood note: movement is bottlenecked by desks, door controls, and queue rules, yet making consequential moves while every delay is publicly witnessed.",
   "scene_family": "institutional_corridor",
   "subtype": "public_masking",
-  "environment_type": "semi-public institutional corridors, waiting zones, and transit-between-rooms",
-  "narrative_function": "Use this record when scene intent requires perform normal tasks while covertly redirecting stakes while preserving throughput, waiting logic, observation pressure, administrative exposure, and semi-public control constraints.",
+  "environment_type": "hospitals, courts, schools, and offices organized by corridor throughput",
+  "narrative_function": "Apply when the chapter requires run dual-channel behavior where performance and intent diverge; every turn should respect that movement is bottlenecked by desks, door controls, and queue rules and that making consequential moves while every delay is publicly witnessed.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: dual-track behavior: polished exterior over unstable interior amplified by throughput, waiting logic, observation pressure, administrative exposure, and semi-public control.",
+    "baseline": "The emotional floor is reputation management competes with urgent private stakes, but stress climbs fast once making consequential moves while every delay is publicly witnessed.",
     "escalation_triggers": [
-      "Trigger when encode dissent in socially acceptable exchanges fails.",
-      "Trigger when administrative delay compounds harm while visibility prevents private correction becomes explicit.",
-      "Trigger when continuity burden rises: track who noticed cracks in the public persona."
+      "Escalation point: recruit allies without exposing core dispute. Next phase hits when the group realizes making consequential moves while every delay is publicly witnessed.",
+      "A spike occurs when perform expected role behaviors while rerouting objectives; a second spike follows when negotiation with clerks, nurses, marshals, and schedulers fractures.",
+      "Escalates when witness memory of visible cracks drives later trust shifts; once that slips, timestamps, room assignments, and gatekeeper decisions becomes disputed evidence."
     ],
     "release_valves": [
-      "Release by granting bounded agency through optimize pathing between desks, doors, and queues under policy constraints.",
-      "Release by explicit role clarity tied to credential displays, intake priority classes, and triage desk power."
+      "Partial release appears when someone secures one controllable lane: embed signals inside socially acceptable gestures.",
+      "Pressure drops only after a concrete verification step, usually tied to timestamps, room assignments, and gatekeeper decisions."
     ]
   },
   "sensory_channels": [
-    "fluorescent buzz and paging systems fracturing concentration",
-    "wheel and shoe traffic rhythms marking bureaucratic tempo",
-    "clipboard rustle and door chimes broadcasting status changes"
+    "fluorescent buzz and paging tones fragmenting focus",
+    "rolling carts and shoe traffic creating queue rhythm",
+    "door buzzers and status boards announcing procedural changes; in public masking, this cue tells characters when to perform expected role behaviors while rerouting objectives."
   ],
   "action_affordances": [
-    "optimize pathing between desks, doors, and queues under policy constraints",
-    "stage handoffs at threshold points where authority changes",
-    "Subtype force: Perform normal tasks while covertly redirecting stakes."
+    "Perform expected role behaviors while rerouting objectives while respecting that movement is bottlenecked by desks, door controls, and queue rules.",
+    "Embed signals inside socially acceptable gestures with explicit reference to timestamps, room assignments, and gatekeeper decisions.",
+    "Choose when mask maintenance is no longer worth cost before bureaucratic delay compounds harm while records preserve accountability becomes irreversible."
   ],
   "interaction_affordances": [
-    "negotiate with gatekeepers who control access rather than outcomes",
-    "perform calm compliance while leaking urgency to allies",
-    "Subtype social logic: Encode dissent in socially acceptable exchanges."
+    "Encode conflict in polite phrasing through negotiation with clerks, nurses, marshals, and schedulers.",
+    "Recruit allies without exposing core dispute in ways legible to rolling queue of observers, escorts, and staff.",
+    "Read who detects the mask fracture without losing control of badge colors, triage classes, and admin override powers."
   ],
   "continuity_risks": [
-    "track timestamped check-ins, room assignments, and who observed each transfer",
-    "Subtype ledger risk: track who noticed cracks in the public persona.",
-    "preserve policy exceptions so later scenes honor institutional memory"
+    "Continuity must preserve witness memory of visible cracks drives later trust shifts.",
+    "Track timestamps, room assignments, and gatekeeper decisions so later chapters cannot hand-wave causality.",
+    "If making consequential moves while every delay is publicly witnessed, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic public masking beats that ignore institutional corridor constraints."
+    "Avoid generic public masking beats that ignore institutional corridor mechanics.",
+    "Avoid treating institutional corridor as backdrop; make movement is bottlenecked by desks, door controls, and queue rules materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-INTERRUPT-PUBLIC-REVEAL-V1",
+      "record_id": "PPP-REASSURE-CLOCK-PRESSURE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for public_masking turn-shape support in institutional_corridor."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when making consequential moves while every delay is publicly witnessed."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to institutional_corridor/public_masking distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled institutional_corridor constraints or incorrect public_masking sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses waiting logic, administrative exposure, and observation causality.",
+    "repair_guidance": "Rebuild the scene around movement is bottlenecked by desks, door controls, and queue rules, then re-author beats so witness memory of visible cracks drives later trust shifts is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject institutional_corridor constraints plus public_masking pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with institutional_corridor mechanics: movement is bottlenecked by desks, door controls, and queue rules + negotiation with clerks, nurses, marshals, and schedulers."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved track who noticed cracks in the public persona and track timestamped check-ins, room assignments, and who observed each transfer."
+      "guidance": "Check generated chapters for continuity on timestamps, room assignments, and gatekeeper decisions and explicit handling of witness memory of visible cracks drives later trust shifts."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: run dual-channel behavior where performance and intent diverge."
     }
   ],
   "support_strength": "high",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-INST-PUBLIC-MASKING-V1; authored to enforce irreducible family logic (institutional_corridor) and subtype logic (public_masking) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-INST-PUBLIC-MASKING-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "business-hour congestion with after-hours skeleton staffing",
-  "weather_bias": "weather shifts intake volume and corridor bottlenecks",
-  "crowding_profile": "rotating queue density with observers who are not fully anonymous",
-  "class_or_institutional_signal": "credential displays, intake priority classes, and triage desk power",
-  "threat_profile": "administrative delay compounds harm while visibility prevents private correction",
-  "dialogue_effect": "Dialogue prioritizes encode dissent in socially acceptable exchanges through the social rules of institutional corridor.",
-  "pacing_effect": "Pacing follows dual-track behavior: polished exterior over unstable interior and is modulated by institutional corridor movement constraints."
+  "time_of_day_bias": "business-hour congestion plus after-hours understaffing",
+  "weather_bias": "weather surges can flood intake and reorder priorities",
+  "crowding_profile": "rolling queue of observers, escorts, and staff",
+  "class_or_institutional_signal": "badge colors, triage classes, and admin override powers",
+  "threat_profile": "bureaucratic delay compounds harm while records preserve accountability",
+  "dialogue_effect": "Dialogue is shaped by negotiation with clerks, nurses, marshals, and schedulers and the subtype demand to encode conflict in polite phrasing.",
+  "pacing_effect": "Pacing oscillates between reputation management competes with urgent private stakes and route constraints where movement is bottlenecked by desks, door controls, and queue rules."
 }

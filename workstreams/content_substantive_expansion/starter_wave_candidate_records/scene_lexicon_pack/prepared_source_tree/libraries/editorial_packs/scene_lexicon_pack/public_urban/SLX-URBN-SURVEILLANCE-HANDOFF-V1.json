@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
-  "definition": "surveillance handoff within public urban spaces models transfer under watch/concealment/observational pressure under crowd flow, exposure, witnesses, interruption, signage/noise, route choice, and social spillover.",
+  "definition": "Use this lexicon profile when transfer under observation pressure must be staged with concrete space mechanics: movement exploits crosswalk phases, alley cuts, and curb bottlenecks; counterforce: executing intent while strangers reinterpret every visible action.",
   "scene_family": "public_urban",
   "subtype": "surveillance_handoff",
-  "environment_type": "streets, plazas, and mixed-use public zones with high witness churn",
-  "narrative_function": "Use this record when scene intent requires time transfer windows against patrol/sensor patterns while preserving crowd flow, exposure, witnesses, interruption, signage/noise, route choice, and social spillover constraints.",
+  "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
+  "narrative_function": "Choose this record if the scene must deliver make transfer logistics inseparable from concealment strategy. Keep staging truthful to movement exploits crosswalk phases, alley cuts, and curb bottlenecks while acknowledging executing intent while strangers reinterpret every visible action.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: handoff must succeed while third parties monitor or infer intent amplified by crowd flow, exposure, witnesses, interruption, signage/noise, route choice, and social spillover.",
+    "baseline": "Pressure starts with handoff must succeed while watchers infer intent from tiny anomalies, then sharpens as executing intent while strangers reinterpret every visible action.",
     "escalation_triggers": [
-      "Trigger when split explicit and implicit channels to confirm custody fails.",
-      "Trigger when visibility accelerates rumor, intervention, and misidentification becomes explicit.",
-      "Trigger when continuity burden rises: track chain-of-possession and observation footprints."
+      "A spike occurs when coordinate through layered communication channels; a second spike follows when public-face management amid hecklers, bystanders, and opportunists fractures.",
+      "Escalates when select transfer node with controllable sightlines; once that slips, camera angles, witness drift, and route timestamps becomes disputed evidence.",
+      "Tension jumps if transfer under observation pressure, then doubles when records around camera angles, witness drift, and route timestamps no longer agree."
     ],
     "release_valves": [
-      "Release by granting bounded agency through use crosswalk timing and alley cuts to control pursuit geometry.",
-      "Release by explicit role clarity tied to neighborhood prestige gradients, policing patterns, and business-owner influence."
+      "Temporary relief arrives when roles are re-assigned through public-face management amid hecklers, bystanders, and opportunists.",
+      "The scene exhales when movement and authority realign around one executable objective."
     ]
   },
   "sensory_channels": [
-    "traffic layers, vendor calls, and sirens competing for attention",
-    "digital signage and storefront glare reshaping line of sight",
-    "food, exhaust, and weather mixing into rapid mood shifts"
+    "sirens, vendor calls, and traffic horns layering urgency",
+    "LED signage and storefront glare shifting sightlines",
+    "crosswalk signals and bus brakes controlling burst movement; in surveillance handoff, this cue tells characters when to select transfer node with controllable sightlines."
   ],
   "action_affordances": [
-    "use crosswalk timing and alley cuts to control pursuit geometry",
-    "stage exchanges at landmarks with multiple exit vectors",
-    "Subtype force: Time transfer windows against patrol/sensor patterns."
+    "Select transfer node with controllable sightlines while respecting that movement exploits crosswalk phases, alley cuts, and curb bottlenecks.",
+    "Split decoy and true custody routes with explicit reference to camera angles, witness drift, and route timestamps.",
+    "Verify receipt without explicit admission before visibility accelerates rumor, intervention, and misidentification becomes irreversible."
   ],
   "interaction_affordances": [
-    "manage bystander attention as both shield and threat",
-    "negotiate conflict while preserving public persona",
-    "Subtype social logic: Split explicit and implicit channels to confirm custody."
+    "Coordinate through layered communication channels through public-face management amid hecklers, bystanders, and opportunists.",
+    "Calibrate trust under incomplete visibility in ways legible to high-turnover mixed-intent density.",
+    "Choose who can plausibly deny involvement without losing control of neighborhood prestige gradients and policing asymmetry."
   ],
   "continuity_risks": [
-    "track surveillance angles, witness descriptions, and route timestamps",
-    "Subtype ledger risk: track chain-of-possession and observation footprints.",
-    "preserve urban geography consistency so movement remains plausible"
+    "Continuity must preserve chain of possession and watcher footprint must remain coherent.",
+    "Track camera angles, witness drift, and route timestamps so later chapters cannot hand-wave causality.",
+    "If executing intent while strangers reinterpret every visible action, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic surveillance handoff beats that ignore public urban constraints."
+    "Avoid generic surveillance handoff beats that ignore public urban mechanics.",
+    "Avoid treating public urban as backdrop; make movement exploits crosswalk phases, alley cuts, and curb bottlenecks materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-DISCLOSE-AFTERMATH-LEDGER-V1",
+      "record_id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for surveillance_handoff turn-shape support in public_urban."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-STRUCT-LOW-LOCAL-V1",
+      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when executing intent while strangers reinterpret every visible action."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to public_urban/surveillance_handoff distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled public_urban constraints or incorrect surveillance_handoff sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses crowd flow, interruption, and social spillover causality.",
+    "repair_guidance": "Rebuild the scene around movement exploits crosswalk phases, alley cuts, and curb bottlenecks, then re-author beats so chain of possession and watcher footprint must remain coherent is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject public_urban constraints plus surveillance_handoff pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with public_urban mechanics: movement exploits crosswalk phases, alley cuts, and curb bottlenecks + public-face management amid hecklers, bystanders, and opportunists."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved track chain-of-possession and observation footprints and track surveillance angles, witness descriptions, and route timestamps."
+      "guidance": "Check generated chapters for continuity on camera angles, witness drift, and route timestamps and explicit handling of chain of possession and watcher footprint must remain coherent."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: make transfer logistics inseparable from concealment strategy."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-URBN-SURVEILLANCE-HANDOFF-V1; authored to enforce irreducible family logic (public_urban) and subtype logic (surveillance_handoff) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-URBN-SURVEILLANCE-HANDOFF-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "rush-hour surges and late-night thinning cycles",
-  "weather_bias": "weather alters crowd behavior, shelter points, and noise floor",
-  "crowding_profile": "high churn, mixed-intent public density",
-  "class_or_institutional_signal": "neighborhood prestige gradients, policing patterns, and business-owner influence",
+  "time_of_day_bias": "rush spikes, lunch churn, and late-night thinning",
+  "weather_bias": "weather reroutes foot traffic and compresses shelter zones",
+  "crowding_profile": "high-turnover mixed-intent density",
+  "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "Dialogue prioritizes split explicit and implicit channels to confirm custody through the social rules of public urban.",
-  "pacing_effect": "Pacing follows handoff must succeed while third parties monitor or infer intent and is modulated by public urban movement constraints."
+  "dialogue_effect": "Dialogue is shaped by public-face management amid hecklers, bystanders, and opportunists and the subtype demand to coordinate through layered communication channels.",
+  "pacing_effect": "Pacing oscillates between handoff must succeed while watchers infer intent from tiny anomalies and route constraints where movement exploits crosswalk phases, alley cuts, and curb bottlenecks."
 }

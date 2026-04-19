@@ -1,5 +1,5 @@
 result: no_doc_impact
-justification: "Staging-only preparation pass for scene_lexicon_pack added audit/design artifacts and a staged prepared_source_tree under workstreams without changing live implementation, runtime promotion artifacts, tests, or pipeline behavior."
+justification: "Corrective staging-only PR #27 pass rewrote scene_lexicon_pack staging artifacts (including all staged records, audit, and validator docs) without modifying live implementation/runtime/test/pipeline paths."
 related_code_paths:
   - "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/README.md"
   - "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/live_pack_audit.json"
@@ -11,6 +11,8 @@ related_code_paths:
   - "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json"
   - "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack/"
 verification_summary:
-  - "confirmed staged package contains full 100-record live audit and rewritten 100-record prepared source tree"
-  - "confirmed changes are isolated to workstreams staging path plus DOC_IMPACT receipt"
-  - "confirmed no edits were made under blocked live paths (src/novelwriter/library_content, tests, promoted_runtime, promotion_manifest, docs/CURRENT_STATE.md, docs/content_pipeline.md)"
+  - "all 100 staged scene records were rewritten again in staging path"
+  - "authoring-meta leakage phrases were removed from staged record content"
+  - "audit now includes nearest-collision IDs, similarity scores, and scaffold diagnostics per row"
+  - "validator design now includes paraphrase-aware scaffold detection and authoring-meta hard-fail rule"
+  - "no edits under blocked live paths (src/novelwriter/library_content, tests, promoted_runtime, promotion_manifest, docs/CURRENT_STATE.md, docs/content_pipeline.md)"

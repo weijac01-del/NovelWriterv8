@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-AFTERSHOCK-TRIAGE-V1",
-  "definition": "aftershock triage within transport transit spaces models sorting damage, priorities, survivability, and immediate post-event organization under movement timing, wayfinding, temporary proximity, departure pressure, and route dependence.",
+  "definition": "In departure pressure, wayfinding, and temporary proximity, this entry captures sorting damage and scarce capacity immediately after rupture. The scene works when movement is clock-bound by departures, transfers, and carriage segmentation while coordinating decisive action before the route closes.",
   "scene_family": "transport_transit",
   "subtype": "aftershock_triage",
-  "environment_type": "vehicles, stations, and transit thresholds shaped by schedules and route dependency",
-  "narrative_function": "Use this record when scene intent requires rank casualties, assets, and decisions by survivability impact while preserving movement timing, wayfinding, temporary proximity, departure pressure, and route dependence constraints.",
+  "environment_type": "stations, platforms, terminals, and moving vehicles tied to route schedules",
+  "narrative_function": "Narratively, this scene should foreground prioritize survivability while recording irreversible losses. Keep action grounded in movement is clock-bound by departures, transfers, and carriage segmentation, because coordinating decisive action before the route closes.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: shock-to-organization pivot where compassion competes with urgency amplified by movement timing, wayfinding, temporary proximity, departure pressure, and route dependence.",
+    "baseline": "At baseline, shock converts into task triage before grief can settle. The family context makes that volatile: coordinating decisive action before the route closes.",
     "escalation_triggers": [
-      "Trigger when force quick role assignment and conflict over who is saved first fails.",
-      "Trigger when route disruptions strand characters into unplanned exposure becomes explicit.",
-      "Trigger when continuity burden rises: log irreversible losses and who made triage calls."
+      "Escalates when argue over triage ethics versus personal loyalty; once that slips, boarding events, missed links, and luggage custody becomes disputed evidence.",
+      "Tension jumps if stabilize movement lanes for repeated returns, then doubles when records around boarding events, missed links, and luggage custody no longer agree.",
+      "Escalates through operational failure: prioritize survivability while recording irreversible losses; then social rupture: sorting damage and scarce capacity immediately after rupture."
     ],
     "release_valves": [
-      "Release by granting bounded agency through sequence decisions against departure clocks and transfer windows.",
-      "Release by explicit role clarity tied to fare class, priority boarding, and mobility-access accommodations."
+      "Relief comes from narrow task clarity: assign treatment or salvage priority in explicit rounds.",
+      "Partial release appears when someone secures one controllable lane: separate reversible damage from permanent loss."
     ]
   },
   "sensory_channels": [
-    "announcement systems competing with wheel and engine noise",
-    "motion sway and braking rhythms that alter footing and speech",
-    "ticket gate beeps and door alarms creating hard temporal edges"
+    "PA announcements colliding with wheel and engine noise",
+    "braking sway and platform vibration shifting stance",
+    "ticket-gate beeps and door chimes creating hard cutoffs; in aftershock triage, this cue tells characters when to assign treatment or salvage priority in explicit rounds."
   ],
   "action_affordances": [
-    "sequence decisions against departure clocks and transfer windows",
-    "use seat maps, platform flow, and carriage segmentation for tactical positioning",
-    "Subtype force: Rank casualties, assets, and decisions by survivability impact."
+    "Assign treatment or salvage priority in explicit rounds while respecting that movement is clock-bound by departures, transfers, and carriage segmentation.",
+    "Separate reversible damage from permanent loss with explicit reference to boarding events, missed links, and luggage custody.",
+    "Stabilize movement lanes for repeated returns before delay cascades strand characters into unwanted exposure becomes irreversible."
   ],
   "interaction_affordances": [
-    "coordinate among strangers forced into temporary intimacy",
-    "trade information under countdown pressure where follow-up may be impossible",
-    "Subtype social logic: Force quick role assignment and conflict over who is saved first."
+    "Argue over triage ethics versus personal loyalty through stranger coordination under countdown and limited trust.",
+    "Delegate authority to whoever has best situational data in ways legible to surging density near arrivals and departures.",
+    "Contain blame spirals long enough to execute decisions without losing control of fare class, priority boarding, and accessibility priority."
   ],
   "continuity_risks": [
-    "track tickets, transfers, and missed connections with exact timing",
-    "Subtype ledger risk: log irreversible losses and who made triage calls.",
-    "preserve who boarded/exited at each node for later causality"
+    "Continuity must preserve triage order, declared priorities, and deferred casualties must match later consequences.",
+    "Track boarding events, missed links, and luggage custody so later chapters cannot hand-wave causality.",
+    "If coordinating decisive action before the route closes, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic aftershock triage beats that ignore transport transit constraints."
+    "Avoid generic aftershock triage beats that ignore transport transit mechanics.",
+    "Avoid treating transport transit as backdrop; make movement is clock-bound by departures, transfers, and carriage segmentation materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REFUSE-PUBLIC-REVEAL-V1",
+      "record_id": "PPP-QUESTION-CLOCK-PRESSURE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for aftershock_triage turn-shape support in transport_transit."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when coordinating decisive action before the route closes."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to transport_transit/aftershock_triage distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled transport_transit constraints or incorrect aftershock_triage sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses departure pressure, wayfinding, and temporary proximity causality.",
+    "repair_guidance": "Rebuild the scene around movement is clock-bound by departures, transfers, and carriage segmentation, then re-author beats so triage order, declared priorities, and deferred casualties must match later consequences is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject transport_transit constraints plus aftershock_triage pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with transport_transit mechanics: movement is clock-bound by departures, transfers, and carriage segmentation + stranger coordination under countdown and limited trust."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved log irreversible losses and who made triage calls and track tickets, transfers, and missed connections with exact timing."
+      "guidance": "Check generated chapters for continuity on boarding events, missed links, and luggage custody and explicit handling of triage order, declared priorities, and deferred casualties must match later consequences."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: prioritize survivability while recording irreversible losses."
     }
   ],
   "support_strength": "high",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-TRNS-AFTERSHOCK-TRIAGE-V1; authored to enforce irreducible family logic (transport_transit) and subtype logic (aftershock_triage) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-TRNS-AFTERSHOCK-TRIAGE-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "commute peaks or red-eye fatigue windows",
-  "weather_bias": "weather cascades through delay networks and reroute decisions",
-  "crowding_profile": "fluid crowding spikes at arrivals/departures",
-  "class_or_institutional_signal": "fare class, priority boarding, and mobility-access accommodations",
-  "threat_profile": "route disruptions strand characters into unplanned exposure",
-  "dialogue_effect": "Dialogue prioritizes force quick role assignment and conflict over who is saved first through the social rules of transport transit.",
-  "pacing_effect": "Pacing follows shock-to-organization pivot where compassion competes with urgency and is modulated by transport transit movement constraints."
+  "time_of_day_bias": "commute peaks and overnight fatigue runs",
+  "weather_bias": "storms propagate delay chains and platform bottlenecks",
+  "crowding_profile": "surging density near arrivals and departures",
+  "class_or_institutional_signal": "fare class, priority boarding, and accessibility priority",
+  "threat_profile": "delay cascades strand characters into unwanted exposure",
+  "dialogue_effect": "Dialogue is shaped by stranger coordination under countdown and limited trust and the subtype demand to argue over triage ethics versus personal loyalty.",
+  "pacing_effect": "Pacing oscillates between shock converts into task triage before grief can settle and route constraints where movement is clock-bound by departures, transfers, and carriage segmentation."
 }

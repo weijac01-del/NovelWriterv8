@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-LUXS-PREVIOLENCE-HUSH-V1",
-  "definition": "previolence hush within luxury status space spaces models constrained moment before open force under rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance.",
+  "definition": "In rank display, gatekeeping, and elegant exposure, this entry captures compressed interval before overt force. The scene works when movement is filtered through hosts, reservations, and discreet staff choreography while protecting leverage while avoiding visible loss of face.",
   "scene_family": "luxury_status_space",
   "subtype": "previolence_hush",
-  "environment_type": "high-polish status venues where service choreography and rank display govern behavior",
-  "narrative_function": "Use this record when scene intent requires position bodies and tools before first overt strike while preserving rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance constraints.",
+  "environment_type": "clubs, hotels, private galleries, and elite venues where polish is enforcement",
+  "narrative_function": "Narratively, this scene should foreground use stillness as active tactical phase. Keep action grounded in movement is filtered through hosts, reservations, and discreet staff choreography, because protecting leverage while avoiding visible loss of face.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: compressed stillness where everyone anticipates imminent rupture amplified by rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance.",
+    "baseline": "At baseline, micro-signals and positioning decide first advantage. The family context makes that volatile: protecting leverage while avoiding visible loss of face.",
     "escalation_triggers": [
-      "Trigger when read micro-signals to predict who initiates force fails.",
-      "Trigger when social expulsion can trigger financial and legal fallout without overt violence becomes explicit.",
-      "Trigger when continuity burden rises: track first-move responsibility and missed de-escalation points."
+      "Escalates when probe intent through clipped exchanges; once that slips, seating maps, invitation trails, and staff witness memory becomes disputed evidence.",
+      "Tension jumps if set fallback route before contact, then doubles when records around seating maps, invitation trails, and staff witness memory no longer agree.",
+      "Escalates through operational failure: use stillness as active tactical phase; then social rupture: compressed interval before overt force."
     ],
     "release_valves": [
-      "Release by granting bounded agency through use concierge pathways and reservation systems as leverage points.",
-      "Release by explicit role clarity tied to membership tiers, dress code enforcement, and discretionary access control."
+      "Relief comes from narrow task clarity: adjust stance, spacing, and tool access without open strike.",
+      "Partial release appears when someone secures one controllable lane: identify break points in crowd or terrain."
     ]
   },
   "sensory_channels": [
-    "muted acoustics that magnify whispers and social snubs",
-    "curated scent and lighting controlling perceived legitimacy",
-    "glass, marble, and textiles that expose every uncontrolled movement"
+    "muted carpet acoustics magnifying whispers",
+    "champagne glass clink and piano bleed marking social tempo",
+    "perfume gradients and climate control signaling curated access; in previolence hush, this cue tells characters when to adjust stance, spacing, and tool access without open strike."
   ],
   "action_affordances": [
-    "use concierge pathways and reservation systems as leverage points",
-    "convert etiquette rituals into timing delays or accelerants",
-    "Subtype force: Position bodies and tools before first overt strike."
+    "Adjust stance, spacing, and tool access without open strike while respecting that movement is filtered through hosts, reservations, and discreet staff choreography.",
+    "Identify break points in crowd or terrain with explicit reference to seating maps, invitation trails, and staff witness memory.",
+    "Set fallback route before contact before social expulsion cascades into legal and financial isolation becomes irreversible."
   ],
   "interaction_affordances": [
-    "signal dominance through who gets introduced, seated, or deferred to",
-    "deliver threats as polished suggestions that preserve plausible deniability",
-    "Subtype social logic: Read micro-signals to predict who initiates force."
+    "Probe intent through clipped exchanges through courtesy attacks, selective introductions, and velvet-rope exclusions.",
+    "Signal restraint while preparing breach in ways legible to curated density with high reputational surveillance.",
+    "Decide who has permission to initiate without losing control of membership tiers, patron lineage, and service deference codes."
   ],
   "continuity_risks": [
-    "track invitations, seating order, and service staff witness chains",
-    "Subtype ledger risk: track first-move responsibility and missed de-escalation points.",
-    "preserve micro-humiliations that drive later retaliation"
+    "Continuity must preserve first-move attribution and missed de-escalation points must persist.",
+    "Track seating maps, invitation trails, and staff witness memory so later chapters cannot hand-wave causality.",
+    "If protecting leverage while avoiding visible loss of face, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic previolence hush beats that ignore luxury status space constraints."
+    "Avoid generic previolence hush beats that ignore luxury status space mechanics.",
+    "Avoid treating luxury status space as backdrop; make movement is filtered through hosts, reservations, and discreet staff choreography materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-QUESTION-STATUS-ASYMMETRY-V1",
+      "record_id": "PPP-CONFESS-PRIVATE-LOCK-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for previolence_hush turn-shape support in luxury_status_space."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when protecting leverage while avoiding visible loss of face."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to luxury_status_space/previolence_hush distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled luxury_status_space constraints or incorrect previolence_hush sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses rank display, gatekeeping, and elegant exposure causality.",
+    "repair_guidance": "Rebuild the scene around movement is filtered through hosts, reservations, and discreet staff choreography, then re-author beats so first-move attribution and missed de-escalation points must persist is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject luxury_status_space constraints plus previolence_hush pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with luxury_status_space mechanics: movement is filtered through hosts, reservations, and discreet staff choreography + courtesy attacks, selective introductions, and velvet-rope exclusions."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved track first-move responsibility and missed de-escalation points and track invitations, seating order, and service staff witness chains."
+      "guidance": "Check generated chapters for continuity on seating maps, invitation trails, and staff witness memory and explicit handling of first-move attribution and missed de-escalation points must persist."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: use stillness as active tactical phase."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-LUXS-PREVIOLENCE-HUSH-V1; authored to enforce irreducible family logic (luxury_status_space) and subtype logic (previolence_hush) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-LUXS-PREVIOLENCE-HUSH-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "evening peak for ceremonies and deal-making",
-  "weather_bias": "weather alters arrivals, wardrobe vulnerability, and entry gating",
-  "crowding_profile": "curated density with high witness value per observer",
-  "class_or_institutional_signal": "membership tiers, dress code enforcement, and discretionary access control",
-  "threat_profile": "social expulsion can trigger financial and legal fallout without overt violence",
-  "dialogue_effect": "Dialogue prioritizes read micro-signals to predict who initiates force through the social rules of luxury status space.",
-  "pacing_effect": "Pacing follows compressed stillness where everyone anticipates imminent rupture and is modulated by luxury status space movement constraints."
+  "time_of_day_bias": "cocktail arrivals and late-evening deal windows",
+  "weather_bias": "rain/snow alter entry optics, wardrobe control, and valet timing",
+  "crowding_profile": "curated density with high reputational surveillance",
+  "class_or_institutional_signal": "membership tiers, patron lineage, and service deference codes",
+  "threat_profile": "social expulsion cascades into legal and financial isolation",
+  "dialogue_effect": "Dialogue is shaped by courtesy attacks, selective introductions, and velvet-rope exclusions and the subtype demand to probe intent through clipped exchanges.",
+  "pacing_effect": "Pacing oscillates between micro-signals and positioning decide first advantage and route constraints where movement is filtered through hosts, reservations, and discreet staff choreography."
 }

@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-FORCED-CONFESSION-V1",
-  "definition": "forced confession within industrial hazardous spaces models truth extracted by social/procedural/spatial pressure under machinery, procedural danger, compliance pressure, bodily risk, and misexecution costs.",
+  "definition": "The dramatic engine is truth extraction under social or procedural pressure. In this family, leverage comes from movement follows lockout zones, line-of-fire geometry, and machine cadence, and failure comes from choosing speed without triggering catastrophic misexecution.",
   "scene_family": "industrial_hazardous",
   "subtype": "forced_confession",
-  "environment_type": "active or recently active industrial sites with machine and compliance risk",
-  "narrative_function": "Use this record when scene intent requires control exits, witnesses, and leverage points to force disclosure while preserving machinery, procedural danger, compliance pressure, bodily risk, and misexecution costs constraints.",
+  "environment_type": "plants, yards, and machine floors where procedural safety governs survival",
+  "narrative_function": "Best used when you need make confession mechanics specific to place power, not generic intimidation; structure beats around movement follows lockout zones, line-of-fire geometry, and machine cadence and the fact that choosing speed without triggering catastrophic misexecution.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: escalating containment until withholding costs exceed admission amplified by machinery, procedural danger, compliance pressure, bodily risk, and misexecution costs.",
+    "baseline": "Baseline tension is concealment costs rise until admission becomes least costly option; the environment intensifies it because choosing speed without triggering catastrophic misexecution.",
     "escalation_triggers": [
-      "Trigger when balance coercion, credibility, and face-saving concessions fails.",
-      "Trigger when equipment momentum punishes delay and communication drift becomes explicit.",
-      "Trigger when continuity burden rises: track exact wording and conditions of the confession."
+      "Escalates through operational failure: weaponize bystander presence or absence; then social rupture: manage fallout for the confessor and extractor.",
+      "Escalation point: sequence prompts to collapse denial pathways. Next phase hits when the group realizes choosing speed without triggering catastrophic misexecution.",
+      "A spike occurs when exact wording, scope, and conditions of confession govern later disputes; a second spike follows when readback protocol, role badges, and shift hierarchy disputes fractures."
     ],
     "release_valves": [
-      "Release by granting bounded agency through sequence tasks by lockout/tagout realities instead of narrative convenience.",
-      "Release by explicit role clarity tied to badge access, certification tiers, and contractor-vs-staff hierarchy."
+      "The scene exhales when movement and authority realign around one executable objective.",
+      "Relief comes from narrow task clarity: control exits, witnesses, or paperwork to pin the subject."
     ]
   },
   "sensory_channels": [
-    "alarm tones and machine harmonics masking human voice",
-    "oil, ozone, and heated metal signaling operational state",
-    "vibration through grating floors indicating unseen active systems"
+    "alarm chirps and rotating beacons overriding conversation",
+    "ozone, coolant, and hot metal indicating active systems",
+    "grating vibration revealing hidden load cycles; in forced confession, this cue tells characters when to control exits, witnesses, or paperwork to pin the subject."
   ],
   "action_affordances": [
-    "sequence tasks by lockout/tagout realities instead of narrative convenience",
-    "secure kill-switch control before high-risk movement",
-    "Subtype force: Control exits, witnesses, and leverage points to force disclosure."
+    "Control exits, witnesses, or paperwork to pin the subject while respecting that movement follows lockout zones, line-of-fire geometry, and machine cadence.",
+    "Sequence prompts to collapse denial pathways with explicit reference to equipment state, permit authority, and incident chain.",
+    "Trade partial safety for complete admission before machine momentum punishes hesitation and misheard commands becomes irreversible."
   ],
   "interaction_affordances": [
-    "issue closed-loop commands requiring verbal readback",
-    "contest authority through certification and shift-role claims",
-    "Subtype social logic: Balance coercion, credibility, and face-saving concessions."
+    "Balance coercion against credibility through readback protocol, role badges, and shift hierarchy disputes.",
+    "Weaponize bystander presence or absence in ways legible to clustered crews rotating around active assets.",
+    "Manage fallout for the confessor and extractor without losing control of certification tiers, contractor status, and control-room authority."
   ],
   "continuity_risks": [
-    "track equipment state transitions and who authorized overrides",
-    "Subtype ledger risk: track exact wording and conditions of the confession.",
-    "preserve injury mechanism details for legal/procedural consequences"
+    "Continuity must preserve exact wording, scope, and conditions of confession govern later disputes.",
+    "Track equipment state, permit authority, and incident chain so later chapters cannot hand-wave causality.",
+    "If choosing speed without triggering catastrophic misexecution, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic forced confession beats that ignore industrial hazardous constraints."
+    "Avoid generic forced confession beats that ignore industrial hazardous mechanics.",
+    "Avoid treating industrial hazardous as backdrop; make movement follows lockout zones, line-of-fire geometry, and machine cadence materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
+      "record_id": "PPP-ALIGN-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for forced_confession turn-shape support in industrial_hazardous."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
+      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when choosing speed without triggering catastrophic misexecution."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to industrial_hazardous/forced_confession distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled industrial_hazardous constraints or incorrect forced_confession sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses machinery, compliance, and bodily risk causality.",
+    "repair_guidance": "Rebuild the scene around movement follows lockout zones, line-of-fire geometry, and machine cadence, then re-author beats so exact wording, scope, and conditions of confession govern later disputes is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject industrial_hazardous constraints plus forced_confession pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with industrial_hazardous mechanics: movement follows lockout zones, line-of-fire geometry, and machine cadence + readback protocol, role badges, and shift hierarchy disputes."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved track exact wording and conditions of the confession and track equipment state transitions and who authorized overrides."
+      "guidance": "Check generated chapters for continuity on equipment state, permit authority, and incident chain and explicit handling of exact wording, scope, and conditions of confession govern later disputes."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: make confession mechanics specific to place power, not generic intimidation."
     }
   ],
   "support_strength": "high",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-INDH-FORCED-CONFESSION-V1; authored to enforce irreducible family logic (industrial_hazardous) and subtype logic (forced_confession) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-INDH-FORCED-CONFESSION-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "shift-change overlap periods",
-  "weather_bias": "external weather affects runoff, visibility, and hazard controls",
-  "crowding_profile": "task-clustered crews moving on shift cadence",
-  "class_or_institutional_signal": "badge access, certification tiers, and contractor-vs-staff hierarchy",
-  "threat_profile": "equipment momentum punishes delay and communication drift",
-  "dialogue_effect": "Dialogue prioritizes balance coercion, credibility, and face-saving concessions through the social rules of industrial hazardous.",
-  "pacing_effect": "Pacing follows escalating containment until withholding costs exceed admission and is modulated by industrial hazardous movement constraints."
+  "time_of_day_bias": "shift change and maintenance handoff windows",
+  "weather_bias": "heat or rain modifies traction, runoff hazards, and shutdown plans",
+  "crowding_profile": "clustered crews rotating around active assets",
+  "class_or_institutional_signal": "certification tiers, contractor status, and control-room authority",
+  "threat_profile": "machine momentum punishes hesitation and misheard commands",
+  "dialogue_effect": "Dialogue is shaped by readback protocol, role badges, and shift hierarchy disputes and the subtype demand to balance coercion against credibility.",
+  "pacing_effect": "Pacing oscillates between concealment costs rise until admission becomes least costly option and route constraints where movement follows lockout zones, line-of-fire geometry, and machine cadence."
 }

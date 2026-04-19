@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
-  "definition": "surveillance handoff within luxury status space spaces models transfer under watch/concealment/observational pressure under rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance.",
+  "definition": "Use this lexicon profile when transfer under observation pressure must be staged with concrete space mechanics: movement is filtered through hosts, reservations, and discreet staff choreography; counterforce: protecting leverage while avoiding visible loss of face.",
   "scene_family": "luxury_status_space",
   "subtype": "surveillance_handoff",
-  "environment_type": "high-polish status venues where service choreography and rank display govern behavior",
-  "narrative_function": "Use this record when scene intent requires time transfer windows against patrol/sensor patterns while preserving rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance constraints.",
+  "environment_type": "clubs, hotels, private galleries, and elite venues where polish is enforcement",
+  "narrative_function": "Choose this record if the scene must deliver make transfer logistics inseparable from concealment strategy. Keep staging truthful to movement is filtered through hosts, reservations, and discreet staff choreography while acknowledging protecting leverage while avoiding visible loss of face.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: handoff must succeed while third parties monitor or infer intent amplified by rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance.",
+    "baseline": "Pressure starts with handoff must succeed while watchers infer intent from tiny anomalies, then sharpens as protecting leverage while avoiding visible loss of face.",
     "escalation_triggers": [
-      "Trigger when split explicit and implicit channels to confirm custody fails.",
-      "Trigger when social expulsion can trigger financial and legal fallout without overt violence becomes explicit.",
-      "Trigger when continuity burden rises: track chain-of-possession and observation footprints."
+      "A spike occurs when coordinate through layered communication channels; a second spike follows when courtesy attacks, selective introductions, and velvet-rope exclusions fractures.",
+      "Escalates when select transfer node with controllable sightlines; once that slips, seating maps, invitation trails, and staff witness memory becomes disputed evidence.",
+      "Tension jumps if transfer under observation pressure, then doubles when records around seating maps, invitation trails, and staff witness memory no longer agree."
     ],
     "release_valves": [
-      "Release by granting bounded agency through use concierge pathways and reservation systems as leverage points.",
-      "Release by explicit role clarity tied to membership tiers, dress code enforcement, and discretionary access control."
+      "Temporary relief arrives when roles are re-assigned through courtesy attacks, selective introductions, and velvet-rope exclusions.",
+      "The scene exhales when movement and authority realign around one executable objective."
     ]
   },
   "sensory_channels": [
-    "muted acoustics that magnify whispers and social snubs",
-    "curated scent and lighting controlling perceived legitimacy",
-    "glass, marble, and textiles that expose every uncontrolled movement"
+    "muted carpet acoustics magnifying whispers",
+    "champagne glass clink and piano bleed marking social tempo",
+    "perfume gradients and climate control signaling curated access; in surveillance handoff, this cue tells characters when to select transfer node with controllable sightlines."
   ],
   "action_affordances": [
-    "use concierge pathways and reservation systems as leverage points",
-    "convert etiquette rituals into timing delays or accelerants",
-    "Subtype force: Time transfer windows against patrol/sensor patterns."
+    "Select transfer node with controllable sightlines while respecting that movement is filtered through hosts, reservations, and discreet staff choreography.",
+    "Split decoy and true custody routes with explicit reference to seating maps, invitation trails, and staff witness memory.",
+    "Verify receipt without explicit admission before social expulsion cascades into legal and financial isolation becomes irreversible."
   ],
   "interaction_affordances": [
-    "signal dominance through who gets introduced, seated, or deferred to",
-    "deliver threats as polished suggestions that preserve plausible deniability",
-    "Subtype social logic: Split explicit and implicit channels to confirm custody."
+    "Coordinate through layered communication channels through courtesy attacks, selective introductions, and velvet-rope exclusions.",
+    "Calibrate trust under incomplete visibility in ways legible to curated density with high reputational surveillance.",
+    "Choose who can plausibly deny involvement without losing control of membership tiers, patron lineage, and service deference codes."
   ],
   "continuity_risks": [
-    "track invitations, seating order, and service staff witness chains",
-    "Subtype ledger risk: track chain-of-possession and observation footprints.",
-    "preserve micro-humiliations that drive later retaliation"
+    "Continuity must preserve chain of possession and watcher footprint must remain coherent.",
+    "Track seating maps, invitation trails, and staff witness memory so later chapters cannot hand-wave causality.",
+    "If protecting leverage while avoiding visible loss of face, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic surveillance handoff beats that ignore luxury status space constraints."
+    "Avoid generic surveillance handoff beats that ignore luxury status space mechanics.",
+    "Avoid treating luxury status space as backdrop; make movement is filtered through hosts, reservations, and discreet staff choreography materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REASSURE-CLOCK-PRESSURE-V1",
+      "record_id": "PPP-DISCLOSE-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for surveillance_handoff turn-shape support in luxury_status_space."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when protecting leverage while avoiding visible loss of face."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to luxury_status_space/surveillance_handoff distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled luxury_status_space constraints or incorrect surveillance_handoff sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses rank display, gatekeeping, and elegant exposure causality.",
+    "repair_guidance": "Rebuild the scene around movement is filtered through hosts, reservations, and discreet staff choreography, then re-author beats so chain of possession and watcher footprint must remain coherent is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject luxury_status_space constraints plus surveillance_handoff pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with luxury_status_space mechanics: movement is filtered through hosts, reservations, and discreet staff choreography + courtesy attacks, selective introductions, and velvet-rope exclusions."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved track chain-of-possession and observation footprints and track invitations, seating order, and service staff witness chains."
+      "guidance": "Check generated chapters for continuity on seating maps, invitation trails, and staff witness memory and explicit handling of chain of possession and watcher footprint must remain coherent."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: make transfer logistics inseparable from concealment strategy."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-LUXS-SURVEILLANCE-HANDOFF-V1; authored to enforce irreducible family logic (luxury_status_space) and subtype logic (surveillance_handoff) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-LUXS-SURVEILLANCE-HANDOFF-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "evening peak for ceremonies and deal-making",
-  "weather_bias": "weather alters arrivals, wardrobe vulnerability, and entry gating",
-  "crowding_profile": "curated density with high witness value per observer",
-  "class_or_institutional_signal": "membership tiers, dress code enforcement, and discretionary access control",
-  "threat_profile": "social expulsion can trigger financial and legal fallout without overt violence",
-  "dialogue_effect": "Dialogue prioritizes split explicit and implicit channels to confirm custody through the social rules of luxury status space.",
-  "pacing_effect": "Pacing follows handoff must succeed while third parties monitor or infer intent and is modulated by luxury status space movement constraints."
+  "time_of_day_bias": "cocktail arrivals and late-evening deal windows",
+  "weather_bias": "rain/snow alter entry optics, wardrobe control, and valet timing",
+  "crowding_profile": "curated density with high reputational surveillance",
+  "class_or_institutional_signal": "membership tiers, patron lineage, and service deference codes",
+  "threat_profile": "social expulsion cascades into legal and financial isolation",
+  "dialogue_effect": "Dialogue is shaped by courtesy attacks, selective introductions, and velvet-rope exclusions and the subtype demand to coordinate through layered communication channels.",
+  "pacing_effect": "Pacing oscillates between handoff must succeed while watchers infer intent from tiny anomalies and route constraints where movement is filtered through hosts, reservations, and discreet staff choreography."
 }

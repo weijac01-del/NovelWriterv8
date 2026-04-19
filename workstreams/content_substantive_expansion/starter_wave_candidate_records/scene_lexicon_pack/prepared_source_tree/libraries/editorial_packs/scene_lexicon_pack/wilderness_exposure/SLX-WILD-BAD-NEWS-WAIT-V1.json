@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-BAD-NEWS-WAIT-V1",
-  "definition": "bad news wait within wilderness exposure spaces models anticipation before a verdict or revelation lands under weather force, terrain constraint, isolation, bodily limits, and navigation risk.",
+  "definition": "This record treats holding pattern before verdict, diagnosis, or confirmation lands as an environmental problem, not a mood note: movement is shaped by terrain grade, shelter access, and daylight margin, yet solving interpersonal conflict while survival tasks remain non-negotiable.",
   "scene_family": "wilderness_exposure",
   "subtype": "bad_news_wait",
-  "environment_type": "open natural terrain where environment actively shapes survivability",
-  "narrative_function": "Use this record when scene intent requires prepare contingency plans while lacking final confirmation while preserving weather force, terrain constraint, isolation, bodily limits, and navigation risk constraints.",
+  "environment_type": "open terrain, ridgelines, forests, and waterways where weather is an actor",
+  "narrative_function": "Apply when the chapter requires show anticipation reshaping behavior before facts arrive; every turn should respect that movement is shaped by terrain grade, shelter access, and daylight margin and that solving interpersonal conflict while survival tasks remain non-negotiable.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: time dilation and anticipatory dread before confirmation amplified by weather force, terrain constraint, isolation, bodily limits, and navigation risk.",
+    "baseline": "The emotional floor is silence stretches and minor cues become disproportionate signals, but stress climbs fast once solving interpersonal conflict while survival tasks remain non-negotiable.",
     "escalation_triggers": [
-      "Trigger when manage speculation, denial, and pre-emptive blame fails.",
-      "Trigger when environment escalation can outpace interpersonal conflict timelines becomes explicit.",
-      "Trigger when continuity burden rises: track promises made before the verdict arrives."
+      "Escalation point: negotiate who receives news first. Next phase hits when the group realizes solving interpersonal conflict while survival tasks remain non-negotiable.",
+      "A spike occurs when prepare contingencies without triggering panic; a second spike follows when leadership tested by navigation competence and stamina fractures.",
+      "Escalates when pre-news promises and assumptions must be reconciled after the reveal; once that slips, supply burn, route marks, and weather-front timing becomes disputed evidence."
     ],
     "release_valves": [
-      "Release by granting bounded agency through prioritize shelter, water, and route marking before secondary goals.",
-      "Release by explicit role clarity tied to outdoor skill hierarchy, gear ownership, and guide dependence."
+      "Partial release appears when someone secures one controllable lane: monitor gatekeepers for pre-announcement tells.",
+      "Pressure drops only after a concrete verification step, usually tied to supply burn, route marks, and weather-front timing."
     ]
   },
   "sensory_channels": [
-    "wind shifts carrying temperature and storm warning cues",
-    "terrain feedback through footing, breath, and muscle fatigue",
-    "water, insect, and wildlife sound signatures indicating nearby risk"
+    "wind shear and temperature drops signaling storm movement",
+    "footing feedback through mud, scree, or ice",
+    "wildlife alarms and water noise indicating nearby hazards; in bad news wait, this cue tells characters when to prepare contingencies without triggering panic."
   ],
   "action_affordances": [
-    "prioritize shelter, water, and route marking before secondary goals",
-    "use terrain features for concealment, signaling, or controlled retreat",
-    "Subtype force: Prepare contingency plans while lacking final confirmation."
+    "Prepare contingencies without triggering panic while respecting that movement is shaped by terrain grade, shelter access, and daylight margin.",
+    "Monitor gatekeepers for pre-announcement tells with explicit reference to supply burn, route marks, and weather-front timing.",
+    "Occupy hands with rituals to keep panic functional before environmental escalation outruns social negotiation becomes irreversible."
   ],
   "interaction_affordances": [
-    "calibrate trust through shared labor under exposure",
-    "resolve authority through navigation competence and endurance",
-    "Subtype social logic: Manage speculation, denial, and pre-emptive blame."
+    "Trade rumors while policing hope through leadership tested by navigation competence and stamina.",
+    "Negotiate who receives news first in ways legible to tiny isolated groups with long no-witness intervals.",
+    "Use denial as temporary social glue without losing control of gear ownership, local guide status, and fieldcraft hierarchy."
   ],
   "continuity_risks": [
-    "track supplies, injury load, and changing weather fronts across scenes",
-    "Subtype ledger risk: track promises made before the verdict arrives.",
-    "preserve route logic and daylight constraints in all later movement"
+    "Continuity must preserve pre-news promises and assumptions must be reconciled after the reveal.",
+    "Track supply burn, route marks, and weather-front timing so later chapters cannot hand-wave causality.",
+    "If solving interpersonal conflict while survival tasks remain non-negotiable, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic bad news wait beats that ignore wilderness exposure constraints."
+    "Avoid generic bad news wait beats that ignore wilderness exposure mechanics.",
+    "Avoid treating wilderness exposure as backdrop; make movement is shaped by terrain grade, shelter access, and daylight margin materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-DISCLOSE-HIDDEN-RESISTANCE-V1",
+      "record_id": "PPP-INSTRUCT-CHECKBACK-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for bad_news_wait turn-shape support in wilderness_exposure."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when solving interpersonal conflict while survival tasks remain non-negotiable."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to wilderness_exposure/bad_news_wait distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled wilderness_exposure constraints or incorrect bad_news_wait sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses isolation, terrain risk, and bodily limits causality.",
+    "repair_guidance": "Rebuild the scene around movement is shaped by terrain grade, shelter access, and daylight margin, then re-author beats so pre-news promises and assumptions must be reconciled after the reveal is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject wilderness_exposure constraints plus bad_news_wait pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with wilderness_exposure mechanics: movement is shaped by terrain grade, shelter access, and daylight margin + leadership tested by navigation competence and stamina."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved track promises made before the verdict arrives and track supplies, injury load, and changing weather fronts across scenes."
+      "guidance": "Check generated chapters for continuity on supply burn, route marks, and weather-front timing and explicit handling of pre-news promises and assumptions must be reconciled after the reveal."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: show anticipation reshaping behavior before facts arrive."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-WILD-BAD-NEWS-WAIT-V1; authored to enforce irreducible family logic (wilderness_exposure) and subtype logic (bad_news_wait) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-WILD-BAD-NEWS-WAIT-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "dawn/dusk exposure transitions with limited margin",
-  "weather_bias": "weather is a primary antagonist, not backdrop",
-  "crowding_profile": "small isolated groups with long stretches of no witnesses",
-  "class_or_institutional_signal": "outdoor skill hierarchy, gear ownership, and guide dependence",
-  "threat_profile": "environment escalation can outpace interpersonal conflict timelines",
-  "dialogue_effect": "Dialogue prioritizes manage speculation, denial, and pre-emptive blame through the social rules of wilderness exposure.",
-  "pacing_effect": "Pacing follows time dilation and anticipatory dread before confirmation and is modulated by wilderness exposure movement constraints."
+  "time_of_day_bias": "dawn/dusk transitions and weather-driven stop points",
+  "weather_bias": "weather is primary pressure vector, not backdrop",
+  "crowding_profile": "tiny isolated groups with long no-witness intervals",
+  "class_or_institutional_signal": "gear ownership, local guide status, and fieldcraft hierarchy",
+  "threat_profile": "environmental escalation outruns social negotiation",
+  "dialogue_effect": "Dialogue is shaped by leadership tested by navigation competence and stamina and the subtype demand to trade rumors while policing hope.",
+  "pacing_effect": "Pacing oscillates between silence stretches and minor cues become disproportionate signals and route constraints where movement is shaped by terrain grade, shelter access, and daylight margin."
 }

@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-STATUS-NEGOTIATION-V1",
-  "definition": "status negotiation within industrial hazardous spaces models rank, deference, and entitlement contested in situ under machinery, procedural danger, compliance pressure, bodily risk, and misexecution costs.",
+  "definition": "contesting rank and entitlement in real time is modeled here through machinery, compliance, and bodily risk; outcomes depend on whether characters exploit that advantage before choosing speed without triggering catastrophic misexecution.",
   "scene_family": "industrial_hazardous",
   "subtype": "status_negotiation",
-  "environment_type": "active or recently active industrial sites with machine and compliance risk",
-  "narrative_function": "Use this record when scene intent requires reorder seating, access, and speaking turns to renegotiate rank while preserving machinery, procedural danger, compliance pressure, bodily risk, and misexecution costs constraints.",
+  "environment_type": "plants, yards, and machine floors where procedural safety governs survival",
+  "narrative_function": "This is for sequences where translate status posture into concrete access outcomes. Momentum should emerge from movement follows lockout zones, line-of-fire geometry, and machine cadence; pressure spikes because choosing speed without triggering catastrophic misexecution.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: prestige contest with material consequences amplified by machinery, procedural danger, compliance pressure, bodily risk, and misexecution costs.",
+    "baseline": "Begin from symbolic slights can trigger material retaliation; amplify through the local rule that choosing speed without triggering catastrophic misexecution.",
     "escalation_triggers": [
-      "Trigger when test boundaries through controlled slights and concessions fails.",
-      "Trigger when equipment momentum punishes delay and communication drift becomes explicit.",
-      "Trigger when continuity burden rises: track status shifts and retaliation seeds."
+      "Tension jumps if coerce recognition without losing legitimacy, then doubles when records around equipment state, permit authority, and incident chain no longer agree.",
+      "Escalates through operational failure: test boundaries with controlled concessions; then social rupture: lock gains through procedural or social acknowledgment.",
+      "Escalation point: translate status posture into concrete access outcomes. Next phase hits when the group realizes choosing speed without triggering catastrophic misexecution."
     ],
     "release_valves": [
-      "Release by granting bounded agency through sequence tasks by lockout/tagout realities instead of narrative convenience.",
-      "Release by explicit role clarity tied to badge access, certification tiers, and contractor-vs-staff hierarchy."
+      "Pressure drops only after a concrete verification step, usually tied to equipment state, permit authority, and incident chain.",
+      "Temporary relief arrives when roles are re-assigned through readback protocol, role badges, and shift hierarchy disputes."
     ]
   },
   "sensory_channels": [
-    "alarm tones and machine harmonics masking human voice",
-    "oil, ozone, and heated metal signaling operational state",
-    "vibration through grating floors indicating unseen active systems"
+    "alarm chirps and rotating beacons overriding conversation",
+    "ozone, coolant, and hot metal indicating active systems",
+    "grating vibration revealing hidden load cycles; in status negotiation, this cue tells characters when to reorder speaking turns, seating, or task ownership."
   ],
   "action_affordances": [
-    "sequence tasks by lockout/tagout realities instead of narrative convenience",
-    "secure kill-switch control before high-risk movement",
-    "Subtype force: Reorder seating, access, and speaking turns to renegotiate rank."
+    "Reorder speaking turns, seating, or task ownership while respecting that movement follows lockout zones, line-of-fire geometry, and machine cadence.",
+    "Test boundaries with controlled concessions with explicit reference to equipment state, permit authority, and incident chain.",
+    "Lock gains through procedural or social acknowledgment before machine momentum punishes hesitation and misheard commands becomes irreversible."
   ],
   "interaction_affordances": [
-    "issue closed-loop commands requiring verbal readback",
-    "contest authority through certification and shift-role claims",
-    "Subtype social logic: Test boundaries through controlled slights and concessions."
+    "Trade deference for access through readback protocol, role badges, and shift hierarchy disputes.",
+    "Escalate from implication to explicit claim in ways legible to clustered crews rotating around active assets.",
+    "Coerce recognition without losing legitimacy without losing control of certification tiers, contractor status, and control-room authority."
   ],
   "continuity_risks": [
-    "track equipment state transitions and who authorized overrides",
-    "Subtype ledger risk: track status shifts and retaliation seeds.",
-    "preserve injury mechanism details for legal/procedural consequences"
+    "Continuity must preserve status moves must carry forward into later alliances and sanctions.",
+    "Track equipment state, permit authority, and incident chain so later chapters cannot hand-wave causality.",
+    "If choosing speed without triggering catastrophic misexecution, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic status negotiation beats that ignore industrial hazardous constraints."
+    "Avoid generic status negotiation beats that ignore industrial hazardous mechanics.",
+    "Avoid treating industrial hazardous as backdrop; make movement follows lockout zones, line-of-fire geometry, and machine cadence materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-INSTRUCT-PRIVATE-LOCK-V1",
+      "record_id": "PPP-HOSTILE-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for status_negotiation turn-shape support in industrial_hazardous."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-STRUCT-HIGH2-CASCADE-V1",
+      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when choosing speed without triggering catastrophic misexecution."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to industrial_hazardous/status_negotiation distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled industrial_hazardous constraints or incorrect status_negotiation sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses machinery, compliance, and bodily risk causality.",
+    "repair_guidance": "Rebuild the scene around movement follows lockout zones, line-of-fire geometry, and machine cadence, then re-author beats so status moves must carry forward into later alliances and sanctions is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject industrial_hazardous constraints plus status_negotiation pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with industrial_hazardous mechanics: movement follows lockout zones, line-of-fire geometry, and machine cadence + readback protocol, role badges, and shift hierarchy disputes."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved track status shifts and retaliation seeds and track equipment state transitions and who authorized overrides."
+      "guidance": "Check generated chapters for continuity on equipment state, permit authority, and incident chain and explicit handling of status moves must carry forward into later alliances and sanctions."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: translate status posture into concrete access outcomes."
     }
   ],
   "support_strength": "high",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-INDH-STATUS-NEGOTIATION-V1; authored to enforce irreducible family logic (industrial_hazardous) and subtype logic (status_negotiation) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-INDH-STATUS-NEGOTIATION-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "shift-change overlap periods",
-  "weather_bias": "external weather affects runoff, visibility, and hazard controls",
-  "crowding_profile": "task-clustered crews moving on shift cadence",
-  "class_or_institutional_signal": "badge access, certification tiers, and contractor-vs-staff hierarchy",
-  "threat_profile": "equipment momentum punishes delay and communication drift",
-  "dialogue_effect": "Dialogue prioritizes test boundaries through controlled slights and concessions through the social rules of industrial hazardous.",
-  "pacing_effect": "Pacing follows prestige contest with material consequences and is modulated by industrial hazardous movement constraints."
+  "time_of_day_bias": "shift change and maintenance handoff windows",
+  "weather_bias": "heat or rain modifies traction, runoff hazards, and shutdown plans",
+  "crowding_profile": "clustered crews rotating around active assets",
+  "class_or_institutional_signal": "certification tiers, contractor status, and control-room authority",
+  "threat_profile": "machine momentum punishes hesitation and misheard commands",
+  "dialogue_effect": "Dialogue is shaped by readback protocol, role badges, and shift hierarchy disputes and the subtype demand to trade deference for access.",
+  "pacing_effect": "Pacing oscillates between symbolic slights can trigger material retaliation and route constraints where movement follows lockout zones, line-of-fire geometry, and machine cadence."
 }

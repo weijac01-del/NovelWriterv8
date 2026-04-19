@@ -2,101 +2,101 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-PREVIOLENCE-HUSH-V1",
-  "definition": "previolence hush within ceremonial formal spaces models constrained moment before open force under decorum, ritualized status, symbolic staging, spectacle pressure, and protocol enforcement.",
+  "definition": "In ritual protocol and symbolic legitimacy, this entry captures compressed interval before overt force. The scene works when movement lanes are pre-scripted by processional order and guard spacing while breaking protocol to solve urgency without detonating legitimacy.",
   "scene_family": "ceremonial_formal",
   "subtype": "previolence_hush",
-  "environment_type": "ritualized civic or sacred venues with codified protocol",
-  "narrative_function": "Use this record when scene intent requires position bodies and tools before first overt strike while preserving decorum, ritualized status, symbolic staging, spectacle pressure, and protocol enforcement constraints.",
+  "environment_type": "state halls, sanctuaries, and ceremonial courts governed by protocol choreography",
+  "narrative_function": "Narratively, this scene should foreground use stillness as active tactical phase. Keep action grounded in movement lanes are pre-scripted by processional order and guard spacing, because breaking protocol to solve urgency without detonating legitimacy.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline pressure: compressed stillness where everyone anticipates imminent rupture amplified by decorum, ritualized status, symbolic staging, spectacle pressure, and protocol enforcement.",
+    "baseline": "At baseline, micro-signals and positioning decide first advantage. The family context makes that volatile: breaking protocol to solve urgency without detonating legitimacy.",
     "escalation_triggers": [
-      "Trigger when read micro-signals to predict who initiates force fails.",
-      "Trigger when symbolic misstep can trigger social or legal collapse before physical danger appears becomes explicit.",
-      "Trigger when continuity burden rises: track first-move responsibility and missed de-escalation points."
+      "Escalates when probe intent through clipped exchanges; once that slips, witness order, vow language, and object custody becomes disputed evidence.",
+      "Tension jumps if set fallback route before contact, then doubles when records around witness order, vow language, and object custody no longer agree.",
+      "Escalates through operational failure: use stillness as active tactical phase; then social rupture: compressed interval before overt force."
     ],
     "release_valves": [
-      "Release by granting bounded agency through re-sequence processional order to prioritize survivability without collapsing legitimacy.",
-      "Release by explicit role clarity tied to precedence ladders, vestment markers, and sanctioned speaking rights."
+      "Relief comes from narrow task clarity: adjust stance, spacing, and tool access without open strike.",
+      "Partial release appears when someone secures one controllable lane: identify break points in crowd or terrain."
     ]
   },
   "sensory_channels": [
-    "ceremonial fabrics rustling under movement bans",
-    "amplified footfall on polished stone during formal procession",
-    "incense, wax, and metal polish marking sacred maintenance"
+    "bronze bells and fabric drag telegraphing rank movement",
+    "incense, wax, and polished wood signaling ritual maintenance",
+    "applause pauses and oath silence creating timed pressure pockets; in previolence hush, this cue tells characters when to adjust stance, spacing, and tool access without open strike."
   ],
   "action_affordances": [
-    "re-sequence processional order to prioritize survivability without collapsing legitimacy",
-    "use ceremonial objects as lawful tokens that authorize movement or speech",
-    "Subtype force: Position bodies and tools before first overt strike."
+    "Adjust stance, spacing, and tool access without open strike while respecting that movement lanes are pre-scripted by processional order and guard spacing.",
+    "Identify break points in crowd or terrain with explicit reference to witness order, vow language, and object custody.",
+    "Set fallback route before contact before symbolic error can trigger legal retaliation before physical force becomes irreversible."
   ],
   "interaction_affordances": [
-    "invoke rank formulae to force admission while preserving face",
-    "stage deference gestures that conceal coercive bargaining",
-    "Subtype social logic: Read micro-signals to predict who initiates force."
+    "Probe intent through clipped exchanges through deference formulas, title address, and sanctioned interruptions.",
+    "Signal restraint while preparing breach in ways legible to tiered audience with high-status witnesses and archival recorders.",
+    "Decide who has permission to initiate without losing control of rank insignia, lineage seating, and speaking permissions."
   ],
   "continuity_risks": [
-    "track which vows, witness positions, and symbolic objects were present at each decision",
-    "Subtype ledger risk: track first-move responsibility and missed de-escalation points.",
-    "preserve exact order of protocol breaches because sanctions escalate by sequence"
+    "Continuity must preserve first-move attribution and missed de-escalation points must persist.",
+    "Track witness order, vow language, and object custody so later chapters cannot hand-wave causality.",
+    "If breaking protocol to solve urgency without detonating legitimacy, subsequent scenes must acknowledge timing and cost."
   ],
   "cliche_or_taboo_signals": [
-    "Reject noun-swap template reuse across families for this subtype.",
-    "Reject generic previolence hush beats that ignore ceremonial formal constraints."
+    "Avoid generic previolence hush beats that ignore ceremonial formal mechanics.",
+    "Avoid treating ceremonial formal as backdrop; make movement lanes are pre-scripted by processional order and guard spacing materially visible."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-CONFESS-PRIVATE-LOCK-V1",
+      "record_id": "PPP-DISCLOSE-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+      "rationale": "Selected for previolence_hush turn-shape support in ceremonial_formal."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+      "rationale": "Selected for likely failure recovery when breaking protocol to solve urgency without detonating legitimacy."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this record fails, run scene repair keyed to ceremonial_formal/previolence_hush distinctness checks before regeneration.",
-    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
-    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled ceremonial_formal constraints or incorrect previolence_hush sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ritual protocol and symbolic legitimacy causality.",
+    "repair_guidance": "Rebuild the scene around movement lanes are pre-scripted by processional order and guard spacing, then re-author beats so first-move attribution and missed de-escalation points must persist is observable in action and aftermath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Inject ceremonial_formal constraints plus previolence_hush pressure vector into scene planner prompts."
+      "guidance": "Prime prompts with ceremonial_formal mechanics: movement lanes are pre-scripted by processional order and guard spacing + deference formulas, title address, and sanctioned interruptions."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Validate that output preserved track first-move responsibility and missed de-escalation points and track which vows, witness positions, and symbolic objects were present at each decision."
+      "guidance": "Check generated chapters for continuity on witness order, vow language, and object custody and explicit handling of first-move attribution and missed de-escalation points must persist."
     },
     {
-      "use_case": "editorial_review_flags",
-      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: use stillness as active tactical phase."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_preparation_pass",
+    "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Staging rewrite for SLX-CERM-PREVIOLENCE-HUSH-V1; authored to enforce irreducible family logic (ceremonial_formal) and subtype logic (previolence_hush) with anti-template controls."
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-CERM-PREVIOLENCE-HUSH-V1; authored from pair-specific causality rather than template slots."
   },
   "genre_overlays": [
     "literary_realism",
-    "crime",
-    "thriller"
+    "thriller",
+    "mystery"
   ],
-  "time_of_day_bias": "late afternoon toward formal convening hours",
-  "weather_bias": "weather muted by interior ritual architecture",
-  "crowding_profile": "dense ritual audience with focal sight-lines",
-  "class_or_institutional_signal": "precedence ladders, vestment markers, and sanctioned speaking rights",
-  "threat_profile": "symbolic misstep can trigger social or legal collapse before physical danger appears",
-  "dialogue_effect": "Dialogue prioritizes read micro-signals to predict who initiates force through the social rules of ceremonial formal.",
-  "pacing_effect": "Pacing follows compressed stillness where everyone anticipates imminent rupture and is modulated by ceremonial formal movement constraints."
+  "time_of_day_bias": "assembly windows and vow ceremonies near dusk",
+  "weather_bias": "weather buffered indoors but arrival rituals still expose delays",
+  "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
+  "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
+  "threat_profile": "symbolic error can trigger legal retaliation before physical force",
+  "dialogue_effect": "Dialogue is shaped by deference formulas, title address, and sanctioned interruptions and the subtype demand to probe intent through clipped exchanges.",
+  "pacing_effect": "Pacing oscillates between micro-signals and positioning decide first advantage and route constraints where movement lanes are pre-scripted by processional order and guard spacing."
 }
