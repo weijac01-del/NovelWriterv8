@@ -3,7 +3,7 @@ schema_version: '2.0'
 ledger_type: ai_usage_coverage
 layer_model: layer_a_repo_native_with_layer_b_overlay
 last_updated: '2026-04-19T00:00:00Z'
-last_updated_by: codex-pr19-fix-pass
+last_updated_by: pr19-reconciliation-pass
 operation_families:
 - operation_family_code: 1
   operation_family_name: Planning Acceleration
@@ -1246,3 +1246,13 @@ audit_history:
   audit_by: canon-reset-second-pass
   audit_scope: full
   changes_summary: Initial ledger structure under revised two-layer model. Seven operation families populated with eligibility entries referencing Layer A repo-native sub-buckets from the Source Material Inventory Ledger. Overlay coverage summaries added per craft-category overlay tag (Layer B). Bucket B entries are expressed per fiction_bundle file rather than by family placeholder. Overlay coverage is computed from currently populated eligibility entries. Gap flags remain empty until raised by a later evidence-based audit.
+- audit_id: audit-2026-04-19-pr19-reconciliation-pass
+  audit_timestamp: '2026-04-19T00:00:00Z'
+  audit_by: pr19-reconciliation-pass
+  audit_scope: metadata_only
+  changes_summary: Reconciliation pass updating audit metadata attribution. The coverage ledger content (operation family
+    eligibility entries, overlay coverage summaries, readiness values) was populated by codex-pr19-fix-pass and is not
+    substantively affected by the Bucket B entry_count fix in the inventory ledger, because coverage eligibility is tracked
+    per sub-bucket, not per semantic entry within a sub-bucket. No eligibility entries, readiness values, or overlay coverage
+    summary counts were changed in this pass. Only last_updated_by and this audit_history entry were updated to correctly
+    attribute the current ledger state.

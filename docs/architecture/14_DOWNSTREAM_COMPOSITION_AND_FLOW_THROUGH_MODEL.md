@@ -1,4 +1,4 @@
-# Downstream Composition and Flow-Through Model
+# Downstream Composition and Flow Through Model
 
 **Project:** NovelWriter
 **Status:** Active canonical reference
