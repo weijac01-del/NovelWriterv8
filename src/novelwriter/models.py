@@ -2398,7 +2398,7 @@ class ChapterPacket(BaseModel):
     manuscript_html: str = ""
     manuscript_revision_ids: list[str] = Field(default_factory=list)
     chapter_draft_versions: list[dict[str, Any]] = Field(default_factory=list)
-    active_chapter_draft_version_id: StableId | None = None
+    active_chapter_draft_version_id: str | None = None
     chapter_freshness_state: Literal["fresh", "impacted", "stale", "conflicting"] = "fresh"
     chapter_brief: ChapterBriefDocument | None = None
     chapter_draft: ChapterDraftDocument | None = None

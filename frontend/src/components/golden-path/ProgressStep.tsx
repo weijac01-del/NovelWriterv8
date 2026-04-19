@@ -24,12 +24,12 @@ const PIPELINE_STAGES = [
   { key: 'spec_generation', label: 'Novel Blueprint', description: 'Building the governed story foundation for the project' },
   { key: 'spec_validation', label: 'Blueprint Readiness Check', description: 'Checking that the Blueprint is ready before drafting begins' },
   { key: 'spec_lock', label: 'Blueprint Lock', description: 'Confirming the Blueprint so planning and drafting can continue' },
-  { key: 'planning', label: 'Planning Studio', description: 'Preparing chapter packets and supporting planning materials' },
-  { key: 'drafting', label: 'Manuscript Draft', description: 'Writing the guided chapter draft set' },
-  { key: 'continuity_update', label: 'Continuity Check', description: 'Updating the continuity record for story consistency' },
-  { key: 'qa_evaluation', label: 'Editorial Assessment', description: 'Reviewing the draft for editorial issues and readiness' },
-  { key: 'revision', label: 'Revision Plan', description: 'Preparing next-step revision guidance when needed' },
-  { key: 'export', label: 'Export Package', description: 'Preparing the project package for handoff or download' },
+  { key: 'planning', label: 'Planning Checkpoint', description: 'Verifying that planning documents are available' },
+  { key: 'drafting', label: 'Draft Checkpoint', description: 'Checking for available chapter drafts' },
+  { key: 'continuity_update', label: 'Continuity Checkpoint', description: 'Verifying continuity record state' },
+  { key: 'qa_evaluation', label: 'Editorial Checkpoint', description: 'Verifying editorial assessment availability' },
+  { key: 'revision', label: 'Revision Checkpoint', description: 'Checking for revision plan availability' },
+  { key: 'export', label: 'Export Checkpoint', description: 'Verifying export readiness status' },
 ] as const;
 
 type StageStatus = 'completed' | 'running' | 'upcoming' | 'failed';
@@ -229,7 +229,7 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
               ? 'The guided pass finished. Use this status summary to route into Blueprint, Planning Studio, and Writing Studio.'
               : isFailed
                 ? 'The guided pass stopped early. Review completed work below, then continue in Blueprint, Planning Studio, or Writing Studio.'
-                : 'NovelWriter is evaluating guided checkpoints for this project. This page updates automatically.'}
+                : 'NovelWriter is checking guided setup checkpoints. Continue active work in Blueprint, Planning Studio, and Writing Studio.'}
           </p>
           <ModeAwareGuidance />
         </div>
@@ -283,9 +283,9 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
       {planningSummary && (
         <div className="gp-progress-planning card">
           <div className="card-header">
-            <h3 className="card-title">Planning Output Ready</h3>
+            <h3 className="card-title">Planning Scaffold Available</h3>
             <p className="card-subtitle">
-              Planning support is ready. Continue actual planning edits in Planning Studio.{' '}
+              Planning support is available. Continue actual planning edits in Planning Studio.{' '}
               {planningSummary.chapter_count} chapter{planningSummary.chapter_count === 1 ? '' : 's'} planned ·{' '}
               {planningSummary.total_planned_words != null ? planningSummary.total_planned_words.toLocaleString() : '—'} words targeted
             </p>
