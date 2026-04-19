@@ -1,32 +1,32 @@
 {
-  "abstract_shape": "Apparent alignment is staged for tactical betrayal. An interaction is forced into acceleration; the clock strips away rhetorical safety and exposes priorities. This instance centers on truce dinner where one guest already queued a property injunction.",
+  "abstract_shape": "Participants perform agreement while staging a future break that depends on this temporary alignment; the key move is deadline compression that punishes delay; this record is situated in truce dinner where one guest already queued a property injunction.",
   "allowed_variations": [
-    "For mask management, the clock can be legal, medical, logistical, relational, or security-based.",
-    "Under trust ritual, you may intercut with physical action as long as response cost is still measured in time loss.",
-    "Within mask management, a missed deadline is acceptable only if the consequence lands immediately in-scene."
+    "Adapt setting, but keep the clock pressure trigger as the decisive pressure driver.",
+    "You may alter pacing if the clock pressure branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the clock pressure outcome still commits at least one party to a new constraint."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "False Alignment Before Rupture record for truce dinner where one guest already queued a property injunction, using the clock pressure pressure architecture.",
+  "definition": "False Alignment Before Rupture record centered on truce dinner where one guest already queued a property injunction; engine: the key move is deadline compression that punishes delay.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
     {
-      "guidance": "Use this when a scene needs conflict mechanics tied to explicit consequences.",
+      "guidance": "Use when scenes require deceptive consensus before betrayal.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether turn moves alter leverage or simply restate positions.",
+      "guidance": "Diagnose whether the alignment phase actually buys leverage.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Apply when dialogue has heat but no measurable state change.",
+      "guidance": "Repair scenes where betrayal appears without preparatory masking.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "Stock argument ping-pong where each turn restates the same claim without changing leverage.",
-    "Instant full resolution that erases the operative debt created by the exchange."
+    "Do not begin with overt hostility; apparent alignment must be believable.",
+    "Do not rupture without demonstrating what the mask enabled."
   ],
   "linked_constructs": [
     {
@@ -43,24 +43,24 @@
     }
   ],
   "negative_indicators": [
-    "mask management failure: urgency is declared but no timestamp or trigger exists.",
-    "trust ritual failure: extra dialogue carries no additional penalty, so pace is cosmetic.",
-    "continuity failure: ending ignores whether deadline was met, missed, or renegotiated."
+    "The clock pressure mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the clock pressure pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the clock pressure event."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "scripted smiles held too long",
+    "synchronized nods with delayed timing",
+    "micro-pauses before assent"
   ],
   "originality_rules": [
-    "Keep this at interaction-logic level; never encode reusable dialogue wording.",
-    "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
+    "The pattern is about strategic masking, not ordinary delayed disagreement.",
+    "Differentiate by what resource the false alignment secures before rupture."
   ],
   "pattern_family": "false_alignment_before_rupture",
-  "pressure_vector": "Apparent alignment is staged for tactical betrayal. Every response consumes scarce time, so silence, clarification, and delay each carry distinct penalties. In this record, the trigger condition is truce dinner where one guest already queued a property injunction.",
+  "pressure_vector": "the key move is deadline compression that punishes delay acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in truce dinner where one guest already queued a property injunction.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-ALIGN-CLOCK-PRESSURE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-ALIGN-CLOCK-PRESSURE-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-ALIGN-CLOCK-PRESSURE-V1",
-  "relational_dynamic": "false alignment before rupture interaction in which an interaction is forced into acceleration; the clock strips away rhetorical safety and exposes priorities.",
+  "relational_dynamic": "false alignment before rupture dynamic where the key move is deadline compression that punishes delay.",
   "repair_implication": {
-    "downstream_use": "Apply when revising false alignment before rupture beats that feel loud but mechanically static.",
-    "failure_if_ignored": "false alignment before rupture scenes lose causal pressure and read as generic disagreement.",
-    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
+    "downstream_use": "Use this pattern family when revising false alignment before rupture scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "false alignment before rupture scenes lose governing mechanics and become stylistic conflict only.",
+    "repair_guidance": "Repair by making the alignment phase operationally useful before the break occurs. Ensure the clock pressure pivot cannot be replaced by a generic disagreement beat."
   },
-  "resolution_or_nonresolution_shape": "mask management close condition: Conclude at the deadline edge with a decision made under incomplete comfort and visible trade-off.",
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes trust architecture and alliance map after the rupture trigger.",
   "scene_use_case": "truce dinner where one guest already queued a property injunction",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "fast",
   "turn_structure": {
-    "follow_through_move": "Follow-through tests trust ritual continuity: conclude at the deadline edge with a decision made under incomplete comfort and visible trade-off.",
-    "pressure_move": "Risk concentrates around trust ritual; every response consumes scarce time, so silence, clarification, and delay each carry distinct penalties.",
-    "response_move": "Response must preserve mask management coherence: participants shorten strategy, abandon niceties, and reveal hierarchy through whose tasks are deferred.",
-    "setup_move": "In this mask management pattern, Establish an irreversible deadline linked to the scene objective, not a vague sense of urgency. Context: truce dinner where one guest already queued a property injunction."
+    "follow_through_move": "Follow-through changes trust architecture and alliance map after the rupture trigger.",
+    "pressure_move": "Pressure source: the key move is deadline compression that punishes delay, producing immediate decision cost in truce dinner where one guest already queued a property injunction.",
+    "response_move": "Responses include exposing the mask early, deepening the false alignment, or creating a counter-ambush.",
+    "setup_move": "Open with credible cooperative behavior that would reasonably reassure observers. Contextual trigger: truce dinner where one guest already queued a property injunction."
   }
 }

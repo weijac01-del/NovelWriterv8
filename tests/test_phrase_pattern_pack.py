@@ -116,3 +116,33 @@ def test_repo_library_validation_includes_phrase_specific_checks() -> None:
     family = next(item for item in report["families"] if item["family"] == "phrase_pattern_pack")
     assert family["passed"] is True
     assert family["record_count"] == 80
+
+
+def test_phrase_pattern_validator_rejects_cross_family_public_reveal_scaffold_reuse() -> None:
+    records = _load_records()
+    mutated = copy.deepcopy(records)
+    target_ids = {
+        "PPP-CONFESS-PUBLIC-REVEAL-V1",
+        "PPP-REPAIR-PUBLIC-REVEAL-V1",
+        "PPP-INTERRUPT-PUBLIC-REVEAL-V1",
+    }
+    template_abstract = (
+        "A hidden matter is disclosed before witnesses and private leverage turns into reputational exposure."
+    )
+    template_pressure = "Public witness exposure becomes the only active pressure source."
+    template_response = "Actors pick denial, controlled admission, or procedural shutdown under public scrutiny."
+    template_follow = "Close once public record is fixed and future options narrow."
+    template_repair = "Rebuild by restoring witness exposure mechanics and a verifiable public consequence."
+
+    for r in mutated:
+        if r.record_id in target_ids:
+            r.abstract_shape = template_abstract
+            r.turn_structure.pressure_move = template_pressure
+            r.turn_structure.response_move = template_response
+            r.turn_structure.follow_through_move = template_follow
+            r.repair_implication.repair_guidance = template_repair
+
+    report = validate_phrase_pattern_pack(mutated)
+    assert report.passed is False
+    reasons = "\n".join(report.failure_reasons)
+    assert "Variant lane public-reveal" in reasons or "cross-family scaffold reuse" in reasons

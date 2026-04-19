@@ -1,32 +1,32 @@
 {
-  "abstract_shape": "Reentry is negotiated through conditional trust. Key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate. This instance centers on a neighbor re-enters after harassment complaints through supervised building committee tasks.",
+  "abstract_shape": "A previously excluded actor negotiates limited return through bounded trust tests and reversible access; the key move is gated information access controlling decisions; this record is situated in a neighbor re-enters after harassment complaints through supervised building committee tasks.",
   "allowed_variations": [
-    "For boundary repair, lock may be legal privilege, private chat, secure room, biometric device, or emotional confidence.",
-    "Under access restoration, a surrogate witness can partially unlock context but should not erase gate asymmetry.",
-    "Within boundary repair, breaking the lock is allowed if immediate institutional or relational fallout is shown."
+    "Adapt setting, but keep the private lock trigger as the decisive pressure driver.",
+    "You may alter pacing if the private lock branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the private lock outcome still commits at least one party to a new constraint."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "Repair And Reentry record for a neighbor re-enters after harassment complaints through supervised building committee tasks, using the private lock pressure architecture.",
+  "definition": "Repair And Reentry record centered on a neighbor re-enters after harassment complaints through supervised building committee tasks; engine: the key move is gated information access controlling decisions.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
     {
-      "guidance": "Use this when a scene needs conflict mechanics tied to explicit consequences.",
+      "guidance": "Use when writing bounded reintegration after rupture.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether turn moves alter leverage or simply restate positions.",
+      "guidance": "Diagnose whether reentry gates are explicit and testable.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Apply when dialogue has heat but no measurable state change.",
+      "guidance": "Repair scenes where return happens without structural conditions.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "Stock argument ping-pong where each turn restates the same claim without changing leverage.",
-    "Instant full resolution that erases the operative debt created by the exchange."
+    "Do not grant full restoration without staged trust testing.",
+    "Do not keep stakes abstract; access boundaries must be concrete."
   ],
   "linked_constructs": [
     {
@@ -43,24 +43,24 @@
     }
   ],
   "negative_indicators": [
-    "boundary repair failure: everyone already has equivalent access.",
-    "access restoration failure: the lock is mentioned but never affects a decision.",
-    "continuity failure: unlocked information changes nothing about authority or next steps."
+    "The private lock mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the private lock pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the private lock event."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "hesitant doorway pauses",
+    "shared task handoffs under observation",
+    "distance adjustments during cooperation"
   ],
   "originality_rules": [
-    "Keep this at interaction-logic level; never encode reusable dialogue wording.",
-    "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
+    "Reentry logic differs from reconciliation talk: membership conditions must move.",
+    "Differentiate by which gate is tested and who can certify passage."
   ],
   "pattern_family": "repair_and_reentry",
-  "pressure_vector": "Reentry is negotiated through conditional trust. Pressure rises when decisions must be made before the lock holder is willing or able to open access. In this record, the trigger condition is a neighbor re-enters after harassment complaints through supervised building committee tasks.",
+  "pressure_vector": "the key move is gated information access controlling decisions acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a neighbor re-enters after harassment complaints through supervised building committee tasks.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-REPAIR-PRIVATE-LOCK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-REPAIR-PRIVATE-LOCK-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-REPAIR-PRIVATE-LOCK-V1",
-  "relational_dynamic": "repair and reentry interaction in which key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate.",
+  "relational_dynamic": "repair and reentry dynamic where the key move is gated information access controlling decisions.",
   "repair_implication": {
-    "downstream_use": "Apply when revising repair and reentry beats that feel loud but mechanically static.",
-    "failure_if_ignored": "repair and reentry scenes lose causal pressure and read as generic disagreement.",
-    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
+    "downstream_use": "Use this pattern family when revising repair and reentry scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "repair and reentry scenes lose governing mechanics and become stylistic conflict only.",
+    "repair_guidance": "Repair by specifying entry gates, evidence of change, and consequences for breach during reentry. Ensure the private lock pivot cannot be replaced by a generic disagreement beat."
   },
-  "resolution_or_nonresolution_shape": "boundary repair close condition: End with a concrete change in access rights or a documented refusal that escalates process.",
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes membership boundaries and future reintegration criteria.",
   "scene_use_case": "a neighbor re-enters after harassment complaints through supervised building committee tasks",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "Follow-through tests access restoration continuity: end with a concrete change in access rights or a documented refusal that escalates process.",
-    "pressure_move": "Risk concentrates around access restoration; pressure rises when decisions must be made before the lock holder is willing or able to open access.",
-    "response_move": "Response must preserve boundary repair coherence: participants negotiate proxies, compel disclosure, or build contingencies around partial knowledge.",
-    "setup_move": "In this boundary repair pattern, State clearly what information is gated and which actors are excluded from direct access. Context: a neighbor re-enters after harassment complaints through supervised building committee tasks."
+    "follow_through_move": "Follow-through changes membership boundaries and future reintegration criteria.",
+    "pressure_move": "Pressure source: the key move is gated information access controlling decisions, producing immediate decision cost in a neighbor re-enters after harassment complaints through supervised building committee tasks.",
+    "response_move": "Responses include granting probationary access, withholding access pending proof, or redefining acceptable participation scope.",
+    "setup_move": "Start from prior rupture with explicit conditions for any return. Contextual trigger: a neighbor re-enters after harassment complaints through supervised building committee tasks."
   }
 }

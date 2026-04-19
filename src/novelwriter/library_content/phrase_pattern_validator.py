@@ -70,6 +70,14 @@ def _jaccard(a: str, b: str) -> float:
     return len(sa & sb) / len(sa | sb)
 
 
+
+
+def _variant_lane(record: PhrasePatternRecord) -> str:
+    parts = record.record_id.split("-")
+    if len(parts) < 5:
+        return record.record_id
+    return "-".join(parts[2:-1]).lower()
+
 def _record_text(record: PhrasePatternRecord) -> str:
     return " ".join(
         [
@@ -195,6 +203,44 @@ def validate_phrase_pattern_pack(records: list[PhrasePatternRecord]) -> PhrasePa
                 if sim >= 0.70:
                     failures.append(
                         f"Family {family} has near-duplicate semantic template: {left.record_id} vs {right.record_id}."
+                    )
+
+
+    # cross-family lane reuse checks (cleaned prose but shared scaffold)
+    by_lane: dict[str, list[PhrasePatternRecord]] = defaultdict(list)
+    for r in records:
+        by_lane[_variant_lane(r)].append(r)
+
+    for lane, lane_records in by_lane.items():
+        if len(lane_records) < 3:
+            continue
+        # repeated repair skeletons across families
+        repair_norm = Counter(_norm_clause(r.repair_implication.repair_guidance) for r in lane_records)
+        if repair_norm and max(repair_norm.values()) >= 3:
+            failures.append(
+                f"Variant lane {lane} reuses repair-guidance skeleton across families ({max(repair_norm.values())} repeats)."
+            )
+
+        # repeated abstract scaffolds across families
+        abstract_norm = Counter(_norm_clause(r.abstract_shape) for r in lane_records)
+        if abstract_norm and max(abstract_norm.values()) >= 3:
+            failures.append(
+                f"Variant lane {lane} reuses abstract-shape scaffold across families ({max(abstract_norm.values())} repeats)."
+            )
+
+        # pairwise semantic similarity on pressure/response/follow across families
+        for i, left in enumerate(lane_records):
+            for right in lane_records[i + 1 :]:
+                if left.pattern_family == right.pattern_family:
+                    continue
+                sim = (
+                    _jaccard(left.turn_structure.pressure_move, right.turn_structure.pressure_move)
+                    + _jaccard(left.turn_structure.response_move, right.turn_structure.response_move)
+                    + _jaccard(left.turn_structure.follow_through_move, right.turn_structure.follow_through_move)
+                ) / 3
+                if sim >= 0.66:
+                    failures.append(
+                        f"Variant lane {lane} has cross-family scaffold reuse: {left.record_id} vs {right.record_id}."
                     )
 
     return PhrasePatternValidationReport(passed=not failures, failure_reasons=sorted(set(failures)))

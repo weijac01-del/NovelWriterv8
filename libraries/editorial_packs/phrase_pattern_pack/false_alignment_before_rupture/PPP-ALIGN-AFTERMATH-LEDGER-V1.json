@@ -1,32 +1,32 @@
 {
-  "abstract_shape": "Apparent alignment is staged for tactical betrayal. A volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them. This instance centers on joint crisis statement before one side releases a private audio file.",
+  "abstract_shape": "Participants perform agreement while staging a future break that depends on this temporary alignment; the key move is post-event accounting of harm and obligations; this record is situated in joint crisis statement before one side releases a private audio file.",
   "allowed_variations": [
-    "For mask management, you may compress the preceding conflict and focus on the accounting aftermath as the true dramatic center.",
-    "Under trust ritual, third-party auditors, relatives, or institutions can arbitrate the ledger if they materially alter burden allocation.",
-    "Within mask management, the beat may close without reconciliation provided the new burden map is explicit."
+    "Adapt setting, but keep the aftermath ledger trigger as the decisive pressure driver.",
+    "You may alter pacing if the aftermath ledger branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the aftermath ledger outcome still commits at least one party to a new constraint."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "False Alignment Before Rupture record for joint crisis statement before one side releases a private audio file, using the aftermath ledger pressure architecture.",
+  "definition": "False Alignment Before Rupture record centered on joint crisis statement before one side releases a private audio file; engine: the key move is post-event accounting of harm and obligations.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
     {
-      "guidance": "Use this when a scene needs conflict mechanics tied to explicit consequences.",
+      "guidance": "Use when scenes require deceptive consensus before betrayal.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether turn moves alter leverage or simply restate positions.",
+      "guidance": "Diagnose whether the alignment phase actually buys leverage.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Apply when dialogue has heat but no measurable state change.",
+      "guidance": "Repair scenes where betrayal appears without preparatory masking.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "Stock argument ping-pong where each turn restates the same claim without changing leverage.",
-    "Instant full resolution that erases the operative debt created by the exchange."
+    "Do not begin with overt hostility; apparent alignment must be believable.",
+    "Do not rupture without demonstrating what the mask enabled."
   ],
   "linked_constructs": [
     {
@@ -43,24 +43,24 @@
     }
   ],
   "negative_indicators": [
-    "mask management failure: no one can name a concrete consequence, so the supposed ledger never exists.",
-    "trust ritual failure: burden distribution is obvious from the start, leaving no discovery turn.",
-    "continuity failure: outcome changes tone but not who actually pays the cost."
+    "The aftermath ledger mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the aftermath ledger pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the aftermath ledger event."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "scripted smiles held too long",
+    "synchronized nods with delayed timing",
+    "micro-pauses before assent"
   ],
   "originality_rules": [
-    "Keep this at interaction-logic level; never encode reusable dialogue wording.",
-    "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
+    "The pattern is about strategic masking, not ordinary delayed disagreement.",
+    "Differentiate by what resource the false alignment secures before rupture."
   ],
   "pattern_family": "false_alignment_before_rupture",
-  "pressure_vector": "Apparent alignment is staged for tactical betrayal. Reveal an asymmetric cost transfer that makes one participant realize they carried risk they never accepted. In this record, the trigger condition is joint crisis statement before one side releases a private audio file.",
+  "pressure_vector": "the key move is post-event accounting of harm and obligations acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in joint crisis statement before one side releases a private audio file.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-ALIGN-AFTERMATH-LEDGER-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-ALIGN-AFTERMATH-LEDGER-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-ALIGN-AFTERMATH-LEDGER-V1",
-  "relational_dynamic": "false alignment before rupture interaction in which a volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them.",
+  "relational_dynamic": "false alignment before rupture dynamic where the key move is post-event accounting of harm and obligations.",
   "repair_implication": {
-    "downstream_use": "Apply when revising false alignment before rupture beats that feel loud but mechanically static.",
-    "failure_if_ignored": "false alignment before rupture scenes lose causal pressure and read as generic disagreement.",
-    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
+    "downstream_use": "Use this pattern family when revising false alignment before rupture scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "false alignment before rupture scenes lose governing mechanics and become stylistic conflict only.",
+    "repair_guidance": "Repair by making the alignment phase operationally useful before the break occurs. Ensure the aftermath ledger pivot cannot be replaced by a generic disagreement beat."
   },
-  "resolution_or_nonresolution_shape": "mask management close condition: End when a new cost-allocation rule is imposed or refused, creating a durable obligation trail.",
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes trust architecture and alliance map after the rupture trigger.",
   "scene_use_case": "joint crisis statement before one side releases a private audio file",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "Follow-through tests trust ritual continuity: end when a new cost-allocation rule is imposed or refused, creating a durable obligation trail.",
-    "pressure_move": "Risk concentrates around trust ritual; reveal an asymmetric cost transfer that makes one participant realize they carried risk they never accepted.",
-    "response_move": "Response must preserve mask management coherence: the disadvantaged party challenges the ledger itself and seeks to reassign cost through leverage, witness, or policy.",
-    "setup_move": "In this mask management pattern, Begin after the apparent climax, with parties inventorying practical fallout instead of re-arguing motives. Context: joint crisis statement before one side releases a private audio file."
+    "follow_through_move": "Follow-through changes trust architecture and alliance map after the rupture trigger.",
+    "pressure_move": "Pressure source: the key move is post-event accounting of harm and obligations, producing immediate decision cost in joint crisis statement before one side releases a private audio file.",
+    "response_move": "Responses include exposing the mask early, deepening the false alignment, or creating a counter-ambush.",
+    "setup_move": "Open with credible cooperative behavior that would reasonably reassure observers. Contextual trigger: joint crisis statement before one side releases a private audio file."
   }
 }

@@ -1,32 +1,32 @@
 {
-  "abstract_shape": "Obedience is performed while resistance runs underneath. Hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing. This instance centers on a negotiator accepts a corridor search while tagging each breach for later sanctions.",
+  "abstract_shape": "Orders are obeyed in form while resistance is relocated into method, timing, or documentation; the key move is uneven risk of speaking across rank positions; this record is situated in a negotiator accepts a corridor search while tagging each breach for later sanctions.",
   "allowed_variations": [
-    "For coerced execution, status may derive from class, title, tenure, legality, age, or social capital.",
-    "Under command compliance, indirect speech, coded language, or formal channels can carry the challenge.",
-    "Within coerced execution, temporary role reversal is valid if its limits are explicit."
+    "Adapt setting, but keep the status asymmetry trigger as the decisive pressure driver.",
+    "You may alter pacing if the status asymmetry branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the status asymmetry outcome still commits at least one party to a new constraint."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "Hostile Compliance record for a negotiator accepts a corridor search while tagging each breach for later sanctions, using the status asymmetry pressure architecture.",
+  "definition": "Hostile Compliance record centered on a negotiator accepts a corridor search while tagging each breach for later sanctions; engine: the key move is uneven risk of speaking across rank positions.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
     {
-      "guidance": "Use this when a scene needs conflict mechanics tied to explicit consequences.",
+      "guidance": "Use when authority conflicts require visible obedience plus latent pushback.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether turn moves alter leverage or simply restate positions.",
+      "guidance": "Diagnose whether compliance changes command credibility.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Apply when dialogue has heat but no measurable state change.",
+      "guidance": "Repair scenes where obedience reads as simple agreement.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "Stock argument ping-pong where each turn restates the same claim without changing leverage.",
-    "Instant full resolution that erases the operative debt created by the exchange."
+    "Do not convert hostility into open refusal; compliance must remain visible.",
+    "Do not hide resistance completely; it must leave operational traces."
   ],
   "linked_constructs": [
     {
@@ -43,24 +43,24 @@
     }
   ],
   "negative_indicators": [
-    "coerced execution failure: both parties take equal rhetorical risk despite declared hierarchy.",
-    "command compliance failure: challenge carries no penalty pathway.",
-    "continuity failure: final state leaves contest rights unchanged and undefined."
+    "The status asymmetry mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the status asymmetry pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the status asymmetry event."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "tight procedural movements",
+    "flat acknowledgements with clipped pacing",
+    "instrument handling that signals restraint"
   ],
   "originality_rules": [
-    "Keep this at interaction-logic level; never encode reusable dialogue wording.",
-    "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
+    "Hostile compliance is distinct from refusal: obedience must occur.",
+    "Differentiate by where resistance is relocated during compliance."
   ],
   "pattern_family": "hostile_compliance",
-  "pressure_vector": "Obedience is performed while resistance runs underneath. Pressure emerges when the lower-status participant needs to challenge terms without triggering direct sanction. In this record, the trigger condition is a negotiator accepts a corridor search while tagging each breach for later sanctions.",
+  "pressure_vector": "the key move is uneven risk of speaking across rank positions acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a negotiator accepts a corridor search while tagging each breach for later sanctions.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-HOSTILE-STATUS-ASYMMETRY-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-HOSTILE-STATUS-ASYMMETRY-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-HOSTILE-STATUS-ASYMMETRY-V1",
-  "relational_dynamic": "hostile compliance interaction in which hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing.",
+  "relational_dynamic": "hostile compliance dynamic where the key move is uneven risk of speaking across rank positions.",
   "repair_implication": {
-    "downstream_use": "Apply when revising hostile compliance beats that feel loud but mechanically static.",
-    "failure_if_ignored": "hostile compliance scenes lose causal pressure and read as generic disagreement.",
-    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
+    "downstream_use": "Use this pattern family when revising hostile compliance scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "hostile compliance scenes lose governing mechanics and become stylistic conflict only.",
+    "repair_guidance": "Repair by reintroducing the tension between obeying the order and preserving agency through execution choices. Ensure the status asymmetry pivot cannot be replaced by a generic disagreement beat."
   },
-  "resolution_or_nonresolution_shape": "coerced execution close condition: Conclude with a changed rule for who may contest decisions and under what protections.",
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes enforceability of future orders and legitimacy of command.",
   "scene_use_case": "a negotiator accepts a corridor search while tagging each breach for later sanctions",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "Follow-through tests command compliance continuity: conclude with a changed rule for who may contest decisions and under what protections.",
-    "pressure_move": "Risk concentrates around command compliance; pressure emerges when the lower-status participant needs to challenge terms without triggering direct sanction.",
-    "response_move": "Response must preserve coerced execution coherence: higher-status actor can enforce protocol, grant protected dissent, or retaliate indirectly.",
-    "setup_move": "In this coerced execution pattern, Mark the rank gap and its penalties before substantive disagreement starts. Context: a negotiator accepts a corridor search while tagging each breach for later sanctions."
+    "follow_through_move": "Follow-through changes enforceability of future orders and legitimacy of command.",
+    "pressure_move": "Pressure source: the key move is uneven risk of speaking across rank positions, producing immediate decision cost in a negotiator accepts a corridor search while tagging each breach for later sanctions.",
+    "response_move": "Responses include literal compliance, over-compliance that exposes flaws, or compliant action with embedded counterproof.",
+    "setup_move": "One side imposes terms that must be followed immediately under threat. Contextual trigger: a negotiator accepts a corridor search while tagging each breach for later sanctions."
   }
 }

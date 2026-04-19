@@ -1,32 +1,32 @@
 {
-  "abstract_shape": "Turn ownership is captured mid-flow. Key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate. This instance centers on a memorial address is interrupted by a survivor who names suppressed witnesses.",
+  "abstract_shape": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is gated information access controlling decisions; this record is situated in a memorial address is interrupted by a survivor who names suppressed witnesses.",
   "allowed_variations": [
-    "For floor control, lock may be legal privilege, private chat, secure room, biometric device, or emotional confidence.",
-    "Under speaking order, a surrogate witness can partially unlock context but should not erase gate asymmetry.",
-    "Within floor control, breaking the lock is allowed if immediate institutional or relational fallout is shown."
+    "Adapt setting, but keep the private lock trigger as the decisive pressure driver.",
+    "You may alter pacing if the private lock branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the private lock outcome still commits at least one party to a new constraint."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "Interruption Seizure record for a memorial address is interrupted by a survivor who names suppressed witnesses, using the private lock pressure architecture.",
+  "definition": "Interruption Seizure record centered on a memorial address is interrupted by a survivor who names suppressed witnesses; engine: the key move is gated information access controlling decisions.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
     {
-      "guidance": "Use this when a scene needs conflict mechanics tied to explicit consequences.",
+      "guidance": "Use when scenes hinge on contested speaking rights.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether turn moves alter leverage or simply restate positions.",
+      "guidance": "Diagnose whether interruption changes agenda ownership.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Apply when dialogue has heat but no measurable state change.",
+      "guidance": "Repair scenes where interruptions add noise but not control shift.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "Stock argument ping-pong where each turn restates the same claim without changing leverage.",
-    "Instant full resolution that erases the operative debt created by the exchange."
+    "Do not interrupt randomly; seizure must target a vulnerable structural moment.",
+    "Do not allow immediate reset to the pre-interruption agenda."
   ],
   "linked_constructs": [
     {
@@ -43,24 +43,24 @@
     }
   ],
   "negative_indicators": [
-    "floor control failure: everyone already has equivalent access.",
-    "speaking order failure: the lock is mentioned but never affects a decision.",
-    "continuity failure: unlocked information changes nothing about authority or next steps."
+    "The private lock mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the private lock pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the private lock event."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "raised hand crossing speaking lane",
+    "step-in movement toward center space",
+    "audience attention snap toward interrupter"
   ],
   "originality_rules": [
-    "Keep this at interaction-logic level; never encode reusable dialogue wording.",
-    "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
+    "The mechanism is floor capture, not louder dialogue.",
+    "Differentiate by how interruption converts agenda control."
   ],
   "pattern_family": "interruption_seizure",
-  "pressure_vector": "Turn ownership is captured mid-flow. Pressure rises when decisions must be made before the lock holder is willing or able to open access. In this record, the trigger condition is a memorial address is interrupted by a survivor who names suppressed witnesses.",
+  "pressure_vector": "the key move is gated information access controlling decisions acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a memorial address is interrupted by a survivor who names suppressed witnesses.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-INTERRUPT-PRIVATE-LOCK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-INTERRUPT-PRIVATE-LOCK-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-INTERRUPT-PRIVATE-LOCK-V1",
-  "relational_dynamic": "interruption seizure interaction in which key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate.",
+  "relational_dynamic": "interruption seizure dynamic where the key move is gated information access controlling decisions.",
   "repair_implication": {
-    "downstream_use": "Apply when revising interruption seizure beats that feel loud but mechanically static.",
-    "failure_if_ignored": "interruption seizure scenes lose causal pressure and read as generic disagreement.",
-    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
+    "downstream_use": "Use this pattern family when revising interruption seizure scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "interruption seizure scenes lose governing mechanics and become stylistic conflict only.",
+    "repair_guidance": "Repair by identifying the exact weak point where interruption can credibly capture the floor. Ensure the private lock pivot cannot be replaced by a generic disagreement beat."
   },
-  "resolution_or_nonresolution_shape": "floor control close condition: End with a concrete change in access rights or a documented refusal that escalates process.",
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes who controls floor access and agenda sequencing.",
   "scene_use_case": "a memorial address is interrupted by a survivor who names suppressed witnesses",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "Follow-through tests speaking order continuity: end with a concrete change in access rights or a documented refusal that escalates process.",
-    "pressure_move": "Risk concentrates around speaking order; pressure rises when decisions must be made before the lock holder is willing or able to open access.",
-    "response_move": "Response must preserve floor control coherence: participants negotiate proxies, compel disclosure, or build contingencies around partial knowledge.",
-    "setup_move": "In this floor control pattern, State clearly what information is gated and which actors are excluded from direct access. Context: a memorial address is interrupted by a survivor who names suppressed witnesses."
+    "follow_through_move": "Follow-through changes who controls floor access and agenda sequencing.",
+    "pressure_move": "Pressure source: the key move is gated information access controlling decisions, producing immediate decision cost in a memorial address is interrupted by a survivor who names suppressed witnesses.",
+    "response_move": "Responses include contesting interruption legitimacy, yielding and reframing, or escalating to procedural adjudication.",
+    "setup_move": "A current speaker builds momentum toward one outcome before being cut off. Contextual trigger: a memorial address is interrupted by a survivor who names suppressed witnesses."
   }
 }

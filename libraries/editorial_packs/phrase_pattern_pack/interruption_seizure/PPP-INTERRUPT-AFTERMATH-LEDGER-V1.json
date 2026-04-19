@@ -1,32 +1,32 @@
 {
-  "abstract_shape": "Turn ownership is captured mid-flow. A volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them. This instance centers on a hearing testimony is cut off by a procedural point that reassigns speaking order.",
+  "abstract_shape": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is post-event accounting of harm and obligations; this record is situated in a hearing testimony is cut off by a procedural point that reassigns speaking order.",
   "allowed_variations": [
-    "For floor control, you may compress the preceding conflict and focus on the accounting aftermath as the true dramatic center.",
-    "Under speaking order, third-party auditors, relatives, or institutions can arbitrate the ledger if they materially alter burden allocation.",
-    "Within floor control, the beat may close without reconciliation provided the new burden map is explicit."
+    "Adapt setting, but keep the aftermath ledger trigger as the decisive pressure driver.",
+    "You may alter pacing if the aftermath ledger branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the aftermath ledger outcome still commits at least one party to a new constraint."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "Interruption Seizure record for a hearing testimony is cut off by a procedural point that reassigns speaking order, using the aftermath ledger pressure architecture.",
+  "definition": "Interruption Seizure record centered on a hearing testimony is cut off by a procedural point that reassigns speaking order; engine: the key move is post-event accounting of harm and obligations.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
     {
-      "guidance": "Use this when a scene needs conflict mechanics tied to explicit consequences.",
+      "guidance": "Use when scenes hinge on contested speaking rights.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether turn moves alter leverage or simply restate positions.",
+      "guidance": "Diagnose whether interruption changes agenda ownership.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Apply when dialogue has heat but no measurable state change.",
+      "guidance": "Repair scenes where interruptions add noise but not control shift.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "Stock argument ping-pong where each turn restates the same claim without changing leverage.",
-    "Instant full resolution that erases the operative debt created by the exchange."
+    "Do not interrupt randomly; seizure must target a vulnerable structural moment.",
+    "Do not allow immediate reset to the pre-interruption agenda."
   ],
   "linked_constructs": [
     {
@@ -43,24 +43,24 @@
     }
   ],
   "negative_indicators": [
-    "floor control failure: no one can name a concrete consequence, so the supposed ledger never exists.",
-    "speaking order failure: burden distribution is obvious from the start, leaving no discovery turn.",
-    "continuity failure: outcome changes tone but not who actually pays the cost."
+    "The aftermath ledger mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the aftermath ledger pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the aftermath ledger event."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "raised hand crossing speaking lane",
+    "step-in movement toward center space",
+    "audience attention snap toward interrupter"
   ],
   "originality_rules": [
-    "Keep this at interaction-logic level; never encode reusable dialogue wording.",
-    "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
+    "The mechanism is floor capture, not louder dialogue.",
+    "Differentiate by how interruption converts agenda control."
   ],
   "pattern_family": "interruption_seizure",
-  "pressure_vector": "Turn ownership is captured mid-flow. Reveal an asymmetric cost transfer that makes one participant realize they carried risk they never accepted. In this record, the trigger condition is a hearing testimony is cut off by a procedural point that reassigns speaking order.",
+  "pressure_vector": "the key move is post-event accounting of harm and obligations acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a hearing testimony is cut off by a procedural point that reassigns speaking order.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-INTERRUPT-AFTERMATH-LEDGER-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-INTERRUPT-AFTERMATH-LEDGER-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-INTERRUPT-AFTERMATH-LEDGER-V1",
-  "relational_dynamic": "interruption seizure interaction in which a volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them.",
+  "relational_dynamic": "interruption seizure dynamic where the key move is post-event accounting of harm and obligations.",
   "repair_implication": {
-    "downstream_use": "Apply when revising interruption seizure beats that feel loud but mechanically static.",
-    "failure_if_ignored": "interruption seizure scenes lose causal pressure and read as generic disagreement.",
-    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
+    "downstream_use": "Use this pattern family when revising interruption seizure scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "interruption seizure scenes lose governing mechanics and become stylistic conflict only.",
+    "repair_guidance": "Repair by identifying the exact weak point where interruption can credibly capture the floor. Ensure the aftermath ledger pivot cannot be replaced by a generic disagreement beat."
   },
-  "resolution_or_nonresolution_shape": "floor control close condition: End when a new cost-allocation rule is imposed or refused, creating a durable obligation trail.",
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes who controls floor access and agenda sequencing.",
   "scene_use_case": "a hearing testimony is cut off by a procedural point that reassigns speaking order",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "Follow-through tests speaking order continuity: end when a new cost-allocation rule is imposed or refused, creating a durable obligation trail.",
-    "pressure_move": "Risk concentrates around speaking order; reveal an asymmetric cost transfer that makes one participant realize they carried risk they never accepted.",
-    "response_move": "Response must preserve floor control coherence: the disadvantaged party challenges the ledger itself and seeks to reassign cost through leverage, witness, or policy.",
-    "setup_move": "In this floor control pattern, Begin after the apparent climax, with parties inventorying practical fallout instead of re-arguing motives. Context: a hearing testimony is cut off by a procedural point that reassigns speaking order."
+    "follow_through_move": "Follow-through changes who controls floor access and agenda sequencing.",
+    "pressure_move": "Pressure source: the key move is post-event accounting of harm and obligations, producing immediate decision cost in a hearing testimony is cut off by a procedural point that reassigns speaking order.",
+    "response_move": "Responses include contesting interruption legitimacy, yielding and reframing, or escalating to procedural adjudication.",
+    "setup_move": "A current speaker builds momentum toward one outcome before being cut off. Contextual trigger: a hearing testimony is cut off by a procedural point that reassigns speaking order."
   }
 }

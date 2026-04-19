@@ -1,32 +1,32 @@
 {
-  "abstract_shape": "Obedience is performed while resistance runs underneath. One party signals cooperation while quietly executing a counter-line that undermines the apparent agreement. This instance centers on a student follows a disciplinary contract while building an appeal packet in real time.",
+  "abstract_shape": "Orders are obeyed in form while resistance is relocated into method, timing, or documentation; the key move is covert counter-action under surface cooperation; this record is situated in a student follows a disciplinary contract while building an appeal packet in real time.",
   "allowed_variations": [
-    "For coerced execution, concealed resistance can be administrative, emotional, procedural, financial, or operational.",
-    "Under command compliance, the resisting actor may be sympathetic; intent complexity is allowed if mechanics stay clear.",
-    "Within coerced execution, detection can occur through witness, trace, timing mismatch, or contradictory documentation."
+    "Adapt setting, but keep the hidden resistance trigger as the decisive pressure driver.",
+    "You may alter pacing if the hidden resistance branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the hidden resistance outcome still commits at least one party to a new constraint."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "Hostile Compliance record for a student follows a disciplinary contract while building an appeal packet in real time, using the hidden resistance pressure architecture.",
+  "definition": "Hostile Compliance record centered on a student follows a disciplinary contract while building an appeal packet in real time; engine: the key move is covert counter-action under surface cooperation.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
     {
-      "guidance": "Use this when a scene needs conflict mechanics tied to explicit consequences.",
+      "guidance": "Use when authority conflicts require visible obedience plus latent pushback.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether turn moves alter leverage or simply restate positions.",
+      "guidance": "Diagnose whether compliance changes command credibility.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Apply when dialogue has heat but no measurable state change.",
+      "guidance": "Repair scenes where obedience reads as simple agreement.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "Stock argument ping-pong where each turn restates the same claim without changing leverage.",
-    "Instant full resolution that erases the operative debt created by the exchange."
+    "Do not convert hostility into open refusal; compliance must remain visible.",
+    "Do not hide resistance completely; it must leave operational traces."
   ],
   "linked_constructs": [
     {
@@ -43,24 +43,24 @@
     }
   ],
   "negative_indicators": [
-    "coerced execution failure: resistance is verbal disagreement only, with no covert action.",
-    "command compliance failure: discovery arrives by author fiat rather than a traceable clue.",
-    "continuity failure: exposure has no consequence for trust, authority, or options."
+    "The hidden resistance mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the hidden resistance pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the hidden resistance event."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "tight procedural movements",
+    "flat acknowledgements with clipped pacing",
+    "instrument handling that signals restraint"
   ],
   "originality_rules": [
-    "Keep this at interaction-logic level; never encode reusable dialogue wording.",
-    "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
+    "Hostile compliance is distinct from refusal: obedience must occur.",
+    "Differentiate by where resistance is relocated during compliance."
   ],
   "pattern_family": "hostile_compliance",
-  "pressure_vector": "Obedience is performed while resistance runs underneath. Introduce evidence that compliance and sabotage are running simultaneously. In this record, the trigger condition is a student follows a disciplinary contract while building an appeal packet in real time.",
+  "pressure_vector": "the key move is covert counter-action under surface cooperation acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a student follows a disciplinary contract while building an appeal packet in real time.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-HOSTILE-HIDDEN-RESISTANCE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-HOSTILE-HIDDEN-RESISTANCE-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
-  "relational_dynamic": "hostile compliance interaction in which one party signals cooperation while quietly executing a counter-line that undermines the apparent agreement.",
+  "relational_dynamic": "hostile compliance dynamic where the key move is covert counter-action under surface cooperation.",
   "repair_implication": {
-    "downstream_use": "Apply when revising hostile compliance beats that feel loud but mechanically static.",
-    "failure_if_ignored": "hostile compliance scenes lose causal pressure and read as generic disagreement.",
-    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
+    "downstream_use": "Use this pattern family when revising hostile compliance scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "hostile compliance scenes lose governing mechanics and become stylistic conflict only.",
+    "repair_guidance": "Repair by reintroducing the tension between obeying the order and preserving agency through execution choices. Ensure the hidden resistance pivot cannot be replaced by a generic disagreement beat."
   },
-  "resolution_or_nonresolution_shape": "coerced execution close condition: End when covert resistance either becomes public fact or secures an advantage that complicates punishment.",
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes enforceability of future orders and legitimacy of command.",
   "scene_use_case": "a student follows a disciplinary contract while building an appeal packet in real time",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "Follow-through tests command compliance continuity: end when covert resistance either becomes public fact or secures an advantage that complicates punishment.",
-    "pressure_move": "Risk concentrates around command compliance; introduce evidence that compliance and sabotage are running simultaneously.",
-    "response_move": "Response must preserve coerced execution coherence: other party must decide whether to expose the covert line immediately or exploit it before confrontation.",
-    "setup_move": "In this coerced execution pattern, Open with explicit assent that would normally settle the issue. Context: a student follows a disciplinary contract while building an appeal packet in real time."
+    "follow_through_move": "Follow-through changes enforceability of future orders and legitimacy of command.",
+    "pressure_move": "Pressure source: the key move is covert counter-action under surface cooperation, producing immediate decision cost in a student follows a disciplinary contract while building an appeal packet in real time.",
+    "response_move": "Responses include literal compliance, over-compliance that exposes flaws, or compliant action with embedded counterproof.",
+    "setup_move": "One side imposes terms that must be followed immediately under threat. Contextual trigger: a student follows a disciplinary contract while building an appeal packet in real time."
   }
 }

@@ -1,32 +1,32 @@
 {
-  "abstract_shape": "Confession momentum is repeatedly diverted. A volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them. This instance centers on a contractor admits bid-rigging, then procurement counsel pivots to indemnity clauses.",
+  "abstract_shape": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is post-event accounting of harm and obligations; this record is situated in a contractor admits bid-rigging, then procurement counsel pivots to indemnity clauses.",
   "allowed_variations": [
-    "For admission control, you may compress the preceding conflict and focus on the accounting aftermath as the true dramatic center.",
-    "Under truth-release sequence, third-party auditors, relatives, or institutions can arbitrate the ledger if they materially alter burden allocation.",
-    "Within admission control, the beat may close without reconciliation provided the new burden map is explicit."
+    "Adapt setting, but keep the aftermath ledger trigger as the decisive pressure driver.",
+    "You may alter pacing if the aftermath ledger branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the aftermath ledger outcome still commits at least one party to a new constraint."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "Confession Derailment record for a contractor admits bid-rigging, then procurement counsel pivots to indemnity clauses, using the aftermath ledger pressure architecture.",
+  "definition": "Confession Derailment record centered on a contractor admits bid-rigging, then procurement counsel pivots to indemnity clauses; engine: the key move is post-event accounting of harm and obligations.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
     {
-      "guidance": "Use this when a scene needs conflict mechanics tied to explicit consequences.",
+      "guidance": "Use when drafting scenes where truth attempts are rerouted before completion.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether turn moves alter leverage or simply restate positions.",
+      "guidance": "Diagnose whether diversion actually changes what becomes admissible.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Apply when dialogue has heat but no measurable state change.",
+      "guidance": "Repair scenes where confession beats collapse into generic confrontation.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "Stock argument ping-pong where each turn restates the same claim without changing leverage.",
-    "Instant full resolution that erases the operative debt created by the exchange."
+    "Do not let the confession complete without an intervening diversion attempt.",
+    "Do not treat diversion as mood; it must alter what can be said on record."
   ],
   "linked_constructs": [
     {
@@ -43,24 +43,24 @@
     }
   ],
   "negative_indicators": [
-    "admission control failure: no one can name a concrete consequence, so the supposed ledger never exists.",
-    "truth-release sequence failure: burden distribution is obvious from the start, leaving no discovery turn.",
-    "continuity failure: outcome changes tone but not who actually pays the cost."
+    "The aftermath ledger mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the aftermath ledger pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the aftermath ledger event."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "halted breath before disclosure",
+    "documents slid between speakers",
+    "averted gaze at decisive omissions"
   ],
   "originality_rules": [
-    "Keep this at interaction-logic level; never encode reusable dialogue wording.",
-    "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
+    "Keep the engine on confession-interruption mechanics, not genre-neutral argument shape.",
+    "Differentiate records by what interrupts admission and what authority shift follows."
   ],
   "pattern_family": "confession_derailment",
-  "pressure_vector": "Confession momentum is repeatedly diverted. Reveal an asymmetric cost transfer that makes one participant realize they carried risk they never accepted. In this record, the trigger condition is a contractor admits bid-rigging, then procurement counsel pivots to indemnity clauses.",
+  "pressure_vector": "the key move is post-event accounting of harm and obligations acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a contractor admits bid-rigging, then procurement counsel pivots to indemnity clauses.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-CONFESS-AFTERMATH-LEDGER-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-CONFESS-AFTERMATH-LEDGER-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
-  "relational_dynamic": "confession derailment interaction in which a volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them.",
+  "relational_dynamic": "confession derailment dynamic where the key move is post-event accounting of harm and obligations.",
   "repair_implication": {
-    "downstream_use": "Apply when revising confession derailment beats that feel loud but mechanically static.",
-    "failure_if_ignored": "confession derailment scenes lose causal pressure and read as generic disagreement.",
-    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
+    "downstream_use": "Use this pattern family when revising confession derailment scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "confession derailment scenes lose governing mechanics and become stylistic conflict only.",
+    "repair_guidance": "Repair by restoring the interrupted admission line and making the diversion impose a concrete evidentiary cost. Ensure the aftermath ledger pivot cannot be replaced by a generic disagreement beat."
   },
-  "resolution_or_nonresolution_shape": "admission control close condition: End when a new cost-allocation rule is imposed or refused, creating a durable obligation trail.",
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes who owns narrative authority over the admitted act.",
   "scene_use_case": "a contractor admits bid-rigging, then procurement counsel pivots to indemnity clauses",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "Follow-through tests truth-release sequence continuity: end when a new cost-allocation rule is imposed or refused, creating a durable obligation trail.",
-    "pressure_move": "Risk concentrates around truth-release sequence; reveal an asymmetric cost transfer that makes one participant realize they carried risk they never accepted.",
-    "response_move": "Response must preserve admission control coherence: the disadvantaged party challenges the ledger itself and seeks to reassign cost through leverage, witness, or policy.",
-    "setup_move": "In this admission control pattern, Begin after the apparent climax, with parties inventorying practical fallout instead of re-arguing motives. Context: a contractor admits bid-rigging, then procurement counsel pivots to indemnity clauses."
+    "follow_through_move": "Follow-through changes who owns narrative authority over the admitted act.",
+    "pressure_move": "Pressure source: the key move is post-event accounting of harm and obligations, producing immediate decision cost in a contractor admits bid-rigging, then procurement counsel pivots to indemnity clauses.",
+    "response_move": "Possible responses are: force completion of the confession, bargain for partial truth, or weaponize the diversion to trap the confessor.",
+    "setup_move": "A speaker begins to confess and another actor immediately reframes the exchange around liability containment. Contextual trigger: a contractor admits bid-rigging, then procurement counsel pivots to indemnity clauses."
   }
 }

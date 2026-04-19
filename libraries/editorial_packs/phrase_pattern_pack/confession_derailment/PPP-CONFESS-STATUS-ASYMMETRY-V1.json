@@ -1,32 +1,32 @@
 {
-  "abstract_shape": "Confession momentum is repeatedly diverted. Hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing. This instance centers on a sibling confesses theft, then the executor reroutes into probate duty and debts.",
+  "abstract_shape": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is uneven risk of speaking across rank positions; this record is situated in a sibling confesses theft, then the executor reroutes into probate duty and debts.",
   "allowed_variations": [
-    "For admission control, status may derive from class, title, tenure, legality, age, or social capital.",
-    "Under truth-release sequence, indirect speech, coded language, or formal channels can carry the challenge.",
-    "Within admission control, temporary role reversal is valid if its limits are explicit."
+    "Adapt setting, but keep the status asymmetry trigger as the decisive pressure driver.",
+    "You may alter pacing if the status asymmetry branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the status asymmetry outcome still commits at least one party to a new constraint."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "Confession Derailment record for a sibling confesses theft, then the executor reroutes into probate duty and debts, using the status asymmetry pressure architecture.",
+  "definition": "Confession Derailment record centered on a sibling confesses theft, then the executor reroutes into probate duty and debts; engine: the key move is uneven risk of speaking across rank positions.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
     {
-      "guidance": "Use this when a scene needs conflict mechanics tied to explicit consequences.",
+      "guidance": "Use when drafting scenes where truth attempts are rerouted before completion.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether turn moves alter leverage or simply restate positions.",
+      "guidance": "Diagnose whether diversion actually changes what becomes admissible.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Apply when dialogue has heat but no measurable state change.",
+      "guidance": "Repair scenes where confession beats collapse into generic confrontation.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "Stock argument ping-pong where each turn restates the same claim without changing leverage.",
-    "Instant full resolution that erases the operative debt created by the exchange."
+    "Do not let the confession complete without an intervening diversion attempt.",
+    "Do not treat diversion as mood; it must alter what can be said on record."
   ],
   "linked_constructs": [
     {
@@ -43,24 +43,24 @@
     }
   ],
   "negative_indicators": [
-    "admission control failure: both parties take equal rhetorical risk despite declared hierarchy.",
-    "truth-release sequence failure: challenge carries no penalty pathway.",
-    "continuity failure: final state leaves contest rights unchanged and undefined."
+    "The status asymmetry mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the status asymmetry pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the status asymmetry event."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "halted breath before disclosure",
+    "documents slid between speakers",
+    "averted gaze at decisive omissions"
   ],
   "originality_rules": [
-    "Keep this at interaction-logic level; never encode reusable dialogue wording.",
-    "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
+    "Keep the engine on confession-interruption mechanics, not genre-neutral argument shape.",
+    "Differentiate records by what interrupts admission and what authority shift follows."
   ],
   "pattern_family": "confession_derailment",
-  "pressure_vector": "Confession momentum is repeatedly diverted. Pressure emerges when the lower-status participant needs to challenge terms without triggering direct sanction. In this record, the trigger condition is a sibling confesses theft, then the executor reroutes into probate duty and debts.",
+  "pressure_vector": "the key move is uneven risk of speaking across rank positions acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a sibling confesses theft, then the executor reroutes into probate duty and debts.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-CONFESS-STATUS-ASYMMETRY-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-CONFESS-STATUS-ASYMMETRY-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
-  "relational_dynamic": "confession derailment interaction in which hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing.",
+  "relational_dynamic": "confession derailment dynamic where the key move is uneven risk of speaking across rank positions.",
   "repair_implication": {
-    "downstream_use": "Apply when revising confession derailment beats that feel loud but mechanically static.",
-    "failure_if_ignored": "confession derailment scenes lose causal pressure and read as generic disagreement.",
-    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
+    "downstream_use": "Use this pattern family when revising confession derailment scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "confession derailment scenes lose governing mechanics and become stylistic conflict only.",
+    "repair_guidance": "Repair by restoring the interrupted admission line and making the diversion impose a concrete evidentiary cost. Ensure the status asymmetry pivot cannot be replaced by a generic disagreement beat."
   },
-  "resolution_or_nonresolution_shape": "admission control close condition: Conclude with a changed rule for who may contest decisions and under what protections.",
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes who owns narrative authority over the admitted act.",
   "scene_use_case": "a sibling confesses theft, then the executor reroutes into probate duty and debts",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "Follow-through tests truth-release sequence continuity: conclude with a changed rule for who may contest decisions and under what protections.",
-    "pressure_move": "Risk concentrates around truth-release sequence; pressure emerges when the lower-status participant needs to challenge terms without triggering direct sanction.",
-    "response_move": "Response must preserve admission control coherence: higher-status actor can enforce protocol, grant protected dissent, or retaliate indirectly.",
-    "setup_move": "In this admission control pattern, Mark the rank gap and its penalties before substantive disagreement starts. Context: a sibling confesses theft, then the executor reroutes into probate duty and debts."
+    "follow_through_move": "Follow-through changes who owns narrative authority over the admitted act.",
+    "pressure_move": "Pressure source: the key move is uneven risk of speaking across rank positions, producing immediate decision cost in a sibling confesses theft, then the executor reroutes into probate duty and debts.",
+    "response_move": "Possible responses are: force completion of the confession, bargain for partial truth, or weaponize the diversion to trap the confessor.",
+    "setup_move": "A speaker begins to confess and another actor immediately reframes the exchange around liability containment. Contextual trigger: a sibling confesses theft, then the executor reroutes into probate duty and debts."
   }
 }

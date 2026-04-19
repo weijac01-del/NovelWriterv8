@@ -1,32 +1,32 @@
 {
-  "abstract_shape": "Turn ownership is captured mid-flow. A matter thought settled is reopened later; the return visit is where hidden terms become actionable. This instance centers on a rescue briefing is interrupted by a map correction that voids the current plan.",
+  "abstract_shape": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is reopening prior terms in a follow-up encounter; this record is situated in a rescue briefing is interrupted by a map correction that voids the current plan.",
   "allowed_variations": [
-    "For floor control, checkback can be written as text message, hearing reconvening, bedside revisit, or corridor ambush.",
-    "Under speaking order, a checkback may involve new evidence, but the core force is memory of the earlier commitment.",
-    "Within floor control, temporal distance can vary from minutes to years if reopening still changes present leverage."
+    "Adapt setting, but keep the checkback trigger as the decisive pressure driver.",
+    "You may alter pacing if the checkback branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the checkback outcome still commits at least one party to a new constraint."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "Interruption Seizure record for a rescue briefing is interrupted by a map correction that voids the current plan, using the checkback pressure architecture.",
+  "definition": "Interruption Seizure record centered on a rescue briefing is interrupted by a map correction that voids the current plan; engine: the key move is reopening prior terms in a follow-up encounter.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
     {
-      "guidance": "Use this when a scene needs conflict mechanics tied to explicit consequences.",
+      "guidance": "Use when scenes hinge on contested speaking rights.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether turn moves alter leverage or simply restate positions.",
+      "guidance": "Diagnose whether interruption changes agenda ownership.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Apply when dialogue has heat but no measurable state change.",
+      "guidance": "Repair scenes where interruptions add noise but not control shift.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "Stock argument ping-pong where each turn restates the same claim without changing leverage.",
-    "Instant full resolution that erases the operative debt created by the exchange."
+    "Do not interrupt randomly; seizure must target a vulnerable structural moment.",
+    "Do not allow immediate reset to the pre-interruption agenda."
   ],
   "linked_constructs": [
     {
@@ -43,24 +43,24 @@
     }
   ],
   "negative_indicators": [
-    "floor control failure: the revisit introduces a brand-new conflict unrelated to earlier terms.",
-    "speaking order failure: no previously stated commitment is quoted or tested.",
-    "continuity failure: the scene repeats old lines without changing future boundaries."
+    "The checkback mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the checkback pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the checkback event."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "raised hand crossing speaking lane",
+    "step-in movement toward center space",
+    "audience attention snap toward interrupter"
   ],
   "originality_rules": [
-    "Keep this at interaction-logic level; never encode reusable dialogue wording.",
-    "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
+    "The mechanism is floor capture, not louder dialogue.",
+    "Differentiate by how interruption converts agenda control."
   ],
   "pattern_family": "interruption_seizure",
-  "pressure_vector": "Turn ownership is captured mid-flow. Pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed. In this record, the trigger condition is a rescue briefing is interrupted by a map correction that voids the current plan.",
+  "pressure_vector": "the key move is reopening prior terms in a follow-up encounter acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a rescue briefing is interrupted by a map correction that voids the current plan.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-INTERRUPT-CHECKBACK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-INTERRUPT-CHECKBACK-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-INTERRUPT-CHECKBACK-V1",
-  "relational_dynamic": "interruption seizure interaction in which a matter thought settled is reopened later; the return visit is where hidden terms become actionable.",
+  "relational_dynamic": "interruption seizure dynamic where the key move is reopening prior terms in a follow-up encounter.",
   "repair_implication": {
-    "downstream_use": "Apply when revising interruption seizure beats that feel loud but mechanically static.",
-    "failure_if_ignored": "interruption seizure scenes lose causal pressure and read as generic disagreement.",
-    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
+    "downstream_use": "Use this pattern family when revising interruption seizure scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "interruption seizure scenes lose governing mechanics and become stylistic conflict only.",
+    "repair_guidance": "Repair by identifying the exact weak point where interruption can credibly capture the floor. Ensure the checkback pivot cannot be replaced by a generic disagreement beat."
   },
-  "resolution_or_nonresolution_shape": "floor control close condition: Close with a revised boundary for future contact, not simply renewed argument.",
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes who controls floor access and agenda sequencing.",
   "scene_use_case": "a rescue briefing is interrupted by a map correction that voids the current plan",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "Follow-through tests speaking order continuity: close with a revised boundary for future contact, not simply renewed argument.",
-    "pressure_move": "Risk concentrates around speaking order; pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed.",
-    "response_move": "Response must preserve floor control coherence: responder must choose between honoring the reopened term, contesting prior interpretation, or paying reputational damage.",
-    "setup_move": "In this floor control pattern, Anchor the scene in a follow-up contact that appears routine until old language is quoted back precisely. Context: a rescue briefing is interrupted by a map correction that voids the current plan."
+    "follow_through_move": "Follow-through changes who controls floor access and agenda sequencing.",
+    "pressure_move": "Pressure source: the key move is reopening prior terms in a follow-up encounter, producing immediate decision cost in a rescue briefing is interrupted by a map correction that voids the current plan.",
+    "response_move": "Responses include contesting interruption legitimacy, yielding and reframing, or escalating to procedural adjudication.",
+    "setup_move": "A current speaker builds momentum toward one outcome before being cut off. Contextual trigger: a rescue briefing is interrupted by a map correction that voids the current plan."
   }
 }

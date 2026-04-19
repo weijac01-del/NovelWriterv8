@@ -1,32 +1,32 @@
 {
-  "abstract_shape": "Reentry is negotiated through conditional trust. A matter thought settled is reopened later; the return visit is where hidden terms become actionable. This instance centers on a sibling returns after estrangement through rotating hospice logistics.",
+  "abstract_shape": "A previously excluded actor negotiates limited return through bounded trust tests and reversible access; the key move is reopening prior terms in a follow-up encounter; this record is situated in a sibling returns after estrangement through rotating hospice logistics.",
   "allowed_variations": [
-    "For boundary repair, checkback can be written as text message, hearing reconvening, bedside revisit, or corridor ambush.",
-    "Under access restoration, a checkback may involve new evidence, but the core force is memory of the earlier commitment.",
-    "Within boundary repair, temporal distance can vary from minutes to years if reopening still changes present leverage."
+    "Adapt setting, but keep the checkback trigger as the decisive pressure driver.",
+    "You may alter pacing if the checkback branch still changes who controls evidence or authority.",
+    "Leave the ending unresolved only when the checkback outcome still commits at least one party to a new constraint."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "Repair And Reentry record for a sibling returns after estrangement through rotating hospice logistics, using the checkback pressure architecture.",
+  "definition": "Repair And Reentry record centered on a sibling returns after estrangement through rotating hospice logistics; engine: the key move is reopening prior terms in a follow-up encounter.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
     {
-      "guidance": "Use this when a scene needs conflict mechanics tied to explicit consequences.",
+      "guidance": "Use when writing bounded reintegration after rupture.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether turn moves alter leverage or simply restate positions.",
+      "guidance": "Diagnose whether reentry gates are explicit and testable.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Apply when dialogue has heat but no measurable state change.",
+      "guidance": "Repair scenes where return happens without structural conditions.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "Stock argument ping-pong where each turn restates the same claim without changing leverage.",
-    "Instant full resolution that erases the operative debt created by the exchange."
+    "Do not grant full restoration without staged trust testing.",
+    "Do not keep stakes abstract; access boundaries must be concrete."
   ],
   "linked_constructs": [
     {
@@ -43,24 +43,24 @@
     }
   ],
   "negative_indicators": [
-    "boundary repair failure: the revisit introduces a brand-new conflict unrelated to earlier terms.",
-    "access restoration failure: no previously stated commitment is quoted or tested.",
-    "continuity failure: the scene repeats old lines without changing future boundaries."
+    "The checkback mechanism is named but no turn is forced to absorb a concrete cost.",
+    "Responses remain interchangeable after the checkback pivot, indicating the scaffold could be removed without effect.",
+    "Follow-through fails to alter permissions, obligations, or credibility after the checkback event."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "hesitant doorway pauses",
+    "shared task handoffs under observation",
+    "distance adjustments during cooperation"
   ],
   "originality_rules": [
-    "Keep this at interaction-logic level; never encode reusable dialogue wording.",
-    "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
+    "Reentry logic differs from reconciliation talk: membership conditions must move.",
+    "Differentiate by which gate is tested and who can certify passage."
   ],
   "pattern_family": "repair_and_reentry",
-  "pressure_vector": "Reentry is negotiated through conditional trust. Pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed. In this record, the trigger condition is a sibling returns after estrangement through rotating hospice logistics.",
+  "pressure_vector": "the key move is reopening prior terms in a follow-up encounter acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a sibling returns after estrangement through rotating hospice logistics.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-REPAIR-CHECKBACK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-REPAIR-CHECKBACK-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-REPAIR-CHECKBACK-V1",
-  "relational_dynamic": "repair and reentry interaction in which a matter thought settled is reopened later; the return visit is where hidden terms become actionable.",
+  "relational_dynamic": "repair and reentry dynamic where the key move is reopening prior terms in a follow-up encounter.",
   "repair_implication": {
-    "downstream_use": "Apply when revising repair and reentry beats that feel loud but mechanically static.",
-    "failure_if_ignored": "repair and reentry scenes lose causal pressure and read as generic disagreement.",
-    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
+    "downstream_use": "Use this pattern family when revising repair and reentry scenes with weak mechanical differentiation.",
+    "failure_if_ignored": "repair and reentry scenes lose governing mechanics and become stylistic conflict only.",
+    "repair_guidance": "Repair by specifying entry gates, evidence of change, and consequences for breach during reentry. Ensure the checkback pivot cannot be replaced by a generic disagreement beat."
   },
-  "resolution_or_nonresolution_shape": "boundary repair close condition: Close with a revised boundary for future contact, not simply renewed argument.",
+  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes membership boundaries and future reintegration criteria.",
   "scene_use_case": "a sibling returns after estrangement through rotating hospice logistics",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "Follow-through tests access restoration continuity: close with a revised boundary for future contact, not simply renewed argument.",
-    "pressure_move": "Risk concentrates around access restoration; pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed.",
-    "response_move": "Response must preserve boundary repair coherence: responder must choose between honoring the reopened term, contesting prior interpretation, or paying reputational damage.",
-    "setup_move": "In this boundary repair pattern, Anchor the scene in a follow-up contact that appears routine until old language is quoted back precisely. Context: a sibling returns after estrangement through rotating hospice logistics."
+    "follow_through_move": "Follow-through changes membership boundaries and future reintegration criteria.",
+    "pressure_move": "Pressure source: the key move is reopening prior terms in a follow-up encounter, producing immediate decision cost in a sibling returns after estrangement through rotating hospice logistics.",
+    "response_move": "Responses include granting probationary access, withholding access pending proof, or redefining acceptable participation scope.",
+    "setup_move": "Start from prior rupture with explicit conditions for any return. Contextual trigger: a sibling returns after estrangement through rotating hospice logistics."
   }
 }
