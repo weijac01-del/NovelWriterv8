@@ -1,7 +1,5 @@
 {
   "bundle_id": "writing_studio_bundle",
-  "_layer": "static_governed_bundle",
-  "_is_live_state": false,
   "compactness_model": {
     "no_heavy_editorial_panels": true,
     "no_large_template_library": true,

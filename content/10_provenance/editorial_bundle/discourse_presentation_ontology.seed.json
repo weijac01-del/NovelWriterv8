@@ -49,9 +49,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -102,9 +100,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -154,9 +150,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -206,9 +200,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -261,9 +253,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -313,9 +303,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -365,9 +353,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -417,9 +403,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -469,9 +453,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -519,9 +501,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -571,9 +551,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -623,9 +601,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -675,9 +651,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -727,9 +701,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -779,9 +751,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -831,9 +801,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "discourse_presentation_ontology",
@@ -883,8 +851,6 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Formal discourse-presentation model with category sets, scales, modifiers, and reporting-signal logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   }
 ]

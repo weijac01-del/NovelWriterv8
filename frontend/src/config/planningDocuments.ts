@@ -62,7 +62,7 @@ function completionFromSceneCard(row: PlanningRow): PlanningDocumentCompletionSt
   const hasPov = hasText(row.pov);
   const hasRole = hasText(row.structure_role);
   const hasWords = hasPositiveNumber(row.target_words);
-  // Scene intent / purpose needs at least POV or structure_role plus some notes to be "ready"
+  // Needs scene intent content: both (POV or structural role) AND meaningful notes to be "ready"
   const hasSceneIntent = (hasPov || hasRole) && hasMeaningfulText(sceneNotes, 10);
   if (!hasTitle && !hasPov && !hasRole && !hasWords && notesWordCount === 0) return 'not_started';
   if (hasTitle && hasSceneIntent && hasWords && notesWordCount <= 350) return 'complete';
