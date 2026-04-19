@@ -1,86 +1,86 @@
 {
   "authenticity_rules": [
-    "Tie every line to leverage, access, or consequence.",
-    "Differentiate broker fluency from subordinate mimicry."
+    "Anchor status claims to access control: introduction granted, delayed, or denied.",
+    "Reserve hard-threat diction for social-sanction stakes, not every negotiation beat."
   ],
   "collocations": [
-    "make the call",
-    "cash the favor",
-    "know the people"
+    "put in a word",
+    "who vouched for you",
+    "call that favor"
   ],
   "confusable_terms": [
-    "connection vs loyalty",
-    "respect vs transaction"
+    "brokerage favor vs criminal transaction",
+    "respect greeting vs threat signal"
   ],
   "core_terms": [
-    "name",
-    "favor",
-    "reach",
-    "people",
-    "price",
-    "heat"
+    "connect",
+    "name-drop",
+    "favor owed",
+    "put in a word",
+    "gatekeeper",
+    "block respect"
   ],
-  "definition": "A diction record for fixers, neighborhood power brokers, and public-facing hustlers who negotiate value, loyalty, and risk in a single breath.",
-  "density_guidance": "layered",
+  "definition": "Street informal-power diction for gatekeeping access, favor ledgers, and social dominance in neighborhood networks.",
+  "density_guidance": "balanced",
   "dialogue_usage_pattern": [
-    "Favor quick evaluations of value and trust.",
-    "Use callbacks to favors and introductions.",
-    "Let humor shade into warning."
+    "Dialogue should pivot on names, callbacks, and face-saving maneuvers.",
+    "Characters assert dominance by controlling meeting access and public acknowledgment.",
+    "Use pressure through social exclusion cues rather than coded transaction threats."
   ],
   "domain": "street",
   "downstream_uses": [
     {
-      "guidance": "Select domain language and translation posture for draft prompts.",
+      "guidance": "Prompt around introduction requests, favor-ledger reminders, and access-gate outcomes.",
       "use_case": "prompt_shaping"
     },
     {
-      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "guidance": "Reject criminal-transaction compression when conflict is about social brokerage status.",
       "use_case": "constraint_enforcement"
     },
     {
-      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "guidance": "Repair by restoring obligation-chain language and name-based dominance markers.",
       "use_case": "repair"
     }
   ],
   "false_note_signals": [
-    "generic \u201cstreetwise\u201d swagger",
-    "constant sarcasm with no network logic"
+    "street scenes read as drug-deal bargaining by default",
+    "status talk lacks introductions, obligations, or callback dynamics"
   ],
   "family": "diction_pack",
   "genre_bias": [
-    "crime",
-    "urban_drama"
+    "urban_drama",
+    "political_crime_fiction"
   ],
   "historical_or_period_notes": [
-    "Contemporary informal power register."
+    "Contemporary informal neighborhood and ward-level brokerage registers."
   ],
   "insider_usage_pattern": [
-    "Use names, networks, and obligations as power signals.",
-    "Keep transactions relational rather than purely financial.",
-    "Let threat stay mostly implied."
+    "Insiders map status through who can introduce whom and who can call in favors.",
+    "Power is exercised by delaying access, granting callbacks, or publicly withholding endorsement.",
+    "Debts are social and reputational, not always cash or contraband."
   ],
   "linked_constructs": [
     {
       "family": "voice_pack",
-      "rationale": "Use a matching voice when command authority dominates diction.",
-      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "rationale": "Charismatic power-broker cadence supports access promises and callback obligation pressure.",
+      "record_id": "VP-CHR-POLITICIAN-V1",
       "relation": "tone_alignment"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Use diction precedent when terminology rings false.",
-      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+      "rationale": "High relational precedent addresses public-status ruptures in informal brokerage scenes.",
+      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
   "narrator_usage_pattern": [
-    "Translate influence through who answers, who waits, and who owes.",
-    "Keep the scene rooted in territory and reputation.",
-    "Avoid glamorizing by default."
+    "Narration should explain obligation chains and social costs when introductions are denied.",
+    "Translate slang by showing who gains access, protection, or humiliation.",
+    "Keep distinction clear between brokerage politics and explicit dealmaking logistics."
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain street / informal_power_brokerage",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct street/informal_power_brokerage register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -91,38 +91,38 @@
       "docs/content_pipeline.md"
     ]
   },
-  "reader_facing_goal": "Capture informal power brokerage and territorial language without clich\u00e9 mimicry.",
+  "reader_facing_goal": "Capture informal power brokerage through introductions, obligations, and status names without criminal deal compression.",
   "record_id": "DP-STREET-INFORMAL-POWER-V1",
-  "register_scope": "low-to-mid quick dominance talk",
+  "register_scope": "mid urban brokerage register focused on access, obligations, and naming power",
   "repair_implication": {
-    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
-    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
-    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+    "downstream_use": "Use for neighborhood influence scenes where social access and obligation ledgers are the core stakes.",
+    "failure_if_ignored": "Street-power scenes collapse into criminal deal jargon and lose brokerage nuance.",
+    "repair_guidance": "Recenter on introductions, callback favors, and public endorsement dynamics before tightening slang."
   },
   "schema_version": "library.diction-domain-record.v1",
   "status_markers": [
-    "broker ease",
-    "hanger-on overtalk"
+    "block elder watching",
+    "upstart pressing"
   ],
   "subdomain": "informal_power_brokerage",
   "support_strength": "high",
   "support_terms": [
-    "call",
-    "touch",
-    "move",
-    "cover",
-    "settle"
+    "callback",
+    "intro",
+    "blessing",
+    "face-saving",
+    "territory line"
   ],
   "terms_to_avoid_or_limit": [
-    "copy-paste mobster banter",
-    "internet slang drift"
+    "gangster caricature slang",
+    "generic hustle motivational talk"
   ],
   "terms_to_translate_for_reader": [
-    "muscle",
-    "phone tree"
+    "he vouched me",
+    "open tab"
   ],
   "tone_variants": [
-    "smooth",
-    "edge-loaded"
+    "brokered",
+    "smooth-threatening"
   ]
 }

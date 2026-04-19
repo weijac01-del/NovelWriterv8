@@ -8,8 +8,8 @@
   "family": "diction_pack",
   "label": "Street \u2014 informal power brokerage",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain street / informal_power_brokerage",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct street/informal_power_brokerage register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "DP-STREET-INFORMAL-POWER-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "name",
-    "favor",
-    "generic \u201cstreetwise\u201d swagger",
-    "layered"
+    "connect",
+    "name-drop",
+    "street scenes read as drug-deal bargaining by default",
+    "balanced"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/street/DP-STREET-INFORMAL-POWER-V1.json",
-  "summary": "Capture informal power brokerage and territorial language without clich\u00e9 mimicry.",
+  "summary": "Capture informal power brokerage through introductions, obligations, and status names without criminal deal compression.",
   "support_strength": "high"
 }

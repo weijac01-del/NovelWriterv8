@@ -8,8 +8,8 @@
   "family": "diction_pack",
   "label": "Legal \u2014 trial prep corridor talk",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain legal / trial_prep_corridor_talk",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct legal/trial_prep_corridor_talk register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,11 +24,11 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "admissibility",
-    "record",
-    "grandstanding monologues",
+    "witness prep",
+    "arguments read like closing speeches before trial begins",
     "balanced"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/legal/DP-LEGAL-TRIAL-PREP-V1.json",
-  "summary": "Preserve tactical legal language without turning strategy talk into opaque jargon.",
+  "summary": "Preserve trial-prep leverage talk and admissibility timing without bureaucratic process drift.",
   "support_strength": "high"
 }

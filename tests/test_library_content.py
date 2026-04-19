@@ -16,7 +16,8 @@ from novelwriter.library_content import (
     validate_promoted_library_outputs,
     validate_repo_library_content,
 )
-from novelwriter.library_content.models import SceneLexiconRecord
+from novelwriter.library_content.diction_validator import validate_diction_pack
+from novelwriter.library_content.models import DictionDomainRecord, RuntimeOptionRecord, SceneLexiconRecord
 from novelwriter.scene_engine import SceneDrafter, load_scene_lexicon
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +28,14 @@ def _copy_library_repo(tmp_path: Path) -> Path:
     shutil.copytree(REPO_ROOT / "libraries", repo_root / "libraries")
     (repo_root / "content" / "00_governance").mkdir(parents=True, exist_ok=True)
     return repo_root
+
+
+def _load_live_diction_records() -> list[DictionDomainRecord]:
+    records: list[DictionDomainRecord] = []
+    for path in sorted((REPO_ROOT / "libraries" / "editorial_packs" / "diction_pack").glob("*/*.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        records.append(DictionDomainRecord.model_validate(payload))
+    return records
 
 
 def test_scene_lexicon_contract_rejects_thin_records() -> None:
@@ -228,3 +237,108 @@ def test_scene_engine_uses_selected_promoted_scene_record() -> None:
     assert "Prioritize sensory channels:" in prompt
     assert "Use action affordances such as:" in prompt
     assert "Continuity risks to preserve:" in prompt
+
+
+def test_diction_validator_rejects_word_list_only_record() -> None:
+    base = _load_live_diction_records()[0].model_copy(deep=True)
+    base.insider_usage_pattern = ["Use domain terms.", "Use right words.", "Keep it authentic."]
+    base.narrator_usage_pattern = ["Use domain terms.", "Use right words.", "Keep it authentic."]
+    base.dialogue_usage_pattern = ["Use domain terms.", "Use right words.", "Keep it authentic."]
+    base.authenticity_rules = ["Be accurate.", "Sound authentic."]
+    report = validate_diction_pack([base])
+    assert report.passed is False
+    assert any("weak usage-pattern" in reason or "generic authenticity rule" in reason for reason in report.failure_reasons)
+
+
+def test_diction_validator_rejects_interchangeable_usage_patterns() -> None:
+    base = _load_live_diction_records()[0].model_copy(deep=True)
+    shared = [
+        "Anchor lines to risk and consequence in clear language.",
+        "Use one technical term per beat and then translate it.",
+        "Avoid empty flourish and keep tone grounded.",
+    ]
+    base.insider_usage_pattern = list(shared)
+    base.narrator_usage_pattern = list(shared)
+    base.dialogue_usage_pattern = list(shared)
+    report = validate_diction_pack([base])
+    assert report.passed is False
+    assert any("interchangeable" in reason for reason in report.failure_reasons)
+
+
+def test_diction_validator_rejects_repair_scaffold_reuse() -> None:
+    first, second = _load_live_diction_records()[:2]
+    second = second.model_copy(deep=True)
+    second.repair_implication = first.repair_implication
+    report = validate_diction_pack([first, second])
+    assert report.passed is False
+    assert any("Repair scaffold reused" in reason for reason in report.failure_reasons)
+
+
+def test_diction_validator_rejects_downstream_scaffold_reuse() -> None:
+    first, second = _load_live_diction_records()[:2]
+    second = second.model_copy(deep=True)
+    second.downstream_uses = first.downstream_uses
+    report = validate_diction_pack([first, second])
+    assert report.passed is False
+    assert any("Downstream-use guidance scaffold repeated" in reason for reason in report.failure_reasons)
+
+
+def test_diction_validator_rejects_linked_construct_boilerplate() -> None:
+    records = _load_live_diction_records()[:5]
+    template_links = records[0].linked_constructs
+    mutated: list[DictionDomainRecord] = []
+    for record in records:
+        cloned = record.model_copy(deep=True)
+        cloned.linked_constructs = template_links
+        mutated.append(cloned)
+    report = validate_diction_pack(mutated)
+    assert report.passed is False
+    assert any("Linked-construct rationale scaffold reused" in reason for reason in report.failure_reasons)
+
+
+@pytest.mark.parametrize(
+    "record_ids,expected",
+    [
+        (["DP-LEGAL-TRIAL-PREP-V1", "DP-BUREAUCRATIC-CASEWORK-V1", "DP-ACADEMIC-THEORETICAL-V1"], "legal/bureaucratic/academic"),
+        (["DP-MEDICAL-TRIAGE-V1", "DP-MILITARY-COMMAND-BRIEF-V1", "DP-SPECULATIVE-TECHNICAL-V1"], "medical/military/speculative"),
+        (["DP-OCCULT-RITUAL-INSTRUCTION-V1", "DP-RELIGIOUS-DEVOTIONAL-V1"], "occult/religious"),
+        (["DP-CRIMINAL-STREET-DEAL-V1", "DP-STREET-INFORMAL-POWER-V1"], "criminal/street"),
+    ],
+)
+def test_diction_validator_rejects_overlap_boundary_collapses(record_ids: list[str], expected: str) -> None:
+    by_id = {record.record_id: record for record in _load_live_diction_records()}
+    selected = [by_id[record_id].model_copy(deep=True) for record_id in record_ids]
+    template = selected[0]
+    for candidate in selected[1:]:
+        candidate.core_terms = list(template.core_terms)
+        candidate.support_terms = list(template.support_terms)
+        candidate.confusable_terms = list(template.confusable_terms)
+        candidate.insider_usage_pattern = list(template.insider_usage_pattern)
+        candidate.narrator_usage_pattern = list(template.narrator_usage_pattern)
+        candidate.dialogue_usage_pattern = list(template.dialogue_usage_pattern)
+    report = validate_diction_pack(selected)
+    assert report.passed is False
+    assert any(expected in reason for reason in report.failure_reasons)
+
+
+def test_diction_validator_rejects_generic_runtime_summaries() -> None:
+    records = _load_live_diction_records()[:2]
+    runtime_records = [
+        RuntimeOptionRecord(
+            schema_version="library.runtime-option-record.v1",
+            family="diction_pack",
+            record_id=record.record_id,
+            label=record.record_id,
+            summary="Keep domain language clear and authentic under pressure.",
+            selection_cues=["risk", "jargon", "balanced"],
+            coverage_bucket=record.domain,
+            support_strength=record.support_strength,
+            provenance=record.provenance,
+            downstream_uses=["prompt_shaping", "repair"],
+            source_record_path="x.json",
+        )
+        for record in records
+    ]
+    report = validate_diction_pack(records, runtime_records=runtime_records)
+    assert report.passed is False
+    assert any("Runtime summary/selection cues are too generic" in reason for reason in report.failure_reasons)

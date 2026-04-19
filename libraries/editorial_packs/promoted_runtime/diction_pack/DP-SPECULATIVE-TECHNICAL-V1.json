@@ -8,8 +8,8 @@
   "family": "diction_pack",
   "label": "Speculative \u2014 advanced systems operations",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain speculative / advanced_systems_operations",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct speculative/advanced_systems_operations register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "DP-SPECULATIVE-TECHNICAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "system",
-    "load",
-    "random syllable-heavy technobabble",
+    "calibration",
+    "feedback loop",
+    "technical lines sound like arbitrary sci-fi jargon clusters",
     "layered"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/speculative/DP-SPECULATIVE-TECHNICAL-V1.json",
-  "summary": "Keep speculative systems language coherent, bounded, and easy to track in scene.",
+  "summary": "Keep systems-talk precise on calibration and failure modes without becoming military command cadence.",
   "support_strength": "high"
 }

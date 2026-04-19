@@ -1,86 +1,86 @@
 {
   "authenticity_rules": [
-    "Make labor terms arise from actual tasks.",
-    "Let pride and exhaustion coexist in the same speech pattern."
+    "Name at least one tool-material interaction before using broad rural register markers.",
+    "Limit idiom and accent cues unless they carry specific work or social information."
   ],
   "collocations": [
-    "check the fence",
-    "turn the ground",
-    "haul the feed"
+    "weather is turning",
+    "edge is gone",
+    "make this hold"
   ],
   "confusable_terms": [
-    "plainness vs ignorance",
-    "stoicism vs indifference"
+    "plainspoken vs unskilled",
+    "rural voice vs caricature accent"
   ],
   "core_terms": [
+    "grain",
+    "fence line",
     "load",
-    "fence",
-    "ground",
-    "weather",
-    "feed",
-    "fix"
+    "weather turn",
+    "tool edge",
+    "yield"
   ],
-  "definition": "A diction record for farms, yards, repair sheds, and practical labor scenes where tools, weather, and stamina shape speech.",
+  "definition": "Manual-labor rural diction for worksite decisions shaped by tools, weather, fatigue, and material behavior.",
   "density_guidance": "balanced",
   "dialogue_usage_pattern": [
-    "Favor plain directives and tired understatement.",
-    "Use humor as pressure release, not comedy sketch.",
-    "Let silence count as agreement or refusal."
+    "Dialogue should trade practical fixes, warnings, and improvisations under time pressure.",
+    "Characters mark status by reliability and craft precision, not volume or bravado.",
+    "Use sparse idiom anchored to work context, not dialect performance."
   ],
   "domain": "rural",
   "downstream_uses": [
     {
-      "guidance": "Select domain language and translation posture for draft prompts.",
+      "guidance": "Prompt around task sequence, tool condition checks, and weather-window decision points.",
       "use_case": "prompt_shaping"
     },
     {
-      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "guidance": "Flag caricature dialect or generic rustic slogans unsupported by work detail.",
       "use_case": "constraint_enforcement"
     },
     {
-      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "guidance": "Repair by adding concrete labor observations and practical economy language.",
       "use_case": "repair"
     }
   ],
   "false_note_signals": [
-    "tourist-rural narration",
-    "phonetic dialect caricature"
+    "rural speech rendered as generic rough slang",
+    "tool/material logic missing from labor scenes"
   ],
   "family": "diction_pack",
   "genre_bias": [
-    "family_drama",
-    "rural_noir"
+    "rural_noir",
+    "family_saga"
   ],
   "historical_or_period_notes": [
-    "Modern rural/manual labor register."
+    "Contemporary North American manual labor and small-farm diction."
   ],
   "insider_usage_pattern": [
-    "Use tools, tasks, and weather as the language spine.",
-    "Let competence show through concrete verbs.",
-    "Keep complaint understated and specific."
+    "Insiders describe work through tool condition, material response, and daylight constraints.",
+    "Planning language weighs cost, wear, and weather windows rather than abstract policy.",
+    "Advice is practical, often phrased as if-then actions grounded in bodily know-how."
   ],
   "linked_constructs": [
     {
       "family": "voice_pack",
-      "rationale": "Use a matching voice when command authority dominates diction.",
-      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "rationale": "Warm-pragmatist crew-chief voice supports practical instruction and reliability markers.",
+      "record_id": "VP-WRM-CREW-CHIEF-V1",
       "relation": "tone_alignment"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Use diction precedent when terminology rings false.",
-      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+      "rationale": "Scene-pressure medium precedent helps recover task logic without full scene rewrite.",
+      "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
       "relation": "repair_route"
     }
   ],
   "narrator_usage_pattern": [
-    "Translate labor through body strain and practical observation.",
-    "Do not romanticize hardship by default.",
-    "Keep the environment operational."
+    "Narration should observe hands, tools, and material resistance to show competence.",
+    "Translate trade shorthand through visible cause-and-effect in the task.",
+    "Keep tone unsentimental; avoid romanticizing hardship as purity."
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain rural / manual_labor_pragmatics",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct rural/manual_labor_pragmatics register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -91,38 +91,38 @@
       "docs/content_pipeline.md"
     ]
   },
-  "reader_facing_goal": "Keep work-based rural diction precise and unsentimental rather than rustic caricature.",
+  "reader_facing_goal": "Keep labor-shaped rural diction concrete and unsentimental, driven by tool/material knowledge.",
   "record_id": "DP-RURAL-MANUAL-LABOR-V1",
-  "register_scope": "low-to-mid plainspoken labor talk",
+  "register_scope": "mid practical register centered on tools, weather, and material wear",
   "repair_implication": {
-    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
-    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
-    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+    "downstream_use": "Use for farm, shop, and field scenes where labor know-how shapes observation and decision-making.",
+    "failure_if_ignored": "Rural scenes collapse into plainspoken stereotype and lose craft-specific credibility.",
+    "repair_guidance": "Rebuild dialogue around tool condition, weather timing, and material-wear consequences."
   },
   "schema_version": "library.diction-domain-record.v1",
   "status_markers": [
-    "owner authority",
-    "crew familiarity"
+    "crew lead practical",
+    "new hand learning"
   ],
   "subdomain": "manual_labor_pragmatics",
   "support_strength": "high",
   "support_terms": [
-    "haul",
-    "mend",
-    "set",
-    "check",
-    "turn"
+    "splice",
+    "tar patch",
+    "axle",
+    "season cut",
+    "wear pattern"
   ],
   "terms_to_avoid_or_limit": [
-    "folksy catchphrase overload",
-    "condescending rustic spelling"
+    "folksy caricature phonetics",
+    "generic tough-guy plainness"
   ],
   "terms_to_translate_for_reader": [
-    "windbreak",
-    "farrowing"
+    "rot set-in",
+    "green wood"
   ],
   "tone_variants": [
-    "weather-beaten",
-    "dryly affectionate"
+    "pragmatic",
+    "dry-humored"
   ]
 }

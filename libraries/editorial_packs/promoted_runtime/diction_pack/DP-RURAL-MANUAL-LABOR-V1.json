@@ -8,8 +8,8 @@
   "family": "diction_pack",
   "label": "Rural \u2014 manual labor pragmatics",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain rural / manual_labor_pragmatics",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct rural/manual_labor_pragmatics register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "DP-RURAL-MANUAL-LABOR-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "load",
-    "fence",
-    "tourist-rural narration",
+    "grain",
+    "fence line",
+    "rural speech rendered as generic rough slang",
     "balanced"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/rural/DP-RURAL-MANUAL-LABOR-V1.json",
-  "summary": "Keep work-based rural diction precise and unsentimental rather than rustic caricature.",
+  "summary": "Keep labor-shaped rural diction concrete and unsentimental, driven by tool/material knowledge.",
   "support_strength": "high"
 }
