@@ -696,7 +696,7 @@ describe('ExportPage integration', () => {
 
       // Must appear in blockers section, NOT warnings
       expect(await screen.findByTestId('export-unblock-primary')).toBeInTheDocument();
-      expect(screen.getByText('Blueprint checks')).toBeInTheDocument();
+      expect(screen.getByText('Story plan conflicts')).toBeInTheDocument();
       // The page should not say Ready when governance blocks
       const notReadyBadges = screen.getAllByText('Blocked');
       expect(notReadyBadges.length).toBeGreaterThanOrEqual(1);
@@ -1750,9 +1750,9 @@ describe('No-regression checks', () => {
     );
 
     expect(await screen.findByRole('heading', { name: 'Export' })).toBeInTheDocument();
-    expect(screen.getByText('Export verdict')).toBeInTheDocument();
+    expect(screen.getByText('Export status')).toBeInTheDocument();
     expect(screen.getByText('What is blocking export')).toBeInTheDocument();
-    expect(screen.getAllByText(/Blueprint governance check is still blocking export/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/story plan conflict is still blocking export/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/chapter still needs drafting or approval/i).length).toBeGreaterThan(0);
     expect(screen.queryByText('Ready to Export')).not.toBeInTheDocument();
     expect(screen.queryByText('Release Readiness')).not.toBeInTheDocument();
@@ -1816,7 +1816,7 @@ describe('No-regression checks', () => {
     );
 
     expect(await screen.findByRole('heading', { name: 'Export' })).toBeInTheDocument();
-    expect(screen.getByText('Export verdict')).toBeInTheDocument();
+    expect(screen.getByText('Export status')).toBeInTheDocument();
     expect(screen.queryByText('Technical readiness details (internal)')).not.toBeInTheDocument();
     expect(screen.queryByText('Release readiness summary')).not.toBeInTheDocument();
   });
