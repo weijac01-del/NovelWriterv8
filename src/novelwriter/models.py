@@ -2000,6 +2000,20 @@ class ChapterBriefDocument(BaseModel):
     summary: str = ""
 
 
+class ChapterDraftVersionRecord(BaseModel):
+    """Persisted chapter draft version entry used for compare and revert."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    version_id: str
+    parent_version_id: str | None = None
+    created_at: str
+    source: Literal["manual_authoring", "ai_composition", "ai_refresh", "revert"]
+    freshness_state: Literal["fresh", "impacted", "stale", "conflicting"] = "fresh"
+    note: str | None = None
+    manuscript_html: str = ""
+
+
 class ChapterDraftDocument(BaseModel):
     """Prose manuscript document paired with a governed chapter brief."""
 
@@ -2009,6 +2023,9 @@ class ChapterDraftDocument(BaseModel):
     document_type: Literal["chapter_draft"] = "chapter_draft"
     manuscript_html: str = ""
     manuscript_revision_ids: list[str] = Field(default_factory=list)
+    chapter_draft_versions: list[ChapterDraftVersionRecord] = Field(default_factory=list)
+    active_chapter_draft_version_id: str | None = None
+    chapter_freshness_state: Literal["fresh", "impacted", "stale", "conflicting"] = "fresh"
     governance: GovernanceStateSnapshot | None = None
     dependencies: list[DocumentDependency] = Field(default_factory=list)
     summary: str = ""
@@ -2397,7 +2414,7 @@ class ChapterPacket(BaseModel):
     trace_metadata: dict[str, Any] = Field(default_factory=dict)
     manuscript_html: str = ""
     manuscript_revision_ids: list[str] = Field(default_factory=list)
-    chapter_draft_versions: list[dict[str, Any]] = Field(default_factory=list)
+    chapter_draft_versions: list[ChapterDraftVersionRecord] = Field(default_factory=list)
     active_chapter_draft_version_id: str | None = None
     chapter_freshness_state: Literal["fresh", "impacted", "stale", "conflicting"] = "fresh"
     chapter_brief: ChapterBriefDocument | None = None

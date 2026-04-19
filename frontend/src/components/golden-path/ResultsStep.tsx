@@ -104,8 +104,6 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const workstationLink = projectPath('/workstation');
   const planningLink = projectPath('/planning');
   const sessionDetailsLink = projectPath(`/runs/${encodeURIComponent(runId)}`);
-  const editorialLink = sessionDetailsLink;
-  const revisionLink = sessionDetailsLink;
   const exportLink = projectPath('/export');
 
   // Project handoff state for guided next actions
@@ -192,13 +190,13 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     return '🔵';
   };
   const prioritizedNextActions: string[] = [];
-  if (hasEditorialIssues) prioritizedNextActions.push('Review editorial findings in Writing Studio and Blueprint owner surfaces.');
+  if (hasEditorialIssues) prioritizedNextActions.push('Review editorial findings in Writing Studio, then route upstream fixes to Blueprint or Planning Studio as needed.');
   if (qaStatus === 'pending') prioritizedNextActions.push('Confirm Editorial Review status in Writing Studio before export.');
   if (!specLocked) prioritizedNextActions.push('Lock your Blueprint in the Blueprint surface before final export decisions.');
   if (revisionArtifacts.length > 0 || handoff?.revision_applied) prioritizedNextActions.push('Review and apply revision guidance in Blueprint, Planning Studio, and Writing Studio.');
   if (!exportReady) prioritizedNextActions.push('Clear export blockers in the owner surfaces before downloading the final package.');
   if (prioritizedNextActions.length === 0) {
-    prioritizedNextActions.push('Proceed to final export package and archive project outputs.');
+      prioritizedNextActions.push('Open Export once the owner surfaces are complete.');
   }
 
   return (
@@ -441,7 +439,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             <h3 className="gp-result-card-title">Editorial Review Checkpoint</h3>
           </div>
           <p className="gp-result-card-description">
-            Editorial findings, continuity checks, and required revisions before finalization.
+             Checkpoint summary of editorial findings, continuity state, and revision guidance before finalization.
           </p>
           {(qaArtifacts.length > 0 || continuity.length > 0 || issues.length > 0) ? (
             <div className="gp-result-qa-summary">
@@ -487,11 +485,11 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                   {/* Actionable editorial entry point */}
                   <div className="gp-result-editorial-action" style={{ marginTop: '0.75rem' }}>
                     <Link
-                      to={editorialLink}
+                      to={workstationLink}
                       className="btn btn-secondary"
                       data-testid="editorial-open-studio"
                     >
-                      🖊️ Review Editorial Findings →
+                      🖊️ Open Writing Studio →
                     </Link>
                   </div>
                 </div>
@@ -504,9 +502,9 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                     </div>
                   )}
                   {qaArtifacts.map((id, index) => (
-                    <Link key={id} to={editorialLink} className="gp-result-artifact-link">
+                    <Link key={id} to={sessionDetailsLink} className="gp-result-artifact-link">
                      📄 {makeArtifactLabel(id, { kind: 'qa', index, total: qaArtifacts.length })}
-                   </Link>
+                    </Link>
                  ))}
                </div>
               
@@ -534,7 +532,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             <ul className="gp-result-artifact-list">
               {revisionArtifacts.map((id, index) => (
                 <li key={id}>
-                  <Link to={revisionLink} className="gp-result-artifact-link">
+                  <Link to={sessionDetailsLink} className="gp-result-artifact-link">
                     {makeArtifactLabel(id, { kind: 'revision', index, total: revisionArtifacts.length })}
                   </Link>
                 </li>
@@ -542,11 +540,11 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             </ul>
             <div className="gp-result-editorial-action" style={{ marginTop: '0.75rem' }}>
               <Link
-                to={revisionLink}
+                to={workstationLink}
                 className="btn btn-secondary"
                 data-testid="revision-open-studio"
               >
-                🔄 Review Revision Plan →
+                🔄 Continue revision in Writing Studio →
               </Link>
             </div>
           </div>

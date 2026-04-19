@@ -92,7 +92,7 @@ function buildRunArtifactLabels(checkpoint: Record<string, unknown>) {
           else if (artifactId.startsWith('RELMAP-')) label = 'Relationship Map';
           else if (artifactId.startsWith('WORLD-')) label = 'World Rules';
           else if (artifactId.startsWith('NOTES-')) label = 'Planning Notes';
-          else label = 'Planning Document';
+          else label = 'Planning Checkpoint Record';
           break;
         case 'drafting': {
           const currentCount = (chapterCounters.get(stage) ?? 0) + 1;
@@ -101,16 +101,16 @@ function buildRunArtifactLabels(checkpoint: Record<string, unknown>) {
           break;
         }
         case 'continuity_update':
-          label = 'Continuity Record';
+          label = 'Continuity Checkpoint Record';
           break;
         case 'qa_evaluation':
-          label = 'Editorial Assessment';
+          label = 'Editorial Checkpoint Record';
           break;
         case 'revision':
-          label = artifactId.startsWith('ED') ? 'Editorial Brief' : 'Revision Log';
+          label = artifactId.startsWith('ED') ? 'Editorial Brief' : 'Revision Checkpoint Record';
           break;
         case 'export':
-          label = 'Export Manifest';
+          label = 'Export Checkpoint Record';
           break;
         default:
           break;
@@ -291,7 +291,7 @@ export function RunDetailPage() {
       </div>
 
       <div className="mb-6">
-        <Card title="What happened in this guided session" subtitle="Writer-facing summary">
+        <Card title="Guided session checkpoint summary" subtitle="Writer-facing summary">
           <div className="flex flex-wrap gap-2">
             <Badge label={`Completed: ${runSummary.completed}/${runSummary.total}`} variant="success" />
             <Badge label={`Running: ${runSummary.running}`} variant="info" />
@@ -332,7 +332,7 @@ export function RunDetailPage() {
       {/* Timeline */}
       {data.timeline.length > 0 && (
         <div className="mb-6">
-          <Card title="Guided path recap" subtitle="What completed in this session">
+          <Card title="Guided checkpoint recap" subtitle="What this session observed and completed">
             <div className="revision-timeline">
               {data.timeline.map((step, i) => {
                 const stepName = getStepKey(step, i);
@@ -423,7 +423,7 @@ export function RunDetailPage() {
 
       {/* Documents */}
       {data.artifacts.length > 0 && (
-        <Card title="Documents from this session" subtitle="Reference outputs from the guided pass">
+        <Card title="Checkpoint records from this session" subtitle="Reference outputs from the guided pass">
           <div className="flex flex-col gap-2">
             {data.artifacts.map((artifactId: string) => (
               <Link

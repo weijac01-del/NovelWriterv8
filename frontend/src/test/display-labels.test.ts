@@ -19,10 +19,10 @@ describe('displayLabels utilities', () => {
     it('returns mapped human-readable label for known stage keys', () => {
       expect(formatStageLabel('concept_generation')).toBe('Concept Development');
       expect(formatStageLabel('spec_generation')).toBe('Novel Blueprint');
-      expect(formatStageLabel('qa_evaluation')).toBe('Editorial Assessment');
-      expect(formatStageLabel('continuity_update')).toBe('Continuity Check');
-      expect(formatStageLabel('planning')).toBe('Planning Studio');
-      expect(formatStageLabel('revision')).toBe('Revision Plan');
+      expect(formatStageLabel('qa_evaluation')).toBe('Editorial Checkpoint');
+      expect(formatStageLabel('continuity_update')).toBe('Continuity Checkpoint');
+      expect(formatStageLabel('planning')).toBe('Planning Checkpoint');
+      expect(formatStageLabel('revision')).toBe('Revision Checkpoint');
     });
 
     it('returns safe fallback copy for unknown stage keys', () => {

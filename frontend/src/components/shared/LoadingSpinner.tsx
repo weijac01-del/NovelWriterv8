@@ -6,12 +6,12 @@ const STAGE_MESSAGES: Record<string, string> = {
   spec_generation: 'Building your novel blueprint…',
   spec_validation: 'Checking blueprint completeness…',
   spec_lock: 'Locking the blueprint…',
-  planning: 'Planning chapter structure…',
-  drafting: 'Writing manuscript drafts…',
-  continuity_update: 'Running continuity checks…',
-  qa_evaluation: 'Running editorial assessment…',
-  revision: 'Preparing revision plan…',
-  export: 'Assembling export package…',
+  planning: 'Checking whether planning documents are available…',
+  drafting: 'Checking whether chapter drafts are available…',
+  continuity_update: 'Checking continuity record status…',
+  qa_evaluation: 'Checking editorial assessment availability…',
+  revision: 'Checking revision guidance availability…',
+  export: 'Checking export readiness status…',
 };
 
 interface LoadingSpinnerProps {

@@ -1,5 +1,12 @@
 # Fiction Editorial Pack Bundle v2
 
+> **⚠ STATIC GOVERNED SEED BUNDLE — not live runtime state.**
+> All files in this directory are static, governed, provenance-backed editorial seed content.
+> They are not live user data, not project-specific state, and not generated at runtime.
+> `_layer: "static_governed_provenance_seed"` and `_is_live_state: false` are set on every entry.
+> Classification does not depend on this README or on `manifest.json` being read first —
+> every individual entry carries these fields directly.
+
 This zip contains the original first-wave schemas and seeded files, plus a second-wave set of populated packs:
 
 - discourse_presentation_ontology
