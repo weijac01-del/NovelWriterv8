@@ -2,7 +2,6 @@ import { useEffect, useMemo } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getWorkflowState } from '../../api/client';
 import type { GoldenPathPlanningSummary, RunDetail, WorkflowState } from '../../types/api';
-import { PlanningView } from './PlanningView';
 import ModeIndicator from '../shared/ModeIndicator';
 import ModeAwareGuidance from '../shared/ModeAwareGuidance';
 import { useModeStore } from '../../store/modeStore';
@@ -283,19 +282,11 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
       {planningSummary && (
         <div className="gp-progress-planning card">
           <div className="card-header">
-            <h3 className="card-title">Planning Scaffold Available</h3>
+            <h3 className="card-title">Planning documents available</h3>
             <p className="card-subtitle">
-              Planning support is available. Continue actual planning edits in Planning Studio.{' '}
-              {planningSummary.chapter_count} chapter{planningSummary.chapter_count === 1 ? '' : 's'} planned ·{' '}
-              {planningSummary.total_planned_words != null ? planningSummary.total_planned_words.toLocaleString() : '—'} words targeted
+              {planningSummary.chapter_count} chapter{planningSummary.chapter_count === 1 ? '' : 's'} planned.
+              Continue planning edits in Planning Studio.
             </p>
-          </div>
-          <div className="card-body">
-            <PlanningView
-              planningSummary={planningSummary}
-              projectId={projectId}
-              compact
-            />
           </div>
         </div>
       )}
