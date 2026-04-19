@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around post-trial relationship repair through evidence review session; a hidden objective tied to hidden resistance appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Reentry is negotiated through conditional trust. One party signals cooperation while quietly executing a counter-line that undermines the apparent agreement. This instance centers on a partner seeks reentry by rebuilding a damaged supplier relationship in plain view.",
   "allowed_variations": [
-    "repair-hidden-resistance variation A: Shift domain context (legal, domestic, military, civic) while preserving the post-trial relationship repair through evidence review session consequence ledger.",
-    "repair-hidden-resistance variation B: Permit a soft-emotion beat only if it alters leverage around hidden resistance rather than resetting conflict.",
-    "repair-hidden-resistance variation C: Replace spoken response with documented action when relationship repair negotiated with guarded reaccess still produces a verifiable state change."
+    "For boundary repair, concealed resistance can be administrative, emotional, procedural, financial, or operational.",
+    "Under access restoration, the resisting actor may be sympathetic; intent complexity is allowed if mechanics stay clear.",
+    "Within boundary repair, detection can occur through witness, trace, timing mismatch, or contradictory documentation."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for repair and reentry, tuned to post-trial relationship repair through evidence review session, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "Repair And Reentry record for a partner seeks reentry by rebuilding a damaged supplier relationship in plain view, using the hidden resistance pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "repair-hidden-resistance failure 1: PPP-REPAIR-HIDDEN-RESISTANCE-V1 reads as generic quarrel because the post-trial relationship repair through evidence review session constraint never forces a costly choice.",
-    "repair-hidden-resistance failure 2: Pressure and response collapse into paraphrase, so hidden resistance stops functioning as a move-sequence driver.",
-    "repair-hidden-resistance failure 3: Closing beat adds tone but no measurable ledger entry tied to relationship repair negotiated with guarded reaccess."
+    "boundary repair failure: resistance is verbal disagreement only, with no covert action.",
+    "access restoration failure: discovery arrives by author fiat rather than a traceable clue.",
+    "continuity failure: exposure has no consequence for trust, authority, or options."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "repair_and_reentry",
-  "pressure_vector": "Primary pressure originates in post-trial relationship repair through evidence review session: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Reentry is negotiated through conditional trust. Introduce evidence that compliance and sabotage are running simultaneously. In this record, the trigger condition is a partner seeks reentry by rebuilding a damaged supplier relationship in plain view.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-REPAIR-HIDDEN-RESISTANCE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-REPAIR-HIDDEN-RESISTANCE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-REPAIR-HIDDEN-RESISTANCE-V1",
-  "relational_dynamic": "repair and reentry exchange where surface compliance hides active counter-moves",
+  "relational_dynamic": "repair and reentry interaction in which one party signals cooperation while quietly executing a counter-line that undermines the apparent agreement.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether repair and reentry interactions generate real leverage transitions.",
-    "failure_if_ignored": "The repair and reentry scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around post-trial relationship repair through evidence review session: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising repair and reentry beats that feel loud but mechanically static.",
+    "failure_if_ignored": "repair and reentry scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "repair-hidden-resistance: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the hidden resistance fracture line.",
-  "scene_use_case": "post-trial relationship repair through evidence review session",
+  "resolution_or_nonresolution_shape": "boundary repair close condition: End when covert resistance either becomes public fact or secures an advantage that complicates punishment.",
+  "scene_use_case": "a partner seeks reentry by rebuilding a damaged supplier relationship in plain view",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "repair-hidden-resistance Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to post-trial relationship repair through evidence review session.",
-    "pressure_move": "repair-hidden-resistance Inject a concrete constraint linked to hidden resistance, forcing one speaker to act against declared preference.",
-    "response_move": "repair-hidden-resistance Response uses relationship repair negotiated with guarded reaccess: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "repair-hidden-resistance Frame the exchange around post-trial relationship repair through evidence review session with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests access restoration continuity: end when covert resistance either becomes public fact or secures an advantage that complicates punishment.",
+    "pressure_move": "Risk concentrates around access restoration; introduce evidence that compliance and sabotage are running simultaneously.",
+    "response_move": "Response must preserve boundary repair coherence: other party must decide whether to expose the covert line immediately or exploit it before confrontation.",
+    "setup_move": "In this boundary repair pattern, Open with explicit assent that would normally settle the issue. Context: a partner seeks reentry by rebuilding a damaged supplier relationship in plain view."
   }
 }

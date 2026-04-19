@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around siblings rebuilding trust through jointly managed caregiver crisis; a hidden objective tied to private lock appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Reentry is negotiated through conditional trust. Key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate. This instance centers on a neighbor re-enters after harassment complaints through supervised building committee tasks.",
   "allowed_variations": [
-    "repair-private-lock variation A: Shift domain context (legal, domestic, military, civic) while preserving the siblings rebuilding trust through jointly managed caregiver crisis consequence ledger.",
-    "repair-private-lock variation B: Permit a soft-emotion beat only if it alters leverage around private lock rather than resetting conflict.",
-    "repair-private-lock variation C: Replace spoken response with documented action when relationship repair negotiated with guarded reaccess still produces a verifiable state change."
+    "For boundary repair, lock may be legal privilege, private chat, secure room, biometric device, or emotional confidence.",
+    "Under access restoration, a surrogate witness can partially unlock context but should not erase gate asymmetry.",
+    "Within boundary repair, breaking the lock is allowed if immediate institutional or relational fallout is shown."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for repair and reentry, tuned to siblings rebuilding trust through jointly managed caregiver crisis, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "Repair And Reentry record for a neighbor re-enters after harassment complaints through supervised building committee tasks, using the private lock pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "repair-private-lock failure 1: PPP-REPAIR-PRIVATE-LOCK-V1 reads as generic quarrel because the siblings rebuilding trust through jointly managed caregiver crisis constraint never forces a costly choice.",
-    "repair-private-lock failure 2: Pressure and response collapse into paraphrase, so private lock stops functioning as a move-sequence driver.",
-    "repair-private-lock failure 3: Closing beat adds tone but no measurable ledger entry tied to relationship repair negotiated with guarded reaccess."
+    "boundary repair failure: everyone already has equivalent access.",
+    "access restoration failure: the lock is mentioned but never affects a decision.",
+    "continuity failure: unlocked information changes nothing about authority or next steps."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "repair_and_reentry",
-  "pressure_vector": "Primary pressure originates in siblings rebuilding trust through jointly managed caregiver crisis: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Reentry is negotiated through conditional trust. Pressure rises when decisions must be made before the lock holder is willing or able to open access. In this record, the trigger condition is a neighbor re-enters after harassment complaints through supervised building committee tasks.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-REPAIR-PRIVATE-LOCK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-REPAIR-PRIVATE-LOCK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-REPAIR-PRIVATE-LOCK-V1",
-  "relational_dynamic": "repair and reentry exchange where a private gate keeps evidence or access constrained",
+  "relational_dynamic": "repair and reentry interaction in which key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether repair and reentry interactions generate real leverage transitions.",
-    "failure_if_ignored": "The repair and reentry scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around siblings rebuilding trust through jointly managed caregiver crisis: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising repair and reentry beats that feel loud but mechanically static.",
+    "failure_if_ignored": "repair and reentry scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "repair-private-lock: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the private lock fracture line.",
-  "scene_use_case": "siblings rebuilding trust through jointly managed caregiver crisis",
+  "resolution_or_nonresolution_shape": "boundary repair close condition: End with a concrete change in access rights or a documented refusal that escalates process.",
+  "scene_use_case": "a neighbor re-enters after harassment complaints through supervised building committee tasks",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "repair-private-lock Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to siblings rebuilding trust through jointly managed caregiver crisis.",
-    "pressure_move": "repair-private-lock Inject a concrete constraint linked to private lock, forcing one speaker to act against declared preference.",
-    "response_move": "repair-private-lock Response uses relationship repair negotiated with guarded reaccess: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "repair-private-lock Frame the exchange around siblings rebuilding trust through jointly managed caregiver crisis with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests access restoration continuity: end with a concrete change in access rights or a documented refusal that escalates process.",
+    "pressure_move": "Risk concentrates around access restoration; pressure rises when decisions must be made before the lock holder is willing or able to open access.",
+    "response_move": "Response must preserve boundary repair coherence: participants negotiate proxies, compel disclosure, or build contingencies around partial knowledge.",
+    "setup_move": "In this boundary repair pattern, State clearly what information is gated and which actors are excluded from direct access. Context: a neighbor re-enters after harassment complaints through supervised building committee tasks."
   }
 }

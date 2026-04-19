@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around return after public fallout via narrowly scoped practical help; a hidden objective tied to aftermath ledger appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Reentry is negotiated through conditional trust. A volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them. This instance centers on a former teammate re-enters via a tightly scoped night-shift duty no one else can cover.",
   "allowed_variations": [
-    "repair-aftermath-ledger variation A: Shift domain context (legal, domestic, military, civic) while preserving the return after public fallout via narrowly scoped practical help consequence ledger.",
-    "repair-aftermath-ledger variation B: Permit a soft-emotion beat only if it alters leverage around aftermath ledger rather than resetting conflict.",
-    "repair-aftermath-ledger variation C: Replace spoken response with documented action when relationship repair negotiated with guarded reaccess still produces a verifiable state change."
+    "For boundary repair, you may compress the preceding conflict and focus on the accounting aftermath as the true dramatic center.",
+    "Under access restoration, third-party auditors, relatives, or institutions can arbitrate the ledger if they materially alter burden allocation.",
+    "Within boundary repair, the beat may close without reconciliation provided the new burden map is explicit."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for repair and reentry, tuned to return after public fallout via narrowly scoped practical help, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "Repair And Reentry record for a former teammate re-enters via a tightly scoped night-shift duty no one else can cover, using the aftermath ledger pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "repair-aftermath-ledger failure 1: PPP-REPAIR-AFTERMATH-LEDGER-V1 reads as generic quarrel because the return after public fallout via narrowly scoped practical help constraint never forces a costly choice.",
-    "repair-aftermath-ledger failure 2: Pressure and response collapse into paraphrase, so aftermath ledger stops functioning as a move-sequence driver.",
-    "repair-aftermath-ledger failure 3: Closing beat adds tone but no measurable ledger entry tied to relationship repair negotiated with guarded reaccess."
+    "boundary repair failure: no one can name a concrete consequence, so the supposed ledger never exists.",
+    "access restoration failure: burden distribution is obvious from the start, leaving no discovery turn.",
+    "continuity failure: outcome changes tone but not who actually pays the cost."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "repair_and_reentry",
-  "pressure_vector": "Primary pressure originates in return after public fallout via narrowly scoped practical help: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Reentry is negotiated through conditional trust. Reveal an asymmetric cost transfer that makes one participant realize they carried risk they never accepted. In this record, the trigger condition is a former teammate re-enters via a tightly scoped night-shift duty no one else can cover.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-REPAIR-AFTERMATH-LEDGER-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-REPAIR-AFTERMATH-LEDGER-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-  "relational_dynamic": "repair and reentry exchange where aftermath costs are inventoried and no claim is free",
+  "relational_dynamic": "repair and reentry interaction in which a volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether repair and reentry interactions generate real leverage transitions.",
-    "failure_if_ignored": "The repair and reentry scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around return after public fallout via narrowly scoped practical help: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising repair and reentry beats that feel loud but mechanically static.",
+    "failure_if_ignored": "repair and reentry scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "repair-aftermath-ledger: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the aftermath ledger fracture line.",
-  "scene_use_case": "return after public fallout via narrowly scoped practical help",
+  "resolution_or_nonresolution_shape": "boundary repair close condition: End when a new cost-allocation rule is imposed or refused, creating a durable obligation trail.",
+  "scene_use_case": "a former teammate re-enters via a tightly scoped night-shift duty no one else can cover",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "repair-aftermath-ledger Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to return after public fallout via narrowly scoped practical help.",
-    "pressure_move": "repair-aftermath-ledger Inject a concrete constraint linked to aftermath ledger, forcing one speaker to act against declared preference.",
-    "response_move": "repair-aftermath-ledger Response uses relationship repair negotiated with guarded reaccess: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "repair-aftermath-ledger Frame the exchange around return after public fallout via narrowly scoped practical help with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests access restoration continuity: end when a new cost-allocation rule is imposed or refused, creating a durable obligation trail.",
+    "pressure_move": "Risk concentrates around access restoration; reveal an asymmetric cost transfer that makes one participant realize they carried risk they never accepted.",
+    "response_move": "Response must preserve boundary repair coherence: the disadvantaged party challenges the ledger itself and seeks to reassign cost through leverage, witness, or policy.",
+    "setup_move": "In this boundary repair pattern, Begin after the apparent climax, with parties inventorying practical fallout instead of re-arguing motives. Context: a former teammate re-enters via a tightly scoped night-shift duty no one else can cover."
   }
 }

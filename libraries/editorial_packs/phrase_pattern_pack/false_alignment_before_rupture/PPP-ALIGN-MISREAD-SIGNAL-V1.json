@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around shared rescue planning before unilateral extraction order; a hidden objective tied to misread signal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Apparent alignment is staged for tactical betrayal. A cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized. This instance centers on peacekeeping briefing where a commander has secretly ordered unilateral extraction.",
   "allowed_variations": [
-    "align-misread-signal variation A: Shift domain context (legal, domestic, military, civic) while preserving the shared rescue planning before unilateral extraction order consequence ledger.",
-    "align-misread-signal variation B: Permit a soft-emotion beat only if it alters leverage around misread signal rather than resetting conflict.",
-    "align-misread-signal variation C: Replace spoken response with documented action when cooperative mask used to stage later break still produces a verifiable state change."
+    "For mask management, signal can be gesture, timing, silence, procedural move, or partial statement.",
+    "Under trust ritual, misread may be honest, biased, or deliberate self-deception.",
+    "Within mask management, correction can be immediate or delayed if delay itself raises stakes."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for false alignment before rupture, tuned to shared rescue planning before unilateral extraction order, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "False Alignment Before Rupture record for peacekeeping briefing where a commander has secretly ordered unilateral extraction, using the misread signal pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "align-misread-signal failure 1: PPP-ALIGN-MISREAD-SIGNAL-V1 reads as generic quarrel because the shared rescue planning before unilateral extraction order constraint never forces a costly choice.",
-    "align-misread-signal failure 2: Pressure and response collapse into paraphrase, so misread signal stops functioning as a move-sequence driver.",
-    "align-misread-signal failure 3: Closing beat adds tone but no measurable ledger entry tied to cooperative mask used to stage later break."
+    "mask management failure: signal has only one obvious meaning, so misread feels contrived.",
+    "trust ritual failure: no action follows from the mistaken interpretation.",
+    "continuity failure: correction occurs without cost, consequence, or embarrassment."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "false_alignment_before_rupture",
-  "pressure_vector": "Primary pressure originates in shared rescue planning before unilateral extraction order: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Apparent alignment is staged for tactical betrayal. Pressure spikes when one side commits publicly to the wrong interpretation and builds action around it. In this record, the trigger condition is peacekeeping briefing where a commander has secretly ordered unilateral extraction.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-ALIGN-MISREAD-SIGNAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-ALIGN-MISREAD-SIGNAL-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-ALIGN-MISREAD-SIGNAL-V1",
-  "relational_dynamic": "false alignment before rupture exchange where one party misreads a signal and escalates wrong",
+  "relational_dynamic": "false alignment before rupture interaction in which a cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether false alignment before rupture interactions generate real leverage transitions.",
-    "failure_if_ignored": "The false alignment before rupture scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around shared rescue planning before unilateral extraction order: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising false alignment before rupture beats that feel loud but mechanically static.",
+    "failure_if_ignored": "false alignment before rupture scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "align-misread-signal: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the misread signal fracture line.",
-  "scene_use_case": "shared rescue planning before unilateral extraction order",
+  "resolution_or_nonresolution_shape": "mask management close condition: Close with either costly correction or entrenchment that hardens future mistrust.",
+  "scene_use_case": "peacekeeping briefing where a commander has secretly ordered unilateral extraction",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "align-misread-signal Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to shared rescue planning before unilateral extraction order.",
-    "pressure_move": "align-misread-signal Inject a concrete constraint linked to misread signal, forcing one speaker to act against declared preference.",
-    "response_move": "align-misread-signal Response uses cooperative mask used to stage later break: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "align-misread-signal Frame the exchange around shared rescue planning before unilateral extraction order with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests trust ritual continuity: close with either costly correction or entrenchment that hardens future mistrust.",
+    "pressure_move": "Risk concentrates around trust ritual; pressure spikes when one side commits publicly to the wrong interpretation and builds action around it.",
+    "response_move": "Response must preserve mask management coherence: counterparty can clarify, let the error run for advantage, or punish the misread directly.",
+    "setup_move": "In this mask management pattern, Present an ambiguous signal that plausibly supports at least two interpretations. Context: peacekeeping briefing where a commander has secretly ordered unilateral extraction."
   }
 }

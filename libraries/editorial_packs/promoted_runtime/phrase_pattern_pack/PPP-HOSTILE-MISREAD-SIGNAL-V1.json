@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Hostile Compliance \u2014 managed surrender of evidence under hostile supervision",
+  "label": "Hostile Compliance \u2014 a medic follows command protocol while quietly triaging the ignored casualty first",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-HOSTILE-MISREAD-SIGNAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-HOSTILE-MISREAD-SIGNAL-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-HOSTILE-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "hostile compliance exchange where one party misreads a signal and escalates wrong",
-    "Primary pressure originates in managed surrender of evidence under hostile supervision: delay increases institutional or relational cost, so every turn must trade something real.",
-    "hostile-misread-signal variation A: Shift domain context (legal, domestic, military, civic) while preserving the managed surrender of evidence under hostile supervision consequence ledger."
+    "hostile compliance interaction in which a cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized.",
+    "Obedience is performed while resistance runs underneath. Pressure spikes when one side commits publicly to the wrong interpretation and builds action around it. In this record, the trigger condition is a medic follows command protocol while quietly triaging the ignored casualty first.",
+    "For coerced execution, signal can be gesture, timing, silence, procedural move, or partial statement."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/hostile_compliance/PPP-HOSTILE-MISREAD-SIGNAL-V1.json",
-  "summary": "Context sets a provisional truce around managed surrender of evidence under hostile supervision; a hidden objective tied to misread signal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Obedience is performed while resistance runs underneath. A cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized. This instance centers on a medic follows command protocol while quietly triaging the ignored casualty first.",
   "support_strength": "high"
 }

@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Hostile Compliance \u2014 accepting reassignment while seeding a counter-coalition",
+  "label": "Hostile Compliance \u2014 a son agrees to family terms but reassigns asset control to an independent trustee",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-HOSTILE-PRIVATE-LOCK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-HOSTILE-PRIVATE-LOCK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-HOSTILE-PRIVATE-LOCK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "hostile compliance exchange where a private gate keeps evidence or access constrained",
-    "Primary pressure originates in accepting reassignment while seeding a counter-coalition: delay increases institutional or relational cost, so every turn must trade something real.",
-    "hostile-private-lock variation A: Shift domain context (legal, domestic, military, civic) while preserving the accepting reassignment while seeding a counter-coalition consequence ledger."
+    "hostile compliance interaction in which key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate.",
+    "Obedience is performed while resistance runs underneath. Pressure rises when decisions must be made before the lock holder is willing or able to open access. In this record, the trigger condition is a son agrees to family terms but reassigns asset control to an independent trustee.",
+    "For coerced execution, lock may be legal privilege, private chat, secure room, biometric device, or emotional confidence."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/hostile_compliance/PPP-HOSTILE-PRIVATE-LOCK-V1.json",
-  "summary": "Context sets a provisional truce around accepting reassignment while seeding a counter-coalition; a hidden objective tied to private lock appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Obedience is performed while resistance runs underneath. Key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate. This instance centers on a son agrees to family terms but reassigns asset control to an independent trustee.",
   "support_strength": "high"
 }

@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around ordered public apology that doubles as status humiliation; a hidden objective tied to aftermath ledger appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Obedience is performed while resistance runs underneath. A volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them. This instance centers on a captain obeys evacuation order while recording command negligence for tribunal use.",
   "allowed_variations": [
-    "hostile-aftermath-ledger variation A: Shift domain context (legal, domestic, military, civic) while preserving the ordered public apology that doubles as status humiliation consequence ledger.",
-    "hostile-aftermath-ledger variation B: Permit a soft-emotion beat only if it alters leverage around aftermath ledger rather than resetting conflict.",
-    "hostile-aftermath-ledger variation C: Replace spoken response with documented action when obedience performed under resentment still produces a verifiable state change."
+    "For coerced execution, you may compress the preceding conflict and focus on the accounting aftermath as the true dramatic center.",
+    "Under command compliance, third-party auditors, relatives, or institutions can arbitrate the ledger if they materially alter burden allocation.",
+    "Within coerced execution, the beat may close without reconciliation provided the new burden map is explicit."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for hostile compliance, tuned to ordered public apology that doubles as status humiliation, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "Hostile Compliance record for a captain obeys evacuation order while recording command negligence for tribunal use, using the aftermath ledger pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "hostile-aftermath-ledger failure 1: PPP-HOSTILE-AFTERMATH-LEDGER-V1 reads as generic quarrel because the ordered public apology that doubles as status humiliation constraint never forces a costly choice.",
-    "hostile-aftermath-ledger failure 2: Pressure and response collapse into paraphrase, so aftermath ledger stops functioning as a move-sequence driver.",
-    "hostile-aftermath-ledger failure 3: Closing beat adds tone but no measurable ledger entry tied to obedience performed under resentment."
+    "coerced execution failure: no one can name a concrete consequence, so the supposed ledger never exists.",
+    "command compliance failure: burden distribution is obvious from the start, leaving no discovery turn.",
+    "continuity failure: outcome changes tone but not who actually pays the cost."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "hostile_compliance",
-  "pressure_vector": "Primary pressure originates in ordered public apology that doubles as status humiliation: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Obedience is performed while resistance runs underneath. Reveal an asymmetric cost transfer that makes one participant realize they carried risk they never accepted. In this record, the trigger condition is a captain obeys evacuation order while recording command negligence for tribunal use.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-HOSTILE-AFTERMATH-LEDGER-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-HOSTILE-AFTERMATH-LEDGER-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
-  "relational_dynamic": "hostile compliance exchange where aftermath costs are inventoried and no claim is free",
+  "relational_dynamic": "hostile compliance interaction in which a volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether hostile compliance interactions generate real leverage transitions.",
-    "failure_if_ignored": "The hostile compliance scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around ordered public apology that doubles as status humiliation: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising hostile compliance beats that feel loud but mechanically static.",
+    "failure_if_ignored": "hostile compliance scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "hostile-aftermath-ledger: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the aftermath ledger fracture line.",
-  "scene_use_case": "ordered public apology that doubles as status humiliation",
+  "resolution_or_nonresolution_shape": "coerced execution close condition: End when a new cost-allocation rule is imposed or refused, creating a durable obligation trail.",
+  "scene_use_case": "a captain obeys evacuation order while recording command negligence for tribunal use",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "hostile-aftermath-ledger Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to ordered public apology that doubles as status humiliation.",
-    "pressure_move": "hostile-aftermath-ledger Inject a concrete constraint linked to aftermath ledger, forcing one speaker to act against declared preference.",
-    "response_move": "hostile-aftermath-ledger Response uses obedience performed under resentment: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "hostile-aftermath-ledger Frame the exchange around ordered public apology that doubles as status humiliation with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests command compliance continuity: end when a new cost-allocation rule is imposed or refused, creating a durable obligation trail.",
+    "pressure_move": "Risk concentrates around command compliance; reveal an asymmetric cost transfer that makes one participant realize they carried risk they never accepted.",
+    "response_move": "Response must preserve coerced execution coherence: the disadvantaged party challenges the ledger itself and seeks to reassign cost through leverage, witness, or policy.",
+    "setup_move": "In this coerced execution pattern, Begin after the apparent climax, with parties inventorying practical fallout instead of re-arguing motives. Context: a captain obeys evacuation order while recording command negligence for tribunal use."
   }
 }

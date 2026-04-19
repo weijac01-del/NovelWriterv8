@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "False Alignment Before Rupture \u2014 joint press statement before one side discloses private messages",
+  "label": "False Alignment Before Rupture \u2014 co-authored grant pitch right before one researcher files an authorship grievance",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-ALIGN-HIDDEN-RESISTANCE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-ALIGN-HIDDEN-RESISTANCE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-ALIGN-HIDDEN-RESISTANCE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "false alignment before rupture exchange where surface compliance hides active counter-moves",
-    "Primary pressure originates in joint press statement before one side discloses private messages: delay increases institutional or relational cost, so every turn must trade something real.",
-    "align-hidden-resistance variation A: Shift domain context (legal, domestic, military, civic) while preserving the joint press statement before one side discloses private messages consequence ledger."
+    "false alignment before rupture interaction in which one party signals cooperation while quietly executing a counter-line that undermines the apparent agreement.",
+    "Apparent alignment is staged for tactical betrayal. Introduce evidence that compliance and sabotage are running simultaneously. In this record, the trigger condition is co-authored grant pitch right before one researcher files an authorship grievance.",
+    "For mask management, concealed resistance can be administrative, emotional, procedural, financial, or operational."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-HIDDEN-RESISTANCE-V1.json",
-  "summary": "Context sets a provisional truce around joint press statement before one side discloses private messages; a hidden objective tied to hidden resistance appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Apparent alignment is staged for tactical betrayal. One party signals cooperation while quietly executing a counter-line that undermines the apparent agreement. This instance centers on co-authored grant pitch right before one researcher files an authorship grievance.",
   "support_strength": "high"
 }

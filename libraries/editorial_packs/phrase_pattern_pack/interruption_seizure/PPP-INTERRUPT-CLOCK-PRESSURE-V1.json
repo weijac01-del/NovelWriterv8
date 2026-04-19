@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around seizing a negotiation turn with a procedural objection; a hidden objective tied to clock pressure appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Turn ownership is captured mid-flow. An interaction is forced into acceleration; the clock strips away rhetorical safety and exposes priorities. This instance centers on a reconciliation speech is seized by a budget alarm proving the promise is unfunded.",
   "allowed_variations": [
-    "interrupt-clock-pressure variation A: Shift domain context (legal, domestic, military, civic) while preserving the seizing a negotiation turn with a procedural objection consequence ledger.",
-    "interrupt-clock-pressure variation B: Permit a soft-emotion beat only if it alters leverage around clock pressure rather than resetting conflict.",
-    "interrupt-clock-pressure variation C: Replace spoken response with documented action when turn control seized by abrupt intervention still produces a verifiable state change."
+    "For floor control, the clock can be legal, medical, logistical, relational, or security-based.",
+    "Under speaking order, you may intercut with physical action as long as response cost is still measured in time loss.",
+    "Within floor control, a missed deadline is acceptable only if the consequence lands immediately in-scene."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for interruption seizure, tuned to seizing a negotiation turn with a procedural objection, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "Interruption Seizure record for a reconciliation speech is seized by a budget alarm proving the promise is unfunded, using the clock pressure pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "interrupt-clock-pressure failure 1: PPP-INTERRUPT-CLOCK-PRESSURE-V1 reads as generic quarrel because the seizing a negotiation turn with a procedural objection constraint never forces a costly choice.",
-    "interrupt-clock-pressure failure 2: Pressure and response collapse into paraphrase, so clock pressure stops functioning as a move-sequence driver.",
-    "interrupt-clock-pressure failure 3: Closing beat adds tone but no measurable ledger entry tied to turn control seized by abrupt intervention."
+    "floor control failure: urgency is declared but no timestamp or trigger exists.",
+    "speaking order failure: extra dialogue carries no additional penalty, so pace is cosmetic.",
+    "continuity failure: ending ignores whether deadline was met, missed, or renegotiated."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "interruption_seizure",
-  "pressure_vector": "Primary pressure originates in seizing a negotiation turn with a procedural objection: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Turn ownership is captured mid-flow. Every response consumes scarce time, so silence, clarification, and delay each carry distinct penalties. In this record, the trigger condition is a reconciliation speech is seized by a budget alarm proving the promise is unfunded.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-INTERRUPT-CLOCK-PRESSURE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-INTERRUPT-CLOCK-PRESSURE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-INTERRUPT-CLOCK-PRESSURE-V1",
-  "relational_dynamic": "interruption seizure exchange where time compression forces priority over politeness",
+  "relational_dynamic": "interruption seizure interaction in which an interaction is forced into acceleration; the clock strips away rhetorical safety and exposes priorities.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether interruption seizure interactions generate real leverage transitions.",
-    "failure_if_ignored": "The interruption seizure scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around seizing a negotiation turn with a procedural objection: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising interruption seizure beats that feel loud but mechanically static.",
+    "failure_if_ignored": "interruption seizure scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "interrupt-clock-pressure: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the clock pressure fracture line.",
-  "scene_use_case": "seizing a negotiation turn with a procedural objection",
+  "resolution_or_nonresolution_shape": "floor control close condition: Conclude at the deadline edge with a decision made under incomplete comfort and visible trade-off.",
+  "scene_use_case": "a reconciliation speech is seized by a budget alarm proving the promise is unfunded",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "fast",
   "turn_structure": {
-    "follow_through_move": "interrupt-clock-pressure Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to seizing a negotiation turn with a procedural objection.",
-    "pressure_move": "interrupt-clock-pressure Inject a concrete constraint linked to clock pressure, forcing one speaker to act against declared preference.",
-    "response_move": "interrupt-clock-pressure Response uses turn control seized by abrupt intervention: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "interrupt-clock-pressure Frame the exchange around seizing a negotiation turn with a procedural objection with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests speaking order continuity: conclude at the deadline edge with a decision made under incomplete comfort and visible trade-off.",
+    "pressure_move": "Risk concentrates around speaking order; every response consumes scarce time, so silence, clarification, and delay each carry distinct penalties.",
+    "response_move": "Response must preserve floor control coherence: participants shorten strategy, abandon niceties, and reveal hierarchy through whose tasks are deferred.",
+    "setup_move": "In this floor control pattern, Establish an irreversible deadline linked to the scene objective, not a vague sense of urgency. Context: a reconciliation speech is seized by a budget alarm proving the promise is unfunded."
   }
 }

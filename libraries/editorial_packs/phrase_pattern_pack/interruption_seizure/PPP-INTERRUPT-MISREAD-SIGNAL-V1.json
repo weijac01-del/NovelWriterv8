@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around hijacking briefing flow to redirect blame trajectory; a hidden objective tied to misread signal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Turn ownership is captured mid-flow. A cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized. This instance centers on a labor vote update is cut by eligibility records that nullify half the ballots.",
   "allowed_variations": [
-    "interrupt-misread-signal variation A: Shift domain context (legal, domestic, military, civic) while preserving the hijacking briefing flow to redirect blame trajectory consequence ledger.",
-    "interrupt-misread-signal variation B: Permit a soft-emotion beat only if it alters leverage around misread signal rather than resetting conflict.",
-    "interrupt-misread-signal variation C: Replace spoken response with documented action when turn control seized by abrupt intervention still produces a verifiable state change."
+    "For floor control, signal can be gesture, timing, silence, procedural move, or partial statement.",
+    "Under speaking order, misread may be honest, biased, or deliberate self-deception.",
+    "Within floor control, correction can be immediate or delayed if delay itself raises stakes."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for interruption seizure, tuned to hijacking briefing flow to redirect blame trajectory, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "Interruption Seizure record for a labor vote update is cut by eligibility records that nullify half the ballots, using the misread signal pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "interrupt-misread-signal failure 1: PPP-INTERRUPT-MISREAD-SIGNAL-V1 reads as generic quarrel because the hijacking briefing flow to redirect blame trajectory constraint never forces a costly choice.",
-    "interrupt-misread-signal failure 2: Pressure and response collapse into paraphrase, so misread signal stops functioning as a move-sequence driver.",
-    "interrupt-misread-signal failure 3: Closing beat adds tone but no measurable ledger entry tied to turn control seized by abrupt intervention."
+    "floor control failure: signal has only one obvious meaning, so misread feels contrived.",
+    "speaking order failure: no action follows from the mistaken interpretation.",
+    "continuity failure: correction occurs without cost, consequence, or embarrassment."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "interruption_seizure",
-  "pressure_vector": "Primary pressure originates in hijacking briefing flow to redirect blame trajectory: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Turn ownership is captured mid-flow. Pressure spikes when one side commits publicly to the wrong interpretation and builds action around it. In this record, the trigger condition is a labor vote update is cut by eligibility records that nullify half the ballots.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-INTERRUPT-MISREAD-SIGNAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-INTERRUPT-MISREAD-SIGNAL-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-INTERRUPT-MISREAD-SIGNAL-V1",
-  "relational_dynamic": "interruption seizure exchange where one party misreads a signal and escalates wrong",
+  "relational_dynamic": "interruption seizure interaction in which a cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether interruption seizure interactions generate real leverage transitions.",
-    "failure_if_ignored": "The interruption seizure scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around hijacking briefing flow to redirect blame trajectory: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising interruption seizure beats that feel loud but mechanically static.",
+    "failure_if_ignored": "interruption seizure scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "interrupt-misread-signal: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the misread signal fracture line.",
-  "scene_use_case": "hijacking briefing flow to redirect blame trajectory",
+  "resolution_or_nonresolution_shape": "floor control close condition: Close with either costly correction or entrenchment that hardens future mistrust.",
+  "scene_use_case": "a labor vote update is cut by eligibility records that nullify half the ballots",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "interrupt-misread-signal Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to hijacking briefing flow to redirect blame trajectory.",
-    "pressure_move": "interrupt-misread-signal Inject a concrete constraint linked to misread signal, forcing one speaker to act against declared preference.",
-    "response_move": "interrupt-misread-signal Response uses turn control seized by abrupt intervention: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "interrupt-misread-signal Frame the exchange around hijacking briefing flow to redirect blame trajectory with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests speaking order continuity: close with either costly correction or entrenchment that hardens future mistrust.",
+    "pressure_move": "Risk concentrates around speaking order; pressure spikes when one side commits publicly to the wrong interpretation and builds action around it.",
+    "response_move": "Response must preserve floor control coherence: counterparty can clarify, let the error run for advantage, or punish the misread directly.",
+    "setup_move": "In this floor control pattern, Present an ambiguous signal that plausibly supports at least two interpretations. Context: a labor vote update is cut by eligibility records that nullify half the ballots."
   }
 }

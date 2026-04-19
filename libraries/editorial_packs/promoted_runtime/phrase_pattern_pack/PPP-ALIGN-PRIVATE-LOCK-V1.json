@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "False Alignment Before Rupture \u2014 co-authorship truce before citation sabotage",
+  "label": "False Alignment Before Rupture \u2014 shared courtroom strategy preceding an intentional witness contradiction",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-ALIGN-PRIVATE-LOCK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-ALIGN-PRIVATE-LOCK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-ALIGN-PRIVATE-LOCK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "false alignment before rupture exchange where a private gate keeps evidence or access constrained",
-    "Primary pressure originates in co-authorship truce before citation sabotage: delay increases institutional or relational cost, so every turn must trade something real.",
-    "align-private-lock variation A: Shift domain context (legal, domestic, military, civic) while preserving the co-authorship truce before citation sabotage consequence ledger."
+    "false alignment before rupture interaction in which key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate.",
+    "Apparent alignment is staged for tactical betrayal. Pressure rises when decisions must be made before the lock holder is willing or able to open access. In this record, the trigger condition is shared courtroom strategy preceding an intentional witness contradiction.",
+    "For mask management, lock may be legal privilege, private chat, secure room, biometric device, or emotional confidence."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-PRIVATE-LOCK-V1.json",
-  "summary": "Context sets a provisional truce around co-authorship truce before citation sabotage; a hidden objective tied to private lock appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Apparent alignment is staged for tactical betrayal. Key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate. This instance centers on shared courtroom strategy preceding an intentional witness contradiction.",
   "support_strength": "high"
 }

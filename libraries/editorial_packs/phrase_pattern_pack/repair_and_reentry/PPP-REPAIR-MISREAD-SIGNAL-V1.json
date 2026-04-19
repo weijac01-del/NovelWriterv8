@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around group reintegration after failed mission with accountability round; a hidden objective tied to misread signal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Reentry is negotiated through conditional trust. A cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized. This instance centers on a dismissed aide returns through court-ordered transition work with full transcript logging.",
   "allowed_variations": [
-    "repair-misread-signal variation A: Shift domain context (legal, domestic, military, civic) while preserving the group reintegration after failed mission with accountability round consequence ledger.",
-    "repair-misread-signal variation B: Permit a soft-emotion beat only if it alters leverage around misread signal rather than resetting conflict.",
-    "repair-misread-signal variation C: Replace spoken response with documented action when relationship repair negotiated with guarded reaccess still produces a verifiable state change."
+    "For boundary repair, signal can be gesture, timing, silence, procedural move, or partial statement.",
+    "Under access restoration, misread may be honest, biased, or deliberate self-deception.",
+    "Within boundary repair, correction can be immediate or delayed if delay itself raises stakes."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for repair and reentry, tuned to group reintegration after failed mission with accountability round, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "Repair And Reentry record for a dismissed aide returns through court-ordered transition work with full transcript logging, using the misread signal pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "repair-misread-signal failure 1: PPP-REPAIR-MISREAD-SIGNAL-V1 reads as generic quarrel because the group reintegration after failed mission with accountability round constraint never forces a costly choice.",
-    "repair-misread-signal failure 2: Pressure and response collapse into paraphrase, so misread signal stops functioning as a move-sequence driver.",
-    "repair-misread-signal failure 3: Closing beat adds tone but no measurable ledger entry tied to relationship repair negotiated with guarded reaccess."
+    "boundary repair failure: signal has only one obvious meaning, so misread feels contrived.",
+    "access restoration failure: no action follows from the mistaken interpretation.",
+    "continuity failure: correction occurs without cost, consequence, or embarrassment."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "repair_and_reentry",
-  "pressure_vector": "Primary pressure originates in group reintegration after failed mission with accountability round: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Reentry is negotiated through conditional trust. Pressure spikes when one side commits publicly to the wrong interpretation and builds action around it. In this record, the trigger condition is a dismissed aide returns through court-ordered transition work with full transcript logging.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-REPAIR-MISREAD-SIGNAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-REPAIR-MISREAD-SIGNAL-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-REPAIR-MISREAD-SIGNAL-V1",
-  "relational_dynamic": "repair and reentry exchange where one party misreads a signal and escalates wrong",
+  "relational_dynamic": "repair and reentry interaction in which a cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether repair and reentry interactions generate real leverage transitions.",
-    "failure_if_ignored": "The repair and reentry scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around group reintegration after failed mission with accountability round: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising repair and reentry beats that feel loud but mechanically static.",
+    "failure_if_ignored": "repair and reentry scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "repair-misread-signal: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the misread signal fracture line.",
-  "scene_use_case": "group reintegration after failed mission with accountability round",
+  "resolution_or_nonresolution_shape": "boundary repair close condition: Close with either costly correction or entrenchment that hardens future mistrust.",
+  "scene_use_case": "a dismissed aide returns through court-ordered transition work with full transcript logging",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "repair-misread-signal Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to group reintegration after failed mission with accountability round.",
-    "pressure_move": "repair-misread-signal Inject a concrete constraint linked to misread signal, forcing one speaker to act against declared preference.",
-    "response_move": "repair-misread-signal Response uses relationship repair negotiated with guarded reaccess: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "repair-misread-signal Frame the exchange around group reintegration after failed mission with accountability round with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests access restoration continuity: close with either costly correction or entrenchment that hardens future mistrust.",
+    "pressure_move": "Risk concentrates around access restoration; pressure spikes when one side commits publicly to the wrong interpretation and builds action around it.",
+    "response_move": "Response must preserve boundary repair coherence: counterparty can clarify, let the error run for advantage, or punish the misread directly.",
+    "setup_move": "In this boundary repair pattern, Present an ambiguous signal that plausibly supports at least two interpretations. Context: a dismissed aide returns through court-ordered transition work with full transcript logging."
   }
 }

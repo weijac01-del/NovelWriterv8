@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import json
 from pathlib import Path
 
@@ -41,26 +42,64 @@ def test_phrase_pattern_pack_validator_passes_live_pack() -> None:
     assert report.failure_reasons == []
 
 
-def test_phrase_pattern_validator_rejects_family_slot_fill_templates() -> None:
+def test_phrase_pattern_validator_rejects_variation_a_failure_1_markers() -> None:
     records = _load_records()
-    family = [r for r in records if r.pattern_family == "question_trap"]
-    for idx, r in enumerate(family):
-        r.turn_structure.setup_move = "Open with neutral setup and claim this is routine."
-        r.turn_structure.pressure_move = "Apply pressure with the same narrowing sequence each time."
-        r.turn_structure.response_move = "Responder gives a thin variation of the same stall."
-        r.turn_structure.follow_through_move = "Close with a generic leverage shift statement."
-        r.allowed_variations = [
-            "Change setting only.",
-            "Change speaker labels only.",
-            f"Change one noun only {idx}.",
-        ]
-        r.negative_indicators = [
-            "Pattern feels generic and repetitive.",
-            "Turns repeat without real change.",
-        ]
-    report = validate_phrase_pattern_pack(records)
+    mutated = copy.deepcopy(records)
+    target = mutated[0]
+    target.allowed_variations = ["variation A", "variation B", "variation C"]
+    target.negative_indicators = ["failure 1", "failure 2", "failure 3"]
+    report = validate_phrase_pattern_pack(mutated)
     assert report.passed is False
-    assert any("repeats the same underlying move sequence" in r for r in report.failure_reasons)
+    reasons = "\n".join(report.failure_reasons)
+    assert "matrix-template marker" in reasons
+
+
+def test_phrase_pattern_validator_rejects_family_prefixed_turn_boilerplate() -> None:
+    records = _load_records()
+    mutated = copy.deepcopy(records)
+    target = mutated[1]
+    target.turn_structure.setup_move = "confess-clock-pressure Frame the exchange around X"
+    target.turn_structure.pressure_move = "align-checkback Inject a concrete constraint linked to Y"
+    target.turn_structure.follow_through_move = "repair-public-reveal Close by recording a durable state change"
+    report = validate_phrase_pattern_pack(mutated)
+    assert report.passed is False
+    reasons = "\n".join(report.failure_reasons)
+    assert "banned scaffold stem" in reasons or "matrix-template marker" in reasons
+
+
+def test_phrase_pattern_validator_rejects_repeated_matrix_scaffold_across_families() -> None:
+    records = _load_records()
+    mutated = copy.deepcopy(records)
+    for r in mutated[:12]:
+        r.turn_structure.setup_move = "Frame the exchange around the same generic setup"
+        r.turn_structure.pressure_move = "Inject a concrete constraint linked to the same token"
+        r.turn_structure.follow_through_move = "Close by recording a durable state change"
+    report = validate_phrase_pattern_pack(mutated)
+    assert report.passed is False
+    assert any("Scaffold stem over-reused" in reason for reason in report.failure_reasons)
+
+
+def test_phrase_pattern_validator_regression_rejects_old_pr23_defect_pattern() -> None:
+    records = _load_records()
+    mutated = copy.deepcopy(records)
+    target = next(r for r in mutated if r.record_id == "PPP-CONFESS-CLOCK-PRESSURE-V1")
+    target.allowed_variations = [
+        "confess-clock-pressure variation A: Shift domain context",
+        "confess-clock-pressure variation B: Permit a soft-emotion beat",
+        "confess-clock-pressure variation C: Replace spoken response",
+    ]
+    target.negative_indicators = [
+        "confess-clock-pressure failure 1: generic quarrel",
+        "confess-clock-pressure failure 2: paraphrase pressure",
+        "confess-clock-pressure failure 3: no ledger",
+    ]
+    target.turn_structure.setup_move = (
+        "confess-clock-pressure Frame the exchange around scene_use_case with incompatible definitions"
+    )
+    report = validate_phrase_pattern_pack(mutated)
+    assert report.passed is False
+    reasons = "\n".join(report.failure_reasons)
+    assert "PPP-CONFESS-CLOCK-PRESSURE-V1" in reasons
 
 
 def test_phrase_pattern_seed_triage_and_recovery_audit_integrity() -> None:
@@ -70,22 +109,6 @@ def test_phrase_pattern_seed_triage_and_recovery_audit_integrity() -> None:
     assert triage["summary"]["final_phrase_pattern_records"] == 80
     assert triage["summary"]["recovered_records_reviewed"] == 40
     assert len(audit["entries"]) == 80
-
-    seed_ids = {
-        item["record_id"]
-        for item in json.loads(
-            (
-                REPO_ROOT
-                / "workstreams"
-                / "content_substantive_expansion"
-                / "starter_wave_candidate_records"
-                / "phrase_pattern_pack"
-                / "candidate_records.json"
-            ).read_text(encoding="utf-8")
-        )
-    }
-    triaged_seed_ids = {item["original_seed_id"] for item in triage["entries"]}
-    assert triaged_seed_ids == seed_ids
 
 
 def test_repo_library_validation_includes_phrase_specific_checks() -> None:

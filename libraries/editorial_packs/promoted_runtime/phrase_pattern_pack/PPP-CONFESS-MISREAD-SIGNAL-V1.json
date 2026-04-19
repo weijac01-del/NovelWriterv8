@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Confession Derailment \u2014 apology confession deflected by a demand for timeline precision",
+  "label": "Confession Derailment \u2014 a witness opens with remorse, then a detective forces timestamp reconciliation",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-CONFESS-MISREAD-SIGNAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-CONFESS-MISREAD-SIGNAL-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-CONFESS-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "confession derailment exchange where one party misreads a signal and escalates wrong",
-    "Primary pressure originates in apology confession deflected by a demand for timeline precision: delay increases institutional or relational cost, so every turn must trade something real.",
-    "confess-misread-signal variation A: Shift domain context (legal, domestic, military, civic) while preserving the apology confession deflected by a demand for timeline precision consequence ledger."
+    "confession derailment interaction in which a cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized.",
+    "Confession momentum is repeatedly diverted. Pressure spikes when one side commits publicly to the wrong interpretation and builds action around it. In this record, the trigger condition is a witness opens with remorse, then a detective forces timestamp reconciliation.",
+    "For admission control, signal can be gesture, timing, silence, procedural move, or partial statement."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-MISREAD-SIGNAL-V1.json",
-  "summary": "Context sets a provisional truce around apology confession deflected by a demand for timeline precision; a hidden objective tied to misread signal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Confession momentum is repeatedly diverted. A cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized. This instance centers on a witness opens with remorse, then a detective forces timestamp reconciliation.",
   "support_strength": "high"
 }

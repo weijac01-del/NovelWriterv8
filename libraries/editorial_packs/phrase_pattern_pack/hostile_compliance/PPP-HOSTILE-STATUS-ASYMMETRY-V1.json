@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around executing evacuation orders while quietly protecting a blacklisted ally; a hidden objective tied to status asymmetry appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Obedience is performed while resistance runs underneath. Hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing. This instance centers on a negotiator accepts a corridor search while tagging each breach for later sanctions.",
   "allowed_variations": [
-    "hostile-status-asymmetry variation A: Shift domain context (legal, domestic, military, civic) while preserving the executing evacuation orders while quietly protecting a blacklisted ally consequence ledger.",
-    "hostile-status-asymmetry variation B: Permit a soft-emotion beat only if it alters leverage around status asymmetry rather than resetting conflict.",
-    "hostile-status-asymmetry variation C: Replace spoken response with documented action when obedience performed under resentment still produces a verifiable state change."
+    "For coerced execution, status may derive from class, title, tenure, legality, age, or social capital.",
+    "Under command compliance, indirect speech, coded language, or formal channels can carry the challenge.",
+    "Within coerced execution, temporary role reversal is valid if its limits are explicit."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for hostile compliance, tuned to executing evacuation orders while quietly protecting a blacklisted ally, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "Hostile Compliance record for a negotiator accepts a corridor search while tagging each breach for later sanctions, using the status asymmetry pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "hostile-status-asymmetry failure 1: PPP-HOSTILE-STATUS-ASYMMETRY-V1 reads as generic quarrel because the executing evacuation orders while quietly protecting a blacklisted ally constraint never forces a costly choice.",
-    "hostile-status-asymmetry failure 2: Pressure and response collapse into paraphrase, so status asymmetry stops functioning as a move-sequence driver.",
-    "hostile-status-asymmetry failure 3: Closing beat adds tone but no measurable ledger entry tied to obedience performed under resentment."
+    "coerced execution failure: both parties take equal rhetorical risk despite declared hierarchy.",
+    "command compliance failure: challenge carries no penalty pathway.",
+    "continuity failure: final state leaves contest rights unchanged and undefined."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "hostile_compliance",
-  "pressure_vector": "Primary pressure originates in executing evacuation orders while quietly protecting a blacklisted ally: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Obedience is performed while resistance runs underneath. Pressure emerges when the lower-status participant needs to challenge terms without triggering direct sanction. In this record, the trigger condition is a negotiator accepts a corridor search while tagging each breach for later sanctions.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-HOSTILE-STATUS-ASYMMETRY-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-HOSTILE-STATUS-ASYMMETRY-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-HOSTILE-STATUS-ASYMMETRY-V1",
-  "relational_dynamic": "hostile compliance exchange where rank imbalance shapes who can risk direct speech",
+  "relational_dynamic": "hostile compliance interaction in which hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether hostile compliance interactions generate real leverage transitions.",
-    "failure_if_ignored": "The hostile compliance scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around executing evacuation orders while quietly protecting a blacklisted ally: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising hostile compliance beats that feel loud but mechanically static.",
+    "failure_if_ignored": "hostile compliance scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "hostile-status-asymmetry: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the status asymmetry fracture line.",
-  "scene_use_case": "executing evacuation orders while quietly protecting a blacklisted ally",
+  "resolution_or_nonresolution_shape": "coerced execution close condition: Conclude with a changed rule for who may contest decisions and under what protections.",
+  "scene_use_case": "a negotiator accepts a corridor search while tagging each breach for later sanctions",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "hostile-status-asymmetry Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to executing evacuation orders while quietly protecting a blacklisted ally.",
-    "pressure_move": "hostile-status-asymmetry Inject a concrete constraint linked to status asymmetry, forcing one speaker to act against declared preference.",
-    "response_move": "hostile-status-asymmetry Response uses obedience performed under resentment: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "hostile-status-asymmetry Frame the exchange around executing evacuation orders while quietly protecting a blacklisted ally with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests command compliance continuity: conclude with a changed rule for who may contest decisions and under what protections.",
+    "pressure_move": "Risk concentrates around command compliance; pressure emerges when the lower-status participant needs to challenge terms without triggering direct sanction.",
+    "response_move": "Response must preserve coerced execution coherence: higher-status actor can enforce protocol, grant protected dissent, or retaliate indirectly.",
+    "setup_move": "In this coerced execution pattern, Mark the rank gap and its penalties before substantive disagreement starts. Context: a negotiator accepts a corridor search while tagging each breach for later sanctions."
   }
 }

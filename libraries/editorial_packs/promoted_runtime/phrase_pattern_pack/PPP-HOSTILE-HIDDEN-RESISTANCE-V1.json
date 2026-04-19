@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Hostile Compliance \u2014 obedience to a legal settlement while preserving appeal leverage",
+  "label": "Hostile Compliance \u2014 a student follows a disciplinary contract while building an appeal packet in real time",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-HOSTILE-HIDDEN-RESISTANCE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-HOSTILE-HIDDEN-RESISTANCE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "hostile compliance exchange where surface compliance hides active counter-moves",
-    "Primary pressure originates in obedience to a legal settlement while preserving appeal leverage: delay increases institutional or relational cost, so every turn must trade something real.",
-    "hostile-hidden-resistance variation A: Shift domain context (legal, domestic, military, civic) while preserving the obedience to a legal settlement while preserving appeal leverage consequence ledger."
+    "hostile compliance interaction in which one party signals cooperation while quietly executing a counter-line that undermines the apparent agreement.",
+    "Obedience is performed while resistance runs underneath. Introduce evidence that compliance and sabotage are running simultaneously. In this record, the trigger condition is a student follows a disciplinary contract while building an appeal packet in real time.",
+    "For coerced execution, concealed resistance can be administrative, emotional, procedural, financial, or operational."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/hostile_compliance/PPP-HOSTILE-HIDDEN-RESISTANCE-V1.json",
-  "summary": "Context sets a provisional truce around obedience to a legal settlement while preserving appeal leverage; a hidden objective tied to hidden resistance appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Obedience is performed while resistance runs underneath. One party signals cooperation while quietly executing a counter-line that undermines the apparent agreement. This instance centers on a student follows a disciplinary contract while building an appeal packet in real time.",
   "support_strength": "high"
 }

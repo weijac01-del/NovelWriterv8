@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Confession Derailment \u2014 whistleblower confession stalled by witness-protection logistics",
+  "label": "Confession Derailment \u2014 a surgeon confesses an altered chart, then administrators switch to liability containment",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-CONFESS-PRIVATE-LOCK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-CONFESS-PRIVATE-LOCK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-CONFESS-PRIVATE-LOCK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "confession derailment exchange where a private gate keeps evidence or access constrained",
-    "Primary pressure originates in whistleblower confession stalled by witness-protection logistics: delay increases institutional or relational cost, so every turn must trade something real.",
-    "confess-private-lock variation A: Shift domain context (legal, domestic, military, civic) while preserving the whistleblower confession stalled by witness-protection logistics consequence ledger."
+    "confession derailment interaction in which key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate.",
+    "Confession momentum is repeatedly diverted. Pressure rises when decisions must be made before the lock holder is willing or able to open access. In this record, the trigger condition is a surgeon confesses an altered chart, then administrators switch to liability containment.",
+    "For admission control, lock may be legal privilege, private chat, secure room, biometric device, or emotional confidence."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-PRIVATE-LOCK-V1.json",
-  "summary": "Context sets a provisional truce around whistleblower confession stalled by witness-protection logistics; a hidden objective tied to private lock appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Confession momentum is repeatedly diverted. Key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate. This instance centers on a surgeon confesses an altered chart, then administrators switch to liability containment.",
   "support_strength": "high"
 }

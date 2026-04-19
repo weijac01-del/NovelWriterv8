@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around cutting off a confession to prevent self-incrimination on record; a hidden objective tied to checkback v1 appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Turn ownership is captured mid-flow. A matter thought settled is reopened later; the return visit is where hidden terms become actionable. This instance centers on a rescue briefing is interrupted by a map correction that voids the current plan.",
   "allowed_variations": [
-    "interrupt-checkback variation A: Shift domain context (legal, domestic, military, civic) while preserving the cutting off a confession to prevent self-incrimination on record consequence ledger.",
-    "interrupt-checkback variation B: Permit a soft-emotion beat only if it alters leverage around checkback v1 rather than resetting conflict.",
-    "interrupt-checkback variation C: Replace spoken response with documented action when turn control seized by abrupt intervention still produces a verifiable state change."
+    "For floor control, checkback can be written as text message, hearing reconvening, bedside revisit, or corridor ambush.",
+    "Under speaking order, a checkback may involve new evidence, but the core force is memory of the earlier commitment.",
+    "Within floor control, temporal distance can vary from minutes to years if reopening still changes present leverage."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for interruption seizure, tuned to cutting off a confession to prevent self-incrimination on record, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "Interruption Seizure record for a rescue briefing is interrupted by a map correction that voids the current plan, using the checkback pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "interrupt-checkback failure 1: PPP-INTERRUPT-CHECKBACK-V1 reads as generic quarrel because the cutting off a confession to prevent self-incrimination on record constraint never forces a costly choice.",
-    "interrupt-checkback failure 2: Pressure and response collapse into paraphrase, so checkback v1 stops functioning as a move-sequence driver.",
-    "interrupt-checkback failure 3: Closing beat adds tone but no measurable ledger entry tied to turn control seized by abrupt intervention."
+    "floor control failure: the revisit introduces a brand-new conflict unrelated to earlier terms.",
+    "speaking order failure: no previously stated commitment is quoted or tested.",
+    "continuity failure: the scene repeats old lines without changing future boundaries."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "interruption_seizure",
-  "pressure_vector": "Primary pressure originates in cutting off a confession to prevent self-incrimination on record: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Turn ownership is captured mid-flow. Pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed. In this record, the trigger condition is a rescue briefing is interrupted by a map correction that voids the current plan.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-INTERRUPT-CHECKBACK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-INTERRUPT-CHECKBACK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-INTERRUPT-CHECKBACK-V1",
-  "relational_dynamic": "interruption seizure exchange where pressure shifts conversation control",
+  "relational_dynamic": "interruption seizure interaction in which a matter thought settled is reopened later; the return visit is where hidden terms become actionable.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether interruption seizure interactions generate real leverage transitions.",
-    "failure_if_ignored": "The interruption seizure scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around cutting off a confession to prevent self-incrimination on record: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising interruption seizure beats that feel loud but mechanically static.",
+    "failure_if_ignored": "interruption seizure scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "interrupt-checkback: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the checkback v1 fracture line.",
-  "scene_use_case": "cutting off a confession to prevent self-incrimination on record",
+  "resolution_or_nonresolution_shape": "floor control close condition: Close with a revised boundary for future contact, not simply renewed argument.",
+  "scene_use_case": "a rescue briefing is interrupted by a map correction that voids the current plan",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "interrupt-checkback Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to cutting off a confession to prevent self-incrimination on record.",
-    "pressure_move": "interrupt-checkback Inject a concrete constraint linked to checkback v1, forcing one speaker to act against declared preference.",
-    "response_move": "interrupt-checkback Response uses turn control seized by abrupt intervention: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "interrupt-checkback Frame the exchange around cutting off a confession to prevent self-incrimination on record with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests speaking order continuity: close with a revised boundary for future contact, not simply renewed argument.",
+    "pressure_move": "Risk concentrates around speaking order; pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed.",
+    "response_move": "Response must preserve floor control coherence: responder must choose between honoring the reopened term, contesting prior interpretation, or paying reputational damage.",
+    "setup_move": "In this floor control pattern, Anchor the scene in a follow-up contact that appears routine until old language is quoted back precisely. Context: a rescue briefing is interrupted by a map correction that voids the current plan."
   }
 }

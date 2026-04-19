@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around admission of theft derailed by sudden caretaker emergency; a hidden objective tied to checkback v1 appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Confession momentum is repeatedly diverted. A matter thought settled is reopened later; the return visit is where hidden terms become actionable. This instance centers on a teenager starts admitting arson, but the parent redirects to insurance fraud exposure.",
   "allowed_variations": [
-    "confess-checkback variation A: Shift domain context (legal, domestic, military, civic) while preserving the admission of theft derailed by sudden caretaker emergency consequence ledger.",
-    "confess-checkback variation B: Permit a soft-emotion beat only if it alters leverage around checkback v1 rather than resetting conflict.",
-    "confess-checkback variation C: Replace spoken response with documented action when disclosure momentum diverted before completion still produces a verifiable state change."
+    "For admission control, checkback can be written as text message, hearing reconvening, bedside revisit, or corridor ambush.",
+    "Under truth-release sequence, a checkback may involve new evidence, but the core force is memory of the earlier commitment.",
+    "Within admission control, temporal distance can vary from minutes to years if reopening still changes present leverage."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for confession derailment, tuned to admission of theft derailed by sudden caretaker emergency, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "Confession Derailment record for a teenager starts admitting arson, but the parent redirects to insurance fraud exposure, using the checkback pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "confess-checkback failure 1: PPP-CONFESS-CHECKBACK-V1 reads as generic quarrel because the admission of theft derailed by sudden caretaker emergency constraint never forces a costly choice.",
-    "confess-checkback failure 2: Pressure and response collapse into paraphrase, so checkback v1 stops functioning as a move-sequence driver.",
-    "confess-checkback failure 3: Closing beat adds tone but no measurable ledger entry tied to disclosure momentum diverted before completion."
+    "admission control failure: the revisit introduces a brand-new conflict unrelated to earlier terms.",
+    "truth-release sequence failure: no previously stated commitment is quoted or tested.",
+    "continuity failure: the scene repeats old lines without changing future boundaries."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "confession_derailment",
-  "pressure_vector": "Primary pressure originates in admission of theft derailed by sudden caretaker emergency: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Confession momentum is repeatedly diverted. Pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed. In this record, the trigger condition is a teenager starts admitting arson, but the parent redirects to insurance fraud exposure.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-CONFESS-CHECKBACK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-CONFESS-CHECKBACK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-CONFESS-CHECKBACK-V1",
-  "relational_dynamic": "confession derailment exchange where pressure shifts conversation control",
+  "relational_dynamic": "confession derailment interaction in which a matter thought settled is reopened later; the return visit is where hidden terms become actionable.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether confession derailment interactions generate real leverage transitions.",
-    "failure_if_ignored": "The confession derailment scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around admission of theft derailed by sudden caretaker emergency: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising confession derailment beats that feel loud but mechanically static.",
+    "failure_if_ignored": "confession derailment scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "confess-checkback: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the checkback v1 fracture line.",
-  "scene_use_case": "admission of theft derailed by sudden caretaker emergency",
+  "resolution_or_nonresolution_shape": "admission control close condition: Close with a revised boundary for future contact, not simply renewed argument.",
+  "scene_use_case": "a teenager starts admitting arson, but the parent redirects to insurance fraud exposure",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "confess-checkback Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to admission of theft derailed by sudden caretaker emergency.",
-    "pressure_move": "confess-checkback Inject a concrete constraint linked to checkback v1, forcing one speaker to act against declared preference.",
-    "response_move": "confess-checkback Response uses disclosure momentum diverted before completion: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "confess-checkback Frame the exchange around admission of theft derailed by sudden caretaker emergency with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests truth-release sequence continuity: close with a revised boundary for future contact, not simply renewed argument.",
+    "pressure_move": "Risk concentrates around truth-release sequence; pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed.",
+    "response_move": "Response must preserve admission control coherence: responder must choose between honoring the reopened term, contesting prior interpretation, or paying reputational damage.",
+    "setup_move": "In this admission control pattern, Anchor the scene in a follow-up contact that appears routine until old language is quoted back precisely. Context: a teenager starts admitting arson, but the parent redirects to insurance fraud exposure."
   }
 }

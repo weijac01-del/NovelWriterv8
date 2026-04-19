@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "False Alignment Before Rupture \u2014 smiling consensus in board meeting before a surprise no-confidence motion",
+  "label": "False Alignment Before Rupture \u2014 joint crisis statement before one side releases a private audio file",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-ALIGN-AFTERMATH-LEDGER-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-ALIGN-AFTERMATH-LEDGER-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-ALIGN-AFTERMATH-LEDGER-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "false alignment before rupture exchange where aftermath costs are inventoried and no claim is free",
-    "Primary pressure originates in smiling consensus in board meeting before a surprise no-confidence motion: delay increases institutional or relational cost, so every turn must trade something real.",
-    "align-aftermath-ledger variation A: Shift domain context (legal, domestic, military, civic) while preserving the smiling consensus in board meeting before a surprise no-confidence motion consequence ledger."
+    "false alignment before rupture interaction in which a volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them.",
+    "Apparent alignment is staged for tactical betrayal. Reveal an asymmetric cost transfer that makes one participant realize they carried risk they never accepted. In this record, the trigger condition is joint crisis statement before one side releases a private audio file.",
+    "For mask management, you may compress the preceding conflict and focus on the accounting aftermath as the true dramatic center."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-AFTERMATH-LEDGER-V1.json",
-  "summary": "Context sets a provisional truce around smiling consensus in board meeting before a surprise no-confidence motion; a hidden objective tied to aftermath ledger appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Apparent alignment is staged for tactical betrayal. A volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them. This instance centers on joint crisis statement before one side releases a private audio file.",
   "support_strength": "high"
 }

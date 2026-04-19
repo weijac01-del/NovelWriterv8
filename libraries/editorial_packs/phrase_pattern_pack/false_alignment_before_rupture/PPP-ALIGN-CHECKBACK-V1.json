@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around apparently cooperative interview before strategic leak release; a hidden objective tied to checkback v1 appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Apparent alignment is staged for tactical betrayal. A matter thought settled is reopened later; the return visit is where hidden terms become actionable. This instance centers on boardroom consensus ritual minutes before a surprise no-confidence vote.",
   "allowed_variations": [
-    "align-checkback variation A: Shift domain context (legal, domestic, military, civic) while preserving the apparently cooperative interview before strategic leak release consequence ledger.",
-    "align-checkback variation B: Permit a soft-emotion beat only if it alters leverage around checkback v1 rather than resetting conflict.",
-    "align-checkback variation C: Replace spoken response with documented action when cooperative mask used to stage later break still produces a verifiable state change."
+    "For mask management, checkback can be written as text message, hearing reconvening, bedside revisit, or corridor ambush.",
+    "Under trust ritual, a checkback may involve new evidence, but the core force is memory of the earlier commitment.",
+    "Within mask management, temporal distance can vary from minutes to years if reopening still changes present leverage."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for false alignment before rupture, tuned to apparently cooperative interview before strategic leak release, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "False Alignment Before Rupture record for boardroom consensus ritual minutes before a surprise no-confidence vote, using the checkback pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "align-checkback failure 1: PPP-ALIGN-CHECKBACK-V1 reads as generic quarrel because the apparently cooperative interview before strategic leak release constraint never forces a costly choice.",
-    "align-checkback failure 2: Pressure and response collapse into paraphrase, so checkback v1 stops functioning as a move-sequence driver.",
-    "align-checkback failure 3: Closing beat adds tone but no measurable ledger entry tied to cooperative mask used to stage later break."
+    "mask management failure: the revisit introduces a brand-new conflict unrelated to earlier terms.",
+    "trust ritual failure: no previously stated commitment is quoted or tested.",
+    "continuity failure: the scene repeats old lines without changing future boundaries."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "false_alignment_before_rupture",
-  "pressure_vector": "Primary pressure originates in apparently cooperative interview before strategic leak release: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Apparent alignment is staged for tactical betrayal. Pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed. In this record, the trigger condition is boardroom consensus ritual minutes before a surprise no-confidence vote.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-ALIGN-CHECKBACK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-ALIGN-CHECKBACK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-ALIGN-CHECKBACK-V1",
-  "relational_dynamic": "false alignment before rupture exchange where pressure shifts conversation control",
+  "relational_dynamic": "false alignment before rupture interaction in which a matter thought settled is reopened later; the return visit is where hidden terms become actionable.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether false alignment before rupture interactions generate real leverage transitions.",
-    "failure_if_ignored": "The false alignment before rupture scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around apparently cooperative interview before strategic leak release: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising false alignment before rupture beats that feel loud but mechanically static.",
+    "failure_if_ignored": "false alignment before rupture scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "align-checkback: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the checkback v1 fracture line.",
-  "scene_use_case": "apparently cooperative interview before strategic leak release",
+  "resolution_or_nonresolution_shape": "mask management close condition: Close with a revised boundary for future contact, not simply renewed argument.",
+  "scene_use_case": "boardroom consensus ritual minutes before a surprise no-confidence vote",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "align-checkback Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to apparently cooperative interview before strategic leak release.",
-    "pressure_move": "align-checkback Inject a concrete constraint linked to checkback v1, forcing one speaker to act against declared preference.",
-    "response_move": "align-checkback Response uses cooperative mask used to stage later break: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "align-checkback Frame the exchange around apparently cooperative interview before strategic leak release with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests trust ritual continuity: close with a revised boundary for future contact, not simply renewed argument.",
+    "pressure_move": "Risk concentrates around trust ritual; pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed.",
+    "response_move": "Response must preserve mask management coherence: responder must choose between honoring the reopened term, contesting prior interpretation, or paying reputational damage.",
+    "setup_move": "In this mask management pattern, Anchor the scene in a follow-up contact that appears routine until old language is quoted back precisely. Context: boardroom consensus ritual minutes before a surprise no-confidence vote."
   }
 }

@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Hostile Compliance \u2014 compliance with a safety protocol while preparing to report misconduct",
+  "label": "Hostile Compliance \u2014 a debtor accepts repayment terms yet routes every step through public audit witnesses",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-HOSTILE-CLOCK-PRESSURE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-HOSTILE-CLOCK-PRESSURE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-HOSTILE-CLOCK-PRESSURE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "hostile compliance exchange where time compression forces priority over politeness",
-    "Primary pressure originates in compliance with a safety protocol while preparing to report misconduct: delay increases institutional or relational cost, so every turn must trade something real.",
-    "hostile-clock-pressure variation A: Shift domain context (legal, domestic, military, civic) while preserving the compliance with a safety protocol while preparing to report misconduct consequence ledger."
+    "hostile compliance interaction in which an interaction is forced into acceleration; the clock strips away rhetorical safety and exposes priorities.",
+    "Obedience is performed while resistance runs underneath. Every response consumes scarce time, so silence, clarification, and delay each carry distinct penalties. In this record, the trigger condition is a debtor accepts repayment terms yet routes every step through public audit witnesses.",
+    "For coerced execution, the clock can be legal, medical, logistical, relational, or security-based."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/hostile_compliance/PPP-HOSTILE-CLOCK-PRESSURE-V1.json",
-  "summary": "Context sets a provisional truce around compliance with a safety protocol while preparing to report misconduct; a hidden objective tied to clock pressure appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Obedience is performed while resistance runs underneath. An interaction is forced into acceleration; the clock strips away rhetorical safety and exposes priorities. This instance centers on a debtor accepts repayment terms yet routes every step through public audit witnesses.",
   "support_strength": "high"
 }

@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Interruption Seizure \u2014 cutting off a confession to prevent self-incrimination on record",
+  "label": "Interruption Seizure \u2014 a rescue briefing is interrupted by a map correction that voids the current plan",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-INTERRUPT-CHECKBACK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-INTERRUPT-CHECKBACK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-INTERRUPT-CHECKBACK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "interruption seizure exchange where pressure shifts conversation control",
-    "Primary pressure originates in cutting off a confession to prevent self-incrimination on record: delay increases institutional or relational cost, so every turn must trade something real.",
-    "interrupt-checkback variation A: Shift domain context (legal, domestic, military, civic) while preserving the cutting off a confession to prevent self-incrimination on record consequence ledger."
+    "interruption seizure interaction in which a matter thought settled is reopened later; the return visit is where hidden terms become actionable.",
+    "Turn ownership is captured mid-flow. Pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed. In this record, the trigger condition is a rescue briefing is interrupted by a map correction that voids the current plan.",
+    "For floor control, checkback can be written as text message, hearing reconvening, bedside revisit, or corridor ambush."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/interruption_seizure/PPP-INTERRUPT-CHECKBACK-V1.json",
-  "summary": "Context sets a provisional truce around cutting off a confession to prevent self-incrimination on record; a hidden objective tied to checkback v1 appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Turn ownership is captured mid-flow. A matter thought settled is reopened later; the return visit is where hidden terms become actionable. This instance centers on a rescue briefing is interrupted by a map correction that voids the current plan.",
   "support_strength": "high"
 }

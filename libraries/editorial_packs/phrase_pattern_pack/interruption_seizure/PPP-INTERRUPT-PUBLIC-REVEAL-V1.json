@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around interrupting a vote count with eligibility challenge evidence; a hidden objective tied to public reveal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Turn ownership is captured mid-flow. A hidden matter is disclosed in front of witnesses, converting private leverage into reputational stakes. This instance centers on a family apology is broken by a text thread proving prior coordination.",
   "allowed_variations": [
-    "interrupt-public-reveal variation A: Shift domain context (legal, domestic, military, civic) while preserving the interrupting a vote count with eligibility challenge evidence consequence ledger.",
-    "interrupt-public-reveal variation B: Permit a soft-emotion beat only if it alters leverage around public reveal rather than resetting conflict.",
-    "interrupt-public-reveal variation C: Replace spoken response with documented action when turn control seized by abrupt intervention still produces a verifiable state change."
+    "For floor control, audience can be courtroom, crew channel, family table, press scrum, or committee room.",
+    "Under speaking order, reveal may be factual or documentary, but visibility must alter incentive structure.",
+    "Within floor control, an attempted interruption is allowed if it changes what the audience believes."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for interruption seizure, tuned to interrupting a vote count with eligibility challenge evidence, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "Interruption Seizure record for a family apology is broken by a text thread proving prior coordination, using the public reveal pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "interrupt-public-reveal failure 1: PPP-INTERRUPT-PUBLIC-REVEAL-V1 reads as generic quarrel because the interrupting a vote count with eligibility challenge evidence constraint never forces a costly choice.",
-    "interrupt-public-reveal failure 2: Pressure and response collapse into paraphrase, so public reveal stops functioning as a move-sequence driver.",
-    "interrupt-public-reveal failure 3: Closing beat adds tone but no measurable ledger entry tied to turn control seized by abrupt intervention."
+    "floor control failure: no real witness exists, so reveal remains private.",
+    "speaking order failure: public fact is introduced but everyone behaves as if confidentiality still holds.",
+    "continuity failure: scene ends before reputational or procedural narrowing is established."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "interruption_seizure",
-  "pressure_vector": "Primary pressure originates in interrupting a vote count with eligibility challenge evidence: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Turn ownership is captured mid-flow. Pressure comes from irreversible witness memory and the impossibility of silent backtracking. In this record, the trigger condition is a family apology is broken by a text thread proving prior coordination.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-INTERRUPT-PUBLIC-REVEAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-INTERRUPT-PUBLIC-REVEAL-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-INTERRUPT-PUBLIC-REVEAL-V1",
-  "relational_dynamic": "interruption seizure exchange where public witness changes incentive and risk",
+  "relational_dynamic": "interruption seizure interaction in which a hidden matter is disclosed in front of witnesses, converting private leverage into reputational stakes.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether interruption seizure interactions generate real leverage transitions.",
-    "failure_if_ignored": "The interruption seizure scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around interrupting a vote count with eligibility challenge evidence: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising interruption seizure beats that feel loud but mechanically static.",
+    "failure_if_ignored": "interruption seizure scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "interrupt-public-reveal: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the public reveal fracture line.",
-  "scene_use_case": "interrupting a vote count with eligibility challenge evidence",
+  "resolution_or_nonresolution_shape": "floor control close condition: Close once public record is set and future options narrow accordingly.",
+  "scene_use_case": "a family apology is broken by a text thread proving prior coordination",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "interrupt-public-reveal Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to interrupting a vote count with eligibility challenge evidence.",
-    "pressure_move": "interrupt-public-reveal Inject a concrete constraint linked to public reveal, forcing one speaker to act against declared preference.",
-    "response_move": "interrupt-public-reveal Response uses turn control seized by abrupt intervention: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "interrupt-public-reveal Frame the exchange around interrupting a vote count with eligibility challenge evidence with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests speaking order continuity: close once public record is set and future options narrow accordingly.",
+    "pressure_move": "Risk concentrates around speaking order; pressure comes from irreversible witness memory and the impossibility of silent backtracking.",
+    "response_move": "Response must preserve floor control coherence: actors choose between denial, controlled admission, counter-reveal, or procedural shutdown.",
+    "setup_move": "In this floor control pattern, Begin with participants expecting private handling, then shift to visible audience conditions. Context: a family apology is broken by a text thread proving prior coordination."
   }
 }

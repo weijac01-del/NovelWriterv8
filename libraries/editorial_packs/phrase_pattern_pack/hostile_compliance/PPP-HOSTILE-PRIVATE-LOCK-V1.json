@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around accepting reassignment while seeding a counter-coalition; a hidden objective tied to private lock appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Obedience is performed while resistance runs underneath. Key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate. This instance centers on a son agrees to family terms but reassigns asset control to an independent trustee.",
   "allowed_variations": [
-    "hostile-private-lock variation A: Shift domain context (legal, domestic, military, civic) while preserving the accepting reassignment while seeding a counter-coalition consequence ledger.",
-    "hostile-private-lock variation B: Permit a soft-emotion beat only if it alters leverage around private lock rather than resetting conflict.",
-    "hostile-private-lock variation C: Replace spoken response with documented action when obedience performed under resentment still produces a verifiable state change."
+    "For coerced execution, lock may be legal privilege, private chat, secure room, biometric device, or emotional confidence.",
+    "Under command compliance, a surrogate witness can partially unlock context but should not erase gate asymmetry.",
+    "Within coerced execution, breaking the lock is allowed if immediate institutional or relational fallout is shown."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for hostile compliance, tuned to accepting reassignment while seeding a counter-coalition, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "Hostile Compliance record for a son agrees to family terms but reassigns asset control to an independent trustee, using the private lock pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "hostile-private-lock failure 1: PPP-HOSTILE-PRIVATE-LOCK-V1 reads as generic quarrel because the accepting reassignment while seeding a counter-coalition constraint never forces a costly choice.",
-    "hostile-private-lock failure 2: Pressure and response collapse into paraphrase, so private lock stops functioning as a move-sequence driver.",
-    "hostile-private-lock failure 3: Closing beat adds tone but no measurable ledger entry tied to obedience performed under resentment."
+    "coerced execution failure: everyone already has equivalent access.",
+    "command compliance failure: the lock is mentioned but never affects a decision.",
+    "continuity failure: unlocked information changes nothing about authority or next steps."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "hostile_compliance",
-  "pressure_vector": "Primary pressure originates in accepting reassignment while seeding a counter-coalition: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Obedience is performed while resistance runs underneath. Pressure rises when decisions must be made before the lock holder is willing or able to open access. In this record, the trigger condition is a son agrees to family terms but reassigns asset control to an independent trustee.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-HOSTILE-PRIVATE-LOCK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-HOSTILE-PRIVATE-LOCK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-HOSTILE-PRIVATE-LOCK-V1",
-  "relational_dynamic": "hostile compliance exchange where a private gate keeps evidence or access constrained",
+  "relational_dynamic": "hostile compliance interaction in which key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether hostile compliance interactions generate real leverage transitions.",
-    "failure_if_ignored": "The hostile compliance scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around accepting reassignment while seeding a counter-coalition: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising hostile compliance beats that feel loud but mechanically static.",
+    "failure_if_ignored": "hostile compliance scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "hostile-private-lock: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the private lock fracture line.",
-  "scene_use_case": "accepting reassignment while seeding a counter-coalition",
+  "resolution_or_nonresolution_shape": "coerced execution close condition: End with a concrete change in access rights or a documented refusal that escalates process.",
+  "scene_use_case": "a son agrees to family terms but reassigns asset control to an independent trustee",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "hostile-private-lock Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to accepting reassignment while seeding a counter-coalition.",
-    "pressure_move": "hostile-private-lock Inject a concrete constraint linked to private lock, forcing one speaker to act against declared preference.",
-    "response_move": "hostile-private-lock Response uses obedience performed under resentment: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "hostile-private-lock Frame the exchange around accepting reassignment while seeding a counter-coalition with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests command compliance continuity: end with a concrete change in access rights or a documented refusal that escalates process.",
+    "pressure_move": "Risk concentrates around command compliance; pressure rises when decisions must be made before the lock holder is willing or able to open access.",
+    "response_move": "Response must preserve coerced execution coherence: participants negotiate proxies, compel disclosure, or build contingencies around partial knowledge.",
+    "setup_move": "In this coerced execution pattern, State clearly what information is gated and which actors are excluded from direct access. Context: a son agrees to family terms but reassigns asset control to an independent trustee."
   }
 }

@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Interruption Seizure \u2014 seizing a negotiation turn with a procedural objection",
+  "label": "Interruption Seizure \u2014 a reconciliation speech is seized by a budget alarm proving the promise is unfunded",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-INTERRUPT-CLOCK-PRESSURE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-INTERRUPT-CLOCK-PRESSURE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-INTERRUPT-CLOCK-PRESSURE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "interruption seizure exchange where time compression forces priority over politeness",
-    "Primary pressure originates in seizing a negotiation turn with a procedural objection: delay increases institutional or relational cost, so every turn must trade something real.",
-    "interrupt-clock-pressure variation A: Shift domain context (legal, domestic, military, civic) while preserving the seizing a negotiation turn with a procedural objection consequence ledger."
+    "interruption seizure interaction in which an interaction is forced into acceleration; the clock strips away rhetorical safety and exposes priorities.",
+    "Turn ownership is captured mid-flow. Every response consumes scarce time, so silence, clarification, and delay each carry distinct penalties. In this record, the trigger condition is a reconciliation speech is seized by a budget alarm proving the promise is unfunded.",
+    "For floor control, the clock can be legal, medical, logistical, relational, or security-based."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/interruption_seizure/PPP-INTERRUPT-CLOCK-PRESSURE-V1.json",
-  "summary": "Context sets a provisional truce around seizing a negotiation turn with a procedural objection; a hidden objective tied to clock pressure appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Turn ownership is captured mid-flow. An interaction is forced into acceleration; the clock strips away rhetorical safety and exposes priorities. This instance centers on a reconciliation speech is seized by a budget alarm proving the promise is unfunded.",
   "support_strength": "high"
 }

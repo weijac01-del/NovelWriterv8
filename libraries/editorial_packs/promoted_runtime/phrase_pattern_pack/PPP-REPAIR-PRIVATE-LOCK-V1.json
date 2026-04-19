@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Repair And Reentry \u2014 siblings rebuilding trust through jointly managed caregiver crisis",
+  "label": "Repair And Reentry \u2014 a neighbor re-enters after harassment complaints through supervised building committee tasks",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-REPAIR-PRIVATE-LOCK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-REPAIR-PRIVATE-LOCK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-REPAIR-PRIVATE-LOCK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "repair and reentry exchange where a private gate keeps evidence or access constrained",
-    "Primary pressure originates in siblings rebuilding trust through jointly managed caregiver crisis: delay increases institutional or relational cost, so every turn must trade something real.",
-    "repair-private-lock variation A: Shift domain context (legal, domestic, military, civic) while preserving the siblings rebuilding trust through jointly managed caregiver crisis consequence ledger."
+    "repair and reentry interaction in which key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate.",
+    "Reentry is negotiated through conditional trust. Pressure rises when decisions must be made before the lock holder is willing or able to open access. In this record, the trigger condition is a neighbor re-enters after harassment complaints through supervised building committee tasks.",
+    "For boundary repair, lock may be legal privilege, private chat, secure room, biometric device, or emotional confidence."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/repair_and_reentry/PPP-REPAIR-PRIVATE-LOCK-V1.json",
-  "summary": "Context sets a provisional truce around siblings rebuilding trust through jointly managed caregiver crisis; a hidden objective tied to private lock appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Reentry is negotiated through conditional trust. Key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate. This instance centers on a neighbor re-enters after harassment complaints through supervised building committee tasks.",
   "support_strength": "high"
 }

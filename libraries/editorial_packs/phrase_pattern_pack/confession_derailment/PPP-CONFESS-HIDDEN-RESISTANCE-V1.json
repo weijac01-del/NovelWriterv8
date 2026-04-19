@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around confession in therapy disrupted by legal duty-to-report trigger; a hidden objective tied to hidden resistance appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Confession momentum is repeatedly diverted. One party signals cooperation while quietly executing a counter-line that undermines the apparent agreement. This instance centers on an ex-partner confesses sabotage, but the conversation is pulled into custody leverage.",
   "allowed_variations": [
-    "confess-hidden-resistance variation A: Shift domain context (legal, domestic, military, civic) while preserving the confession in therapy disrupted by legal duty-to-report trigger consequence ledger.",
-    "confess-hidden-resistance variation B: Permit a soft-emotion beat only if it alters leverage around hidden resistance rather than resetting conflict.",
-    "confess-hidden-resistance variation C: Replace spoken response with documented action when disclosure momentum diverted before completion still produces a verifiable state change."
+    "For admission control, concealed resistance can be administrative, emotional, procedural, financial, or operational.",
+    "Under truth-release sequence, the resisting actor may be sympathetic; intent complexity is allowed if mechanics stay clear.",
+    "Within admission control, detection can occur through witness, trace, timing mismatch, or contradictory documentation."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for confession derailment, tuned to confession in therapy disrupted by legal duty-to-report trigger, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "Confession Derailment record for an ex-partner confesses sabotage, but the conversation is pulled into custody leverage, using the hidden resistance pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "confess-hidden-resistance failure 1: PPP-CONFESS-HIDDEN-RESISTANCE-V1 reads as generic quarrel because the confession in therapy disrupted by legal duty-to-report trigger constraint never forces a costly choice.",
-    "confess-hidden-resistance failure 2: Pressure and response collapse into paraphrase, so hidden resistance stops functioning as a move-sequence driver.",
-    "confess-hidden-resistance failure 3: Closing beat adds tone but no measurable ledger entry tied to disclosure momentum diverted before completion."
+    "admission control failure: resistance is verbal disagreement only, with no covert action.",
+    "truth-release sequence failure: discovery arrives by author fiat rather than a traceable clue.",
+    "continuity failure: exposure has no consequence for trust, authority, or options."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "confession_derailment",
-  "pressure_vector": "Primary pressure originates in confession in therapy disrupted by legal duty-to-report trigger: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Confession momentum is repeatedly diverted. Introduce evidence that compliance and sabotage are running simultaneously. In this record, the trigger condition is an ex-partner confesses sabotage, but the conversation is pulled into custody leverage.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-CONFESS-HIDDEN-RESISTANCE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-CONFESS-HIDDEN-RESISTANCE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-CONFESS-HIDDEN-RESISTANCE-V1",
-  "relational_dynamic": "confession derailment exchange where surface compliance hides active counter-moves",
+  "relational_dynamic": "confession derailment interaction in which one party signals cooperation while quietly executing a counter-line that undermines the apparent agreement.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether confession derailment interactions generate real leverage transitions.",
-    "failure_if_ignored": "The confession derailment scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around confession in therapy disrupted by legal duty-to-report trigger: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising confession derailment beats that feel loud but mechanically static.",
+    "failure_if_ignored": "confession derailment scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "confess-hidden-resistance: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the hidden resistance fracture line.",
-  "scene_use_case": "confession in therapy disrupted by legal duty-to-report trigger",
+  "resolution_or_nonresolution_shape": "admission control close condition: End when covert resistance either becomes public fact or secures an advantage that complicates punishment.",
+  "scene_use_case": "an ex-partner confesses sabotage, but the conversation is pulled into custody leverage",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "confess-hidden-resistance Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to confession in therapy disrupted by legal duty-to-report trigger.",
-    "pressure_move": "confess-hidden-resistance Inject a concrete constraint linked to hidden resistance, forcing one speaker to act against declared preference.",
-    "response_move": "confess-hidden-resistance Response uses disclosure momentum diverted before completion: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "confess-hidden-resistance Frame the exchange around confession in therapy disrupted by legal duty-to-report trigger with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests truth-release sequence continuity: end when covert resistance either becomes public fact or secures an advantage that complicates punishment.",
+    "pressure_move": "Risk concentrates around truth-release sequence; introduce evidence that compliance and sabotage are running simultaneously.",
+    "response_move": "Response must preserve admission control coherence: other party must decide whether to expose the covert line immediately or exploit it before confrontation.",
+    "setup_move": "In this admission control pattern, Open with explicit assent that would normally settle the issue. Context: an ex-partner confesses sabotage, but the conversation is pulled into custody leverage."
   }
 }

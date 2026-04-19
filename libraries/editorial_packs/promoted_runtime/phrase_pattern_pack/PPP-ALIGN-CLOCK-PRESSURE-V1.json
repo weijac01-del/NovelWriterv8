@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "False Alignment Before Rupture \u2014 peace-offer dinner that masks preplanned property seizure",
+  "label": "False Alignment Before Rupture \u2014 truce dinner where one guest already queued a property injunction",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-ALIGN-CLOCK-PRESSURE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-ALIGN-CLOCK-PRESSURE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-ALIGN-CLOCK-PRESSURE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "false alignment before rupture exchange where time compression forces priority over politeness",
-    "Primary pressure originates in peace-offer dinner that masks preplanned property seizure: delay increases institutional or relational cost, so every turn must trade something real.",
-    "align-clock-pressure variation A: Shift domain context (legal, domestic, military, civic) while preserving the peace-offer dinner that masks preplanned property seizure consequence ledger."
+    "false alignment before rupture interaction in which an interaction is forced into acceleration; the clock strips away rhetorical safety and exposes priorities.",
+    "Apparent alignment is staged for tactical betrayal. Every response consumes scarce time, so silence, clarification, and delay each carry distinct penalties. In this record, the trigger condition is truce dinner where one guest already queued a property injunction.",
+    "For mask management, the clock can be legal, medical, logistical, relational, or security-based."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-CLOCK-PRESSURE-V1.json",
-  "summary": "Context sets a provisional truce around peace-offer dinner that masks preplanned property seizure; a hidden objective tied to clock pressure appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Apparent alignment is staged for tactical betrayal. An interaction is forced into acceleration; the clock strips away rhetorical safety and exposes priorities. This instance centers on truce dinner where one guest already queued a property injunction.",
   "support_strength": "high"
 }

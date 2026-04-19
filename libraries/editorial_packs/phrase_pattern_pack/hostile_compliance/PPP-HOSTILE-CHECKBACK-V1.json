@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "Context sets a provisional truce around forced ceremonial attendance after a private betrayal; a hidden objective tied to checkback v1 appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "abstract_shape": "Obedience is performed while resistance runs underneath. A matter thought settled is reopened later; the return visit is where hidden terms become actionable. This instance centers on an employee signs a severance script but embeds whistleblower exhibits in the handoff.",
   "allowed_variations": [
-    "hostile-checkback variation A: Shift domain context (legal, domestic, military, civic) while preserving the forced ceremonial attendance after a private betrayal consequence ledger.",
-    "hostile-checkback variation B: Permit a soft-emotion beat only if it alters leverage around checkback v1 rather than resetting conflict.",
-    "hostile-checkback variation C: Replace spoken response with documented action when obedience performed under resentment still produces a verifiable state change."
+    "For coerced execution, checkback can be written as text message, hearing reconvening, bedside revisit, or corridor ambush.",
+    "Under command compliance, a checkback may involve new evidence, but the core force is memory of the earlier commitment.",
+    "Within coerced execution, temporal distance can vary from minutes to years if reopening still changes present leverage."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "A phrase-pattern record for hostile compliance, tuned to forced ceremonial attendance after a private betrayal, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
+  "definition": "Hostile Compliance record for an employee signs a severance script but embeds whistleblower exhibits in the handoff, using the checkback pressure architecture.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "hostile-checkback failure 1: PPP-HOSTILE-CHECKBACK-V1 reads as generic quarrel because the forced ceremonial attendance after a private betrayal constraint never forces a costly choice.",
-    "hostile-checkback failure 2: Pressure and response collapse into paraphrase, so checkback v1 stops functioning as a move-sequence driver.",
-    "hostile-checkback failure 3: Closing beat adds tone but no measurable ledger entry tied to obedience performed under resentment."
+    "coerced execution failure: the revisit introduces a brand-new conflict unrelated to earlier terms.",
+    "command compliance failure: no previously stated commitment is quoted or tested.",
+    "continuity failure: the scene repeats old lines without changing future boundaries."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -57,10 +57,10 @@
     "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "hostile_compliance",
-  "pressure_vector": "Primary pressure originates in forced ceremonial attendance after a private betrayal: delay increases institutional or relational cost, so every turn must trade something real.",
+  "pressure_vector": "Obedience is performed while resistance runs underneath. Pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed. In this record, the trigger condition is an employee signs a severance script but embeds whistleblower exhibits in the handoff.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-HOSTILE-CHECKBACK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-HOSTILE-CHECKBACK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-HOSTILE-CHECKBACK-V1",
-  "relational_dynamic": "hostile compliance exchange where pressure shifts conversation control",
+  "relational_dynamic": "hostile compliance interaction in which a matter thought settled is reopened later; the return visit is where hidden terms become actionable.",
   "repair_implication": {
-    "downstream_use": "Use this pattern to diagnose whether hostile compliance interactions generate real leverage transitions.",
-    "failure_if_ignored": "The hostile compliance scene devolves into stylistic conflict with no operational shift.",
-    "repair_guidance": "Reconstruct around forced ceremonial attendance after a private betrayal: define the forced choice, then write the follow-through as a testable downstream consequence."
+    "downstream_use": "Apply when revising hostile compliance beats that feel loud but mechanically static.",
+    "failure_if_ignored": "hostile compliance scenes lose causal pressure and read as generic disagreement.",
+    "repair_guidance": "Restore the active gate, force a costly response, and verify the close leaves a measurable continuity consequence."
   },
-  "resolution_or_nonresolution_shape": "hostile-checkback: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the checkback v1 fracture line.",
-  "scene_use_case": "forced ceremonial attendance after a private betrayal",
+  "resolution_or_nonresolution_shape": "coerced execution close condition: Close with a revised boundary for future contact, not simply renewed argument.",
+  "scene_use_case": "an employee signs a severance script but embeds whistleblower exhibits in the handoff",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "hostile-checkback Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to forced ceremonial attendance after a private betrayal.",
-    "pressure_move": "hostile-checkback Inject a concrete constraint linked to checkback v1, forcing one speaker to act against declared preference.",
-    "response_move": "hostile-checkback Response uses obedience performed under resentment: accept one demand publicly while embedding a condition that changes later options.",
-    "setup_move": "hostile-checkback Frame the exchange around forced ceremonial attendance after a private betrayal with both sides naming incompatible definitions of cooperation."
+    "follow_through_move": "Follow-through tests command compliance continuity: close with a revised boundary for future contact, not simply renewed argument.",
+    "pressure_move": "Risk concentrates around command compliance; pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed.",
+    "response_move": "Response must preserve coerced execution coherence: responder must choose between honoring the reopened term, contesting prior interpretation, or paying reputational damage.",
+    "setup_move": "In this coerced execution pattern, Anchor the scene in a follow-up contact that appears routine until old language is quoted back precisely. Context: an employee signs a severance script but embeds whistleblower exhibits in the handoff."
   }
 }

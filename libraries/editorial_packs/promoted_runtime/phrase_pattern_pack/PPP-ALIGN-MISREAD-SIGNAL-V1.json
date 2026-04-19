@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "False Alignment Before Rupture \u2014 shared rescue planning before unilateral extraction order",
+  "label": "False Alignment Before Rupture \u2014 peacekeeping briefing where a commander has secretly ordered unilateral extraction",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-ALIGN-MISREAD-SIGNAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-ALIGN-MISREAD-SIGNAL-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-ALIGN-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "false alignment before rupture exchange where one party misreads a signal and escalates wrong",
-    "Primary pressure originates in shared rescue planning before unilateral extraction order: delay increases institutional or relational cost, so every turn must trade something real.",
-    "align-misread-signal variation A: Shift domain context (legal, domestic, military, civic) while preserving the shared rescue planning before unilateral extraction order consequence ledger."
+    "false alignment before rupture interaction in which a cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized.",
+    "Apparent alignment is staged for tactical betrayal. Pressure spikes when one side commits publicly to the wrong interpretation and builds action around it. In this record, the trigger condition is peacekeeping briefing where a commander has secretly ordered unilateral extraction.",
+    "For mask management, signal can be gesture, timing, silence, procedural move, or partial statement."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-MISREAD-SIGNAL-V1.json",
-  "summary": "Context sets a provisional truce around shared rescue planning before unilateral extraction order; a hidden objective tied to misread signal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Apparent alignment is staged for tactical betrayal. A cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized. This instance centers on peacekeeping briefing where a commander has secretly ordered unilateral extraction.",
   "support_strength": "high"
 }

@@ -31,6 +31,21 @@ _STOP = {
     "has",
 }
 
+_TEMPLATE_PATTERNS = [
+    re.compile(r"\bvariation\s+[abc]\b", re.IGNORECASE),
+    re.compile(r"\bfailure\s+[123]\b", re.IGNORECASE),
+    re.compile(r"\b(ppp|question|confess|repair|align|interrupt|hostile|disclose|reassure|refuse|instruct)-[a-z-]+\b", re.IGNORECASE),
+]
+
+_SCAFFOLD_STEMS = [
+    "frame the exchange around",
+    "inject a concrete constraint",
+    "accept one demand publicly while embedding a condition",
+    "close by recording a durable state change",
+    "consequence ledger",
+    "durable state change",
+]
+
 
 @dataclass(frozen=True)
 class PhrasePatternValidationReport:
@@ -55,13 +70,43 @@ def _jaccard(a: str, b: str) -> float:
     return len(sa & sb) / len(sa | sb)
 
 
+def _record_text(record: PhrasePatternRecord) -> str:
+    return " ".join(
+        [
+            record.abstract_shape,
+            record.pressure_vector,
+            record.resolution_or_nonresolution_shape,
+            record.turn_structure.setup_move,
+            record.turn_structure.pressure_move,
+            record.turn_structure.response_move,
+            record.turn_structure.follow_through_move,
+            *record.allowed_variations,
+            *record.negative_indicators,
+        ]
+    ).lower()
+
+
 def validate_phrase_pattern_pack(records: list[PhrasePatternRecord]) -> PhrasePatternValidationReport:
     failures: list[str] = []
     if not records:
-        return PhrasePatternValidationReport(passed=False, failure_reasons=["phrase_pattern_pack is empty"])
+        return PhrasePatternValidationReport(
+            passed=False,
+            failure_reasons=["phrase_pattern_pack is empty"],
+        )
 
-    # 1) repeated clauses across pack
+    # hard-fail explicit matrix-template artifacts
+    for r in records:
+        text = _record_text(r)
+        for pattern in _TEMPLATE_PATTERNS:
+            if pattern.search(text):
+                failures.append(f"{r.record_id} contains matrix-template marker: {pattern.pattern}")
+        for stem in _SCAFFOLD_STEMS:
+            if stem in text:
+                failures.append(f"{r.record_id} contains banned scaffold stem: {stem!r}")
+
+    # repeated clauses across pack
     clause_counter: Counter[str] = Counter()
+    scaffold_counter: Counter[str] = Counter()
     for r in records:
         clauses = [
             r.abstract_shape,
@@ -75,12 +120,22 @@ def validate_phrase_pattern_pack(records: list[PhrasePatternRecord]) -> PhrasePa
             *r.negative_indicators,
         ]
         for c in clauses:
-            clause_counter[_norm_clause(c)] += 1
-    recycled = [c for c, n in clause_counter.items() if n >= 16 and len(c.split()) >= 8]
-    if recycled:
-        failures.append(f"Heavy clause recycling detected across pack ({len(recycled)} high-frequency clauses).")
+            norm = _norm_clause(c)
+            clause_counter[norm] += 1
+            for stem in _SCAFFOLD_STEMS:
+                if stem in c.lower():
+                    scaffold_counter[stem] += 1
 
-    # 2) records that restate own fields
+    recycled = [c for c, n in clause_counter.items() if n >= 12 and len(c.split()) >= 8]
+    if recycled:
+        failures.append(
+            f"Heavy clause recycling detected across pack ({len(recycled)} high-frequency clauses)."
+        )
+    for stem, n in scaffold_counter.items():
+        if n >= 3:
+            failures.append(f"Scaffold stem over-reused across pack: {stem!r} appears {n} times.")
+
+    # records that restate own fields
     for r in records:
         overlap = max(
             _jaccard(r.abstract_shape, r.pressure_vector),
@@ -94,11 +149,12 @@ def validate_phrase_pattern_pack(records: list[PhrasePatternRecord]) -> PhrasePa
     for r in records:
         by_family[r.pattern_family].append(r)
 
-    # 3) near-template duplication inside each family
+    # near-template duplication inside each family
     for family, fam_records in by_family.items():
         signatures: Counter[str] = Counter()
         neg_counter: Counter[str] = Counter()
         allow_counter: Counter[str] = Counter()
+
         for r in fam_records:
             sig = " | ".join(
                 [
@@ -114,22 +170,21 @@ def validate_phrase_pattern_pack(records: list[PhrasePatternRecord]) -> PhrasePa
             for item in r.allowed_variations:
                 allow_counter[_norm_clause(item)] += 1
 
-        if signatures and max(signatures.values()) >= 4:
+        if signatures and max(signatures.values()) >= 3:
             failures.append(
                 f"Family {family} repeats the same underlying move sequence across {max(signatures.values())} records."
             )
 
-        if neg_counter and max(neg_counter.values()) >= 4:
+        if neg_counter and max(neg_counter.values()) >= 3:
             failures.append(
                 f"Family {family} overuses stock negative-indicator clauses ({max(neg_counter.values())} repeats)."
             )
 
-        if allow_counter and max(allow_counter.values()) >= 4:
+        if allow_counter and max(allow_counter.values()) >= 3:
             failures.append(
                 f"Family {family} overuses stock allowed-variation clauses ({max(allow_counter.values())} repeats)."
             )
 
-        # semantic duplication via high Jaccard on key structure
         for i, left in enumerate(fam_records):
             for right in fam_records[i + 1 :]:
                 sim = (
@@ -137,7 +192,7 @@ def validate_phrase_pattern_pack(records: list[PhrasePatternRecord]) -> PhrasePa
                     + _jaccard(left.turn_structure.pressure_move, right.turn_structure.pressure_move)
                     + _jaccard(left.pressure_vector, right.pressure_vector)
                 ) / 3
-                if sim >= 0.72:
+                if sim >= 0.70:
                     failures.append(
                         f"Family {family} has near-duplicate semantic template: {left.record_id} vs {right.record_id}."
                     )

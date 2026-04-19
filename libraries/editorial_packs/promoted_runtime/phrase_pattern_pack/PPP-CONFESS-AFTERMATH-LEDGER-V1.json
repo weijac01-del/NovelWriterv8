@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Confession Derailment \u2014 partial confession diverted into chain-of-command reporting",
+  "label": "Confession Derailment \u2014 a contractor admits bid-rigging, then procurement counsel pivots to indemnity clauses",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-CONFESS-AFTERMATH-LEDGER-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-CONFESS-AFTERMATH-LEDGER-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "confession derailment exchange where aftermath costs are inventoried and no claim is free",
-    "Primary pressure originates in partial confession diverted into chain-of-command reporting: delay increases institutional or relational cost, so every turn must trade something real.",
-    "confess-aftermath-ledger variation A: Shift domain context (legal, domestic, military, civic) while preserving the partial confession diverted into chain-of-command reporting consequence ledger."
+    "confession derailment interaction in which a volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them.",
+    "Confession momentum is repeatedly diverted. Reveal an asymmetric cost transfer that makes one participant realize they carried risk they never accepted. In this record, the trigger condition is a contractor admits bid-rigging, then procurement counsel pivots to indemnity clauses.",
+    "For admission control, you may compress the preceding conflict and focus on the accounting aftermath as the true dramatic center."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-AFTERMATH-LEDGER-V1.json",
-  "summary": "Context sets a provisional truce around partial confession diverted into chain-of-command reporting; a hidden objective tied to aftermath ledger appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Confession momentum is repeatedly diverted. A volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them. This instance centers on a contractor admits bid-rigging, then procurement counsel pivots to indemnity clauses.",
   "support_strength": "high"
 }

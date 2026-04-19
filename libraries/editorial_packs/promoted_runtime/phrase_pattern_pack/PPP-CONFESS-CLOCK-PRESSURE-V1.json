@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Confession Derailment \u2014 romantic confession rerouted into a debt disclosure argument",
+  "label": "Confession Derailment \u2014 a priest begins confessing complicity, then trustees demand names for legal triage",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-CONFESS-CLOCK-PRESSURE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-CONFESS-CLOCK-PRESSURE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-CONFESS-CLOCK-PRESSURE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "confession derailment exchange where time compression forces priority over politeness",
-    "Primary pressure originates in romantic confession rerouted into a debt disclosure argument: delay increases institutional or relational cost, so every turn must trade something real.",
-    "confess-clock-pressure variation A: Shift domain context (legal, domestic, military, civic) while preserving the romantic confession rerouted into a debt disclosure argument consequence ledger."
+    "confession derailment interaction in which an interaction is forced into acceleration; the clock strips away rhetorical safety and exposes priorities.",
+    "Confession momentum is repeatedly diverted. Every response consumes scarce time, so silence, clarification, and delay each carry distinct penalties. In this record, the trigger condition is a priest begins confessing complicity, then trustees demand names for legal triage.",
+    "For admission control, the clock can be legal, medical, logistical, relational, or security-based."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-CLOCK-PRESSURE-V1.json",
-  "summary": "Context sets a provisional truce around romantic confession rerouted into a debt disclosure argument; a hidden objective tied to clock pressure appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Confession momentum is repeatedly diverted. An interaction is forced into acceleration; the clock strips away rhetorical safety and exposes priorities. This instance centers on a priest begins confessing complicity, then trustees demand names for legal triage.",
   "support_strength": "high"
 }

@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Confession Derailment \u2014 crime confession absorbed into plea-bargain strategy talk",
+  "label": "Confession Derailment \u2014 a sibling confesses theft, then the executor reroutes into probate duty and debts",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Corrective rewrite for PPP-CONFESS-STATUS-ASYMMETRY-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
+    "notes": "Second-pass rewrite on PPP-CONFESS-STATUS-ASYMMETRY-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "confession derailment exchange where rank imbalance shapes who can risk direct speech",
-    "Primary pressure originates in crime confession absorbed into plea-bargain strategy talk: delay increases institutional or relational cost, so every turn must trade something real.",
-    "confess-status-asymmetry variation A: Shift domain context (legal, domestic, military, civic) while preserving the crime confession absorbed into plea-bargain strategy talk consequence ledger."
+    "confession derailment interaction in which hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing.",
+    "Confession momentum is repeatedly diverted. Pressure emerges when the lower-status participant needs to challenge terms without triggering direct sanction. In this record, the trigger condition is a sibling confesses theft, then the executor reroutes into probate duty and debts.",
+    "For admission control, status may derive from class, title, tenure, legality, age, or social capital."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-STATUS-ASYMMETRY-V1.json",
-  "summary": "Context sets a provisional truce around crime confession absorbed into plea-bargain strategy talk; a hidden objective tied to status asymmetry appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
+  "summary": "Confession momentum is repeatedly diverted. Hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing. This instance centers on a sibling confesses theft, then the executor reroutes into probate duty and debts.",
   "support_strength": "high"
 }
