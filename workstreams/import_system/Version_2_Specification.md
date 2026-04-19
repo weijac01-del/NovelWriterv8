@@ -1,5 +1,5 @@
 # NovelWriter v7 — V2 Planning-Document Prompt-Pack Support
-Status: proposed workstream specification and phased implementation plan  
+Status: adopted  
 Repository: `PMJAK/NovelWriterv7`  
 Scope: broad V2 product definition plus phased implementation plan covering all waves  
 Authority posture: forward-looking workstream spec; does not supersede architecture canon or current-state truth until adopted
