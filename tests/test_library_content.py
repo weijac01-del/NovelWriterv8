@@ -35,6 +35,11 @@ def _load_live_diction_records() -> list[DictionDomainRecord]:
     for path in sorted((REPO_ROOT / "libraries" / "editorial_packs" / "diction_pack").glob("*/*.json")):
         payload = json.loads(path.read_text(encoding="utf-8"))
         records.append(DictionDomainRecord.model_validate(payload))
+    assert records, (
+        "Expected at least one diction record in "
+        f"{REPO_ROOT / 'libraries' / 'editorial_packs' / 'diction_pack'}, "
+        "but none were loaded."
+    )
     return records
 
 

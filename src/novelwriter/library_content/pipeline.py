@@ -731,7 +731,7 @@ def validate_promoted_library_outputs(repo_root: Path | None = None) -> dict[str
                 if isinstance(loaded.record, DictionDomainRecord)
             ]
             runtime_records = [
-                RuntimeOptionRecord.model_validate(_read_json(repo_root / runtime_file["path"]))
+                RuntimeOptionRecord.model_validate(runtime_file["payload"])
                 for runtime_file in expected_state["runtime_files"].values()
             ]
             diction_report = validate_diction_pack(diction_records, runtime_records=runtime_records)
