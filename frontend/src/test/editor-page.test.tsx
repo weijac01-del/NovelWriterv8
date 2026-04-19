@@ -487,3 +487,62 @@ describe('editor page — demolition guardrails', () => {
   // Those behaviors are now covered by the dedicated guardrail test files:
   //   • frontend/src/test/editor-contract-guardrails.test.tsx (B5)
 });
+
+// ── Compatibility containment: owner-scoped / packet-backed docs ─────────────────────────────
+
+describe('editor page — compatibility containment for owner-scoped documents', () => {
+  beforeEach(() => {
+    vi.mocked(getArtifactEditorProfile).mockResolvedValue(BLUEPRINT_PROFILE as never);
+    vi.mocked(saveArtifact).mockResolvedValue({ artifact_id: 'artifact-b', artifact: {} } as never);
+  });
+
+  it('shows read-only EmptyState for a chapter_draft document even when project_id is absent', async () => {
+    // chapter_draft is packet-backed / owner-scoped. The compatibility editor must refuse to
+    // make it editable even if no project_id is available in the artifact detail response.
+    vi.mocked(getArtifactDetail).mockResolvedValue({
+      artifact: {
+        metadata: { id: 'CHDRAFT-001', type: 'chapter_draft', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
+      },
+      // No project_id — this is the pathological case that the guard must catch
+    } as never);
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/CHDRAFT-001');
+
+    await waitFor(() =>
+      expect(screen.getByText('Compatibility editor is read-only for owned documents')).toBeInTheDocument(),
+    );
+    expect(screen.getByText(/This document is owned by Writing Studio\./i)).toBeInTheDocument();
+    expect(screen.getByText(/project context is unavailable/i)).toBeInTheDocument();
+    // No navigation action — we have no valid project_id to route to
+    expect(screen.queryByRole('button', { name: /Open Writing Studio/i })).not.toBeInTheDocument();
+  });
+
+  it('shows read-only EmptyState for a chapter_draft document when project_id is present, with a nav action', async () => {
+    vi.mocked(getArtifactDetail).mockResolvedValue({
+      artifact: {
+        metadata: { id: 'CHDRAFT-001', type: 'chapter_draft', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
+      },
+      project_id: 'PROJ-001',
+    } as never);
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/CHDRAFT-001');
+
+    await waitFor(() =>
+      expect(screen.getByText('Compatibility editor is read-only for owned documents')).toBeInTheDocument(),
+    );
+    expect(screen.getByText(/This document is owned by Writing Studio\./i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Open Writing Studio/i })).toBeInTheDocument();
+  });
+
+  it('does not show read-only state for novel_spec when project_id is absent — Blueprint editing is supported on this route', async () => {
+    vi.mocked(getArtifactDetail).mockResolvedValue({
+      artifact: novelSpecArtifact,
+    } as never);
+
+    renderWithRoute(<EditorPage />, '/editor/:artifactId', '/editor/artifact-a');
+
+    // Blueprint docs without project_id remain editable (existing behaviour preserved)
+    await waitFor(() => expect(screen.getByText(/Edit Novel Blueprint/i)).toBeInTheDocument());
+    expect(screen.queryByText('Compatibility editor is read-only for owned documents')).not.toBeInTheDocument();
+  });
+});

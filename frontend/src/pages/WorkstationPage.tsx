@@ -103,6 +103,7 @@ function ChapterEditorPanel({
   const [hasPersistedDraft] = useState(chapter.prose != null);
   const [importModalOpen, setImportModalOpen] = useState(false);
   const [compareVersionId, setCompareVersionId] = useState<string | null>(null);
+  const [isRevertInFlight, setIsRevertInFlight] = useState(false);
   const autosaveTimeoutRef = useRef<number | null>(null);
   const inFlightSaveSourceRef = useRef<'manual' | 'autosave' | null>(null);
   const latestContentRef = useRef(editorContent);
@@ -353,16 +354,37 @@ function ChapterEditorPanel({
                 <button
                   className="btn btn-ghost btn-sm"
                   type="button"
-                  disabled={!selectedCompareVersion || isSaveInFlight}
+                  disabled={!selectedCompareVersion || isSaveInFlight || isRevertInFlight}
+                  data-testid="revert-to-version-btn"
                   onClick={async () => {
                     if (!selectedCompareVersion) return;
                     if (!window.confirm('Revert to selected version? Any unsaved changes to the current editor content will be replaced.')) {
                       return;
                     }
-                    await onRevert(selectedCompareVersion.version_id);
+                    const revertedProse = selectedCompareVersion.manuscript_html ?? '';
+                    setIsRevertInFlight(true);
+                    try {
+                      await onRevert(selectedCompareVersion.version_id);
+                      // Synchronize local editor state immediately to the reverted prose so
+                      // the UI reflects the revert without waiting for a query re-fetch.
+                      if (mountedRef.current) {
+                        setEditorContent(revertedProse);
+                        setLastSavedContent(revertedProse);
+                        latestContentRef.current = revertedProse;
+                        setSaveState('saved');
+                        if (autosaveTimeoutRef.current !== null) {
+                          window.clearTimeout(autosaveTimeoutRef.current);
+                          autosaveTimeoutRef.current = null;
+                        }
+                      }
+                    } finally {
+                      if (mountedRef.current) {
+                        setIsRevertInFlight(false);
+                      }
+                    }
                   }}
                 >
-                  Revert to selected version
+                  {isRevertInFlight ? 'Reverting…' : 'Revert to selected version'}
                 </button>
               </div>
             </>

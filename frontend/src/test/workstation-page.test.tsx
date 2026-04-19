@@ -15,7 +15,7 @@ function buildDefaultChapterResponse() {
     packets: [{
       artifact_id: 'CHPK-1',
       packet_id: 'CHPK-1',
-      chapter_id: 'CH-1',
+      chapter_id: 'CHPK-1',
       chapter_number: 1,
       title: 'Opening Move',
       queue_state: 'planned',
@@ -43,6 +43,26 @@ function buildDefaultChapterResponse() {
   } as const;
 }
 
+function buildDefaultWritingStudioChaptersResponse(overrides: Partial<{
+  prose: string;
+  versions: Array<{ version_id: string; manuscript_html: string; source: string; freshness_state: string; created_at: string; parent_version_id: string | null; }>;
+  active_version_id: string | null;
+}> = {}) {
+  return {
+    project_id: 'PROJ-001',
+    chapters: [{
+      chapter_id: 'CHPK-1',
+      packet_id: 'CHPK-1',
+      chapter_number: 1,
+      title: 'Opening Move',
+      prose: overrides.prose ?? '<p>Draft text</p>',
+      active_version_id: overrides.active_version_id ?? null,
+      versions: overrides.versions ?? [],
+      chapter_state: 'fresh',
+    }],
+  };
+}
+
 function createDeferred<T>() {
   let resolve: (value: T | PromiseLike<T>) => void = () => {};
   let reject: (reason?: unknown) => void = () => {};
@@ -61,6 +81,9 @@ vi.mock('../api/client', () => ({
     artifact: { title: 'Archive Siege', genre: 'Thriller', premise: 'A city archive becomes a weapon.', tone: 'Pressured' },
   }),
   getChapterPackets: vi.fn().mockImplementation(() => Promise.resolve(buildDefaultChapterResponse())),
+  getWritingStudioChapters: vi.fn().mockImplementation(() => Promise.resolve(buildDefaultWritingStudioChaptersResponse())),
+  saveWritingStudioChapter: vi.fn().mockResolvedValue({ ok: true }),
+  revertWritingStudioChapter: vi.fn().mockResolvedValue({ ok: true, chapter: { chapter_id: 'CHPK-1', prose: '<p>Reverted prose</p>', versions: [], active_version_id: null } }),
   getPlanningGrid: vi.fn().mockResolvedValue({
     project_id: 'PROJ-001',
     spec_id: 'SPEC-001',
@@ -154,7 +177,7 @@ describe('Writing Studio', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     expect(await screen.findByTestId('writing-studio-chapter-list')).toBeInTheDocument();
     expect(screen.getAllByText('Opening Move').length).toBeGreaterThan(0);
-    expect(screen.getByTestId('writing-studio-signal-state-CHPK-1')).toHaveTextContent('Plan ready');
+    expect(screen.getByTestId('writing-studio-signal-state-CHPK-1')).toHaveTextContent('Fresh');
     expect(screen.getByTestId('writing-studio-signal-words-CHPK-1')).toHaveTextContent('2 words');
     expect(screen.getByLabelText('Open Chapter 1: Opening Move')).toBeInTheDocument();
     expect(screen.getByText('Open')).toBeInTheDocument();
@@ -162,48 +185,28 @@ describe('Writing Studio', () => {
   });
 
   it('uses writer-facing chapter status labels instead of backend queue jargon', async () => {
-    const { getChapterPackets } = await import('../api/client');
-    vi.mocked(getChapterPackets).mockResolvedValueOnce({
+    const { getWritingStudioChapters } = await import('../api/client');
+    vi.mocked(getWritingStudioChapters).mockResolvedValueOnce({
       project_id: 'PROJ-001',
-      spec_id: 'SPEC-001',
-      packets: [
-        {
-          artifact_id: 'CHPK-2',
-          packet_id: 'CHPK-2',
-          chapter_id: 'CH-2',
-          chapter_number: 2,
-          title: 'Middle Shift',
-          queue_state: 'continuity_review',
-          approval_status: 'pending',
-          spec_id: 'SPEC-001',
-          spec_revision_id: 'SPEC-001',
-          planning_row_id: 'ROW-2',
-          planning_snapshot: {},
-          trace_metadata: {},
-          manuscript_html: '<p>Mid draft</p>',
-          manuscript_revision_ids: [],
-          continuity_proposals: [],
-          qa_gate_results: [],
-          revision_tasks: [],
-          revision_lane_summary: [],
-          blocking_reasons: [],
-          regeneration_budget: 1,
-          regeneration_used: 0,
-          state_history: [],
-          checkpoint_id: 'draft',
-          release_ready: false,
-          release_blockers: [],
-        },
-      ],
-      release_state: { ready: false, approved_count: 0, total_count: 1, blockers: [] },
+      chapters: [{
+        chapter_id: 'CHPK-2',
+        packet_id: 'CHPK-2',
+        chapter_number: 2,
+        title: 'Middle Shift',
+        prose: '<p>Mid draft</p>',
+        active_version_id: null,
+        versions: [],
+        chapter_state: 'impacted',
+      }],
     } as never);
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    expect(await screen.findByTestId('writing-studio-signal-state-CHPK-2')).toHaveTextContent('Draft under review');
-    expect(screen.queryByText('Continuity review')).not.toBeInTheDocument();
+    expect(await screen.findByTestId('writing-studio-signal-state-CHPK-2')).toHaveTextContent('Impacted');
+    // Raw queue state names from the backend must not appear in the UI
+    expect(screen.queryByText('continuity_review')).not.toBeInTheDocument();
   });
 
   it('opens the chapter editor, saves prose, and keeps drafting in the editor', async () => {
-    const { updateChapterPacket } = await import('../api/client');
+    const { saveWritingStudioChapter } = await import('../api/client');
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
 
@@ -213,58 +216,53 @@ describe('Writing Studio', () => {
     await user.click(screen.getByText('rewrite'));
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
-    await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalled());
+    await waitFor(() => expect(vi.mocked(saveWritingStudioChapter)).toHaveBeenCalled());
     expect(addToastMock).toHaveBeenCalledWith('Chapter prose saved.', 'success');
     await waitFor(() => expect(screen.getByTestId('writing-studio-chapter-editor')).toBeInTheDocument());
   });
 
   it('does not emit success toasts for autosave updates while drafting', async () => {
-    const { updateChapterPacket } = await import('../api/client');
+    const { saveWritingStudioChapter } = await import('../api/client');
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
 
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
     await user.click(screen.getByText('rewrite'));
 
-    await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalled(), { timeout: 4000 });
+    await waitFor(() => expect(vi.mocked(saveWritingStudioChapter)).toHaveBeenCalled(), { timeout: 4000 });
     expect(addToastMock).not.toHaveBeenCalledWith('Chapter prose saved.', 'success');
   });
 
   it('keeps the editor editable and prevents manual save overlap while autosave is in flight', async () => {
-    const { updateChapterPacket } = await import('../api/client');
-    const deferred = createDeferred<{ ok: boolean; packet: Record<string, unknown>; release_state: Record<string, unknown> }>();
-    vi.mocked(updateChapterPacket).mockReturnValueOnce(deferred.promise as never);
+    const { saveWritingStudioChapter } = await import('../api/client');
+    const deferred = createDeferred<{ ok: boolean }>();
+    vi.mocked(saveWritingStudioChapter).mockReturnValueOnce(deferred.promise as never);
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
 
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
     await user.click(screen.getByText('rewrite'));
 
-    await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalledTimes(1), { timeout: 4000 });
-    expect(vi.mocked(updateChapterPacket).mock.calls[0]?.[1]).toMatchObject({ manuscriptHtml: '<p>Rewritten chapter</p>' });
+    await waitFor(() => expect(vi.mocked(saveWritingStudioChapter)).toHaveBeenCalledTimes(1), { timeout: 4000 });
+    expect(vi.mocked(saveWritingStudioChapter).mock.calls[0]?.[1]).toMatchObject({ prose: '<p>Rewritten chapter</p>' });
     await waitFor(() => expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled());
     expect(screen.getByText('Saving…')).toBeInTheDocument();
     expect(screen.getByTestId('mock-editor-disabled')).toHaveTextContent('editable');
 
     await user.click(screen.getByText('expand'));
     await user.click(screen.getByRole('button', { name: 'Save' }));
-    expect(vi.mocked(updateChapterPacket)).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(saveWritingStudioChapter)).toHaveBeenCalledTimes(1);
 
-    const response = buildDefaultChapterResponse();
-    deferred.resolve({
-      ok: true,
-      packet: response.packets[0],
-      release_state: response.release_state,
-    });
+    deferred.resolve({ ok: true });
     await waitFor(() => expect(screen.getByText('Changes not saved yet')).toBeInTheDocument());
     expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled();
     expect(addToastMock).not.toHaveBeenCalledWith('Chapter prose saved.', 'success');
   });
 
   it('shows manual-save-specific inline error text when manual save fails', async () => {
-    const { updateChapterPacket } = await import('../api/client');
+    const { saveWritingStudioChapter } = await import('../api/client');
     const user = userEvent.setup();
-    vi.mocked(updateChapterPacket).mockRejectedValueOnce(new Error('save failed'));
+    vi.mocked(saveWritingStudioChapter).mockRejectedValueOnce(new Error('save failed'));
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
 
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
@@ -275,9 +273,9 @@ describe('Writing Studio', () => {
   });
 
   it('shows autosave-specific inline error text and keeps editor editable when autosave fails', async () => {
-    const { updateChapterPacket } = await import('../api/client');
+    const { saveWritingStudioChapter } = await import('../api/client');
     const user = userEvent.setup();
-    vi.mocked(updateChapterPacket).mockRejectedValueOnce(new Error('autosave failed'));
+    vi.mocked(saveWritingStudioChapter).mockRejectedValueOnce(new Error('autosave failed'));
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
 
     await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
@@ -667,12 +665,16 @@ describe('Writing Studio', () => {
   });
 
   it('routes chapter-packet dependency gaps to Planning Studio', async () => {
-    const { getChapterPackets } = await import('../api/client');
+    const { getChapterPackets, getWritingStudioChapters } = await import('../api/client');
     vi.mocked(getChapterPackets).mockResolvedValueOnce({
       project_id: 'PROJ-001',
       spec_id: 'SPEC-001',
       packets: [],
       release_state: { ready: false, approved_count: 0, total_count: 0, blockers: [] },
+    } as never);
+    vi.mocked(getWritingStudioChapters).mockResolvedValueOnce({
+      project_id: 'PROJ-001',
+      chapters: [],
     } as never);
 
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
@@ -682,7 +684,7 @@ describe('Writing Studio', () => {
   });
 
   it('routes chapter-packet dependency gaps to Blueprint when Blueprint is unlocked/required', async () => {
-    const { getChapterPackets, getProjectHandoffState } = await import('../api/client');
+    const { getChapterPackets, getProjectHandoffState, getWritingStudioChapters } = await import('../api/client');
     vi.mocked(getProjectHandoffState).mockResolvedValueOnce({
       spec_locked: false,
       planning_ready: false,
@@ -696,6 +698,10 @@ describe('Writing Studio', () => {
       packets: [],
       release_state: { ready: false, approved_count: 0, total_count: 0, blockers: [] },
     } as never);
+    vi.mocked(getWritingStudioChapters).mockResolvedValueOnce({
+      project_id: 'PROJ-001',
+      chapters: [],
+    } as never);
 
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
 
@@ -704,7 +710,7 @@ describe('Writing Studio', () => {
   });
 
   it('routes chapter-packet dependency gaps to Planning Studio when Blueprint is locked but planning is missing', async () => {
-    const { getChapterPackets, getProjectHandoffState } = await import('../api/client');
+    const { getChapterPackets, getProjectHandoffState, getWritingStudioChapters } = await import('../api/client');
     vi.mocked(getProjectHandoffState).mockResolvedValueOnce({
       spec_locked: true,
       planning_ready: false,
@@ -719,10 +725,101 @@ describe('Writing Studio', () => {
       packets: [],
       release_state: { ready: false, approved_count: 0, total_count: 0, blockers: [] },
     } as never);
+    vi.mocked(getWritingStudioChapters).mockResolvedValueOnce({
+      project_id: 'PROJ-001',
+      chapters: [],
+    } as never);
 
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
 
     expect(await screen.findByText('No chapters ready yet')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open Planning Studio' })).toBeInTheDocument();
+  });
+});
+
+// ── Revert safety and state synchronization ──────────────────────────────────────────────────
+
+describe('Writing Studio — revert safety and state synchronization', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.unstubAllGlobals();
+    useAppStore.setState({ addToast: addToastMock });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('disables the revert button while a revert is already in flight, preventing duplicate submission', async () => {
+    const { getWritingStudioChapters, revertWritingStudioChapter } = await import('../api/client');
+    const deferred = createDeferred<{ ok: boolean }>();
+    vi.mocked(revertWritingStudioChapter).mockReturnValueOnce(deferred.promise as never);
+    vi.mocked(getWritingStudioChapters).mockResolvedValue(buildDefaultWritingStudioChaptersResponse({
+      versions: [{
+        version_id: 'CDV-CHPK-1-001',
+        manuscript_html: '<p>Version 1 prose</p>',
+        source: 'manual_authoring',
+        freshness_state: 'fresh',
+        created_at: '2026-01-01T00:00:00Z',
+        parent_version_id: null,
+      }],
+      active_version_id: 'CDV-CHPK-1-001',
+    }) as never);
+
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+
+    // Select the version
+    const select = screen.getByRole('combobox');
+    await user.selectOptions(select, 'CDV-CHPK-1-001');
+
+    vi.stubGlobal('confirm', vi.fn(() => true));
+    await user.click(screen.getByTestId('revert-to-version-btn'));
+
+    // Revert is in flight — button must be disabled immediately
+    await waitFor(() => expect(screen.getByTestId('revert-to-version-btn')).toBeDisabled());
+    expect(screen.getByTestId('revert-to-version-btn')).toHaveTextContent('Reverting…');
+
+    // Verify only one API call was made despite rapid clicks
+    expect(vi.mocked(revertWritingStudioChapter)).toHaveBeenCalledTimes(1);
+
+    deferred.resolve({ ok: true });
+    await waitFor(() => expect(screen.getByTestId('revert-to-version-btn')).not.toBeDisabled());
+  });
+
+  it('synchronizes local editor state to reverted prose immediately after a successful revert', async () => {
+    const { getWritingStudioChapters, revertWritingStudioChapter } = await import('../api/client');
+    const revertedProse = '<p>Version 1 prose</p>';
+    vi.mocked(revertWritingStudioChapter).mockResolvedValue({ ok: true, chapter: { chapter_id: 'CHPK-1', prose: revertedProse, versions: [], active_version_id: null } } as never);
+    vi.mocked(getWritingStudioChapters).mockResolvedValue(buildDefaultWritingStudioChaptersResponse({
+      prose: '<p>Current prose</p>',
+      versions: [{
+        version_id: 'CDV-CHPK-1-001',
+        manuscript_html: revertedProse,
+        source: 'manual_authoring',
+        freshness_state: 'fresh',
+        created_at: '2026-01-01T00:00:00Z',
+        parent_version_id: null,
+      }],
+      active_version_id: 'CDV-CHPK-1-001',
+    }) as never);
+
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+
+    // Verify initial prose is in the editor textarea
+    expect(screen.getByDisplayValue('<p>Current prose</p>')).toBeInTheDocument();
+
+    const select = screen.getByRole('combobox');
+    await user.selectOptions(select, 'CDV-CHPK-1-001');
+    vi.stubGlobal('confirm', vi.fn(() => true));
+    await user.click(screen.getByTestId('revert-to-version-btn'));
+
+    // After revert, the editor textarea must reflect the reverted prose and save state must be 'Saved'
+    await waitFor(() => expect(screen.getByDisplayValue('<p>Version 1 prose</p>')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Saved')).toBeInTheDocument());
   });
 });

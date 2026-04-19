@@ -324,13 +324,6 @@ export function EditorPage() {
   const isSpecReviewFlow = searchParams.get('workflow') === 'spec-review' && isNovelSpec;
   const artifactProjectId = artifactQuery.data?.project_id ?? null;
   const documentClass = classifyWriterDocumentType(artifact.metadata.type);
-  const compatibilityOwnerPath = documentClass === 'blueprint_section'
-    ? buildProjectPath('/blueprint', artifactProjectId, { artifact_id: artifact.metadata.id })
-    : documentClass === 'planning_document'
-      ? buildProjectPath('/planning', artifactProjectId, { artifact_id: artifact.metadata.id })
-      : documentClass === 'chapter_text'
-        ? buildProjectPath('/workstation', artifactProjectId, { artifact_id: artifact.metadata.id })
-        : null;
   const compatibilityOwnerLabel = documentClass === 'blueprint_section'
     ? WRITER_SURFACE_LABELS.blueprint
     : documentClass === 'planning_document'
@@ -338,6 +331,24 @@ export function EditorPage() {
       : documentClass === 'chapter_text'
         ? WRITER_SURFACE_LABELS.writing_studio
         : null;
+  // For packet-backed chapter drafts (chapter_text), the compatibility editor is always
+  // read-only — a missing project_id must not silently drop the fence.
+  // For other owner-scoped types the existing behavior (requires both path + project_id)
+  // is preserved so genuinely-editable Blueprint/planning flows are not regressed.
+  const isPacketBackedOwnerDoc = documentClass === 'chapter_text';
+  const compatibilityOwnerPath = artifactProjectId
+    ? (documentClass === 'blueprint_section'
+        ? buildProjectPath('/blueprint', artifactProjectId, { artifact_id: artifact.metadata.id })
+        : documentClass === 'planning_document'
+          ? buildProjectPath('/planning', artifactProjectId, { artifact_id: artifact.metadata.id })
+          : documentClass === 'chapter_text'
+            ? buildProjectPath('/workstation', artifactProjectId, { artifact_id: artifact.metadata.id })
+            : null)
+    : null;
+  // Guard fires for packet-backed docs regardless of project_id, and for other owner-scoped
+  // docs when both the owner path and project_id are present.
+  const isCompatibilityReadOnly = isPacketBackedOwnerDoc
+    || (compatibilityOwnerPath !== null && artifactProjectId !== null);
   const dependencies = artifact.dependencies ?? [];
   const downstreamImpactErrors = dependencies
     .filter((dep) => dep.needs_reconcile || dep.needs_review || dep.reconcile_state === 'required' || dep.freshness_state !== 'fresh')
@@ -484,16 +495,17 @@ export function EditorPage() {
     </div>
   );
 
-  if (compatibilityOwnerPath && artifactProjectId) {
+  if (isCompatibilityReadOnly && compatibilityOwnerLabel) {
     return (
       <EmptyState
         title="Compatibility editor is read-only for owned documents"
         message={`This document is owned by ${compatibilityOwnerLabel}.`}
-        detail="Use this route for deep links only. Editing is intentionally deferred to the owning surface."
-        action={{
-          label: `Open ${compatibilityOwnerLabel}`,
-          onClick: () => navigate(compatibilityOwnerPath),
-        }}
+        detail={compatibilityOwnerPath
+          ? 'Use this route for deep links only. Editing is intentionally deferred to the owning surface.'
+          : "This document's project context is unavailable. Editing is not permitted on this route."}
+        action={compatibilityOwnerPath
+          ? { label: `Open ${compatibilityOwnerLabel}`, onClick: () => navigate(compatibilityOwnerPath) }
+          : undefined}
       />
     );
   }

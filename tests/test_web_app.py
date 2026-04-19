@@ -2750,6 +2750,109 @@ def test_governance_warning_only_posture_does_not_block(monkeypatch):
             sys.modules.pop(module_name, None)
 
 
+def test_revert_endpoints_produce_consistent_source_provenance(tmp_path: Path):
+    """Both revert endpoints must record source='revert' in the new version record.
+
+    The workstation endpoint must not rely on post-hoc mutation of the persisted
+    record; the writing-studio endpoint must pass the same version_source through
+    the shared _update_packet_manuscript helper.  Both paths are exercised here so
+    divergent provenance cannot survive a test run.
+    """
+    client = _build_client(tmp_path)
+
+    seed_resp = client.post("/api/demo/seed")
+    assert seed_resp.status_code == 200
+
+    _ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    bootstrap = client.post("/api/workstation/chapter-packets/bootstrap", params=_ws_params)
+    assert bootstrap.status_code == 200
+
+    # Establish an initial version by saving manuscript content via the workstation save endpoint.
+    save_resp = client.patch(
+        "/api/workstation/chapter-packets/CHPK-ARCHIVE-003",
+        params=_ws_params,
+        json={"manuscript_html": "<p>First draft prose.</p>", "note": "First draft."},
+    )
+    assert save_resp.status_code == 200, save_resp.text
+    save_body = save_resp.json()
+    versions_after_save = save_body["packet"].get("chapter_draft_versions") or []
+    assert versions_after_save, "A version must be recorded after the initial save."
+    first_version_id = versions_after_save[0]["version_id"]
+    assert versions_after_save[0]["source"] == "manual_authoring"
+
+    # Save a second version so there is something non-trivial to revert to.
+    save2_resp = client.patch(
+        "/api/workstation/chapter-packets/CHPK-ARCHIVE-003",
+        params=_ws_params,
+        json={"manuscript_html": "<p>Second draft prose.</p>", "note": "Second draft."},
+    )
+    assert save2_resp.status_code == 200, save2_resp.text
+
+    # ── Path 1: workstation revert endpoint ────────────────────────────────────
+    ws_revert_resp = client.post(
+        "/api/workstation/chapter-packets/CHPK-ARCHIVE-003/revert",
+        params=_ws_params,
+        json={"version_id": first_version_id, "note": "Reverting via workstation endpoint."},
+    )
+    assert ws_revert_resp.status_code == 200, ws_revert_resp.text
+    ws_revert_body = ws_revert_resp.json()
+    ws_versions = ws_revert_body["packet"].get("chapter_draft_versions") or []
+    ws_revert_version = ws_versions[-1]
+    assert ws_revert_version["source"] == "revert", (
+        f"Workstation revert must record source='revert'; got '{ws_revert_version['source']}'"
+    )
+    assert ws_revert_version["manuscript_html"] == "<p>First draft prose.</p>"
+
+    # Save yet another version so there is a target for the writing-studio revert endpoint.
+    save3_resp = client.patch(
+        "/api/workstation/chapter-packets/CHPK-ARCHIVE-003",
+        params=_ws_params,
+        json={"manuscript_html": "<p>Third draft prose.</p>", "note": "Third draft."},
+    )
+    assert save3_resp.status_code == 200, save3_resp.text
+    save3_body = save3_resp.json()
+    versions_after_save3 = save3_body["packet"].get("chapter_draft_versions") or []
+    third_version_id = versions_after_save3[0]["version_id"]
+
+    # ── Path 2: writing-studio revert endpoint ─────────────────────────────────
+    # The writing-studio revert endpoint takes a chapter_id (not packet_ref).
+    # Fetch the chapter list to obtain the chapter_id for CHPK-ARCHIVE-003.
+    chapters_resp = client.get("/api/writing-studio/chapters", params=_ws_params)
+    assert chapters_resp.status_code == 200, chapters_resp.text
+    chapters = chapters_resp.json()["chapters"]
+    target_chapter = next(
+        (ch for ch in chapters if ch["packet_id"] == "CHPK-ARCHIVE-003"),
+        None,
+    )
+    assert target_chapter is not None, "Chapter for CHPK-ARCHIVE-003 must be found via writing-studio endpoint."
+    chapter_id = target_chapter["chapter_id"]
+
+    ws_chapter_revert_resp = client.post(
+        f"/api/writing-studio/chapters/{chapter_id}/revert",
+        params=_ws_params,
+        json={"version_id": third_version_id, "note": "Reverting via writing-studio endpoint."},
+    )
+    assert ws_chapter_revert_resp.status_code == 200, ws_chapter_revert_resp.text
+    ws_chapter_revert_body = ws_chapter_revert_resp.json()
+
+    # The response now includes the chapter; verify via the chapter list too.
+    assert ws_chapter_revert_body.get("ok") is True
+    assert "chapter" in ws_chapter_revert_body
+
+    # Re-fetch the packet to verify the version record.
+    packets_after = client.get("/api/workstation/chapter-packets", params=_ws_params)
+    assert packets_after.status_code == 200
+    packet_after = next(
+        p for p in packets_after.json()["packets"] if p["packet_id"] == "CHPK-ARCHIVE-003"
+    )
+    ws_chapter_versions = packet_after.get("chapter_draft_versions") or []
+    ws_chapter_revert_version = ws_chapter_versions[-1]
+    assert ws_chapter_revert_version["source"] == "revert", (
+        f"Writing-studio revert must record source='revert'; got '{ws_chapter_revert_version['source']}'"
+    )
+
+
 def test_selected_scene_lexicon_id_drives_draft_content() -> None:
     """Two distinct scene-lexicon records must produce distinct draft HTML.
 
