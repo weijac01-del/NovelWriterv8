@@ -1718,6 +1718,9 @@ def _chapter_packet_draft_document(
         "document_type": "chapter_draft",
         "manuscript_html": packet.get("manuscript_html", ""),
         "manuscript_revision_ids": manuscript_revision_ids,
+        "chapter_draft_versions": packet.get("chapter_draft_versions", []),
+        "active_chapter_draft_version_id": packet.get("active_chapter_draft_version_id"),
+        "chapter_freshness_state": packet.get("chapter_freshness_state", "fresh"),
         "governance": governance,
         "dependencies": dependencies,
         "summary": f"Paired prose manuscript for {packet.get('title') or 'chapter draft'}.",
@@ -3473,6 +3476,9 @@ def _chapter_packet_seed_payload(
             ).items()
             if number == chapter_number
         ],
+        "chapter_draft_versions": [],
+        "active_chapter_draft_version_id": None,
+        "chapter_freshness_state": "fresh",
         "continuity_proposals": continuity_proposals,
         "qa_gate_results": qa_gates,
         "revision_tasks": revision_tasks,
@@ -9022,6 +9028,22 @@ def _persist_packet_revision(
     payload["updated_at"] = datetime.now(tz=UTC).isoformat()
     if note:
         payload["revision_note"] = note
+    chapter_draft_versions = list(payload.get("chapter_draft_versions") or [])
+    if payload.get("manuscript_html"):
+        version_id = f"CDV-{packet['packet_id']}-{len(chapter_draft_versions) + 1:03d}"
+        chapter_draft_versions.append(
+            {
+                "version_id": version_id,
+                "parent_version_id": payload.get("active_chapter_draft_version_id"),
+                "created_at": payload["updated_at"],
+                "source": "manual_authoring",
+                "freshness_state": payload.get("chapter_freshness_state", "fresh"),
+                "note": note or "Chapter draft revision captured from Writing Studio.",
+                "manuscript_html": payload.get("manuscript_html", ""),
+            }
+        )
+        payload["chapter_draft_versions"] = chapter_draft_versions
+        payload["active_chapter_draft_version_id"] = version_id
     _build_chapter_packet(payload)
     _write_json(_artifact_path(next_id), payload)
 

@@ -80,7 +80,7 @@ class ModeMetadata(BaseModel):
 
 
 class ProjectRecord(BaseModel):
-    """Persistent project identity shared across Workflow, Planning Board, and Writing Studio."""
+    """Persistent project identity shared across Workflow, Planning Studio, and Writing Studio."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -2397,6 +2397,9 @@ class ChapterPacket(BaseModel):
     trace_metadata: dict[str, Any] = Field(default_factory=dict)
     manuscript_html: str = ""
     manuscript_revision_ids: list[str] = Field(default_factory=list)
+    chapter_draft_versions: list[dict[str, Any]] = Field(default_factory=list)
+    active_chapter_draft_version_id: StableId | None = None
+    chapter_freshness_state: Literal["fresh", "impacted", "stale", "conflicting"] = "fresh"
     chapter_brief: ChapterBriefDocument | None = None
     chapter_draft: ChapterDraftDocument | None = None
     continuity_proposals: list[ContinuityProposal] = Field(default_factory=list)
