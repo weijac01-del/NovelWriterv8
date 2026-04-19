@@ -3776,6 +3776,20 @@ class ChapterPacketPlanningUpdateRequest(BaseModel):
     planning_notes: str | None = None
 
 
+class WritingStudioChapterSaveRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    prose: str
+    note: str | None = None
+
+
+class WritingStudioChapterRevertRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    version_id: str
+    note: str | None = None
+
+
 class PlanningDocumentNotesUpdateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -9942,6 +9956,48 @@ def _update_packet_manuscript(
     return updated
 
 
+def _chapter_from_packet(packet: dict[str, Any]) -> dict[str, Any]:
+    versions = list(packet.get("chapter_draft_versions") or [])
+    return {
+        "chapter_id": packet.get("chapter_id"),
+        "packet_id": packet.get("packet_id"),
+        "chapter_number": packet.get("chapter_number"),
+        "title": packet.get("title"),
+        "prose": packet.get("manuscript_html", ""),
+        "active_version_id": packet.get("active_chapter_draft_version_id"),
+        "versions": versions,
+        "chapter_state": packet.get("chapter_freshness_state", "fresh"),
+    }
+
+
+def _find_packet_for_chapter(project_id: str, chapter_id: str) -> dict[str, Any]:
+    for packet in _list_chapter_packets(project_id):
+        if packet.get("chapter_id") == chapter_id:
+            return packet
+    raise HTTPException(status_code=404, detail="Chapter is unavailable for this project.")
+
+
+def _revert_packet_to_version(
+    chapter_id: str,
+    version_id: str,
+    *,
+    project_id: str,
+    note: str | None = None,
+) -> dict[str, Any]:
+    packet = _find_packet_for_chapter(project_id, chapter_id)
+    versions = list(packet.get("chapter_draft_versions") or [])
+    target = next((version for version in versions if version.get("version_id") == version_id), None)
+    if target is None:
+        raise HTTPException(status_code=404, detail="Requested chapter draft version was not found.")
+    return _update_packet_manuscript(
+        packet["packet_id"],
+        str(target.get("manuscript_html") or ""),
+        note=note or f"Reverted chapter prose to {version_id}.",
+        project_id=project_id,
+        updated_by="writing-studio-revert",
+    )
+
+
 def _update_packet_planning(
     packet_ref: str,
     *,
@@ -11794,7 +11850,7 @@ def create_app() -> FastAPI:
                     "label": "Review Editorial Issues",
                     "reason": "Editorial review found issues that need attention",
                     "priority": 1,
-                    "params": {"focus": "editorial"},
+                    "params": {},
                 }
             )
         elif not planning_ready:
@@ -11829,36 +11885,36 @@ def create_app() -> FastAPI:
         elif workflow_status == "completed":
             if has_editorial_issues and not revision_applied:
                 recommended_surfaces.append(
-                    {
-                        "surface": "writing-studio",
-                        "label": "Review Editorial Issues",
-                        "reason": "Editorial review found issues that need attention",
-                        "priority": 1,
-                        "params": {"focus": "editorial"},
-                    }
-                )
+                {
+                    "surface": "writing-studio",
+                    "label": "Review Editorial Issues",
+                    "reason": "Editorial review found issues that need attention",
+                    "priority": 1,
+                    "params": {},
+                }
+            )
             if revision_applied:
                 recommended_surfaces.append(
-                    {
-                        "surface": "writing-studio",
-                        "label": "Review Revision Plan",
-                        "reason": "A revision plan has been prepared for your review",
-                        "priority": 1,
-                        "params": {"focus": "revision"},
-                    }
-                )
+                {
+                    "surface": "writing-studio",
+                    "label": "Review Revision Plan",
+                    "reason": "A revision plan has been prepared for your review",
+                    "priority": 1,
+                    "params": {},
+                }
+            )
             if not export_ready:
                 for reason in export_blockers:
                     blockers.append({"type": "export", "message": reason})
                 recommended_surfaces.append(
-                    {
-                        "surface": "export",
-                        "label": "Resolve Release Readiness",
-                        "reason": "Project has unresolved issues blocking export",
-                        "priority": 2,
-                        "params": {"focus": "export", "inspector": "export"},
-                    }
-                )
+                {
+                    "surface": "export",
+                    "label": "Resolve Release Readiness",
+                    "reason": "Project has unresolved issues blocking export",
+                    "priority": 2,
+                    "params": {},
+                }
+            )
             if planning_ready and not has_editorial_issues:
                 recommended_surfaces.append(
                     {
@@ -11871,14 +11927,14 @@ def create_app() -> FastAPI:
                 )
             if export_ready and not has_editorial_issues:
                 recommended_surfaces.append(
-                    {
-                        "surface": "export",
-                        "label": "Export Project",
-                        "reason": "Project is ready for export",
-                        "priority": 2,
-                        "params": {"focus": "export", "inspector": "export"},
-                    }
-                )
+                {
+                    "surface": "export",
+                    "label": "Export Project",
+                    "reason": "Project is ready for export",
+                    "priority": 2,
+                    "params": {},
+                }
+            )
             recommended_surfaces.append(
                 {
                     "surface": "writing-studio",
@@ -13243,6 +13299,47 @@ def create_app() -> FastAPI:
             "release_state": release_state,
         }
 
+    @app.get("/api/writing-studio/chapters")
+    def writing_studio_chapters(project_id: str | None = None) -> dict:
+        project_id = _require_project_id(project_id)
+        packets = _list_chapter_packets(project_id)
+        return {
+            "project_id": project_id,
+            "chapters": [_chapter_from_packet(packet) for packet in packets],
+        }
+
+    @app.patch("/api/writing-studio/chapters/{chapter_id}")
+    def writing_studio_save_chapter(
+        chapter_id: str,
+        request: WritingStudioChapterSaveRequest,
+        project_id: str | None = None,
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        packet = _find_packet_for_chapter(project_id, chapter_id)
+        _update_packet_manuscript(
+            packet["packet_id"],
+            request.prose,
+            note=request.note or "Chapter prose updated in Writing Studio.",
+            project_id=project_id,
+            updated_by="writing-studio-manual-edit",
+        )
+        return {"ok": True}
+
+    @app.post("/api/writing-studio/chapters/{chapter_id}/revert")
+    def writing_studio_revert_chapter(
+        chapter_id: str,
+        request: WritingStudioChapterRevertRequest,
+        project_id: str | None = None,
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        _revert_packet_to_version(
+            chapter_id,
+            request.version_id,
+            project_id=project_id,
+            note=request.note,
+        )
+        return {"ok": True}
+
     @app.patch("/api/workstation/chapter-packets/{packet_ref}")
     def workstation_update_chapter_packet(
         packet_ref: str,
@@ -13280,6 +13377,44 @@ def create_app() -> FastAPI:
             note="Planning document updated in Planning Studio.",
             project_id=project_id,
         )
+        release_state = _chapter_packet_release_state(project_id)
+        return {
+            "ok": True,
+            "packet": _chapter_packet_api_payload(updated, project_id, release_state),
+            "release_state": release_state,
+        }
+
+    @app.post("/api/workstation/chapter-packets/{packet_ref}/revert")
+    def workstation_revert_chapter_packet(
+        packet_ref: str,
+        request: WritingStudioChapterRevertRequest,
+        project_id: str | None = None,
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
+        packet = _load_chapter_packet(packet_ref, project_id)
+        versions = list(packet.get("chapter_draft_versions") or [])
+        target = next(
+            (version for version in versions if version.get("version_id") == request.version_id),
+            None,
+        )
+        if target is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Requested chapter draft version is not available for this chapter.",
+            )
+        updated = _update_packet_manuscript(
+            packet_ref,
+            str(target.get("manuscript_html") or ""),
+            note=request.note or f"Reverted chapter prose to {request.version_id}.",
+            project_id=project_id,
+            updated_by="writing-studio-revert",
+        )
+        updated_versions = list(updated.get("chapter_draft_versions") or [])
+        if updated_versions:
+            updated_versions[-1]["source"] = "revert"
+            updated["chapter_draft_versions"] = updated_versions
+            _write_json(_artifact_path(updated["metadata"]["id"]), updated)
         release_state = _chapter_packet_release_state(project_id)
         return {
             "ok": True,

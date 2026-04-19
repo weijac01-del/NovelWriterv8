@@ -104,9 +104,9 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
   const workstationLink = projectPath('/workstation');
   const planningLink = projectPath('/planning');
   const sessionDetailsLink = projectPath(`/runs/${encodeURIComponent(runId)}`);
-  const editorialLink = projectPath('/workstation', { focus: 'editorial' });
-  const revisionLink = projectPath('/workstation', { focus: 'revision' });
-  const exportLink = projectPath('/workstation', { focus: 'export', inspector: 'export' });
+  const editorialLink = sessionDetailsLink;
+  const revisionLink = sessionDetailsLink;
+  const exportLink = projectPath('/export');
 
   // Project handoff state for guided next actions
   const {
@@ -192,7 +192,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     return '🔵';
   };
   const prioritizedNextActions: string[] = [];
-  if (hasEditorialIssues) prioritizedNextActions.push('Resolve editorial findings in Writing Studio.');
+  if (hasEditorialIssues) prioritizedNextActions.push('Review editorial findings and route fixes to owner surfaces.');
   if (qaStatus === 'pending') prioritizedNextActions.push('Confirm Editorial Review status before export.');
   if (!specLocked) prioritizedNextActions.push('Lock your Blueprint before final export decisions.');
   if (revisionArtifacts.length > 0 || handoff?.revision_applied) prioritizedNextActions.push('Review and apply the prepared revision plan.');
@@ -207,7 +207,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
       {showReadyCelebration && (
         <div className="celebration-header">
           <div className="celebration-emoji">🎉</div>
-          <h2 className="celebration-title">Your guided draft is ready</h2>
+          <h2 className="celebration-title">Guided progression summary is ready</h2>
           <p className="celebration-subtitle">
             {runDetail.project_title ?? 'Your project'} — continue in the writer surfaces or export when you&apos;re ready
           </p>
@@ -220,7 +220,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             ) : hasManuscriptExport ? (
               <div className="celebration-stat">
                 <div className="celebration-stat-value">✓</div>
-                <div className="celebration-stat-label">Manuscript Output</div>
+                <div className="celebration-stat-label">Draft Outputs</div>
               </div>
             ) : null}
             <div className="celebration-stat">
@@ -241,7 +241,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             </Link>
             {exportReady && (
               <Link to={exportLink} className="btn btn-secondary">
-                Download Export Package
+                Open Export
               </Link>
             )}
           </div>
@@ -410,10 +410,10 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
         <div className="gp-result-card">
           <div className="gp-result-card-header">
             <span className="gp-result-card-icon">📝</span>
-            <h3 className="gp-result-card-title">Manuscript Draft</h3>
+            <h3 className="gp-result-card-title">Chapter Draft Records</h3>
           </div>
           <p className="gp-result-card-description">
-            The full chapter drafts written by the system.
+            Chapter draft records generated during guided progression. Continue prose editing in Writing Studio.
           </p>
           {draftArtifacts.length > 0 ? (
             <ul className="gp-result-artifact-list">
@@ -427,7 +427,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             </ul>
           ) : hasManuscriptExport ? (
             <p className="gp-result-card-description">
-              Manuscript available in the Export Package below.
+              Draft output is available in the Export section below.
             </p>
           ) : (
             <p className="gp-result-empty">No manuscript draft is available yet</p>
@@ -491,7 +491,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                       className="btn btn-secondary"
                       data-testid="editorial-open-studio"
                     >
-                      🖊️ Address Issues in Writing Studio →
+                      🖊️ Review Editorial Findings →
                     </Link>
                   </div>
                 </div>
@@ -546,7 +546,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                 className="btn btn-secondary"
                 data-testid="revision-open-studio"
               >
-                🔄 Review Revision Work in Writing Studio →
+                🔄 Review Revision Plan →
               </Link>
             </div>
           </div>
@@ -580,7 +580,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
                     </ul>
                   )}
                   <p style={{ margin: '0.5rem 0 0', fontSize: '0.875rem' }}>
-                    <Link to={exportLink} style={{ fontWeight: 500 }}>Open release readiness in Writing Studio →</Link> to resolve these before exporting.
+                    <Link to={exportLink} style={{ fontWeight: 500 }}>Open Export readiness →</Link> to resolve these before exporting.
                   </p>
                 </div>
               )}
@@ -790,7 +790,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
           📋 Open Planning Studio
         </Link>
         <Link to={exportLink} className="btn btn-secondary" data-testid="open-release-readiness">
-          📦 Open Release Readiness
+          📦 Open Export
         </Link>
       </div>
       <p className="text-sm text-muted gp-result-helper-text">

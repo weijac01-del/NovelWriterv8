@@ -5,36 +5,9 @@ import { buildProjectPath } from '../utils/projectRoutes';
 
 function normalizeSurfaceParams(surface: RecommendedSurface): Record<string, string | number | boolean> {
   const params = { ...(surface.params ?? {}) };
-  if (surface.surface === 'planning-board' || surface.surface === 'planning-studio') {
-    delete params.tab;
-    return params;
-  }
-  if (surface.surface === 'export') {
-    delete params.tab;
-    return {
-      ...params,
-      focus: params.focus ?? 'export',
-      inspector: params.inspector ?? 'export',
-    };
-  }
-  if (surface.surface === 'writing-studio') {
-    if (params.tab === 'planning') {
-      delete params.tab;
-      return params;
-    }
-    if (params.tab === 'editorial') {
-      delete params.tab;
-      return { ...params, focus: 'editorial' };
-    }
-    if (params.tab === 'revision') {
-      delete params.tab;
-      return { ...params, focus: 'revision' };
-    }
-    if (params.tab === 'export') {
-      delete params.tab;
-      return { ...params, focus: 'export', inspector: 'export' };
-    }
-  }
+  delete params.tab;
+  delete params.focus;
+  delete params.inspector;
   return params;
 }
 
@@ -53,7 +26,6 @@ export function surfaceToPath(
     case 'writing-studio':
       return buildProjectPath('/workstation', projectId, params);
     case 'planning-studio':
-    case 'planning-board':
       return buildProjectPath('/planning', projectId, params);
     case 'blueprint':
       return buildProjectPath('/blueprint', projectId, params);
@@ -102,7 +74,7 @@ export function useProjectHandoffState(projectId: string | null | undefined) {
   const hasPlanningDraftDependency =
     !(handoff?.planning_ready ?? true)
     || /planning|chapter packet|chapter packets|bootstrapped|bootstrap/.test(draftReasonText)
-    || (handoff?.recommended_surfaces ?? []).some((surface) => surface.surface === 'planning-studio' || surface.surface === 'planning-board');
+    || (handoff?.recommended_surfaces ?? []).some((surface) => surface.surface === 'planning-studio');
   const draftDependencySurface = hasBlueprintDraftDependency
     ? ({
       surface: 'blueprint',

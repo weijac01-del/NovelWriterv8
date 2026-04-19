@@ -827,6 +827,22 @@ export interface ChapterPacketListResponse {
   release_state: ReleaseState;
 }
 
+export interface WritingStudioChapter {
+  chapter_id: string;
+  packet_id: string;
+  chapter_number: number;
+  title: string;
+  prose: string;
+  active_version_id: string | null;
+  versions: ChapterDraftVersionRecord[];
+  chapter_state: 'fresh' | 'impacted' | 'stale' | 'conflicting';
+}
+
+export interface WritingStudioChapterListResponse {
+  project_id: string;
+  chapters: WritingStudioChapter[];
+}
+
 export interface ChapterPacketActionResponse {
   ok: boolean;
   packet: ChapterPacket;
@@ -1173,7 +1189,7 @@ export interface GovernanceReadiness {
 
 /** A recommended surface for the user to navigate to next. */
 export interface RecommendedSurface {
-  surface: 'workflow' | 'writing-studio' | 'planning-studio' | 'planning-board' | 'blueprint' | 'export' | 'dashboard';
+  surface: 'workflow' | 'writing-studio' | 'planning-studio' | 'blueprint' | 'export' | 'dashboard';
   label: string;
   reason: string;
   priority: number;
