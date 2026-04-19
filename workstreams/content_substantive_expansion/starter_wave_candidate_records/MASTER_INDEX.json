@@ -1,0 +1,258 @@
+[
+  {
+    "family": "scene_lexicon_pack",
+    "record_id": "slx_bakery_storefront_collision_romcom_v1",
+    "primary_source": "Extract 2.txt",
+    "work_title": "Donut Fall in Love",
+    "author": "Jackie Lau",
+    "support_strength": "high"
+  },
+  {
+    "family": "scene_lexicon_pack",
+    "record_id": "slx_open_sea_death_retrieval_ritual_v1",
+    "primary_source": "Extract 2.txt",
+    "work_title": "Skin of the Sea",
+    "author": "Natasha Bowen",
+    "support_strength": "high"
+  },
+  {
+    "family": "scene_lexicon_pack",
+    "record_id": "slx_remote_mountain_turnout_paranoia_v1",
+    "primary_source": "Extract 2.txt",
+    "work_title": "If I Disappear",
+    "author": "Eliza Jane Brazier",
+    "support_strength": "high"
+  },
+  {
+    "family": "scene_lexicon_pack",
+    "record_id": "slx_nocturnal_city_column_moral_vigil_v1",
+    "primary_source": "harvested_excerpts_american_literature_b.zip",
+    "work_title": "The Happy Prince",
+    "author": "Oscar Wilde",
+    "support_strength": "high"
+  },
+  {
+    "family": "scene_lexicon_pack",
+    "record_id": "slx_cottage_garden_asymmetric_friendship_v1",
+    "primary_source": "Extract 1.txt",
+    "work_title": "The Devoted Friend",
+    "author": "Oscar Wilde",
+    "support_strength": "high"
+  },
+  {
+    "family": "scene_lexicon_pack",
+    "record_id": "slx_rocky_retreat_descent_under_fire_v1",
+    "primary_source": "Extract 4.txt",
+    "work_title": "Sword of Honour / Waugh passage quoted in forum",
+    "author": "Evelyn Waugh",
+    "support_strength": "medium"
+  },
+  {
+    "family": "scene_lexicon_pack",
+    "record_id": "slx_hired_drawing_room_secret_performance_v1",
+    "primary_source": "Extract 1.txt",
+    "work_title": "The Sphinx Without a Secret",
+    "author": "Oscar Wilde",
+    "support_strength": "medium"
+  },
+  {
+    "family": "scene_lexicon_pack",
+    "record_id": "slx_blind_ward_memory_chain_v1",
+    "primary_source": "harvested_excerpts_forum_quotes_partial_retry.zip",
+    "work_title": "Blindness",
+    "author": "José Saramago",
+    "support_strength": "medium"
+  },
+  {
+    "family": "voice_pack",
+    "record_id": "vp_brittle_romcom_defensive_first_person_v1",
+    "primary_source": "Extract 2.txt",
+    "work_title": "Donut Fall in Love",
+    "author": "Jackie Lau",
+    "support_strength": "high"
+  },
+  {
+    "family": "voice_pack",
+    "record_id": "vp_mythic_ritual_mourning_narrator_v1",
+    "primary_source": "Extract 2.txt",
+    "work_title": "Skin of the Sea",
+    "author": "Natasha Bowen",
+    "support_strength": "high"
+  },
+  {
+    "family": "voice_pack",
+    "record_id": "vp_obsessive_second_person_truecrime_self_accusation_v1",
+    "primary_source": "Extract 2.txt",
+    "work_title": "If I Disappear",
+    "author": "Eliza Jane Brazier",
+    "support_strength": "high"
+  },
+  {
+    "family": "voice_pack",
+    "record_id": "vp_civic_memoir_analytic_witness_v1",
+    "primary_source": "Extract 2.txt",
+    "work_title": "Conditional Citizens",
+    "author": "Laila Lalami",
+    "support_strength": "high"
+  },
+  {
+    "family": "voice_pack",
+    "record_id": "vp_polished_moral_fairytale_ironist_v1",
+    "primary_source": "Extract 1.txt",
+    "work_title": "The Devoted Friend / The Happy Prince / related Wilde tales",
+    "author": "Oscar Wilde",
+    "support_strength": "high"
+  },
+  {
+    "family": "voice_pack",
+    "record_id": "vp_monomaniac_confessional_gothic_v1",
+    "primary_source": "harvested_excerpts_american_literature_a.zip",
+    "work_title": "The Tell-Tale Heart",
+    "author": "Edgar Allan Poe",
+    "support_strength": "high"
+  },
+  {
+    "family": "voice_pack",
+    "record_id": "vp_proustian_recursive_desire_interiority_v1",
+    "primary_source": "Extract 4.txt",
+    "work_title": "In Search of Lost Time (forum quotation)",
+    "author": "Marcel Proust",
+    "support_strength": "medium"
+  },
+  {
+    "family": "voice_pack",
+    "record_id": "vp_grave_aphoristic_spiritual_prose_v1",
+    "primary_source": "Extract 4.txt",
+    "work_title": "The Four Loves (forum quotation)",
+    "author": "C. S. Lewis",
+    "support_strength": "medium"
+  },
+  {
+    "family": "diction_pack",
+    "record_id": "dp_contemporary_toronto_bakery_flirt_diction_v1",
+    "primary_source": "Extract 2.txt",
+    "work_title": "Donut Fall in Love",
+    "author": "Jackie Lau",
+    "support_strength": "high"
+  },
+  {
+    "family": "diction_pack",
+    "record_id": "dp_yoruba_mythic_maritime_ritual_diction_v1",
+    "primary_source": "Extract 2.txt",
+    "work_title": "Skin of the Sea",
+    "author": "Natasha Bowen",
+    "support_strength": "high"
+  },
+  {
+    "family": "diction_pack",
+    "record_id": "dp_truecrime_california_backcountry_paranoia_diction_v1",
+    "primary_source": "Extract 2.txt",
+    "work_title": "If I Disappear",
+    "author": "Eliza Jane Brazier",
+    "support_strength": "high"
+  },
+  {
+    "family": "diction_pack",
+    "record_id": "dp_civic_memoir_citizenship_analysis_diction_v1",
+    "primary_source": "Extract 2.txt",
+    "work_title": "Conditional Citizens",
+    "author": "Laila Lalami",
+    "support_strength": "high"
+  },
+  {
+    "family": "diction_pack",
+    "record_id": "dp_wilde_fairytale_satiric_gloss_diction_v1",
+    "primary_source": "Extract 1.txt",
+    "work_title": "The Devoted Friend / The Happy Prince",
+    "author": "Oscar Wilde",
+    "support_strength": "high"
+  },
+  {
+    "family": "diction_pack",
+    "record_id": "dp_poe_gothic_sensorial_obsession_diction_v1",
+    "primary_source": "harvested_excerpts_american_literature_a.zip",
+    "work_title": "The Tell-Tale Heart / Berenice",
+    "author": "Edgar Allan Poe",
+    "support_strength": "high"
+  },
+  {
+    "family": "diction_pack",
+    "record_id": "dp_waugh_elevated_plainspoken_war_retreat_diction_v1",
+    "primary_source": "Extract 4.txt",
+    "work_title": "Waugh passage quoted in forum",
+    "author": "Evelyn Waugh",
+    "support_strength": "medium"
+  },
+  {
+    "family": "diction_pack",
+    "record_id": "dp_proust_luxuriant_interior_abstraction_diction_v1",
+    "primary_source": "Extract 4.txt",
+    "work_title": "In Search of Lost Time (forum quotations)",
+    "author": "Marcel Proust",
+    "support_strength": "medium"
+  },
+  {
+    "family": "phrase_pattern_pack",
+    "record_id": "ppp_comic_collision_accusation_banter_relent_v1",
+    "primary_source": "Extract 2.txt",
+    "work_title": "Donut Fall in Love",
+    "author": "Jackie Lau",
+    "support_strength": "high"
+  },
+  {
+    "family": "phrase_pattern_pack",
+    "record_id": "ppp_ritual_reception_of_dead_soul_v1",
+    "primary_source": "Extract 2.txt",
+    "work_title": "Skin of the Sea",
+    "author": "Natasha Bowen",
+    "support_strength": "high"
+  },
+  {
+    "family": "phrase_pattern_pack",
+    "record_id": "ppp_secondperson_self_interrogation_spiral_v1",
+    "primary_source": "Extract 2.txt",
+    "work_title": "If I Disappear",
+    "author": "Eliza Jane Brazier",
+    "support_strength": "high"
+  },
+  {
+    "family": "phrase_pattern_pack",
+    "record_id": "ppp_faux_generosity_obligation_trap_v1",
+    "primary_source": "Extract 1.txt",
+    "work_title": "The Devoted Friend",
+    "author": "Oscar Wilde",
+    "support_strength": "high"
+  },
+  {
+    "family": "phrase_pattern_pack",
+    "record_id": "ppp_plea_refusal_sacrificial_compliance_v1",
+    "primary_source": "Extract 1.txt",
+    "work_title": "The Happy Prince",
+    "author": "Oscar Wilde",
+    "support_strength": "high"
+  },
+  {
+    "family": "phrase_pattern_pack",
+    "record_id": "ppp_communal_speculative_chain_dialogue_v1",
+    "primary_source": "harvested_excerpts_forum_quotes_partial_retry.zip",
+    "work_title": "Blindness",
+    "author": "José Saramago",
+    "support_strength": "medium"
+  },
+  {
+    "family": "phrase_pattern_pack",
+    "record_id": "ppp_ornate_desire_observation_accumulation_v1",
+    "primary_source": "Extract 4.txt",
+    "work_title": "In Search of Lost Time (forum quotations)",
+    "author": "Marcel Proust",
+    "support_strength": "medium"
+  },
+  {
+    "family": "phrase_pattern_pack",
+    "record_id": "ppp_aphoristic_inversion_moral_seal_v1",
+    "primary_source": "Extract 4.txt",
+    "work_title": "The Four Loves (forum quotation)",
+    "author": "C. S. Lewis",
+    "support_strength": "medium"
+  }
+]

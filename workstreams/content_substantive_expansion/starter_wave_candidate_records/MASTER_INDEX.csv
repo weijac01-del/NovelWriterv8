@@ -1,0 +1,33 @@
+family,record_id,primary_source,work_title,author,support_strength
+scene_lexicon_pack,slx_bakery_storefront_collision_romcom_v1,Extract 2.txt,Donut Fall in Love,Jackie Lau,high
+scene_lexicon_pack,slx_open_sea_death_retrieval_ritual_v1,Extract 2.txt,Skin of the Sea,Natasha Bowen,high
+scene_lexicon_pack,slx_remote_mountain_turnout_paranoia_v1,Extract 2.txt,If I Disappear,Eliza Jane Brazier,high
+scene_lexicon_pack,slx_nocturnal_city_column_moral_vigil_v1,harvested_excerpts_american_literature_b.zip,The Happy Prince,Oscar Wilde,high
+scene_lexicon_pack,slx_cottage_garden_asymmetric_friendship_v1,Extract 1.txt,The Devoted Friend,Oscar Wilde,high
+scene_lexicon_pack,slx_rocky_retreat_descent_under_fire_v1,Extract 4.txt,Sword of Honour / Waugh passage quoted in forum,Evelyn Waugh,medium
+scene_lexicon_pack,slx_hired_drawing_room_secret_performance_v1,Extract 1.txt,The Sphinx Without a Secret,Oscar Wilde,medium
+scene_lexicon_pack,slx_blind_ward_memory_chain_v1,harvested_excerpts_forum_quotes_partial_retry.zip,Blindness,José Saramago,medium
+voice_pack,vp_brittle_romcom_defensive_first_person_v1,Extract 2.txt,Donut Fall in Love,Jackie Lau,high
+voice_pack,vp_mythic_ritual_mourning_narrator_v1,Extract 2.txt,Skin of the Sea,Natasha Bowen,high
+voice_pack,vp_obsessive_second_person_truecrime_self_accusation_v1,Extract 2.txt,If I Disappear,Eliza Jane Brazier,high
+voice_pack,vp_civic_memoir_analytic_witness_v1,Extract 2.txt,Conditional Citizens,Laila Lalami,high
+voice_pack,vp_polished_moral_fairytale_ironist_v1,Extract 1.txt,The Devoted Friend / The Happy Prince / related Wilde tales,Oscar Wilde,high
+voice_pack,vp_monomaniac_confessional_gothic_v1,harvested_excerpts_american_literature_a.zip,The Tell-Tale Heart,Edgar Allan Poe,high
+voice_pack,vp_proustian_recursive_desire_interiority_v1,Extract 4.txt,In Search of Lost Time (forum quotation),Marcel Proust,medium
+voice_pack,vp_grave_aphoristic_spiritual_prose_v1,Extract 4.txt,The Four Loves (forum quotation),C. S. Lewis,medium
+diction_pack,dp_contemporary_toronto_bakery_flirt_diction_v1,Extract 2.txt,Donut Fall in Love,Jackie Lau,high
+diction_pack,dp_yoruba_mythic_maritime_ritual_diction_v1,Extract 2.txt,Skin of the Sea,Natasha Bowen,high
+diction_pack,dp_truecrime_california_backcountry_paranoia_diction_v1,Extract 2.txt,If I Disappear,Eliza Jane Brazier,high
+diction_pack,dp_civic_memoir_citizenship_analysis_diction_v1,Extract 2.txt,Conditional Citizens,Laila Lalami,high
+diction_pack,dp_wilde_fairytale_satiric_gloss_diction_v1,Extract 1.txt,The Devoted Friend / The Happy Prince,Oscar Wilde,high
+diction_pack,dp_poe_gothic_sensorial_obsession_diction_v1,harvested_excerpts_american_literature_a.zip,The Tell-Tale Heart / Berenice,Edgar Allan Poe,high
+diction_pack,dp_waugh_elevated_plainspoken_war_retreat_diction_v1,Extract 4.txt,Waugh passage quoted in forum,Evelyn Waugh,medium
+diction_pack,dp_proust_luxuriant_interior_abstraction_diction_v1,Extract 4.txt,In Search of Lost Time (forum quotations),Marcel Proust,medium
+phrase_pattern_pack,ppp_comic_collision_accusation_banter_relent_v1,Extract 2.txt,Donut Fall in Love,Jackie Lau,high
+phrase_pattern_pack,ppp_ritual_reception_of_dead_soul_v1,Extract 2.txt,Skin of the Sea,Natasha Bowen,high
+phrase_pattern_pack,ppp_secondperson_self_interrogation_spiral_v1,Extract 2.txt,If I Disappear,Eliza Jane Brazier,high
+phrase_pattern_pack,ppp_faux_generosity_obligation_trap_v1,Extract 1.txt,The Devoted Friend,Oscar Wilde,high
+phrase_pattern_pack,ppp_plea_refusal_sacrificial_compliance_v1,Extract 1.txt,The Happy Prince,Oscar Wilde,high
+phrase_pattern_pack,ppp_communal_speculative_chain_dialogue_v1,harvested_excerpts_forum_quotes_partial_retry.zip,Blindness,José Saramago,medium
+phrase_pattern_pack,ppp_ornate_desire_observation_accumulation_v1,Extract 4.txt,In Search of Lost Time (forum quotations),Marcel Proust,medium
+phrase_pattern_pack,ppp_aphoristic_inversion_moral_seal_v1,Extract 4.txt,The Four Loves (forum quotation),C. S. Lewis,medium
