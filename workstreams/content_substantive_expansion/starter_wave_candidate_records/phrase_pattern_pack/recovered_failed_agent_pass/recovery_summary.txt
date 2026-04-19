@@ -1,0 +1,22 @@
+Recovered from uploaded GitHub Actions job log.
+
+What this package contains
+- recovered_gen_corpus.py: reconstructed temporary script from /tmp/gen_corpus.py, rebuilt from heredoc command blocks recorded in the job log.
+- recovered_40_phrase_pattern_records.json: the 40 records produced by executing the recovered script.
+- recovery_summary.txt: plain summary.
+
+Recovered state
+- Total recovered records: 40
+- Families recovered: disclosure_resistance, instruction_under_urgency, question_trap, reassurance_under_fracture, refusal_with_mitigation
+- Counts by family:
+  - disclosure_resistance: 8
+  - instruction_under_urgency: 8
+  - question_trap: 8
+  - reassurance_under_fracture: 8
+  - refusal_with_mitigation: 8
+
+Important limitations
+- Nothing here was committed to the repo in the failed run.
+- The logs indicate the remaining 40 records were not authored.
+- Validator, tests, seed triage updates, promoted runtime regeneration, and doc updates were not completed.
+- This is a reconstruction from logs, not an official repo artifact.
