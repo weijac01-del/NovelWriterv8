@@ -1,3 +1,10 @@
+result: doc_impact
+current_state_updated: true
+active_issues_updated: false
+active_issues_changes: []
+current_state_sections:
+  - "Product surfaces and ownership"
+justification: "Updated contributor-truth deep-link contract wording to match live supported precedence (`chapter_id`, `packet_id`, `artifact_id`) and explicit artifact-id resolution behavior in Writing Studio."
 result: no_doc_impact
 justification: "Corrective staging-only PR #27 pass rewrote scene_lexicon_pack staging artifacts (including all staged records, audit, and validator docs) without modifying live implementation/runtime/test/pipeline paths."
 related_code_paths:
@@ -16,3 +23,55 @@ verification_summary:
   - "audit now includes nearest-collision IDs, similarity scores, and scaffold diagnostics per row"
   - "validator design now includes paraphrase-aware scaffold detection and authoring-meta hard-fail rule"
   - "no edits under blocked live paths (src/novelwriter/library_content, tests, promoted_runtime, promotion_manifest, docs/CURRENT_STATE.md, docs/content_pipeline.md)"
+justification: "PR26 staging correction stayed isolated to the voice_pack staging package and strengthened pack-wide richness scaffolds without changing live source/runtime/test/pipeline lanes."
+related_code_paths:
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/live_pack_audit.json"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/validator_design.md"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/test_regression_cases.json"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/implementation_manifest.json"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/integration_notes.md"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_1>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_2>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_3>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_4>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_5>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_6>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_7>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_8>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_9>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_10>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_11>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_12>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_13>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_14>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_15>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_16>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_17>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_18>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_19>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_20>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_21>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_22>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_23>"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack/<EXACT_STAGED_FILE_24>"
+verification_summary:
+  - "staged records now carry record-specific repair implications and downstream guidance (no record-id shell templates)"
+  - "provenance methods/notes and linked-construct rationales were rewritten to reduce pack-wide templating"
+  - "optional-field scaffolds (humor_profile/silence_behavior) were diversified per record variant"
+  - "validator design now includes explicit pack-wide boilerplate detection rules beyond pairwise checks"
+  - "regression fixtures now include pack-wide boilerplate failure models"
+justification: "Full diction_pack corrective pass rewrote all 12 diction domain records, integrated a diction-specific anti-template validator into library validation, expanded regression coverage, and regenerated promoted runtime/manifest artifacts without introducing new UI surfaces or workflow-stage behavior changes."
+related_code_paths:
+  - "libraries/editorial_packs/diction_pack/"
+  - "libraries/editorial_packs/promoted_runtime/diction_pack/"
+  - "libraries/editorial_packs/promoted_runtime/runtime_option_catalog.json"
+  - "libraries/editorial_packs/promotion_manifest.json"
+  - "src/novelwriter/library_content/diction_validator.py"
+  - "src/novelwriter/library_content/pipeline.py"
+  - "tests/test_library_content.py"
+verification_summary:
+  - "all 12 diction source records now have domain-specific downstream uses, repair implications, linkage rationale, and provenance notes"
+  - "validator now rejects repeated downstream/repair/link/provenance scaffolds, weak usage-pattern interchangeability, overlap-boundary collapse, and generic runtime summaries"
+  - "diction-focused regression tests cover word-list-only failures, overlap-trio collapses, and runtime-summary coherence failures"
+  - "repo build regenerated promoted runtime diction outputs, runtime option catalog, and promotion manifest from corrected source records"
+  - "no new user-facing runtime-control selector was added; changes remain in repo-side library validation/promotion lane"

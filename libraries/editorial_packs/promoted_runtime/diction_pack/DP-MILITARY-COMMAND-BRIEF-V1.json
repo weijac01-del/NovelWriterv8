@@ -8,8 +8,8 @@
   "family": "diction_pack",
   "label": "Military \u2014 command brief language",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain military / command_brief_language",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct military/command_brief_language register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -25,10 +25,10 @@
   "selection_cues": [
     "objective",
     "window",
-    "movie-trailer bombast",
-    "layered"
+    "orders lack timing windows or confirmation protocol",
+    "lean"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/military/DP-MILITARY-COMMAND-BRIEF-V1.json",
-  "summary": "Keep command briefings exact and legible while preserving operational hierarchy.",
+  "summary": "Keep command brief language objective-driven and rank-shaped without drifting into speculative techno-babble.",
   "support_strength": "high"
 }

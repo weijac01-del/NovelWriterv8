@@ -2819,3 +2819,228 @@ def test_scene_drafter_accepts_selected_lexicon_id() -> None:
     assert drafter_b._scene_lexicon.get("record_id") == id_b
     # Confirm the two loaded lexicons carry different labels.
     assert drafter_a._scene_lexicon.get("label") != drafter_b._scene_lexicon.get("label")
+
+
+def test_writing_studio_manual_save_creates_manual_authoring_version_source(tmp_path: Path):
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    bootstrap = client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+    assert bootstrap.status_code == 200
+
+    chapters_before = client.get("/api/writing-studio/chapters", params=ws_params)
+    assert chapters_before.status_code == 200
+    chapter_id = chapters_before.json()["chapters"][0]["chapter_id"]
+
+    save = client.patch(
+        f"/api/writing-studio/chapters/{chapter_id}",
+        params=ws_params,
+        json={"prose": "<p>Manual authoring revision.</p>", "note": "Manual save for provenance test."},
+    )
+    assert save.status_code == 200
+
+    chapters_after = client.get("/api/writing-studio/chapters", params=ws_params)
+    assert chapters_after.status_code == 200
+    chapter_after = next(
+        chapter
+        for chapter in chapters_after.json()["chapters"]
+        if chapter["chapter_id"] == chapter_id
+    )
+    assert chapter_after["versions"]
+    assert chapter_after["versions"][-1]["source"] == "manual_authoring"
+    assert chapter_after["active_version_id"] == chapter_after["versions"][-1]["version_id"]
+
+
+def test_revert_routes_share_equivalent_revert_provenance_semantics(tmp_path: Path):
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    bootstrap = client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+    assert bootstrap.status_code == 200
+
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params)
+    assert chapters.status_code == 200
+    chapter_rows = chapters.json()["chapters"]
+    assert len(chapter_rows) >= 2
+
+    first = chapter_rows[0]
+    second = chapter_rows[1]
+
+    save_first_a = client.patch(
+        f"/api/writing-studio/chapters/{first['chapter_id']}",
+        params=ws_params,
+        json={"prose": "<p>First chapter version A.</p>", "note": "A"},
+    )
+    assert save_first_a.status_code == 200
+    save_first_b = client.patch(
+        f"/api/writing-studio/chapters/{first['chapter_id']}",
+        params=ws_params,
+        json={"prose": "<p>First chapter version B.</p>", "note": "B"},
+    )
+    assert save_first_b.status_code == 200
+
+    chapters_first_saved = client.get("/api/writing-studio/chapters", params=ws_params)
+    first_saved = next(
+        chapter
+        for chapter in chapters_first_saved.json()["chapters"]
+        if chapter["chapter_id"] == first["chapter_id"]
+    )
+    first_target = first_saved["versions"][0]["version_id"]
+    first_parent_before_revert = first_saved["active_version_id"]
+
+    revert_first = client.post(
+        f"/api/writing-studio/chapters/{first['chapter_id']}/revert",
+        params=ws_params,
+        json={"version_id": first_target, "note": "Revert via chapter route."},
+    )
+    assert revert_first.status_code == 200
+
+    save_second_a = client.patch(
+        f"/api/writing-studio/chapters/{second['chapter_id']}",
+        params=ws_params,
+        json={"prose": "<p>Second chapter version A.</p>", "note": "A"},
+    )
+    assert save_second_a.status_code == 200
+    save_second_b = client.patch(
+        f"/api/writing-studio/chapters/{second['chapter_id']}",
+        params=ws_params,
+        json={"prose": "<p>Second chapter version B.</p>", "note": "B"},
+    )
+    assert save_second_b.status_code == 200
+
+    chapters_second_saved = client.get("/api/writing-studio/chapters", params=ws_params)
+    second_saved = next(
+        chapter
+        for chapter in chapters_second_saved.json()["chapters"]
+        if chapter["chapter_id"] == second["chapter_id"]
+    )
+    second_target = second_saved["versions"][0]["version_id"]
+    second_parent_before_revert = second_saved["active_version_id"]
+
+    revert_second = client.post(
+        f"/api/workstation/chapter-packets/{second['packet_id']}/revert",
+        params=ws_params,
+        json={"version_id": second_target, "note": "Revert via packet route."},
+    )
+    assert revert_second.status_code == 200
+
+    chapters_after = client.get("/api/writing-studio/chapters", params=ws_params)
+    assert chapters_after.status_code == 200
+    first_after = next(
+        chapter
+        for chapter in chapters_after.json()["chapters"]
+        if chapter["chapter_id"] == first["chapter_id"]
+    )
+    second_after = next(
+        chapter
+        for chapter in chapters_after.json()["chapters"]
+        if chapter["chapter_id"] == second["chapter_id"]
+    )
+
+    first_revert_version = first_after["versions"][-1]
+    second_revert_version = second_after["versions"][-1]
+
+    assert first_revert_version["source"] == "revert"
+    assert second_revert_version["source"] == "revert"
+    assert first_revert_version["parent_version_id"] == first_parent_before_revert
+    assert second_revert_version["parent_version_id"] == second_parent_before_revert
+    assert first_after["active_version_id"] == first_revert_version["version_id"]
+    assert second_after["active_version_id"] == second_revert_version["version_id"]
+
+
+def test_ai_draft_and_regenerate_write_truthful_version_sources(tmp_path: Path):
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    bootstrap = client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+    assert bootstrap.status_code == 200
+
+    drafted = client.post(
+        "/api/workstation/chapter-packets/CHPK-ARCHIVE-003/draft",
+        params=ws_params,
+    )
+    assert drafted.status_code == 200
+    drafted_packet = drafted.json()["packet"]
+    assert drafted_packet["chapter_draft_versions"]
+    assert drafted_packet["chapter_draft_versions"][-1]["source"] == "ai_composition"
+
+    regenerated = client.post(
+        "/api/workstation/chapter-packets/CHPK-ARCHIVE-003/regenerate",
+        params=ws_params,
+    )
+    assert regenerated.status_code == 200
+    regenerated_packet = regenerated.json()["packet"]
+    assert regenerated_packet["chapter_draft_versions"]
+    assert regenerated_packet["chapter_draft_versions"][-1]["source"] == "ai_refresh"
+
+
+def test_revert_updated_by_reflects_route_origin(tmp_path: Path):
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    bootstrap = client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+    assert bootstrap.status_code == 200
+
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params)
+    assert chapters.status_code == 200
+    rows = chapters.json()["chapters"]
+    first = rows[0]
+    second = rows[1]
+
+    for chapter in (first, second):
+        first_save = client.patch(
+            f"/api/writing-studio/chapters/{chapter['chapter_id']}",
+            params=ws_params,
+            json={"prose": f"<p>{chapter['chapter_id']} version A.</p>", "note": "A"},
+        )
+        assert first_save.status_code == 200
+        second_save = client.patch(
+            f"/api/writing-studio/chapters/{chapter['chapter_id']}",
+            params=ws_params,
+            json={"prose": f"<p>{chapter['chapter_id']} version B.</p>", "note": "B"},
+        )
+        assert second_save.status_code == 200
+
+    refreshed = client.get("/api/writing-studio/chapters", params=ws_params)
+    assert refreshed.status_code == 200
+    first_row = next(ch for ch in refreshed.json()["chapters"] if ch["chapter_id"] == first["chapter_id"])
+    second_row = next(ch for ch in refreshed.json()["chapters"] if ch["chapter_id"] == second["chapter_id"])
+
+    first_target = first_row["versions"][0]["version_id"]
+    second_target = second_row["versions"][0]["version_id"]
+
+    revert_first = client.post(
+        f"/api/writing-studio/chapters/{first['chapter_id']}/revert",
+        params=ws_params,
+        json={"version_id": first_target, "note": "Revert via chapter route."},
+    )
+    assert revert_first.status_code == 200
+
+    revert_second = client.post(
+        f"/api/workstation/chapter-packets/{second['packet_id']}/revert",
+        params=ws_params,
+        json={"version_id": second_target, "note": "Revert via packet route."},
+    )
+    assert revert_second.status_code == 200
+
+    first_packet = client.get(
+        f"/api/workstation/chapter-packets/{first['packet_id']}",
+        params=ws_params,
+    )
+    assert first_packet.status_code == 200
+    second_packet = client.get(
+        f"/api/workstation/chapter-packets/{second['packet_id']}",
+        params=ws_params,
+    )
+    assert second_packet.status_code == 200
+
+    assert first_packet.json()["packet"]["updated_by"] == "writing-studio-revert"
+    assert second_packet.json()["packet"]["updated_by"] == "workstation-revert"
+    assert first_packet.json()["packet"]["chapter_draft_versions"][-1]["source"] == "revert"
+    assert second_packet.json()["packet"]["chapter_draft_versions"][-1]["source"] == "revert"

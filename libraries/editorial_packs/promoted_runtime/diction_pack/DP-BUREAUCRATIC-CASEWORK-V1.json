@@ -8,8 +8,8 @@
   "family": "diction_pack",
   "label": "Bureaucratic \u2014 casework processing",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain bureaucratic / casework_processing",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct bureaucratic/casework_processing register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "DP-BUREAUCRATIC-CASEWORK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "case",
-    "review",
-    "comic incompetence by default",
+    "intake",
+    "eligibility",
+    "characters argue evidence like a courtroom motion hearing",
     "balanced"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/bureaucratic/DP-BUREAUCRATIC-CASEWORK-V1.json",
-  "summary": "Capture institutional delay language and document logic without flattening the human stakes.",
+  "summary": "Capture administrative process language that governs eligibility and delay without sounding like courtroom argument.",
   "support_strength": "high"
 }

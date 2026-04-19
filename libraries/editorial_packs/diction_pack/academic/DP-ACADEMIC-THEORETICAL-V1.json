@@ -1,86 +1,86 @@
 {
   "authenticity_rules": [
-    "Tie theory to method, claim, or professional risk.",
-    "Differentiate confident expertise from defensive pedantry."
+    "Anchor every key term to a claim boundary or evidentiary limit.",
+    "Translate at least one high-abstraction term per beat into a practical consequence."
   ],
   "collocations": [
-    "the claim does not hold",
-    "revise the framework",
-    "show the evidence"
+    "qualify the claim",
+    "under this model",
+    "the evidence suggests"
   ],
   "confusable_terms": [
-    "critical vs negative",
-    "theoretical vs impractical"
+    "procedure vs methodology",
+    "proof vs argument"
   ],
   "core_terms": [
-    "argument",
-    "method",
-    "claim",
-    "evidence",
     "framework",
-    "revision"
+    "claim",
+    "counterexample",
+    "scope condition",
+    "methodological limit",
+    "citation"
   ],
-  "definition": "A diction record for seminars, office arguments, and conference-side debate where framing, precision, and prestige all matter.",
-  "density_guidance": "layered",
+  "definition": "Academic-theoretical diction for argument framing, boundary-setting, and qualified claim-making where evidence positioning matters as much as conclusion.",
+  "density_guidance": "balanced",
   "dialogue_usage_pattern": [
-    "Use interruption, reframing, and citation shorthand as status moves.",
-    "Let expertise sharpen rather than bloat the line.",
-    "Keep the best lines claim-driven."
+    "Dialogue should sound like tactical qualification: concession, boundary, then assertion.",
+    "Characters cite interlocutors as positioning moves, not bibliography dumps.",
+    "Avoid legalistic objection rhythms; keep cadence exploratory and analytic."
   ],
   "domain": "academic",
   "downstream_uses": [
     {
-      "guidance": "Select domain language and translation posture for draft prompts.",
+      "guidance": "Seed prompts with claim, caveat, and citation-position beats rather than verdict rhetoric.",
       "use_case": "prompt_shaping"
     },
     {
-      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "guidance": "Flag lines that assert universal certainty without scope conditions or methodological limits.",
       "use_case": "constraint_enforcement"
     },
     {
-      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "guidance": "Repair drift by restoring analytic hedging and citation-positioning moves specific to contested theory work.",
       "use_case": "repair"
     }
   ],
   "false_note_signals": [
-    "empty pseudo-deep language",
-    "constant name-dropping without argument"
+    "arguments conclude with absolute certainty language",
+    "citation talk appears without any claim boundary"
   ],
   "family": "diction_pack",
   "genre_bias": [
     "campus_drama",
-    "literary_thriller"
+    "political_thriller"
   ],
   "historical_or_period_notes": [
-    "Contemporary academic register."
+    "Modern research-university and policy-think-tank registers."
   ],
   "insider_usage_pattern": [
-    "Signal disagreement through framing and qualification.",
-    "Use precision to gain status, not to show off randomly.",
-    "Mark disciplinary boundaries when relevant."
+    "Insiders front-load caveats so disagreement lands on assumptions before conclusions.",
+    "Participants name schools, methods, and citation lineage to place an argument in a live debate.",
+    "Revisions often appear as narrowed claims, not dramatic reversals."
   ],
   "linked_constructs": [
     {
       "family": "voice_pack",
-      "rationale": "Use a matching voice when command authority dominates diction.",
-      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "rationale": "Seminar-friction cadence aligns with clipped qualification and citation challenges.",
+      "record_id": "VP-BRT-SEMINAR-V1",
       "relation": "tone_alignment"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Use diction precedent when terminology rings false.",
-      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+      "rationale": "Medium diction drift precedent fits scenes where argument remains salvageable after over-formal flattening.",
+      "record_id": "PREC-DICT-MEDIUM-HOLDING-V1",
       "relation": "repair_route"
     }
   ],
   "narrator_usage_pattern": [
-    "Translate abstraction through stakes, ego, and institutional context.",
-    "Keep the scene anchored in bodies and room dynamics.",
-    "Let the narrator notice intellectual theater."
+    "Narration should gloss abstractions through concrete stakes after each dense sentence.",
+    "When technical terms appear, anchor them to what changes in the scene if the claim holds.",
+    "Use attribution verbs to show contested authority rather than omniscient narration."
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain academic / intellectual_debate",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct academic/intellectual_debate register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -91,38 +91,38 @@
       "docs/content_pipeline.md"
     ]
   },
-  "reader_facing_goal": "Keep intellectual speech sharp and credible without turning scenes into abstract seminars.",
+  "reader_facing_goal": "Keep abstract argument legible by showing how claims are bounded, sourced, and revised under critique.",
   "record_id": "DP-ACADEMIC-THEORETICAL-V1",
-  "register_scope": "high analytic with social competition",
+  "register_scope": "high analytic register with explicit qualification and citation posture",
   "repair_implication": {
-    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
-    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
-    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+    "downstream_use": "Use this record when scenes hinge on conceptual framing, qualification strategy, or citation politics.",
+    "failure_if_ignored": "Argument scenes slide into generic formal talk and lose the social texture of scholarly dispute.",
+    "repair_guidance": "Rebuild exchanges around claim-boundary-citation triads; replace verdict language with qualified inference language."
   },
   "schema_version": "library.diction-domain-record.v1",
   "status_markers": [
-    "tenured calm",
-    "graduate scramble"
+    "seminar challenge",
+    "peer-review concession"
   ],
   "subdomain": "intellectual_debate",
   "support_strength": "high",
   "support_terms": [
-    "qualify",
-    "situate",
-    "contend",
-    "derive",
-    "restate"
+    "heuristic",
+    "taxonomy",
+    "operationalize",
+    "model fit",
+    "footnote dispute"
   ],
   "terms_to_avoid_or_limit": [
-    "thesaurus grandstanding",
-    "fake-intellectual vagueness"
+    "pseudo-Latin grandstanding",
+    "omniscient certainty claims"
   ],
   "terms_to_translate_for_reader": [
-    "epistemic",
-    "heuristic"
+    "epistemic humility",
+    "scope condition"
   ],
   "tone_variants": [
-    "surgical",
-    "performatively collegial"
+    "probing",
+    "combative-courteous"
   ]
 }

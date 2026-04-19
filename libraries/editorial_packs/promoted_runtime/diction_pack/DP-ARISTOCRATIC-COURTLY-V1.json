@@ -8,8 +8,8 @@
   "family": "diction_pack",
   "label": "Aristocratic \u2014 courtly restraint",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain aristocratic / courtly_restraint",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct aristocratic/courtly_restraint register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "DP-ARISTOCRATIC-COURTLY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "favor",
-    "regard",
-    "fantasy pseudo-medieval gibberish",
-    "layered"
+    "your grace",
+    "audience",
+    "every speaker sounds openly blunt regardless of rank",
+    "balanced"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/aristocratic/DP-ARISTOCRATIC-COURTLY-V1.json",
-  "summary": "Preserve courtly restraint and status play without making dialogue inert or florid.",
+  "summary": "Preserve rank rituals and decorous threat-work without collapsing into generic formal prose.",
   "support_strength": "high"
 }

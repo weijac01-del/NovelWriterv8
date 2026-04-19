@@ -8,8 +8,8 @@
   "family": "diction_pack",
   "label": "Medical \u2014 emergency triage",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain medical / emergency_triage",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct medical/emergency_triage register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "DP-MEDICAL-TRIAGE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "stable",
     "airway",
-    "diagnostic omniscience",
+    "vitals",
+    "staff speak in heroic certainty despite incomplete data",
     "balanced"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/medical/DP-MEDICAL-TRIAGE-V1.json",
-  "summary": "Sound clinically competent without hiding patient stakes behind medical shorthand.",
+  "summary": "Keep triage talk precise on status and handoff urgency while translating stakes for non-clinicians.",
   "support_strength": "high"
 }

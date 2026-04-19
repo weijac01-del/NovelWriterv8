@@ -8,8 +8,8 @@
   "family": "diction_pack",
   "label": "Academic \u2014 intellectual debate",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain academic / intellectual_debate",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct academic/intellectual_debate register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "DP-ACADEMIC-THEORETICAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "argument",
-    "method",
-    "empty pseudo-deep language",
-    "layered"
+    "framework",
+    "claim",
+    "arguments conclude with absolute certainty language",
+    "balanced"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/academic/DP-ACADEMIC-THEORETICAL-V1.json",
-  "summary": "Keep intellectual speech sharp and credible without turning scenes into abstract seminars.",
+  "summary": "Keep abstract argument legible by showing how claims are bounded, sourced, and revised under critique.",
   "support_strength": "high"
 }

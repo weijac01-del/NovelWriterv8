@@ -9027,6 +9027,9 @@ def _persist_packet_revision(
     *,
     project_id: str,
     updated_by: str,
+    chapter_draft_version_source: Literal[
+        "manual_authoring", "ai_composition", "ai_refresh", "revert"
+    ] = "manual_authoring",
     note: str | None = None,
 ) -> dict[str, Any]:
     current_id = packet.get("metadata", {}).get("id")
@@ -9070,7 +9073,7 @@ def _persist_packet_revision(
                 "version_id": version_id,
                 "parent_version_id": active_version_id,
                 "created_at": payload["updated_at"],
-                "source": "manual_authoring",
+                "source": chapter_draft_version_source,
                 "freshness_state": payload.get("chapter_freshness_state", "fresh"),
                 "note": note or "Chapter draft revision captured from Writing Studio.",
                 "manuscript_html": manuscript_html,
@@ -9948,6 +9951,9 @@ def _update_packet_manuscript(
     note: str | None,
     project_id: str,
     updated_by: str,
+    chapter_draft_version_source: Literal[
+        "manual_authoring", "ai_composition", "ai_refresh", "revert"
+    ] = "manual_authoring",
 ) -> dict[str, Any]:
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
     packet["manuscript_html"] = manuscript_html
@@ -9972,7 +9978,11 @@ def _update_packet_manuscript(
         packet, "continuity_review", note or "Chapter text edited; continuity review required."
     )
     updated = _persist_packet_revision(
-        packet, project_id=project_id, updated_by=updated_by, note=note
+        packet,
+        project_id=project_id,
+        updated_by=updated_by,
+        chapter_draft_version_source=chapter_draft_version_source,
+        note=note,
     )
     _refresh_release_projection(project_id)
     return updated
@@ -10000,13 +10010,14 @@ def _find_packet_for_chapter(project_id: str, chapter_id: str) -> dict[str, Any]
 
 
 def _revert_packet_to_version(
-    chapter_id: str,
+    packet_ref: str,
     version_id: str,
     *,
     project_id: str,
+    updated_by: str,
     note: str | None = None,
 ) -> dict[str, Any]:
-    packet = _find_packet_for_chapter(project_id, chapter_id)
+    packet = _load_chapter_packet(packet_ref, project_id)
     versions = list(packet.get("chapter_draft_versions") or [])
     target = next((version for version in versions if version.get("version_id") == version_id), None)
     if target is None:
@@ -10016,7 +10027,8 @@ def _revert_packet_to_version(
         str(target.get("manuscript_html") or ""),
         note=note or f"Reverted chapter prose to {version_id}.",
         project_id=project_id,
-        updated_by="writing-studio-revert",
+        updated_by=updated_by,
+        chapter_draft_version_source="revert",
     )
 
 
@@ -10098,7 +10110,10 @@ def _draft_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
         packet, "continuity_review", "Draft completed; continuity proposals surfaced for review."
     )
     updated = _persist_packet_revision(
-        packet, project_id=project_id, updated_by="chapter-factory-draft"
+        packet,
+        project_id=project_id,
+        updated_by="chapter-factory-draft",
+        chapter_draft_version_source="ai_composition",
     )
     _refresh_release_projection(project_id)
     return updated
@@ -10341,7 +10356,10 @@ def _regenerate_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
         "Bounded regeneration created a new lineage node and reset downstream review.",
     )
     updated = _persist_packet_revision(
-        packet, project_id=project_id, updated_by="chapter-factory-regenerate"
+        packet,
+        project_id=project_id,
+        updated_by="chapter-factory-regenerate",
+        chapter_draft_version_source="ai_refresh",
     )
     _refresh_release_projection(project_id)
     return updated
@@ -13344,6 +13362,7 @@ def create_app() -> FastAPI:
             note=request.note or "Chapter prose updated in Writing Studio.",
             project_id=project_id,
             updated_by="writing-studio-manual-edit",
+            chapter_draft_version_source="manual_authoring",
         )
         return {"ok": True}
 
@@ -13354,10 +13373,12 @@ def create_app() -> FastAPI:
         project_id: str | None = None,
     ) -> dict:
         project_id = _require_project_id(project_id)
+        packet = _find_packet_for_chapter(project_id, chapter_id)
         _revert_packet_to_version(
-            chapter_id,
+            packet["packet_id"],
             request.version_id,
             project_id=project_id,
+            updated_by="writing-studio-revert",
             note=request.note,
         )
         return {"ok": True}
@@ -13376,6 +13397,7 @@ def create_app() -> FastAPI:
             note=request.note,
             project_id=project_id,
             updated_by="chapter-factory-manual-edit",
+            chapter_draft_version_source="manual_authoring",
         )
         release_state = _chapter_packet_release_state(project_id)
         return {
@@ -13414,29 +13436,13 @@ def create_app() -> FastAPI:
     ) -> dict:
         project_id = _require_project_id(project_id)
         _bootstrap_chapter_packets(project_id)
-        packet = _load_chapter_packet(packet_ref, project_id)
-        versions = list(packet.get("chapter_draft_versions") or [])
-        target = next(
-            (version for version in versions if version.get("version_id") == request.version_id),
-            None,
-        )
-        if target is None:
-            raise HTTPException(
-                status_code=404,
-                detail="Requested chapter draft version is not available for this chapter.",
-            )
-        updated = _update_packet_manuscript(
+        updated = _revert_packet_to_version(
             packet_ref,
-            str(target.get("manuscript_html") or ""),
-            note=request.note or f"Reverted chapter prose to {request.version_id}.",
+            request.version_id,
             project_id=project_id,
-            updated_by="writing-studio-revert",
+            updated_by="workstation-revert",
+            note=request.note,
         )
-        updated_versions = list(updated.get("chapter_draft_versions") or [])
-        if updated_versions:
-            updated_versions[-1]["source"] = "revert"
-            updated["chapter_draft_versions"] = updated_versions
-            _write_json(_artifact_path(updated["metadata"]["id"]), updated)
         release_state = _chapter_packet_release_state(project_id)
         return {
             "ok": True,

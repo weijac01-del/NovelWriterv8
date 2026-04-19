@@ -1,0 +1,106 @@
+{
+  "bad_archetype_family_template_example": {
+    "description": "Pair differs only in label/overlay while core behavioral fields match.",
+    "expected_failure_rules": [
+      "archetype_same_skeleton_fingerprint",
+      "generic_role_context_and_behavior_text_check"
+    ],
+    "template_fields": [
+      "role_context",
+      "status_behavior",
+      "intimacy_behavior",
+      "stress_shift",
+      "cadence_profile",
+      "lexical_preferences.preferred_terms"
+    ]
+  },
+  "bad_optional_field_invariance_example": {
+    "description": "Optional fields are present across most records but repeat near-identical wording.",
+    "expected_failure_rules": [
+      "optional_field_invariance_scaffold_check"
+    ],
+    "fields": [
+      "humor_profile",
+      "silence_behavior"
+    ],
+    "invariant_values": [
+      "Rare and role-bound; humor cannot override control objective.",
+      "Silence is an active tactical choice specific to this role context."
+    ]
+  },
+  "bad_packwide_downstream_uses_shell_example": {
+    "description": "First two downstream guidance lines are shell templates with only record-id substitutions.",
+    "expected_failure_rules": [
+      "pack_wide_downstream_use_guidance_boilerplate_reuse"
+    ],
+    "shells": [
+      "Apply VP-<ID> cadence/marker profile as hard constraints for dialogue drafting.",
+      "Flag lines that omit VP-<ID> stress behavior or replace it with sibling-pair defaults."
+    ]
+  },
+  "bad_packwide_provenance_template_example": {
+    "description": "All records use one provenance method and one note template with record-id substitution.",
+    "expected_failure_rules": [
+      "pack_wide_provenance_note_template_reuse"
+    ],
+    "method": "staging_pairwise_dedup_rewrite",
+    "notes_template": "Staging rewrite for <RECORD_ID> to remove pair-template duplication and enforce record-level behavioral distinctness."
+  },
+  "bad_pairwise_duplicate_example": {
+    "description": "Sibling records copy stress and dialogue markers verbatim.",
+    "expected_failure_rules": [
+      "pairwise_stress_shift_duplication",
+      "pairwise_dialogue_marker_duplication",
+      "archetype_same_skeleton_fingerprint"
+    ],
+    "records": [
+      {
+        "dialogue_markers": [
+          "goal-first wording",
+          "checkback questions",
+          "compressed corrective phrases"
+        ],
+        "record_id": "VP-CMD-FIELD-LEADER-V1",
+        "stress_shift": "Under stress, sentences get even shorter and checks replace explanation."
+      },
+      {
+        "dialogue_markers": [
+          "goal-first wording",
+          "checkback questions",
+          "compressed corrective phrases"
+        ],
+        "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
+        "stress_shift": "Under stress, sentences get even shorter and checks replace explanation."
+      }
+    ]
+  },
+  "bad_shared_linked_construct_rationale_example": {
+    "description": "Unrelated archetypes share the same linked-construct rationale sentence scaffold.",
+    "expected_failure_rules": [
+      "pack_wide_linked_construct_rationale_shell_reuse"
+    ],
+    "rationale_shell": "The diction record keeps the voice grounded in a matching register.",
+    "record_ids": [
+      "VP-WRM-CAREGIVER-V1",
+      "VP-WRM-CREW-CHIEF-V1",
+      "VP-MSC-CULT-V1",
+      "VP-CLP-DETECTIVE-V1"
+    ]
+  },
+  "bad_shared_repair_scaffold_example": {
+    "description": "Multiple records share identical repair downstream/failure clauses with tiny guidance edits.",
+    "expected_failure_rules": [
+      "pack_wide_repair_implication_boilerplate_reuse"
+    ],
+    "records": [
+      "VP-BRT-RESEARCH-V1",
+      "VP-BRT-SEMINAR-V1",
+      "VP-IDF-JUDGE-V1",
+      "VP-IDF-REFORMER-V1"
+    ],
+    "shared_values": {
+      "repair_implication.downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
+      "repair_implication.failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior."
+    }
+  }
+}

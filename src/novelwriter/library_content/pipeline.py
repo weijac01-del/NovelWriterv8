@@ -22,6 +22,7 @@ from .models import (
     SceneLexiconRecord,
     VoiceArchetypeRecord,
 )
+from .diction_validator import validate_diction_pack
 from .phrase_pattern_validator import validate_phrase_pattern_pack
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -223,6 +224,10 @@ def _score_thickness(records: list[LoadedRecord]) -> tuple[int, list[str]]:
         phrase_records = [loaded.record for loaded in records if isinstance(loaded.record, PhrasePatternRecord)]
         phrase_report = validate_phrase_pattern_pack(phrase_records)
         failures.extend(phrase_report.failure_reasons)
+    if records and records[0].family == "diction_pack":
+        diction_records = [loaded.record for loaded in records if isinstance(loaded.record, DictionDomainRecord)]
+        diction_report = validate_diction_pack(diction_records)
+        failures.extend(diction_report.failure_reasons)
 
     return (5, []) if not failures else (0, failures)
 
@@ -718,6 +723,22 @@ def validate_promoted_library_outputs(repo_root: Path | None = None) -> dict[str
             if actual_payload != runtime_file["payload"]:
                 raise LibraryContentError(
                     f"Promoted output for {family}:{record_id} is stale or incoherent with source."
+                )
+        if family == "diction_pack":
+            diction_records = [
+                loaded.record
+                for loaded in family_records[family]
+                if isinstance(loaded.record, DictionDomainRecord)
+            ]
+            runtime_records = [
+                RuntimeOptionRecord.model_validate(runtime_file["payload"])
+                for runtime_file in expected_state["runtime_files"].values()
+            ]
+            diction_report = validate_diction_pack(diction_records, runtime_records=runtime_records)
+            if diction_report.failure_reasons:
+                raise LibraryContentError(
+                    "Diction runtime records are too generic or incoherent: "
+                    + "; ".join(diction_report.failure_reasons)
                 )
     expected_editorial_catalog = {
         "schema_version": "library.runtime-option-catalog.v1",

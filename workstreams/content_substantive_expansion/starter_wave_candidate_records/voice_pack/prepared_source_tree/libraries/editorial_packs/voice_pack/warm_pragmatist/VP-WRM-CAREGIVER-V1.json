@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Warm pragmatist \u2014 family caregiver",
+  "cadence_profile": {
+    "interruption_style": "step-by-step check-ins interruptions under pressure",
+    "pause_style": "practical comfort offers pauses when recalibrating",
+    "sentence_shape": "gentle redirects with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Warm pragmatist \u2014 family caregiver is a reusable voice-control record for everyday care coordination that keeps vulnerable people functional with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "gentle redirects",
+    "practical comfort offers",
+    "step-by-step check-ins"
+  ],
+  "directness_profile": "Caregiver warm voice: compassionate logistics under strain.",
+  "downstream_uses": [
+    {
+      "guidance": "When generating new lines, enforce the household stabilization through practical compassion turn-shape and lexical boundaries so responses stay operationally plausible for VP-WRM-CAREGIVER-V1.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "During review, flag passages where VP-WRM-CAREGIVER-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "For revision passes, restore stress-shift progression specific to household stabilization through practical compassion, then re-check false-note signals and linked construct alignment.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "crew-command bark replacing relational warmth",
+    "saccharine reassurance detached from tasks"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "family_drama",
+    "literary"
+  ],
+  "hedging_profile": "low",
+  "humor_profile": "Humor is supportive and pragmatic, used to regulate stress while preserving dignity. In this variant (family caregiver), humor cadence must remain compatible with everyday care coordination that keeps vulnerable people functional.",
+  "idiolect": {
+    "directness": "mid",
+    "formality": "mid",
+    "hedging_rate": "low",
+    "metaphor_tendency": "low",
+    "verbosity": "mid"
+  },
+  "interiority_markers": [
+    "care-load balancing",
+    "quiet worry containment",
+    "hope-maintenance routines"
+  ],
+  "interruption_behavior": "step-by-step check-ins interruptions under pressure",
+  "intimacy_behavior": "Builds intimacy through attentive noticing and low-drama reliability.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never"
+    ],
+    "preferred_terms": [
+      "let us",
+      "one step",
+      "we can",
+      "rest",
+      "together"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "VP-WRM-CAREGIVER-V1 needs this diction lane to keep lexical choices consistent with household stabilization through practical compassion, preventing cross-family register bleed.",
+      "record_id": "DP-MEDICAL-TRIAGE-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "VP-WRM-CAREGIVER-V1 routes to PREC-RELN-LOW-LOCAL-V1 because failures in household stabilization through practical compassion scenes present as this precedent's diagnostic signature.",
+      "record_id": "PREC-RELN-LOW-LOCAL-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "staging_voice_pack_richness_rewrite_warm_pragmatist",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-WRM-CAREGIVER-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to household stabilization through practical compassion.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-WRM-CAREGIVER-V1",
+  "repair_implication": {
+    "downstream_use": "Used to recover voice fidelity in household stabilization through practical compassion scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in household stabilization through practical compassion beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
+  },
+  "role_context": "everyday care coordination that keeps vulnerable people functional",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence is reflective pause used to avoid escalating already-fragile dynamics. In this variant (family caregiver), silence should track Stress trims warmth into brisk practicality but preserves nonjudgmental tone.",
+  "status_behavior": "Uses status gently by normalizing boundaries and concrete help steps.",
+  "stress_shift": "Stress trims warmth into brisk practicality but preserves nonjudgmental tone.",
+  "support_strength": "high"
+}

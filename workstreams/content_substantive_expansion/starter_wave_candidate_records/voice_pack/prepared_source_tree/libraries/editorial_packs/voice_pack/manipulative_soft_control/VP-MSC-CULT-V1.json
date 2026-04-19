@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Manipulative soft-control \u2014 inner-circle shepherd",
+  "cadence_profile": {
+    "interruption_style": "obedience-framed reassurances interruptions under pressure",
+    "pause_style": "belonging tests pauses when recalibrating",
+    "sentence_shape": "love-bomb pivots with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Manipulative soft-control \u2014 inner-circle shepherd is a reusable voice-control record for insular group control through dependency grooming and belonging tests with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "love-bomb pivots",
+    "belonging tests",
+    "obedience-framed reassurances"
+  ],
+  "directness_profile": "Cult soft-control voice: intimacy weaponized for obedience.",
+  "downstream_uses": [
+    {
+      "guidance": "When generating new lines, enforce the dependency grooming inside closed belonging systems turn-shape and lexical boundaries so responses stay operationally plausible for VP-MSC-CULT-V1.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "During review, flag passages where VP-MSC-CULT-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "For revision passes, restore stress-shift progression specific to dependency grooming inside closed belonging systems, then re-check false-note signals and linked construct alignment.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "patronage-contract language instead of belonging pressure",
+    "open coercion too early in grooming arc"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "gothic",
+    "psychological"
+  ],
+  "hedging_profile": "mid",
+  "humor_profile": "Humor is strategically flattering and designed to lower resistance before leverage. In this variant (inner-circle shepherd), humor cadence must remain compatible with insular group control through dependency grooming and belonging tests.",
+  "idiolect": {
+    "directness": "low",
+    "formality": "mid",
+    "hedging_rate": "mid",
+    "metaphor_tendency": "low",
+    "verbosity": "mid"
+  },
+  "interiority_markers": [
+    "defection paranoia",
+    "influence-saturation tracking",
+    "punishment calibration"
+  ],
+  "interruption_behavior": "obedience-framed reassurances interruptions under pressure",
+  "intimacy_behavior": "Uses intimacy as leverage, rewarding disclosure that increases control.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never"
+    ],
+    "preferred_terms": [
+      "belong",
+      "chosen",
+      "trust me",
+      "safe here",
+      "devotion"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "VP-MSC-CULT-V1 needs this diction lane to keep lexical choices consistent with dependency grooming inside closed belonging systems, preventing cross-family register bleed.",
+      "record_id": "DP-RELIGIOUS-DEVOTIONAL-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "VP-MSC-CULT-V1 routes to PREC-RELN-HIGH2-CASCADE-V1 because failures in dependency grooming inside closed belonging systems scenes present as this precedent's diagnostic signature.",
+      "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "staging_voice_pack_richness_rewrite_manipulative_soft_control",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-MSC-CULT-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to dependency grooming inside closed belonging systems.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-MSC-CULT-V1",
+  "repair_implication": {
+    "downstream_use": "Used to recover voice fidelity in dependency grooming inside closed belonging systems scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in dependency grooming inside closed belonging systems beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
+  },
+  "role_context": "insular group control through dependency grooming and belonging tests",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence is used as social pressure, forcing targets to fill relational debt. In this variant (inner-circle shepherd), silence should track Stress drops warmth and reveals conditional acceptance plus punishment cues.",
+  "status_behavior": "Masks status as benevolent guidance while tightening obedience boundaries.",
+  "stress_shift": "Stress drops warmth and reveals conditional acceptance plus punishment cues.",
+  "support_strength": "high"
+}

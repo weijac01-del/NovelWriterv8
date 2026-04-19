@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Evasive \u2014 compromised witness",
+  "cadence_profile": {
+    "interruption_style": "memory-distance phrasing interruptions under pressure",
+    "pause_style": "liability disclaimers pauses when recalibrating",
+    "sentence_shape": "scope-limited replies with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Evasive \u2014 compromised witness is a reusable voice-control record for legal-risk testimony where self-protection and factual duty collide with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "scope-limited replies",
+    "liability disclaimers",
+    "memory-distance phrasing"
+  ],
+  "directness_profile": "Witness evasive voice: liability-managed partial disclosure.",
+  "downstream_uses": [
+    {
+      "guidance": "When generating new lines, enforce the liability-shaped testimony in adversarial proceedings turn-shape and lexical boundaries so responses stay operationally plausible for VP-EVS-WITNESS-V1.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "During review, flag passages where VP-EVS-WITNESS-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "For revision passes, restore stress-shift progression specific to liability-shaped testimony in adversarial proceedings, then re-check false-note signals and linked construct alignment.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "trauma-fragment style unrelated to legal caution",
+    "openly accusatory certainty without protection logic"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "mystery",
+    "thriller"
+  ],
+  "hedging_profile": "high",
+  "humor_profile": "Humor is defensive deflection and often signals discomfort with direct disclosure. In this variant (compromised witness), humor cadence must remain compatible with legal-risk testimony where self-protection and factual duty collide.",
+  "idiolect": {
+    "directness": "low",
+    "formality": "mid",
+    "hedging_rate": "high",
+    "metaphor_tendency": "low",
+    "verbosity": "mid"
+  },
+  "interiority_markers": [
+    "exposure-risk accounting",
+    "retaliation forecasting",
+    "statement-consistency rehearsal"
+  ],
+  "interruption_behavior": "memory-distance phrasing interruptions under pressure",
+  "intimacy_behavior": "Uses politeness distance to avoid relational entanglement in testimony.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never"
+    ],
+    "preferred_terms": [
+      "to my knowledge",
+      "as stated",
+      "cannot confirm",
+      "at that time",
+      "I observed"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "VP-EVS-WITNESS-V1 needs this diction lane to keep lexical choices consistent with liability-shaped testimony in adversarial proceedings, preventing cross-family register bleed.",
+      "record_id": "DP-LEGAL-TRIAL-PREP-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "VP-EVS-WITNESS-V1 routes to PREC-CONTR-HIGH-PUBLIC-V1 because failures in liability-shaped testimony in adversarial proceedings scenes present as this precedent's diagnostic signature.",
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "staging_voice_pack_richness_rewrite_evasive",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-EVS-WITNESS-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to liability-shaped testimony in adversarial proceedings.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-EVS-WITNESS-V1",
+  "repair_implication": {
+    "downstream_use": "Used to recover voice fidelity in liability-shaped testimony in adversarial proceedings scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in liability-shaped testimony in adversarial proceedings beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
+  },
+  "role_context": "legal-risk testimony where self-protection and factual duty collide",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence indicates withdrawal when topics approach threat or liability triggers. In this variant (compromised witness), silence should track Stress produces legal hedges, self-corrections, and narrow answer framing.",
+  "status_behavior": "Negotiates status through legal caution and strategic non-commitment.",
+  "stress_shift": "Stress produces legal hedges, self-corrections, and narrow answer framing.",
+  "support_strength": "high"
+}

@@ -69,6 +69,16 @@ describe('artifact detail page', () => {
   });
 
   it('shows scorecard and repair plan after evaluation', async () => {
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
+      artifact: {
+        metadata: { id: 'artifact-a', type: 'manuscript', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
+        revision_id: 'rev-2',
+        revision_history: ['rev-1', 'rev-2'],
+        lock_status: 'locked',
+        artifact_type: 'manuscript',
+        text: 'Chapter text for editorial assessment.',
+      },
+    } as never);
     vi.mocked(runEvaluation).mockResolvedValue({
       scorecard: {
         scorecard_id: 'sc-1',
@@ -155,6 +165,14 @@ describe('artifact detail page', () => {
 
   it('keeps projectless artifact links project-agnostic', async () => {
     const user = userEvent.setup();
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
+      artifact: {
+        metadata: { id: 'artifact-a', type: 'research_packet', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
+        revision_id: 'rev-2',
+        revision_history: ['rev-1', 'rev-2'],
+        lock_status: 'locked',
+      },
+    } as never);
     renderWithProviders(
       <Routes>
         <Route path="/artifacts/:artifactId" element={<ArtifactDetailPage />} />
@@ -174,6 +192,68 @@ describe('artifact detail page', () => {
       expect(screen.getByTestId('location-echo')).toHaveTextContent('/editor/artifact-a'),
     );
     expect(screen.getByTestId('location-echo')).not.toHaveTextContent('project_id=');
+  });
+
+  it('routes projectless chapter-text artifacts to Writing Studio using chapter deep-link', async () => {
+    const user = userEvent.setup();
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
+      project_id: null,
+      artifact: {
+        metadata: { id: 'CHD-001', type: 'chapter_draft', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
+        chapter_id: 'CH-001',
+        packet_id: 'CHPK-001',
+        revision_id: 'rev-2',
+        revision_history: ['rev-1', 'rev-2'],
+        lock_status: 'unlocked',
+      },
+    } as never);
+
+    renderWithProviders(
+      <Routes>
+        <Route path="/artifacts/:artifactId" element={<ArtifactDetailPage />} />
+        <Route path="/workstation" element={<LocationEcho />} />
+      </Routes>,
+      ['/artifacts/CHD-001'],
+      { project: DEFAULT_TEST_PROJECT },
+    );
+
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'CHD-001' })).toBeInTheDocument());
+    await user.click(screen.getByRole('button', { name: '✏️ Open Writing Studio' }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId('location-echo')).toHaveTextContent('/workstation?chapter_id=CH-001'),
+    );
+    expect(screen.getByTestId('location-echo')).not.toHaveTextContent('/editor/');
+  });
+
+  it('routes projectless planning documents to Planning Studio instead of generic editor', async () => {
+    const user = userEvent.setup();
+    vi.mocked(getArtifactDetail).mockResolvedValueOnce({
+      project_id: null,
+      artifact: {
+        metadata: { id: 'CHPK-001', type: 'chapter_packet', status: 'ready', version: '1', created: '2026-01-01', updated: '2026-01-02' },
+        revision_id: 'rev-2',
+        revision_history: ['rev-1', 'rev-2'],
+        lock_status: 'unlocked',
+      },
+    } as never);
+
+    renderWithProviders(
+      <Routes>
+        <Route path="/artifacts/:artifactId" element={<ArtifactDetailPage />} />
+        <Route path="/planning" element={<LocationEcho />} />
+      </Routes>,
+      ['/artifacts/CHPK-001'],
+      { project: DEFAULT_TEST_PROJECT },
+    );
+
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'CHPK-001' })).toBeInTheDocument());
+    await user.click(screen.getByRole('button', { name: '✏️ Open Planning Studio' }));
+
+    await waitFor(() =>
+      expect(screen.getByTestId('location-echo')).toHaveTextContent('/planning?artifact_id=CHPK-001'),
+    );
+    expect(screen.getByTestId('location-echo')).not.toHaveTextContent('/editor/');
   });
 
   it('routes project-owned chapter packets back to Planning Studio instead of the generic editor', async () => {
@@ -204,7 +284,7 @@ describe('artifact detail page', () => {
     await user.click(screen.getByRole('button', { name: '✏️ Open Planning Studio' }));
 
     await waitFor(() =>
-      expect(screen.getByTestId('location-echo')).toHaveTextContent('/planning?project_id=PROJ-001'),
+      expect(screen.getByTestId('location-echo')).toHaveTextContent('/planning?artifact_id=artifact-a&project_id=PROJ-001'),
     );
   });
 });

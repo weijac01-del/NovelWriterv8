@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Idealistic formalist \u2014 civic reform architect",
+  "cadence_profile": {
+    "interruption_style": "accountability framing interruptions under pressure",
+    "pause_style": "implementation checkpoint calls pauses when recalibrating",
+    "sentence_shape": "principle-to-policy bridges with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Idealistic formalist \u2014 civic reform architect is a reusable voice-control record for institutional reform advocacy constrained by policy drafting realities with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "principle-to-policy bridges",
+    "implementation checkpoint calls",
+    "accountability framing"
+  ],
+  "directness_profile": "Reformer formalist voice: ideals operationalized as enforceable design.",
+  "downstream_uses": [
+    {
+      "guidance": "When generating new lines, enforce the policy-constrained institutional reform advocacy turn-shape and lexical boundaries so responses stay operationally plausible for VP-IDF-REFORMER-V1.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "During review, flag passages where VP-IDF-REFORMER-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "For revision passes, restore stress-shift progression specific to policy-constrained institutional reform advocacy, then re-check false-note signals and linked construct alignment.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "judge-style neutral detachment in mobilization moments",
+    "vague inspiration lacking mechanism detail"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "political",
+    "literary"
+  ],
+  "hedging_profile": "low",
+  "humor_profile": "Humor is formal and restrained; satire appears only to expose procedural contradictions. In this variant (civic reform architect), humor cadence must remain compatible with institutional reform advocacy constrained by policy drafting realities.",
+  "idiolect": {
+    "directness": "mid",
+    "formality": "high",
+    "hedging_rate": "low",
+    "metaphor_tendency": "low",
+    "verbosity": "mid"
+  },
+  "interiority_markers": [
+    "ideal-compromise ledgering",
+    "stakeholder resistance forecasting",
+    "mission-drift alarms"
+  ],
+  "interruption_behavior": "accountability framing interruptions under pressure",
+  "intimacy_behavior": "Invites intimacy through shared civic aspiration and concrete accountability promises.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never"
+    ],
+    "preferred_terms": [
+      "charter",
+      "oversight",
+      "implementation",
+      "equity",
+      "sunset"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "VP-IDF-REFORMER-V1 needs this diction lane to keep lexical choices consistent with policy-constrained institutional reform advocacy, preventing cross-family register bleed.",
+      "record_id": "DP-BUREAUCRATIC-CASEWORK-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "VP-IDF-REFORMER-V1 routes to PREC-STRUCT-HIGH-PUBLIC-V1 because failures in policy-constrained institutional reform advocacy scenes present as this precedent's diagnostic signature.",
+      "record_id": "PREC-STRUCT-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "staging_voice_pack_richness_rewrite_idealistic_formalist",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-IDF-REFORMER-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to policy-constrained institutional reform advocacy.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-IDF-REFORMER-V1",
+  "repair_implication": {
+    "downstream_use": "Used to recover voice fidelity in policy-constrained institutional reform advocacy scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in policy-constrained institutional reform advocacy beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
+  },
+  "role_context": "institutional reform advocacy constrained by policy drafting realities",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence is deliberative, signaling principle-checking before commitment. In this variant (civic reform architect), silence should track Stress shifts toward uncompromising clauses and impatience with symbolic gestures.",
+  "status_behavior": "Builds status by translating ideals into enforceable governance mechanisms.",
+  "stress_shift": "Stress shifts toward uncompromising clauses and impatience with symbolic gestures.",
+  "support_strength": "high"
+}
