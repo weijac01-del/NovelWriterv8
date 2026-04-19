@@ -5,6 +5,7 @@ import { createProject } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { useModeStore } from '../store/modeStore';
 import { buildProjectPath } from '../utils/projectRoutes';
+import { SETUP_MODE_ICONS } from '../lib/icons/uiIcons';
 
 type SupportedSetupMode = 'hybrid' | 'quick_draft';
 
@@ -231,6 +232,26 @@ export function ProjectSetupPage() {
               Writing mode
             </div>
             <div className="mode-cards">
+              {MODE_OPTIONS.map((option) => {
+                const ModeIcon = SETUP_MODE_ICONS[option.key];
+                return (
+                  <button
+                    key={option.key}
+                    type="button"
+                    className={`mode-card ${workflowMode === option.key ? 'mode-card--selected' : ''}`}
+                    onClick={() => setWorkflowMode(option.key)}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <span aria-hidden="true" style={{ display: 'inline-flex', color: 'var(--color-text-muted)' }}>
+                        <ModeIcon size={16} />
+                      </span>
+                      <div className="mode-card-title">{option.title}</div>
+                      {option.badge && <span className="mode-card-badge">{option.badge}</span>}
+                    </div>
+                    <div className="mode-card-desc">{option.description}</div>
+                  </button>
+                );
+              })}
               {MODE_OPTIONS.map((option) => (
                 <button
                   key={option.key}
