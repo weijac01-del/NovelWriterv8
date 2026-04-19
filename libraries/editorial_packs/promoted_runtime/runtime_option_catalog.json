@@ -10,144 +10,144 @@
           "id": "DP-MILITARY-COMMAND-BRIEF-V1",
           "label": "Military \u2014 command brief language",
           "provenance": {
-            "notes": "Authored for diction domain military / command_brief_language",
+            "notes": "April 2026 corrective pass: rewritten for distinct military/command_brief_language register behavior and overlap boundaries.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-MILITARY-COMMAND-BRIEF-V1.json",
-          "summary": "Keep command briefings exact and legible while preserving operational hierarchy."
+          "summary": "Keep command brief language objective-driven and rank-shaped without drifting into speculative techno-babble."
         },
         {
           "gating_status": "validated-promoted",
           "id": "DP-ACADEMIC-THEORETICAL-V1",
           "label": "Academic \u2014 intellectual debate",
           "provenance": {
-            "notes": "Authored for diction domain academic / intellectual_debate",
+            "notes": "April 2026 corrective pass: rewritten for distinct academic/intellectual_debate register behavior and overlap boundaries.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-ACADEMIC-THEORETICAL-V1.json",
-          "summary": "Keep intellectual speech sharp and credible without turning scenes into abstract seminars."
+          "summary": "Keep abstract argument legible by showing how claims are bounded, sourced, and revised under critique."
         },
         {
           "gating_status": "validated-promoted",
           "id": "DP-ARISTOCRATIC-COURTLY-V1",
           "label": "Aristocratic \u2014 courtly restraint",
           "provenance": {
-            "notes": "Authored for diction domain aristocratic / courtly_restraint",
+            "notes": "April 2026 corrective pass: rewritten for distinct aristocratic/courtly_restraint register behavior and overlap boundaries.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-ARISTOCRATIC-COURTLY-V1.json",
-          "summary": "Preserve courtly restraint and status play without making dialogue inert or florid."
+          "summary": "Preserve rank rituals and decorous threat-work without collapsing into generic formal prose."
         },
         {
           "gating_status": "validated-promoted",
           "id": "DP-BUREAUCRATIC-CASEWORK-V1",
           "label": "Bureaucratic \u2014 casework processing",
           "provenance": {
-            "notes": "Authored for diction domain bureaucratic / casework_processing",
+            "notes": "April 2026 corrective pass: rewritten for distinct bureaucratic/casework_processing register behavior and overlap boundaries.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-BUREAUCRATIC-CASEWORK-V1.json",
-          "summary": "Capture institutional delay language and document logic without flattening the human stakes."
+          "summary": "Capture administrative process language that governs eligibility and delay without sounding like courtroom argument."
         },
         {
           "gating_status": "validated-promoted",
           "id": "DP-CRIMINAL-STREET-DEAL-V1",
           "label": "Criminal \u2014 street level dealmaking",
           "provenance": {
-            "notes": "Authored for diction domain criminal / street_level_dealmaking",
+            "notes": "April 2026 corrective pass: rewritten for distinct criminal/street_level_dealmaking register behavior and overlap boundaries.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-CRIMINAL-STREET-DEAL-V1.json",
-          "summary": "Keep informal power language dangerous and specific without caricature."
+          "summary": "Keep deal scenes compressed, distrustful, and logistics-aware without swagger caricature."
         },
         {
           "gating_status": "validated-promoted",
           "id": "DP-LEGAL-TRIAL-PREP-V1",
           "label": "Legal \u2014 trial prep corridor talk",
           "provenance": {
-            "notes": "Authored for diction domain legal / trial_prep_corridor_talk",
+            "notes": "April 2026 corrective pass: rewritten for distinct legal/trial_prep_corridor_talk register behavior and overlap boundaries.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-LEGAL-TRIAL-PREP-V1.json",
-          "summary": "Preserve tactical legal language without turning strategy talk into opaque jargon."
+          "summary": "Preserve trial-prep leverage talk and admissibility timing without bureaucratic process drift."
         },
         {
           "gating_status": "validated-promoted",
           "id": "DP-MEDICAL-TRIAGE-V1",
           "label": "Medical \u2014 emergency triage",
           "provenance": {
-            "notes": "Authored for diction domain medical / emergency_triage",
+            "notes": "April 2026 corrective pass: rewritten for distinct medical/emergency_triage register behavior and overlap boundaries.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-MEDICAL-TRIAGE-V1.json",
-          "summary": "Sound clinically competent without hiding patient stakes behind medical shorthand."
+          "summary": "Keep triage talk precise on status and handoff urgency while translating stakes for non-clinicians."
         },
         {
           "gating_status": "validated-promoted",
           "id": "DP-OCCULT-RITUAL-INSTRUCTION-V1",
           "label": "Occult \u2014 ritual instruction",
           "provenance": {
-            "notes": "Authored for diction domain occult / ritual_instruction",
+            "notes": "April 2026 corrective pass: rewritten for distinct occult/ritual_instruction register behavior and overlap boundaries.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-OCCULT-RITUAL-INSTRUCTION-V1.json",
-          "summary": "Keep ritual language ceremonial and exact while preserving readability and abstraction safety."
+          "summary": "Keep ritual instruction procedural and consequence-bound without collapsing into devotional consolation."
         },
         {
           "gating_status": "validated-promoted",
           "id": "DP-RELIGIOUS-DEVOTIONAL-V1",
           "label": "Religious \u2014 devotional and pastoral",
           "provenance": {
-            "notes": "Authored for diction domain religious / devotional_and_pastoral",
+            "notes": "April 2026 corrective pass: rewritten for distinct religious/devotional_and_pastoral register behavior and overlap boundaries.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-RELIGIOUS-DEVOTIONAL-V1.json",
-          "summary": "Keep devotional speech sincere, situated, and varied rather than generic solemnity."
+          "summary": "Keep devotional language sincere, communal, and morally framed without ritual-procedure fetish."
         },
         {
           "gating_status": "validated-promoted",
           "id": "DP-RURAL-MANUAL-LABOR-V1",
           "label": "Rural \u2014 manual labor pragmatics",
           "provenance": {
-            "notes": "Authored for diction domain rural / manual_labor_pragmatics",
+            "notes": "April 2026 corrective pass: rewritten for distinct rural/manual_labor_pragmatics register behavior and overlap boundaries.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-RURAL-MANUAL-LABOR-V1.json",
-          "summary": "Keep work-based rural diction precise and unsentimental rather than rustic caricature."
+          "summary": "Keep labor-shaped rural diction concrete and unsentimental, driven by tool/material knowledge."
         },
         {
           "gating_status": "validated-promoted",
           "id": "DP-SPECULATIVE-TECHNICAL-V1",
           "label": "Speculative \u2014 advanced systems operations",
           "provenance": {
-            "notes": "Authored for diction domain speculative / advanced_systems_operations",
+            "notes": "April 2026 corrective pass: rewritten for distinct speculative/advanced_systems_operations register behavior and overlap boundaries.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-SPECULATIVE-TECHNICAL-V1.json",
-          "summary": "Keep speculative systems language coherent, bounded, and easy to track in scene."
+          "summary": "Keep systems-talk precise on calibration and failure modes without becoming military command cadence."
         },
         {
           "gating_status": "validated-promoted",
           "id": "DP-STREET-INFORMAL-POWER-V1",
           "label": "Street \u2014 informal power brokerage",
           "provenance": {
-            "notes": "Authored for diction domain street / informal_power_brokerage",
+            "notes": "April 2026 corrective pass: rewritten for distinct street/informal_power_brokerage register behavior and overlap boundaries.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-STREET-INFORMAL-POWER-V1.json",
-          "summary": "Capture informal power brokerage and territorial language without clich\u00e9 mimicry."
+          "summary": "Capture informal power brokerage through introductions, obligations, and status names without criminal deal compression."
         }
       ]
     },

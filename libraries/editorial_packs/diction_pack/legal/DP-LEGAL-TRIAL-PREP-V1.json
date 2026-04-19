@@ -1,85 +1,86 @@
 {
   "authenticity_rules": [
-    "Tie every term to leverage or risk.",
-    "Translate specialist shorthand when a lay reader needs the consequence."
+    "Name admissibility stakes before using doctrine shorthand in dialogue.",
+    "Anchor witness discussion to sequence decisions: call, hold, or impeach."
   ],
   "collocations": [
     "preserve the record",
-    "tighten the timeline",
-    "narrow the ask"
+    "narrow the ask",
+    "foundation first"
   ],
   "confusable_terms": [
-    "charge vs count",
-    "fact witness vs expert"
+    "case strategy vs agency process",
+    "expert utility vs academic authority"
   ],
   "core_terms": [
     "admissibility",
+    "witness prep",
     "record",
-    "motion",
-    "testimony",
-    "exposure",
-    "strategy"
+    "motion in limine",
+    "impeachment risk",
+    "theory of case"
   ],
-  "definition": "A courtroom-adjacent diction record for lawyers, clerks, and witnesses negotiating risk, testimony, and admissibility under time pressure.",
+  "definition": "Trial-prep diction for counsel teams narrowing exposure, shaping testimony, and preserving admissible paths under deadline.",
   "density_guidance": "balanced",
   "dialogue_usage_pattern": [
-    "Let counsel sound tactical, not speechifying.",
-    "Allow clipped exchanges about proof and sequencing.",
-    "Use one procedural term per beat before re-grounding it in consequence."
+    "Dialogue should be clipped and strategic, often in hallway triage cadence.",
+    "Counsel and staff disagree over risk tolerance using evidentiary vocabulary.",
+    "Questions should target sequence and proof burden rather than moral speechifying."
   ],
   "domain": "legal",
   "downstream_uses": [
     {
-      "guidance": "Select domain language and translation posture for draft prompts.",
+      "guidance": "Prompt beats around admissibility decisions, witness utility, and tactical narrowing before court.",
       "use_case": "prompt_shaping"
     },
     {
-      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "guidance": "Flag bureaucratic process phrasing when scene intent is adversarial legal strategy.",
       "use_case": "constraint_enforcement"
     },
     {
-      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "guidance": "Repair by reintroducing hearing-timing stakes and evidence-leverage terminology per exchange.",
       "use_case": "repair"
     }
   ],
   "false_note_signals": [
-    "grandstanding monologues",
-    "unearned appellate jargon"
+    "arguments read like closing speeches before trial begins",
+    "legal lines use generic formality with no admissibility stakes"
   ],
   "family": "diction_pack",
   "genre_bias": [
-    "legal_thriller"
+    "legal_thriller",
+    "courtroom_drama"
   ],
   "historical_or_period_notes": [
-    "Modern adversarial setting."
+    "Modern adversarial trial-preparation context."
   ],
   "insider_usage_pattern": [
-    "Compress facts into exposure and leverage language.",
-    "Use verbs that imply filing, preserving, striking, or narrowing.",
-    "Refer to witnesses by utility, not biography, when under deadline."
+    "Insiders discuss witnesses by utility: bolster, neutralize, or expose.",
+    "Teams frame each fact by admissibility risk and sequence impact.",
+    "Counsel narrows asks to preserve leverage before filing or argument."
   ],
   "linked_constructs": [
     {
       "family": "voice_pack",
-      "rationale": "Use a matching voice when command authority dominates diction.",
-      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "rationale": "Idealistic-formalist legal cadence sharpens admissibility and procedural precision.",
+      "record_id": "VP-IDF-JUDGE-V1",
       "relation": "tone_alignment"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Use diction precedent when terminology rings false.",
-      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+      "rationale": "High contradiction precedent supports visible legal-logic breaks in strategic argument scenes.",
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
   "narrator_usage_pattern": [
-    "Translate procedural terms through stakes and consequences.",
-    "Let the narrator clarify timing, not litigate the case.",
-    "Keep sentences balanced rather than slogan-like."
+    "Narration should translate legal shorthand through tactical consequences for the upcoming hearing.",
+    "Keep focus on timing windows and exposure shifts, not abstract legal theory.",
+    "Clarify when a term changes what the jury may hear."
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain legal / trial_prep_corridor_talk",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct legal/trial_prep_corridor_talk register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -90,38 +91,38 @@
       "docs/content_pipeline.md"
     ]
   },
-  "reader_facing_goal": "Preserve tactical legal language without turning strategy talk into opaque jargon.",
+  "reader_facing_goal": "Preserve trial-prep leverage talk and admissibility timing without bureaucratic process drift.",
   "record_id": "DP-LEGAL-TRIAL-PREP-V1",
-  "register_scope": "mid-to-high procedural speech",
+  "register_scope": "high tactical register for admissibility and witness leverage decisions",
   "repair_implication": {
-    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
-    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
-    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+    "downstream_use": "Use for pre-trial scenes where lawyers trade leverage under procedural deadlines.",
+    "failure_if_ignored": "Legal preparation sounds like generic office formality and loses tactical specificity.",
+    "repair_guidance": "Rebuild lines around witness utility, evidentiary risk, and timing-window language unique to trial prep."
   },
   "schema_version": "library.diction-domain-record.v1",
   "status_markers": [
-    "senior partner calm",
-    "junior associate scramble"
+    "lead counsel controlled",
+    "junior associate urgency"
   ],
   "subdomain": "trial_prep_corridor_talk",
   "support_strength": "high",
   "support_terms": [
-    "prep",
-    "objection",
-    "statement",
-    "timeline",
-    "affidavit"
+    "proffer",
+    "foundation",
+    "hearsay exception",
+    "timeline lock",
+    "damage model"
   ],
   "terms_to_avoid_or_limit": [
-    "TV-law catchphrases",
-    "fake Latin flourishes"
+    "courtroom-TV catchphrases",
+    "bureaucratic intake jargon"
   ],
   "terms_to_translate_for_reader": [
-    "voir dire",
-    "continuance"
+    "voir dire strategy",
+    "continuance risk"
   ],
   "tone_variants": [
-    "measured",
-    "predatory"
+    "forensic",
+    "combative"
   ]
 }

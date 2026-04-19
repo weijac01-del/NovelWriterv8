@@ -1,86 +1,86 @@
 {
   "authenticity_rules": [
-    "Tie jargon to a concrete operational choice.",
-    "Let subordinate speech differ from command speech."
+    "State objective-window-confirmation triads for operational directives.",
+    "Anchor rank signals in who may authorize deviations or rule changes."
   ],
   "collocations": [
-    "hold the line",
-    "confirm the window",
-    "shift the asset"
+    "confirm the objective",
+    "hold at rally point",
+    "window closes in"
   ],
   "confusable_terms": [
-    "secure vs clear",
-    "hold vs contain"
+    "medical handoff vs command confirmation",
+    "engineering calibration vs readiness check"
   ],
   "core_terms": [
     "objective",
     "window",
-    "asset",
-    "fallback",
-    "contact",
-    "readiness"
+    "readiness",
+    "route",
+    "ROE",
+    "confirm"
   ],
-  "definition": "A diction record for planning rooms, field briefs, and command updates where orders, readiness, and deviations must land immediately.",
-  "density_guidance": "layered",
+  "definition": "Command-brief diction for mission objective, timing windows, readiness checks, and deviation contingencies.",
+  "density_guidance": "lean",
   "dialogue_usage_pattern": [
-    "Favor directives with checkback phrases.",
-    "Use clipped clarification questions.",
-    "Let rank show through who issues, confirms, or reframes orders."
+    "Dialogue should include call-and-response confirmation and rank-aware brevity.",
+    "Orders are bounded by ROE and contingency conditions, not vague aggression.",
+    "Use correction language that preserves chain-of-command clarity under stress."
   ],
   "domain": "military",
   "downstream_uses": [
     {
-      "guidance": "Select domain language and translation posture for draft prompts.",
+      "guidance": "Prompt mission beats as objective, route, readiness, and contingency confirmation cycles.",
       "use_case": "prompt_shaping"
     },
     {
-      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "guidance": "Reject speculative systems exposition when scene intent is command execution language.",
       "use_case": "constraint_enforcement"
     },
     {
-      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "guidance": "Repair by restoring rank-shaped directives and check-back confirmations tied to ROE limits.",
       "use_case": "repair"
     }
   ],
   "false_note_signals": [
-    "movie-trailer bombast",
-    "undefined NATO-style acronym chains"
+    "orders lack timing windows or confirmation protocol",
+    "military lines read like sci-fi engineering diagnostics"
   ],
   "family": "diction_pack",
   "genre_bias": [
-    "war",
-    "thriller"
+    "military_thriller",
+    "war_fiction"
   ],
   "historical_or_period_notes": [
-    "Modern military-style command language."
+    "Contemporary command-brief and operational-radio conventions."
   ],
   "insider_usage_pattern": [
-    "Use time, route, and objective as the sentence spine.",
-    "Name uncertainty as a constraint, not a mood.",
-    "Mark confirmation language clearly."
+    "Insiders phrase directives as objective plus time plus confirmation requirement.",
+    "Status reports use concise readiness states and route checkpoints.",
+    "Deviation handling names trigger, authority, and fallback path."
   ],
   "linked_constructs": [
     {
       "family": "voice_pack",
-      "rationale": "Use a matching voice when command authority dominates diction.",
+      "rationale": "Field-leader command voice aligns with directive brevity and confirmation loops.",
       "record_id": "VP-CMD-FIELD-LEADER-V1",
       "relation": "tone_alignment"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Use diction precedent when terminology rings false.",
-      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+      "rationale": "Voice-collapse precedent is apt when rank cues and command cadence degrade.",
+      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
   "narrator_usage_pattern": [
-    "Translate command shorthand into stakes and immediate action.",
-    "Use concrete route and timing cues.",
-    "Keep the narrator from sounding like a mission deck."
+    "Narration should decode acronyms by linking them to mission stakes and movement.",
+    "Keep focus on command intent, timing pressure, and accountability chain.",
+    "Avoid explaining mechanics that belong to speculative engineering registers."
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain military / command_brief_language",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct military/command_brief_language register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -91,38 +91,38 @@
       "docs/content_pipeline.md"
     ]
   },
-  "reader_facing_goal": "Keep command briefings exact and legible while preserving operational hierarchy.",
+  "reader_facing_goal": "Keep command brief language objective-driven and rank-shaped without drifting into speculative techno-babble.",
   "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
-  "register_scope": "mid procedural with high directive clarity",
+  "register_scope": "high directive operational register with confirmation protocol",
   "repair_implication": {
-    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
-    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
-    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+    "downstream_use": "Use for briefing and execution scenes where chain of command and timing windows govern diction.",
+    "failure_if_ignored": "Military scenes flatten into generic urgency speech with no operational command texture.",
+    "repair_guidance": "Rebuild directives with objective-window-readiness structure and explicit deviation authorities."
   },
   "schema_version": "library.diction-domain-record.v1",
   "status_markers": [
-    "command authority",
-    "crew-room shorthand"
+    "command net discipline",
+    "squad lead urgency"
   ],
   "subdomain": "command_brief_language",
   "support_strength": "high",
   "support_terms": [
-    "hold",
-    "advance",
-    "confirm",
-    "vector",
-    "support"
+    "fallback",
+    "asset",
+    "rally point",
+    "deviation",
+    "hold signal"
   ],
   "terms_to_avoid_or_limit": [
-    "video-game jargon",
-    "gratuitous acronym piles"
+    "movie-hero bark loops",
+    "generic hacker jargon"
   ],
   "terms_to_translate_for_reader": [
-    "LZ",
-    "ROE"
+    "rules of engagement",
+    "weapons free"
   ],
   "tone_variants": [
-    "calm command",
-    "compressed urgency"
+    "directive",
+    "controlled-intense"
   ]
 }

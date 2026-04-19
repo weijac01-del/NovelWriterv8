@@ -1,86 +1,86 @@
 {
   "authenticity_rules": [
-    "Tie devotional language to practice, duty, and relationship.",
-    "Distinguish pastoral comfort from doctrinal insistence."
+    "Anchor sacred language in witness, supplication, or admonition purpose each time it appears.",
+    "Limit doctrinal terminology unless the line also states a concrete moral implication."
   ],
   "collocations": [
-    "carry the burden",
-    "offer mercy",
-    "keep the vow"
+    "bear witness",
+    "grant us mercy",
+    "walk steadfastly"
   ],
   "confusable_terms": [
-    "mercy vs permission",
-    "calling vs ambition"
+    "ritual instruction vs pastoral guidance",
+    "legal judgment vs moral exhortation"
   ],
   "core_terms": [
     "grace",
-    "burden",
-    "vow",
+    "witness",
     "mercy",
+    "confession",
     "calling",
-    "witness"
+    "steadfast"
   ],
-  "definition": "A diction record for prayer, counsel, homily fragments, and devotional guidance where reverence intersects with need, guilt, and community expectations.",
+  "definition": "Devotional diction for prayer, witness, consolation, and admonition in communities bound by sacred commitments.",
   "density_guidance": "balanced",
   "dialogue_usage_pattern": [
-    "Use counsel language that balances comfort and correction.",
-    "Let prayer sound different from ordinary conversation.",
-    "Keep silence and ritual pause meaningful."
+    "Dialogue should balance reverence with lived vulnerability and counsel.",
+    "Leaders use exhortation and consolation rhythms rather than procedural command lists.",
+    "Allow scriptural echoes sparingly, tied to immediate moral pressure."
   ],
   "domain": "religious",
   "downstream_uses": [
     {
-      "guidance": "Select domain language and translation posture for draft prompts.",
+      "guidance": "Prompt devotional beats around witness account, supplication turn, and counsel response.",
       "use_case": "prompt_shaping"
     },
     {
-      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "guidance": "Reject ritual-step procedural diction when scene intent is reverent pastoral communication.",
       "use_case": "constraint_enforcement"
     },
     {
-      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "guidance": "Repair by adding moral-framing language tied to consolation, repentance, or communal duty.",
       "use_case": "repair"
     }
   ],
   "false_note_signals": [
-    "one-size-fits-all sermon voice",
-    "vague spirituality with no practice"
+    "devotional scenes mimic occult step-by-step command syntax",
+    "religious language becomes generic solemn filler with no witness context"
   ],
   "family": "diction_pack",
   "genre_bias": [
-    "historical",
-    "literary"
+    "literary_fiction",
+    "historical_drama"
   ],
   "historical_or_period_notes": [
-    "General devotional register, not a specific denomination mimic."
+    "General devotional register adaptable across traditions while staying non-procedural."
   ],
   "insider_usage_pattern": [
-    "Use reverent terms when they alter duty or conscience.",
-    "Keep pastoral language relational, not abstract by default.",
-    "Let scripture-adjacent rhythm appear selectively."
+    "Insiders frame speech as witness and accountability before a sacred standard.",
+    "Supplication language names dependence, gratitude, and moral repair obligations.",
+    "Admonition is relational and communal, not merely punitive."
   ],
   "linked_constructs": [
     {
       "family": "voice_pack",
-      "rationale": "Use a matching voice when command authority dominates diction.",
-      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "rationale": "Spiritually restrained confessor voice supports reverent counsel and witness cadence.",
+      "record_id": "VP-SPR-CONFESSOR-V1",
       "relation": "tone_alignment"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Use diction precedent when terminology rings false.",
-      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+      "rationale": "Relational incoherence precedent addresses broken consolation/admonition balance.",
+      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
       "relation": "repair_route"
     }
   ],
   "narrator_usage_pattern": [
-    "Translate devotion through gesture, memory, and moral cost.",
-    "Keep communal expectation visible.",
-    "Avoid mock-grandiosity."
+    "Narration should render devotional speech through care, duty, and moral consequence in community life.",
+    "Translate doctrinal terms by showing how they alter decisions, forgiveness, or restraint.",
+    "Keep reverence grounded in human need and witness context."
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain religious / devotional_and_pastoral",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct religious/devotional_and_pastoral register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -91,38 +91,38 @@
       "docs/content_pipeline.md"
     ]
   },
-  "reader_facing_goal": "Keep devotional speech sincere, situated, and varied rather than generic solemnity.",
+  "reader_facing_goal": "Keep devotional language sincere, communal, and morally framed without ritual-procedure fetish.",
   "record_id": "DP-RELIGIOUS-DEVOTIONAL-V1",
-  "register_scope": "mid-to-high reverent language with pastoral translation",
+  "register_scope": "mid-to-high reverent register for witness, supplication, and admonition",
   "repair_implication": {
-    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
-    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
-    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+    "downstream_use": "Use for sermons, bedside prayer, confession, and pastoral counsel where reverence frames moral action.",
+    "failure_if_ignored": "Devotional scenes become generic solemn speech or drift into occult procedural diction.",
+    "repair_guidance": "Restore witness-supplication-admonition balance and reattach doctrine terms to communal consequences."
   },
   "schema_version": "library.diction-domain-record.v1",
   "status_markers": [
-    "pastoral patience",
-    "penitent uncertainty"
+    "pastor consoling",
+    "penitent uncertain"
   ],
   "subdomain": "devotional_and_pastoral",
   "support_strength": "high",
   "support_terms": [
-    "confess",
-    "tend",
-    "forgive",
-    "endure",
-    "offer"
+    "benediction",
+    "lament",
+    "testimony",
+    "fellowship",
+    "repentance"
   ],
   "terms_to_avoid_or_limit": [
-    "empty sermon cadence",
-    "generic fantasy-priest speech"
+    "prosperity-gospel slogans",
+    "occult procedural incantation terms"
   ],
   "terms_to_translate_for_reader": [
-    "penitential",
+    "sanctification",
     "intercession"
   ],
   "tone_variants": [
-    "gentle",
-    "sternly compassionate"
+    "reverent",
+    "tender-stern"
   ]
 }

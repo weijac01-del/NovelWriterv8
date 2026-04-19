@@ -8,8 +8,8 @@
   "family": "diction_pack",
   "label": "Religious \u2014 devotional and pastoral",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain religious / devotional_and_pastoral",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct religious/devotional_and_pastoral register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,11 +24,11 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "grace",
-    "burden",
-    "one-size-fits-all sermon voice",
+    "witness",
+    "devotional scenes mimic occult step-by-step command syntax",
     "balanced"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/religious/DP-RELIGIOUS-DEVOTIONAL-V1.json",
-  "summary": "Keep devotional speech sincere, situated, and varied rather than generic solemnity.",
+  "summary": "Keep devotional language sincere, communal, and morally framed without ritual-procedure fetish.",
   "support_strength": "high"
 }

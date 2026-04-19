@@ -1,3 +1,10 @@
+result: doc_impact
+current_state_updated: true
+active_issues_updated: false
+active_issues_changes: []
+current_state_sections:
+  - "Product surfaces and ownership"
+justification: "Updated contributor-truth deep-link contract wording to match live supported precedence (`chapter_id`, `packet_id`, `artifact_id`) and explicit artifact-id resolution behavior in Writing Studio."
 result: no_doc_impact
 justification: "PR26 staging correction stayed isolated to the voice_pack staging package and strengthened pack-wide richness scaffolds without changing live source/runtime/test/pipeline lanes."
 related_code_paths:
@@ -36,3 +43,18 @@ verification_summary:
   - "optional-field scaffolds (humor_profile/silence_behavior) were diversified per record variant"
   - "validator design now includes explicit pack-wide boilerplate detection rules beyond pairwise checks"
   - "regression fixtures now include pack-wide boilerplate failure models"
+justification: "Full diction_pack corrective pass rewrote all 12 diction domain records, integrated a diction-specific anti-template validator into library validation, expanded regression coverage, and regenerated promoted runtime/manifest artifacts without introducing new UI surfaces or workflow-stage behavior changes."
+related_code_paths:
+  - "libraries/editorial_packs/diction_pack/"
+  - "libraries/editorial_packs/promoted_runtime/diction_pack/"
+  - "libraries/editorial_packs/promoted_runtime/runtime_option_catalog.json"
+  - "libraries/editorial_packs/promotion_manifest.json"
+  - "src/novelwriter/library_content/diction_validator.py"
+  - "src/novelwriter/library_content/pipeline.py"
+  - "tests/test_library_content.py"
+verification_summary:
+  - "all 12 diction source records now have domain-specific downstream uses, repair implications, linkage rationale, and provenance notes"
+  - "validator now rejects repeated downstream/repair/link/provenance scaffolds, weak usage-pattern interchangeability, overlap-boundary collapse, and generic runtime summaries"
+  - "diction-focused regression tests cover word-list-only failures, overlap-trio collapses, and runtime-summary coherence failures"
+  - "repo build regenerated promoted runtime diction outputs, runtime option catalog, and promotion manifest from corrected source records"
+  - "no new user-facing runtime-control selector was added; changes remain in repo-side library validation/promotion lane"

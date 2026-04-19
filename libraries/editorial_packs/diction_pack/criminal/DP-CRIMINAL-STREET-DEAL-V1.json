@@ -1,85 +1,86 @@
 {
   "authenticity_rules": [
-    "Make the slang serve leverage, not decoration.",
-    "Treat logistics as part of the threat model."
+    "Tie jargon to transaction mechanics: quantity, timing, route, or enforcement risk.",
+    "Reserve threats for moments attached to breached terms or disrespect signals."
   ],
   "collocations": [
-    "keep it clean",
-    "make the drop",
-    "own the corner"
+    "run it clean",
+    "short money now",
+    "missed the window"
   ],
   "confusable_terms": [
-    "respect vs fear",
-    "clean vs safe"
+    "favor debt vs paid debt",
+    "warning vs invitation"
   ],
   "core_terms": [
-    "piece",
     "drop",
+    "weight",
     "heat",
-    "money",
-    "favor",
-    "problem"
+    "short money",
+    "runner",
+    "clean route"
   ],
-  "definition": "A diction record for criminal negotiation, quiet threat, and transactional street talk where power hides inside brevity.",
-  "density_guidance": "layered",
+  "definition": "Street deal diction for volatile exchanges where pricing, risk, and disrespect detection are immediate survival signals.",
+  "density_guidance": "lean",
   "dialogue_usage_pattern": [
-    "Allow unfinished sentences and coded substitutions.",
-    "Let a casual word carry the threat.",
-    "Keep everyone listening for disrespect."
+    "Dialogue should bargain in clipped fragments with little explicit explanation.",
+    "Characters probe for disrespect by repeating numbers, names, and prior promises.",
+    "Let silence, pauses, and abrupt topic shifts carry threat pressure."
   ],
   "domain": "criminal",
   "downstream_uses": [
     {
-      "guidance": "Select domain language and translation posture for draft prompts.",
+      "guidance": "Prompt with transaction beats: quote, counter, trust check, and exit-plan pressure.",
       "use_case": "prompt_shaping"
     },
     {
-      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "guidance": "Reject swagger monologues that omit logistics, stakes, or coded consequence language.",
       "use_case": "constraint_enforcement"
     },
     {
-      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "guidance": "Repair by restoring coded threat markers tied to timing breaches and route insecurity.",
       "use_case": "repair"
     }
   ],
   "false_note_signals": [
-    "cartoon swagger",
-    "borrowed catchphrase mimicry"
+    "everyone delivers witty banter while danger stays abstract",
+    "criminal speech sounds like generic street-hype bravado"
   ],
   "family": "diction_pack",
   "genre_bias": [
-    "crime"
+    "crime_thriller",
+    "urban_noir"
   ],
   "historical_or_period_notes": [
-    "Contemporary urban criminal register."
+    "Contemporary illicit-market street exchanges."
   ],
   "insider_usage_pattern": [
-    "Use compression and implication rather than overexplaining stakes.",
-    "Let logistics and threat sit in the same sentence.",
-    "Show local hierarchy through address and omission."
+    "Insiders compress terms to test competence and loyalty in seconds.",
+    "Threats are implied through logistics: route changes, missing runners, shifted pickup time.",
+    "Respect is measured by punctuality, amount, and who vouches."
   ],
   "linked_constructs": [
     {
       "family": "voice_pack",
-      "rationale": "Use a matching voice when command authority dominates diction.",
-      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "rationale": "Volatile dominance voice supports clipped bargaining and disrespect detection cues.",
+      "record_id": "VP-VOL-GANG-V1",
       "relation": "tone_alignment"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Use diction precedent when terminology rings false.",
+      "rationale": "High public diction precedent applies when criminal register is visibly caricatured on-page.",
       "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
   "narrator_usage_pattern": [
-    "Keep narration concrete and unsentimental.",
-    "Translate slang through behavior and stakes, not glossary dumps.",
-    "Use the environment to signal power."
+    "Narration should decode coded deal language through immediate risk and consequence.",
+    "Keep exposition tied to logistics: location, time window, and who controls exit paths.",
+    "Avoid glamor framing; render tension through distrust and contingency."
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain criminal / street_level_dealmaking",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct criminal/street_level_dealmaking register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -90,38 +91,38 @@
       "docs/content_pipeline.md"
     ]
   },
-  "reader_facing_goal": "Keep informal power language dangerous and specific without caricature.",
+  "reader_facing_goal": "Keep deal scenes compressed, distrustful, and logistics-aware without swagger caricature.",
   "record_id": "DP-CRIMINAL-STREET-DEAL-V1",
-  "register_scope": "low-to-mid coded street pragmatics",
+  "register_scope": "lean high-pressure transactional register with coded threat",
   "repair_implication": {
-    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
-    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
-    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+    "downstream_use": "Use for high-risk exchange scenes where transactional compression and distrust shape every line.",
+    "failure_if_ignored": "Deal dialogue turns into generic tough talk and loses operational risk texture.",
+    "repair_guidance": "Rewrite around quantity-time-route stakes and coded disrespect checks before adding flavor terms."
   },
   "schema_version": "library.diction-domain-record.v1",
   "status_markers": [
-    "caller confidence",
-    "soldier deference"
+    "trusted runner",
+    "burned contact"
   ],
   "subdomain": "street_level_dealmaking",
   "support_strength": "high",
   "support_terms": [
-    "runner",
-    "spot",
-    "move",
-    "keep",
-    "name"
+    "spotter",
+    "fronted",
+    "cut",
+    "stash",
+    "burned line"
   ],
   "terms_to_avoid_or_limit": [
-    "parody gangster slang",
-    "constant profanity as personality"
+    "movie-gangster catchphrases",
+    "gratuitous profanity padding"
   ],
   "terms_to_translate_for_reader": [
-    "burner",
-    "front"
+    "hot product",
+    "fronted weight"
   ],
   "tone_variants": [
-    "cold",
-    "joking menace"
+    "compressed",
+    "predatory"
   ]
 }

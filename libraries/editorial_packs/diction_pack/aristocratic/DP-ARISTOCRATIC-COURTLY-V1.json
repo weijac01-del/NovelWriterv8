@@ -1,86 +1,86 @@
 {
   "authenticity_rules": [
-    "Tie formal language to precedence and household politics.",
-    "Let servants and nobles sound distinct without caricature."
+    "Reserve direct commands for moments where rank authority is being deliberately displayed.",
+    "Tie every courtesy phrase to an access shift: entry, delay, denial, or obligation."
   ],
   "collocations": [
-    "with every regard",
-    "your house is remembered",
-    "grant the courtesy"
+    "grant audience",
+    "with your leave",
+    "house remembers"
   ],
   "confusable_terms": [
     "courtesy vs submission",
-    "honor vs vanity"
+    "polite address vs permission"
   ],
   "core_terms": [
+    "your grace",
+    "audience",
     "favor",
-    "regard",
-    "house",
-    "obligation",
-    "precedence",
-    "honor"
+    "house honor",
+    "presentation",
+    "protocol"
   ],
-  "definition": "A diction record for courts, salons, and titled households where power travels through decorum, precedence, and indirect speech.",
-  "density_guidance": "layered",
+  "definition": "Courtly diction for status choreography where permissions, omissions, and honor signals carry coercive force.",
+  "density_guidance": "balanced",
   "dialogue_usage_pattern": [
-    "Let insults arrive as omissions or impeccably phrased exclusions.",
-    "Use concession language to mark losses.",
-    "Keep emotional spikes visible through restraint."
+    "Dialogue should carry veiled threat through courtesy formulas and controlled understatement.",
+    "Characters test one another via forms of address before discussing substance.",
+    "Let deference markers pivot quickly into status claims or exclusions."
   ],
   "domain": "aristocratic",
   "downstream_uses": [
     {
-      "guidance": "Select domain language and translation posture for draft prompts.",
+      "guidance": "Prompt with audience rituals, address tests, and decorous insult opportunities keyed to rank.",
       "use_case": "prompt_shaping"
     },
     {
-      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "guidance": "Reject blunt equal-footing exchanges when the scene depends on hierarchy and gatekept access.",
       "use_case": "constraint_enforcement"
     },
     {
-      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "guidance": "Repair by reintroducing status markers that alter who may ask, answer, or refuse in public.",
       "use_case": "repair"
     }
   ],
   "false_note_signals": [
-    "fantasy pseudo-medieval gibberish",
-    "modern slang with no social mediation"
+    "every speaker sounds openly blunt regardless of rank",
+    "titles appear but no permission rituals shape turn-taking"
   ],
   "family": "diction_pack",
   "genre_bias": [
-    "historical",
-    "fantasy_of_manners"
+    "court_intrigue",
+    "historical_fantasy"
   ],
   "historical_or_period_notes": [
-    "Generalized courtly register, not tied to a single real court."
+    "Late-feudal to early-modern court etiquette cues."
   ],
   "insider_usage_pattern": [
-    "Use courtesy formulas to mark power gradients.",
-    "Let titles and modes of address do real work.",
-    "Keep scandal language indirect but specific."
+    "Insiders signal rank by what they omit, who they name, and when they request leave to speak.",
+    "Requests are framed as honoring hierarchy even when they corner an opponent.",
+    "Insults are coded as corrections of manners, lineage, or taste."
   ],
   "linked_constructs": [
     {
       "family": "voice_pack",
-      "rationale": "Use a matching voice when command authority dominates diction.",
-      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "rationale": "Soft-control patron voice supports courtly indirection and gift-obligation pressure.",
+      "record_id": "VP-MSC-PATRON-V1",
       "relation": "tone_alignment"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Use diction precedent when terminology rings false.",
-      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+      "rationale": "High cascade diction precedent matches broad rank-collapse failures in ceremonial scenes.",
+      "record_id": "PREC-DICT-HIGH2-CASCADE-V1",
       "relation": "repair_route"
     }
   ],
   "narrator_usage_pattern": [
-    "Translate etiquette through consequence and humiliation risk.",
-    "Observe objects, seating, and service order as status evidence.",
-    "Use polished restraint rather than purple prose."
+    "Narration should track who is granted audience, who is kept waiting, and who must ask permission.",
+    "Translate title-heavy lines by clarifying the social cost of each refusal or delay.",
+    "Keep sentences ceremonious but precise; avoid fantasy-purple excess."
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain aristocratic / courtly_restraint",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct aristocratic/courtly_restraint register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -91,38 +91,38 @@
       "docs/content_pipeline.md"
     ]
   },
-  "reader_facing_goal": "Preserve courtly restraint and status play without making dialogue inert or florid.",
+  "reader_facing_goal": "Preserve rank rituals and decorous threat-work without collapsing into generic formal prose.",
   "record_id": "DP-ARISTOCRATIC-COURTLY-V1",
-  "register_scope": "high formal courtesy with weaponized omission",
+  "register_scope": "high-status ceremonial register with indirection and rank calibration",
   "repair_implication": {
-    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
-    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
-    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+    "downstream_use": "Use when scenes revolve around ceremonial access, prestige calibration, or decorous coercion.",
+    "failure_if_ignored": "Courtly sequences degrade into generic formal diction with no rank mechanics.",
+    "repair_guidance": "Restore permission rituals, address-form tests, and omission-as-power before rewriting plot content."
   },
   "schema_version": "library.diction-domain-record.v1",
   "status_markers": [
-    "title invocation",
-    "servant mediation"
+    "invited guest",
+    "disfavored petitioner"
   ],
   "subdomain": "courtly_restraint",
   "support_strength": "high",
   "support_terms": [
-    "receive",
-    "grant",
-    "observe",
-    "escort",
-    "withdraw"
+    "precedence",
+    "retinue",
+    "lineage",
+    "invitation",
+    "displeasure"
   ],
   "terms_to_avoid_or_limit": [
-    "period-drama parody",
-    "constant archaisms that slow the scene"
+    "faux-medieval slang",
+    "flowery compliment spam"
   ],
   "terms_to_translate_for_reader": [
-    "retinue",
-    "presentation"
+    "with your leave",
+    "to be presented"
   ],
   "tone_variants": [
-    "silken",
-    "glacial"
+    "ceremonious",
+    "frosted"
   ]
 }

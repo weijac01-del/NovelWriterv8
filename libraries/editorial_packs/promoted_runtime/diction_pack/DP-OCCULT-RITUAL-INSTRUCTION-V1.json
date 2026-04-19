@@ -8,8 +8,8 @@
   "family": "diction_pack",
   "label": "Occult \u2014 ritual instruction",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain occult / ritual_instruction",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct occult/ritual_instruction register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "DP-OCCULT-RITUAL-INSTRUCTION-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "rite",
+    "ward",
     "seal",
-    "fantasy gibberish",
+    "ritual speech sounds like generic prayer or inspirational sermon",
     "layered"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/occult/DP-OCCULT-RITUAL-INSTRUCTION-V1.json",
-  "summary": "Keep ritual language ceremonial and exact while preserving readability and abstraction safety.",
+  "summary": "Keep ritual instruction procedural and consequence-bound without collapsing into devotional consolation.",
   "support_strength": "high"
 }

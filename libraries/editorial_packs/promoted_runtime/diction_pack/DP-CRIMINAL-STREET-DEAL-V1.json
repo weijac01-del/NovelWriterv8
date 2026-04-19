@@ -8,8 +8,8 @@
   "family": "diction_pack",
   "label": "Criminal \u2014 street level dealmaking",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for diction domain criminal / street_level_dealmaking",
+    "method": "field_audit_manual_authoring",
+    "notes": "April 2026 corrective pass: rewritten for distinct criminal/street_level_dealmaking register behavior and overlap boundaries.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "DP-CRIMINAL-STREET-DEAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "piece",
     "drop",
-    "cartoon swagger",
-    "layered"
+    "weight",
+    "everyone delivers witty banter while danger stays abstract",
+    "lean"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/criminal/DP-CRIMINAL-STREET-DEAL-V1.json",
-  "summary": "Keep informal power language dangerous and specific without caricature.",
+  "summary": "Keep deal scenes compressed, distrustful, and logistics-aware without swagger caricature.",
   "support_strength": "high"
 }
