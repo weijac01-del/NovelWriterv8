@@ -13,7 +13,6 @@ from pydantic import BaseModel, Field
 
 from novelwriter.imports.v2.context_profiles import get_context_profile
 
-
 # ---------------------------------------------------------------------------
 # Section constants
 # ---------------------------------------------------------------------------
@@ -29,58 +28,77 @@ BLUEPRINT_SECTIONS: list[str] = [
 ]
 
 # Keys that must never leak into prompt context
-_GLOBAL_EXCLUSION_KEYS: frozenset[str] = frozenset({
-    "artifact_id",
-    "artifact_ids",
-    "id",
-    "_id",
-    "spec_id",
-    "spec_revision_id",
-    "governance",
-    "governance_state",
-    "review_state",
-    "route_name",
-    "route_names",
-    "lock_status",
-    "approval_status",
-    "queue_state",
-    "checkpoint_id",
-    "state_history",
-    "release_ready",
-    "release_blockers",
-    "release_clearance",
-    "regeneration_budget",
-    "regeneration_used",
-    "blocking_reasons",
-    "trace_metadata",
-    "runtime_controls_snapshot",
-    "compiled_governing_snapshot",
-    "mode_metadata",
-    "_classification",
-    "revision_lane_summary",
-    "revision_tasks",
-    "qa_gate_results",
-    "continuity_proposals",
-    "manuscript_revision_ids",
-    "manuscript_html",
-    "dependencies",
-})
+_GLOBAL_EXCLUSION_KEYS: frozenset[str] = frozenset(
+    {
+        "artifact_id",
+        "artifact_ids",
+        "id",
+        "_id",
+        "spec_id",
+        "spec_revision_id",
+        "governance",
+        "governance_state",
+        "review_state",
+        "route_name",
+        "route_names",
+        "lock_status",
+        "approval_status",
+        "queue_state",
+        "checkpoint_id",
+        "state_history",
+        "release_ready",
+        "release_blockers",
+        "release_clearance",
+        "regeneration_budget",
+        "regeneration_used",
+        "blocking_reasons",
+        "trace_metadata",
+        "runtime_controls_snapshot",
+        "compiled_governing_snapshot",
+        "mode_metadata",
+        "_classification",
+        "revision_lane_summary",
+        "revision_tasks",
+        "qa_gate_results",
+        "continuity_proposals",
+        "manuscript_revision_ids",
+        "manuscript_html",
+        "dependencies",
+    }
+)
 
 # Per-section compression exclusions
 _SECTION_EXCLUSIONS: dict[str, frozenset[str]] = {
-    "Premise & Positioning": frozenset({
-        "trope_bundle", "trope_bundles", "comps", "comparables",
-        "series_strategy", "series_arc",
-    }),
-    "Story Structure": frozenset({
-        "twist_budget", "twist_budgets",
-    }),
-    "Cast": frozenset({
-        "character_id", "character_ids", "full_biography", "biography_detail",
-    }),
-    "World & Continuity": frozenset({
-        "enforcement_notes", "verbose_enforcement",
-    }),
+    "Premise & Positioning": frozenset(
+        {
+            "trope_bundle",
+            "trope_bundles",
+            "comps",
+            "comparables",
+            "series_strategy",
+            "series_arc",
+        }
+    ),
+    "Story Structure": frozenset(
+        {
+            "twist_budget",
+            "twist_budgets",
+        }
+    ),
+    "Cast": frozenset(
+        {
+            "character_id",
+            "character_ids",
+            "full_biography",
+            "biography_detail",
+        }
+    ),
+    "World & Continuity": frozenset(
+        {
+            "enforcement_notes",
+            "verbose_enforcement",
+        }
+    ),
     "Chapter Spine": frozenset(),
     "Style & Editorial Intent": frozenset(),
     "Revision Guardrails": frozenset(),
@@ -90,6 +108,7 @@ _SECTION_EXCLUSIONS: dict[str, frozenset[str]] = {
 # ---------------------------------------------------------------------------
 # Models
 # ---------------------------------------------------------------------------
+
 
 class CompressedSection(BaseModel):
     """One Blueprint section after compression and exclusion filtering."""
@@ -113,6 +132,7 @@ class NormalizedBlueprint(BaseModel):
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
 
 def _strip_excluded_keys(data: dict[str, Any], exclusions: frozenset[str]) -> dict[str, Any]:
     """Recursively strip excluded keys from a dictionary."""
@@ -147,6 +167,7 @@ def _extract_project_summary(spec_data: dict[str, Any]) -> str:
 # ---------------------------------------------------------------------------
 # Core assembly
 # ---------------------------------------------------------------------------
+
 
 def normalize_blueprint(
     spec_data: dict[str, Any],
@@ -199,7 +220,8 @@ def normalize_blueprint(
     if len(missing) == len(BLUEPRINT_SECTIONS):
         source_mode: Literal["canonical", "mixed", "fallback"] = "fallback"
         warnings.append(
-            "No canonical Blueprint data is available. Context is derived from fallback sources only."
+            "No canonical Blueprint data is available. "
+            "Context is derived from fallback sources only."
         )
     elif len(missing) > 0:
         source_mode = "mixed"

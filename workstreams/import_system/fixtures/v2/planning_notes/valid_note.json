@@ -1,0 +1,20 @@
+{
+  "contract_version": "v2.planning_import.v1",
+  "target_document": {
+    "kind": "planning_notes",
+    "label": "Character logic: Elena's motivation",
+    "template_asset_id": "planning_note",
+    "document_id": "pn-001"
+  },
+  "result_status": "ok",
+  "fields": {
+    "note_context": "Elena's motivation for staying in Maraven needs clarification after Ch3 changes",
+    "note_content": "Elena's initial motivation is settling the estate, but by Ch3 she has discovered the hidden laboratory and the coded journal. Her motivation shifts from obligation to personal quest. The key tension is between her desire to leave (established life elsewhere) and the pull of the mystery. Resolution: Elena commits to staying through the end of the investigation, creating a natural deadline tension.",
+    "linked_scope": "Cast: Elena — Character arc motivation",
+    "downstream_action": "Update Ch4 opening state to reflect Elena's decision to stay",
+    "working_answer": "Elena stays because the journal page addressed to her implies her grandmother anticipated danger and trusted only Elena to follow the trail"
+  },
+  "open_questions": [],
+  "warnings": [],
+  "unmapped_source_material": []
+}

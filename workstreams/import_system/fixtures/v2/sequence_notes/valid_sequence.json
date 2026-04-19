@@ -1,0 +1,21 @@
+{
+  "contract_version": "v2.planning_import.v1",
+  "target_document": {
+    "kind": "sequence_notes",
+    "label": "Act 1 Sequence: Arrival to Discovery",
+    "template_asset_id": "sequence_refinement",
+    "document_id": "sn-001"
+  },
+  "result_status": "ok",
+  "fields": {
+    "sequence_scope": "Chapters 1-4: Elena's arrival in Maraven through discovery of the coded journal and decision to stay",
+    "ordering_logic": "Ch1 establishes ordinary world and initial mystery hook → Ch2 deepens the mystery through town interactions → Ch3 forces confrontation and delivers the central revelation → Ch4 processes the revelation and commits Elena to the quest",
+    "causality_and_escalation": "Each chapter raises the stakes: curiosity → suspicion → confrontation → commitment. The escalation is driven by Elena's growing awareness that her grandmother's death was not natural.",
+    "planned_changes": "Consider swapping Ch2 and Ch3 content to accelerate pacing — currently Ch2 feels like it could be compressed",
+    "weak_links": "Ch2-to-Ch3 transition relies on a weather coincidence (the storm) that needs better foreshadowing",
+    "redundancy_drag_risks": "Ch1 and Ch2 both establish 'Elena doesn't want to be here' — risk of repetitive emotional beat"
+  },
+  "open_questions": [],
+  "warnings": [],
+  "unmapped_source_material": []
+}

@@ -8,7 +8,6 @@ from __future__ import annotations
 from novelwriter.imports.v2.classifier import classify_result
 from novelwriter.imports.v2.parser import parse_v2_return_file_safe
 from novelwriter.imports.v2.types import (
-    ClassificationState,
     PlanningDocumentKind,
     V2Envelope,
     ValidationResult,

@@ -5,11 +5,7 @@ Builds the ReviewArtifact shown to the user during review-before-commit.
 
 from __future__ import annotations
 
-from typing import Any
-
 from novelwriter.imports.v2.types import (
-    ClassificationState,
-    PlanningDocumentKind,
     ReviewArtifact,
     V2Envelope,
     ValidationResult,

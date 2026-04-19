@@ -1,0 +1,50 @@
+{
+  "contract_version": "v2.planning_import.v1",
+  "target_document": {
+    "kind": "chapter_packet",
+    "label": "Chapters 3-5 Combined",
+    "template_asset_id": "chapter_packet",
+    "document_id": "cp-003"
+  },
+  "result_status": "conflicted_source",
+  "fields": {
+    "title": "The Storm and Aftermath",
+    "chapter_job": "Cover the confrontation, revelation, and recovery across three chapters",
+    "opening_state": "Elena confronts Marcus",
+    "closing_state": "Elena has decoded most of the journal",
+    "planned_scenes": [
+      {
+        "scene_label": "Ch3 - Dock",
+        "pov": "Elena",
+        "scene_job": "Confront Marcus",
+        "pressure_source": "Suspicion",
+        "turn_or_reveal": "Marcus admits partnership",
+        "exit_state": "Seek shelter"
+      },
+      {
+        "scene_label": "Ch4 - Morning After",
+        "pov": "Elena",
+        "scene_job": "Process revelation",
+        "pressure_source": "New questions",
+        "turn_or_reveal": "First journal decode",
+        "exit_state": "Elena has a plan"
+      },
+      {
+        "scene_label": "Ch5 - Library",
+        "pov": "Elena",
+        "scene_job": "Research grandmother's work",
+        "pressure_source": "Town resistance",
+        "turn_or_reveal": "Discovery of second journal",
+        "exit_state": "Elena realizes scope"
+      }
+    ],
+    "goal_conflict_chain": "Multi-chapter arc spanning confrontation through investigation"
+  },
+  "open_questions": [
+    "This result spans multiple chapters. Which chapter should it apply to?"
+  ],
+  "warnings": [
+    "Result appears to cover chapters 3, 4, and 5 but was requested for chapter 3 only"
+  ],
+  "unmapped_source_material": []
+}
