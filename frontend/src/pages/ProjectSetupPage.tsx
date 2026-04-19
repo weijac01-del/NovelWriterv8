@@ -12,18 +12,21 @@ const MODE_OPTIONS: Array<{
   key: SupportedSetupMode;
   title: string;
   description: string;
+  detail: string;
   badge?: string;
 }> = [
   {
     key: 'hybrid',
     title: 'Hybrid',
-    description: 'Plan with guidance, draft with context, and move steadily toward editorial review.',
+    description: 'Work through each stage with structured guidance — planning, world-building, then chapters.',
+    detail: 'Best when you want full structure and step-by-step direction through your first draft.',
     badge: 'Recommended',
   },
   {
     key: 'quick_draft',
     title: 'Quick Draft',
-    description: 'Lock Blueprint, then jump into chapter drafting with a leaner writing path.',
+    description: 'After Blueprint setup, go straight to chapter drafting without stage-by-stage guidance.',
+    detail: 'Best when you already know your story and want a leaner, faster drafting path.',
   },
 ];
 
@@ -240,6 +243,7 @@ export function ProjectSetupPage() {
                     {option.badge && <span className="mode-card-badge">{option.badge}</span>}
                   </div>
                   <div className="mode-card-desc">{option.description}</div>
+                  <div className="mode-card-detail">{option.detail}</div>
                 </button>
               ))}
             </div>

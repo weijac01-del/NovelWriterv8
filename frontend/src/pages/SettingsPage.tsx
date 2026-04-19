@@ -11,6 +11,18 @@ import { formatProviderFieldLabel } from '../utils/displayLabels';
 import { useAppStore, type ThemePreference } from '../store/appStore';
 import type { ProviderConfig } from '../types/api';
 
+// Strict allowlist of provider config keys that are safe to show users.
+// Any key NOT in this set is hidden from the technical details panel, even
+// if the backend adds new internal fields later. This is an allowlist, not
+// a blacklist — only explicitly approved fields can appear.
+const USER_SAFE_PROVIDER_KEYS = new Set([
+  'model_name', 'model',
+  'api_endpoint', 'endpoint', 'base_url',
+  'max_tokens', 'temperature',
+  'cost_per_1k_input', 'cost_per_1k_output',
+  'api_key', 'api_token', 'access_key',
+]);
+
 function providerStatus(provider: ProviderConfig): { label: string; variant: 'success' | 'warning' | 'neutral' } {
   const enabled = Boolean(provider.enabled ?? provider.active ?? true);
   if (enabled) return { label: 'Ready', variant: 'success' };
@@ -99,7 +111,7 @@ export function SettingsPage() {
         </div>
       </Card>
 
-      <div style={{ marginTop: 'var(--space-4)' }}>
+      <div className="settings-writing-tools-section">
         <Card title="Writing tools" subtitle="Choose which writing tools are ready when you start a session.">
           <div className="settings-engine-header">
             <p className="settings-engine-summary">
@@ -119,7 +131,7 @@ export function SettingsPage() {
           <div className="settings-engine-list">
             {providers.map((provider) => {
               const status = providerStatus(provider);
-              const technical = Object.entries(provider).filter(([k]) => !['provider_id', 'display_name', 'enabled', 'active'].includes(k));
+              const technical = Object.entries(provider).filter(([k]) => USER_SAFE_PROVIDER_KEYS.has(k));
               return (
                 <section key={provider.provider_id} className="settings-engine-card" aria-label={`${provider.display_name} settings`}>
                   <div className="settings-engine-card-header">
