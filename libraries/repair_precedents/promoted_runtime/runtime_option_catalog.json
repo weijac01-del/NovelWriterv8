@@ -1,0 +1,612 @@
+{
+  "families": {
+    "repair_precedents": {
+      "default_record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+      "family": "repair_precedents",
+      "promoted": true,
+      "records": [
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-CONT-HIGH-PUBLIC-V1",
+          "label": "Continuity Drift \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category continuity_drift severity variant PUBLIC.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-HIGH-PUBLIC-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+          "label": "Continuity Drift \u2014 Critical",
+          "provenance": {
+            "notes": "Authored for repair category continuity_drift severity variant GLOBAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-CRITICAL-GLOBAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-CONT-HIGH2-CASCADE-V1",
+          "label": "Continuity Drift \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category continuity_drift severity variant CASCADE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-HIGH2-CASCADE-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-CONT-LOW-LOCAL-V1",
+          "label": "Continuity Drift \u2014 Low",
+          "provenance": {
+            "notes": "Authored for repair category continuity_drift severity variant LOCAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-LOW-LOCAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-CONT-MEDIUM-HOLDING-V1",
+          "label": "Continuity Drift \u2014 Medium",
+          "provenance": {
+            "notes": "Authored for repair category continuity_drift severity variant HOLDING.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-MEDIUM-HOLDING-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+          "label": "Contradiction \u2014 Critical",
+          "provenance": {
+            "notes": "Authored for repair category contradiction severity variant GLOBAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-CRITICAL-GLOBAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-CONTR-HIGH-PUBLIC-V1",
+          "label": "Contradiction \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category contradiction severity variant PUBLIC.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-HIGH-PUBLIC-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-CONTR-HIGH2-CASCADE-V1",
+          "label": "Contradiction \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category contradiction severity variant CASCADE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-HIGH2-CASCADE-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-CONTR-LOW-LOCAL-V1",
+          "label": "Contradiction \u2014 Low",
+          "provenance": {
+            "notes": "Authored for repair category contradiction severity variant LOCAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-LOW-LOCAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+          "label": "Contradiction \u2014 Medium",
+          "provenance": {
+            "notes": "Authored for repair category contradiction severity variant HOLDING.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-MEDIUM-HOLDING-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+          "label": "Diction False Note \u2014 Critical",
+          "provenance": {
+            "notes": "Authored for repair category diction_false_note severity variant GLOBAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-CRITICAL-GLOBAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-DICT-HIGH-PUBLIC-V1",
+          "label": "Diction False Note \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category diction_false_note severity variant PUBLIC.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-HIGH-PUBLIC-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-DICT-HIGH2-CASCADE-V1",
+          "label": "Diction False Note \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category diction_false_note severity variant CASCADE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-HIGH2-CASCADE-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-DICT-LOW-LOCAL-V1",
+          "label": "Diction False Note \u2014 Low",
+          "provenance": {
+            "notes": "Authored for repair category diction_false_note severity variant LOCAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-LOW-LOCAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-DICT-MEDIUM-HOLDING-V1",
+          "label": "Diction False Note \u2014 Medium",
+          "provenance": {
+            "notes": "Authored for repair category diction_false_note severity variant HOLDING.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-MEDIUM-HOLDING-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+          "label": "Exposition Overload \u2014 Critical",
+          "provenance": {
+            "notes": "Authored for repair category exposition_overload severity variant GLOBAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-CRITICAL-GLOBAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-EXPO-HIGH-PUBLIC-V1",
+          "label": "Exposition Overload \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category exposition_overload severity variant PUBLIC.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-HIGH-PUBLIC-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-EXPO-HIGH2-CASCADE-V1",
+          "label": "Exposition Overload \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category exposition_overload severity variant CASCADE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-HIGH2-CASCADE-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-EXPO-LOW-LOCAL-V1",
+          "label": "Exposition Overload \u2014 Low",
+          "provenance": {
+            "notes": "Authored for repair category exposition_overload severity variant LOCAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-LOW-LOCAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-EXPO-MEDIUM-HOLDING-V1",
+          "label": "Exposition Overload \u2014 Medium",
+          "provenance": {
+            "notes": "Authored for repair category exposition_overload severity variant HOLDING.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-MEDIUM-HOLDING-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+          "label": "Pacing Distortion \u2014 Critical",
+          "provenance": {
+            "notes": "Authored for repair category pacing_distortion severity variant GLOBAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-CRITICAL-GLOBAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-PACE-HIGH-PUBLIC-V1",
+          "label": "Pacing Distortion \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category pacing_distortion severity variant PUBLIC.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-HIGH-PUBLIC-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-PACE-HIGH2-CASCADE-V1",
+          "label": "Pacing Distortion \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category pacing_distortion severity variant CASCADE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-HIGH2-CASCADE-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-PACE-LOW-LOCAL-V1",
+          "label": "Pacing Distortion \u2014 Low",
+          "provenance": {
+            "notes": "Authored for repair category pacing_distortion severity variant LOCAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-LOW-LOCAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-PACE-MEDIUM-HOLDING-V1",
+          "label": "Pacing Distortion \u2014 Medium",
+          "provenance": {
+            "notes": "Authored for repair category pacing_distortion severity variant HOLDING.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-MEDIUM-HOLDING-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+          "label": "Relational Incoherence \u2014 Critical",
+          "provenance": {
+            "notes": "Authored for repair category relational_incoherence severity variant GLOBAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-CRITICAL-GLOBAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-RELN-HIGH-PUBLIC-V1",
+          "label": "Relational Incoherence \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category relational_incoherence severity variant PUBLIC.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-HIGH-PUBLIC-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-RELN-HIGH2-CASCADE-V1",
+          "label": "Relational Incoherence \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category relational_incoherence severity variant CASCADE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-HIGH2-CASCADE-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-RELN-LOW-LOCAL-V1",
+          "label": "Relational Incoherence \u2014 Low",
+          "provenance": {
+            "notes": "Authored for repair category relational_incoherence severity variant LOCAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-LOW-LOCAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-RELN-MEDIUM-HOLDING-V1",
+          "label": "Relational Incoherence \u2014 Medium",
+          "provenance": {
+            "notes": "Authored for repair category relational_incoherence severity variant HOLDING.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-MEDIUM-HOLDING-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+          "label": "Scene Pressure Failure \u2014 Critical",
+          "provenance": {
+            "notes": "Authored for repair category scene_pressure_failure severity variant GLOBAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-CRITICAL-GLOBAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-SCENE-HIGH-PUBLIC-V1",
+          "label": "Scene Pressure Failure \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category scene_pressure_failure severity variant PUBLIC.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-HIGH-PUBLIC-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-SCENE-HIGH2-CASCADE-V1",
+          "label": "Scene Pressure Failure \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category scene_pressure_failure severity variant CASCADE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-HIGH2-CASCADE-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-SCENE-LOW-LOCAL-V1",
+          "label": "Scene Pressure Failure \u2014 Low",
+          "provenance": {
+            "notes": "Authored for repair category scene_pressure_failure severity variant LOCAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-LOW-LOCAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-SCENE-MEDIUM-HOLDING-V1",
+          "label": "Scene Pressure Failure \u2014 Medium",
+          "provenance": {
+            "notes": "Authored for repair category scene_pressure_failure severity variant HOLDING.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-MEDIUM-HOLDING-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+          "label": "Structure Beat Mismatch \u2014 Critical",
+          "provenance": {
+            "notes": "Authored for repair category structure_beat_mismatch severity variant GLOBAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-CRITICAL-GLOBAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-STRUCT-HIGH-PUBLIC-V1",
+          "label": "Structure Beat Mismatch \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category structure_beat_mismatch severity variant PUBLIC.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-HIGH-PUBLIC-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-STRUCT-HIGH2-CASCADE-V1",
+          "label": "Structure Beat Mismatch \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category structure_beat_mismatch severity variant CASCADE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-HIGH2-CASCADE-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-STRUCT-LOW-LOCAL-V1",
+          "label": "Structure Beat Mismatch \u2014 Low",
+          "provenance": {
+            "notes": "Authored for repair category structure_beat_mismatch severity variant LOCAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-LOW-LOCAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-STRUCT-MEDIUM-HOLDING-V1",
+          "label": "Structure Beat Mismatch \u2014 Medium",
+          "provenance": {
+            "notes": "Authored for repair category structure_beat_mismatch severity variant HOLDING.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-MEDIUM-HOLDING-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+          "label": "Voice Collapse \u2014 Critical",
+          "provenance": {
+            "notes": "Authored for repair category voice_collapse severity variant GLOBAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-CRITICAL-GLOBAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-VOICE-HIGH-PUBLIC-V1",
+          "label": "Voice Collapse \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category voice_collapse severity variant PUBLIC.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-HIGH-PUBLIC-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-VOICE-HIGH2-CASCADE-V1",
+          "label": "Voice Collapse \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category voice_collapse severity variant CASCADE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-HIGH2-CASCADE-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-VOICE-LOW-LOCAL-V1",
+          "label": "Voice Collapse \u2014 Low",
+          "provenance": {
+            "notes": "Authored for repair category voice_collapse severity variant LOCAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-LOW-LOCAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-VOICE-MEDIUM-HOLDING-V1",
+          "label": "Voice Collapse \u2014 Medium",
+          "provenance": {
+            "notes": "Authored for repair category voice_collapse severity variant HOLDING.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-MEDIUM-HOLDING-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+          "label": "World Rule Breach \u2014 Critical",
+          "provenance": {
+            "notes": "Authored for repair category world_rule_breach severity variant GLOBAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-CRITICAL-GLOBAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-WORLD-HIGH-PUBLIC-V1",
+          "label": "World Rule Breach \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category world_rule_breach severity variant PUBLIC.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-HIGH-PUBLIC-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-WORLD-HIGH2-CASCADE-V1",
+          "label": "World Rule Breach \u2014 High",
+          "provenance": {
+            "notes": "Authored for repair category world_rule_breach severity variant CASCADE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-HIGH2-CASCADE-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-WORLD-LOW-LOCAL-V1",
+          "label": "World Rule Breach \u2014 Low",
+          "provenance": {
+            "notes": "Authored for repair category world_rule_breach severity variant LOCAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-LOW-LOCAL-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PREC-WORLD-MEDIUM-HOLDING-V1",
+          "label": "World Rule Breach \u2014 Medium",
+          "provenance": {
+            "notes": "Authored for repair category world_rule_breach severity variant HOLDING.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-MEDIUM-HOLDING-V1.json",
+          "summary": "Used directly by the bounded repair planner and by human review checklists."
+        }
+      ]
+    }
+  },
+  "schema_version": "library.runtime-option-catalog.v1"
+}

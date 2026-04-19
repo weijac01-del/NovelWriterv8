@@ -1,0 +1,90 @@
+{
+  "continuity_risks": [
+    "A local repair can create a second contradiction if downstream references are not rechecked.",
+    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+  ],
+  "defect_category": "relational_incoherence",
+  "definition": "Operational precedent for repairing relational incoherence when the defect threatens trust, power, and attachment continuity.",
+  "detection_signals": [
+    "Reviewers can point to a concrete trust, power, and attachment continuity inconsistency.",
+    "The defect changes how later beats are interpreted, not just how they sound.",
+    "Re-evaluation flags the issue repeatedly after superficial edits."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Maps evaluator findings to a concrete repair path.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Supplies repair strategy, steps, and escalation logic.",
+      "use_case": "repair"
+    },
+    {
+      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
+      "use_case": "constraint_enforcement"
+    }
+  ],
+  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [
+    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+  ],
+  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
+  "likely_cause": "character responses no longer match the established relationship state",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Use scene context to understand how the defect manifested under pressure.",
+      "record_id": "SLX-INST-BAD_NEWS_WAIT-V1",
+      "relation": "scene_context"
+    },
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "Repair conversations often need a clean re-entry pattern.",
+      "record_id": "PPP-REPAIR-REENTRY-AFTERMATH-LEDGER-V1",
+      "relation": "repair_dialogue_shape"
+    }
+  ],
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for repair category relational_incoherence severity variant GLOBAL.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+  "repair_implication": {
+    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
+    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
+    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+  },
+  "repair_steps": [
+    "Locate the smallest upstream statement that governs the relational incoherence issue.",
+    "Repair the source beat first instead of only patching the symptom line.",
+    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+  ],
+  "repair_strategy": "repair_relationship_logic",
+  "scene_specific_notes": [
+    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
+  ],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "trust, power, and attachment continuity",
+  "severity": "critical",
+  "support_strength": "high",
+  "validation_checks": [
+    "Re-run the category-specific evaluator or scorecard check.",
+    "Check the repaired beat against adjacent scenes for collateral drift.",
+    "Confirm that the fix preserved the governing Blueprint or planning intent."
+  ],
+  "voice_specific_notes": [
+    "Re-check the selected voice pack after any heavy repair rewrite."
+  ],
+  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
+  "when_surgical_fix_is_enough": "Treat the defect as chapter-threatening and plan bounded regeneration if repair cannot restore trust quickly."
+}

@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "decayed_neglected_interior",
+  "downstream_uses": [
+    "prompt_shaping",
+    "continuity_diagnostics",
+    "retrieval_selection"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Decayed Neglected Interior \u2014 urgent instruction",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for decayed / neglected interior coverage bucket 'urgent_instruction'.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-DECA-URGENT-INSTRUCTION-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "dust",
+    "water_damage",
+    "Use unsafe footing, hidden corners, and broken utilities to stage triaging the next move.",
+    "Supports directive command under shame, abandonment, and hidden history."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/decayed_neglected_interior/SLX-DECA-URGENT-INSTRUCTION-V1.json",
+  "summary": "Urgent instruction in a decayed / neglected interior scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
+  "support_strength": "high"
+}

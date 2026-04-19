@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "speculative",
+  "downstream_uses": [
+    "prompt_shaping",
+    "constraint_enforcement",
+    "repair"
+  ],
+  "family": "diction_pack",
+  "label": "Speculative \u2014 advanced systems operations",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain speculative / advanced_systems_operations",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "DP-SPECULATIVE-TECHNICAL-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "system",
+    "load",
+    "random syllable-heavy technobabble",
+    "layered"
+  ],
+  "source_record_path": "libraries/editorial_packs/diction_pack/speculative/DP-SPECULATIVE-TECHNICAL-V1.json",
+  "summary": "Keep speculative systems language coherent, bounded, and easy to track in scene.",
+  "support_strength": "high"
+}

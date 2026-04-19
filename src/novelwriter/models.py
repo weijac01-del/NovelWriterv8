@@ -1466,10 +1466,10 @@ class NovelSpec(BaseModel):
                         "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
                         "style_preset_id": "SP-SUSPENSE-CLIPPED-V1",
                         "selected_packs": {
-                            "voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
-                            "diction_pack_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
-                            "scene_lexicon_pack_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
-                            "phrase_pattern_pack_id": "PPP-SCENE-MOVE-AGG-V1",
+                            "voice_pack_id": "VP-CMD-SIEGE-CAPTAIN-V1",
+                            "diction_pack_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+                            "scene_lexicon_pack_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+                            "phrase_pattern_pack_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
                             "editorial_rule_pack_id": "ERP-SEMANTIC-GATING-V1",
                             "narrative_graph_id": "NG-INTERACTION-MOTIFS-V1",
                         },
@@ -2185,7 +2185,7 @@ class ChapterPacket(BaseModel):
                     "runtime_controls_snapshot": {
                         "genre_bundle_id": "GB-THRILLER-PSYCHOLOGICAL-V1",
                         "style_preset_id": "SP-SUSPENSE-CLIPPED-V1",
-                        "selected_packs": {"voice_pack_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1"},
+                        "selected_packs": {"voice_pack_id": "VP-CMD-SIEGE-CAPTAIN-V1"},
                         "control_notes": ["Rights-unknown packs remain abstraction-only."],
                     },
                     "trace_metadata": {

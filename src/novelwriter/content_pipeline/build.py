@@ -28,6 +28,11 @@ from .paths import (
     RAW_SOURCE_ROOT,
     REPO_ROOT,
 )
+from novelwriter.library_content import (
+    build_repo_library_content,
+    validate_promoted_library_outputs,
+    validate_repo_library_content,
+)
 
 SCHEMA_VERSION = "content.asset-envelope.v1"
 CORPUS_SCHEMA_VERSION = "content.corpus-record.v1"
@@ -927,11 +932,17 @@ def validate_content_tree(content_root: Path | None = None) -> dict[str, Any]:
             raise ContentPipelineError(
                 f"Provenance-only asset {envelope.asset_id!r} is incorrectly marked for frontend shipping."
             )
-    return {
+    summary = {
         "canonical_asset_count": len(envelopes),
         "corpus_record_count": len(corpus_records),
         "runtime_bundle_count": len(bundles),
     }
+    if root.resolve() == CONTENT_ROOT.resolve():
+        library_report = validate_repo_library_content(REPO_ROOT)
+        summary["repo_library_family_count"] = len(library_report.get("families", []))
+        promoted_summary = validate_promoted_library_outputs(REPO_ROOT)
+        summary["repo_library_promoted_family_count"] = promoted_summary["promoted_family_count"]
+    return summary
 
 
 def build_content_tree(content_root: Path | None = None) -> dict[str, Any]:
@@ -1086,6 +1097,11 @@ def build_content_tree(content_root: Path | None = None) -> dict[str, Any]:
         },
     )
 
+    if root.resolve() == CONTENT_ROOT.resolve():
+        library_report = build_repo_library_content(REPO_ROOT, governance_root=roots.governance_root)
+    else:
+        library_report = None
+
     summary = validate_content_tree(root)
     summary.update(
         {
@@ -1094,5 +1110,8 @@ def build_content_tree(content_root: Path | None = None) -> dict[str, Any]:
             "runtime_bundle_count": len(bundles),
         }
     )
+    if library_report is not None:
+        summary["repo_library_family_count"] = len(library_report.get("families", []))
+        summary["repo_library_promoted_family_count"] = len(library_report.get("families", []))
     _write_json(roots.governance_root / "build_summary.json", summary)
     return summary

@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "street",
+  "downstream_uses": [
+    "prompt_shaping",
+    "constraint_enforcement",
+    "repair"
+  ],
+  "family": "diction_pack",
+  "label": "Street \u2014 informal power brokerage",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain street / informal_power_brokerage",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "DP-STREET-INFORMAL-POWER-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "name",
+    "favor",
+    "generic \u201cstreetwise\u201d swagger",
+    "layered"
+  ],
+  "source_record_path": "libraries/editorial_packs/diction_pack/street/DP-STREET-INFORMAL-POWER-V1.json",
+  "summary": "Capture informal power brokerage and territorial language without clich\u00e9 mimicry.",
+  "support_strength": "high"
+}

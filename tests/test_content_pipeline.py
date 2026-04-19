@@ -57,10 +57,17 @@ def test_content_pipeline_builds_and_validates(built_content: dict[str, int]) ->
     assert built_content["canonical_asset_count"] >= 20
     assert built_content["corpus_record_count"] >= 100
     assert built_content["runtime_bundle_count"] == 5
+    assert built_content["repo_library_family_count"] == 5
+    assert built_content["repo_library_promoted_family_count"] == 5
 
     validation = validate_content_tree()
     assert validation["canonical_asset_count"] == built_content["canonical_asset_count"]
     assert validation["runtime_bundle_count"] == built_content["runtime_bundle_count"]
+    assert validation["repo_library_family_count"] == built_content["repo_library_family_count"]
+    assert (
+        validation["repo_library_promoted_family_count"]
+        == built_content["repo_library_promoted_family_count"]
+    )
 
 
 # ------------------------------------------------------------------

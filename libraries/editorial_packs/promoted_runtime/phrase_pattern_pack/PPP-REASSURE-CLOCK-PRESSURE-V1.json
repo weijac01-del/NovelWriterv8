@@ -1,0 +1,33 @@
+{
+  "coverage_bucket": "reassurance_under_fracture",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Reassurance Under Fracture \u2014 clock pressure",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for phrase pattern family reassurance_under_fracture variant CLOCK-PRESSURE.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-REASSURE-CLOCK-PRESSURE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "soothing language tries to contain an unstable truth",
+    "comfort language delays an unavoidable decision",
+    "swap who controls the opening turn without changing the underlying pressure logic"
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/reassurance_under_fracture/PPP-REASSURE-CLOCK-PRESSURE-V1.json",
+  "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> the pattern breaks when action overtakes speech",
+  "support_strength": "high"
+}

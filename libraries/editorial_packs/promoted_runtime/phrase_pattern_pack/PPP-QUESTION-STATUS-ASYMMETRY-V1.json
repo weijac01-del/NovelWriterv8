@@ -1,0 +1,33 @@
+{
+  "coverage_bucket": "question_trap",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Question Trap \u2014 status asymmetry",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for phrase pattern family question_trap variant STATUS-ASYMMETRY.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-QUESTION-STATUS-ASYMMETRY-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "one party corners another through narrowing questions",
+    "each answer removes a safe route",
+    "swap who controls the opening turn without changing the underlying pressure logic"
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-STATUS-ASYMMETRY-V1.json",
+  "summary": "setup -> each answer removes a safe route -> response turn -> resolution depends on whether status holds",
+  "support_strength": "high"
+}

@@ -181,7 +181,24 @@ These endpoints are backed by `load_surface_bundle(surface)` in `content_pipelin
 
 ## Web-app isolation (pre-phase-one behaviors)
 
-The app continues to use its existing direct-file loading paths for runtime controls, editorial packs, scene lexicons, narrative graphs, and repair precedents. These were not migrated in phase one.
+The governed five-trunk content tree is still phase-one scoped. Repo-side library families are **not** canonical assets under `content/20_canonical_assets`.
+
+However, the repo now includes a separate **repo-side substantive library lane** for:
+- `scene_lexicon_pack`
+- `diction_pack`
+- `voice_pack`
+- `phrase_pattern_pack`
+- `repair_precedents`
+
+Rules implemented now for that lane:
+- source records stay repo-side under `libraries/`
+- target families are authored as one-record-per-file libraries
+- machine-enforced family contracts validate the source records
+- richness/coverage validation must pass before promotion
+- only reduced runtime-safe outputs under `libraries/*/promoted_runtime/` are surfaced to runtime-control selectors
+- raw heavy source records are not used directly by the runtime-control UI
+
+`editorial_rule_pack` and `narrative_graph` remain on their existing direct-file loading paths.
 
 ## Validation
 
@@ -193,6 +210,10 @@ The content build validates:
 - visibility-policy violations
 - runtime-bundle leakage of provenance-only/source-index/corpus payloads
 - raw payload leakage in runtime surface bundle items
+- repo-side library family contracts for the five target substantive families
+- richness thresholds (count, thickness, variety, machine usability, downstream usefulness)
+- promotion gating for repo-side substantive library families
+- reduced runtime option outputs emitted from validated source libraries only
 
 ## Commands
 

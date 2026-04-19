@@ -1,0 +1,128 @@
+{
+  "authenticity_rules": [
+    "Tie every line to leverage, access, or consequence.",
+    "Differentiate broker fluency from subordinate mimicry."
+  ],
+  "collocations": [
+    "make the call",
+    "cash the favor",
+    "know the people"
+  ],
+  "confusable_terms": [
+    "connection vs loyalty",
+    "respect vs transaction"
+  ],
+  "core_terms": [
+    "name",
+    "favor",
+    "reach",
+    "people",
+    "price",
+    "heat"
+  ],
+  "definition": "A diction record for fixers, neighborhood power brokers, and public-facing hustlers who negotiate value, loyalty, and risk in a single breath.",
+  "density_guidance": "layered",
+  "dialogue_usage_pattern": [
+    "Favor quick evaluations of value and trust.",
+    "Use callbacks to favors and introductions.",
+    "Let humor shade into warning."
+  ],
+  "domain": "street",
+  "downstream_uses": [
+    {
+      "guidance": "Select domain language and translation posture for draft prompts.",
+      "use_case": "prompt_shaping"
+    },
+    {
+      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "use_case": "constraint_enforcement"
+    },
+    {
+      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "generic \u201cstreetwise\u201d swagger",
+    "constant sarcasm with no network logic"
+  ],
+  "family": "diction_pack",
+  "genre_bias": [
+    "crime",
+    "urban_drama"
+  ],
+  "historical_or_period_notes": [
+    "Contemporary informal power register."
+  ],
+  "insider_usage_pattern": [
+    "Use names, networks, and obligations as power signals.",
+    "Keep transactions relational rather than purely financial.",
+    "Let threat stay mostly implied."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "rationale": "Use a matching voice when command authority dominates diction.",
+      "record_id": "VP-COMMANDING-FIELD-LEADER-V1",
+      "relation": "tone_alignment"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use diction precedent when terminology rings false.",
+      "record_id": "PREC-DICT-HIGH-TERMS-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "narrator_usage_pattern": [
+    "Translate influence through who answers, who waits, and who owes.",
+    "Keep the scene rooted in territory and reputation.",
+    "Avoid glamorizing by default."
+  ],
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain street / informal_power_brokerage",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "reader_facing_goal": "Capture informal power brokerage and territorial language without clich\u00e9 mimicry.",
+  "record_id": "DP-STREET-INFORMAL-POWER-V1",
+  "register_scope": "low-to-mid quick dominance talk",
+  "repair_implication": {
+    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
+    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
+    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+  },
+  "schema_version": "library.diction-domain-record.v1",
+  "status_markers": [
+    "broker ease",
+    "hanger-on overtalk"
+  ],
+  "subdomain": "informal_power_brokerage",
+  "support_strength": "high",
+  "support_terms": [
+    "call",
+    "touch",
+    "move",
+    "cover",
+    "settle"
+  ],
+  "terms_to_avoid_or_limit": [
+    "copy-paste mobster banter",
+    "internet slang drift"
+  ],
+  "terms_to_translate_for_reader": [
+    "muscle",
+    "phone tree"
+  ],
+  "tone_variants": [
+    "smooth",
+    "edge-loaded"
+  ]
+}

@@ -409,6 +409,12 @@ def _runtime_control_json_options(
     )
 
 
+def _promoted_runtime_control_options(family: str) -> list[dict[str, Any]]:
+    from novelwriter.library_content import load_runtime_options_for_family
+
+    return deepcopy(load_runtime_options_for_family(family))
+
+
 @cache
 def _runtime_control_json_options_cached(
     relative_parts: tuple[str, ...],
@@ -493,12 +499,7 @@ def _archive_siege_runtime_control_definitions_cached() -> tuple[dict[str, Any],
                 "Voice packs remain live control surfaces and feed draft trace, QA"
                 " posture, and editorial context."
             ),
-            "options": _runtime_control_json_options(
-                ("libraries", "editorial_packs", "voice_pack"),
-                label_paths=("voice_label", "metadata.id"),
-                summary_paths=("goal", "metadata.provenance.notes"),
-                fallback_summary="Structured voice steering pack.",
-            ),
+            "options": _promoted_runtime_control_options("voice_pack"),
         },
         {
             "control_path": "runtime_controls.selected_packs.diction_pack_id",
@@ -507,12 +508,7 @@ def _archive_siege_runtime_control_definitions_cached() -> tuple[dict[str, Any],
                 "Diction packs steer register and clarity while remaining inspectable as"
                 " governed controls."
             ),
-            "options": _runtime_control_json_options(
-                ("libraries", "editorial_packs", "diction_pack"),
-                label_paths=("reader_facing_goal", "metadata.id"),
-                summary_paths=("reader_facing_goal", "metadata.provenance.notes"),
-                fallback_summary="Structured diction pack.",
-            ),
+            "options": _promoted_runtime_control_options("diction_pack"),
         },
         {
             "control_path": "runtime_controls.selected_packs.scene_lexicon_pack_id",
@@ -521,16 +517,7 @@ def _archive_siege_runtime_control_definitions_cached() -> tuple[dict[str, Any],
                 "Scene lexicon packs keep scene-function and sensory expectations visible"
                 " before drafting."
             ),
-            "options": _runtime_control_json_options(
-                ("libraries", "editorial_packs", "scene_lexicon_pack"),
-                label_paths=("scene_function", "metadata.id"),
-                summary_paths=(
-                    "narrative_purpose",
-                    "emotional_target",
-                    "metadata.provenance.notes",
-                ),
-                fallback_summary="Structured scene lexicon pack.",
-            ),
+            "options": _promoted_runtime_control_options("scene_lexicon_pack"),
         },
         {
             "control_path": "runtime_controls.selected_packs.phrase_pattern_pack_id",
@@ -539,12 +526,7 @@ def _archive_siege_runtime_control_definitions_cached() -> tuple[dict[str, Any],
                 "Phrase-pattern packs remain abstract structural guides and never become"
                 " hidden text donors."
             ),
-            "options": _runtime_control_json_options(
-                ("libraries", "editorial_packs", "phrase_pattern_pack"),
-                label_paths=("pattern_family", "metadata.id"),
-                summary_paths=("goal", "metadata.provenance.notes"),
-                fallback_summary="Structured phrase-pattern pack.",
-            ),
+            "options": _promoted_runtime_control_options("phrase_pattern_pack"),
         },
         {
             "control_path": "runtime_controls.selected_packs.editorial_rule_pack_id",
@@ -6330,8 +6312,8 @@ def _project_runtime_control_catalog(project_id: str) -> dict[str, Any]:
         "controls": surfaces,
         "surfaces": surfaces,
         "governance_note": (
-            f"{_project_title(project_id)} uses repo libraries and extracted packs as visible runtime controls. "
-            "Unknown-rights assets remain abstraction-only downstream."
+            f"{_project_title(project_id)} uses validated promoted pack reductions as visible runtime controls. "
+            "Unvalidated raw library records do not appear in the selector surface."
         ),
         "downstream_effects": _runtime_control_downstream_effects(),
     }
@@ -7517,7 +7499,7 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
                                 "runtime_controls.selected_packs.voice_pack_id"
                             )
                         ]
-                        or ["VP-DIALOGUE-BEHAVIOR-AGG-V1"]
+                        or ["VP-CMD-SIEGE-CAPTAIN-V1"]
                     ),
                     None,
                 ],
@@ -7532,7 +7514,7 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
                                 "runtime_controls.selected_packs.diction_pack_id"
                             )
                         ]
-                        or ["DP-GLOBAL-DICTION-SIGNALS-V1"]
+                        or ["DP-MILITARY-COMMAND-BRIEF-V1"]
                     ),
                     None,
                 ],
@@ -7547,7 +7529,7 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
                                 "runtime_controls.selected_packs.scene_lexicon_pack_id"
                             )
                         ]
-                        or ["SLX-GLOBAL-SCENE-SIGNALS-V1"]
+                        or ["SLX-INDH-URGENT-INSTRUCTION-V1"]
                     ),
                     None,
                 ],
@@ -7562,7 +7544,7 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
                                 "runtime_controls.selected_packs.phrase_pattern_pack_id"
                             )
                         ]
-                        or ["PPP-SCENE-MOVE-AGG-V1"]
+                        or ["PPP-INSTRUCT-CLOCK-PRESSURE-V1"]
                     ),
                     None,
                 ],

@@ -1,0 +1,101 @@
+{
+  "action_affordances": [
+    "Use ritual beats, entrances, and public vow points to stage stalling a necessary decision.",
+    "Let characters exploit tea, paperwork, touch, or ritual gesture as a tactical prop.",
+    "Turn procession order and sanctioned positions into a scene-level constraint or escape vector."
+  ],
+  "class_or_institutional_signal": "rank, precedence, and who can break protocol",
+  "cliche_or_taboo_signals": [
+    "Avoid generic comfort beats that never cost anyone credibility.",
+    "Avoid \u201cformal event\u201d shorthand unless the ritual order changes what can be said or done."
+  ],
+  "continuity_risks": [
+    "Track what warning signs were minimized and by whom from scene to scene.",
+    "Do not lose ritual sequence, witnesses, and symbolic objects once the location changes."
+  ],
+  "crowding_profile": "sparse",
+  "definition": "False reassurance in a ceremonial / formal scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
+  "dialogue_effect": "Reassurance repeats until a harder fact punctures it.",
+  "downstream_uses": [
+    {
+      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
+      "use_case": "prompt_shaping"
+    },
+    {
+      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
+      "use_case": "continuity_diagnostics"
+    },
+    {
+      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
+      "use_case": "retrieval_selection"
+    }
+  ],
+  "emotional_pressure_profile": {
+    "baseline": "manufactured calm",
+    "escalation_triggers": [
+      "evidence refusing to cooperate with the reassurance",
+      "protocol failure turning symbolic order into open conflict"
+    ],
+    "release_valves": [
+      "someone naming the hidden risk"
+    ]
+  },
+  "environment_type": "unstable_calm_zone",
+  "family": "scene_lexicon_pack",
+  "genre_overlays": [
+    "family_drama",
+    "psychological"
+  ],
+  "interaction_affordances": [
+    "Supports placating control under formality, audience judgment, and sacred or civic expectation.",
+    "Lets status become legible through rank, precedence, and who can break protocol.",
+    "Encourages subtext because the soothing move is also a power move."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "The interaction pattern matches the scene pressure.",
+      "record_id": "PPP-REASSURANCE-FRACTURE-HIDDEN-RESISTANCE-V1",
+      "relation": "supports_exchange_shape"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "If the scene collapses, use the matching precedent.",
+      "record_id": "PREC-SCENE-MEDIUM-SUPPRESSION-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "narrative_function": "show fracture widening beneath a soothing surface",
+  "pacing_effect": "Slow surface beats hide a delayed snap.",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for ceremonial / formal coverage bucket 'false_reassurance'.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-CERM-FALSE-REASSURANCE-V1",
+  "repair_implication": {
+    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in ceremonial / formal scenes.",
+    "failure_if_ignored": "If ignored, scenes in ceremonial / formal spaces flatten into generic blocking and lose pressure specificity.",
+    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+  },
+  "scene_family": "ceremonial_formal",
+  "schema_version": "library.scene-lexicon-record.v1",
+  "sensory_channels": [
+    "ritual_sound",
+    "dress_weight",
+    "staged_visibility"
+  ],
+  "subtype": "false_reassurance",
+  "support_strength": "high",
+  "threat_profile": "delay disguised as kindness",
+  "time_of_day_bias": "late_night",
+  "weather_bias": "fog"
+}

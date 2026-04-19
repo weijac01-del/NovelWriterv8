@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "exhausted_caretaker",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Exhausted caretaker \u2014 field medic",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for voice archetype Exhausted caretaker \u2014 field medic.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-EXH-MEDIC-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "practical reminders",
+    "fatigued corrections",
+    "body-counting exhaustion",
+    "Direct when safety is at stake, soft only when time allows."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/exhausted_caretaker/VP-EXH-MEDIC-V1.json",
+  "summary": "Stress strips patience first, leaving a raw but still responsible edge.",
+  "support_strength": "high"
+}

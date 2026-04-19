@@ -1,0 +1,33 @@
+{
+  "coverage_bucket": "refusal_with_mitigation",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Refusal With Mitigation \u2014 checkback and repeat",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for phrase pattern family refusal_with_mitigation variant CHECKBACK.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-REFUSE-CHECKBACK-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "a no must land without triggering immediate rupture",
+    "mitigation language tries to control fallout",
+    "swap who controls the opening turn without changing the underlying pressure logic"
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/refusal_with_mitigation/PPP-REFUSE-CHECKBACK-V1.json",
+  "summary": "setup -> mitigation language tries to control fallout -> response turn -> the pattern resolves when the instruction or refusal is received accurately",
+  "support_strength": "high"
+}

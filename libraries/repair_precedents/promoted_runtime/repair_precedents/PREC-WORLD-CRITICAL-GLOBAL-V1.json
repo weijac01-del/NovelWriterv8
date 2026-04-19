@@ -1,0 +1,33 @@
+{
+  "coverage_bucket": "world_rule_breach",
+  "downstream_uses": [
+    "diagnostics",
+    "repair",
+    "constraint_enforcement"
+  ],
+  "family": "repair_precedents",
+  "label": "World Rule Breach \u2014 Critical",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for repair category world_rule_breach severity variant GLOBAL.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "reconcile_world_rules",
+    "Re-run the category-specific evaluator or scorecard check.",
+    "Check the repaired beat against adjacent scenes for collateral drift."
+  ],
+  "source_record_path": "libraries/repair_precedents/world_rule_breach/PREC-WORLD-CRITICAL-GLOBAL-V1.json",
+  "summary": "Used directly by the bounded repair planner and by human review checklists.",
+  "support_strength": "high"
+}

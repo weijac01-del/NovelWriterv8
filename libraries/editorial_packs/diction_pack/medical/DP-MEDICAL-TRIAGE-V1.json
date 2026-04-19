@@ -1,0 +1,128 @@
+{
+  "authenticity_rules": [
+    "Keep the language focused on stabilization and handoff.",
+    "Differentiate clinician-to-clinician from clinician-to-family wording."
+  ],
+  "collocations": [
+    "watch the pressure",
+    "move to triage",
+    "stabilize and reassess"
+  ],
+  "confusable_terms": [
+    "stable vs improving",
+    "responsive vs oriented"
+  ],
+  "core_terms": [
+    "stable",
+    "airway",
+    "pressure",
+    "monitor",
+    "triage",
+    "response"
+  ],
+  "definition": "A diction record for triage desks, ER bays, and emergency handoffs where priorities, symptoms, and stabilizing actions must stay legible.",
+  "density_guidance": "balanced",
+  "dialogue_usage_pattern": [
+    "Let clinicians trade concise updates rather than exposition.",
+    "Use patient-facing talk that translates priority without false comfort.",
+    "Keep reassurance honest."
+  ],
+  "domain": "medical",
+  "downstream_uses": [
+    {
+      "guidance": "Select domain language and translation posture for draft prompts.",
+      "use_case": "prompt_shaping"
+    },
+    {
+      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "use_case": "constraint_enforcement"
+    },
+    {
+      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "diagnostic omniscience",
+    "casual miracle language"
+  ],
+  "family": "diction_pack",
+  "genre_bias": [
+    "medical_drama",
+    "thriller"
+  ],
+  "historical_or_period_notes": [
+    "Contemporary emergency setting."
+  ],
+  "insider_usage_pattern": [
+    "Prioritize body system, urgency, and next intervention.",
+    "Use short updates that support handoff accuracy.",
+    "Name uncertainty conservatively."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "rationale": "Use a matching voice when command authority dominates diction.",
+      "record_id": "VP-COMMANDING-FIELD-LEADER-V1",
+      "relation": "tone_alignment"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use diction precedent when terminology rings false.",
+      "record_id": "PREC-DICT-HIGH-TERMS-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "narrator_usage_pattern": [
+    "Translate terms through visible effect on the body and room tempo.",
+    "Keep the narrator attentive to procedure and emotion at once.",
+    "Use physical detail to anchor jargon."
+  ],
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain medical / emergency_triage",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "reader_facing_goal": "Sound clinically competent without hiding patient stakes behind medical shorthand.",
+  "record_id": "DP-MEDICAL-TRIAGE-V1",
+  "register_scope": "mid clinical under urgent compression",
+  "repair_implication": {
+    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
+    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
+    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+  },
+  "schema_version": "library.diction-domain-record.v1",
+  "status_markers": [
+    "attending precision",
+    "nurse floor fluency"
+  ],
+  "subdomain": "emergency_triage",
+  "support_strength": "high",
+  "support_terms": [
+    "intake",
+    "chart",
+    "history",
+    "dose",
+    "observe"
+  ],
+  "terms_to_avoid_or_limit": [
+    "miracle-doctor clich\u00e9s",
+    "soap-opera bedside speeches"
+  ],
+  "terms_to_translate_for_reader": [
+    "tachycardic",
+    "stat"
+  ],
+  "tone_variants": [
+    "efficient",
+    "bedside steady"
+  ]
+}

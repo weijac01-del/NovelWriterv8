@@ -12,8 +12,8 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 ## Last verified
 
 - Branch: PR #5 working branch
-- Verified on: 2026-04-18
-- Basis: direct repo inspection of `frontend/src`, `src/novelwriter`, `tests/test_chapter_import.py`, `frontend/src/test/api-client-route-authority.test.ts`, `frontend/src/test/chapter-draft-import.test.tsx`, `frontend/src/test/workstation-page.test.tsx`, and active docs.
+- Verified on: 2026-04-19
+- Basis: direct repo inspection of `frontend/src`, `src/novelwriter`, `src/novelwriter/library_content`, `src/novelwriter/repair/precedents.py`, `tests/test_content_pipeline.py`, `tests/test_library_content.py`, `tests/test_repair_precedent_planner.py`, `tests/test_web_app.py`, and active docs.
 
 ## What is true now
 
@@ -76,6 +76,11 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 - Repo now includes a governed five-trunk content tree under `content/` with separate governance, provenance, canonical asset, corpus, and runtime layers.
 - Canonical content is normalized as one-file-per-asset JSON envelopes, with product-asset micro-pass overlays applied by exact-path replacement and enforced conflict checks.
 - Runtime-facing content is emitted as compact surface bundles and registries under `content/40_runtime`. The web app **now consumes these bundles live** for the four phase-one surfaces detailed in `docs/content_pipeline.md#live-governed-surface-integrations`.
+- Repo-side substantive library families are now live for `scene_lexicon_pack`, `diction_pack`, `voice_pack`, `phrase_pattern_pack`, and `repair_precedents`. Each family is authored as a one-record-per-file library with machine-enforced contracts, richness validation, and promotion gating.
+- The current repo record counts are: `scene_lexicon_pack` 100, `diction_pack` 12, `voice_pack` 24, `phrase_pattern_pack` 80, `repair_precedents` 50.
+- `build_content_tree()` / `validate_content_tree()` now also exercise the repo-side substantive library lane and emit `content/00_governance/repo_library_content_report.json`.
+- Runtime control selectors no longer glob raw source records for the four target editorial-pack families. They now read validated reduced outputs from `libraries/editorial_packs/promoted_runtime/`.
+- Repair precedents no longer load from a two-entry aggregate JSON stub. `src/novelwriter/repair/precedents.py` now loads the record library under `libraries/repair_precedents/` and matches by defect category + severity.
 - Backend exposes two governed API endpoints: `GET /api/governed-content/surface-bundle/{surface}` and `GET /api/governed-content/framework-registry`.
 - Frontend `GovernedContentProvider` loads all five surface bundles on mount via `Promise.allSettled`; individual bundle failures are error-per-surface, not all-or-nothing.
 - Guided Workflow now passes governed structure model asset IDs (e.g. `save_the_cat`) to the backend rather than freetext labels.

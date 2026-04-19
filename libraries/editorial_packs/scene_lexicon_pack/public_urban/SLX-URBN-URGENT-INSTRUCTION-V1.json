@@ -1,0 +1,101 @@
+{
+  "action_affordances": [
+    "Use crossings, storefronts, public benches, and street obstacles to stage triaging the next move.",
+    "Let characters exploit maps, monitors, or tools in hand as a tactical prop.",
+    "Turn pedestrian movement and surveillance sightlines into a scene-level constraint or escape vector."
+  ],
+  "class_or_institutional_signal": "who owns the sidewalk rhythm and who is exposed",
+  "cliche_or_taboo_signals": [
+    "Avoid generic shouting if precise instruction is the actual stakes.",
+    "Do not flatten the city into generic noise without social consequences."
+  ],
+  "continuity_risks": [
+    "Track which instruction was heard, ignored, or contradicted from scene to scene.",
+    "Do not lose routes walked, observers present, and what the street remembers once the location changes."
+  ],
+  "crowding_profile": "moderate",
+  "definition": "Urgent instruction in a public urban scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
+  "dialogue_effect": "Verbs dominate; explanation collapses into checks and commands.",
+  "downstream_uses": [
+    {
+      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
+      "use_case": "prompt_shaping"
+    },
+    {
+      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
+      "use_case": "continuity_diagnostics"
+    },
+    {
+      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
+      "use_case": "retrieval_selection"
+    }
+  ],
+  "emotional_pressure_profile": {
+    "baseline": "compressed urgency",
+    "escalation_triggers": [
+      "conditions changing faster than planned",
+      "visibility making conflict impossible to hide"
+    ],
+    "release_valves": [
+      "receipt of clear acknowledgment"
+    ]
+  },
+  "environment_type": "time_limited_channel",
+  "family": "scene_lexicon_pack",
+  "genre_overlays": [
+    "action",
+    "military"
+  ],
+  "interaction_affordances": [
+    "Supports directive command under public witness, interruption, and anonymity.",
+    "Lets status become legible through who owns the sidewalk rhythm and who is exposed.",
+    "Encourages subtext because mistakes will surface immediately."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "The interaction pattern matches the scene pressure.",
+      "record_id": "PPP-INSTRUCTION-URGENCY-CHECKBACK-V1",
+      "relation": "supports_exchange_shape"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "If the scene collapses, use the matching precedent.",
+      "record_id": "PREC-STRUCT-HIGH-ORDERING-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "narrative_function": "translate pressure into procedural clarity or failure",
+  "pacing_effect": "Rapid turn-taking drives forward motion.",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for public urban coverage bucket 'urgent_instruction'.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-URBN-URGENT-INSTRUCTION-V1",
+  "repair_implication": {
+    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in public urban scenes.",
+    "failure_if_ignored": "If ignored, scenes in public urban spaces flatten into generic blocking and lose pressure specificity.",
+    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+  },
+  "scene_family": "public_urban",
+  "schema_version": "library.scene-lexicon-record.v1",
+  "sensory_channels": [
+    "traffic_noise",
+    "crowd_flow",
+    "signage_glare"
+  ],
+  "subtype": "urgent_instruction",
+  "support_strength": "high",
+  "threat_profile": "misexecution under clock pressure",
+  "time_of_day_bias": "predawn",
+  "weather_bias": "wind"
+}

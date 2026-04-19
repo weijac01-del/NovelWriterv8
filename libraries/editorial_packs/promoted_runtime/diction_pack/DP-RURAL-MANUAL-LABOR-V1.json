@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "rural",
+  "downstream_uses": [
+    "prompt_shaping",
+    "constraint_enforcement",
+    "repair"
+  ],
+  "family": "diction_pack",
+  "label": "Rural \u2014 manual labor pragmatics",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain rural / manual_labor_pragmatics",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "DP-RURAL-MANUAL-LABOR-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "load",
+    "fence",
+    "tourist-rural narration",
+    "balanced"
+  ],
+  "source_record_path": "libraries/editorial_packs/diction_pack/rural/DP-RURAL-MANUAL-LABOR-V1.json",
+  "summary": "Keep work-based rural diction precise and unsentimental rather than rustic caricature.",
+  "support_strength": "high"
+}

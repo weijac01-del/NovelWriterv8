@@ -1,0 +1,33 @@
+{
+  "coverage_bucket": "instruction_under_urgency",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Instruction Under Urgency \u2014 hidden resistance",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for phrase pattern family instruction_under_urgency variant HIDDEN-RESISTANCE.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-INSTRUCT-HIDDEN-RESISTANCE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "orders must be understood before the situation degrades",
+    "clock pressure punishes ambiguity",
+    "swap who controls the opening turn without changing the underlying pressure logic"
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-HIDDEN-RESISTANCE-V1.json",
+  "summary": "setup -> clock pressure punishes ambiguity -> response turn -> nonresolution is visible before it is spoken",
+  "support_strength": "high"
+}

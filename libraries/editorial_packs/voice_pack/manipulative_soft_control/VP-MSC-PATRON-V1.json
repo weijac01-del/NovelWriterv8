@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Manipulative soft-control \u2014 patron",
+  "cadence_profile": {
+    "interruption_style": "softly overrides",
+    "pause_style": "waiting pauses that compel a response",
+    "sentence_shape": "gentle medium lines that close around the listener",
+    "turn_length_bias": "balanced-to-long"
+  },
+  "definition": "Manipulative soft-control \u2014 patron is a reusable voice-control record for controllers who soothe, flatter, or parent while tightening the trap with recognizable rhythm, status behavior, and failure modes.",
+  "dialogue_markers": [
+    "reframed choices",
+    "false reassurance",
+    "pet-name leverage"
+  ],
+  "directness_profile": "Uses soft framing to make compliance seem self-authored.",
+  "downstream_uses": [
+    {
+      "guidance": "Constrain dialogue and interiority generation to the archetype markers.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Check for false-note signals when characters lose archetype integrity.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Use the stress-shift and status behavior fields to repair flattened voice.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "mustache-twirling menace",
+    "constant whispered menace"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "social_drama",
+    "historical"
+  ],
+  "hedging_profile": "mid",
+  "humor_profile": "Varies by context but never overrides the core status behavior.",
+  "idiolect": {
+    "directness": "low",
+    "formality": "mid",
+    "hedging_rate": "mid",
+    "metaphor_tendency": "mid",
+    "verbosity": "mid"
+  },
+  "interiority_markers": [
+    "control calculus",
+    "resentment masking",
+    "image management"
+  ],
+  "interruption_behavior": "softly overrides",
+  "intimacy_behavior": "Invades intimacy boundaries while pretending to protect them.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "open threats",
+      "self-exposure"
+    ],
+    "preferred_terms": [
+      "darling",
+      "simply",
+      "sensible",
+      "safe",
+      "understand"
+    ],
+    "taboo_phrases": [
+      "camp villain purr",
+      "copycat manipulator clich\u00e9s"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "The diction record keeps the voice grounded in a matching register.",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the voice precedent when this archetype collapses into generic dialogue.",
+      "record_id": "PREC-VOICE-HIGH-STATUS-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "mid",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for voice archetype Manipulative soft-control \u2014 patron.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-MSC-PATRON-V1",
+  "repair_implication": {
+    "downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
+    "failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior.",
+    "repair_guidance": "Rebuild cadence, markers, and stress shift before revising content-level beats."
+  },
+  "role_context": "controllers who soothe, flatter, or parent while tightening the trap",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence is used strategically and should reflect the archetype\u2019s control pattern.",
+  "status_behavior": "Naturalizes control as care, wisdom, or inevitability.",
+  "stress_shift": "Stress strips away some softness and reveals more explicit ownership language.",
+  "support_strength": "high"
+}

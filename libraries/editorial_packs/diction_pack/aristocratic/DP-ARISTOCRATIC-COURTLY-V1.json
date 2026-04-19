@@ -1,0 +1,128 @@
+{
+  "authenticity_rules": [
+    "Tie formal language to precedence and household politics.",
+    "Let servants and nobles sound distinct without caricature."
+  ],
+  "collocations": [
+    "with every regard",
+    "your house is remembered",
+    "grant the courtesy"
+  ],
+  "confusable_terms": [
+    "courtesy vs submission",
+    "honor vs vanity"
+  ],
+  "core_terms": [
+    "favor",
+    "regard",
+    "house",
+    "obligation",
+    "precedence",
+    "honor"
+  ],
+  "definition": "A diction record for courts, salons, and titled households where power travels through decorum, precedence, and indirect speech.",
+  "density_guidance": "layered",
+  "dialogue_usage_pattern": [
+    "Let insults arrive as omissions or impeccably phrased exclusions.",
+    "Use concession language to mark losses.",
+    "Keep emotional spikes visible through restraint."
+  ],
+  "domain": "aristocratic",
+  "downstream_uses": [
+    {
+      "guidance": "Select domain language and translation posture for draft prompts.",
+      "use_case": "prompt_shaping"
+    },
+    {
+      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "use_case": "constraint_enforcement"
+    },
+    {
+      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "fantasy pseudo-medieval gibberish",
+    "modern slang with no social mediation"
+  ],
+  "family": "diction_pack",
+  "genre_bias": [
+    "historical",
+    "fantasy_of_manners"
+  ],
+  "historical_or_period_notes": [
+    "Generalized courtly register, not tied to a single real court."
+  ],
+  "insider_usage_pattern": [
+    "Use courtesy formulas to mark power gradients.",
+    "Let titles and modes of address do real work.",
+    "Keep scandal language indirect but specific."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "rationale": "Use a matching voice when command authority dominates diction.",
+      "record_id": "VP-COMMANDING-FIELD-LEADER-V1",
+      "relation": "tone_alignment"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use diction precedent when terminology rings false.",
+      "record_id": "PREC-DICT-HIGH-TERMS-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "narrator_usage_pattern": [
+    "Translate etiquette through consequence and humiliation risk.",
+    "Observe objects, seating, and service order as status evidence.",
+    "Use polished restraint rather than purple prose."
+  ],
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain aristocratic / courtly_restraint",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "reader_facing_goal": "Preserve courtly restraint and status play without making dialogue inert or florid.",
+  "record_id": "DP-ARISTOCRATIC-COURTLY-V1",
+  "register_scope": "high formal courtesy with weaponized omission",
+  "repair_implication": {
+    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
+    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
+    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+  },
+  "schema_version": "library.diction-domain-record.v1",
+  "status_markers": [
+    "title invocation",
+    "servant mediation"
+  ],
+  "subdomain": "courtly_restraint",
+  "support_strength": "high",
+  "support_terms": [
+    "receive",
+    "grant",
+    "observe",
+    "escort",
+    "withdraw"
+  ],
+  "terms_to_avoid_or_limit": [
+    "period-drama parody",
+    "constant archaisms that slow the scene"
+  ],
+  "terms_to_translate_for_reader": [
+    "retinue",
+    "presentation"
+  ],
+  "tone_variants": [
+    "silken",
+    "glacial"
+  ]
+}

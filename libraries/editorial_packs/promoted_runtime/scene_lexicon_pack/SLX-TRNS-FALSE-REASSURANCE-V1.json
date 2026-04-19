@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "transport_transit",
+  "downstream_uses": [
+    "prompt_shaping",
+    "continuity_diagnostics",
+    "retrieval_selection"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Transport Transit \u2014 false reassurance",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for transport / transit coverage bucket 'false_reassurance'.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-TRNS-FALSE-REASSURANCE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "engine_vibration",
+    "public_announcements",
+    "Use boarding, transfers, exits, and seat positioning to stage stalling a necessary decision.",
+    "Supports placating control under shared space with limited privacy and ticking routes."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-FALSE-REASSURANCE-V1.json",
+  "summary": "False reassurance in a transport / transit scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
+  "support_strength": "high"
+}

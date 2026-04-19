@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "subterranean_enclosed",
+  "downstream_uses": [
+    "prompt_shaping",
+    "continuity_diagnostics",
+    "retrieval_selection"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Subterranean Enclosed \u2014 urgent instruction",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for subterranean / enclosed coverage bucket 'urgent_instruction'.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-SUBE-URGENT-INSTRUCTION-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "echo",
+    "air_pressure",
+    "Use tight turns, choke points, and improvised wayfinding to stage triaging the next move.",
+    "Supports directive command under claustrophobia, mistrust, and dependence on guidance."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/subterranean_enclosed/SLX-SUBE-URGENT-INSTRUCTION-V1.json",
+  "summary": "Urgent instruction in a subterranean / enclosed scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
+  "support_strength": "high"
+}

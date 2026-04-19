@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Commanding \u2014 siege captain",
+  "cadence_profile": {
+    "interruption_style": "cuts in to reestablish priorities",
+    "pause_style": "decision pauses before assignments",
+    "sentence_shape": "short-to-medium directives",
+    "turn_length_bias": "brief unless clarifying"
+  },
+  "definition": "Commanding \u2014 siege captain is a reusable voice-control record for high-stakes command rooms and field leadership with recognizable rhythm, status behavior, and failure modes.",
+  "dialogue_markers": [
+    "goal-first wording",
+    "checkback questions",
+    "compressed corrective phrases"
+  ],
+  "directness_profile": "States objective first and rarely softens imperatives.",
+  "downstream_uses": [
+    {
+      "guidance": "Constrain dialogue and interiority generation to the archetype markers.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Check for false-note signals when characters lose archetype integrity.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Use the stress-shift and status behavior fields to repair flattened voice.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "constant yelling",
+    "heroic speech cadences"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "historical",
+    "fantasy"
+  ],
+  "hedging_profile": "low",
+  "humor_profile": "Varies by context but never overrides the core status behavior.",
+  "idiolect": {
+    "directness": "high",
+    "formality": "mid",
+    "hedging_rate": "low",
+    "metaphor_tendency": "low",
+    "verbosity": "low"
+  },
+  "interiority_markers": [
+    "risk triage",
+    "resource counting",
+    "casualty avoidance"
+  ],
+  "interruption_behavior": "cuts in to reestablish priorities",
+  "intimacy_behavior": "Offers care through competence and allocation, not confession.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "maybe",
+      "sort of"
+    ],
+    "preferred_terms": [
+      "hold",
+      "window",
+      "confirm",
+      "move",
+      "line"
+    ],
+    "taboo_phrases": [
+      "motivational speechifying",
+      "verbatim command-movie lines"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "The diction record keeps the voice grounded in a matching register.",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the voice precedent when this archetype collapses into generic dialogue.",
+      "record_id": "PREC-VOICE-HIGH-STATUS-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for voice archetype Commanding \u2014 siege captain.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
+  "repair_implication": {
+    "downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
+    "failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior.",
+    "repair_guidance": "Rebuild cadence, markers, and stress shift before revising content-level beats."
+  },
+  "role_context": "high-stakes command rooms and field leadership",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence is used strategically and should reflect the archetype\u2019s control pattern.",
+  "status_behavior": "Treats authority as a working tool, not a discussion topic.",
+  "stress_shift": "Under stress, sentences get even shorter and checks replace explanation.",
+  "support_strength": "high"
+}

@@ -1,0 +1,128 @@
+{
+  "authenticity_rules": [
+    "Make the vocabulary serve procedure and taboo.",
+    "Differentiate scholarly exposition from actual ritual instruction."
+  ],
+  "collocations": [
+    "hold the seal",
+    "prepare the threshold",
+    "speak the true name"
+  ],
+  "confusable_terms": [
+    "summon vs invite",
+    "ward vs prison"
+  ],
+  "core_terms": [
+    "rite",
+    "seal",
+    "offering",
+    "threshold",
+    "binding",
+    "name"
+  ],
+  "definition": "A diction record for ritual teaching, forbidden manuals, and instruction scenes where sequence and symbolic precision matter.",
+  "density_guidance": "layered",
+  "dialogue_usage_pattern": [
+    "Let teachers correct imprecision sharply.",
+    "Use incantatory cadence only at true ritual beats.",
+    "Keep warnings specific about consequence."
+  ],
+  "domain": "occult",
+  "downstream_uses": [
+    {
+      "guidance": "Select domain language and translation posture for draft prompts.",
+      "use_case": "prompt_shaping"
+    },
+    {
+      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "use_case": "constraint_enforcement"
+    },
+    {
+      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "fantasy gibberish",
+    "instant-expert occult lore dumps"
+  ],
+  "family": "diction_pack",
+  "genre_bias": [
+    "dark_fantasy",
+    "gothic"
+  ],
+  "historical_or_period_notes": [
+    "Pseudo-historical ritual register authored for originality-safe use."
+  ],
+  "insider_usage_pattern": [
+    "Treat symbolic objects as procedural requirements.",
+    "Mark sequence and consequence clearly.",
+    "Use sacred language sparingly so it retains charge."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "rationale": "Use a matching voice when command authority dominates diction.",
+      "record_id": "VP-COMMANDING-FIELD-LEADER-V1",
+      "relation": "tone_alignment"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use diction precedent when terminology rings false.",
+      "record_id": "PREC-DICT-HIGH-TERMS-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "narrator_usage_pattern": [
+    "Translate ritual terms through risk, sequence, and bodily effect.",
+    "Keep the narrator attentive to taboo boundaries.",
+    "Use ceremonial rhythm without drifting into parody."
+  ],
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain occult / ritual_instruction",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "reader_facing_goal": "Keep ritual language ceremonial and exact while preserving readability and abstraction safety.",
+  "record_id": "DP-OCCULT-RITUAL-INSTRUCTION-V1",
+  "register_scope": "high formal with controlled translation",
+  "repair_implication": {
+    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
+    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
+    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+  },
+  "schema_version": "library.diction-domain-record.v1",
+  "status_markers": [
+    "initiate caution",
+    "adept authority"
+  ],
+  "subdomain": "ritual_instruction",
+  "support_strength": "high",
+  "support_terms": [
+    "invoke",
+    "prepare",
+    "mark",
+    "attune",
+    "vigil"
+  ],
+  "terms_to_avoid_or_limit": [
+    "fake-Latin filler",
+    "grimdark nonsense vocabulary"
+  ],
+  "terms_to_translate_for_reader": [
+    "apotropaic",
+    "censing"
+  ],
+  "tone_variants": [
+    "reverent",
+    "forbidden"
+  ]
+}

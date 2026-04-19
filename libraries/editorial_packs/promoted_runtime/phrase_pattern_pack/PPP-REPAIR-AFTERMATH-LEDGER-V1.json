@@ -1,0 +1,33 @@
+{
+  "coverage_bucket": "repair_and_reentry",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Repair And Reentry \u2014 aftermath ledgering",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for phrase pattern family repair_and_reentry variant AFTERMATH-LEDGER.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "after a conversational break, one or both parties try to re-enter without repeating the crash",
+    "repair language must not erase the original damage",
+    "swap who controls the opening turn without changing the underlying pressure logic"
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/repair_and_reentry/PPP-REPAIR-AFTERMATH-LEDGER-V1.json",
+  "summary": "setup -> repair language must not erase the original damage -> response turn -> repair talk either rebuilds terms or hardens blame",
+  "support_strength": "high"
+}

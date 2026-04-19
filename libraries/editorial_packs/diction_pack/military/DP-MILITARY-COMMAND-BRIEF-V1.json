@@ -1,0 +1,128 @@
+{
+  "authenticity_rules": [
+    "Tie jargon to a concrete operational choice.",
+    "Let subordinate speech differ from command speech."
+  ],
+  "collocations": [
+    "hold the line",
+    "confirm the window",
+    "shift the asset"
+  ],
+  "confusable_terms": [
+    "secure vs clear",
+    "hold vs contain"
+  ],
+  "core_terms": [
+    "objective",
+    "window",
+    "asset",
+    "fallback",
+    "contact",
+    "readiness"
+  ],
+  "definition": "A diction record for planning rooms, field briefs, and command updates where orders, readiness, and deviations must land immediately.",
+  "density_guidance": "layered",
+  "dialogue_usage_pattern": [
+    "Favor directives with checkback phrases.",
+    "Use clipped clarification questions.",
+    "Let rank show through who issues, confirms, or reframes orders."
+  ],
+  "domain": "military",
+  "downstream_uses": [
+    {
+      "guidance": "Select domain language and translation posture for draft prompts.",
+      "use_case": "prompt_shaping"
+    },
+    {
+      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "use_case": "constraint_enforcement"
+    },
+    {
+      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "movie-trailer bombast",
+    "undefined NATO-style acronym chains"
+  ],
+  "family": "diction_pack",
+  "genre_bias": [
+    "war",
+    "thriller"
+  ],
+  "historical_or_period_notes": [
+    "Modern military-style command language."
+  ],
+  "insider_usage_pattern": [
+    "Use time, route, and objective as the sentence spine.",
+    "Name uncertainty as a constraint, not a mood.",
+    "Mark confirmation language clearly."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "rationale": "Use a matching voice when command authority dominates diction.",
+      "record_id": "VP-COMMANDING-FIELD-LEADER-V1",
+      "relation": "tone_alignment"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use diction precedent when terminology rings false.",
+      "record_id": "PREC-DICT-HIGH-TERMS-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "narrator_usage_pattern": [
+    "Translate command shorthand into stakes and immediate action.",
+    "Use concrete route and timing cues.",
+    "Keep the narrator from sounding like a mission deck."
+  ],
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain military / command_brief_language",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "reader_facing_goal": "Keep command briefings exact and legible while preserving operational hierarchy.",
+  "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+  "register_scope": "mid procedural with high directive clarity",
+  "repair_implication": {
+    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
+    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
+    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+  },
+  "schema_version": "library.diction-domain-record.v1",
+  "status_markers": [
+    "command authority",
+    "crew-room shorthand"
+  ],
+  "subdomain": "command_brief_language",
+  "support_strength": "high",
+  "support_terms": [
+    "hold",
+    "advance",
+    "confirm",
+    "vector",
+    "support"
+  ],
+  "terms_to_avoid_or_limit": [
+    "video-game jargon",
+    "gratuitous acronym piles"
+  ],
+  "terms_to_translate_for_reader": [
+    "LZ",
+    "ROE"
+  ],
+  "tone_variants": [
+    "calm command",
+    "compressed urgency"
+  ]
+}

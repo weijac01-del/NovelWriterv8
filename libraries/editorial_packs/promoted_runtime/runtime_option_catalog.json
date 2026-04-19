@@ -1,0 +1,2625 @@
+{
+  "families": {
+    "diction_pack": {
+      "default_record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "family": "diction_pack",
+      "promoted": true,
+      "records": [
+        {
+          "gating_status": "validated-promoted",
+          "id": "DP-MILITARY-COMMAND-BRIEF-V1",
+          "label": "Military \u2014 command brief language",
+          "provenance": {
+            "notes": "Authored for diction domain military / command_brief_language",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-MILITARY-COMMAND-BRIEF-V1.json",
+          "summary": "Keep command briefings exact and legible while preserving operational hierarchy."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "DP-ACADEMIC-THEORETICAL-V1",
+          "label": "Academic \u2014 intellectual debate",
+          "provenance": {
+            "notes": "Authored for diction domain academic / intellectual_debate",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-ACADEMIC-THEORETICAL-V1.json",
+          "summary": "Keep intellectual speech sharp and credible without turning scenes into abstract seminars."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "DP-ARISTOCRATIC-COURTLY-V1",
+          "label": "Aristocratic \u2014 courtly restraint",
+          "provenance": {
+            "notes": "Authored for diction domain aristocratic / courtly_restraint",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-ARISTOCRATIC-COURTLY-V1.json",
+          "summary": "Preserve courtly restraint and status play without making dialogue inert or florid."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "DP-BUREAUCRATIC-CASEWORK-V1",
+          "label": "Bureaucratic \u2014 casework processing",
+          "provenance": {
+            "notes": "Authored for diction domain bureaucratic / casework_processing",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-BUREAUCRATIC-CASEWORK-V1.json",
+          "summary": "Capture institutional delay language and document logic without flattening the human stakes."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "DP-CRIMINAL-STREET-DEAL-V1",
+          "label": "Criminal \u2014 street level dealmaking",
+          "provenance": {
+            "notes": "Authored for diction domain criminal / street_level_dealmaking",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-CRIMINAL-STREET-DEAL-V1.json",
+          "summary": "Keep informal power language dangerous and specific without caricature."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "DP-LEGAL-TRIAL-PREP-V1",
+          "label": "Legal \u2014 trial prep corridor talk",
+          "provenance": {
+            "notes": "Authored for diction domain legal / trial_prep_corridor_talk",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-LEGAL-TRIAL-PREP-V1.json",
+          "summary": "Preserve tactical legal language without turning strategy talk into opaque jargon."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "DP-MEDICAL-TRIAGE-V1",
+          "label": "Medical \u2014 emergency triage",
+          "provenance": {
+            "notes": "Authored for diction domain medical / emergency_triage",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-MEDICAL-TRIAGE-V1.json",
+          "summary": "Sound clinically competent without hiding patient stakes behind medical shorthand."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "DP-OCCULT-RITUAL-INSTRUCTION-V1",
+          "label": "Occult \u2014 ritual instruction",
+          "provenance": {
+            "notes": "Authored for diction domain occult / ritual_instruction",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-OCCULT-RITUAL-INSTRUCTION-V1.json",
+          "summary": "Keep ritual language ceremonial and exact while preserving readability and abstraction safety."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "DP-RELIGIOUS-DEVOTIONAL-V1",
+          "label": "Religious \u2014 devotional and pastoral",
+          "provenance": {
+            "notes": "Authored for diction domain religious / devotional_and_pastoral",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-RELIGIOUS-DEVOTIONAL-V1.json",
+          "summary": "Keep devotional speech sincere, situated, and varied rather than generic solemnity."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "DP-RURAL-MANUAL-LABOR-V1",
+          "label": "Rural \u2014 manual labor pragmatics",
+          "provenance": {
+            "notes": "Authored for diction domain rural / manual_labor_pragmatics",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-RURAL-MANUAL-LABOR-V1.json",
+          "summary": "Keep work-based rural diction precise and unsentimental rather than rustic caricature."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "DP-SPECULATIVE-TECHNICAL-V1",
+          "label": "Speculative \u2014 advanced systems operations",
+          "provenance": {
+            "notes": "Authored for diction domain speculative / advanced_systems_operations",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-SPECULATIVE-TECHNICAL-V1.json",
+          "summary": "Keep speculative systems language coherent, bounded, and easy to track in scene."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "DP-STREET-INFORMAL-POWER-V1",
+          "label": "Street \u2014 informal power brokerage",
+          "provenance": {
+            "notes": "Authored for diction domain street / informal_power_brokerage",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/diction_pack/DP-STREET-INFORMAL-POWER-V1.json",
+          "summary": "Capture informal power brokerage and territorial language without clich\u00e9 mimicry."
+        }
+      ]
+    },
+    "phrase_pattern_pack": {
+      "default_record_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
+      "family": "phrase_pattern_pack",
+      "promoted": true,
+      "records": [
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
+          "label": "Instruction Under Urgency \u2014 clock pressure",
+          "provenance": {
+            "notes": "Authored for phrase pattern family instruction_under_urgency variant CLOCK-PRESSURE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-CLOCK-PRESSURE-V1.json",
+          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> the pattern breaks when action overtakes speech"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-ALIGN-AFTERMATH-LEDGER-V1",
+          "label": "False Alignment Before Rupture \u2014 aftermath ledgering",
+          "provenance": {
+            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant AFTERMATH-LEDGER.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-AFTERMATH-LEDGER-V1.json",
+          "summary": "setup -> surface harmony is weaponized -> response turn -> repair talk either rebuilds terms or hardens blame"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-ALIGN-CHECKBACK-V1",
+          "label": "False Alignment Before Rupture \u2014 checkback and repeat",
+          "provenance": {
+            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant CHECKBACK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-CHECKBACK-V1.json",
+          "summary": "setup -> surface harmony is weaponized -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-ALIGN-CLOCK-PRESSURE-V1",
+          "label": "False Alignment Before Rupture \u2014 clock pressure",
+          "provenance": {
+            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant CLOCK-PRESSURE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-CLOCK-PRESSURE-V1.json",
+          "summary": "setup -> surface harmony is weaponized -> response turn -> the pattern breaks when action overtakes speech"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-ALIGN-HIDDEN-RESISTANCE-V1",
+          "label": "False Alignment Before Rupture \u2014 hidden resistance",
+          "provenance": {
+            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant HIDDEN-RESISTANCE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-HIDDEN-RESISTANCE-V1.json",
+          "summary": "setup -> surface harmony is weaponized -> response turn -> nonresolution is visible before it is spoken"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-ALIGN-MISREAD-SIGNAL-V1",
+          "label": "False Alignment Before Rupture \u2014 misread signal",
+          "provenance": {
+            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant MISREAD-SIGNAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-MISREAD-SIGNAL-V1.json",
+          "summary": "setup -> surface harmony is weaponized -> response turn -> rupture arrives from interpretation rather than volume"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-ALIGN-PRIVATE-LOCK-V1",
+          "label": "False Alignment Before Rupture \u2014 private lock-in",
+          "provenance": {
+            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant PRIVATE-LOCK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-PRIVATE-LOCK-V1.json",
+          "summary": "setup -> surface harmony is weaponized -> response turn -> one party leaves with forced leverage"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-ALIGN-PUBLIC-REVEAL-V1",
+          "label": "False Alignment Before Rupture \u2014 public witness present",
+          "provenance": {
+            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant PUBLIC-REVEAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-PUBLIC-REVEAL-V1.json",
+          "summary": "setup -> surface harmony is weaponized -> response turn -> agreement must survive public face"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-ALIGN-STATUS-ASYMMETRY-V1",
+          "label": "False Alignment Before Rupture \u2014 status asymmetry",
+          "provenance": {
+            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant STATUS-ASYMMETRY.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-STATUS-ASYMMETRY-V1.json",
+          "summary": "setup -> surface harmony is weaponized -> response turn -> resolution depends on whether status holds"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
+          "label": "Confession Derailment \u2014 aftermath ledgering",
+          "provenance": {
+            "notes": "Authored for phrase pattern family confession_derailment variant AFTERMATH-LEDGER.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-AFTERMATH-LEDGER-V1.json",
+          "summary": "setup -> the window for honesty is unstable -> response turn -> repair talk either rebuilds terms or hardens blame"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-CONFESS-CHECKBACK-V1",
+          "label": "Confession Derailment \u2014 checkback and repeat",
+          "provenance": {
+            "notes": "Authored for phrase pattern family confession_derailment variant CHECKBACK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-CHECKBACK-V1.json",
+          "summary": "setup -> the window for honesty is unstable -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-CONFESS-CLOCK-PRESSURE-V1",
+          "label": "Confession Derailment \u2014 clock pressure",
+          "provenance": {
+            "notes": "Authored for phrase pattern family confession_derailment variant CLOCK-PRESSURE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-CLOCK-PRESSURE-V1.json",
+          "summary": "setup -> the window for honesty is unstable -> response turn -> the pattern breaks when action overtakes speech"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-CONFESS-HIDDEN-RESISTANCE-V1",
+          "label": "Confession Derailment \u2014 hidden resistance",
+          "provenance": {
+            "notes": "Authored for phrase pattern family confession_derailment variant HIDDEN-RESISTANCE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-HIDDEN-RESISTANCE-V1.json",
+          "summary": "setup -> the window for honesty is unstable -> response turn -> nonresolution is visible before it is spoken"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-CONFESS-MISREAD-SIGNAL-V1",
+          "label": "Confession Derailment \u2014 misread signal",
+          "provenance": {
+            "notes": "Authored for phrase pattern family confession_derailment variant MISREAD-SIGNAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-MISREAD-SIGNAL-V1.json",
+          "summary": "setup -> the window for honesty is unstable -> response turn -> rupture arrives from interpretation rather than volume"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-CONFESS-PRIVATE-LOCK-V1",
+          "label": "Confession Derailment \u2014 private lock-in",
+          "provenance": {
+            "notes": "Authored for phrase pattern family confession_derailment variant PRIVATE-LOCK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-PRIVATE-LOCK-V1.json",
+          "summary": "setup -> the window for honesty is unstable -> response turn -> one party leaves with forced leverage"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-CONFESS-PUBLIC-REVEAL-V1",
+          "label": "Confession Derailment \u2014 public witness present",
+          "provenance": {
+            "notes": "Authored for phrase pattern family confession_derailment variant PUBLIC-REVEAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-PUBLIC-REVEAL-V1.json",
+          "summary": "setup -> the window for honesty is unstable -> response turn -> agreement must survive public face"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
+          "label": "Confession Derailment \u2014 status asymmetry",
+          "provenance": {
+            "notes": "Authored for phrase pattern family confession_derailment variant STATUS-ASYMMETRY.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-STATUS-ASYMMETRY-V1.json",
+          "summary": "setup -> the window for honesty is unstable -> response turn -> resolution depends on whether status holds"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-DISCLOSE-AFTERMATH-LEDGER-V1",
+          "label": "Disclosure Resistance \u2014 aftermath ledgering",
+          "provenance": {
+            "notes": "Authored for phrase pattern family disclosure_resistance variant AFTERMATH-LEDGER.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-AFTERMATH-LEDGER-V1.json",
+          "summary": "setup -> trust and leverage grind against concealment -> response turn -> repair talk either rebuilds terms or hardens blame"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-DISCLOSE-CHECKBACK-V1",
+          "label": "Disclosure Resistance \u2014 checkback and repeat",
+          "provenance": {
+            "notes": "Authored for phrase pattern family disclosure_resistance variant CHECKBACK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-CHECKBACK-V1.json",
+          "summary": "setup -> trust and leverage grind against concealment -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-DISCLOSE-CLOCK-PRESSURE-V1",
+          "label": "Disclosure Resistance \u2014 clock pressure",
+          "provenance": {
+            "notes": "Authored for phrase pattern family disclosure_resistance variant CLOCK-PRESSURE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-CLOCK-PRESSURE-V1.json",
+          "summary": "setup -> trust and leverage grind against concealment -> response turn -> the pattern breaks when action overtakes speech"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-DISCLOSE-HIDDEN-RESISTANCE-V1",
+          "label": "Disclosure Resistance \u2014 hidden resistance",
+          "provenance": {
+            "notes": "Authored for phrase pattern family disclosure_resistance variant HIDDEN-RESISTANCE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-HIDDEN-RESISTANCE-V1.json",
+          "summary": "setup -> trust and leverage grind against concealment -> response turn -> nonresolution is visible before it is spoken"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-DISCLOSE-MISREAD-SIGNAL-V1",
+          "label": "Disclosure Resistance \u2014 misread signal",
+          "provenance": {
+            "notes": "Authored for phrase pattern family disclosure_resistance variant MISREAD-SIGNAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-MISREAD-SIGNAL-V1.json",
+          "summary": "setup -> trust and leverage grind against concealment -> response turn -> rupture arrives from interpretation rather than volume"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-DISCLOSE-PRIVATE-LOCK-V1",
+          "label": "Disclosure Resistance \u2014 private lock-in",
+          "provenance": {
+            "notes": "Authored for phrase pattern family disclosure_resistance variant PRIVATE-LOCK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-PRIVATE-LOCK-V1.json",
+          "summary": "setup -> trust and leverage grind against concealment -> response turn -> one party leaves with forced leverage"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-DISCLOSE-PUBLIC-REVEAL-V1",
+          "label": "Disclosure Resistance \u2014 public witness present",
+          "provenance": {
+            "notes": "Authored for phrase pattern family disclosure_resistance variant PUBLIC-REVEAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-PUBLIC-REVEAL-V1.json",
+          "summary": "setup -> trust and leverage grind against concealment -> response turn -> agreement must survive public face"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-DISCLOSE-STATUS-ASYMMETRY-V1",
+          "label": "Disclosure Resistance \u2014 status asymmetry",
+          "provenance": {
+            "notes": "Authored for phrase pattern family disclosure_resistance variant STATUS-ASYMMETRY.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-STATUS-ASYMMETRY-V1.json",
+          "summary": "setup -> trust and leverage grind against concealment -> response turn -> resolution depends on whether status holds"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
+          "label": "Hostile Compliance \u2014 aftermath ledgering",
+          "provenance": {
+            "notes": "Authored for phrase pattern family hostile_compliance variant AFTERMATH-LEDGER.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-AFTERMATH-LEDGER-V1.json",
+          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> repair talk either rebuilds terms or hardens blame"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-HOSTILE-CHECKBACK-V1",
+          "label": "Hostile Compliance \u2014 checkback and repeat",
+          "provenance": {
+            "notes": "Authored for phrase pattern family hostile_compliance variant CHECKBACK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-CHECKBACK-V1.json",
+          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-HOSTILE-CLOCK-PRESSURE-V1",
+          "label": "Hostile Compliance \u2014 clock pressure",
+          "provenance": {
+            "notes": "Authored for phrase pattern family hostile_compliance variant CLOCK-PRESSURE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-CLOCK-PRESSURE-V1.json",
+          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> the pattern breaks when action overtakes speech"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
+          "label": "Hostile Compliance \u2014 hidden resistance",
+          "provenance": {
+            "notes": "Authored for phrase pattern family hostile_compliance variant HIDDEN-RESISTANCE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-HIDDEN-RESISTANCE-V1.json",
+          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> nonresolution is visible before it is spoken"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-HOSTILE-MISREAD-SIGNAL-V1",
+          "label": "Hostile Compliance \u2014 misread signal",
+          "provenance": {
+            "notes": "Authored for phrase pattern family hostile_compliance variant MISREAD-SIGNAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-MISREAD-SIGNAL-V1.json",
+          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> rupture arrives from interpretation rather than volume"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-HOSTILE-PRIVATE-LOCK-V1",
+          "label": "Hostile Compliance \u2014 private lock-in",
+          "provenance": {
+            "notes": "Authored for phrase pattern family hostile_compliance variant PRIVATE-LOCK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-PRIVATE-LOCK-V1.json",
+          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> one party leaves with forced leverage"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-HOSTILE-PUBLIC-REVEAL-V1",
+          "label": "Hostile Compliance \u2014 public witness present",
+          "provenance": {
+            "notes": "Authored for phrase pattern family hostile_compliance variant PUBLIC-REVEAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-PUBLIC-REVEAL-V1.json",
+          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> agreement must survive public face"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-HOSTILE-STATUS-ASYMMETRY-V1",
+          "label": "Hostile Compliance \u2014 status asymmetry",
+          "provenance": {
+            "notes": "Authored for phrase pattern family hostile_compliance variant STATUS-ASYMMETRY.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-STATUS-ASYMMETRY-V1.json",
+          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> resolution depends on whether status holds"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INSTRUCT-AFTERMATH-LEDGER-V1",
+          "label": "Instruction Under Urgency \u2014 aftermath ledgering",
+          "provenance": {
+            "notes": "Authored for phrase pattern family instruction_under_urgency variant AFTERMATH-LEDGER.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-AFTERMATH-LEDGER-V1.json",
+          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> repair talk either rebuilds terms or hardens blame"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INSTRUCT-CHECKBACK-V1",
+          "label": "Instruction Under Urgency \u2014 checkback and repeat",
+          "provenance": {
+            "notes": "Authored for phrase pattern family instruction_under_urgency variant CHECKBACK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-CHECKBACK-V1.json",
+          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INSTRUCT-HIDDEN-RESISTANCE-V1",
+          "label": "Instruction Under Urgency \u2014 hidden resistance",
+          "provenance": {
+            "notes": "Authored for phrase pattern family instruction_under_urgency variant HIDDEN-RESISTANCE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-HIDDEN-RESISTANCE-V1.json",
+          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> nonresolution is visible before it is spoken"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INSTRUCT-MISREAD-SIGNAL-V1",
+          "label": "Instruction Under Urgency \u2014 misread signal",
+          "provenance": {
+            "notes": "Authored for phrase pattern family instruction_under_urgency variant MISREAD-SIGNAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-MISREAD-SIGNAL-V1.json",
+          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> rupture arrives from interpretation rather than volume"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INSTRUCT-PRIVATE-LOCK-V1",
+          "label": "Instruction Under Urgency \u2014 private lock-in",
+          "provenance": {
+            "notes": "Authored for phrase pattern family instruction_under_urgency variant PRIVATE-LOCK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-PRIVATE-LOCK-V1.json",
+          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> one party leaves with forced leverage"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INSTRUCT-PUBLIC-REVEAL-V1",
+          "label": "Instruction Under Urgency \u2014 public witness present",
+          "provenance": {
+            "notes": "Authored for phrase pattern family instruction_under_urgency variant PUBLIC-REVEAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-PUBLIC-REVEAL-V1.json",
+          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> agreement must survive public face"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INSTRUCT-STATUS-ASYMMETRY-V1",
+          "label": "Instruction Under Urgency \u2014 status asymmetry",
+          "provenance": {
+            "notes": "Authored for phrase pattern family instruction_under_urgency variant STATUS-ASYMMETRY.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-STATUS-ASYMMETRY-V1.json",
+          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> resolution depends on whether status holds"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INTERRUPT-AFTERMATH-LEDGER-V1",
+          "label": "Interruption Seizure \u2014 aftermath ledgering",
+          "provenance": {
+            "notes": "Authored for phrase pattern family interruption_seizure variant AFTERMATH-LEDGER.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-AFTERMATH-LEDGER-V1.json",
+          "summary": "setup -> turn control becomes the actual conflict -> response turn -> repair talk either rebuilds terms or hardens blame"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INTERRUPT-CHECKBACK-V1",
+          "label": "Interruption Seizure \u2014 checkback and repeat",
+          "provenance": {
+            "notes": "Authored for phrase pattern family interruption_seizure variant CHECKBACK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-CHECKBACK-V1.json",
+          "summary": "setup -> turn control becomes the actual conflict -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INTERRUPT-CLOCK-PRESSURE-V1",
+          "label": "Interruption Seizure \u2014 clock pressure",
+          "provenance": {
+            "notes": "Authored for phrase pattern family interruption_seizure variant CLOCK-PRESSURE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-CLOCK-PRESSURE-V1.json",
+          "summary": "setup -> turn control becomes the actual conflict -> response turn -> the pattern breaks when action overtakes speech"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INTERRUPT-HIDDEN-RESISTANCE-V1",
+          "label": "Interruption Seizure \u2014 hidden resistance",
+          "provenance": {
+            "notes": "Authored for phrase pattern family interruption_seizure variant HIDDEN-RESISTANCE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-HIDDEN-RESISTANCE-V1.json",
+          "summary": "setup -> turn control becomes the actual conflict -> response turn -> nonresolution is visible before it is spoken"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INTERRUPT-MISREAD-SIGNAL-V1",
+          "label": "Interruption Seizure \u2014 misread signal",
+          "provenance": {
+            "notes": "Authored for phrase pattern family interruption_seizure variant MISREAD-SIGNAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-MISREAD-SIGNAL-V1.json",
+          "summary": "setup -> turn control becomes the actual conflict -> response turn -> rupture arrives from interpretation rather than volume"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INTERRUPT-PRIVATE-LOCK-V1",
+          "label": "Interruption Seizure \u2014 private lock-in",
+          "provenance": {
+            "notes": "Authored for phrase pattern family interruption_seizure variant PRIVATE-LOCK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-PRIVATE-LOCK-V1.json",
+          "summary": "setup -> turn control becomes the actual conflict -> response turn -> one party leaves with forced leverage"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INTERRUPT-PUBLIC-REVEAL-V1",
+          "label": "Interruption Seizure \u2014 public witness present",
+          "provenance": {
+            "notes": "Authored for phrase pattern family interruption_seizure variant PUBLIC-REVEAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-PUBLIC-REVEAL-V1.json",
+          "summary": "setup -> turn control becomes the actual conflict -> response turn -> agreement must survive public face"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-INTERRUPT-STATUS-ASYMMETRY-V1",
+          "label": "Interruption Seizure \u2014 status asymmetry",
+          "provenance": {
+            "notes": "Authored for phrase pattern family interruption_seizure variant STATUS-ASYMMETRY.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-STATUS-ASYMMETRY-V1.json",
+          "summary": "setup -> turn control becomes the actual conflict -> response turn -> resolution depends on whether status holds"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-QUESTION-AFTERMATH-LEDGER-V1",
+          "label": "Question Trap \u2014 aftermath ledgering",
+          "provenance": {
+            "notes": "Authored for phrase pattern family question_trap variant AFTERMATH-LEDGER.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-AFTERMATH-LEDGER-V1.json",
+          "summary": "setup -> each answer removes a safe route -> response turn -> repair talk either rebuilds terms or hardens blame"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-QUESTION-CHECKBACK-V1",
+          "label": "Question Trap \u2014 checkback and repeat",
+          "provenance": {
+            "notes": "Authored for phrase pattern family question_trap variant CHECKBACK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-CHECKBACK-V1.json",
+          "summary": "setup -> each answer removes a safe route -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-QUESTION-CLOCK-PRESSURE-V1",
+          "label": "Question Trap \u2014 clock pressure",
+          "provenance": {
+            "notes": "Authored for phrase pattern family question_trap variant CLOCK-PRESSURE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-CLOCK-PRESSURE-V1.json",
+          "summary": "setup -> each answer removes a safe route -> response turn -> the pattern breaks when action overtakes speech"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-QUESTION-HIDDEN-RESISTANCE-V1",
+          "label": "Question Trap \u2014 hidden resistance",
+          "provenance": {
+            "notes": "Authored for phrase pattern family question_trap variant HIDDEN-RESISTANCE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-HIDDEN-RESISTANCE-V1.json",
+          "summary": "setup -> each answer removes a safe route -> response turn -> nonresolution is visible before it is spoken"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-QUESTION-MISREAD-SIGNAL-V1",
+          "label": "Question Trap \u2014 misread signal",
+          "provenance": {
+            "notes": "Authored for phrase pattern family question_trap variant MISREAD-SIGNAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-MISREAD-SIGNAL-V1.json",
+          "summary": "setup -> each answer removes a safe route -> response turn -> rupture arrives from interpretation rather than volume"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-QUESTION-PRIVATE-LOCK-V1",
+          "label": "Question Trap \u2014 private lock-in",
+          "provenance": {
+            "notes": "Authored for phrase pattern family question_trap variant PRIVATE-LOCK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-PRIVATE-LOCK-V1.json",
+          "summary": "setup -> each answer removes a safe route -> response turn -> one party leaves with forced leverage"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
+          "label": "Question Trap \u2014 public witness present",
+          "provenance": {
+            "notes": "Authored for phrase pattern family question_trap variant PUBLIC-REVEAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-PUBLIC-REVEAL-V1.json",
+          "summary": "setup -> each answer removes a safe route -> response turn -> agreement must survive public face"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-QUESTION-STATUS-ASYMMETRY-V1",
+          "label": "Question Trap \u2014 status asymmetry",
+          "provenance": {
+            "notes": "Authored for phrase pattern family question_trap variant STATUS-ASYMMETRY.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-STATUS-ASYMMETRY-V1.json",
+          "summary": "setup -> each answer removes a safe route -> response turn -> resolution depends on whether status holds"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REASSURE-AFTERMATH-LEDGER-V1",
+          "label": "Reassurance Under Fracture \u2014 aftermath ledgering",
+          "provenance": {
+            "notes": "Authored for phrase pattern family reassurance_under_fracture variant AFTERMATH-LEDGER.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-AFTERMATH-LEDGER-V1.json",
+          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> repair talk either rebuilds terms or hardens blame"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REASSURE-CHECKBACK-V1",
+          "label": "Reassurance Under Fracture \u2014 checkback and repeat",
+          "provenance": {
+            "notes": "Authored for phrase pattern family reassurance_under_fracture variant CHECKBACK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-CHECKBACK-V1.json",
+          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REASSURE-CLOCK-PRESSURE-V1",
+          "label": "Reassurance Under Fracture \u2014 clock pressure",
+          "provenance": {
+            "notes": "Authored for phrase pattern family reassurance_under_fracture variant CLOCK-PRESSURE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-CLOCK-PRESSURE-V1.json",
+          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> the pattern breaks when action overtakes speech"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REASSURE-HIDDEN-RESISTANCE-V1",
+          "label": "Reassurance Under Fracture \u2014 hidden resistance",
+          "provenance": {
+            "notes": "Authored for phrase pattern family reassurance_under_fracture variant HIDDEN-RESISTANCE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-HIDDEN-RESISTANCE-V1.json",
+          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> nonresolution is visible before it is spoken"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REASSURE-MISREAD-SIGNAL-V1",
+          "label": "Reassurance Under Fracture \u2014 misread signal",
+          "provenance": {
+            "notes": "Authored for phrase pattern family reassurance_under_fracture variant MISREAD-SIGNAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-MISREAD-SIGNAL-V1.json",
+          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> rupture arrives from interpretation rather than volume"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REASSURE-PRIVATE-LOCK-V1",
+          "label": "Reassurance Under Fracture \u2014 private lock-in",
+          "provenance": {
+            "notes": "Authored for phrase pattern family reassurance_under_fracture variant PRIVATE-LOCK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-PRIVATE-LOCK-V1.json",
+          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> one party leaves with forced leverage"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REASSURE-PUBLIC-REVEAL-V1",
+          "label": "Reassurance Under Fracture \u2014 public witness present",
+          "provenance": {
+            "notes": "Authored for phrase pattern family reassurance_under_fracture variant PUBLIC-REVEAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-PUBLIC-REVEAL-V1.json",
+          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> agreement must survive public face"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REASSURE-STATUS-ASYMMETRY-V1",
+          "label": "Reassurance Under Fracture \u2014 status asymmetry",
+          "provenance": {
+            "notes": "Authored for phrase pattern family reassurance_under_fracture variant STATUS-ASYMMETRY.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-STATUS-ASYMMETRY-V1.json",
+          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> resolution depends on whether status holds"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REFUSE-AFTERMATH-LEDGER-V1",
+          "label": "Refusal With Mitigation \u2014 aftermath ledgering",
+          "provenance": {
+            "notes": "Authored for phrase pattern family refusal_with_mitigation variant AFTERMATH-LEDGER.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-AFTERMATH-LEDGER-V1.json",
+          "summary": "setup -> mitigation language tries to control fallout -> response turn -> repair talk either rebuilds terms or hardens blame"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REFUSE-CHECKBACK-V1",
+          "label": "Refusal With Mitigation \u2014 checkback and repeat",
+          "provenance": {
+            "notes": "Authored for phrase pattern family refusal_with_mitigation variant CHECKBACK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-CHECKBACK-V1.json",
+          "summary": "setup -> mitigation language tries to control fallout -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REFUSE-CLOCK-PRESSURE-V1",
+          "label": "Refusal With Mitigation \u2014 clock pressure",
+          "provenance": {
+            "notes": "Authored for phrase pattern family refusal_with_mitigation variant CLOCK-PRESSURE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-CLOCK-PRESSURE-V1.json",
+          "summary": "setup -> mitigation language tries to control fallout -> response turn -> the pattern breaks when action overtakes speech"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REFUSE-HIDDEN-RESISTANCE-V1",
+          "label": "Refusal With Mitigation \u2014 hidden resistance",
+          "provenance": {
+            "notes": "Authored for phrase pattern family refusal_with_mitigation variant HIDDEN-RESISTANCE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-HIDDEN-RESISTANCE-V1.json",
+          "summary": "setup -> mitigation language tries to control fallout -> response turn -> nonresolution is visible before it is spoken"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REFUSE-MISREAD-SIGNAL-V1",
+          "label": "Refusal With Mitigation \u2014 misread signal",
+          "provenance": {
+            "notes": "Authored for phrase pattern family refusal_with_mitigation variant MISREAD-SIGNAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-MISREAD-SIGNAL-V1.json",
+          "summary": "setup -> mitigation language tries to control fallout -> response turn -> rupture arrives from interpretation rather than volume"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REFUSE-PRIVATE-LOCK-V1",
+          "label": "Refusal With Mitigation \u2014 private lock-in",
+          "provenance": {
+            "notes": "Authored for phrase pattern family refusal_with_mitigation variant PRIVATE-LOCK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-PRIVATE-LOCK-V1.json",
+          "summary": "setup -> mitigation language tries to control fallout -> response turn -> one party leaves with forced leverage"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REFUSE-PUBLIC-REVEAL-V1",
+          "label": "Refusal With Mitigation \u2014 public witness present",
+          "provenance": {
+            "notes": "Authored for phrase pattern family refusal_with_mitigation variant PUBLIC-REVEAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-PUBLIC-REVEAL-V1.json",
+          "summary": "setup -> mitigation language tries to control fallout -> response turn -> agreement must survive public face"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REFUSE-STATUS-ASYMMETRY-V1",
+          "label": "Refusal With Mitigation \u2014 status asymmetry",
+          "provenance": {
+            "notes": "Authored for phrase pattern family refusal_with_mitigation variant STATUS-ASYMMETRY.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-STATUS-ASYMMETRY-V1.json",
+          "summary": "setup -> mitigation language tries to control fallout -> response turn -> resolution depends on whether status holds"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
+          "label": "Repair And Reentry \u2014 aftermath ledgering",
+          "provenance": {
+            "notes": "Authored for phrase pattern family repair_and_reentry variant AFTERMATH-LEDGER.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-AFTERMATH-LEDGER-V1.json",
+          "summary": "setup -> repair language must not erase the original damage -> response turn -> repair talk either rebuilds terms or hardens blame"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REPAIR-CHECKBACK-V1",
+          "label": "Repair And Reentry \u2014 checkback and repeat",
+          "provenance": {
+            "notes": "Authored for phrase pattern family repair_and_reentry variant CHECKBACK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-CHECKBACK-V1.json",
+          "summary": "setup -> repair language must not erase the original damage -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REPAIR-CLOCK-PRESSURE-V1",
+          "label": "Repair And Reentry \u2014 clock pressure",
+          "provenance": {
+            "notes": "Authored for phrase pattern family repair_and_reentry variant CLOCK-PRESSURE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-CLOCK-PRESSURE-V1.json",
+          "summary": "setup -> repair language must not erase the original damage -> response turn -> the pattern breaks when action overtakes speech"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REPAIR-HIDDEN-RESISTANCE-V1",
+          "label": "Repair And Reentry \u2014 hidden resistance",
+          "provenance": {
+            "notes": "Authored for phrase pattern family repair_and_reentry variant HIDDEN-RESISTANCE.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-HIDDEN-RESISTANCE-V1.json",
+          "summary": "setup -> repair language must not erase the original damage -> response turn -> nonresolution is visible before it is spoken"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REPAIR-MISREAD-SIGNAL-V1",
+          "label": "Repair And Reentry \u2014 misread signal",
+          "provenance": {
+            "notes": "Authored for phrase pattern family repair_and_reentry variant MISREAD-SIGNAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-MISREAD-SIGNAL-V1.json",
+          "summary": "setup -> repair language must not erase the original damage -> response turn -> rupture arrives from interpretation rather than volume"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REPAIR-PRIVATE-LOCK-V1",
+          "label": "Repair And Reentry \u2014 private lock-in",
+          "provenance": {
+            "notes": "Authored for phrase pattern family repair_and_reentry variant PRIVATE-LOCK.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-PRIVATE-LOCK-V1.json",
+          "summary": "setup -> repair language must not erase the original damage -> response turn -> one party leaves with forced leverage"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
+          "label": "Repair And Reentry \u2014 public witness present",
+          "provenance": {
+            "notes": "Authored for phrase pattern family repair_and_reentry variant PUBLIC-REVEAL.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-PUBLIC-REVEAL-V1.json",
+          "summary": "setup -> repair language must not erase the original damage -> response turn -> agreement must survive public face"
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "PPP-REPAIR-STATUS-ASYMMETRY-V1",
+          "label": "Repair And Reentry \u2014 status asymmetry",
+          "provenance": {
+            "notes": "Authored for phrase pattern family repair_and_reentry variant STATUS-ASYMMETRY.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-STATUS-ASYMMETRY-V1.json",
+          "summary": "setup -> repair language must not erase the original damage -> response turn -> resolution depends on whether status holds"
+        }
+      ]
+    },
+    "scene_lexicon_pack": {
+      "default_record_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+      "family": "scene_lexicon_pack",
+      "promoted": true,
+      "records": [
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+          "label": "Industrial Hazardous \u2014 urgent instruction",
+          "provenance": {
+            "notes": "Authored for industrial / hazardous coverage bucket 'urgent_instruction'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-URGENT-INSTRUCTION-V1.json",
+          "summary": "Urgent instruction in a industrial / hazardous scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
+          "label": "Ceremonial Formal \u2014 aftershock triage",
+          "provenance": {
+            "notes": "Authored for ceremonial / formal coverage bucket 'aftershock_triage'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-AFTERSHOCK-TRIAGE-V1.json",
+          "summary": "Aftershock triage in a ceremonial / formal scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-CERM-BAD-NEWS-WAIT-V1",
+          "label": "Ceremonial Formal \u2014 bad news wait",
+          "provenance": {
+            "notes": "Authored for ceremonial / formal coverage bucket 'bad_news_wait'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-BAD-NEWS-WAIT-V1.json",
+          "summary": "Bad-news wait in a ceremonial / formal scene turns anticipation before a result is spoken into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-CERM-EVIDENCE-SEARCH-V1",
+          "label": "Ceremonial Formal \u2014 evidence search",
+          "provenance": {
+            "notes": "Authored for ceremonial / formal coverage bucket 'evidence_search'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-EVIDENCE-SEARCH-V1.json",
+          "summary": "Evidence search in a ceremonial / formal scene turns locating or interpreting a clue while the space resists clarity into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-CERM-FALSE-REASSURANCE-V1",
+          "label": "Ceremonial Formal \u2014 false reassurance",
+          "provenance": {
+            "notes": "Authored for ceremonial / formal coverage bucket 'false_reassurance'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-FALSE-REASSURANCE-V1.json",
+          "summary": "False reassurance in a ceremonial / formal scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-CERM-FORCED-CONFESSION-V1",
+          "label": "Ceremonial Formal \u2014 forced confession",
+          "provenance": {
+            "notes": "Authored for ceremonial / formal coverage bucket 'forced_confession'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-FORCED-CONFESSION-V1.json",
+          "summary": "Forced confession in a ceremonial / formal scene turns truth pushed out under social or procedural squeeze into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-CERM-PREVIOLENCE-HUSH-V1",
+          "label": "Ceremonial Formal \u2014 previolence hush",
+          "provenance": {
+            "notes": "Authored for ceremonial / formal coverage bucket 'previolence_hush'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-PREVIOLENCE-HUSH-V1.json",
+          "summary": "Pre-violence hush in a ceremonial / formal scene turns the moment before force becomes unavoidable into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-CERM-PUBLIC-MASKING-V1",
+          "label": "Ceremonial Formal \u2014 public masking",
+          "provenance": {
+            "notes": "Authored for ceremonial / formal coverage bucket 'public_masking'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-PUBLIC-MASKING-V1.json",
+          "summary": "Public masking in a ceremonial / formal scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-CERM-STATUS-NEGOTIATION-V1",
+          "label": "Ceremonial Formal \u2014 status negotiation",
+          "provenance": {
+            "notes": "Authored for ceremonial / formal coverage bucket 'status_negotiation'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-STATUS-NEGOTIATION-V1.json",
+          "summary": "Status negotiation in a ceremonial / formal scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+          "label": "Ceremonial Formal \u2014 surveillance handoff",
+          "provenance": {
+            "notes": "Authored for ceremonial / formal coverage bucket 'surveillance_handoff'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-SURVEILLANCE-HANDOFF-V1.json",
+          "summary": "Surveillance handoff in a ceremonial / formal scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-CERM-URGENT-INSTRUCTION-V1",
+          "label": "Ceremonial Formal \u2014 urgent instruction",
+          "provenance": {
+            "notes": "Authored for ceremonial / formal coverage bucket 'urgent_instruction'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-URGENT-INSTRUCTION-V1.json",
+          "summary": "Urgent instruction in a ceremonial / formal scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
+          "label": "Decayed Neglected Interior \u2014 aftershock triage",
+          "provenance": {
+            "notes": "Authored for decayed / neglected interior coverage bucket 'aftershock_triage'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-AFTERSHOCK-TRIAGE-V1.json",
+          "summary": "Aftershock triage in a decayed / neglected interior scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DECA-BAD-NEWS-WAIT-V1",
+          "label": "Decayed Neglected Interior \u2014 bad news wait",
+          "provenance": {
+            "notes": "Authored for decayed / neglected interior coverage bucket 'bad_news_wait'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-BAD-NEWS-WAIT-V1.json",
+          "summary": "Bad-news wait in a decayed / neglected interior scene turns anticipation before a result is spoken into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DECA-EVIDENCE-SEARCH-V1",
+          "label": "Decayed Neglected Interior \u2014 evidence search",
+          "provenance": {
+            "notes": "Authored for decayed / neglected interior coverage bucket 'evidence_search'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-EVIDENCE-SEARCH-V1.json",
+          "summary": "Evidence search in a decayed / neglected interior scene turns locating or interpreting a clue while the space resists clarity into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DECA-FALSE-REASSURANCE-V1",
+          "label": "Decayed Neglected Interior \u2014 false reassurance",
+          "provenance": {
+            "notes": "Authored for decayed / neglected interior coverage bucket 'false_reassurance'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-FALSE-REASSURANCE-V1.json",
+          "summary": "False reassurance in a decayed / neglected interior scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DECA-FORCED-CONFESSION-V1",
+          "label": "Decayed Neglected Interior \u2014 forced confession",
+          "provenance": {
+            "notes": "Authored for decayed / neglected interior coverage bucket 'forced_confession'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-FORCED-CONFESSION-V1.json",
+          "summary": "Forced confession in a decayed / neglected interior scene turns truth pushed out under social or procedural squeeze into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
+          "label": "Decayed Neglected Interior \u2014 previolence hush",
+          "provenance": {
+            "notes": "Authored for decayed / neglected interior coverage bucket 'previolence_hush'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-PREVIOLENCE-HUSH-V1.json",
+          "summary": "Pre-violence hush in a decayed / neglected interior scene turns the moment before force becomes unavoidable into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DECA-PUBLIC-MASKING-V1",
+          "label": "Decayed Neglected Interior \u2014 public masking",
+          "provenance": {
+            "notes": "Authored for decayed / neglected interior coverage bucket 'public_masking'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-PUBLIC-MASKING-V1.json",
+          "summary": "Public masking in a decayed / neglected interior scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DECA-STATUS-NEGOTIATION-V1",
+          "label": "Decayed Neglected Interior \u2014 status negotiation",
+          "provenance": {
+            "notes": "Authored for decayed / neglected interior coverage bucket 'status_negotiation'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-STATUS-NEGOTIATION-V1.json",
+          "summary": "Status negotiation in a decayed / neglected interior scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DECA-SURVEILLANCE-HANDOFF-V1",
+          "label": "Decayed Neglected Interior \u2014 surveillance handoff",
+          "provenance": {
+            "notes": "Authored for decayed / neglected interior coverage bucket 'surveillance_handoff'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-SURVEILLANCE-HANDOFF-V1.json",
+          "summary": "Surveillance handoff in a decayed / neglected interior scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DECA-URGENT-INSTRUCTION-V1",
+          "label": "Decayed Neglected Interior \u2014 urgent instruction",
+          "provenance": {
+            "notes": "Authored for decayed / neglected interior coverage bucket 'urgent_instruction'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DECA-URGENT-INSTRUCTION-V1.json",
+          "summary": "Urgent instruction in a decayed / neglected interior scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DOMP-AFTERSHOCK-TRIAGE-V1",
+          "label": "Domestic Private \u2014 aftershock triage",
+          "provenance": {
+            "notes": "Authored for domestic private coverage bucket 'aftershock_triage'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-AFTERSHOCK-TRIAGE-V1.json",
+          "summary": "Aftershock triage in a domestic private scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DOMP-BAD-NEWS-WAIT-V1",
+          "label": "Domestic Private \u2014 bad news wait",
+          "provenance": {
+            "notes": "Authored for domestic private coverage bucket 'bad_news_wait'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-BAD-NEWS-WAIT-V1.json",
+          "summary": "Bad-news wait in a domestic private scene turns anticipation before a result is spoken into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DOMP-EVIDENCE-SEARCH-V1",
+          "label": "Domestic Private \u2014 evidence search",
+          "provenance": {
+            "notes": "Authored for domestic private coverage bucket 'evidence_search'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-EVIDENCE-SEARCH-V1.json",
+          "summary": "Evidence search in a domestic private scene turns locating or interpreting a clue while the space resists clarity into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DOMP-FALSE-REASSURANCE-V1",
+          "label": "Domestic Private \u2014 false reassurance",
+          "provenance": {
+            "notes": "Authored for domestic private coverage bucket 'false_reassurance'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-FALSE-REASSURANCE-V1.json",
+          "summary": "False reassurance in a domestic private scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DOMP-FORCED-CONFESSION-V1",
+          "label": "Domestic Private \u2014 forced confession",
+          "provenance": {
+            "notes": "Authored for domestic private coverage bucket 'forced_confession'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-FORCED-CONFESSION-V1.json",
+          "summary": "Forced confession in a domestic private scene turns truth pushed out under social or procedural squeeze into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
+          "label": "Domestic Private \u2014 previolence hush",
+          "provenance": {
+            "notes": "Authored for domestic private coverage bucket 'previolence_hush'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-PREVIOLENCE-HUSH-V1.json",
+          "summary": "Pre-violence hush in a domestic private scene turns the moment before force becomes unavoidable into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DOMP-PUBLIC-MASKING-V1",
+          "label": "Domestic Private \u2014 public masking",
+          "provenance": {
+            "notes": "Authored for domestic private coverage bucket 'public_masking'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-PUBLIC-MASKING-V1.json",
+          "summary": "Public masking in a domestic private scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DOMP-STATUS-NEGOTIATION-V1",
+          "label": "Domestic Private \u2014 status negotiation",
+          "provenance": {
+            "notes": "Authored for domestic private coverage bucket 'status_negotiation'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-STATUS-NEGOTIATION-V1.json",
+          "summary": "Status negotiation in a domestic private scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+          "label": "Domestic Private \u2014 surveillance handoff",
+          "provenance": {
+            "notes": "Authored for domestic private coverage bucket 'surveillance_handoff'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-SURVEILLANCE-HANDOFF-V1.json",
+          "summary": "Surveillance handoff in a domestic private scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-DOMP-URGENT-INSTRUCTION-V1",
+          "label": "Domestic Private \u2014 urgent instruction",
+          "provenance": {
+            "notes": "Authored for domestic private coverage bucket 'urgent_instruction'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-DOMP-URGENT-INSTRUCTION-V1.json",
+          "summary": "Urgent instruction in a domestic private scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INDH-AFTERSHOCK-TRIAGE-V1",
+          "label": "Industrial Hazardous \u2014 aftershock triage",
+          "provenance": {
+            "notes": "Authored for industrial / hazardous coverage bucket 'aftershock_triage'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-AFTERSHOCK-TRIAGE-V1.json",
+          "summary": "Aftershock triage in a industrial / hazardous scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INDH-BAD-NEWS-WAIT-V1",
+          "label": "Industrial Hazardous \u2014 bad news wait",
+          "provenance": {
+            "notes": "Authored for industrial / hazardous coverage bucket 'bad_news_wait'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-BAD-NEWS-WAIT-V1.json",
+          "summary": "Bad-news wait in a industrial / hazardous scene turns anticipation before a result is spoken into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INDH-EVIDENCE-SEARCH-V1",
+          "label": "Industrial Hazardous \u2014 evidence search",
+          "provenance": {
+            "notes": "Authored for industrial / hazardous coverage bucket 'evidence_search'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-EVIDENCE-SEARCH-V1.json",
+          "summary": "Evidence search in a industrial / hazardous scene turns locating or interpreting a clue while the space resists clarity into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INDH-FALSE-REASSURANCE-V1",
+          "label": "Industrial Hazardous \u2014 false reassurance",
+          "provenance": {
+            "notes": "Authored for industrial / hazardous coverage bucket 'false_reassurance'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-FALSE-REASSURANCE-V1.json",
+          "summary": "False reassurance in a industrial / hazardous scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INDH-FORCED-CONFESSION-V1",
+          "label": "Industrial Hazardous \u2014 forced confession",
+          "provenance": {
+            "notes": "Authored for industrial / hazardous coverage bucket 'forced_confession'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-FORCED-CONFESSION-V1.json",
+          "summary": "Forced confession in a industrial / hazardous scene turns truth pushed out under social or procedural squeeze into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INDH-PREVIOLENCE-HUSH-V1",
+          "label": "Industrial Hazardous \u2014 previolence hush",
+          "provenance": {
+            "notes": "Authored for industrial / hazardous coverage bucket 'previolence_hush'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-PREVIOLENCE-HUSH-V1.json",
+          "summary": "Pre-violence hush in a industrial / hazardous scene turns the moment before force becomes unavoidable into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INDH-PUBLIC-MASKING-V1",
+          "label": "Industrial Hazardous \u2014 public masking",
+          "provenance": {
+            "notes": "Authored for industrial / hazardous coverage bucket 'public_masking'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-PUBLIC-MASKING-V1.json",
+          "summary": "Public masking in a industrial / hazardous scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INDH-STATUS-NEGOTIATION-V1",
+          "label": "Industrial Hazardous \u2014 status negotiation",
+          "provenance": {
+            "notes": "Authored for industrial / hazardous coverage bucket 'status_negotiation'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-STATUS-NEGOTIATION-V1.json",
+          "summary": "Status negotiation in a industrial / hazardous scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INDH-SURVEILLANCE-HANDOFF-V1",
+          "label": "Industrial Hazardous \u2014 surveillance handoff",
+          "provenance": {
+            "notes": "Authored for industrial / hazardous coverage bucket 'surveillance_handoff'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-SURVEILLANCE-HANDOFF-V1.json",
+          "summary": "Surveillance handoff in a industrial / hazardous scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INST-AFTERSHOCK-TRIAGE-V1",
+          "label": "Institutional Corridor \u2014 aftershock triage",
+          "provenance": {
+            "notes": "Authored for institutional corridor coverage bucket 'aftershock_triage'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-AFTERSHOCK-TRIAGE-V1.json",
+          "summary": "Aftershock triage in a institutional corridor scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INST-BAD-NEWS-WAIT-V1",
+          "label": "Institutional Corridor \u2014 bad news wait",
+          "provenance": {
+            "notes": "Authored for institutional corridor coverage bucket 'bad_news_wait'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-BAD-NEWS-WAIT-V1.json",
+          "summary": "Bad-news wait in a institutional corridor scene turns anticipation before a result is spoken into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INST-EVIDENCE-SEARCH-V1",
+          "label": "Institutional Corridor \u2014 evidence search",
+          "provenance": {
+            "notes": "Authored for institutional corridor coverage bucket 'evidence_search'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-EVIDENCE-SEARCH-V1.json",
+          "summary": "Evidence search in a institutional corridor scene turns locating or interpreting a clue while the space resists clarity into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INST-FALSE-REASSURANCE-V1",
+          "label": "Institutional Corridor \u2014 false reassurance",
+          "provenance": {
+            "notes": "Authored for institutional corridor coverage bucket 'false_reassurance'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-FALSE-REASSURANCE-V1.json",
+          "summary": "False reassurance in a institutional corridor scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INST-FORCED-CONFESSION-V1",
+          "label": "Institutional Corridor \u2014 forced confession",
+          "provenance": {
+            "notes": "Authored for institutional corridor coverage bucket 'forced_confession'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-FORCED-CONFESSION-V1.json",
+          "summary": "Forced confession in a institutional corridor scene turns truth pushed out under social or procedural squeeze into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INST-PREVIOLENCE-HUSH-V1",
+          "label": "Institutional Corridor \u2014 previolence hush",
+          "provenance": {
+            "notes": "Authored for institutional corridor coverage bucket 'previolence_hush'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-PREVIOLENCE-HUSH-V1.json",
+          "summary": "Pre-violence hush in a institutional corridor scene turns the moment before force becomes unavoidable into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INST-PUBLIC-MASKING-V1",
+          "label": "Institutional Corridor \u2014 public masking",
+          "provenance": {
+            "notes": "Authored for institutional corridor coverage bucket 'public_masking'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-PUBLIC-MASKING-V1.json",
+          "summary": "Public masking in a institutional corridor scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INST-STATUS-NEGOTIATION-V1",
+          "label": "Institutional Corridor \u2014 status negotiation",
+          "provenance": {
+            "notes": "Authored for institutional corridor coverage bucket 'status_negotiation'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-STATUS-NEGOTIATION-V1.json",
+          "summary": "Status negotiation in a institutional corridor scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INST-SURVEILLANCE-HANDOFF-V1",
+          "label": "Institutional Corridor \u2014 surveillance handoff",
+          "provenance": {
+            "notes": "Authored for institutional corridor coverage bucket 'surveillance_handoff'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-SURVEILLANCE-HANDOFF-V1.json",
+          "summary": "Surveillance handoff in a institutional corridor scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-INST-URGENT-INSTRUCTION-V1",
+          "label": "Institutional Corridor \u2014 urgent instruction",
+          "provenance": {
+            "notes": "Authored for institutional corridor coverage bucket 'urgent_instruction'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-URGENT-INSTRUCTION-V1.json",
+          "summary": "Urgent instruction in a institutional corridor scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-LUXS-AFTERSHOCK-TRIAGE-V1",
+          "label": "Luxury Status Space \u2014 aftershock triage",
+          "provenance": {
+            "notes": "Authored for luxury / status space coverage bucket 'aftershock_triage'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-AFTERSHOCK-TRIAGE-V1.json",
+          "summary": "Aftershock triage in a luxury / status space scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-LUXS-BAD-NEWS-WAIT-V1",
+          "label": "Luxury Status Space \u2014 bad news wait",
+          "provenance": {
+            "notes": "Authored for luxury / status space coverage bucket 'bad_news_wait'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-BAD-NEWS-WAIT-V1.json",
+          "summary": "Bad-news wait in a luxury / status space scene turns anticipation before a result is spoken into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-LUXS-EVIDENCE-SEARCH-V1",
+          "label": "Luxury Status Space \u2014 evidence search",
+          "provenance": {
+            "notes": "Authored for luxury / status space coverage bucket 'evidence_search'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-EVIDENCE-SEARCH-V1.json",
+          "summary": "Evidence search in a luxury / status space scene turns locating or interpreting a clue while the space resists clarity into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-LUXS-FALSE-REASSURANCE-V1",
+          "label": "Luxury Status Space \u2014 false reassurance",
+          "provenance": {
+            "notes": "Authored for luxury / status space coverage bucket 'false_reassurance'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-FALSE-REASSURANCE-V1.json",
+          "summary": "False reassurance in a luxury / status space scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-LUXS-FORCED-CONFESSION-V1",
+          "label": "Luxury Status Space \u2014 forced confession",
+          "provenance": {
+            "notes": "Authored for luxury / status space coverage bucket 'forced_confession'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-FORCED-CONFESSION-V1.json",
+          "summary": "Forced confession in a luxury / status space scene turns truth pushed out under social or procedural squeeze into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-LUXS-PREVIOLENCE-HUSH-V1",
+          "label": "Luxury Status Space \u2014 previolence hush",
+          "provenance": {
+            "notes": "Authored for luxury / status space coverage bucket 'previolence_hush'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-PREVIOLENCE-HUSH-V1.json",
+          "summary": "Pre-violence hush in a luxury / status space scene turns the moment before force becomes unavoidable into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-LUXS-PUBLIC-MASKING-V1",
+          "label": "Luxury Status Space \u2014 public masking",
+          "provenance": {
+            "notes": "Authored for luxury / status space coverage bucket 'public_masking'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-PUBLIC-MASKING-V1.json",
+          "summary": "Public masking in a luxury / status space scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+          "label": "Luxury Status Space \u2014 status negotiation",
+          "provenance": {
+            "notes": "Authored for luxury / status space coverage bucket 'status_negotiation'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-STATUS-NEGOTIATION-V1.json",
+          "summary": "Status negotiation in a luxury / status space scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
+          "label": "Luxury Status Space \u2014 surveillance handoff",
+          "provenance": {
+            "notes": "Authored for luxury / status space coverage bucket 'surveillance_handoff'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-SURVEILLANCE-HANDOFF-V1.json",
+          "summary": "Surveillance handoff in a luxury / status space scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-LUXS-URGENT-INSTRUCTION-V1",
+          "label": "Luxury Status Space \u2014 urgent instruction",
+          "provenance": {
+            "notes": "Authored for luxury / status space coverage bucket 'urgent_instruction'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-LUXS-URGENT-INSTRUCTION-V1.json",
+          "summary": "Urgent instruction in a luxury / status space scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-SUBE-AFTERSHOCK-TRIAGE-V1",
+          "label": "Subterranean Enclosed \u2014 aftershock triage",
+          "provenance": {
+            "notes": "Authored for subterranean / enclosed coverage bucket 'aftershock_triage'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-AFTERSHOCK-TRIAGE-V1.json",
+          "summary": "Aftershock triage in a subterranean / enclosed scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-SUBE-BAD-NEWS-WAIT-V1",
+          "label": "Subterranean Enclosed \u2014 bad news wait",
+          "provenance": {
+            "notes": "Authored for subterranean / enclosed coverage bucket 'bad_news_wait'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-BAD-NEWS-WAIT-V1.json",
+          "summary": "Bad-news wait in a subterranean / enclosed scene turns anticipation before a result is spoken into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-SUBE-EVIDENCE-SEARCH-V1",
+          "label": "Subterranean Enclosed \u2014 evidence search",
+          "provenance": {
+            "notes": "Authored for subterranean / enclosed coverage bucket 'evidence_search'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-EVIDENCE-SEARCH-V1.json",
+          "summary": "Evidence search in a subterranean / enclosed scene turns locating or interpreting a clue while the space resists clarity into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-SUBE-FALSE-REASSURANCE-V1",
+          "label": "Subterranean Enclosed \u2014 false reassurance",
+          "provenance": {
+            "notes": "Authored for subterranean / enclosed coverage bucket 'false_reassurance'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-FALSE-REASSURANCE-V1.json",
+          "summary": "False reassurance in a subterranean / enclosed scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-SUBE-FORCED-CONFESSION-V1",
+          "label": "Subterranean Enclosed \u2014 forced confession",
+          "provenance": {
+            "notes": "Authored for subterranean / enclosed coverage bucket 'forced_confession'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-FORCED-CONFESSION-V1.json",
+          "summary": "Forced confession in a subterranean / enclosed scene turns truth pushed out under social or procedural squeeze into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-SUBE-PREVIOLENCE-HUSH-V1",
+          "label": "Subterranean Enclosed \u2014 previolence hush",
+          "provenance": {
+            "notes": "Authored for subterranean / enclosed coverage bucket 'previolence_hush'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-PREVIOLENCE-HUSH-V1.json",
+          "summary": "Pre-violence hush in a subterranean / enclosed scene turns the moment before force becomes unavoidable into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-SUBE-PUBLIC-MASKING-V1",
+          "label": "Subterranean Enclosed \u2014 public masking",
+          "provenance": {
+            "notes": "Authored for subterranean / enclosed coverage bucket 'public_masking'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-PUBLIC-MASKING-V1.json",
+          "summary": "Public masking in a subterranean / enclosed scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-SUBE-STATUS-NEGOTIATION-V1",
+          "label": "Subterranean Enclosed \u2014 status negotiation",
+          "provenance": {
+            "notes": "Authored for subterranean / enclosed coverage bucket 'status_negotiation'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-STATUS-NEGOTIATION-V1.json",
+          "summary": "Status negotiation in a subterranean / enclosed scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-SUBE-SURVEILLANCE-HANDOFF-V1",
+          "label": "Subterranean Enclosed \u2014 surveillance handoff",
+          "provenance": {
+            "notes": "Authored for subterranean / enclosed coverage bucket 'surveillance_handoff'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-SURVEILLANCE-HANDOFF-V1.json",
+          "summary": "Surveillance handoff in a subterranean / enclosed scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-SUBE-URGENT-INSTRUCTION-V1",
+          "label": "Subterranean Enclosed \u2014 urgent instruction",
+          "provenance": {
+            "notes": "Authored for subterranean / enclosed coverage bucket 'urgent_instruction'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-SUBE-URGENT-INSTRUCTION-V1.json",
+          "summary": "Urgent instruction in a subterranean / enclosed scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-TRNS-AFTERSHOCK-TRIAGE-V1",
+          "label": "Transport Transit \u2014 aftershock triage",
+          "provenance": {
+            "notes": "Authored for transport / transit coverage bucket 'aftershock_triage'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-AFTERSHOCK-TRIAGE-V1.json",
+          "summary": "Aftershock triage in a transport / transit scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-TRNS-BAD-NEWS-WAIT-V1",
+          "label": "Transport Transit \u2014 bad news wait",
+          "provenance": {
+            "notes": "Authored for transport / transit coverage bucket 'bad_news_wait'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-BAD-NEWS-WAIT-V1.json",
+          "summary": "Bad-news wait in a transport / transit scene turns anticipation before a result is spoken into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-TRNS-EVIDENCE-SEARCH-V1",
+          "label": "Transport Transit \u2014 evidence search",
+          "provenance": {
+            "notes": "Authored for transport / transit coverage bucket 'evidence_search'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-EVIDENCE-SEARCH-V1.json",
+          "summary": "Evidence search in a transport / transit scene turns locating or interpreting a clue while the space resists clarity into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-TRNS-FALSE-REASSURANCE-V1",
+          "label": "Transport Transit \u2014 false reassurance",
+          "provenance": {
+            "notes": "Authored for transport / transit coverage bucket 'false_reassurance'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-FALSE-REASSURANCE-V1.json",
+          "summary": "False reassurance in a transport / transit scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-TRNS-FORCED-CONFESSION-V1",
+          "label": "Transport Transit \u2014 forced confession",
+          "provenance": {
+            "notes": "Authored for transport / transit coverage bucket 'forced_confession'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-FORCED-CONFESSION-V1.json",
+          "summary": "Forced confession in a transport / transit scene turns truth pushed out under social or procedural squeeze into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-TRNS-PREVIOLENCE-HUSH-V1",
+          "label": "Transport Transit \u2014 previolence hush",
+          "provenance": {
+            "notes": "Authored for transport / transit coverage bucket 'previolence_hush'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-PREVIOLENCE-HUSH-V1.json",
+          "summary": "Pre-violence hush in a transport / transit scene turns the moment before force becomes unavoidable into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-TRNS-PUBLIC-MASKING-V1",
+          "label": "Transport Transit \u2014 public masking",
+          "provenance": {
+            "notes": "Authored for transport / transit coverage bucket 'public_masking'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-PUBLIC-MASKING-V1.json",
+          "summary": "Public masking in a transport / transit scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-TRNS-STATUS-NEGOTIATION-V1",
+          "label": "Transport Transit \u2014 status negotiation",
+          "provenance": {
+            "notes": "Authored for transport / transit coverage bucket 'status_negotiation'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-STATUS-NEGOTIATION-V1.json",
+          "summary": "Status negotiation in a transport / transit scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-TRNS-SURVEILLANCE-HANDOFF-V1",
+          "label": "Transport Transit \u2014 surveillance handoff",
+          "provenance": {
+            "notes": "Authored for transport / transit coverage bucket 'surveillance_handoff'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-SURVEILLANCE-HANDOFF-V1.json",
+          "summary": "Surveillance handoff in a transport / transit scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-TRNS-URGENT-INSTRUCTION-V1",
+          "label": "Transport Transit \u2014 urgent instruction",
+          "provenance": {
+            "notes": "Authored for transport / transit coverage bucket 'urgent_instruction'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-TRNS-URGENT-INSTRUCTION-V1.json",
+          "summary": "Urgent instruction in a transport / transit scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-URBN-AFTERSHOCK-TRIAGE-V1",
+          "label": "Public Urban \u2014 aftershock triage",
+          "provenance": {
+            "notes": "Authored for public urban coverage bucket 'aftershock_triage'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-AFTERSHOCK-TRIAGE-V1.json",
+          "summary": "Aftershock triage in a public urban scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-URBN-BAD-NEWS-WAIT-V1",
+          "label": "Public Urban \u2014 bad news wait",
+          "provenance": {
+            "notes": "Authored for public urban coverage bucket 'bad_news_wait'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-BAD-NEWS-WAIT-V1.json",
+          "summary": "Bad-news wait in a public urban scene turns anticipation before a result is spoken into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-URBN-EVIDENCE-SEARCH-V1",
+          "label": "Public Urban \u2014 evidence search",
+          "provenance": {
+            "notes": "Authored for public urban coverage bucket 'evidence_search'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-EVIDENCE-SEARCH-V1.json",
+          "summary": "Evidence search in a public urban scene turns locating or interpreting a clue while the space resists clarity into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-URBN-FALSE-REASSURANCE-V1",
+          "label": "Public Urban \u2014 false reassurance",
+          "provenance": {
+            "notes": "Authored for public urban coverage bucket 'false_reassurance'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-FALSE-REASSURANCE-V1.json",
+          "summary": "False reassurance in a public urban scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-URBN-FORCED-CONFESSION-V1",
+          "label": "Public Urban \u2014 forced confession",
+          "provenance": {
+            "notes": "Authored for public urban coverage bucket 'forced_confession'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-FORCED-CONFESSION-V1.json",
+          "summary": "Forced confession in a public urban scene turns truth pushed out under social or procedural squeeze into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-URBN-PREVIOLENCE-HUSH-V1",
+          "label": "Public Urban \u2014 previolence hush",
+          "provenance": {
+            "notes": "Authored for public urban coverage bucket 'previolence_hush'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-PREVIOLENCE-HUSH-V1.json",
+          "summary": "Pre-violence hush in a public urban scene turns the moment before force becomes unavoidable into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-URBN-PUBLIC-MASKING-V1",
+          "label": "Public Urban \u2014 public masking",
+          "provenance": {
+            "notes": "Authored for public urban coverage bucket 'public_masking'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-PUBLIC-MASKING-V1.json",
+          "summary": "Public masking in a public urban scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-URBN-STATUS-NEGOTIATION-V1",
+          "label": "Public Urban \u2014 status negotiation",
+          "provenance": {
+            "notes": "Authored for public urban coverage bucket 'status_negotiation'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-STATUS-NEGOTIATION-V1.json",
+          "summary": "Status negotiation in a public urban scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
+          "label": "Public Urban \u2014 surveillance handoff",
+          "provenance": {
+            "notes": "Authored for public urban coverage bucket 'surveillance_handoff'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-SURVEILLANCE-HANDOFF-V1.json",
+          "summary": "Surveillance handoff in a public urban scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-URBN-URGENT-INSTRUCTION-V1",
+          "label": "Public Urban \u2014 urgent instruction",
+          "provenance": {
+            "notes": "Authored for public urban coverage bucket 'urgent_instruction'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-URBN-URGENT-INSTRUCTION-V1.json",
+          "summary": "Urgent instruction in a public urban scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-WILD-AFTERSHOCK-TRIAGE-V1",
+          "label": "Wilderness Exposure \u2014 aftershock triage",
+          "provenance": {
+            "notes": "Authored for wilderness / exposure coverage bucket 'aftershock_triage'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-AFTERSHOCK-TRIAGE-V1.json",
+          "summary": "Aftershock triage in a wilderness / exposure scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-WILD-BAD-NEWS-WAIT-V1",
+          "label": "Wilderness Exposure \u2014 bad news wait",
+          "provenance": {
+            "notes": "Authored for wilderness / exposure coverage bucket 'bad_news_wait'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-BAD-NEWS-WAIT-V1.json",
+          "summary": "Bad-news wait in a wilderness / exposure scene turns anticipation before a result is spoken into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-WILD-EVIDENCE-SEARCH-V1",
+          "label": "Wilderness Exposure \u2014 evidence search",
+          "provenance": {
+            "notes": "Authored for wilderness / exposure coverage bucket 'evidence_search'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-EVIDENCE-SEARCH-V1.json",
+          "summary": "Evidence search in a wilderness / exposure scene turns locating or interpreting a clue while the space resists clarity into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-WILD-FALSE-REASSURANCE-V1",
+          "label": "Wilderness Exposure \u2014 false reassurance",
+          "provenance": {
+            "notes": "Authored for wilderness / exposure coverage bucket 'false_reassurance'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-FALSE-REASSURANCE-V1.json",
+          "summary": "False reassurance in a wilderness / exposure scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-WILD-FORCED-CONFESSION-V1",
+          "label": "Wilderness Exposure \u2014 forced confession",
+          "provenance": {
+            "notes": "Authored for wilderness / exposure coverage bucket 'forced_confession'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-FORCED-CONFESSION-V1.json",
+          "summary": "Forced confession in a wilderness / exposure scene turns truth pushed out under social or procedural squeeze into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-WILD-PREVIOLENCE-HUSH-V1",
+          "label": "Wilderness Exposure \u2014 previolence hush",
+          "provenance": {
+            "notes": "Authored for wilderness / exposure coverage bucket 'previolence_hush'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-PREVIOLENCE-HUSH-V1.json",
+          "summary": "Pre-violence hush in a wilderness / exposure scene turns the moment before force becomes unavoidable into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-WILD-PUBLIC-MASKING-V1",
+          "label": "Wilderness Exposure \u2014 public masking",
+          "provenance": {
+            "notes": "Authored for wilderness / exposure coverage bucket 'public_masking'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-PUBLIC-MASKING-V1.json",
+          "summary": "Public masking in a wilderness / exposure scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-WILD-STATUS-NEGOTIATION-V1",
+          "label": "Wilderness Exposure \u2014 status negotiation",
+          "provenance": {
+            "notes": "Authored for wilderness / exposure coverage bucket 'status_negotiation'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-STATUS-NEGOTIATION-V1.json",
+          "summary": "Status negotiation in a wilderness / exposure scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-WILD-SURVEILLANCE-HANDOFF-V1",
+          "label": "Wilderness Exposure \u2014 surveillance handoff",
+          "provenance": {
+            "notes": "Authored for wilderness / exposure coverage bucket 'surveillance_handoff'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-SURVEILLANCE-HANDOFF-V1.json",
+          "summary": "Surveillance handoff in a wilderness / exposure scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "SLX-WILD-URGENT-INSTRUCTION-V1",
+          "label": "Wilderness Exposure \u2014 urgent instruction",
+          "provenance": {
+            "notes": "Authored for wilderness / exposure coverage bucket 'urgent_instruction'.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-URGENT-INSTRUCTION-V1.json",
+          "summary": "Urgent instruction in a wilderness / exposure scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking."
+        }
+      ]
+    },
+    "voice_pack": {
+      "default_record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
+      "family": "voice_pack",
+      "promoted": true,
+      "records": [
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-CMD-SIEGE-CAPTAIN-V1",
+          "label": "Commanding \u2014 siege captain",
+          "provenance": {
+            "notes": "Authored for voice archetype Commanding \u2014 siege captain.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CMD-SIEGE-CAPTAIN-V1.json",
+          "summary": "Under stress, sentences get even shorter and checks replace explanation."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-BRT-RESEARCH-V1",
+          "label": "Brittle intellectual \u2014 research lead",
+          "provenance": {
+            "notes": "Authored for voice archetype Brittle intellectual \u2014 research lead.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-BRT-RESEARCH-V1.json",
+          "summary": "Stress produces brittle overqualification and sharper corrective language."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-BRT-SEMINAR-V1",
+          "label": "Brittle intellectual \u2014 seminar duelist",
+          "provenance": {
+            "notes": "Authored for voice archetype Brittle intellectual \u2014 seminar duelist.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-BRT-SEMINAR-V1.json",
+          "summary": "Stress produces brittle overqualification and sharper corrective language."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-CHR-POLITICIAN-V1",
+          "label": "Charismatic performer \u2014 campaign persuader",
+          "provenance": {
+            "notes": "Authored for voice archetype Charismatic performer \u2014 campaign persuader.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CHR-POLITICIAN-V1.json",
+          "summary": "Stress causes the performance to fray into repetition, overreach, or sudden naked honesty."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-CHR-STAR-V1",
+          "label": "Charismatic performer \u2014 fading star",
+          "provenance": {
+            "notes": "Authored for voice archetype Charismatic performer \u2014 fading star.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CHR-STAR-V1.json",
+          "summary": "Stress causes the performance to fray into repetition, overreach, or sudden naked honesty."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-CLP-DETECTIVE-V1",
+          "label": "Clipped procedural \u2014 detective",
+          "provenance": {
+            "notes": "Authored for voice archetype Clipped procedural \u2014 detective.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CLP-DETECTIVE-V1.json",
+          "summary": "Stress makes the voice hyper-sequential and impatient with emotional improvisation."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-CLP-DISPATCH-V1",
+          "label": "Clipped procedural \u2014 dispatch lead",
+          "provenance": {
+            "notes": "Authored for voice archetype Clipped procedural \u2014 dispatch lead.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CLP-DISPATCH-V1.json",
+          "summary": "Stress makes the voice hyper-sequential and impatient with emotional improvisation."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-CMD-FIELD-LEADER-V1",
+          "label": "Commanding \u2014 field leader",
+          "provenance": {
+            "notes": "Authored for voice archetype Commanding \u2014 field leader.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CMD-FIELD-LEADER-V1.json",
+          "summary": "Under stress, sentences get even shorter and checks replace explanation."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-EVS-SURVIVOR-V1",
+          "label": "Evasive \u2014 traumatized survivor",
+          "provenance": {
+            "notes": "Authored for voice archetype Evasive \u2014 traumatized survivor.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-EVS-SURVIVOR-V1.json",
+          "summary": "Stress makes the voice loop, contradict, and overexplain around the center point."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-EVS-WITNESS-V1",
+          "label": "Evasive \u2014 compromised witness",
+          "provenance": {
+            "notes": "Authored for voice archetype Evasive \u2014 compromised witness.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-EVS-WITNESS-V1.json",
+          "summary": "Stress makes the voice loop, contradict, and overexplain around the center point."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-EXH-HOUSEHOLD-V1",
+          "label": "Exhausted caretaker \u2014 household steward",
+          "provenance": {
+            "notes": "Authored for voice archetype Exhausted caretaker \u2014 household steward.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-EXH-HOUSEHOLD-V1.json",
+          "summary": "Stress strips patience first, leaving a raw but still responsible edge."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-EXH-MEDIC-V1",
+          "label": "Exhausted caretaker \u2014 field medic",
+          "provenance": {
+            "notes": "Authored for voice archetype Exhausted caretaker \u2014 field medic.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-EXH-MEDIC-V1.json",
+          "summary": "Stress strips patience first, leaving a raw but still responsible edge."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-GRD-DETAIL-V1",
+          "label": "Guarded loyalist \u2014 security detail",
+          "provenance": {
+            "notes": "Authored for voice archetype Guarded loyalist \u2014 security detail.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-GRD-DETAIL-V1.json",
+          "summary": "Stress makes the voice harsher, more territorial, and less willing to explain itself."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-GRD-SECOND-V1",
+          "label": "Guarded loyalist \u2014 sworn second",
+          "provenance": {
+            "notes": "Authored for voice archetype Guarded loyalist \u2014 sworn second.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-GRD-SECOND-V1.json",
+          "summary": "Stress makes the voice harsher, more territorial, and less willing to explain itself."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-IDF-JUDGE-V1",
+          "label": "Idealistic formalist \u2014 civic judge",
+          "provenance": {
+            "notes": "Authored for voice archetype Idealistic formalist \u2014 civic judge.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-IDF-JUDGE-V1.json",
+          "summary": "Stress hardens principle into rigidity or cracks it into private shame."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-IDF-REFORMER-V1",
+          "label": "Idealistic formalist \u2014 reform advocate",
+          "provenance": {
+            "notes": "Authored for voice archetype Idealistic formalist \u2014 reform advocate.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-IDF-REFORMER-V1.json",
+          "summary": "Stress hardens principle into rigidity or cracks it into private shame."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-MSC-CULT-V1",
+          "label": "Manipulative soft-control \u2014 intimate leader",
+          "provenance": {
+            "notes": "Authored for voice archetype Manipulative soft-control \u2014 intimate leader.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-MSC-CULT-V1.json",
+          "summary": "Stress strips away some softness and reveals more explicit ownership language."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-MSC-PATRON-V1",
+          "label": "Manipulative soft-control \u2014 patron",
+          "provenance": {
+            "notes": "Authored for voice archetype Manipulative soft-control \u2014 patron.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-MSC-PATRON-V1.json",
+          "summary": "Stress strips away some softness and reveals more explicit ownership language."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-SPR-CONFESSOR-V1",
+          "label": "Spiritually restrained \u2014 confessor",
+          "provenance": {
+            "notes": "Authored for voice archetype Spiritually restrained \u2014 confessor.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-SPR-CONFESSOR-V1.json",
+          "summary": "Stress narrows the voice into harder doctrine or nearly wordless endurance."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-SPR-VOWED-V1",
+          "label": "Spiritually restrained \u2014 vowed guardian",
+          "provenance": {
+            "notes": "Authored for voice archetype Spiritually restrained \u2014 vowed guardian.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-SPR-VOWED-V1.json",
+          "summary": "Stress narrows the voice into harder doctrine or nearly wordless endurance."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-VOL-GANG-V1",
+          "label": "Volatile dominance-seeker \u2014 neighborhood tyrant",
+          "provenance": {
+            "notes": "Authored for voice archetype Volatile dominance-seeker \u2014 neighborhood tyrant.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-VOL-GANG-V1.json",
+          "summary": "Stress pushes the voice toward reckless overcommitment and abrupt humiliation spirals."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-VOL-WARLORD-V1",
+          "label": "Volatile dominance-seeker \u2014 brittle warlord",
+          "provenance": {
+            "notes": "Authored for voice archetype Volatile dominance-seeker \u2014 brittle warlord.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-VOL-WARLORD-V1.json",
+          "summary": "Stress pushes the voice toward reckless overcommitment and abrupt humiliation spirals."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-WRM-CAREGIVER-V1",
+          "label": "Warm pragmatist \u2014 family anchor",
+          "provenance": {
+            "notes": "Authored for voice archetype Warm pragmatist \u2014 family anchor.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-WRM-CAREGIVER-V1.json",
+          "summary": "Under stress, warmth narrows but the voice stays task-oriented rather than cruel."
+        },
+        {
+          "gating_status": "validated-promoted",
+          "id": "VP-WRM-CREW-CHIEF-V1",
+          "label": "Warm pragmatist \u2014 crew chief",
+          "provenance": {
+            "notes": "Authored for voice archetype Warm pragmatist \u2014 crew chief.",
+            "rights": "owned",
+            "source": "repo_authored"
+          },
+          "source_path": "libraries/editorial_packs/promoted_runtime/voice_pack/VP-WRM-CREW-CHIEF-V1.json",
+          "summary": "Under stress, warmth narrows but the voice stays task-oriented rather than cruel."
+        }
+      ]
+    }
+  },
+  "schema_version": "library.runtime-option-catalog.v1"
+}

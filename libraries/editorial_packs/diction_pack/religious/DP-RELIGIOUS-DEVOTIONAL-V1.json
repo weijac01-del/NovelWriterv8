@@ -1,0 +1,128 @@
+{
+  "authenticity_rules": [
+    "Tie devotional language to practice, duty, and relationship.",
+    "Distinguish pastoral comfort from doctrinal insistence."
+  ],
+  "collocations": [
+    "carry the burden",
+    "offer mercy",
+    "keep the vow"
+  ],
+  "confusable_terms": [
+    "mercy vs permission",
+    "calling vs ambition"
+  ],
+  "core_terms": [
+    "grace",
+    "burden",
+    "vow",
+    "mercy",
+    "calling",
+    "witness"
+  ],
+  "definition": "A diction record for prayer, counsel, homily fragments, and devotional guidance where reverence intersects with need, guilt, and community expectations.",
+  "density_guidance": "balanced",
+  "dialogue_usage_pattern": [
+    "Use counsel language that balances comfort and correction.",
+    "Let prayer sound different from ordinary conversation.",
+    "Keep silence and ritual pause meaningful."
+  ],
+  "domain": "religious",
+  "downstream_uses": [
+    {
+      "guidance": "Select domain language and translation posture for draft prompts.",
+      "use_case": "prompt_shaping"
+    },
+    {
+      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "use_case": "constraint_enforcement"
+    },
+    {
+      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "one-size-fits-all sermon voice",
+    "vague spirituality with no practice"
+  ],
+  "family": "diction_pack",
+  "genre_bias": [
+    "historical",
+    "literary"
+  ],
+  "historical_or_period_notes": [
+    "General devotional register, not a specific denomination mimic."
+  ],
+  "insider_usage_pattern": [
+    "Use reverent terms when they alter duty or conscience.",
+    "Keep pastoral language relational, not abstract by default.",
+    "Let scripture-adjacent rhythm appear selectively."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "rationale": "Use a matching voice when command authority dominates diction.",
+      "record_id": "VP-COMMANDING-FIELD-LEADER-V1",
+      "relation": "tone_alignment"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use diction precedent when terminology rings false.",
+      "record_id": "PREC-DICT-HIGH-TERMS-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "narrator_usage_pattern": [
+    "Translate devotion through gesture, memory, and moral cost.",
+    "Keep communal expectation visible.",
+    "Avoid mock-grandiosity."
+  ],
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain religious / devotional_and_pastoral",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "reader_facing_goal": "Keep devotional speech sincere, situated, and varied rather than generic solemnity.",
+  "record_id": "DP-RELIGIOUS-DEVOTIONAL-V1",
+  "register_scope": "mid-to-high reverent language with pastoral translation",
+  "repair_implication": {
+    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
+    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
+    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+  },
+  "schema_version": "library.diction-domain-record.v1",
+  "status_markers": [
+    "pastoral patience",
+    "penitent uncertainty"
+  ],
+  "subdomain": "devotional_and_pastoral",
+  "support_strength": "high",
+  "support_terms": [
+    "confess",
+    "tend",
+    "forgive",
+    "endure",
+    "offer"
+  ],
+  "terms_to_avoid_or_limit": [
+    "empty sermon cadence",
+    "generic fantasy-priest speech"
+  ],
+  "terms_to_translate_for_reader": [
+    "penitential",
+    "intercession"
+  ],
+  "tone_variants": [
+    "gentle",
+    "sternly compassionate"
+  ]
+}

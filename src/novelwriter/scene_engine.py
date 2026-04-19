@@ -1270,30 +1270,25 @@ class SetupPayoffTracker:
 
 _scene_engine_logger = logging.getLogger(__name__)
 
-_SCENE_LEXICON_PATH = (
-    _Path(__file__).resolve().parents[2]
-    / "libraries"
-    / "editorial_packs"
-    / "scene_lexicon_pack"
-    / "SLX-GLOBAL-SCENE-SIGNALS-V1.json"
-)
-
-
 def load_scene_lexicon() -> dict:
-    """Load scene lexicon signals for richer scene variety.
-
-    Returns the parsed JSON dict, or an empty dict if the file
-    is missing or cannot be read.
-    """
-    if not _SCENE_LEXICON_PATH.exists():
-        _scene_engine_logger.warning(
-            "Scene lexicon not found at %s — returning empty dict.",
-            _SCENE_LEXICON_PATH,
-        )
-        return {}
+    """Load promoted scene lexicon signals for richer scene variety."""
     try:
-        with open(_SCENE_LEXICON_PATH, encoding="utf-8") as fh:
-            return json.load(fh)
-    except (json.JSONDecodeError, OSError) as exc:
-        _scene_engine_logger.warning("Failed to load scene lexicon: %s", exc)
+        from novelwriter.library_content import load_runtime_options_for_family
+
+        options = load_runtime_options_for_family("scene_lexicon_pack")
+    except Exception as exc:  # pragma: no cover - defensive fail-open
+        _scene_engine_logger.warning("Failed to load promoted scene lexicon catalog: %s", exc)
         return {}
+    if not options:
+        _scene_engine_logger.warning("Promoted scene lexicon catalog is empty — returning empty dict.")
+        return {}
+    return {
+        "signals": [
+            {
+                "id": option.get("id"),
+                "label": option.get("label"),
+                "summary": option.get("summary"),
+            }
+            for option in options
+        ]
+    }

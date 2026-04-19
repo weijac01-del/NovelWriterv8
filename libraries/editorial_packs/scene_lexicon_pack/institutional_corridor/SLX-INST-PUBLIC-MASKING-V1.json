@@ -1,0 +1,101 @@
+{
+  "action_affordances": [
+    "Use checkpoints, doors, and procedural interruptions to stage covering conflict in plain sight.",
+    "Let characters exploit a microphone, tray, ledger, or child as a tactical prop.",
+    "Turn queues, access points, and badge-controlled thresholds into a scene-level constraint or escape vector."
+  ],
+  "class_or_institutional_signal": "who gets admitted, deferred, or publicly corrected",
+  "cliche_or_taboo_signals": [
+    "Avoid generic \u201call eyes turned\u201d writing without specific audience consequences.",
+    "Do not reduce the corridor to vague \u201ctension in the hall\u201d with no institutional logic."
+  ],
+  "continuity_risks": [
+    "Track which witness noticed the slip and what they now infer from scene to scene.",
+    "Do not lose paper trails, rooms passed, and who was seen entering or leaving once the location changes."
+  ],
+  "crowding_profile": "dense",
+  "definition": "Public masking in a institutional corridor scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
+  "dialogue_effect": "Surface-safe language carries a second meaning for the insiders.",
+  "downstream_uses": [
+    {
+      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
+      "use_case": "prompt_shaping"
+    },
+    {
+      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
+      "use_case": "continuity_diagnostics"
+    },
+    {
+      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
+      "use_case": "retrieval_selection"
+    }
+  ],
+  "emotional_pressure_profile": {
+    "baseline": "controlled facade",
+    "escalation_triggers": [
+      "a detail that punctures the mask",
+      "procedure colliding with emotion or urgency"
+    ],
+    "release_valves": [
+      "a coded aside or exit"
+    ]
+  },
+  "environment_type": "witnessed_surface",
+  "family": "scene_lexicon_pack",
+  "genre_overlays": [
+    "political",
+    "society"
+  ],
+  "interaction_affordances": [
+    "Supports coded denial under rules, witnesses, and bureaucratic timing.",
+    "Lets status become legible through who gets admitted, deferred, or publicly corrected.",
+    "Encourages subtext because the audience changes what can be said."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "The interaction pattern matches the scene pressure.",
+      "record_id": "PPP-HOSTILE-COMPLIANCE-PUBLIC-FACADE-V1",
+      "relation": "supports_exchange_shape"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "If the scene collapses, use the matching precedent.",
+      "record_id": "PREC-RELN-MEDIUM-WITNESS-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "narrative_function": "force contradiction between public performance and private motive",
+  "pacing_effect": "Micro-slips create ratcheting tension.",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for institutional corridor coverage bucket 'public_masking'.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-INST-PUBLIC-MASKING-V1",
+  "repair_implication": {
+    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in institutional corridor scenes.",
+    "failure_if_ignored": "If ignored, scenes in institutional corridor spaces flatten into generic blocking and lose pressure specificity.",
+    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+  },
+  "scene_family": "institutional_corridor",
+  "schema_version": "library.scene-lexicon-record.v1",
+  "sensory_channels": [
+    "fluorescent_hum",
+    "footsteps",
+    "sterile_smell"
+  ],
+  "subtype": "public_masking",
+  "support_strength": "high",
+  "threat_profile": "reputation damage",
+  "time_of_day_bias": "midday",
+  "weather_bias": "clear"
+}

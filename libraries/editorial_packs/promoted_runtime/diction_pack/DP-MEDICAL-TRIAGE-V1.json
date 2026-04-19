@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "medical",
+  "downstream_uses": [
+    "prompt_shaping",
+    "constraint_enforcement",
+    "repair"
+  ],
+  "family": "diction_pack",
+  "label": "Medical \u2014 emergency triage",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain medical / emergency_triage",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "DP-MEDICAL-TRIAGE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "stable",
+    "airway",
+    "diagnostic omniscience",
+    "balanced"
+  ],
+  "source_record_path": "libraries/editorial_packs/diction_pack/medical/DP-MEDICAL-TRIAGE-V1.json",
+  "summary": "Sound clinically competent without hiding patient stakes behind medical shorthand.",
+  "support_strength": "high"
+}

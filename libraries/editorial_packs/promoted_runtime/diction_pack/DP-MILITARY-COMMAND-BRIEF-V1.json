@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "military",
+  "downstream_uses": [
+    "prompt_shaping",
+    "constraint_enforcement",
+    "repair"
+  ],
+  "family": "diction_pack",
+  "label": "Military \u2014 command brief language",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain military / command_brief_language",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "objective",
+    "window",
+    "movie-trailer bombast",
+    "layered"
+  ],
+  "source_record_path": "libraries/editorial_packs/diction_pack/military/DP-MILITARY-COMMAND-BRIEF-V1.json",
+  "summary": "Keep command briefings exact and legible while preserving operational hierarchy.",
+  "support_strength": "high"
+}

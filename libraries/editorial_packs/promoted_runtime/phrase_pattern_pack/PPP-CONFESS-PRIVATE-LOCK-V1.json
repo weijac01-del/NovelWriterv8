@@ -1,0 +1,33 @@
+{
+  "coverage_bucket": "confession_derailment",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "phrase_pattern_pack",
+  "label": "Confession Derailment \u2014 private lock-in",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for phrase pattern family confession_derailment variant PRIVATE-LOCK.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-CONFESS-PRIVATE-LOCK-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "an admission is underway but procedural or emotional forces derail it",
+    "the window for honesty is unstable",
+    "swap who controls the opening turn without changing the underlying pressure logic"
+  ],
+  "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-PRIVATE-LOCK-V1.json",
+  "summary": "setup -> the window for honesty is unstable -> response turn -> one party leaves with forced leverage",
+  "support_strength": "high"
+}

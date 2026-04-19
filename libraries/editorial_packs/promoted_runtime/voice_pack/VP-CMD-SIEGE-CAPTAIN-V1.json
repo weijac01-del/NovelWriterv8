@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "commanding",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Commanding \u2014 siege captain",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for voice archetype Commanding \u2014 siege captain.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "goal-first wording",
+    "checkback questions",
+    "risk triage",
+    "States objective first and rarely softens imperatives."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/commanding/VP-CMD-SIEGE-CAPTAIN-V1.json",
+  "summary": "Under stress, sentences get even shorter and checks replace explanation.",
+  "support_strength": "high"
+}

@@ -1,0 +1,91 @@
+{
+  "abstract_shape": "setup -> clock pressure punishes ambiguity -> response turn -> the pattern breaks when action overtakes speech",
+  "allowed_variations": [
+    "swap who controls the opening turn without changing the underlying pressure logic",
+    "shift the scene from spoken line to interrupted action at the pressure peak",
+    "use silence or gesture as one response beat while preserving the abstract move-shape"
+  ],
+  "conflict_intensity_band": "medium_to_high",
+  "definition": "An originality-safe interaction pattern for instruction under urgency scenes where orders must be understood before the situation degrades.",
+  "disclosure_bias": "prefers partial revelation over full exposition",
+  "dominance_bias": "variable with clear turn-control consequences",
+  "downstream_uses": [
+    {
+      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "use_case": "repair"
+    }
+  ],
+  "family": "phrase_pattern_pack",
+  "forbidden_forms": [
+    "generic countdown dialogue",
+    "verbatim borrowed phrasing from any source text"
+  ],
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
+      "record_id": "SLX-DOMP-SURVEILLANCE_HANDOFF-V1",
+      "relation": "setting_synergy"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
+      "record_id": "PREC-SCENE-HIGH-STALL-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "negative_indicators": [
+    "the pattern collapses into generic argument filler with no pressure delta",
+    "all turns say the same thing at the same intensity"
+  ],
+  "nonverbal_pairings": [
+    "silence",
+    "glance or gesture reframe",
+    "physical interruption or reset"
+  ],
+  "originality_rules": [
+    "Store only abstract move-shapes and scene logic, never memorable wording.",
+    "Use for structure and pressure sequencing, not quote imitation."
+  ],
+  "pattern_family": "instruction_under_urgency",
+  "pressure_vector": "clock pressure punishes ambiguity",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for phrase pattern family instruction_under_urgency variant CLOCK-PRESSURE.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
+  "relational_dynamic": "orders must be understood before the situation degrades",
+  "repair_implication": {
+    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
+    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
+    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+  },
+  "resolution_or_nonresolution_shape": "ends in execution, confusion, or a forced repeat",
+  "scene_use_case": "clock pressure",
+  "schema_version": "library.phrase-pattern-record.v1",
+  "support_strength": "high",
+  "tempo_bias": "fast",
+  "turn_structure": {
+    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
+    "pressure_move": "a deadline makes every extra sentence costly",
+    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
+    "setup_move": "Establish clock pressure and the active pressure line."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "subterranean_enclosed",
+  "downstream_uses": [
+    "prompt_shaping",
+    "continuity_diagnostics",
+    "retrieval_selection"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Subterranean Enclosed \u2014 surveillance handoff",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for subterranean / enclosed coverage bucket 'surveillance_handoff'.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-SUBE-SURVEILLANCE-HANDOFF-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "echo",
+    "air_pressure",
+    "Use tight turns, choke points, and improvised wayfinding to stage the covert exchange.",
+    "Supports coded negotiation under claustrophobia, mistrust, and dependence on guidance."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/subterranean_enclosed/SLX-SUBE-SURVEILLANCE-HANDOFF-V1.json",
+  "summary": "Surveillance handoff in a subterranean / enclosed scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
+  "support_strength": "high"
+}

@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "legal",
+  "downstream_uses": [
+    "prompt_shaping",
+    "constraint_enforcement",
+    "repair"
+  ],
+  "family": "diction_pack",
+  "label": "Legal \u2014 trial prep corridor talk",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain legal / trial_prep_corridor_talk",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "DP-LEGAL-TRIAL-PREP-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "admissibility",
+    "record",
+    "grandstanding monologues",
+    "balanced"
+  ],
+  "source_record_path": "libraries/editorial_packs/diction_pack/legal/DP-LEGAL-TRIAL-PREP-V1.json",
+  "summary": "Preserve tactical legal language without turning strategy talk into opaque jargon.",
+  "support_strength": "high"
+}

@@ -1,0 +1,128 @@
+{
+  "authenticity_rules": [
+    "Tie theory to method, claim, or professional risk.",
+    "Differentiate confident expertise from defensive pedantry."
+  ],
+  "collocations": [
+    "the claim does not hold",
+    "revise the framework",
+    "show the evidence"
+  ],
+  "confusable_terms": [
+    "critical vs negative",
+    "theoretical vs impractical"
+  ],
+  "core_terms": [
+    "argument",
+    "method",
+    "claim",
+    "evidence",
+    "framework",
+    "revision"
+  ],
+  "definition": "A diction record for seminars, office arguments, and conference-side debate where framing, precision, and prestige all matter.",
+  "density_guidance": "layered",
+  "dialogue_usage_pattern": [
+    "Use interruption, reframing, and citation shorthand as status moves.",
+    "Let expertise sharpen rather than bloat the line.",
+    "Keep the best lines claim-driven."
+  ],
+  "domain": "academic",
+  "downstream_uses": [
+    {
+      "guidance": "Select domain language and translation posture for draft prompts.",
+      "use_case": "prompt_shaping"
+    },
+    {
+      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "use_case": "constraint_enforcement"
+    },
+    {
+      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "empty pseudo-deep language",
+    "constant name-dropping without argument"
+  ],
+  "family": "diction_pack",
+  "genre_bias": [
+    "campus_drama",
+    "literary_thriller"
+  ],
+  "historical_or_period_notes": [
+    "Contemporary academic register."
+  ],
+  "insider_usage_pattern": [
+    "Signal disagreement through framing and qualification.",
+    "Use precision to gain status, not to show off randomly.",
+    "Mark disciplinary boundaries when relevant."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "rationale": "Use a matching voice when command authority dominates diction.",
+      "record_id": "VP-COMMANDING-FIELD-LEADER-V1",
+      "relation": "tone_alignment"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use diction precedent when terminology rings false.",
+      "record_id": "PREC-DICT-HIGH-TERMS-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "narrator_usage_pattern": [
+    "Translate abstraction through stakes, ego, and institutional context.",
+    "Keep the scene anchored in bodies and room dynamics.",
+    "Let the narrator notice intellectual theater."
+  ],
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain academic / intellectual_debate",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "reader_facing_goal": "Keep intellectual speech sharp and credible without turning scenes into abstract seminars.",
+  "record_id": "DP-ACADEMIC-THEORETICAL-V1",
+  "register_scope": "high analytic with social competition",
+  "repair_implication": {
+    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
+    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
+    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+  },
+  "schema_version": "library.diction-domain-record.v1",
+  "status_markers": [
+    "tenured calm",
+    "graduate scramble"
+  ],
+  "subdomain": "intellectual_debate",
+  "support_strength": "high",
+  "support_terms": [
+    "qualify",
+    "situate",
+    "contend",
+    "derive",
+    "restate"
+  ],
+  "terms_to_avoid_or_limit": [
+    "thesaurus grandstanding",
+    "fake-intellectual vagueness"
+  ],
+  "terms_to_translate_for_reader": [
+    "epistemic",
+    "heuristic"
+  ],
+  "tone_variants": [
+    "surgical",
+    "performatively collegial"
+  ]
+}

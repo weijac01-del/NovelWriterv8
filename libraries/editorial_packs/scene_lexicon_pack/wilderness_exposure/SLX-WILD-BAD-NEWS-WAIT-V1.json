@@ -1,0 +1,100 @@
+{
+  "action_affordances": [
+    "Use navigation, shelter, and resource improvisation to stage waiting under false stillness.",
+    "Let characters exploit paperwork, phones, or a number ticket as a tactical prop.",
+    "Turn terrain limits and line-of-sight vulnerability into a scene-level constraint or escape vector."
+  ],
+  "class_or_institutional_signal": "who reads the land correctly and who endangers the group",
+  "cliche_or_taboo_signals": [
+    "Avoid generic waiting-room grief without observable procedural cues.",
+    "Avoid making the outdoors \u201cbeautiful but generic\u201d when survival logic is the point."
+  ],
+  "continuity_risks": [
+    "Track who already knows the truth and which promises were made from scene to scene.",
+    "Do not lose route taken, weather progression, and dwindling supplies once the location changes."
+  ],
+  "crowding_profile": "dense",
+  "definition": "Bad-news wait in a wilderness / exposure scene turns anticipation before a result is spoken into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
+  "dialogue_effect": "People speak around the fact until one line finally names it.",
+  "downstream_uses": [
+    {
+      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
+      "use_case": "prompt_shaping"
+    },
+    {
+      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
+      "use_case": "continuity_diagnostics"
+    },
+    {
+      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
+      "use_case": "retrieval_selection"
+    }
+  ],
+  "emotional_pressure_profile": {
+    "baseline": "suppressed panic",
+    "escalation_triggers": [
+      "someone emerging with partial information",
+      "nature turning delay into danger"
+    ],
+    "release_valves": [
+      "a procedural update that narrows uncertainty"
+    ]
+  },
+  "environment_type": "holding_area",
+  "family": "scene_lexicon_pack",
+  "genre_overlays": [
+    "drama"
+  ],
+  "interaction_affordances": [
+    "Supports strained reassurance under survival dependence and misread capability.",
+    "Lets status become legible through who reads the land correctly and who endangers the group.",
+    "Encourages subtext because everyone hears tone before content."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "The interaction pattern matches the scene pressure.",
+      "record_id": "PPP-REASSURANCE-FRACTURE-FALSE-CALM-V1",
+      "relation": "supports_exchange_shape"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "If the scene collapses, use the matching precedent.",
+      "record_id": "PREC-EXPO-MEDIUM-HOLDING-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "narrative_function": "stretch dread while characters manage public composure",
+  "pacing_effect": "Long pauses sharpen the eventual turn.",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for wilderness / exposure coverage bucket 'bad_news_wait'.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-WILD-BAD-NEWS-WAIT-V1",
+  "repair_implication": {
+    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in wilderness / exposure scenes.",
+    "failure_if_ignored": "If ignored, scenes in wilderness / exposure spaces flatten into generic blocking and lose pressure specificity.",
+    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+  },
+  "scene_family": "wilderness_exposure",
+  "schema_version": "library.scene-lexicon-record.v1",
+  "sensory_channels": [
+    "weather",
+    "distance",
+    "terrain_feedback"
+  ],
+  "subtype": "bad_news_wait",
+  "support_strength": "high",
+  "threat_profile": "news landing in front of witnesses",
+  "time_of_day_bias": "evening",
+  "weather_bias": "rain"
+}

@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "ceremonial_formal",
+  "downstream_uses": [
+    "prompt_shaping",
+    "continuity_diagnostics",
+    "retrieval_selection"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Ceremonial Formal \u2014 aftershock triage",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for ceremonial / formal coverage bucket 'aftershock_triage'.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "ritual_sound",
+    "dress_weight",
+    "Use ritual beats, entrances, and public vow points to stage prioritizing what must be handled now.",
+    "Supports strained coordination under formality, audience judgment, and sacred or civic expectation."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-AFTERSHOCK-TRIAGE-V1.json",
+  "summary": "Aftershock triage in a ceremonial / formal scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
+  "support_strength": "high"
+}

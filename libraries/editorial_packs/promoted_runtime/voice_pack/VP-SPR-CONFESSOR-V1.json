@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "spiritually_restrained",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Spiritually restrained \u2014 confessor",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for voice archetype Spiritually restrained \u2014 confessor.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-SPR-CONFESSOR-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "measured counsel",
+    "quiet refusals",
+    "conscience listening",
+    "Speaks plainly but leaves room for conscience to work."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/spiritually_restrained/VP-SPR-CONFESSOR-V1.json",
+  "summary": "Stress narrows the voice into harder doctrine or nearly wordless endurance.",
+  "support_strength": "high"
+}

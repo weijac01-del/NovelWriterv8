@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "volatile_dominance-seeker",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Volatile dominance-seeker \u2014 neighborhood tyrant",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for voice archetype Volatile dominance-seeker \u2014 neighborhood tyrant.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-VOL-GANG-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "challenge openings",
+    "ownership language",
+    "status panic",
+    "Uses directness as force and tests whether anyone will resist it."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/volatile_dominance_seeker/VP-VOL-GANG-V1.json",
+  "summary": "Stress pushes the voice toward reckless overcommitment and abrupt humiliation spirals.",
+  "support_strength": "high"
+}

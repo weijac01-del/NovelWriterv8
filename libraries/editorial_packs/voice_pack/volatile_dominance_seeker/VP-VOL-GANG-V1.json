@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Volatile dominance-seeker \u2014 neighborhood tyrant",
+  "cadence_profile": {
+    "interruption_style": "overruns others",
+    "pause_style": "brief, dangerous hesitations",
+    "sentence_shape": "sharp bursts that lunge toward insult or command",
+    "turn_length_bias": "short-to-medium"
+  },
+  "definition": "Volatile dominance-seeker \u2014 neighborhood tyrant is a reusable voice-control record for bullies, insecure warlords, and people who escalate to keep control with recognizable rhythm, status behavior, and failure modes.",
+  "dialogue_markers": [
+    "challenge openings",
+    "ownership language",
+    "sudden volume spikes"
+  ],
+  "directness_profile": "Uses directness as force and tests whether anyone will resist it.",
+  "downstream_uses": [
+    {
+      "guidance": "Constrain dialogue and interiority generation to the archetype markers.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Check for false-note signals when characters lose archetype integrity.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Use the stress-shift and status behavior fields to repair flattened voice.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "one-note screaming",
+    "competent menace with no insecurity"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "crime",
+    "urban_drama"
+  ],
+  "hedging_profile": "low",
+  "humor_profile": "Varies by context but never overrides the core status behavior.",
+  "idiolect": {
+    "directness": "high",
+    "formality": "low",
+    "hedging_rate": "low",
+    "metaphor_tendency": "low",
+    "verbosity": "mid"
+  },
+  "interiority_markers": [
+    "status panic",
+    "injury memory",
+    "retaliation fantasy"
+  ],
+  "interruption_behavior": "overruns others",
+  "intimacy_behavior": "Confuses possession with closeness.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "calm nuance",
+      "self-reflective language"
+    ],
+    "preferred_terms": [
+      "mine",
+      "now",
+      "listen",
+      "don\u2019t",
+      "enough"
+    ],
+    "taboo_phrases": [
+      "comic-book rage barking",
+      "stock mob-boss threats"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "The diction record keeps the voice grounded in a matching register.",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use the voice precedent when this archetype collapses into generic dialogue.",
+      "record_id": "PREC-VOICE-HIGH-STATUS-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for voice archetype Volatile dominance-seeker \u2014 neighborhood tyrant.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-VOL-GANG-V1",
+  "repair_implication": {
+    "downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
+    "failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior.",
+    "repair_guidance": "Rebuild cadence, markers, and stress shift before revising content-level beats."
+  },
+  "role_context": "bullies, insecure warlords, and people who escalate to keep control",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence is used strategically and should reflect the archetype\u2019s control pattern.",
+  "status_behavior": "Claims dominance loudly because it does not feel secure.",
+  "stress_shift": "Stress pushes the voice toward reckless overcommitment and abrupt humiliation spirals.",
+  "support_strength": "high"
+}

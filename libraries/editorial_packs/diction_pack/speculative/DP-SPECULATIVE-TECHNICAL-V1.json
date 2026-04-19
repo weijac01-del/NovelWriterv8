@@ -1,0 +1,128 @@
+{
+  "authenticity_rules": [
+    "Every invented term must change a decision or a failure mode.",
+    "Use repeated system vocabulary consistently."
+  ],
+  "collocations": [
+    "hold the buffer",
+    "watch the drift",
+    "stabilize the load"
+  ],
+  "confusable_terms": [
+    "stable vs safe",
+    "drift vs failure"
+  ],
+  "core_terms": [
+    "system",
+    "load",
+    "stability",
+    "drift",
+    "interface",
+    "containment"
+  ],
+  "definition": "A diction record for speculative or high-technical settings where invented systems must sound operational rather than decorative.",
+  "density_guidance": "layered",
+  "dialogue_usage_pattern": [
+    "Use checkbacks, thresholds, and cautions.",
+    "Let veteran operators compress language more than novices.",
+    "Keep jargon attached to action."
+  ],
+  "domain": "speculative",
+  "downstream_uses": [
+    {
+      "guidance": "Select domain language and translation posture for draft prompts.",
+      "use_case": "prompt_shaping"
+    },
+    {
+      "guidance": "Reject confusable or over-dense terminology during revision.",
+      "use_case": "constraint_enforcement"
+    },
+    {
+      "guidance": "Use the false-note signals to repair domain diction drift.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "random syllable-heavy technobabble",
+    "science words standing in for actual stakes"
+  ],
+  "family": "diction_pack",
+  "genre_bias": [
+    "science_fiction",
+    "techno_thriller"
+  ],
+  "historical_or_period_notes": [
+    "Original speculative-technical register."
+  ],
+  "insider_usage_pattern": [
+    "Treat invented terms as if operators live with them daily.",
+    "Name thresholds, drift, and containment clearly.",
+    "Keep troubleshooting language causal."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "rationale": "Use a matching voice when command authority dominates diction.",
+      "record_id": "VP-COMMANDING-FIELD-LEADER-V1",
+      "relation": "tone_alignment"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Use diction precedent when terminology rings false.",
+      "record_id": "PREC-DICT-HIGH-TERMS-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "narrator_usage_pattern": [
+    "Translate system behavior through visible effect and risk.",
+    "Keep the reader oriented on what failure looks like.",
+    "Use invented terms sparingly per beat."
+  ],
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain speculative / advanced_systems_operations",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "reader_facing_goal": "Keep speculative systems language coherent, bounded, and easy to track in scene.",
+  "record_id": "DP-SPECULATIVE-TECHNICAL-V1",
+  "register_scope": "mid technical with translation pressure",
+  "repair_implication": {
+    "downstream_use": "Used for runtime pack selection, prompt shaping, and diction false-note repair.",
+    "failure_if_ignored": "If ignored, scenes either over-jargon the reader or flatten specialist social texture.",
+    "repair_guidance": "Rebuild lines around the core/support/confusable split and re-translate only the terms that carry stakes."
+  },
+  "schema_version": "library.diction-domain-record.v1",
+  "status_markers": [
+    "operator fluency",
+    "theorist abstraction"
+  ],
+  "subdomain": "advanced_systems_operations",
+  "support_strength": "high",
+  "support_terms": [
+    "calibrate",
+    "bleed",
+    "buffer",
+    "transfer",
+    "signal"
+  ],
+  "terms_to_avoid_or_limit": [
+    "techno-babble firehose",
+    "made-up terminology with no behavior impact"
+  ],
+  "terms_to_translate_for_reader": [
+    "feedback lattice",
+    "phase shear"
+  ],
+  "tone_variants": [
+    "clinical",
+    "barely-contained"
+  ]
+}

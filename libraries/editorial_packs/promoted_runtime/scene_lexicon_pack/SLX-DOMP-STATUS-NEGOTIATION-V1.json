@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "domestic_private",
+  "downstream_uses": [
+    "prompt_shaping",
+    "continuity_diagnostics",
+    "retrieval_selection"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Domestic Private \u2014 status negotiation",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for domestic private coverage bucket 'status_negotiation'.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-DOMP-STATUS-NEGOTIATION-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "texture_memory",
+    "kitchen_noise",
+    "Use household objects and rooms to stage a test of place in the room.",
+    "Supports courteous domination under familiar history and trapped intimacy."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/domestic_private/SLX-DOMP-STATUS-NEGOTIATION-V1.json",
+  "summary": "Status negotiation in a domestic private scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
+  "support_strength": "high"
+}

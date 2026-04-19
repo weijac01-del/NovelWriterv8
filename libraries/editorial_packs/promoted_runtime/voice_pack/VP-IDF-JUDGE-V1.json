@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "idealistic_formalist",
+  "downstream_uses": [
+    "controlled_generation",
+    "diagnostics",
+    "repair"
+  ],
+  "family": "voice_pack",
+  "label": "Idealistic formalist \u2014 civic judge",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for voice archetype Idealistic formalist \u2014 civic judge.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-IDF-JUDGE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "appeals to standard",
+    "balanced objections",
+    "duty-accounting",
+    "Frames conflict through standards, duty, and what should govern conduct."
+  ],
+  "source_record_path": "libraries/editorial_packs/voice_pack/idealistic_formalist/VP-IDF-JUDGE-V1.json",
+  "summary": "Stress hardens principle into rigidity or cracks it into private shame.",
+  "support_strength": "high"
+}

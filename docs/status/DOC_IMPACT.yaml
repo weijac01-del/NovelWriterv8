@@ -1,16 +1,22 @@
 result: doc_impact
-current_state_updated: false
-active_issues_updated: true
-active_issues_changes:
-  - "Added Canon Reset deferred-mechanics tracking item"
-current_state_sections: []
-justification: "Canon Reset adds four new architecture canon documents (13, 14, 15, 16), two ledgers under docs/architecture/ledgers/, and rewrite updates to all twelve existing canon documents. Doc 16 establishes a two-layer source-material model (Layer A repo-native, Layer B conceptual overlay) with eight repo-native buckets (A through H). No implementation behavior is introduced."
+current_state_updated: true
+active_issues_updated: false
+active_issues_changes: []
+current_state_sections:
+  - "Runtime and validation footprint"
+justification: "Implemented repo-side substantive library contracts, generated target-family record libraries, added richness validation/promotion gating, rewired runtime control selectors to promoted reductions, and replaced aggregate repair precedent loading with record-library loading."
 related_code_paths:
-  - "docs/architecture/"
-  - "docs/architecture/ledgers/"
-  - "docs/ACTIVE_ISSUES.md"
+  - "src/novelwriter/library_content/"
+  - "src/novelwriter/content_pipeline/build.py"
+  - "src/novelwriter/web/app.py"
+  - "src/novelwriter/repair/precedents.py"
+  - "src/novelwriter/scene_engine.py"
+  - "libraries/editorial_packs/"
+  - "libraries/repair_precedents/"
+  - "docs/CURRENT_STATE.md"
+  - "docs/content_pipeline.md"
 verification_summary:
-  - "canon cross-references consistent"
-  - "ledgers populated with Layer A repo-native evidence"
-  - "Layer B overlay tags applied without replacing Layer A"
-  - "no writer-facing code or schema changes"
+  - "repo-side target families validate against machine-enforced contracts"
+  - "richness and coverage thresholds pass for all five target families"
+  - "promotion manifest and promoted runtime catalogs regenerate from validated source libraries"
+  - "runtime-control selectors read promoted reductions instead of raw source records"

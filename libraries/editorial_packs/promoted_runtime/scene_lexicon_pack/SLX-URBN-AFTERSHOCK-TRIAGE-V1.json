@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "public_urban",
+  "downstream_uses": [
+    "prompt_shaping",
+    "continuity_diagnostics",
+    "retrieval_selection"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Public Urban \u2014 aftershock triage",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for public urban coverage bucket 'aftershock_triage'.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-URBN-AFTERSHOCK-TRIAGE-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "traffic_noise",
+    "crowd_flow",
+    "Use crossings, storefronts, public benches, and street obstacles to stage prioritizing what must be handled now.",
+    "Supports strained coordination under public witness, interruption, and anonymity."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/public_urban/SLX-URBN-AFTERSHOCK-TRIAGE-V1.json",
+  "summary": "Aftershock triage in a public urban scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
+  "support_strength": "high"
+}

@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "criminal",
+  "downstream_uses": [
+    "prompt_shaping",
+    "constraint_enforcement",
+    "repair"
+  ],
+  "family": "diction_pack",
+  "label": "Criminal \u2014 street level dealmaking",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for diction domain criminal / street_level_dealmaking",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "DP-CRIMINAL-STREET-DEAL-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "piece",
+    "drop",
+    "cartoon swagger",
+    "layered"
+  ],
+  "source_record_path": "libraries/editorial_packs/diction_pack/criminal/DP-CRIMINAL-STREET-DEAL-V1.json",
+  "summary": "Keep informal power language dangerous and specific without caricature.",
+  "support_strength": "high"
+}

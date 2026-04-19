@@ -1,0 +1,34 @@
+{
+  "coverage_bucket": "wilderness_exposure",
+  "downstream_uses": [
+    "prompt_shaping",
+    "continuity_diagnostics",
+    "retrieval_selection"
+  ],
+  "family": "scene_lexicon_pack",
+  "label": "Wilderness Exposure \u2014 public masking",
+  "provenance": {
+    "method": "matrix_driven_substantive_authoring",
+    "notes": "Authored for wilderness / exposure coverage bucket 'public_masking'.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "SLX-WILD-PUBLIC-MASKING-V1",
+  "schema_version": "library.runtime-option-record.v1",
+  "selection_cues": [
+    "weather",
+    "distance",
+    "Use navigation, shelter, and resource improvisation to stage covering conflict in plain sight.",
+    "Supports coded denial under survival dependence and misread capability."
+  ],
+  "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-PUBLIC-MASKING-V1.json",
+  "summary": "Public masking in a wilderness / exposure scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
+  "support_strength": "high"
+}
