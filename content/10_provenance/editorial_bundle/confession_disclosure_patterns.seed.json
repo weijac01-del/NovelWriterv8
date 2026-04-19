@@ -53,7 +53,9 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "dissertation_source",
       "notes": "High-value specialist source for confessional discourse and confessional outcome logic; keep corroboration flag."
-    }
+    },
+    "_layer": "static_governed_provenance_seed",
+    "_is_live_state": false
   },
   {
     "pack_id": "confession_disclosure_patterns",
@@ -109,7 +111,9 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "dissertation_source",
       "notes": "High-value specialist source for confessional discourse and confessional outcome logic; keep corroboration flag."
-    }
+    },
+    "_layer": "static_governed_provenance_seed",
+    "_is_live_state": false
   },
   {
     "pack_id": "confession_disclosure_patterns",
@@ -166,7 +170,9 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "dissertation_source",
       "notes": "High-value specialist source for confessional discourse and confessional outcome logic; keep corroboration flag."
-    }
+    },
+    "_layer": "static_governed_provenance_seed",
+    "_is_live_state": false
   },
   {
     "pack_id": "confession_disclosure_patterns",
@@ -222,7 +228,9 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "dissertation_source",
       "notes": "High-value specialist source for confessional discourse and confessional outcome logic; keep corroboration flag."
-    }
+    },
+    "_layer": "static_governed_provenance_seed",
+    "_is_live_state": false
   },
   {
     "pack_id": "confession_disclosure_patterns",
@@ -277,6 +285,8 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "dissertation_source",
       "notes": "High-value specialist source for confessional discourse and confessional outcome logic; keep corroboration flag."
-    }
+    },
+    "_layer": "static_governed_provenance_seed",
+    "_is_live_state": false
   }
 ]
