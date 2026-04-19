@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChapterDraftImportModal } from '../features/imports/ChapterDraftImportModal';
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Group, Panel, Separator } from 'react-resizable-panels';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   getArtifacts,
   getArtifactDetail,
@@ -436,6 +436,7 @@ function ReferenceSelectorGroup({
 
 export function WorkstationPage() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const queryClient = useQueryClient();
   const addToast = useAppStore((state) => state.addToast);
   const {
@@ -506,8 +507,20 @@ export function WorkstationPage() {
   const [selectedChapterId, setSelectedChapterId] = useState<string | null>(null);
   const [showReferencePane, setShowReferencePane] = useState(true);
   const [selectedReferenceId, setSelectedReferenceId] = useState<string | null>(null);
+  const [deepLinkError, setDeepLinkError] = useState<string | null>(null);
 
   const selectedChapter = chapters.find((chapter) => chapter.chapter_id === selectedChapterId) ?? null;
+  const deepLinkedChapterId = searchParams.get('chapter_id');
+  const deepLinkedPacketId = searchParams.get('packet_id');
+  const deepLinkedArtifactId = searchParams.get('artifact_id');
+  const requestedDeepLinkId = deepLinkedChapterId ?? deepLinkedPacketId ?? deepLinkedArtifactId;
+  const requestedDeepLinkType = deepLinkedChapterId
+    ? 'chapter_id'
+    : deepLinkedPacketId
+      ? 'packet_id'
+      : deepLinkedArtifactId
+        ? 'artifact_id'
+        : null;
 
   const childDocsByType = useMemo(() => {
     const map = new Map<string, Record<string, unknown>>();
@@ -657,6 +670,58 @@ export function WorkstationPage() {
     onError: (error: Error) => addToast(describeApiError(error, error.message), 'error'),
   });
 
+  useEffect(() => {
+    if (!requestedDeepLinkType || !requestedDeepLinkId || chapters.length === 0) return;
+    const packetByPacketId = new Map(
+      packets
+        .filter((packet) => typeof packet.packet_id === 'string' && packet.packet_id)
+        .map((packet) => [packet.packet_id, packet]),
+    );
+    const packetByArtifactId = new Map(
+      packets
+        .filter((packet) => typeof packet.artifact_id === 'string' && packet.artifact_id)
+        .map((packet) => [packet.artifact_id, packet]),
+    );
+
+    const target = requestedDeepLinkType === 'chapter_id'
+      ? chapters.find((chapter) => chapter.chapter_id === requestedDeepLinkId)
+      : requestedDeepLinkType === 'packet_id'
+        ? chapters.find((chapter) => chapter.packet_id === requestedDeepLinkId)
+          ?? (() => {
+            const packet = packetByPacketId.get(requestedDeepLinkId);
+            return packet ? chapters.find((chapter) => chapter.chapter_id === packet.chapter_id) : undefined;
+          })()
+        : (() => {
+          const packet = packetByArtifactId.get(requestedDeepLinkId);
+          if (!packet) return undefined;
+          return chapters.find((chapter) => chapter.chapter_id === packet.chapter_id);
+        })();
+
+    if (!target) {
+      setDeepLinkError(
+        `Writing Studio could not resolve ${requestedDeepLinkType} "${requestedDeepLinkId}" to a chapter in this project.`,
+      );
+      return;
+    }
+
+    setSelectedChapterId(target.chapter_id);
+    setDeepLinkError(null);
+    const next = new URLSearchParams(searchParams);
+    next.delete('chapter_id');
+    next.delete('packet_id');
+    next.delete('artifact_id');
+    setSearchParams(next, { replace: true });
+  }, [chapters, packets, requestedDeepLinkId, requestedDeepLinkType, searchParams, setSearchParams]);
+
+  const clearDeepLink = useCallback(() => {
+    const next = new URLSearchParams(searchParams);
+    next.delete('chapter_id');
+    next.delete('packet_id');
+    next.delete('artifact_id');
+    setSearchParams(next, { replace: true });
+    setDeepLinkError(null);
+  }, [searchParams, setSearchParams]);
+
   if (
     resolution === 'resolving'
     || packetsQuery.isLoading
@@ -731,6 +796,16 @@ export function WorkstationPage() {
           {showReferencePane ? 'Hide references' : 'Show references'}
         </button>
       </div>
+      {deepLinkError ? (
+        <div className="card" role="alert" data-testid="writing-studio-deeplink-error" style={{ marginBottom: '0.75rem' }}>
+          <div className="card-body" style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', alignItems: 'center' }}>
+            <span className="text-sm">{deepLinkError}</span>
+            <button className="btn btn-ghost btn-sm" type="button" onClick={clearDeepLink}>
+              Clear deep-link
+            </button>
+          </div>
+        </div>
+      ) : null}
 
       {chapters.length === 0 ? (
         (() => {

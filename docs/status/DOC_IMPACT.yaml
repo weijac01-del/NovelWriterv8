@@ -1,3 +1,10 @@
+result: doc_impact
+current_state_updated: true
+active_issues_updated: false
+active_issues_changes: []
+current_state_sections:
+  - "Product surfaces and ownership"
+justification: "Updated contributor-truth deep-link contract wording to match live supported precedence (`chapter_id`, `packet_id`, `artifact_id`) and explicit artifact-id resolution behavior in Writing Studio."
 result: no_doc_impact
 justification: "PR23 public-reveal defect fix rewrote three lane records with family-native mechanics, strengthened pseudo-variety validator/test coverage, and regenerated promoted runtime/manifest artifacts without changing user-facing workflow behavior."
 related_code_paths:

@@ -49,21 +49,29 @@ const ARTIFACT_TABS = [
 function getOwningSurfaceAction(options: {
   artifactId: string;
   artifactType: string;
+  chapterId: string | null;
+  packetId: string | null;
   projectId: string | null;
   isNovelSpec: boolean;
 }): { label: string; path: string } {
-  const { artifactId, artifactType, projectId, isNovelSpec } = options;
+  const { artifactId, artifactType, chapterId, packetId, projectId, isNovelSpec } = options;
+  const documentClass = classifyWriterDocumentType(artifactType);
+  if (documentClass === 'blueprint_section') return { label: '✏️ Open Blueprint', path: `/blueprint?artifact_id=${encodeURIComponent(artifactId)}` };
+  if (documentClass === 'planning_document') return { label: '✏️ Open Planning Studio', path: `/planning?artifact_id=${encodeURIComponent(artifactId)}` };
+  if (documentClass === 'chapter_text') {
+    const deepLink = chapterId
+      ? `chapter_id=${encodeURIComponent(chapterId)}`
+      : packetId
+        ? `packet_id=${encodeURIComponent(packetId)}`
+        : `artifact_id=${encodeURIComponent(artifactId)}`;
+    return { label: '✏️ Open Writing Studio', path: `/workstation?${deepLink}` };
+  }
   if (!projectId) {
     return {
       label: isNovelSpec ? '✏️ Open Blueprint Editor' : '✏️ Edit',
       path: `/editor/${encodeURIComponent(artifactId)}`,
     };
   }
-
-  const documentClass = classifyWriterDocumentType(artifactType);
-  if (documentClass === 'blueprint_section') return { label: '✏️ Open Blueprint', path: `/blueprint?artifact_id=${encodeURIComponent(artifactId)}` };
-  if (documentClass === 'planning_document') return { label: '✏️ Open Planning Studio', path: `/planning?artifact_id=${encodeURIComponent(artifactId)}` };
-  if (documentClass === 'chapter_text') return { label: '✏️ Open Writing Studio', path: `/workstation?artifact_id=${encodeURIComponent(artifactId)}` };
   return { label: '✏️ Edit', path: `/editor/${encodeURIComponent(artifactId)}` };
 }
 
@@ -229,6 +237,8 @@ export function ArtifactDetailPage() {
   const primaryAction = getOwningSurfaceAction({
     artifactId: artifactId!,
     artifactType: artifact.metadata.type,
+    chapterId: typeof artifact.chapter_id === 'string' ? artifact.chapter_id : null,
+    packetId: typeof artifact.packet_id === 'string' ? artifact.packet_id : null,
     projectId: artifactProjectId,
     isNovelSpec,
   });

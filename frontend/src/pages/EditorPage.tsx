@@ -324,12 +324,22 @@ export function EditorPage() {
   const isSpecReviewFlow = searchParams.get('workflow') === 'spec-review' && isNovelSpec;
   const artifactProjectId = artifactQuery.data?.project_id ?? null;
   const documentClass = classifyWriterDocumentType(artifact.metadata.type);
+  const chapterRouteId = typeof artifact.chapter_id === 'string' && artifact.chapter_id.trim().length > 0
+    ? artifact.chapter_id
+    : null;
+  const packetRouteId = typeof artifact.packet_id === 'string' && artifact.packet_id.trim().length > 0
+    ? artifact.packet_id
+    : null;
   const compatibilityOwnerPath = documentClass === 'blueprint_section'
     ? buildProjectPath('/blueprint', artifactProjectId, { artifact_id: artifact.metadata.id })
     : documentClass === 'planning_document'
       ? buildProjectPath('/planning', artifactProjectId, { artifact_id: artifact.metadata.id })
       : documentClass === 'chapter_text'
-        ? buildProjectPath('/workstation', artifactProjectId, { artifact_id: artifact.metadata.id })
+        ? buildProjectPath('/workstation', artifactProjectId, {
+          ...(chapterRouteId ? { chapter_id: chapterRouteId } : {}),
+          ...(!chapterRouteId && packetRouteId ? { packet_id: packetRouteId } : {}),
+          ...(!chapterRouteId && !packetRouteId ? { artifact_id: artifact.metadata.id } : {}),
+        })
         : null;
   const compatibilityOwnerLabel = documentClass === 'blueprint_section'
     ? WRITER_SURFACE_LABELS.blueprint
@@ -338,6 +348,14 @@ export function EditorPage() {
       : documentClass === 'chapter_text'
         ? WRITER_SURFACE_LABELS.writing_studio
         : null;
+  const ownerScopedCompatibilityDocument = compatibilityOwnerPath !== null;
+  const compatibilityOwnerActionLabel = compatibilityOwnerPath
+    ? `Open ${compatibilityOwnerLabel}`
+    : null;
+  const canNavigateToCompatibilityOwner = Boolean(artifactProjectId && compatibilityOwnerPath);
+  const compatibilityOwnershipDetail = !artifactProjectId
+    ? 'Project linkage is missing for this owned document, so this compatibility route stays read-only.'
+    : 'Use this route for deep links only. Editing is intentionally deferred to the owning surface.';
   const dependencies = artifact.dependencies ?? [];
   const downstreamImpactErrors = dependencies
     .filter((dep) => dep.needs_reconcile || dep.needs_review || dep.reconcile_state === 'required' || dep.freshness_state !== 'fresh')
@@ -484,16 +502,18 @@ export function EditorPage() {
     </div>
   );
 
-  if (compatibilityOwnerPath && artifactProjectId) {
+  if (ownerScopedCompatibilityDocument) {
     return (
       <EmptyState
         title="Compatibility editor is read-only for owned documents"
         message={`This document is owned by ${compatibilityOwnerLabel}.`}
-        detail="Use this route for deep links only. Editing is intentionally deferred to the owning surface."
-        action={{
-          label: `Open ${compatibilityOwnerLabel}`,
-          onClick: () => navigate(compatibilityOwnerPath),
-        }}
+        detail={compatibilityOwnershipDetail}
+        action={canNavigateToCompatibilityOwner && compatibilityOwnerActionLabel
+          ? {
+            label: compatibilityOwnerActionLabel,
+            onClick: () => navigate(compatibilityOwnerPath),
+          }
+          : undefined}
       />
     );
   }
