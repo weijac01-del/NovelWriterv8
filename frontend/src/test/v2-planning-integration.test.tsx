@@ -154,4 +154,19 @@ describe('V2 Planning Studio integration — Wave 1 Chapter Packets', () => {
     expect(isCommitAllowed('ambiguous')).toBe(false);
     expect(isCommitAllowed('malformed')).toBe(false);
   });
+
+  it('post-commit planning_notes are coerced to rich-text before entering editor state', async () => {
+    // synthesize_planning_notes produces plain text with newlines, not HTML.
+    // coerceStoredRichText must convert it so the editor receives valid rich text.
+    const { coerceStoredRichText } = await import('../utils/richText');
+
+    // Typical plain-text output from synthesize_planning_notes
+    const committedNotes = 'Chapter Job\nIntroduce the protagonist\n\nOpening State\nElena arrives';
+
+    const coerced = coerceStoredRichText(committedNotes);
+
+    // Must be wrapped in HTML — not left as raw plain text
+    expect(coerced).toContain('<p>');
+    expect(coerced).not.toBe(committedNotes);
+  });
 });

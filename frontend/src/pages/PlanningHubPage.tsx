@@ -289,13 +289,15 @@ function ChapterPacketEditorPanel({
     if (!response.success) {
       throw new Error(response.error ?? 'Commit failed.');
     }
-    // Update local draft state to reflect committed values immediately
+    // Update local draft state to reflect committed values immediately.
+    // planning_notes must go through coerceStoredRichText so the rich-text
+    // editor receives the same representation used at initialisation.
     const committed = response.committed_fields ?? {};
     if (committed.title || committed.planning_notes) {
       setDraft((prev) => ({
         title: typeof committed.title === 'string' ? committed.title : prev.title,
         planning_notes: typeof committed.planning_notes === 'string'
-          ? committed.planning_notes
+          ? coerceStoredRichText(committed.planning_notes)
           : prev.planning_notes,
       }));
     }

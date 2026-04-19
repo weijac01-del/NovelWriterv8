@@ -153,16 +153,16 @@ def check_chapter_packet_semantics(fields: dict[str, Any]) -> list[ImportError]:
                         )
                     )
 
-    # chapter_job should not be too generic
+    # chapter_job must have enough substance to be actionable (hard error)
     if isinstance(chapter_job, str) and chapter_job.strip():
         words = chapter_job.strip().split()
         if len(words) < 5:
             errors.append(
                 ImportError(
                     error_code="shallow_chapter_job",
-                    message="Chapter job description appears too brief to be actionable.",
+                    message="Chapter job description is too brief to be actionable (fewer than 5 words).",
                     field_path="chapter_job",
-                    severity=ImportErrorSeverity.warning,
+                    severity=ImportErrorSeverity.error,
                 )
             )
 

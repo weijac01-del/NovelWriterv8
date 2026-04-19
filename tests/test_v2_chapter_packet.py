@@ -151,6 +151,11 @@ class TestChapterPacketSemantics:
         fields = {"chapter_job": "Do stuff"}
         errors = check_chapter_packet_semantics(fields)
         assert any(e.error_code == "shallow_chapter_job" for e in errors)
+        # shallow_chapter_job is a hard error (not a warning) — insufficient depth blocks commit
+        assert any(
+            e.error_code == "shallow_chapter_job" and e.severity.value == "error"
+            for e in errors
+        )
 
     def test_rich_content_no_warnings(self):
         fields = {
@@ -209,13 +214,10 @@ class TestChapterPacketFixtures:
             "incomplete_generic_summary.json", content, PlanningDocumentKind.chapter_packet
         )
         assert env is not None
-        # Content is too shallow / generic (chapter_job is "Continue the story")
-        # But structurally valid, so classification depends on field depth
-        # The classifier checks required fields — they are present but shallow
-        assert result.classification in {
-            ClassificationState.acceptable,
-            ClassificationState.incomplete,
-        }
+        # chapter_job "Continue the story" is < 5 words — fails the actionability check.
+        # This is a hard error from the semantic checker, so classification is incomplete.
+        assert result.classification == ClassificationState.incomplete
+        assert any(e.error_code == "shallow_chapter_job" for e in result.errors)
 
     def test_ambiguous_multi_chapter_fixture(self):
         content = _load_fixture("ambiguous_multi_chapter.json")
