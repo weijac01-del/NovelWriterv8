@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { getProjects, getRuns } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
@@ -151,7 +151,15 @@ export function ProjectSelectionPage() {
         <div className="hero-section">
           <h1 className="hero-title">Start your first novel</h1>
           <p className="hero-subtitle">
-            Create a project to begin planning, drafting, and refining your novel with structured guidance. Use <strong>New Project</strong> in the left rail to get started.
+            Create a project to begin planning, drafting, and refining your novel with structured guidance.
+          </p>
+          <div className="hero-actions">
+            <Link to="/new-project" className="btn btn-primary hero-new-project-btn">
+              New Project
+            </Link>
+          </div>
+          <p className="text-xs text-muted hero-rail-hint">
+            You can also use <strong>New Project</strong> in the left sidebar at any time.
           </p>
         </div>
       )}

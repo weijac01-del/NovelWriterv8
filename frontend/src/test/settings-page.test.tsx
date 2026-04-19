@@ -54,7 +54,8 @@ describe('SettingsPage', () => {
 
     expect(await screen.findByText('Connected to https://engine.example.com')).toBeInTheDocument();
     expect(screen.getByText('Saved')).toBeInTheDocument();
-    expect(screen.getByText('Disabled')).toBeInTheDocument();
+    // 'cache_enabled' is not in the user-safe allowlist, so 'Disabled' must not appear in technical details
+    expect(screen.queryByText('Disabled')).not.toBeInTheDocument();
     expect(screen.queryByText('true')).not.toBeInTheDocument();
   });
 

@@ -6559,6 +6559,58 @@ a:focus-visible {
   margin-bottom: 0.65rem;
 }
 
+/* Search desktop two-column layout */
+.search-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.search-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.search-main {
+  min-width: 0;
+}
+
+.search-main-empty {
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.search-sidebar-empty {
+  border: none;
+  background: none;
+  padding: var(--space-1) 0;
+}
+
+/* At desktop widths, sidebar holds controls + suggestions, main shows results */
+@media (min-width: 860px) {
+  .search-layout {
+    grid-template-columns: 280px 1fr;
+    align-items: start;
+  }
+}
+
+/* Hero section refinements for empty project state */
+.hero-rail-hint {
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+/* Projects page desktop: tighter minimum card width for more columns */
+@media (min-width: 860px) {
+  .project-cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
 @media (max-width: 760px) {
   .new-project-field-row {
     grid-template-columns: 1fr;

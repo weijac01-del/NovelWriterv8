@@ -11,14 +11,16 @@ import { formatProviderFieldLabel } from '../utils/displayLabels';
 import { useAppStore, type ThemePreference } from '../store/appStore';
 import type { ProviderConfig } from '../types/api';
 
-// All provider config keys that must be excluded from the user-facing technical
-// details panel. Includes standard non-display fields (provider_id, display_name,
-// enabled, active) plus internal implementation keys that must never be surfaced
-// to users (engine type, mock posture, connection type, runtime mode, etc.).
-const INTERNAL_PROVIDER_KEYS = new Set([
-  'provider_id', 'display_name', 'enabled', 'active',
-  'provider_type', 'engine_type', 'mock_mode', 'connection_type',
-  'runtime_mode', 'connection_posture', 'is_mock', 'use_mock',
+// Strict allowlist of provider config keys that are safe to show users.
+// Any key NOT in this set is hidden from the technical details panel, even
+// if the backend adds new internal fields later. This is an allowlist, not
+// a blacklist — only explicitly approved fields can appear.
+const USER_SAFE_PROVIDER_KEYS = new Set([
+  'model_name', 'model',
+  'api_endpoint', 'endpoint', 'base_url',
+  'max_tokens', 'temperature',
+  'cost_per_1k_input', 'cost_per_1k_output',
+  'api_key', 'api_token', 'access_key',
 ]);
 
 function providerStatus(provider: ProviderConfig): { label: string; variant: 'success' | 'warning' | 'neutral' } {
@@ -129,7 +131,7 @@ export function SettingsPage() {
           <div className="settings-engine-list">
             {providers.map((provider) => {
               const status = providerStatus(provider);
-              const technical = Object.entries(provider).filter(([k]) => !INTERNAL_PROVIDER_KEYS.has(k));
+              const technical = Object.entries(provider).filter(([k]) => USER_SAFE_PROVIDER_KEYS.has(k));
               return (
                 <section key={provider.provider_id} className="settings-engine-card" aria-label={`${provider.display_name} settings`}>
                   <div className="settings-engine-card-header">

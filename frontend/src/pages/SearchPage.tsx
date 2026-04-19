@@ -5,7 +5,7 @@ import { globalSearch } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { buildProjectPath } from '../utils/projectRoutes';
-import { formatSearchResultKind } from '../utils/displayLabels';
+import { formatSearchResultKind, formatSearchResultFallbackTitle } from '../utils/displayLabels';
 
 const SCOPE_DESCRIPTIONS: Record<'all' | 'run' | 'artifact', string> = {
   all: 'Search projects and documents together, with workflow runs included.',
@@ -80,7 +80,7 @@ export function SearchPage() {
   }, [results]);
 
   return (
-    <div className="search-page">
+    <div className="search-page search-page--desktop-split">
       <div className="page-header search-page-header">
         <div>
           <h1 className="page-title">Search</h1>
@@ -88,105 +88,117 @@ export function SearchPage() {
         </div>
       </div>
 
-      <div className="card page-card--wide search-toolbar-card" style={{ marginBottom: '0.75rem' }}>
-        <div className="card-body" style={{ display: 'grid', gap: '0.75rem' }}>
-          <input
-            id="search-page-input"
-            className="input search-main-input"
-            placeholder="Search project name, chapter title, workflow, or document…"
-            value={query}
-            onChange={(e) => applyQuery(e.target.value)}
-            aria-label="Project, workflow, and document search"
-          />
-          {query.trim().length > 0 && query.trim().length < 2 && (
-            <p className="text-xs text-muted">Type one more character to start searching.</p>
-          )}
-          <div className="search-scope-toggle" role="group" aria-label="Search scope">
-            <button className={`btn btn-sm ${scope === 'all' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('all')}>All results</button>
-            <button className={`btn btn-sm ${scope === 'run' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('run')}>Workflow runs</button>
-            <button className={`btn btn-sm ${scope === 'artifact' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('artifact')}>Documents</button>
+      <div className="search-layout">
+        <aside className="search-sidebar">
+          <div className="card search-toolbar-card">
+            <div className="card-body" style={{ display: 'grid', gap: '0.75rem' }}>
+              <input
+                id="search-page-input"
+                className="input search-main-input"
+                placeholder="Search project name, chapter title, workflow, or document…"
+                value={query}
+                onChange={(e) => applyQuery(e.target.value)}
+                aria-label="Project, workflow, and document search"
+              />
+              {query.trim().length > 0 && query.trim().length < 2 && (
+                <p className="text-xs text-muted">Type one more character to start searching.</p>
+              )}
+              <div className="search-scope-toggle" role="group" aria-label="Search scope">
+                <button className={`btn btn-sm ${scope === 'all' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('all')}>All results</button>
+                <button className={`btn btn-sm ${scope === 'run' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('run')}>Workflow runs</button>
+                <button className={`btn btn-sm ${scope === 'artifact' ? 'btn-primary' : 'btn-secondary'} search-scope-btn`} onClick={() => setScope('artifact')}>Documents</button>
+              </div>
+              <p className="text-xs text-muted">{SCOPE_DESCRIPTIONS[scope]}</p>
+            </div>
           </div>
-          <p className="text-xs text-muted">{SCOPE_DESCRIPTIONS[scope]}</p>
-        </div>
-      </div>
 
-      {query.trim().length < 2 ? (
-        <div className="search-empty-note">
-          <p className="search-empty-title">Search everything in your project</p>
-          <p className="search-empty-body">Find chapter drafts, Blueprint documents, editorial reviews, and workflow history from one place.</p>
-          <div className="search-suggestion-row">
-            {QUICK_SEARCH_SUGGESTIONS.map((suggestion) => (
-              <button key={suggestion} type="button" className="search-suggestion-chip" onClick={() => applyQuery(suggestion)}>
-                {suggestion}
-              </button>
-            ))}
-          </div>
-          {recentQueries.length > 0 && (
-            <div>
-              <p className="text-xs text-muted" style={{ marginTop: '0.7rem', marginBottom: '0.35rem' }}>Recent</p>
+          {query.trim().length < 2 && (
+            <div className="search-empty-note search-sidebar-empty">
+              <p className="search-empty-title">Search everything in your project</p>
+              <p className="search-empty-body">Find chapter drafts, Blueprint documents, editorial reviews, and workflow history from one place.</p>
               <div className="search-suggestion-row">
-                {recentQueries.map((recent) => (
-                  <button key={recent} type="button" className="search-suggestion-chip" onClick={() => applyQuery(recent)}>
-                    {recent}
+                {QUICK_SEARCH_SUGGESTIONS.map((suggestion) => (
+                  <button key={suggestion} type="button" className="search-suggestion-chip" onClick={() => applyQuery(suggestion)}>
+                    {suggestion}
                   </button>
                 ))}
               </div>
-            </div>
-          )}
-        </div>
-      ) : searchQuery.isLoading ? (
-        <LoadingSpinner message="Searching..." />
-      ) : (
-        <section className="search-results">
-          <div className="search-results-header">
-            <h3 className="card-title">Results ({results.length})</h3>
-          </div>
-          {results.length === 0 ? (
-            <div className="search-empty-note">No matches found. Try a different term — project title, chapter name, or a word from your Blueprint.</div>
-          ) : (
-            <div className="space-y-3">
-              {Object.entries(grouped).map(([kind, items]) => (
-                <div key={kind}>
-                  <h4 className="text-sm" style={{ marginBottom: '0.5rem', fontWeight: 600 }}>{formatSearchResultKind(kind)}</h4>
-                  <div className="space-y-2">
-                    {items.map((result) => {
-                      const summary = result.summary as Record<string, unknown>;
-                      const projectId = typeof summary.project_id === 'string' ? summary.project_id : null;
-                      const projectTitle = typeof summary.project_title === 'string' ? summary.project_title : projectId;
-                      const action = () => {
-                        if (projectId) setCurrentProject(projectId, projectTitle ?? projectId);
-                        if (result.kind === 'run') {
-                          navigate(buildProjectPath('/new-run', projectId, { run_id: result.id, resume: 1 }));
-                          return;
-                        }
-                        navigate(buildProjectPath(`/artifacts/${encodeURIComponent(result.id)}`, projectId));
-                      };
-                      return (
-                        <div key={`${result.kind}-${result.id}`} className="binder-row">
-                          <div>
-                            <strong>
-                              {typeof summary.title === 'string' && summary.title
-                                ? summary.title
-                                : `${formatSearchResultKind(result.kind)} result`}
-                            </strong>
-                            <div className="text-sm text-muted">
-                              {projectTitle ? `${projectTitle} · ` : ''}
-                              {formatSearchResultKind(result.kind)}
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <button className="btn btn-secondary btn-sm" onClick={action}>{result.kind === 'run' ? 'Open Workflow' : 'Open Document'}</button>
-                          </div>
-                        </div>
-                      );
-                    })}
+              {recentQueries.length > 0 && (
+                <div>
+                  <p className="text-xs text-muted" style={{ marginTop: '0.7rem', marginBottom: '0.35rem' }}>Recent</p>
+                  <div className="search-suggestion-row">
+                    {recentQueries.map((recent) => (
+                      <button key={recent} type="button" className="search-suggestion-chip" onClick={() => applyQuery(recent)}>
+                        {recent}
+                      </button>
+                    ))}
                   </div>
                 </div>
-              ))}
+              )}
             </div>
           )}
-        </section>
-      )}
+        </aside>
+
+        <main className="search-main">
+          {query.trim().length < 2 ? (
+            <div className="search-main-empty" data-testid="search-main-empty-hint">
+              <p className="search-empty-body">Type in the search box to get started.</p>
+            </div>
+          ) : searchQuery.isLoading ? (
+            <LoadingSpinner message="Searching..." />
+          ) : (
+            <section className="search-results">
+              <div className="search-results-header">
+                <h3 className="card-title">Results ({results.length})</h3>
+              </div>
+              {results.length === 0 ? (
+                <div className="search-empty-note">No matches found. Try a different term — project title, chapter name, or a word from your Blueprint.</div>
+              ) : (
+                <div className="space-y-3">
+                  {Object.entries(grouped).map(([kind, items]) => (
+                    <div key={kind}>
+                      <h4 className="text-sm" style={{ marginBottom: '0.5rem', fontWeight: 600 }}>{formatSearchResultKind(kind)}</h4>
+                      <div className="space-y-2">
+                        {items.map((result) => {
+                          const summary = result.summary as Record<string, unknown>;
+                          const projectId = typeof summary.project_id === 'string' ? summary.project_id : null;
+                          const projectTitle = typeof summary.project_title === 'string' ? summary.project_title : projectId;
+                          const action = () => {
+                            if (projectId) setCurrentProject(projectId, projectTitle ?? projectId);
+                            if (result.kind === 'run') {
+                              navigate(buildProjectPath('/new-run', projectId, { run_id: result.id, resume: 1 }));
+                              return;
+                            }
+                            navigate(buildProjectPath(`/artifacts/${encodeURIComponent(result.id)}`, projectId));
+                          };
+                          return (
+                            <div key={`${result.kind}-${result.id}`} className="binder-row">
+                              <div>
+                                <strong>
+                                  {typeof summary.title === 'string' && summary.title
+                                    ? summary.title
+                                    : formatSearchResultFallbackTitle(result.kind)}
+                                </strong>
+                                <div className="text-sm text-muted">
+                                  {projectTitle ? `${projectTitle} · ` : ''}
+                                  {formatSearchResultKind(result.kind)}
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <button className="btn btn-secondary btn-sm" onClick={action}>{result.kind === 'run' ? 'Open Workflow' : 'Open Document'}</button>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+        </main>
+      </div>
     </div>
   );
 }

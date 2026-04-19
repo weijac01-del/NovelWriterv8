@@ -65,7 +65,7 @@ describe('project selection page', () => {
     expect(screen.queryByRole('button', { name: /create your first project/i })).not.toBeInTheDocument();
   });
 
-  it('does not render in-page new project CTAs when no projects exist', async () => {
+  it('renders a direct in-page New Project CTA when no projects exist', async () => {
     vi.mocked(getProjects).mockResolvedValue({ projects: [] } as never);
     useAppStore.setState({
       currentProjectId: null,
@@ -80,9 +80,12 @@ describe('project selection page', () => {
       expect(screen.getByRole('heading', { name: /Start your first novel/ })).toBeInTheDocument(),
     );
     expect(screen.getByText(/create a project to begin planning/i)).toBeInTheDocument();
-    // Text is split by a <strong> element; verify the paragraph contains both parts
-    const heroP = screen.getByText(/create a project to begin planning/i).closest('p');
-    expect(heroP).toHaveTextContent('left rail');
+    // In-content CTA must be present as a direct link — not rail-only
+    expect(screen.getByRole('link', { name: /new project/i })).toBeInTheDocument();
+    // Rail hint should also remain visible as secondary guidance
+    const railHint = screen.getByText(/You can also use/i);
+    expect(railHint).toBeInTheDocument();
+    // Must not surface old button-only CTAs
     expect(screen.queryByRole('button', { name: /new project/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /create your first project/i })).not.toBeInTheDocument();
   });

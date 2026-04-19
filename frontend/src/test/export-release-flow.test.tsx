@@ -641,7 +641,7 @@ describe('ExportPage integration', () => {
   });
 
   describe('Export readiness honesty', () => {
-    it('shows blockers and disables export when truly blocked', async () => {
+    it('shows blockers and disables export when truly blocked — no disabled theater buttons', async () => {
       vi.mocked(getProjectHandoffState).mockResolvedValue(
         defaultHandoff({
           is_export_ready: false,
@@ -670,6 +670,59 @@ describe('ExportPage integration', () => {
       expect(badges.length).toBeGreaterThanOrEqual(1);
       // Primary export action should NOT be visible
       expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
+      // Export Actions card must NOT render when blocked (no theater buttons)
+      expect(screen.queryByTestId('export-actions')).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /show blocked export actions/i })).not.toBeInTheDocument();
+    });
+
+    it('export action buttons use normalized user-facing labels, not raw backend labels', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff());
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph({
+        active_checkpoint_id: 'ACTIVE-CP-001',
+        export_actions: [
+          {
+            scope: 'release',
+            label: 'Export Release',
+            description: 'Full release export',
+            checkpoint_id: null,
+            artifact_id: null,
+            available: true,
+          },
+          {
+            scope: 'project',
+            label: 'Export Project',
+            description: 'Project export',
+            checkpoint_id: 'EXPLICIT-CP-002',
+            artifact_id: null,
+            available: true,
+          },
+        ],
+      }) as never);
+      vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets({
+        release_state: { ready: true, approved_count: 3, total_count: 3, blockers: [] },
+      }) as never);
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      // Normalized labels must appear; raw backend labels must not
+      await waitFor(() => {
+        expect(screen.getByTestId('export-actions')).toBeInTheDocument();
+      });
+      // Both buttons use normalized labels (one may also appear as primary action)
+      const manuscriptBtns = screen.getAllByRole('button', { name: 'Export Manuscript' });
+      expect(manuscriptBtns.length).toBeGreaterThanOrEqual(1);
+      const packageBtns = screen.getAllByRole('button', { name: 'Export Project Package' });
+      expect(packageBtns.length).toBeGreaterThanOrEqual(1);
+      // Raw backend labels must never surface
+      expect(screen.queryByText('Export Release')).not.toBeInTheDocument();
+      expect(screen.queryByText('Export Project')).not.toBeInTheDocument();
     });
 
     it('governance blocking conditions appear as blockers, not warnings', async () => {
@@ -838,8 +891,8 @@ describe('ExportPage integration', () => {
       expect(await screen.findByTestId('export-not-meaningful')).toBeInTheDocument();
       expect(screen.getByText('Continue in Writing Studio')).toBeInTheDocument();
       expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
-      expect(screen.queryByText('Export Release')).not.toBeInTheDocument();
-      expect(screen.queryByText('Export Project')).not.toBeInTheDocument();
+      expect(screen.queryByText('Export Manuscript')).not.toBeInTheDocument();
+      expect(screen.queryByText('Export Project Package')).not.toBeInTheDocument();
     });
 
     it('shows "Not Ready Yet" (not "Blocked") when progress is simply incomplete', async () => {
@@ -949,8 +1002,8 @@ describe('ExportPage integration', () => {
       );
 
       expect(await screen.findByTestId('export-not-meaningful')).toBeInTheDocument();
-      expect(screen.queryByText('Export Release')).not.toBeInTheDocument();
-      expect(screen.queryByText('Export Project')).not.toBeInTheDocument();
+      expect(screen.queryByText('Export Manuscript')).not.toBeInTheDocument();
+      expect(screen.queryByText('Export Project Package')).not.toBeInTheDocument();
     });
 
     it('keeps every export action paused when exportAllowed is false despite meaningful chapter progress', async () => {
@@ -997,9 +1050,10 @@ describe('ExportPage integration', () => {
       expect(screen.getAllByText('Not Ready Yet').length).toBeGreaterThanOrEqual(1);
       expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
 
-      fireEvent.click(await screen.findByRole('button', { name: 'Show paused export actions' }));
-      expect(await screen.findByRole('button', { name: 'Export Release' })).toBeDisabled();
-      expect(screen.getByRole('button', { name: 'Export Project' })).toBeDisabled();
+      // Export Actions card must not render when actionsMode is 'disabled' — no theater buttons
+      expect(screen.queryByTestId('export-actions')).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /show paused export actions/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /show blocked export actions/i })).not.toBeInTheDocument();
     });
 
     it('shows a truthful unavailable state when chapter packets cannot be loaded', async () => {
@@ -1024,7 +1078,7 @@ describe('ExportPage integration', () => {
       expect(screen.queryByTestId('export-progress-loading')).not.toBeInTheDocument();
       expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
       expect(screen.getByText('Chapter readiness data is unavailable')).toBeInTheDocument();
-      expect(screen.queryByText('Export Release')).not.toBeInTheDocument();
+      expect(screen.queryByText('Export Manuscript')).not.toBeInTheDocument();
     });
 
     it('keeps loading and unavailable fallback states distinct while chapter progress is still loading', async () => {
@@ -1054,7 +1108,7 @@ describe('ExportPage integration', () => {
       expect(screen.queryByTestId('export-progress-unavailable')).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Retry chapter readiness' })).not.toBeInTheDocument();
       expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
-      expect(screen.queryByText('Export Release')).not.toBeInTheDocument();
+      expect(screen.queryByText('Export Manuscript')).not.toBeInTheDocument();
       resolvePackets(defaultPackets({
         release_state: null,
       }));
@@ -1163,7 +1217,7 @@ describe('ExportPage integration', () => {
       fireEvent.click(summaryDisclosure);
       const nextStepLink = await screen.findByRole('link', { name: 'Open Blueprint' });
       expect(nextStepLink).toHaveAttribute('href', `/blueprint?project_id=${PROJECT_ID}`);
-      expect(screen.queryByText('Export Release')).not.toBeInTheDocument();
+      expect(screen.queryByText('Export Manuscript')).not.toBeInTheDocument();
     });
 
     it('uses chapter-packet fallback when release state is missing to confirm meaningful progress', async () => {
@@ -1219,7 +1273,8 @@ describe('ExportPage integration', () => {
 
       expect(await screen.findByText('Ready')).toBeInTheDocument();
       expect(screen.queryByTestId('export-progress-unavailable')).not.toBeInTheDocument();
-      expect(screen.getByText('Export Release')).toBeInTheDocument();
+      // Export action must be present (may appear in primary CTA and/or actions card)
+      expect(screen.getAllByText('Export Manuscript').length).toBeGreaterThanOrEqual(1);
     });
   });
 
@@ -1269,12 +1324,15 @@ describe('ExportPage integration', () => {
         { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
       );
 
-      // The export action buttons should be present
+      // The export action buttons should be present (may appear in primary CTA and/or actions card)
       await waitFor(() => {
-        expect(screen.getByText('Export Release')).toBeInTheDocument();
+        expect(screen.getAllByText('Export Manuscript').length).toBeGreaterThanOrEqual(1);
       });
-      // The button should not be disabled (because activeCheckpointId exists)
-      expect(screen.getByText('Export Release')).not.toBeDisabled();
+      // The export actions card button should not be disabled (because activeCheckpointId exists)
+      const actionsCard = screen.getByTestId('export-actions');
+      const actionBtn = actionsCard.querySelector('button');
+      expect(actionBtn).not.toBeNull();
+      expect(actionBtn).not.toBeDisabled();
     });
 
     it('respects explicit checkpoint_id on actions', async () => {
@@ -1311,12 +1369,15 @@ describe('ExportPage integration', () => {
       await waitFor(() => {
         expect(screen.getByTestId('export-actions')).toBeInTheDocument();
       });
-      // The action button should appear with its label
+      // The action button should appear with its normalized label
       await waitFor(() => {
-        expect(screen.getByText('Export Full Project')).toBeInTheDocument();
+        expect(screen.getAllByText('Export Project Package').length).toBeGreaterThanOrEqual(1);
       });
       // Button enabled because explicit checkpoint exists
-      expect(screen.getByText('Export Full Project')).not.toBeDisabled();
+      const actionsCard2 = screen.getByTestId('export-actions');
+      const projectBtn = actionsCard2.querySelector('button');
+      expect(projectBtn).not.toBeNull();
+      expect(projectBtn).not.toBeDisabled();
     });
 
     it('disables actions when no checkpoint resolves', async () => {
@@ -1350,10 +1411,14 @@ describe('ExportPage integration', () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByText('Export Release')).toBeInTheDocument();
+        // Export actions card must show the normalized label
+        expect(screen.getByTestId('export-actions')).toBeInTheDocument();
       });
-      // Disabled because neither action nor graph provides a checkpoint
-      expect(screen.getByText('Export Release')).toBeDisabled();
+      // The export actions card button should be disabled when no checkpoint resolves
+      const actionsCard = screen.getByTestId('export-actions');
+      const actionBtn = actionsCard.querySelector('button');
+      expect(actionBtn).not.toBeNull();
+      expect(actionBtn).toBeDisabled();
     });
   });
 
@@ -1400,13 +1465,13 @@ describe('ExportPage integration', () => {
 
       // Wait for export actions to load
       await waitFor(() => {
-        expect(screen.getByText('Export Artifact')).toBeInTheDocument();
+        expect(screen.getByText('Export Document')).toBeInTheDocument();
       });
       // Primary CTA must NOT be present — there is no release or project action
       expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
       // The non-primary action buttons are still present
-      expect(screen.getByText('Export Artifact')).toBeInTheDocument();
-      expect(screen.getByText('Export Checkpoint')).toBeInTheDocument();
+      expect(screen.getByText('Export Document')).toBeInTheDocument();
+      expect(screen.getByText('Export at Checkpoint')).toBeInTheDocument();
     });
 
     it('renders primary CTA when a release action exists', async () => {
@@ -1621,7 +1686,7 @@ describe('No-regression checks', () => {
     );
 
     expect(await screen.findByRole('heading', { name: 'Export' })).toBeInTheDocument();
-    expect(screen.getByText(/No export actions are available yet/)).toBeInTheDocument();
+    expect(screen.getByText(/No export options are available yet/)).toBeInTheDocument();
   });
 
   it('ExportPage renders chapter progress disclosure without internal labels', async () => {
