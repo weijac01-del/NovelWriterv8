@@ -11,6 +11,7 @@ import { buildProjectPath } from '../utils/projectRoutes';
 import {
   formatArtifactType,
 } from '../utils/displayLabels';
+import { STATUS_ICONS } from '../lib/icons/uiIcons';
 
 const CHAPTER_DOC_TYPES = new Set(['chapter_draft', 'chapter_packet', 'chapter_outline', 'chapter_plan', 'manuscript']);
 const MANUSCRIPT_TYPES = new Set(['chapter_draft', 'manuscript']);
@@ -317,6 +318,9 @@ export function DashboardPage() {
     && !runsQuery.isLoading
     && (runsQuery.data?.runs.length ?? 0) === 0
     && (artifactTotals.total === 0 || hasOnlyUnlockedBlueprintShell);
+  const WarningIcon = STATUS_ICONS.warning;
+  const ErrorIcon = STATUS_ICONS.error;
+  const InfoIcon = STATUS_ICONS.info;
 
   const draftingBlocked = !draftAllowed;
   const canonicalPrimaryAction = primarySurface && (
@@ -427,6 +431,7 @@ export function DashboardPage() {
             </p>
             {draftingBlocked && (
               <div className="dashboard-alert dashboard-alert--warning" style={{ marginBottom: '0.75rem' }}>
+                <WarningIcon size={14} aria-hidden="true" style={{ marginRight: 6, verticalAlign: 'text-bottom' }} />
                 <strong>Quick Draft mode:</strong> Lock your Blueprint before drafting begins.
               </div>
             )}
@@ -584,6 +589,7 @@ export function DashboardPage() {
           <div className="card-body">
             {!isFreshProject && !isSpecLocked && (
               <div className="dashboard-alert dashboard-alert--warning" style={{ marginBottom: '0.75rem' }}>
+                <WarningIcon size={14} aria-hidden="true" style={{ marginRight: 6, verticalAlign: 'text-bottom' }} />
                 <strong>Blueprint is still editable.</strong> Lock Blueprint to unlock full drafting and export readiness checks.
               </div>
             )}
@@ -606,11 +612,13 @@ export function DashboardPage() {
 
             {blockers.length > 0 && (
               <div className="dashboard-alert dashboard-alert--error mb-2">
+                <ErrorIcon size={14} aria-hidden="true" style={{ marginRight: 6, verticalAlign: 'text-bottom' }} />
                 <strong>Needs attention:</strong> {blockers.map((b) => b.message).join('; ')}
               </div>
             )}
             {advisoryCount > 0 && (
               <div className="dashboard-alert dashboard-alert--warning mb-2">
+                <InfoIcon size={14} aria-hidden="true" style={{ marginRight: 6, verticalAlign: 'text-bottom' }} />
                 <strong>Suggestions:</strong> {suggestion ?? 'Review details in Progress & Quality.'}
               </div>
             )}

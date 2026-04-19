@@ -10,6 +10,7 @@
  */
 
 import type { ChildDocumentType } from '../types/api';
+import type { BlueprintSectionIconKey } from '../lib/icons/uiIcons';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -44,8 +45,8 @@ export interface BlueprintSectionDef {
   readonly label: string;
   /** One-sentence description shown on the section card. */
   readonly description: string;
-  /** Emoji icon shown on the section card. */
-  readonly icon: string;
+  /** Icon key shown on the section card. */
+  readonly icon: BlueprintSectionIconKey;
   /** How this section's data is stored internally. */
   readonly persistence: BlueprintSectionPersistence;
 }
@@ -67,7 +68,7 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
     label: 'Premise & Positioning',
     description:
       'Title, premise, logline, hook, audience, positioning, comp framing, and thematic promise.',
-    icon: '📖',
+    icon: 'premise_positioning',
     persistence: {
       type: 'composite',
       specGroups: ['Premise & Positioning'],
@@ -80,7 +81,7 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
     label: 'Story Structure',
     description:
       'Structural framework, turning points, stakes progression, and resolution posture.',
-    icon: '🧭',
+    icon: 'story_structure',
     persistence: {
       type: 'composite',
       specGroups: ['Story Structure'],
@@ -93,7 +94,7 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
     label: 'Cast',
     description:
       'Protagonist, opposition, supporting cast, role, conflict, arc, and relationship dynamics.',
-    icon: '👥',
+    icon: 'cast',
     persistence: {
       type: 'composite',
       specGroups: ['Cast'],
@@ -105,7 +106,7 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
     key: 'world_setting',
     label: 'World & Continuity',
     description: 'Setting baseline, world rules, timeline anchors, continuity facts, and contradiction risks.',
-    icon: '🌍',
+    icon: 'world_setting',
     persistence: {
       type: 'composite',
       specGroups: ['World & Continuity'],
@@ -118,7 +119,7 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
     label: 'Chapter Spine',
     description:
       'Intended chapter sequence, chapter purpose, narrative progression, and major chapter movement.',
-    icon: '🗂️',
+    icon: 'chapter_spine',
     persistence: {
       type: 'composite',
       specGroups: ['Chapter Spine'],
@@ -131,7 +132,7 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
     label: 'Style & Editorial Intent',
     description:
       'Tone, voice, POV posture, pacing feel, reader experience, and stylistic non-negotiables.',
-    icon: '🎨',
+    icon: 'style_editorial_intent',
     persistence: { type: 'spec_fields', groups: ['Style & Editorial Intent'] },
   },
   {
@@ -139,7 +140,7 @@ export const BLUEPRINT_SECTIONS: readonly BlueprintSectionDef[] = [
     label: 'Revision Guardrails',
     description:
       'What must be preserved, likely weak points, revision risks, and top revision priorities.',
-    icon: '🛠️',
+    icon: 'revision_guardrails',
     persistence: {
       type: 'child_document',
       childDocType: 'revision_plan',

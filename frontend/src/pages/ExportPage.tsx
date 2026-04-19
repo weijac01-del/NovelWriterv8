@@ -24,6 +24,7 @@ import {
   resolveExportCheckpointId,
 } from '../utils/exportBlockerModel';
 import type { ExportBlockerEntry } from '../utils/exportBlockerModel';
+import { STATUS_ICONS } from '../lib/icons/uiIcons';
 
 type ProgressState = 'meaningful' | 'not_ready' | 'loading' | 'unavailable';
 type ExportReadinessStatus =
@@ -101,6 +102,9 @@ export function ExportPage() {
   } = useResolvedProject();
 
   const addToast = useAppStore((s) => s.addToast);
+  const WarningIcon = STATUS_ICONS.warning;
+  const ErrorIcon = STATUS_ICONS.error;
+  const InfoIcon = STATUS_ICONS.info;
 
   const {
     handoff,
@@ -439,7 +443,10 @@ export function ExportPage() {
                     data-blocker-surface={leadBlocker.owningSurface}
                   >
                     <div className="flex items-center justify-between gap-2" style={{ marginBottom: '0.35rem' }}>
-                      <strong>{blockerGroupTitle(leadBlocker.category)}</strong>
+                      <strong>
+                        <ErrorIcon size={14} aria-hidden="true" style={{ marginRight: 6, verticalAlign: 'text-bottom' }} />
+                        {blockerGroupTitle(leadBlocker.category)}
+                      </strong>
                       <Badge label={`${group.length}`} variant="error" />
                     </div>
                     <p className="text-xs text-muted" style={{ marginBottom: '0.5rem' }}>
@@ -481,6 +488,7 @@ export function ExportPage() {
           </div>
           {readinessModel.status === 'not_ready' && (
             <div className="dashboard-alert dashboard-alert--info" data-testid="export-not-meaningful">
+              <InfoIcon size={14} aria-hidden="true" style={{ marginRight: 6, verticalAlign: 'text-bottom' }} />
               <p className="text-sm" style={{ marginBottom: '0.5rem' }}>
                 {readinessModel.summaryMessage}
               </p>
@@ -491,11 +499,13 @@ export function ExportPage() {
           )}
           {readinessModel.status === 'progress_loading' && (
             <div className="dashboard-alert dashboard-alert--info" data-testid="export-progress-loading">
+              <InfoIcon size={14} aria-hidden="true" style={{ marginRight: 6, verticalAlign: 'text-bottom' }} />
               <p className="text-sm">{readinessModel.summaryMessage}</p>
             </div>
           )}
           {readinessModel.status === 'progress_unavailable' && (
             <div className="dashboard-alert dashboard-alert--warning" data-testid="export-progress-unavailable">
+              <WarningIcon size={14} aria-hidden="true" style={{ marginRight: 6, verticalAlign: 'text-bottom' }} />
               <p className="text-sm" style={{ marginBottom: '0.5rem' }}>{readinessModel.summaryMessage}</p>
               <button className="btn btn-secondary btn-sm" onClick={() => chapterPacketsQuery.refetch()}>
                 Retry chapter readiness
@@ -504,6 +514,7 @@ export function ExportPage() {
           )}
           {readinessModel.status === 'awaiting_gate' && (
             <div className="dashboard-alert dashboard-alert--info" data-testid="export-awaiting-gate">
+              <InfoIcon size={14} aria-hidden="true" style={{ marginRight: 6, verticalAlign: 'text-bottom' }} />
               <p className="text-sm" style={{ marginBottom: recommendedNextStep ? '0.5rem' : 0 }}>
                 {readinessModel.summaryMessage}
               </p>
@@ -554,6 +565,7 @@ export function ExportPage() {
           <div className="card-body">
             {advisoryWarnings.map((warning) => (
               <div key={warning} className="dashboard-alert dashboard-alert--warning mb-2">
+                <WarningIcon size={14} aria-hidden="true" style={{ marginRight: 6, verticalAlign: 'text-bottom' }} />
                 {warning}
               </div>
             ))}

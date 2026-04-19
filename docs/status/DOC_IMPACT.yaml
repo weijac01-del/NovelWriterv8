@@ -3,9 +3,9 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "This patch resolves frontend UX/readiness consistency defects and strengthens existing tests without changing architecture canon, status-claim semantics in CURRENT_STATE, or ACTIVE_ISSUES ledger entries."
-related_code_paths: ["docs/status/DOC_IMPACT.yaml", "frontend/src/pages/DashboardPage.tsx", "frontend/src/pages/ExportPage.tsx", "frontend/src/pages/PlanningHubPage.tsx", "frontend/src/pages/WorkstationPage.tsx", "frontend/src/hooks/useProjectHandoffState.ts", "frontend/src/test/dashboard-page.test.tsx", "frontend/src/test/export-release-flow.test.tsx", "frontend/src/test/planning-hub-availability.test.tsx", "frontend/src/test/workstation-page.test.tsx", "frontend/src/test/workstation-truth.test.tsx", "frontend/src/test/workstation-editor-contract.test.tsx", "frontend/src/test/chapter-draft-import.test.tsx"]
+justification: "This patch standardizes frontend iconography (Blueprint cards, EmptyState variants, setup mode cards, and selected readiness callouts) without changing documented product behavior, architecture canon, or open issue ledger entries."
+related_code_paths: ["docs/status/DOC_IMPACT.yaml", "frontend/src/lib/icons/uiIcons.ts", "frontend/src/config/blueprintSections.ts", "frontend/src/pages/BlueprintPage.tsx", "frontend/src/components/shared/EmptyState.tsx", "frontend/src/pages/ProjectSetupPage.tsx", "frontend/src/pages/DashboardPage.tsx", "frontend/src/pages/ExportPage.tsx"]
 verification_summary:
-  - "cd frontend && npx vitest run src/test/export-release-flow.test.tsx src/test/planning-hub-availability.test.tsx src/test/workstation-page.test.tsx"
-  - "cd frontend && npx vitest run src/test/dashboard-page.test.tsx src/test/golden-path.test.tsx"
   - "cd frontend && npx tsc -b --noEmit"
+  - "cd frontend && npx vitest run src/test/workstation-page.test.tsx src/test/planning-hub-availability.test.tsx src/test/export-release-flow.test.tsx src/test/dashboard-page.test.tsx"
+  - "cd frontend && npm run build"

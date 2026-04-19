@@ -1,13 +1,8 @@
 import { Surface } from '../ui/surface';
+import type { LucideIcon } from 'lucide-react';
+import { EMPTY_STATE_VARIANT_ICONS } from '../../lib/icons/uiIcons';
 
 type EmptyStateVariant = 'empty' | 'error' | 'partial' | 'stale';
-
-const VARIANT_ICONS: Record<EmptyStateVariant, string> = {
-  empty: '📭',
-  error: '⚠️',
-  partial: '🔍',
-  stale: '⏳',
-};
 
 const VARIANT_DEFAULT_MESSAGES: Record<EmptyStateVariant, string> = {
   empty: 'No content is available for this view. Use the Binder or start a guided workflow to create project documents.',
@@ -26,6 +21,7 @@ interface EmptyStateProps {
   message?: string;
   detail?: string;
   variant?: EmptyStateVariant;
+  icon?: LucideIcon;
   action?: EmptyStateAction;
 }
 
@@ -36,7 +32,8 @@ const VARIANT_TONES: Record<EmptyStateVariant, string> = {
   stale: 'rgba(245, 158, 11, 0.14)',
 };
 
-export function EmptyState({ title, message, detail, variant = 'empty', action }: EmptyStateProps) {
+export function EmptyState({ title, message, detail, variant = 'empty', icon, action }: EmptyStateProps) {
+  const Icon = icon ?? EMPTY_STATE_VARIANT_ICONS[variant];
   return (
     <Surface className="empty-state" style={{ padding: '20px 24px', textAlign: 'center' }}>
       <div
@@ -49,10 +46,9 @@ export function EmptyState({ title, message, detail, variant = 'empty', action }
           display: 'grid',
           placeItems: 'center',
           background: VARIANT_TONES[variant],
-          fontSize: 24,
         }}
       >
-        {VARIANT_ICONS[variant]}
+        <Icon size={24} aria-hidden="true" />
       </div>
       {title && <h3 className="text-base font-semibold mb-2" style={{ margin: '0 0 8px' }}>{title}</h3>}
       <p className="empty-state-message" style={{ margin: 0, fontWeight: 500 }}>{message ?? VARIANT_DEFAULT_MESSAGES[variant]}</p>

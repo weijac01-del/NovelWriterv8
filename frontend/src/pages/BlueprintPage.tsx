@@ -34,6 +34,7 @@ import {
   type BlueprintSectionDef,
 } from '../config/blueprintSections';
 import { BOOK_DESIGN_EDIT_GROUPS, getFieldFromArtifact } from '../components/blueprint/BookDesignFields';
+import { BLUEPRINT_SECTION_ICONS } from '../lib/icons/uiIcons';
 
 function getSectionBadgeProps(
   state: BlueprintSectionState,
@@ -600,6 +601,7 @@ function SectionCard({
   sectionFocus,
   onOpen,
 }: SectionCardProps) {
+  const SectionIcon = BLUEPRINT_SECTION_ICONS[section.icon];
   const isSpecFields = section.persistence.type === 'spec_fields';
   const isComposite = section.persistence.type === 'composite';
   const specGroups = section.persistence.type === 'spec_fields'
@@ -622,7 +624,7 @@ function SectionCard({
     >
       <div className="blueprint-section-card-header">
         <strong className="text-sm">
-          <span aria-hidden="true" style={{ marginRight: 6 }}>{section.icon}</span>
+          <span aria-hidden="true" style={{ marginRight: 6, verticalAlign: 'text-bottom' }}><SectionIcon size={16} /></span>
           {section.label}
         </strong>
         <Badge label={badge.label} variant={badge.variant} />
