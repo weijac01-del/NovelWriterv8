@@ -14848,7 +14848,7 @@ def create_app() -> FastAPI:
 
     @app.post("/api/planning/v2/import")
     async def planning_v2_import(
-        file: UploadFile = File(...),
+        file: UploadFile,
         project_id: str | None = None,
         document_kind: str | None = None,
         document_id: str | None = None,
@@ -14871,10 +14871,10 @@ def create_app() -> FastAPI:
             raise HTTPException(status_code=422, detail="document_kind is required.")
         try:
             kind = PlanningDocumentKind(document_kind)
-        except ValueError:
+        except ValueError as exc:
             raise HTTPException(
                 status_code=422, detail=f"Invalid document_kind: {document_kind!r}."
-            )
+            ) from exc
 
         # Wave 1: only chapter_packet is live
         if kind != PlanningDocumentKind.chapter_packet:
@@ -14889,11 +14889,11 @@ def create_app() -> FastAPI:
         # Verify the chapter packet exists
         try:
             _load_chapter_packet(document_id, project_id)
-        except HTTPException:
+        except HTTPException as exc:
             raise HTTPException(
                 status_code=404,
                 detail=f"Chapter packet '{document_id}' not found for project '{project_id}'.",
-            )
+            ) from exc
 
         filename = file.filename or ""
         chunks: list[bytes] = []
@@ -14939,7 +14939,7 @@ def create_app() -> FastAPI:
         try:
             mapped_fields = map_chapter_packet(envelope.fields)
         except ValueError as exc:
-            raise HTTPException(status_code=422, detail=str(exc))
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
 
         # Build synthesized preview
         preview = mapped_fields.get("planning_notes", mapped_fields.get("notes", ""))
