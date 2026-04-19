@@ -177,7 +177,6 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
   const isCompleted = overallStatus === 'completed';
   const isFailed = overallStatus === 'failed';
   const planningSummary = (runDetail?.checkpoint['planning_summary'] as GoldenPathPlanningSummary | null | undefined) ?? null;
-  const projectId = (runDetail?.checkpoint['project_id'] as string | undefined) ?? null;
 
   const completedCount = effectiveWorkflowState?.stage_completion.completed ?? stageStatuses.filter((s) => s.status === 'completed').length;
   const totalCount = effectiveWorkflowState?.stage_completion.total ?? PIPELINE_STAGES.length;
