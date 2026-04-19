@@ -477,6 +477,7 @@ class TestGovernedContentAccessLayer:
 
     def test_load_surface_bundle_returns_none_for_missing_file(self, tmp_path: Path):
         from novelwriter.content_pipeline.build import BuildRoots
+
         roots = BuildRoots.from_content_root(tmp_path / "content")
         result = load_surface_bundle("blueprint", content_root=roots)
         assert result is None
@@ -511,7 +512,8 @@ class TestGovernedContentAccessLayer:
         bundle = load_surface_bundle("planning_studio")
         assert bundle is not None
         template_items = [
-            item for item in bundle["items"]
+            item
+            for item in bundle["items"]
             if item["family"] == "templates" and item.get("subfamily") == "planning_templates"
         ]
         assert len(template_items) > 0, "Planning studio bundle must contain planning_templates"
@@ -532,9 +534,9 @@ class TestGovernedContentAccessLayer:
             bundle = load_surface_bundle(surface)
             assert bundle is not None
             for item in bundle["items"]:
-                assert item["family"] != "corpus", (
-                    f"Surface {surface!r} leaks corpus item {item['asset_id']!r}"
-                )
+                assert (
+                    item["family"] != "corpus"
+                ), f"Surface {surface!r} leaks corpus item {item['asset_id']!r}"
 
     def test_no_raw_editorial_bodies_in_guided_workflow_bundle(self):
         clear_content_caches()
@@ -548,30 +550,37 @@ class TestGovernedContentWebIntegration:
     """Web app serves governed content correctly via API endpoints."""
 
     def test_governed_surface_bundle_endpoint_all_surfaces(self):
-        from novelwriter.web.app import create_app
         from starlette.testclient import TestClient
+
+        from novelwriter.web.app import create_app
+
         app = create_app()
         client = TestClient(app)
         for surface in VALID_SURFACE_NAMES:
             resp = client.get(f"/api/governed-content/surface-bundle/{surface}")
-            assert resp.status_code in (200, 404), (
-                f"Unexpected status {resp.status_code} for surface {surface!r}"
-            )
+            assert resp.status_code in (
+                200,
+                404,
+            ), f"Unexpected status {resp.status_code} for surface {surface!r}"
             if resp.status_code == 200:
                 data = resp.json()
                 assert "items" in data
 
     def test_governed_surface_bundle_rejects_invalid_surface(self):
-        from novelwriter.web.app import create_app
         from starlette.testclient import TestClient
+
+        from novelwriter.web.app import create_app
+
         app = create_app()
         client = TestClient(app)
         resp = client.get("/api/governed-content/surface-bundle/invalid_surface")
         assert resp.status_code == 400
 
     def test_governed_framework_registry_endpoint(self):
-        from novelwriter.web.app import create_app
         from starlette.testclient import TestClient
+
+        from novelwriter.web.app import create_app
+
         app = create_app()
         client = TestClient(app)
         resp = client.get("/api/governed-content/framework-registry")
@@ -584,6 +593,7 @@ class TestGovernedContentWebIntegration:
 
     def test_framework_registry_uses_governed_bundle(self):
         from novelwriter.web.app import _story_framework_registry
+
         _story_framework_registry.cache_clear()
         registry = _story_framework_registry()
         assert isinstance(registry, list)
@@ -597,6 +607,7 @@ class TestGovernedContentWebIntegration:
 
     def test_legacy_framework_ids_resolve_to_governed(self):
         from novelwriter.web.app import _resolve_framework_id
+
         assert _resolve_framework_id("save-the-cat") == "save_the_cat"
         assert _resolve_framework_id("3-act") == "custom"
         assert _resolve_framework_id("4-act") == "chapter_24"
@@ -606,8 +617,9 @@ class TestGovernedContentWebIntegration:
         assert _resolve_framework_id("save_the_cat") == "save_the_cat"
 
     def test_framework_planning_roles_uses_governed_assets(self):
-        from novelwriter.web.app import _framework_planning_roles
         from novelwriter.content_pipeline.access import clear_content_caches
+        from novelwriter.web.app import _framework_planning_roles
+
         clear_content_caches()
         roles = _framework_planning_roles("save_the_cat", 10)
         assert len(roles) == 10
@@ -617,6 +629,7 @@ class TestGovernedContentWebIntegration:
     def test_legacy_framework_id_planning_roles(self):
         """Legacy hyphenated IDs still produce valid planning roles."""
         from novelwriter.web.app import _framework_planning_roles
+
         roles = _framework_planning_roles("save-the-cat", 5)
         assert len(roles) == 5
         for role in roles:
@@ -625,6 +638,7 @@ class TestGovernedContentWebIntegration:
     def test_apply_framework_selection_resolves_legacy_id(self, tmp_path: Path):
         """_interim_story_framework_values includes both governed and legacy IDs."""
         from novelwriter.web.app import _interim_story_framework_values
+
         values = _interim_story_framework_values()
         # Must include legacy IDs for backward compatibility
         assert "save-the-cat" in values

@@ -3,9 +3,9 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "This patch standardizes frontend iconography (Blueprint cards, EmptyState variants, setup mode cards, and selected readiness callouts) without changing documented product behavior, architecture canon, or open issue ledger entries."
-related_code_paths: ["docs/status/DOC_IMPACT.yaml", "frontend/src/lib/icons/uiIcons.ts", "frontend/src/config/blueprintSections.ts", "frontend/src/pages/BlueprintPage.tsx", "frontend/src/components/shared/EmptyState.tsx", "frontend/src/pages/ProjectSetupPage.tsx", "frontend/src/pages/DashboardPage.tsx", "frontend/src/pages/ExportPage.tsx"]
+justification: "This patch resolves merge fallout in backend upload endpoint typing/exception chaining and test import ordering/lint alignment. It does not change documented product behavior, architecture canon, or open issue ledger entries."
+related_code_paths: ["docs/status/DOC_IMPACT.yaml", "src/novelwriter/web/app.py", "tests/test_chapter_import.py", "tests/test_content_pipeline.py"]
 verification_summary:
-  - "cd frontend && npx tsc -b --noEmit"
-  - "cd frontend && npx vitest run src/test/workstation-page.test.tsx src/test/planning-hub-availability.test.tsx src/test/export-release-flow.test.tsx src/test/dashboard-page.test.tsx"
-  - "cd frontend && npm run build"
+  - "ruff check src tests"
+  - "black --check src/novelwriter/web/app.py tests/test_chapter_import.py tests/test_content_pipeline.py"
+  - "pytest -q tests/test_mode_policy.py"

@@ -6,13 +6,13 @@ Covers:
 - Normalization / sanitization
 - API endpoint: POST /api/workstation/chapter-import/preview
 """
+
 from __future__ import annotations
 
 import io
 from pathlib import Path
 
 import pytest
-from novelwriter.web.archive_siege_seed import ARCHIVE_SIEGE_DEMO_PROJECT_ID
 
 from novelwriter.imports.chapter_import import (
     ALLOWED_EXTENSIONS,
@@ -25,6 +25,7 @@ from novelwriter.imports.chapter_import import (
     sanitize_html,
     validate_file,
 )
+from novelwriter.web.archive_siege_seed import ARCHIVE_SIEGE_DEMO_PROJECT_ID
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -32,6 +33,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+
 
 def _make_docx_bytes(paragraphs: list[tuple[str, str]]) -> bytes:
     """Build a minimal .docx in memory.
@@ -56,6 +58,7 @@ def _make_docx_bytes(paragraphs: list[tuple[str, str]]) -> bytes:
 # ---------------------------------------------------------------------------
 # File validation
 # ---------------------------------------------------------------------------
+
 
 class TestValidateFile:
     def test_accepts_txt(self):
@@ -107,6 +110,7 @@ class TestValidateFile:
 # TXT extraction
 # ---------------------------------------------------------------------------
 
+
 class TestExtractTxt:
     def test_single_paragraph(self):
         content = b"Hello world, this is a paragraph."
@@ -149,6 +153,7 @@ class TestExtractTxt:
 # Markdown extraction
 # ---------------------------------------------------------------------------
 
+
 class TestExtractMd:
     def test_converts_paragraph(self):
         content = b"Hello world."
@@ -176,6 +181,7 @@ class TestExtractMd:
 # DOCX extraction
 # ---------------------------------------------------------------------------
 
+
 class TestExtractDocx:
     def test_extracts_body_paragraph(self):
         content = _make_docx_bytes([("Normal", "Body paragraph text.")])
@@ -200,11 +206,13 @@ class TestExtractDocx:
         assert "<h3>" in html
 
     def test_skips_empty_paragraphs(self):
-        content = _make_docx_bytes([
-            ("Normal", "First."),
-            ("Normal", ""),
-            ("Normal", "Second."),
-        ])
+        content = _make_docx_bytes(
+            [
+                ("Normal", "First."),
+                ("Normal", ""),
+                ("Normal", "Second."),
+            ]
+        )
         html = extract_docx(content)
         assert "First." in html
         assert "Second." in html
@@ -218,6 +226,7 @@ class TestExtractDocx:
 # ---------------------------------------------------------------------------
 # Sanitization
 # ---------------------------------------------------------------------------
+
 
 class TestSanitizeHtml:
     def test_allows_paragraph(self):
@@ -258,6 +267,7 @@ class TestSanitizeHtml:
 # Word count
 # ---------------------------------------------------------------------------
 
+
 class TestCountWords:
     def test_counts_words_in_paragraphs(self):
         html = "<p>Hello world from NovelWriter</p>"
@@ -277,6 +287,7 @@ class TestCountWords:
 # ---------------------------------------------------------------------------
 # Full pipeline: extract_and_normalize
 # ---------------------------------------------------------------------------
+
 
 class TestExtractAndNormalize:
     def test_txt_full_pipeline(self):
@@ -327,13 +338,15 @@ class TestExtractAndNormalize:
 # API endpoint tests
 # ---------------------------------------------------------------------------
 
+
 class TestChapterImportApiEndpoint:
     """Integration tests for POST /api/workstation/chapter-import/preview."""
 
     @pytest.fixture()
     def client(self, tmp_path, monkeypatch):
-        from novelwriter.web import app as web_app_module
         from fastapi.testclient import TestClient
+
+        from novelwriter.web import app as web_app_module
 
         monkeypatch.setenv("NOVELWRITER_QUEUE_MODE", "degraded_threadpool")
         monkeypatch.setattr(web_app_module, "CHECKPOINT_DIR", tmp_path / "checkpoints")

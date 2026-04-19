@@ -16,7 +16,7 @@ from difflib import unified_diff
 from functools import cache, lru_cache
 from html import unescape
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 from urllib.parse import quote
 
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
@@ -170,9 +170,11 @@ def _interim_story_framework_values() -> list[str]:
     governed = [item["id"] for item in registry]
     return governed + list(_LEGACY_FRAMEWORK_ID_MAP.keys())
 
+
 def _resolve_framework_id(framework_id: str) -> str:
     """Return governed framework ID, resolving legacy aliases."""
     return _LEGACY_FRAMEWORK_ID_MAP.get(framework_id, framework_id)
+
 
 @lru_cache(maxsize=1)
 def _story_framework_registry() -> list[dict[str, str]]:
@@ -202,8 +204,16 @@ def _story_framework_registry() -> list[dict[str, str]]:
         " framework registry. Content pipeline may not have been built."
     )
     return [
-        {"id": "save_the_cat", "label": "Save the Cat", "summary": "Beat-explicit commercial framework."},
-        {"id": "hero_journey", "label": "Hero's Journey", "summary": "Mythic transformation scaffold."},
+        {
+            "id": "save_the_cat",
+            "label": "Save the Cat",
+            "summary": "Beat-explicit commercial framework.",
+        },
+        {
+            "id": "hero_journey",
+            "label": "Hero's Journey",
+            "summary": "Mythic transformation scaffold.",
+        },
         {"id": "custom", "label": "Custom / Freeform", "summary": "No prescribed scaffold."},
     ]
 
@@ -341,9 +351,7 @@ def _load_classified_json(path: Path, *, allow_non_live: bool, context: str) -> 
     if not isinstance(classification, dict):
         return payload
     is_live_runtime_state_value = classification.get("is_live_runtime_state")
-    requires_explicit_opt_in_value = classification.get(
-        "requires_explicit_demo_or_test_opt_in"
-    )
+    requires_explicit_opt_in_value = classification.get("requires_explicit_demo_or_test_opt_in")
     flags_valid = isinstance(is_live_runtime_state_value, bool) and isinstance(
         requires_explicit_opt_in_value, bool
     )
@@ -4185,9 +4193,7 @@ def _load_golden_path_session(run_id: str) -> GoldenPathSessionState:
         raise HTTPException(status_code=404, detail="Golden Path run not found")
     payload = _load_classified_json(
         path,
-        allow_non_live=(
-            run_id == ARCHIVE_SIEGE_RUN_ID and _allow_archive_siege_non_live_opt_in()
-        ),
+        allow_non_live=(run_id == ARCHIVE_SIEGE_RUN_ID and _allow_archive_siege_non_live_opt_in()),
         context=f"Golden Path session {run_id}",
     )
     return GoldenPathSessionState.model_validate(payload)
@@ -13388,7 +13394,7 @@ def create_app() -> FastAPI:
 
     @app.post("/api/workstation/chapter-import/preview")
     async def workstation_chapter_import_preview(
-        file: UploadFile = File(...),
+        file: Annotated[UploadFile, File(...)],
         project_id: str | None = None,
     ) -> dict:
         """Extract and normalize an uploaded file for chapter draft import preview.
@@ -13430,13 +13436,13 @@ def create_app() -> FastAPI:
         try:
             payload = extract_and_normalize(filename, content)
         except ValueError as exc:
-            raise HTTPException(status_code=422, detail=str(exc))
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
         except Exception as exc:
             logger.exception("Chapter import preview failed unexpectedly: %s", exc)
             raise HTTPException(
                 status_code=500,
                 detail="Import preview could not be generated. Try a different file.",
-            )
+            ) from exc
 
         return {"ok": True, **payload}
 
