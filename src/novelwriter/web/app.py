@@ -42,6 +42,7 @@ from novelwriter.models import (
 )
 from novelwriter.orchestrator import ExecutionEngine, PipelineFactory
 from novelwriter.providers import MockProvider, ProviderRegistry
+from novelwriter.scene_engine import load_scene_lexicon as _load_scene_lexicon_record
 from novelwriter.web.archive_siege_seed import (
     ARCHIVE_SIEGE_CHARACTER_MAP_ID,
     ARCHIVE_SIEGE_CONTINUITY_LEDGER_ID,
@@ -9821,7 +9822,18 @@ def _append_state_history(packet: dict[str, Any], state: str, note: str) -> None
     )
 
 
-def _generated_packet_draft_html(packet: dict[str, Any], *, regenerated: bool = False) -> str:
+def _scene_lexicon_for_controls(controls: dict[str, Any]) -> dict:
+    """Load the scene lexicon record selected by *controls*, or fall back to the default."""
+    pack_id = (controls.get("selected_packs") or {}).get("scene_lexicon_pack_id") or None
+    return _load_scene_lexicon_record(pack_id or None)
+
+
+def _generated_packet_draft_html(
+    packet: dict[str, Any],
+    *,
+    scene_lexicon: dict | None = None,
+    regenerated: bool = False,
+) -> str:
     snapshot = packet.get("planning_snapshot", {})
     trace = packet.get("trace_metadata", {})
     pov = snapshot.get("pov", "The protagonist")
@@ -9844,10 +9856,30 @@ def _generated_packet_draft_html(packet: dict[str, Any], *, regenerated: bool = 
             " to the current planning scaffold."
         )
     )
+    lexicon_sentence = ""
+    if scene_lexicon and isinstance(scene_lexicon, dict):
+        lexicon_label = scene_lexicon.get("label", "")
+        record = scene_lexicon.get("record") or {}
+        sensory = record.get("sensory_channels") or []
+        actions = record.get("action_affordances") or []
+        if lexicon_label or sensory or actions:
+            parts: list[str] = []
+            if lexicon_label:
+                parts.append(f"Scene lexicon: {lexicon_label}")
+            if isinstance(sensory, list) and sensory:
+                parts.append(
+                    "sensory: " + ", ".join(str(s) for s in sensory[:3])
+                )
+            if isinstance(actions, list) and actions:
+                parts.append(
+                    "action: " + " | ".join(str(a) for a in actions[:2])
+                )
+            lexicon_sentence = f'<p><em>{". ".join(parts)}.</em></p>'
     return (
         f"<p>{lead}, {pov} carries the {structure_role.lower()} through the archive district as the city's record-keepers try to narrow what counts as truth.</p>"
         f"<p>{summary}</p>"
         f"<p>{event_line}. {framework_sentence}</p>"
+        f"{lexicon_sentence}"
     )
 
 
@@ -9928,11 +9960,17 @@ def _draft_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
     _append_state_history(
         packet, "drafting", "Draft execution started from locked spec and approved planning."
     )
-    packet["manuscript_html"] = _generated_packet_draft_html(packet)
+    controls = _project_runtime_controls_payload(project_id)
+    scene_lexicon = _scene_lexicon_for_controls(controls)
+    scene_lexicon_pack_id = scene_lexicon.get("record_id") or ""
+    packet["manuscript_html"] = _generated_packet_draft_html(
+        packet, scene_lexicon=scene_lexicon
+    )
     packet.setdefault("trace_metadata", {})["draft_execution"] = {
         "mode": "chapter-packet",
         "generated_at": datetime.now(tz=UTC).isoformat(),
-        "active_controls": _project_runtime_controls_payload(project_id),
+        "active_controls": controls,
+        "scene_lexicon_pack_id": scene_lexicon_pack_id or "",
         "governing_spec_revision_id": packet.get("governing_matrix", {}).get("spec_revision_id"),
         "predraft_revision_ids": packet.get("trace_metadata", {})
         .get("predraft_refs", {})
@@ -10158,8 +10196,12 @@ def _regenerate_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
             status_code=409,
             detail="Bounded regeneration budget is exhausted for this chapter packet.",
         )
+    controls = _project_runtime_controls_payload(project_id)
+    scene_lexicon = _scene_lexicon_for_controls(controls)
     packet["regeneration_used"] = int(packet.get("regeneration_used", 0)) + 1
-    packet["manuscript_html"] = _generated_packet_draft_html(packet, regenerated=True)
+    packet["manuscript_html"] = _generated_packet_draft_html(
+        packet, scene_lexicon=scene_lexicon, regenerated=True
+    )
     packet["approval_status"] = "pending"
     packet["queue_state"] = "continuity_review"
     packet["continuity_proposals"] = _build_pending_continuity_proposals(packet)
@@ -10175,6 +10217,7 @@ def _regenerate_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
         {
             "generated_at": datetime.now(tz=UTC).isoformat(),
             "regeneration_used": packet["regeneration_used"],
+            "scene_lexicon_pack_id": scene_lexicon.get("record_id") or "",
             "prompted_by_obligations": [
                 obligation_id
                 for task in packet.get("revision_tasks", [])

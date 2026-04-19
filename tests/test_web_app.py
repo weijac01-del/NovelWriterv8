@@ -1571,6 +1571,8 @@ def test_archive_siege_chapter_packet_flow_respects_ordering_and_visible_gates(t
         drafted_packet["trace_metadata"]["draft_execution"]["active_controls"]["genre_bundle_id"]
         == "GB-THRILLER-PSYCHOLOGICAL-V1"
     )
+    assert drafted_packet["trace_metadata"]["draft_execution"]["scene_lexicon_pack_id"]
+    assert "Scene lexicon:" in (drafted_packet.get("manuscript_html") or "")
     assert (
         drafted_packet["trace_metadata"]["predraft_refs"]["structure_artifact_id"]
         == "STRUCT-000001"
@@ -2746,3 +2748,74 @@ def test_governance_warning_only_posture_does_not_block(monkeypatch):
             monkeypatch.setitem(sys.modules, module_name, original)
         else:
             sys.modules.pop(module_name, None)
+
+
+def test_selected_scene_lexicon_id_drives_draft_content() -> None:
+    """Two distinct scene-lexicon records must produce distinct draft HTML.
+
+    This proves that the selected scene_lexicon_pack_id is not ignored:
+    swapping the selected record must change the visible draft content.
+    """
+    from novelwriter.scene_engine import load_scene_lexicon
+
+    id_a = "SLX-INDH-URGENT-INSTRUCTION-V1"
+    id_b = "SLX-CERM-BAD-NEWS-WAIT-V1"
+
+    lexicon_a = load_scene_lexicon(id_a)
+    lexicon_b = load_scene_lexicon(id_b)
+
+    # Both records must load as non-empty substantive dicts.
+    assert lexicon_a.get("record_id") == id_a
+    assert lexicon_b.get("record_id") == id_b
+    assert lexicon_a.get("label") != lexicon_b.get("label")
+
+    # A minimal packet stub is sufficient — only planning_snapshot/trace_metadata
+    # affect the non-lexicon parts of the HTML.
+    stub_packet: dict = {
+        "planning_snapshot": {
+            "pov": "Mara",
+            "structure_role": "crisis point",
+            "summary": "Mara confronts the altered record.",
+            "key_events": ["record altered", "witness silenced"],
+        },
+        "trace_metadata": {"framework_id": "save-the-cat", "project_title": "Archive Siege"},
+    }
+
+    html_a = web_app_module._generated_packet_draft_html(stub_packet, scene_lexicon=lexicon_a)
+    html_b = web_app_module._generated_packet_draft_html(stub_packet, scene_lexicon=lexicon_b)
+
+    # The outputs must differ — two distinct records must produce distinct drafts.
+    assert html_a != html_b, (
+        "Two different scene-lexicon records must produce different draft HTML; "
+        "the selector is still not wired if outputs are identical."
+    )
+
+    # Each output must contain the record's own label so the content is traceable.
+    label_a = lexicon_a.get("label", "")
+    label_b = lexicon_b.get("label", "")
+    assert label_a in html_a, f"Expected label '{label_a}' in HTML-A"
+    assert label_b in html_b, f"Expected label '{label_b}' in HTML-B"
+
+    # Neither output should contain the other record's label.
+    assert label_b not in html_a, f"HTML-A must not contain label from record B: '{label_b}'"
+    assert label_a not in html_b, f"HTML-B must not contain label from record A: '{label_a}'"
+
+
+def test_scene_drafter_accepts_selected_lexicon_id() -> None:
+    """SceneDrafter must accept a scene_lexicon_pack_id and load the correct record."""
+    from novelwriter.providers import MockProvider, ProviderRegistry
+    from novelwriter.scene_engine import SceneDrafter
+
+    registry = ProviderRegistry()
+    registry.register("mock", MockProvider("mock"))
+
+    id_a = "SLX-INDH-URGENT-INSTRUCTION-V1"
+    id_b = "SLX-CERM-BAD-NEWS-WAIT-V1"
+
+    drafter_a = SceneDrafter(registry, scene_lexicon_pack_id=id_a)
+    drafter_b = SceneDrafter(registry, scene_lexicon_pack_id=id_b)
+
+    assert drafter_a._scene_lexicon.get("record_id") == id_a
+    assert drafter_b._scene_lexicon.get("record_id") == id_b
+    # Confirm the two loaded lexicons carry different labels.
+    assert drafter_a._scene_lexicon.get("label") != drafter_b._scene_lexicon.get("label")

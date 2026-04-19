@@ -582,9 +582,13 @@ class SceneDecomposer:
 class SceneDrafter:
     """Generates a :class:`SceneDraft` from a :class:`ScenePacket` using an AI provider."""
 
-    def __init__(self, provider_registry: ProviderRegistry) -> None:
+    def __init__(
+        self,
+        provider_registry: ProviderRegistry,
+        scene_lexicon_pack_id: str | None = None,
+    ) -> None:
         self._registry = provider_registry
-        self._scene_lexicon: dict = load_scene_lexicon()
+        self._scene_lexicon: dict = load_scene_lexicon(scene_lexicon_pack_id)
 
     def draft(self, scene: ScenePacket, context: dict) -> SceneDraft:
         prompt = self._build_prompt(scene, context, self._scene_lexicon)
