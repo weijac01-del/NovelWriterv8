@@ -61,9 +61,9 @@ function getOwningSurfaceAction(options: {
   }
 
   const documentClass = classifyWriterDocumentType(artifactType);
-  if (documentClass === 'blueprint_section') return { label: '✏️ Open Blueprint', path: '/blueprint' };
-  if (documentClass === 'planning_document') return { label: '✏️ Open Planning Studio', path: '/planning' };
-  if (documentClass === 'chapter_text') return { label: '✏️ Open Writing Studio', path: '/workstation' };
+  if (documentClass === 'blueprint_section') return { label: '✏️ Open Blueprint', path: `/blueprint?artifact_id=${encodeURIComponent(artifactId)}` };
+  if (documentClass === 'planning_document') return { label: '✏️ Open Planning Studio', path: `/planning?artifact_id=${encodeURIComponent(artifactId)}` };
+  if (documentClass === 'chapter_text') return { label: '✏️ Open Writing Studio', path: `/workstation?artifact_id=${encodeURIComponent(artifactId)}` };
   return { label: '✏️ Edit', path: `/editor/${encodeURIComponent(artifactId)}` };
 }
 
@@ -222,6 +222,10 @@ export function ArtifactDetailPage() {
   const artifactProjectTitle = artifactQuery.data.project_title ?? artifactProjectId;
   const isLocked = artifact.lock_status !== 'unlocked';
   const isNovelSpec = isNovelSpecArtifact(artifact);
+  const documentClass = classifyWriterDocumentType(artifact.metadata.type);
+  const isOwnedCompatibilityRoute = documentClass === 'blueprint_section'
+    || documentClass === 'planning_document'
+    || documentClass === 'chapter_text';
   const primaryAction = getOwningSurfaceAction({
     artifactId: artifactId!,
     artifactType: artifact.metadata.type,
@@ -398,12 +402,32 @@ export function ArtifactDetailPage() {
 
   const renderValidation = () => (
     <div className="flex flex-col gap-4">
-      <button className="btn btn-primary" onClick={() => validateMutation.mutate()} disabled={validateMutation.isPending}>
+      {isOwnedCompatibilityRoute ? (
+        <ValidationCallout
+          isValid={false}
+          errors={[
+            {
+              field: 'ownership',
+              type: 'ownership_route',
+              message: 'Run readiness and governance actions in the owning surface. Compatibility detail is inspection-only.',
+            },
+          ]}
+        />
+      ) : null}
+      <button
+        className="btn btn-primary"
+        onClick={() => validateMutation.mutate()}
+        disabled={validateMutation.isPending || isOwnedCompatibilityRoute}
+      >
         {validateMutation.isPending ? 'Running readiness check…' : '🔍 Run Readiness Check'}
       </button>
       {isValid !== null && <ValidationCallout errors={validationErrors} isValid={isValid} />}
       <hr style={{ margin: '0.5rem 0', borderColor: '#e5e7eb' }} />
-      <button className="btn btn-secondary" onClick={() => evaluationMutation.mutate()} disabled={evaluationMutation.isPending}>
+      <button
+        className="btn btn-secondary"
+        onClick={() => evaluationMutation.mutate()}
+        disabled={evaluationMutation.isPending || isOwnedCompatibilityRoute}
+      >
         {evaluationMutation.isPending ? 'Evaluating…' : '📊 Run Editorial Assessment'}
       </button>
       {scorecard && (
@@ -448,7 +472,11 @@ export function ArtifactDetailPage() {
       {scorecard && (
         <>
           <hr style={{ margin: '0.5rem 0', borderColor: '#e5e7eb' }} />
-          <button className="btn btn-secondary" onClick={() => repairMutation.mutate()} disabled={repairMutation.isPending}>
+          <button
+            className="btn btn-secondary"
+            onClick={() => repairMutation.mutate()}
+            disabled={repairMutation.isPending || isOwnedCompatibilityRoute}
+          >
             {repairMutation.isPending ? 'Generating…' : '🔧 Generate Revision Plan'}
           </button>
         </>
@@ -589,10 +617,10 @@ export function ArtifactDetailPage() {
           </div>
         </div>
 
-        <div className="page-actions">
-          <button className="btn btn-primary" onClick={() => navigate(buildProjectPath(primaryAction.path, artifactProjectId))}>
-            {primaryAction.label}
-          </button>
+      <div className="page-actions">
+        <button className="btn btn-primary" onClick={() => navigate(buildProjectPath(primaryAction.path, artifactProjectId))}>
+          {primaryAction.label}
+        </button>
           {isNovelSpec && (
             <button
               className="btn btn-secondary"
@@ -601,10 +629,14 @@ export function ArtifactDetailPage() {
               📋 Review &amp; Lock Blueprint
             </button>
           )}
-          <button className="btn btn-secondary" onClick={() => setConfirmLock(isLocked ? 'unlock' : 'lock')}>
-            {isLocked ? '🔓 Unlock' : '🔒 Lock'}
-          </button>
-          <button className="btn btn-secondary" onClick={() => validateMutation.mutate()} disabled={validateMutation.isPending}>✓ Run Readiness Check</button>
+          {!isOwnedCompatibilityRoute ? (
+            <>
+              <button className="btn btn-secondary" onClick={() => setConfirmLock(isLocked ? 'unlock' : 'lock')}>
+                {isLocked ? '🔓 Unlock' : '🔒 Lock'}
+              </button>
+              <button className="btn btn-secondary" onClick={() => validateMutation.mutate()} disabled={validateMutation.isPending}>✓ Run Readiness Check</button>
+            </>
+          ) : null}
         </div>
       </div>
       {dependencies.length > 0 && (
@@ -629,19 +661,21 @@ export function ArtifactDetailPage() {
 
       <Tabs tabs={artifactTabs} activeTab={activeTab} onTabChange={setActiveTab}>{tabContent[activeTab]?.()}</Tabs>
 
-      <ConfirmDialog
-        open={confirmLock !== null}
-        title={confirmLock === 'lock' ? 'Lock Document' : 'Unlock Document'}
-        message={confirmLock === 'lock'
-          ? 'This locks the document and allows drafting to begin. You can still save new versions, but direct edits will be prevented.'
-          : 'Unlocking this document will allow direct edits. If this is a blueprint, unlocking may affect chapters that depend on it.'}
-        detail={confirmLock === 'lock' ? 'Once locked, the document becomes the canonical reference for all downstream work.' : undefined}
-        onConfirm={() => {
-          if (confirmLock === 'lock') lockMutation.mutate();
-          else unlockMutation.mutate();
-        }}
-        onCancel={() => setConfirmLock(null)}
-      />
+      {!isOwnedCompatibilityRoute ? (
+        <ConfirmDialog
+          open={confirmLock !== null}
+          title={confirmLock === 'lock' ? 'Lock Document' : 'Unlock Document'}
+          message={confirmLock === 'lock'
+            ? 'This locks the document and allows drafting to begin. You can still save new versions, but direct edits will be prevented.'
+            : 'Unlocking this document will allow direct edits. If this is a blueprint, unlocking may affect chapters that depend on it.'}
+          detail={confirmLock === 'lock' ? 'Once locked, the document becomes the canonical reference for all downstream work.' : undefined}
+          onConfirm={() => {
+            if (confirmLock === 'lock') lockMutation.mutate();
+            else unlockMutation.mutate();
+          }}
+          onCancel={() => setConfirmLock(null)}
+        />
+      ) : null}
     </div>
   );
 }

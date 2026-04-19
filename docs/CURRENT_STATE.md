@@ -11,7 +11,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 
 ## Last verified
 
-- Branch: PR #5 working branch
+- Branch: codex/complete-full-pre-ai-alignment-implementation
 - Verified on: 2026-04-19
 - Basis: direct repo inspection of `frontend/src`, `src/novelwriter`, `src/novelwriter/library_content`, `src/novelwriter/repair/precedents.py`, `tests/test_content_pipeline.py`, `tests/test_library_content.py`, `tests/test_repair_precedent_planner.py`, `tests/test_web_app.py`, and active docs.
 
@@ -30,6 +30,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
   - Planning Studio (`/planning`) for Planning Document authoring.
   - Writing Studio (`/workstation`) for chapter prose drafting with read-only Blueprint/Planning references.
 - Compatibility routes (`/artifacts`, `/artifacts/:artifactId`, `/editor/:artifactId`) remain available for search/detail/deep links and route edit intent back to owning surfaces when ownership is clear.
+- Workflow surfaces are now framed as guided setup and routing surfaces (not downstream operational consoles); Workflow does not own export readiness checking, editorial review gating, revision plan management, or download actions. The ResultsStep is a routing summary that identifies what was produced and routes the user into owning surfaces (Blueprint, Planning Studio, Writing Studio, Export). Workflow stage labels use checkpoint/status language (Planning Checkpoint, Draft Checkpoint, Continuity Checkpoint, Editorial Checkpoint, Revision Checkpoint, Export Checkpoint) to make clear these are status reads, not operational lifecycle drivers. All editing, governance, and export actions belong to the owning surfaces.
 
 ### Blueprint implementation truth
 - Blueprint is implemented as a seven-section governing design surface (Premise & Positioning, Story Structure, Cast, World & Continuity, Chapter Spine, Style & Editorial Intent, Revision Guardrails).
@@ -40,16 +41,23 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 
 ### Planning Studio implementation truth
 - Planning Studio is implemented as list-plus-editor planning workflow.
+- Planning Studio is the future initiation surface for Compose Chapter and Flow Through. Disabled-but-present "Compose Chapter" and "Flow Through" affordances are shown in the Chapter Packet editor with clear explanatory text that these require Blueprint lock and will be enabled in the AI phase. This is an honest ownership posture, not fake functionality.
 - Canonical live planning types are present as editable planning documents: Chapter Packets, Scene Cards, Sequence Notes, Planning Notes.
 - Chapter Packets are treated as operational drafting briefs; lighter planning note types remain bounded to planning use.
-- Planning completeness/readiness semantics are type-aware (stronger expectations for Chapter Packets than generic note types).
+- Planning completeness/readiness semantics are type-aware with tighter semantic boundaries: Chapter Packets require non-trivial title AND >50 words of notes to be "ready" (title-only is "in_progress"); Scene Cards require scene intent/purpose content (title-only is "not_started"); Planning Notes surface a bounded-scope note when content exceeds 2000 words.
+- Chapter Packet AI-import controls are explicitly disabled in-product during the pre-AI alignment phase to prevent misleading non-operational AI affordances. Backend V2 planning import routes (`/api/planning/v2/*`) are backend-operational but intentionally not exposed in writer-facing UI during pre-AI alignment; the backend handlers perform prompt generation, import mapping/validation, and commit logic while Planning Studio exposes no writer-facing AI affordances and remains manual-only.
 
 ### Writing Studio implementation truth
 - Writing Studio edits chapter prose/chapter drafts and does not expose normal editable Blueprint/Planning controls.
 - Writing Studio reference pane consumes Blueprint + Planning inventories plus compact governed writing cues as read-only context and provides owner-aware edit guidance.
+- Writing Studio reference entries now include explicit owner-surface route-outs (Blueprint/Planning Studio) while keeping reference content read-only.
 - Writing Studio fail-closed behavior includes explicit retry/blocked messaging when required chapter, planning, Blueprint, or reference data fails.
+- Writing Studio now uses chapter-oriented surface endpoints (`/api/writing-studio/chapters*`) for live chapter list/save/revert behavior. Persistence currently maps through the chapter-packet backend bridge during migration.
+- Writing Studio version history is persisted with deduplication: a new version is only created when `manuscript_html` content changes versus the currently active version. Versions are capped at 50 per chapter packet using `chapter_draft_versions[-50:]`.
+- `compareVersionId` resets to the active version when the user switches between chapters/packets, and also resets if the selected version no longer exists in the current version list.
+- Revert to a selected version requires a `window.confirm()` dialog before applying, preventing accidental overwrites of unsaved editor content.
 - **V1 Chapter Draft Import is live**: when a chapter is open in Writing Studio, an "Import Chapter Draft" button appears in the editor header. Writers can upload one `.txt`, `.md`, or `.docx` file, preview extracted prose, choose Replace or Append mode, then commit via the normal chapter save path. The latest selected file owns preview state (stale async responses are ignored), failed append-save retries reuse the same composed content instead of duplicating imported prose, sanitized zero-word imports are rejected as unusable, and the Writing Studio page now consumes governed bundles through the current `useGovernedContent` hook in `frontend/src/hooks/useGovernedContentContext.ts`. No AI involvement, no PDF, no multi-file upload, no mutation of Blueprint/Planning. Backend endpoint: `POST /api/workstation/chapter-import/preview`. Implementation: `src/novelwriter/imports/chapter_import.py`, `src/novelwriter/web/app.py`, `frontend/src/features/imports/ChapterDraftImportModal.tsx`, `frontend/src/pages/WorkstationPage.tsx`. 55 backend tests, 17 frontend import tests.
-- **V2 Planning-Document Import — Wave 1 (Chapter Packets) is live end-to-end**: The V2 prompt-pack and import system is fully operational for Chapter Packets only. The live Wave 1 path provides: prompt generation using real project Blueprint context (fails explicitly when spec/packet is unavailable), file upload with parse/validate/classify review flow, and real commit through the `_update_packet_planning()` save path (the same path used by the Planning Studio manual editor). Server-side re-parses, re-classifies, and re-maps the envelope on commit — never trusts client-supplied mapped_fields. Only `acceptable` classification allows commit. Envelope `document_id` mismatch is enforced as a hard 422 on both import and commit. Three API endpoints (Wave 1 chapter_packet only): `POST /api/planning/v2/generate-prompt`, `POST /api/planning/v2/import`, `POST /api/planning/v2/commit`. Frontend: V2ImportModal, PromptGenerationAction with ExtraContextModal, mounted in ChapterPacketEditorPanel inside PlanningHubPage.tsx. Post-commit editor state refreshes immediately. Shared V2 platform scaffolding (types, parser, classifier, context assembly, prompt generator, per-kind ERC→IAC mappers for all four document families) exists in `src/novelwriter/imports/v2/` but only Chapter Packets are wired through the live API routes and frontend. Scene Cards, Planning Notes, and Sequence Notes have mappers, fixtures, and unit tests but are not live end-to-end — all three routes reject non-chapter_packet kinds with explicit Wave 1 error messages. Contract version: `v2.planning_import.v1`. V2 spec status: adopted.
+- **V2 Planning import routes are backend-operational but intentionally not exposed in writer-facing UI during pre-AI alignment**: `/api/planning/v2/*` routes exist with backend handlers that perform prompt generation, import mapping/validation, and commit logic, but Planning Studio exposes no writer-facing AI import or prompt affordances during the pre-AI phase. All writer-facing AI import controls are disabled.
 
 ### Fail-closed and governance-safety behavior
 - Display label formatters fail closed for unmapped statuses with explicit unknown-key labeling rather than silent title-casing.
@@ -66,7 +74,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 - Project Overview / handoff truth treats a newly auto-provisioned unlocked Blueprint shell as Blueprint-in-progress, recommends Blueprint as the next owner surface, and routes legacy no-Blueprint projects to Blueprint creation rather than implying Guided Workflow is required.
 
 ### Document detail and export behavior
-- Document Detail surfaces writer-facing blocked/repair guidance for missing governance/runtime metadata rather than permissive defaults.
+- Document Detail and compatibility editor routes are enforced as inspection/deep-link surfaces for owner-typed documents (Blueprint/planning/chapter prose), with edit/governance actions deferred to owning surfaces.
 - Export blocker routing is deterministic by metadata classification (owning surface + blocker class), not regex over human-readable text.
 - Governance blocking reasons remain hard blockers (not downgraded to warnings).
 

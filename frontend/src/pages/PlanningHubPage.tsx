@@ -9,9 +9,6 @@ import {
   updateChapterPacketPlanning,
   updatePlanningDocumentNotes,
   updatePlanningRow,
-  v2ImportFile,
-  v2CommitImport,
-  v2GeneratePrompt,
 } from '../api/client';
 import { Badge } from '../components/shared/Badge';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
@@ -38,9 +35,6 @@ import { buildProjectPath } from '../utils/projectRoutes';
 import { useGovernedContent } from '../hooks/useGovernedContentContext';
 import { coerceStoredRichText, richTextToPlainText } from '../utils/richText';
 import { extractPlanningTemplates, type PlanningTemplate } from '../hooks/useGovernedContent';
-import { V2ImportModal } from '../features/imports/v2/V2ImportModal';
-import { PromptGenerationAction } from '../features/imports/v2/PromptGenerationAction';
-import type { ReviewArtifact } from '../features/imports/v2/types';
 
 /**
  * Shows the governed template field structure for a planning document kind.
@@ -97,16 +91,16 @@ type PlanningDocGroup = {
 const GROUP_ORDER: PlanningGroupKey[] = ['chapter_packet', 'scene_card', 'sequence_notes', 'planning_notes'];
 
 const GROUP_LABELS: Record<PlanningGroupKey, { title: string; hint: string }> = {
-  chapter_packet: { title: 'Chapter Packets', hint: 'Chapter drafting guidance' },
+  chapter_packet: { title: 'Chapter Packets', hint: 'Operational brief for chapter composition' },
   scene_card: { title: 'Scene Cards', hint: 'Scene intent and beat targets' },
-  sequence_notes: { title: 'Sequence Notes', hint: 'Cross-chapter flow and reveal timing' },
-  planning_notes: { title: 'Planning Notes', hint: 'Project drafting reminders' },
+  sequence_notes: { title: 'Sequence Notes', hint: 'Sequence coherence and transition logic' },
+  planning_notes: { title: 'Planning Notes', hint: 'Bounded planning support — not a general note sink' },
 };
 
 function completionBadge(state: PlanningDocumentItem['completionState']): { label: string; variant: 'neutral' | 'info' | 'success' } {
-  if (state === 'complete') return { label: 'Coverage complete (heuristic)', variant: 'success' };
-  if (state === 'in_progress') return { label: 'Coverage in progress (heuristic)', variant: 'info' };
-  return { label: 'Coverage not started (heuristic)', variant: 'neutral' };
+  if (state === 'complete') return { label: 'Ready for drafting handoff', variant: 'success' };
+  if (state === 'in_progress') return { label: 'In progress', variant: 'info' };
+  return { label: 'Not started', variant: 'neutral' };
 }
 
 function summarizePacketSnapshot(snapshot: ChapterPacketPlanningSnapshot): string[] {
@@ -238,23 +232,17 @@ function ChapterPacketEditorPanel({
   onSave,
   isSaving,
   planningTemplates,
-  projectId,
-  onImportSuccess,
 }: {
   item: Extract<PlanningDocumentItem, { kind: 'chapter_packet' }>;
   onSave: (draft: ChapterPacketPlanningDraft) => void;
   isSaving: boolean;
   planningTemplates: PlanningTemplate[];
-  projectId: string;
-  onImportSuccess: () => void;
 }) {
   const packetSnapshot = item.planningSnapshot;
   const [draft, setDraft] = useState({
     title: item.packet.title ?? '',
     planning_notes: coerceStoredRichText(packetSnapshot.planning_notes),
   });
-  const [v2ImportOpen, setV2ImportOpen] = useState(false);
-  const [v2Envelope, setV2Envelope] = useState<Record<string, unknown> | null>(null);
 
   const packetSignals = useMemo(() => {
     const lines = summarizePacketSnapshot(packetSnapshot);
@@ -264,58 +252,6 @@ function ChapterPacketEditorPanel({
       ...lines,
     ];
   }, [item.packet.approval_status, item.packet.queue_state, packetSnapshot]);
-
-  async function handleV2Upload(file: File): Promise<ReviewArtifact> {
-    const response = await v2ImportFile(
-      file,
-      projectId,
-      'chapter_packet',
-      item.identity.targetId,
-    );
-    if (response.envelope) {
-      setV2Envelope(response.envelope);
-    }
-    return response.review_artifact as ReviewArtifact;
-  }
-
-  async function handleV2Commit(): Promise<void> {
-    if (!v2Envelope) {
-      throw new Error('No envelope available for commit.');
-    }
-    const response = await v2CommitImport(
-      projectId,
-      'chapter_packet',
-      item.identity.targetId,
-      v2Envelope,
-    );
-    if (!response.success) {
-      throw new Error(response.error ?? 'Commit failed.');
-    }
-    // Update local draft state to reflect committed values immediately.
-    // planning_notes must go through coerceStoredRichText so the rich-text
-    // editor receives the same representation used at initialisation.
-    const committed = response.committed_fields ?? {};
-    if (committed.title || committed.planning_notes) {
-      setDraft((prev) => ({
-        title: typeof committed.title === 'string' ? committed.title : prev.title,
-        planning_notes: typeof committed.planning_notes === 'string'
-          ? coerceStoredRichText(committed.planning_notes)
-          : prev.planning_notes,
-      }));
-    }
-    setV2Envelope(null);
-    onImportSuccess();
-  }
-
-  async function handleV2GeneratePrompt(extraContext?: string) {
-    return v2GeneratePrompt(
-      projectId,
-      'chapter_packet',
-      item.identity.targetId,
-      item.packet.title ?? 'Chapter',
-      extraContext,
-    );
-  }
 
   return (
     <div className="planning-packet-editor">
@@ -344,23 +280,32 @@ function ChapterPacketEditorPanel({
           <button className="btn btn-primary" onClick={() => onSave(draft)} disabled={isSaving}>
             {isSaving ? 'Saving chapter packet…' : 'Save Chapter Packet'}
           </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => setV2ImportOpen(true)}
-            data-testid="v2-import-chapter-packet"
-          >
-            Import from AI
-          </button>
         </div>
+        <p className="text-xs text-muted" style={{ marginTop: '0.5rem' }}>
+          Pre-AI mode: Planning Studio editing is fully manual. Composition and Flow Through initiation affordances are intentionally deferred until AI-phase rollout.
+        </p>
 
-        <PromptGenerationAction
-          projectId={projectId}
-          documentKind="chapter_packet"
-          documentId={item.identity.targetId}
-          documentLabel={item.packet.title ?? 'Chapter'}
-          onGenerate={handleV2GeneratePrompt}
-        />
+        <div className="planning-composition-section" style={{ marginTop: '1.5rem', borderTop: '1px solid var(--color-border, #e5e7eb)', paddingTop: '1rem' }} data-testid="planning-composition-initiation">
+          <h5 style={{ marginBottom: '0.5rem' }}>Chapter Composition</h5>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <div>
+              <button type="button" className="btn btn-secondary btn-sm" disabled data-testid="compose-chapter-btn">
+                Compose Chapter
+              </button>
+              <p className="text-xs text-muted" style={{ marginTop: '0.25rem' }}>
+                Chapter composition is available when Blueprint is locked and this Chapter Packet is ready. (Pre-AI mode: composition will be enabled in a future release.)
+              </p>
+            </div>
+            <div>
+              <button type="button" className="btn btn-secondary btn-sm" disabled data-testid="flow-through-btn">
+                Flow Through
+              </button>
+              <p className="text-xs text-muted" style={{ marginTop: '0.25rem' }}>
+                Flow Through refreshes chapter prose when upstream planning changes. (Pre-AI mode: not yet available.)
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <aside className="planning-packet-sidebar" aria-label="Chapter Packet context">
@@ -371,17 +316,6 @@ function ChapterPacketEditorPanel({
           ))}
         </ul>
       </aside>
-
-      <V2ImportModal
-        open={v2ImportOpen}
-        onOpenChange={setV2ImportOpen}
-        projectId={projectId}
-        documentKind="chapter_packet"
-        documentId={item.identity.targetId}
-        documentLabel={item.packet.title ?? 'Chapter'}
-        onUpload={handleV2Upload}
-        onCommit={handleV2Commit}
-      />
     </div>
   );
 }
@@ -593,6 +527,18 @@ export function PlanningHubPage() {
             />
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
+          <p className="text-xs text-muted" style={{ marginTop: 6 }}>
+            Planning Studio is the initiation surface for Compose Chapter and Refresh / Flow Through.
+            These controls are intentionally non-operational in the current pre-AI phase.
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <button type="button" className="btn btn-secondary btn-sm" disabled>
+            Compose Chapter (Coming in AI phase)
+          </button>
+          <button type="button" className="btn btn-secondary btn-sm" disabled>
+            Refresh / Flow Through (Coming in AI phase)
+          </button>
         </div>
       </div>
 
@@ -746,11 +692,6 @@ export function PlanningHubPage() {
                   isSaving={packetMutation.isPending}
                   onSave={(draft) => packetMutation.mutate({ packet: selectedDocument, draft })}
                   planningTemplates={planningTemplates}
-                  projectId={currentProjectId ?? ''}
-                  onImportSuccess={() => {
-                    queryClient.invalidateQueries({ queryKey: ['planning-studio-packets', currentProjectId] });
-                    addToast('V2 import committed to Chapter Packet.', 'success');
-                  }}
                 />
               ) : selectedDocument.kind === 'sequence_notes' ? (
                 <NotesEditorPanel

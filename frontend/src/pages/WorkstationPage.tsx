@@ -7,9 +7,11 @@ import {
   getArtifacts,
   getArtifactDetail,
   getChapterPackets,
+  getWritingStudioChapters,
   getPlanningGrid,
   listChildDocuments,
-  updateChapterPacket,
+  revertWritingStudioChapter,
+  saveWritingStudioChapter,
 } from '../api/client';
 import { REFERENCE_COLLECTION_LABELS } from '../config/surfaceModel';
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
@@ -29,7 +31,7 @@ import {
 } from '../utils/workstationReferences';
 import { useGovernedContent } from '../hooks/useGovernedContentContext';
 import { extractWritingCues } from '../hooks/useGovernedContent';
-import type { ChapterPacket } from '../types/api';
+import type { WritingStudioChapter } from '../types/api';
 import { buildLegacyBlueprintSectionFallbacks } from '../utils/legacyBlueprintFallbacks';
 import { buildProjectPath } from '../utils/projectRoutes';
 
@@ -65,45 +67,42 @@ function hasMeaningfulHtmlContent(value: string): boolean {
     .length > 0;
 }
 
-function formatChapterQueueState(value: ChapterPacket['queue_state']): string {
+function formatChapterState(value: WritingStudioChapter['chapter_state']): string {
   switch (value) {
-    case 'planned':
-      return 'Plan ready';
-    case 'ready_to_draft':
-      return 'Ready to write';
-    case 'drafting':
-      return 'Draft in progress';
-    case 'continuity_review':
-      return 'Draft under review';
-    case 'qa_blocked':
-      return 'Needs attention';
-    case 'revision_required':
-      return 'Revisions needed';
-    case 'approved':
-      return 'Draft approved';
+    case 'fresh':
+      return 'Fresh';
+    case 'impacted':
+      return 'Impacted';
+    case 'stale':
+      return 'Stale';
+    case 'conflicting':
+      return 'Conflicting';
     default:
-      return String(value).replaceAll('_', ' ');
+      return 'Needs review';
   }
 }
 
 function ChapterEditorPanel({
-  packet,
+  chapter,
   projectId,
   onClose,
   onSave,
+  onRevert,
 }: {
-  packet: ChapterPacket;
+  chapter: WritingStudioChapter;
   projectId: string;
   onClose: () => void;
   onSave: (content: string, source: 'manual' | 'autosave') => Promise<unknown>;
+  onRevert: (versionId: string) => Promise<unknown>;
 }) {
-  const [editorContent, setEditorContent] = useState(packet.manuscript_html ?? '');
-  const [lastSavedContent, setLastSavedContent] = useState(packet.manuscript_html ?? '');
+  const [editorContent, setEditorContent] = useState(chapter.prose ?? '');
+  const [lastSavedContent, setLastSavedContent] = useState(chapter.prose ?? '');
   const [saveState, setSaveState] = useState<'saved' | 'unsaved' | 'autosaving' | 'manual_saving' | 'autosave_error' | 'manual_error'>('saved');
   const [activeSaveSource, setActiveSaveSource] = useState<'manual' | 'autosave' | null>(null);
   const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
-  const [hasPersistedDraft] = useState(packet.manuscript_html != null);
+  const [hasPersistedDraft] = useState(chapter.prose != null);
   const [importModalOpen, setImportModalOpen] = useState(false);
+  const [compareVersionId, setCompareVersionId] = useState<string | null>(null);
   const autosaveTimeoutRef = useRef<number | null>(null);
   const inFlightSaveSourceRef = useRef<'manual' | 'autosave' | null>(null);
   const latestContentRef = useRef(editorContent);
@@ -224,6 +223,35 @@ function ChapterEditorPanel({
 
   const wordCount = useMemo(() => countWordsFromHtml(editorContent), [editorContent]);
   const isSaveInFlight = activeSaveSource !== null;
+  const chapterVersions = chapter.versions ?? [];
+  const previousPacketIdRef = useRef(chapter.packet_id);
+
+  useEffect(() => {
+    const packetChanged = previousPacketIdRef.current !== chapter.packet_id;
+    previousPacketIdRef.current = chapter.packet_id;
+
+    const fallbackCompareVersionId =
+      chapter.active_version_id ?? chapterVersions[0]?.version_id ?? null;
+
+    if (packetChanged) {
+      setCompareVersionId(fallbackCompareVersionId);
+      return;
+    }
+
+    if (
+      compareVersionId != null
+      && !chapterVersions.some((version) => version.version_id === compareVersionId)
+    ) {
+      setCompareVersionId(fallbackCompareVersionId);
+    }
+  }, [
+    chapterVersions,
+    compareVersionId,
+    chapter.active_version_id,
+    chapter.packet_id,
+  ]);
+
+  const selectedCompareVersion = chapterVersions.find((version) => version.version_id === compareVersionId) ?? null;
 
   const saveStateLabel = isSaveInFlight
     ? 'Saving…'
@@ -241,8 +269,8 @@ function ChapterEditorPanel({
     <div className="writing-studio-editor" data-testid="writing-studio-chapter-editor">
       <div className="writing-studio-editor-header">
         <div>
-          <div className="text-xs text-muted">Chapter {packet.chapter_number}</div>
-          <div style={{ fontWeight: 600 }}>{packet.title}</div>
+          <div className="text-xs text-muted">Chapter {chapter.chapter_number}</div>
+          <div style={{ fontWeight: 600 }}>{chapter.title}</div>
           <div className="text-xs text-muted" data-testid="writing-studio-word-count">{wordCount} words</div>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
@@ -292,6 +320,58 @@ function ChapterEditorPanel({
         <button className="btn btn-ghost btn-sm writing-studio-exit-action" type="button" onClick={onClose} disabled={activeSaveSource === 'manual'}>
           Back to chapter list
         </button>
+      </div>
+
+      <div className="card" style={{ marginTop: '0.75rem' }}>
+        <div className="card-header">
+          <h4 className="card-title">Chapter Draft Versions</h4>
+          <span className="text-xs text-muted">
+            {chapterVersions.length > 0
+              ? `${chapterVersions.length} versions recorded`
+              : 'No historical versions recorded yet'}
+          </span>
+        </div>
+        <div className="card-body">
+          {chapterVersions.length > 0 ? (
+            <>
+              <div className="text-xs text-muted" style={{ marginBottom: '0.5rem' }}>
+                Compare and revert groundwork is active in Writing Studio. Version selection stays chapter-scoped.
+              </div>
+              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                <select
+                  className="select"
+                  value={compareVersionId ?? ''}
+                  onChange={(event) => setCompareVersionId(event.target.value || null)}
+                >
+                  <option value="">Select a version…</option>
+                  {chapterVersions.map((version) => (
+                    <option key={version.version_id} value={version.version_id}>
+                      {version.version_id} · {version.source} · {version.freshness_state}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  className="btn btn-ghost btn-sm"
+                  type="button"
+                  disabled={!selectedCompareVersion || isSaveInFlight}
+                  onClick={async () => {
+                    if (!selectedCompareVersion) return;
+                    if (!window.confirm('Revert to selected version? Any unsaved changes to the current editor content will be replaced.')) {
+                      return;
+                    }
+                    await onRevert(selectedCompareVersion.version_id);
+                  }}
+                >
+                  Revert to selected version
+                </button>
+              </div>
+            </>
+          ) : (
+            <div className="text-xs text-muted">
+              New saves will establish chapter draft version history for future compare/revert workflows.
+            </div>
+          )}
+        </div>
       </div>
 
       <ChapterDraftImportModal
@@ -417,11 +497,17 @@ export function WorkstationPage() {
   });
 
   const packets = useMemo(() => packetsQuery.data?.packets ?? [], [packetsQuery.data?.packets]);
-  const [selectedPacketId, setSelectedPacketId] = useState<string | null>(null);
+  const chaptersQuery = useQuery({
+    queryKey: ['writing-studio-chapters', currentProjectId],
+    queryFn: () => getWritingStudioChapters({ projectId: currentProjectId ?? '' }),
+    enabled: hasProject,
+  });
+  const chapters = useMemo(() => chaptersQuery.data?.chapters ?? [], [chaptersQuery.data?.chapters]);
+  const [selectedChapterId, setSelectedChapterId] = useState<string | null>(null);
   const [showReferencePane, setShowReferencePane] = useState(true);
   const [selectedReferenceId, setSelectedReferenceId] = useState<string | null>(null);
 
-  const selectedPacket = packets.find((packet) => packet.packet_id === selectedPacketId) ?? null;
+  const selectedChapter = chapters.find((chapter) => chapter.chapter_id === selectedChapterId) ?? null;
 
   const childDocsByType = useMemo(() => {
     const map = new Map<string, Record<string, unknown>>();
@@ -489,6 +575,7 @@ export function WorkstationPage() {
 
   const queryFailures = [
     packetsQuery.isError ? { label: 'chapter packets', retry: () => packetsQuery.refetch() } : null,
+    chaptersQuery.isError ? { label: 'chapter drafts', retry: () => chaptersQuery.refetch() } : null,
     planningQuery.isError ? { label: 'planning materials', retry: () => planningQuery.refetch() } : null,
     childDocsQuery.isError ? { label: 'Blueprint references', retry: () => childDocsQuery.refetch() } : null,
     artifactsQuery.isError ? { label: 'Blueprint status', retry: () => artifactsQuery.refetch() } : null,
@@ -514,14 +601,14 @@ export function WorkstationPage() {
   const planningReferences = useMemo(() => buildPlanningDocumentReferences({
     planning: planningQuery.data,
     packets,
-    activeChapterNumber: selectedPacket?.chapter_number ?? null,
-  }), [packets, planningQuery.data, selectedPacket?.chapter_number]);
+    activeChapterNumber: selectedChapter?.chapter_number ?? null,
+  }), [packets, planningQuery.data, selectedChapter?.chapter_number]);
 
   const referenceItems = useMemo(
     () => [...blueprintReferences, ...governedCueReferences, ...planningReferences],
     [blueprintReferences, governedCueReferences, planningReferences],
   );
-  const defaultReferenceId = selectedPacket
+  const defaultReferenceId = selectedChapter
     ? planningReferences[0]?.id ?? blueprintReferences[0]?.id ?? governedCueReferences[0]?.id ?? null
     : referenceItems[0]?.id ?? null;
 
@@ -529,28 +616,51 @@ export function WorkstationPage() {
     ? selectedReferenceId
     : defaultReferenceId;
   const selectedReference = referenceItems.find((item) => item.id === activeReferenceId) ?? null;
+  const selectedReferenceOwnerPath = selectedReference?.collection === 'blueprint'
+    ? buildProjectPath('/blueprint', currentProjectId, { reference: selectedReference.id })
+    : selectedReference?.collection === 'planning'
+      ? buildProjectPath('/planning', currentProjectId, { reference: selectedReference.id })
+      : null;
 
   const saveMutation = useMutation({
     mutationFn: ({ content }: { content: string; source: 'manual' | 'autosave' }) => {
-      if (!selectedPacket || !currentProjectId) throw new Error('Select a chapter first.');
-      return updateChapterPacket(
-        selectedPacket.packet_id,
-        { manuscriptHtml: content, note: 'Chapter prose updated in Writing Studio.' },
+      if (!selectedChapter || !currentProjectId) throw new Error('Select a chapter first.');
+      return saveWritingStudioChapter(
+        selectedChapter.chapter_id,
+        { prose: content, note: 'Chapter prose updated in Writing Studio.' },
         currentProjectId,
       );
     },
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: ['writing-studio-packets', currentProjectId] });
+      queryClient.invalidateQueries({ queryKey: ['writing-studio-chapters', currentProjectId] });
       if (variables.source === 'manual') addToast('Chapter prose saved.', 'success');
     },
     onError: (error: Error, variables) => {
       if (variables.source === 'manual') addToast(describeApiError(error, error.message), 'error');
     },
   });
+  const revertMutation = useMutation({
+    mutationFn: ({ chapterId, versionId }: { chapterId: string; versionId: string }) => {
+      if (!currentProjectId) throw new Error('Project is not selected.');
+      return revertWritingStudioChapter(
+        chapterId,
+        { version_id: versionId, note: `Reverted to ${versionId} in Writing Studio.` },
+        currentProjectId,
+      );
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['writing-studio-packets', currentProjectId] });
+      queryClient.invalidateQueries({ queryKey: ['writing-studio-chapters', currentProjectId] });
+      addToast('Chapter reverted to selected version.', 'success');
+    },
+    onError: (error: Error) => addToast(describeApiError(error, error.message), 'error'),
+  });
 
   if (
     resolution === 'resolving'
     || packetsQuery.isLoading
+    || chaptersQuery.isLoading
     || planningQuery.isLoading
     || childDocsQuery.isLoading
     || artifactsQuery.isLoading
@@ -622,7 +732,7 @@ export function WorkstationPage() {
         </button>
       </div>
 
-      {packets.length === 0 ? (
+      {chapters.length === 0 ? (
         (() => {
           const dependencyPath = draftDependencySurface.surface === 'blueprint'
             ? buildProjectPath('/blueprint', currentProjectId)
@@ -647,37 +757,37 @@ export function WorkstationPage() {
           <Panel defaultSize={showReferencePane ? 50 : 100} minSize={30}>
             <div className="card" style={{ minHeight: '70vh' }}>
               <div className="card-header">
-                <h3 className="card-title">{selectedPacket ? selectedPacket.title : 'Chapters'}</h3>
+                <h3 className="card-title">{selectedChapter ? selectedChapter.title : 'Chapters'}</h3>
                 <span className="text-xs text-muted">
-                  {selectedPacket ? `Chapter ${selectedPacket.chapter_number}` : `${packets.length} chapters ready to draft`}
+                  {selectedChapter ? `Chapter ${selectedChapter.chapter_number}` : `${chapters.length} chapters ready to draft`}
                 </span>
               </div>
               <div className="card-body">
-                {!selectedPacket ? (
+                {!selectedChapter ? (
                   <div className="writing-studio-chapter-list" data-testid="writing-studio-chapter-list">
-                    {packets.map((packet) => {
-                      const proseWords = countWordsFromHtml(packet.manuscript_html ?? '');
-                      const draftingState = formatChapterQueueState(packet.queue_state);
+                    {chapters.map((chapter) => {
+                      const proseWords = countWordsFromHtml(chapter.prose ?? '');
+                      const draftingState = formatChapterState(chapter.chapter_state);
                       return (
                       <button
-                        key={packet.packet_id}
+                        key={chapter.chapter_id}
                         type="button"
                         className="writing-studio-chapter-row"
                         onClick={() => {
-                          setSelectedPacketId(packet.packet_id);
+                          setSelectedChapterId(chapter.chapter_id);
                           setSelectedReferenceId(null);
                         }}
-                        data-testid={`writing-studio-open-${packet.packet_id}`}
-                        aria-label={`Open Chapter ${packet.chapter_number}: ${packet.title}`}
+                        data-testid={`writing-studio-open-${chapter.chapter_id}`}
+                        aria-label={`Open Chapter ${chapter.chapter_number}: ${chapter.title}`}
                       >
                         <span className="writing-studio-chapter-row-main">
-                          <span className="writing-studio-chapter-label">Chapter {packet.chapter_number}</span>
-                          <span className="writing-studio-chapter-title">{packet.title}</span>
+                          <span className="writing-studio-chapter-label">Chapter {chapter.chapter_number}</span>
+                          <span className="writing-studio-chapter-title">{chapter.title}</span>
                           <span className="writing-studio-chapter-signals">
-                            <span className="writing-studio-signal-chip" data-testid={`writing-studio-signal-state-${packet.packet_id}`}>
+                            <span className="writing-studio-signal-chip" data-testid={`writing-studio-signal-state-${chapter.chapter_id}`}>
                               {draftingState}
                             </span>
-                            <span className="writing-studio-signal-chip" data-testid={`writing-studio-signal-words-${packet.packet_id}`}>
+                            <span className="writing-studio-signal-chip" data-testid={`writing-studio-signal-words-${chapter.chapter_id}`}>
                               {proseWords} words
                             </span>
                           </span>
@@ -689,14 +799,16 @@ export function WorkstationPage() {
                   </div>
                 ) : (
                     <ChapterEditorPanel
-                      key={selectedPacket.packet_id}
-                      packet={selectedPacket}
+                      key={selectedChapter.chapter_id}
+                      chapter={selectedChapter}
                       projectId={currentProjectId ?? ''}
                       onClose={() => {
-                        setSelectedPacketId(null);
+                        setSelectedChapterId(null);
                         setSelectedReferenceId(null);
                       }}
                       onSave={(content, source) => saveMutation.mutateAsync({ content, source })}
+                      onRevert={(versionId) =>
+                        revertMutation.mutateAsync({ chapterId: selectedChapter.chapter_id, versionId })}
                     />
                 )}
               </div>
@@ -752,6 +864,16 @@ export function WorkstationPage() {
                                 ? 'From Planning Studio. Update it there when needed.'
                                 : 'From governed writing cues. Review it here while chapter prose stays the editable source of truth.'}
                           </div>
+                          {selectedReferenceOwnerPath ? (
+                            <button
+                              type="button"
+                              className="btn btn-ghost btn-sm"
+                              onClick={() => navigate(selectedReferenceOwnerPath)}
+                              style={{ marginBottom: '0.75rem' }}
+                            >
+                              Open in owning surface
+                            </button>
+                          ) : null}
                           <div className="writing-studio-reference-preview-content">
                             {(selectedReference.preview.trim()
                               ? selectedReference.preview.trim().split('\n').map((line, index) => (

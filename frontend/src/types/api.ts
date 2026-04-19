@@ -789,6 +789,9 @@ export interface ChapterPacket {
   trace_metadata: Record<string, unknown>;
   manuscript_html: string;
   manuscript_revision_ids: string[];
+  chapter_draft_versions?: ChapterDraftVersionRecord[];
+  active_chapter_draft_version_id?: string | null;
+  chapter_freshness_state?: 'fresh' | 'impacted' | 'stale' | 'conflicting';
   chapter_brief?: ChapterBriefDocument | null;
   chapter_draft?: ChapterDraftDocument | null;
   continuity_proposals: ChapterContinuityProposal[];
@@ -806,12 +809,38 @@ export interface ChapterPacket {
   governing_matrix?: GoverningMatrix | null;
 }
 
+export interface ChapterDraftVersionRecord {
+  version_id: string;
+  parent_version_id?: string | null;
+  created_at: string;
+  source: 'manual_authoring' | 'ai_composition' | 'ai_refresh' | 'revert';
+  freshness_state: 'fresh' | 'impacted' | 'stale' | 'conflicting';
+  note?: string | null;
+  manuscript_html: string;
+}
+
 export interface ChapterPacketListResponse {
   project_id: string;
   spec_id: string;
   packets: ChapterPacket[];
   selected_packet?: ChapterPacket | null;
   release_state: ReleaseState;
+}
+
+export interface WritingStudioChapter {
+  chapter_id: string;
+  packet_id: string;
+  chapter_number: number;
+  title: string;
+  prose: string;
+  active_version_id: string | null;
+  versions: ChapterDraftVersionRecord[];
+  chapter_state: 'fresh' | 'impacted' | 'stale' | 'conflicting';
+}
+
+export interface WritingStudioChapterListResponse {
+  project_id: string;
+  chapters: WritingStudioChapter[];
 }
 
 export interface ChapterPacketActionResponse {
@@ -1160,7 +1189,7 @@ export interface GovernanceReadiness {
 
 /** A recommended surface for the user to navigate to next. */
 export interface RecommendedSurface {
-  surface: 'workflow' | 'writing-studio' | 'planning-studio' | 'planning-board' | 'blueprint' | 'export' | 'dashboard';
+  surface: 'workflow' | 'writing-studio' | 'planning-studio' | 'blueprint' | 'export' | 'dashboard';
   label: string;
   reason: string;
   priority: number;

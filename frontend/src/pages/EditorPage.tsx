@@ -28,6 +28,7 @@ import { JsonFormsArtifactEditor } from '../components/editor/JsonFormsArtifactE
 import { TiptapManuscriptEditor } from '../components/editor/TiptapManuscriptEditor';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { buildProjectPath } from '../utils/projectRoutes';
+import { classifyWriterDocumentType, WRITER_SURFACE_LABELS } from '../config/surfaceModel';
 import '../styles/workspace-density.css';
 
 function getNestedValue(obj: Record<string, unknown>, path: string): unknown {
@@ -322,6 +323,21 @@ export function EditorPage() {
   const isNovelSpec = isNovelSpecArtifact(artifact);
   const isSpecReviewFlow = searchParams.get('workflow') === 'spec-review' && isNovelSpec;
   const artifactProjectId = artifactQuery.data?.project_id ?? null;
+  const documentClass = classifyWriterDocumentType(artifact.metadata.type);
+  const compatibilityOwnerPath = documentClass === 'blueprint_section'
+    ? buildProjectPath('/blueprint', artifactProjectId, { artifact_id: artifact.metadata.id })
+    : documentClass === 'planning_document'
+      ? buildProjectPath('/planning', artifactProjectId, { artifact_id: artifact.metadata.id })
+      : documentClass === 'chapter_text'
+        ? buildProjectPath('/workstation', artifactProjectId, { artifact_id: artifact.metadata.id })
+        : null;
+  const compatibilityOwnerLabel = documentClass === 'blueprint_section'
+    ? WRITER_SURFACE_LABELS.blueprint
+    : documentClass === 'planning_document'
+      ? WRITER_SURFACE_LABELS.planning_studio
+      : documentClass === 'chapter_text'
+        ? WRITER_SURFACE_LABELS.writing_studio
+        : null;
   const dependencies = artifact.dependencies ?? [];
   const downstreamImpactErrors = dependencies
     .filter((dep) => dep.needs_reconcile || dep.needs_review || dep.reconcile_state === 'required' || dep.freshness_state !== 'fresh')
@@ -467,6 +483,20 @@ export function EditorPage() {
       )}
     </div>
   );
+
+  if (compatibilityOwnerPath && artifactProjectId) {
+    return (
+      <EmptyState
+        title="Compatibility editor is read-only for owned documents"
+        message={`This document is owned by ${compatibilityOwnerLabel}.`}
+        detail="Use this route for deep links only. Editing is intentionally deferred to the owning surface."
+        action={{
+          label: `Open ${compatibilityOwnerLabel}`,
+          onClick: () => navigate(compatibilityOwnerPath),
+        }}
+      />
+    );
+  }
 
   return (
     <div className="editor-wrapper workspace-density workspace-editor-page">
