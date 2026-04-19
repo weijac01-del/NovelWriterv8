@@ -9,7 +9,7 @@
   "label": "Interruption Seizure \u2014 a rescue briefing is interrupted by a map correction that voids the current plan",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-INTERRUPT-CHECKBACK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-INTERRUPT-CHECKBACK-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-INTERRUPT-CHECKBACK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "interruption seizure interaction in which a matter thought settled is reopened later; the return visit is where hidden terms become actionable.",
-    "Turn ownership is captured mid-flow. Pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed. In this record, the trigger condition is a rescue briefing is interrupted by a map correction that voids the current plan.",
-    "For floor control, checkback can be written as text message, hearing reconvening, bedside revisit, or corridor ambush."
+    "interruption seizure dynamic where the key move is reopening prior terms in a follow-up encounter.",
+    "the key move is reopening prior terms in a follow-up encounter acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a rescue briefing is interrupted by a map correction that voids the current plan.",
+    "Adapt setting, but keep the checkback trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/interruption_seizure/PPP-INTERRUPT-CHECKBACK-V1.json",
-  "summary": "Turn ownership is captured mid-flow. A matter thought settled is reopened later; the return visit is where hidden terms become actionable. This instance centers on a rescue briefing is interrupted by a map correction that voids the current plan.",
+  "summary": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is reopening prior terms in a follow-up encounter; this record is situated in a rescue briefing is interrupted by a map correction that voids the current plan.",
   "support_strength": "high"
 }

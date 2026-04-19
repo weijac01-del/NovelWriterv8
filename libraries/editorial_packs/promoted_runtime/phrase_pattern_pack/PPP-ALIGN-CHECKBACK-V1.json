@@ -9,7 +9,7 @@
   "label": "False Alignment Before Rupture \u2014 boardroom consensus ritual minutes before a surprise no-confidence vote",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-ALIGN-CHECKBACK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-ALIGN-CHECKBACK-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-ALIGN-CHECKBACK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "false alignment before rupture interaction in which a matter thought settled is reopened later; the return visit is where hidden terms become actionable.",
-    "Apparent alignment is staged for tactical betrayal. Pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed. In this record, the trigger condition is boardroom consensus ritual minutes before a surprise no-confidence vote.",
-    "For mask management, checkback can be written as text message, hearing reconvening, bedside revisit, or corridor ambush."
+    "false alignment before rupture dynamic where the key move is reopening prior terms in a follow-up encounter.",
+    "the key move is reopening prior terms in a follow-up encounter acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in boardroom consensus ritual minutes before a surprise no-confidence vote.",
+    "Adapt setting, but keep the checkback trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-CHECKBACK-V1.json",
-  "summary": "Apparent alignment is staged for tactical betrayal. A matter thought settled is reopened later; the return visit is where hidden terms become actionable. This instance centers on boardroom consensus ritual minutes before a surprise no-confidence vote.",
+  "summary": "Participants perform agreement while staging a future break that depends on this temporary alignment; the key move is reopening prior terms in a follow-up encounter; this record is situated in boardroom consensus ritual minutes before a surprise no-confidence vote.",
   "support_strength": "high"
 }

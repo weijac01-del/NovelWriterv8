@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is witness exposure that converts private leverage into collective judgment; this record is situated in a family apology is broken by a text thread proving prior coordination.",
+  "abstract_shape": "During an active exchange, an interrupter seizes speaking rights by releasing a reveal artifact at a timing fault, forcing an immediate agenda rewrite under contested floor control.",
   "allowed_variations": [
-    "Adapt setting, but keep the public reveal trigger as the decisive pressure driver.",
-    "You may alter pacing if the public reveal branch still changes who controls evidence or authority.",
-    "Leave the ending unresolved only when the public reveal outcome still commits at least one party to a new constraint."
+    "Adapt venue, but require a clear floor-seizure trigger (cutoff point, procedural breach, or timed evidence drop).",
+    "Change tempo, but keep the reveal tied to speaking-right transfer rather than retrospective commentary.",
+    "Allow unresolved ending only if agenda ownership remains explicitly disputed after the interruption event."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "Interruption Seizure record centered on a family apology is broken by a text thread proving prior coordination; engine: the key move is witness exposure that converts private leverage into collective judgment.",
+  "definition": "Interruption Seizure record centered on a family apology is broken by a text thread proving prior coordination; engine: interruption-timed reveal captures the floor and reorders speaking authority.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "The public reveal mechanism is named but no turn is forced to absorb a concrete cost.",
-    "Responses remain interchangeable after the public reveal pivot, indicating the scaffold could be removed without effect.",
-    "Follow-through fails to alter permissions, obligations, or credibility after the public reveal event."
+    "Reveal arrives after turn transition is already complete, so no speaking-right seizure occurs.",
+    "Interruption is present, but agenda order and moderator authority stay unchanged.",
+    "Public exposure is treated as background scandal rather than a live mechanism for taking or losing the floor."
   ],
   "nonverbal_pairings": [
     "raised hand crossing speaking lane",
@@ -57,7 +57,7 @@
     "Differentiate by how interruption converts agenda control."
   ],
   "pattern_family": "interruption_seizure",
-  "pressure_vector": "the key move is witness exposure that converts private leverage into collective judgment acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a family apology is broken by a text thread proving prior coordination.",
+  "pressure_vector": "Pressure arises from procedural control shock: whoever times the interruption-reveal can suspend the prior agenda and force immediate adjudication of who may speak, in what order, and on which question.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
     "notes": "Third-pass family-differentiation rewrite for PPP-INTERRUPT-PUBLIC-REVEAL-V1 to remove cross-family variant-lane scaffold reuse.",
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-INTERRUPT-PUBLIC-REVEAL-V1",
-  "relational_dynamic": "interruption seizure dynamic where the key move is witness exposure that converts private leverage into collective judgment.",
+  "relational_dynamic": "interruption seizure dynamic where reveal timing reallocates floor rights and agenda authority in real time.",
   "repair_implication": {
     "downstream_use": "Use this pattern family when revising interruption seizure scenes with weak mechanical differentiation.",
     "failure_if_ignored": "interruption seizure scenes lose governing mechanics and become stylistic conflict only.",
-    "repair_guidance": "Repair by identifying the exact weak point where interruption can credibly capture the floor. Ensure the public reveal pivot cannot be replaced by a generic disagreement beat."
+    "repair_guidance": "Repair by restoring precise interruption timing and procedural stakes: specify who held the floor, how the reveal disrupted queue rules, and what authority reset followed."
   },
-  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes who controls floor access and agenda sequencing.",
+  "resolution_or_nonresolution_shape": "Resolution is determined by floor governance: interrupter retains control, moderator reasserts sequence, or the exchange splinters into parallel speaking channels.",
   "scene_use_case": "a family apology is broken by a text thread proving prior coordination",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "Follow-through changes who controls floor access and agenda sequencing.",
-    "pressure_move": "Pressure source: the key move is witness exposure that converts private leverage into collective judgment, producing immediate decision cost in a family apology is broken by a text thread proving prior coordination.",
-    "response_move": "Responses include contesting interruption legitimacy, yielding and reframing, or escalating to procedural adjudication.",
-    "setup_move": "A current speaker builds momentum toward one outcome before being cut off. Contextual trigger: a family apology is broken by a text thread proving prior coordination."
+    "follow_through_move": "Follow-through documents the new floor regime: who speaks next, what topic survives, and whether interruption rights expand or are penalized.",
+    "pressure_move": "At a vulnerable transition beat, inject a reveal artifact and claim emergency speaking priority, forcing instant contest over queue legitimacy.",
+    "response_move": "Responses include validating the seizure and rewriting agenda order, invoking procedure to nullify the interruption, or counter-seizing with a competing reveal.",
+    "setup_move": "Establish an active speaker sequence with visible queue rules so floor ownership is legible before interruption."
   }
 }

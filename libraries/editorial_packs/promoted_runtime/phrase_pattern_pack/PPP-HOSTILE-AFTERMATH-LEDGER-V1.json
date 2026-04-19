@@ -9,7 +9,7 @@
   "label": "Hostile Compliance \u2014 a captain obeys evacuation order while recording command negligence for tribunal use",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-HOSTILE-AFTERMATH-LEDGER-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-HOSTILE-AFTERMATH-LEDGER-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "hostile compliance interaction in which a volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them.",
-    "Obedience is performed while resistance runs underneath. Reveal an asymmetric cost transfer that makes one participant realize they carried risk they never accepted. In this record, the trigger condition is a captain obeys evacuation order while recording command negligence for tribunal use.",
-    "For coerced execution, you may compress the preceding conflict and focus on the accounting aftermath as the true dramatic center."
+    "hostile compliance dynamic where the key move is post-event accounting of harm and obligations.",
+    "the key move is post-event accounting of harm and obligations acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a captain obeys evacuation order while recording command negligence for tribunal use.",
+    "Adapt setting, but keep the aftermath ledger trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/hostile_compliance/PPP-HOSTILE-AFTERMATH-LEDGER-V1.json",
-  "summary": "Obedience is performed while resistance runs underneath. A volatile exchange lands; only afterward do participants discover who now owns the unpaid consequences and who escaped them. This instance centers on a captain obeys evacuation order while recording command negligence for tribunal use.",
+  "summary": "Orders are obeyed in form while resistance is relocated into method, timing, or documentation; the key move is post-event accounting of harm and obligations; this record is situated in a captain obeys evacuation order while recording command negligence for tribunal use.",
   "support_strength": "high"
 }

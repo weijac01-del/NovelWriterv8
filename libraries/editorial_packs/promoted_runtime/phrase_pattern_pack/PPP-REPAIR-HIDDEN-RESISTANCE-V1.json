@@ -9,7 +9,7 @@
   "label": "Repair And Reentry \u2014 a partner seeks reentry by rebuilding a damaged supplier relationship in plain view",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-REPAIR-HIDDEN-RESISTANCE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-REPAIR-HIDDEN-RESISTANCE-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-REPAIR-HIDDEN-RESISTANCE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "repair and reentry interaction in which one party signals cooperation while quietly executing a counter-line that undermines the apparent agreement.",
-    "Reentry is negotiated through conditional trust. Introduce evidence that compliance and sabotage are running simultaneously. In this record, the trigger condition is a partner seeks reentry by rebuilding a damaged supplier relationship in plain view.",
-    "For boundary repair, concealed resistance can be administrative, emotional, procedural, financial, or operational."
+    "repair and reentry dynamic where the key move is covert counter-action under surface cooperation.",
+    "the key move is covert counter-action under surface cooperation acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a partner seeks reentry by rebuilding a damaged supplier relationship in plain view.",
+    "Adapt setting, but keep the hidden resistance trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/repair_and_reentry/PPP-REPAIR-HIDDEN-RESISTANCE-V1.json",
-  "summary": "Reentry is negotiated through conditional trust. One party signals cooperation while quietly executing a counter-line that undermines the apparent agreement. This instance centers on a partner seeks reentry by rebuilding a damaged supplier relationship in plain view.",
+  "summary": "A previously excluded actor negotiates limited return through bounded trust tests and reversible access; the key move is covert counter-action under surface cooperation; this record is situated in a partner seeks reentry by rebuilding a damaged supplier relationship in plain view.",
   "support_strength": "high"
 }

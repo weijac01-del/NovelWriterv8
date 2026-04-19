@@ -70,6 +70,17 @@ def _jaccard(a: str, b: str) -> float:
     return len(sa & sb) / len(sa | sb)
 
 
+def _list_similarity(left: list[str], right: list[str]) -> float:
+    if not left or not right:
+        return 0.0
+    pair_scores: list[float] = []
+    for item in left:
+        pair_scores.append(max(_jaccard(item, candidate) for candidate in right))
+    for item in right:
+        pair_scores.append(max(_jaccard(item, candidate) for candidate in left))
+    return sum(pair_scores) / len(pair_scores)
+
+
 
 
 def _variant_lane(record: PhrasePatternRecord) -> str:
@@ -241,6 +252,25 @@ def validate_phrase_pattern_pack(records: list[PhrasePatternRecord]) -> PhrasePa
                 if sim >= 0.66:
                     failures.append(
                         f"Variant lane {lane} has cross-family scaffold reuse: {left.record_id} vs {right.record_id}."
+                    )
+                engine_sim = (
+                    _jaccard(left.abstract_shape, right.abstract_shape)
+                    + _jaccard(left.pressure_vector, right.pressure_vector)
+                    + _jaccard(left.resolution_or_nonresolution_shape, right.resolution_or_nonresolution_shape)
+                    + _jaccard(left.relational_dynamic, right.relational_dynamic)
+                    + _jaccard(
+                        left.repair_implication.repair_guidance,
+                        right.repair_implication.repair_guidance,
+                    )
+                ) / 5
+                allow_sim = _list_similarity(left.allowed_variations, right.allowed_variations)
+                neg_sim = _list_similarity(left.negative_indicators, right.negative_indicators)
+                if engine_sim >= 0.57 and (sim >= 0.58 or allow_sim >= 0.60 or neg_sim >= 0.60):
+                    failures.append(
+                        "Variant lane "
+                        f"{lane} retains cleaned pseudo-variety across families: "
+                        f"{left.record_id} vs {right.record_id} "
+                        f"(engine={engine_sim:.2f}, moves={sim:.2f}, allow={allow_sim:.2f}, neg={neg_sim:.2f})."
                     )
 
     return PhrasePatternValidationReport(passed=not failures, failure_reasons=sorted(set(failures)))

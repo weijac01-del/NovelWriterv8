@@ -9,7 +9,7 @@
   "label": "False Alignment Before Rupture \u2014 shared courtroom strategy preceding an intentional witness contradiction",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-ALIGN-PRIVATE-LOCK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-ALIGN-PRIVATE-LOCK-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-ALIGN-PRIVATE-LOCK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "false alignment before rupture interaction in which key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate.",
-    "Apparent alignment is staged for tactical betrayal. Pressure rises when decisions must be made before the lock holder is willing or able to open access. In this record, the trigger condition is shared courtroom strategy preceding an intentional witness contradiction.",
-    "For mask management, lock may be legal privilege, private chat, secure room, biometric device, or emotional confidence."
+    "false alignment before rupture dynamic where the key move is gated information access controlling decisions.",
+    "the key move is gated information access controlling decisions acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in shared courtroom strategy preceding an intentional witness contradiction.",
+    "Adapt setting, but keep the private lock trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-PRIVATE-LOCK-V1.json",
-  "summary": "Apparent alignment is staged for tactical betrayal. Key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate. This instance centers on shared courtroom strategy preceding an intentional witness contradiction.",
+  "summary": "Participants perform agreement while staging a future break that depends on this temporary alignment; the key move is gated information access controlling decisions; this record is situated in shared courtroom strategy preceding an intentional witness contradiction.",
   "support_strength": "high"
 }

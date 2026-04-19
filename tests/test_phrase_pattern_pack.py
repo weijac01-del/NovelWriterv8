@@ -146,3 +146,85 @@ def test_phrase_pattern_validator_rejects_cross_family_public_reveal_scaffold_re
     assert report.passed is False
     reasons = "\n".join(report.failure_reasons)
     assert "Variant lane public-reveal" in reasons or "cross-family scaffold reuse" in reasons
+
+
+def test_phrase_pattern_validator_rejects_cleaned_public_reveal_pseudovariety_pattern() -> None:
+    records = _load_records()
+    mutated = copy.deepcopy(records)
+    target_ids = {
+        "PPP-CONFESS-PUBLIC-REVEAL-V1",
+        "PPP-REPAIR-PUBLIC-REVEAL-V1",
+        "PPP-INTERRUPT-PUBLIC-REVEAL-V1",
+    }
+    payloads = {
+        "PPP-CONFESS-PUBLIC-REVEAL-V1": {
+            "abstract": "A hidden fact is revealed before witnesses and private leverage collapses into public consequence lanes.",
+            "pressure": "Witness exposure creates immediate consequence pressure and sharply narrows available options.",
+            "pressure_move": "Public witness exposure forces immediate consequence choices and narrows available options.",
+            "response": "Responses include controlled admission, tactical delay, or procedural containment under scrutiny.",
+            "follow": "The exchange closes with narrowed options and a fixed accountability boundary.",
+            "repair": "Repair by restoring witness-exposure pressure and a verifiable consequence path.",
+            "allow": [
+                "Keep the reveal event as the primary pressure trigger even if context shifts.",
+                "Adjust pacing, but retain the reveal-driven authority shift.",
+                "Unresolved endings must still lock at least one actor into a new constraint.",
+            ],
+            "neg": [
+                "Reveal is named but carries no concrete turn-level cost.",
+                "Post-reveal responses are interchangeable and non-mechanical.",
+                "Follow-through does not alter obligations or credibility.",
+            ],
+        },
+        "PPP-REPAIR-PUBLIC-REVEAL-V1": {
+            "abstract": "A concealed matter is revealed before witnesses and private leverage collapses into public consequence channels.",
+            "pressure": "Audience exposure produces immediate consequence pressure and quickly narrows available options.",
+            "pressure_move": "Public audience exposure forces immediate consequence choices and narrows available options.",
+            "response": "Responses include calibrated admission, managed delay, or procedural containment under scrutiny.",
+            "follow": "The sequence closes with narrowed options and a fixed accountability boundary.",
+            "repair": "Repair by restoring audience-exposure pressure with an externally checkable consequence path.",
+            "allow": [
+                "Keep witness disclosure as the decisive pressure source when adapting context.",
+                "Pacing can vary if reveal pressure still reallocates control.",
+                "If unresolved, ensure at least one durable post-reveal constraint remains.",
+            ],
+            "neg": [
+                "A reveal occurs without any concrete decision cost.",
+                "After the reveal, responses are mostly interchangeable.",
+                "No lasting obligation or credibility shift follows the reveal.",
+            ],
+        },
+        "PPP-INTERRUPT-PUBLIC-REVEAL-V1": {
+            "abstract": "A hidden issue is revealed before witnesses and private leverage collapses into public consequence routes.",
+            "pressure": "Public exposure creates immediate consequence pressure and narrows available options.",
+            "pressure_move": "Public witness exposure forces immediate consequence choices and narrows available options.",
+            "response": "Responses include controlled admission, strategic stalling, or procedural containment under scrutiny.",
+            "follow": "The interaction closes with narrowed options and a fixed accountability boundary.",
+            "repair": "Repair by restoring public-exposure pressure and a traceable consequence path.",
+            "allow": [
+                "Retain public disclosure as the core pressure mechanism across settings.",
+                "Tempo may change if reveal pressure still shifts who can act.",
+                "Unresolved outcomes still need one committed post-reveal constraint.",
+            ],
+            "neg": [
+                "Public reveal adds no concrete cost to decisions.",
+                "Response options remain generic after the reveal pivot.",
+                "Follow-through leaves duties and credibility unchanged.",
+            ],
+        },
+    }
+    for r in mutated:
+        if r.record_id in target_ids:
+            defect = payloads[r.record_id]
+            r.abstract_shape = defect["abstract"]
+            r.pressure_vector = defect["pressure"]
+            r.turn_structure.pressure_move = defect["pressure_move"]
+            r.turn_structure.response_move = defect["response"]
+            r.turn_structure.follow_through_move = defect["follow"]
+            r.repair_implication.repair_guidance = defect["repair"]
+            r.allowed_variations = defect["allow"]
+            r.negative_indicators = defect["neg"]
+
+    report = validate_phrase_pattern_pack(mutated)
+    assert report.passed is False
+    reasons = "\n".join(report.failure_reasons)
+    assert "cleaned pseudo-variety" in reasons or "Variant lane public-reveal" in reasons

@@ -9,7 +9,7 @@
   "label": "Repair And Reentry \u2014 a sibling returns after estrangement through rotating hospice logistics",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-REPAIR-CHECKBACK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-REPAIR-CHECKBACK-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-REPAIR-CHECKBACK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "repair and reentry interaction in which a matter thought settled is reopened later; the return visit is where hidden terms become actionable.",
-    "Reentry is negotiated through conditional trust. Pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed. In this record, the trigger condition is a sibling returns after estrangement through rotating hospice logistics.",
-    "For boundary repair, checkback can be written as text message, hearing reconvening, bedside revisit, or corridor ambush."
+    "repair and reentry dynamic where the key move is reopening prior terms in a follow-up encounter.",
+    "the key move is reopening prior terms in a follow-up encounter acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a sibling returns after estrangement through rotating hospice logistics.",
+    "Adapt setting, but keep the checkback trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/repair_and_reentry/PPP-REPAIR-CHECKBACK-V1.json",
-  "summary": "Reentry is negotiated through conditional trust. A matter thought settled is reopened later; the return visit is where hidden terms become actionable. This instance centers on a sibling returns after estrangement through rotating hospice logistics.",
+  "summary": "A previously excluded actor negotiates limited return through bounded trust tests and reversible access; the key move is reopening prior terms in a follow-up encounter; this record is situated in a sibling returns after estrangement through rotating hospice logistics.",
   "support_strength": "high"
 }

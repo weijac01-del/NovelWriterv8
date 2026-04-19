@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "A previously excluded actor negotiates limited return through bounded trust tests and reversible access; the key move is witness exposure that converts private leverage into collective judgment; this record is situated in a cofounder returns by taking blame-led investor calls the remaining team refused.",
+  "abstract_shape": "A returning actor seeks reentry under public scrutiny, and each reveal event functions as a certification checkpoint that either opens, narrows, or revokes access rights.",
   "allowed_variations": [
-    "Adapt setting, but keep the public reveal trigger as the decisive pressure driver.",
-    "You may alter pacing if the public reveal branch still changes who controls evidence or authority.",
-    "Leave the ending unresolved only when the public reveal outcome still commits at least one party to a new constraint."
+    "Shift domain context, but keep at least two explicit reentry gates with different certifiers.",
+    "Permit emotional reconciliation beats only after a public checkpoint confirms or rejects a probation condition.",
+    "If ending unresolved, keep access status legible (granted probation, suspended return, or conditional observer role)."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "Repair And Reentry record centered on a cofounder returns by taking blame-led investor calls the remaining team refused; engine: the key move is witness exposure that converts private leverage into collective judgment.",
+  "definition": "Repair And Reentry record centered on a cofounder returns by taking blame-led investor calls the remaining team refused; engine: public checkpoints certify or fail probationary restoration gates.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "The public reveal mechanism is named but no turn is forced to absorb a concrete cost.",
-    "Responses remain interchangeable after the public reveal pivot, indicating the scaffold could be removed without effect.",
-    "Follow-through fails to alter permissions, obligations, or credibility after the public reveal event."
+    "Return is accepted or denied without gate criteria, certifier role, or probation terms.",
+    "Public reveal occurs but does not update access tier, credential scope, or membership status.",
+    "Repair language promises trust while omitting any verifiable checkpoint for reentry legitimacy."
   ],
   "nonverbal_pairings": [
     "hesitant doorway pauses",
@@ -57,7 +57,7 @@
     "Differentiate by which gate is tested and who can certify passage."
   ],
   "pattern_family": "repair_and_reentry",
-  "pressure_vector": "the key move is witness exposure that converts private leverage into collective judgment acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a cofounder returns by taking blame-led investor calls the remaining team refused.",
+  "pressure_vector": "Pressure comes from gatekeeping legitimacy: each public disclosure triggers a certification decision that changes what the returning actor is permitted to do, not merely how they are viewed.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
     "notes": "Third-pass family-differentiation rewrite for PPP-REPAIR-PUBLIC-REVEAL-V1 to remove cross-family variant-lane scaffold reuse.",
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
-  "relational_dynamic": "repair and reentry dynamic where the key move is witness exposure that converts private leverage into collective judgment.",
+  "relational_dynamic": "repair-and-reentry negotiation where public certification events govern probation, access restoration, and membership boundaries.",
   "repair_implication": {
     "downstream_use": "Use this pattern family when revising repair and reentry scenes with weak mechanical differentiation.",
     "failure_if_ignored": "repair and reentry scenes lose governing mechanics and become stylistic conflict only.",
-    "repair_guidance": "Repair by specifying entry gates, evidence of change, and consequences for breach during reentry. Ensure the public reveal pivot cannot be replaced by a generic disagreement beat."
+    "repair_guidance": "Repair by making reentry conditional architecture explicit: name gate owners, required proof, and downgrade rules when a public checkpoint fails; without gate movement, the pattern is not repair-and-reentry."
   },
-  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes membership boundaries and future reintegration criteria.",
+  "resolution_or_nonresolution_shape": "Outcome is defined by gate status: provisional return with monitored scope, failed certification with renewed exclusion, or staged advancement to fuller membership.",
   "scene_use_case": "a cofounder returns by taking blame-led investor calls the remaining team refused",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "Follow-through changes membership boundaries and future reintegration criteria.",
-    "pressure_move": "Pressure source: the key move is witness exposure that converts private leverage into collective judgment, producing immediate decision cost in a cofounder returns by taking blame-led investor calls the remaining team refused.",
-    "response_move": "Responses include granting probationary access, withholding access pending proof, or redefining acceptable participation scope.",
-    "setup_move": "Start from prior rupture with explicit conditions for any return. Contextual trigger: a cofounder returns by taking blame-led investor calls the remaining team refused."
+    "follow_through_move": "Follow-through records membership state transitions in operational terms (tools, rooms, votes, client contact), not abstract trust sentiment.",
+    "pressure_move": "Trigger a public checkpoint where disclosed facts are evaluated by certifiers who can widen, freeze, or revoke reentry permissions.",
+    "response_move": "Responses include accepting narrow probation terms, contesting the certifier standard, or offering substitute proof to keep a limited access lane open.",
+    "setup_move": "Open from prior exclusion and name a concrete probation pathway with gatekeepers, deadlines, and reversible access privileges."
   }
 }

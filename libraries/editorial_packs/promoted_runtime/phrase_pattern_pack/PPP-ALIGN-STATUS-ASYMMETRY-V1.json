@@ -9,7 +9,7 @@
   "label": "False Alignment Before Rupture \u2014 ceasefire call while one faction has already moved snipers into range",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-ALIGN-STATUS-ASYMMETRY-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-ALIGN-STATUS-ASYMMETRY-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-ALIGN-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "false alignment before rupture interaction in which hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing.",
-    "Apparent alignment is staged for tactical betrayal. Pressure emerges when the lower-status participant needs to challenge terms without triggering direct sanction. In this record, the trigger condition is ceasefire call while one faction has already moved snipers into range.",
-    "For mask management, status may derive from class, title, tenure, legality, age, or social capital."
+    "false alignment before rupture dynamic where the key move is uneven risk of speaking across rank positions.",
+    "the key move is uneven risk of speaking across rank positions acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in ceasefire call while one faction has already moved snipers into range.",
+    "Adapt setting, but keep the status asymmetry trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-STATUS-ASYMMETRY-V1.json",
-  "summary": "Apparent alignment is staged for tactical betrayal. Hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing. This instance centers on ceasefire call while one faction has already moved snipers into range.",
+  "summary": "Participants perform agreement while staging a future break that depends on this temporary alignment; the key move is uneven risk of speaking across rank positions; this record is situated in ceasefire call while one faction has already moved snipers into range.",
   "support_strength": "high"
 }

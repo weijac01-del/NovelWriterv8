@@ -9,7 +9,7 @@
   "label": "Repair And Reentry \u2014 a cofounder returns by taking blame-led investor calls the remaining team refused",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-REPAIR-PUBLIC-REVEAL-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-REPAIR-PUBLIC-REVEAL-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "repair and reentry interaction in which a hidden matter is disclosed in front of witnesses, converting private leverage into reputational stakes.",
-    "Reentry is negotiated through conditional trust. Pressure comes from irreversible witness memory and the impossibility of silent backtracking. In this record, the trigger condition is a cofounder returns by taking blame-led investor calls the remaining team refused.",
-    "For boundary repair, audience can be courtroom, crew channel, family table, press scrum, or committee room."
+    "repair-and-reentry negotiation where public certification events govern probation, access restoration, and membership boundaries.",
+    "Pressure comes from gatekeeping legitimacy: each public disclosure triggers a certification decision that changes what the returning actor is permitted to do, not merely how they are viewed.",
+    "Shift domain context, but keep at least two explicit reentry gates with different certifiers."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/repair_and_reentry/PPP-REPAIR-PUBLIC-REVEAL-V1.json",
-  "summary": "Reentry is negotiated through conditional trust. A hidden matter is disclosed in front of witnesses, converting private leverage into reputational stakes. This instance centers on a cofounder returns by taking blame-led investor calls the remaining team refused.",
+  "summary": "A returning actor seeks reentry under public scrutiny, and each reveal event functions as a certification checkpoint that either opens, narrows, or revokes access rights.",
   "support_strength": "high"
 }

@@ -9,7 +9,7 @@
   "label": "Interruption Seizure \u2014 a campaign rally Q&A is seized by an on-stage compliance subpoena",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-INTERRUPT-STATUS-ASYMMETRY-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-INTERRUPT-STATUS-ASYMMETRY-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-INTERRUPT-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "interruption seizure interaction in which hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing.",
-    "Turn ownership is captured mid-flow. Pressure emerges when the lower-status participant needs to challenge terms without triggering direct sanction. In this record, the trigger condition is a campaign rally Q&A is seized by an on-stage compliance subpoena.",
-    "For floor control, status may derive from class, title, tenure, legality, age, or social capital."
+    "interruption seizure dynamic where the key move is uneven risk of speaking across rank positions.",
+    "the key move is uneven risk of speaking across rank positions acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a campaign rally Q&A is seized by an on-stage compliance subpoena.",
+    "Adapt setting, but keep the status asymmetry trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/interruption_seizure/PPP-INTERRUPT-STATUS-ASYMMETRY-V1.json",
-  "summary": "Turn ownership is captured mid-flow. Hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing. This instance centers on a campaign rally Q&A is seized by an on-stage compliance subpoena.",
+  "summary": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is uneven risk of speaking across rank positions; this record is situated in a campaign rally Q&A is seized by an on-stage compliance subpoena.",
   "support_strength": "high"
 }

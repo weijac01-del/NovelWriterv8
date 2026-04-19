@@ -9,7 +9,7 @@
   "label": "Interruption Seizure \u2014 a memorial address is interrupted by a survivor who names suppressed witnesses",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-INTERRUPT-PRIVATE-LOCK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-INTERRUPT-PRIVATE-LOCK-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-INTERRUPT-PRIVATE-LOCK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "interruption seizure interaction in which key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate.",
-    "Turn ownership is captured mid-flow. Pressure rises when decisions must be made before the lock holder is willing or able to open access. In this record, the trigger condition is a memorial address is interrupted by a survivor who names suppressed witnesses.",
-    "For floor control, lock may be legal privilege, private chat, secure room, biometric device, or emotional confidence."
+    "interruption seizure dynamic where the key move is gated information access controlling decisions.",
+    "the key move is gated information access controlling decisions acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a memorial address is interrupted by a survivor who names suppressed witnesses.",
+    "Adapt setting, but keep the private lock trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/interruption_seizure/PPP-INTERRUPT-PRIVATE-LOCK-V1.json",
-  "summary": "Turn ownership is captured mid-flow. Key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate. This instance centers on a memorial address is interrupted by a survivor who names suppressed witnesses.",
+  "summary": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is gated information access controlling decisions; this record is situated in a memorial address is interrupted by a survivor who names suppressed witnesses.",
   "support_strength": "high"
 }

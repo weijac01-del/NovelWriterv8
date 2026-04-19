@@ -9,7 +9,7 @@
   "label": "Confession Derailment \u2014 a witness opens with remorse, then a detective forces timestamp reconciliation",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-CONFESS-MISREAD-SIGNAL-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-CONFESS-MISREAD-SIGNAL-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-CONFESS-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "confession derailment interaction in which a cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized.",
-    "Confession momentum is repeatedly diverted. Pressure spikes when one side commits publicly to the wrong interpretation and builds action around it. In this record, the trigger condition is a witness opens with remorse, then a detective forces timestamp reconciliation.",
-    "For admission control, signal can be gesture, timing, silence, procedural move, or partial statement."
+    "confession derailment dynamic where the key move is branch divergence caused by signal misinterpretation.",
+    "the key move is branch divergence caused by signal misinterpretation acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a witness opens with remorse, then a detective forces timestamp reconciliation.",
+    "Adapt setting, but keep the misread signal trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-MISREAD-SIGNAL-V1.json",
-  "summary": "Confession momentum is repeatedly diverted. A cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized. This instance centers on a witness opens with remorse, then a detective forces timestamp reconciliation.",
+  "summary": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is branch divergence caused by signal misinterpretation; this record is situated in a witness opens with remorse, then a detective forces timestamp reconciliation.",
   "support_strength": "high"
 }

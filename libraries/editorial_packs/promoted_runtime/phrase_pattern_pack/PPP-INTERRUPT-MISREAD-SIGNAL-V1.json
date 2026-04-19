@@ -9,7 +9,7 @@
   "label": "Interruption Seizure \u2014 a labor vote update is cut by eligibility records that nullify half the ballots",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-INTERRUPT-MISREAD-SIGNAL-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-INTERRUPT-MISREAD-SIGNAL-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-INTERRUPT-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "interruption seizure interaction in which a cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized.",
-    "Turn ownership is captured mid-flow. Pressure spikes when one side commits publicly to the wrong interpretation and builds action around it. In this record, the trigger condition is a labor vote update is cut by eligibility records that nullify half the ballots.",
-    "For floor control, signal can be gesture, timing, silence, procedural move, or partial statement."
+    "interruption seizure dynamic where the key move is branch divergence caused by signal misinterpretation.",
+    "the key move is branch divergence caused by signal misinterpretation acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a labor vote update is cut by eligibility records that nullify half the ballots.",
+    "Adapt setting, but keep the misread signal trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/interruption_seizure/PPP-INTERRUPT-MISREAD-SIGNAL-V1.json",
-  "summary": "Turn ownership is captured mid-flow. A cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized. This instance centers on a labor vote update is cut by eligibility records that nullify half the ballots.",
+  "summary": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is branch divergence caused by signal misinterpretation; this record is situated in a labor vote update is cut by eligibility records that nullify half the ballots.",
   "support_strength": "high"
 }

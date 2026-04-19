@@ -9,7 +9,7 @@
   "label": "Confession Derailment \u2014 a sibling confesses theft, then the executor reroutes into probate duty and debts",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-CONFESS-STATUS-ASYMMETRY-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-CONFESS-STATUS-ASYMMETRY-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "confession derailment interaction in which hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing.",
-    "Confession momentum is repeatedly diverted. Pressure emerges when the lower-status participant needs to challenge terms without triggering direct sanction. In this record, the trigger condition is a sibling confesses theft, then the executor reroutes into probate duty and debts.",
-    "For admission control, status may derive from class, title, tenure, legality, age, or social capital."
+    "confession derailment dynamic where the key move is uneven risk of speaking across rank positions.",
+    "the key move is uneven risk of speaking across rank positions acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a sibling confesses theft, then the executor reroutes into probate duty and debts.",
+    "Adapt setting, but keep the status asymmetry trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-STATUS-ASYMMETRY-V1.json",
-  "summary": "Confession momentum is repeatedly diverted. Hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing. This instance centers on a sibling confesses theft, then the executor reroutes into probate duty and debts.",
+  "summary": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is uneven risk of speaking across rank positions; this record is situated in a sibling confesses theft, then the executor reroutes into probate duty and debts.",
   "support_strength": "high"
 }

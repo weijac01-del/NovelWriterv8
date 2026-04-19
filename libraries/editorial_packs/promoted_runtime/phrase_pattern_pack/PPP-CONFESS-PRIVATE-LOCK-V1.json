@@ -9,7 +9,7 @@
   "label": "Confession Derailment \u2014 a surgeon confesses an altered chart, then administrators switch to liability containment",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-CONFESS-PRIVATE-LOCK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-CONFESS-PRIVATE-LOCK-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-CONFESS-PRIVATE-LOCK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "confession derailment interaction in which key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate.",
-    "Confession momentum is repeatedly diverted. Pressure rises when decisions must be made before the lock holder is willing or able to open access. In this record, the trigger condition is a surgeon confesses an altered chart, then administrators switch to liability containment.",
-    "For admission control, lock may be legal privilege, private chat, secure room, biometric device, or emotional confidence."
+    "confession derailment dynamic where the key move is gated information access controlling decisions.",
+    "the key move is gated information access controlling decisions acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a surgeon confesses an altered chart, then administrators switch to liability containment.",
+    "Adapt setting, but keep the private lock trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-PRIVATE-LOCK-V1.json",
-  "summary": "Confession momentum is repeatedly diverted. Key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate. This instance centers on a surgeon confesses an altered chart, then administrators switch to liability containment.",
+  "summary": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is gated information access controlling decisions; this record is situated in a surgeon confesses an altered chart, then administrators switch to liability containment.",
   "support_strength": "high"
 }

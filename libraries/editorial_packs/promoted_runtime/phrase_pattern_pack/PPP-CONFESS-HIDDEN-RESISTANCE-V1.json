@@ -9,7 +9,7 @@
   "label": "Confession Derailment \u2014 an ex-partner confesses sabotage, but the conversation is pulled into custody leverage",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-CONFESS-HIDDEN-RESISTANCE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-CONFESS-HIDDEN-RESISTANCE-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-CONFESS-HIDDEN-RESISTANCE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "confession derailment interaction in which one party signals cooperation while quietly executing a counter-line that undermines the apparent agreement.",
-    "Confession momentum is repeatedly diverted. Introduce evidence that compliance and sabotage are running simultaneously. In this record, the trigger condition is an ex-partner confesses sabotage, but the conversation is pulled into custody leverage.",
-    "For admission control, concealed resistance can be administrative, emotional, procedural, financial, or operational."
+    "confession derailment dynamic where the key move is covert counter-action under surface cooperation.",
+    "the key move is covert counter-action under surface cooperation acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in an ex-partner confesses sabotage, but the conversation is pulled into custody leverage.",
+    "Adapt setting, but keep the hidden resistance trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-HIDDEN-RESISTANCE-V1.json",
-  "summary": "Confession momentum is repeatedly diverted. One party signals cooperation while quietly executing a counter-line that undermines the apparent agreement. This instance centers on an ex-partner confesses sabotage, but the conversation is pulled into custody leverage.",
+  "summary": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is covert counter-action under surface cooperation; this record is situated in an ex-partner confesses sabotage, but the conversation is pulled into custody leverage.",
   "support_strength": "high"
 }

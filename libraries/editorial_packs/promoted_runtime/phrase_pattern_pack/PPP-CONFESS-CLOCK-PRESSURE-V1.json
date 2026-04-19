@@ -9,7 +9,7 @@
   "label": "Confession Derailment \u2014 a priest begins confessing complicity, then trustees demand names for legal triage",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-CONFESS-CLOCK-PRESSURE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-CONFESS-CLOCK-PRESSURE-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-CONFESS-CLOCK-PRESSURE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "confession derailment interaction in which an interaction is forced into acceleration; the clock strips away rhetorical safety and exposes priorities.",
-    "Confession momentum is repeatedly diverted. Every response consumes scarce time, so silence, clarification, and delay each carry distinct penalties. In this record, the trigger condition is a priest begins confessing complicity, then trustees demand names for legal triage.",
-    "For admission control, the clock can be legal, medical, logistical, relational, or security-based."
+    "confession derailment dynamic where the key move is deadline compression that punishes delay.",
+    "the key move is deadline compression that punishes delay acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a priest begins confessing complicity, then trustees demand names for legal triage.",
+    "Adapt setting, but keep the clock pressure trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-CLOCK-PRESSURE-V1.json",
-  "summary": "Confession momentum is repeatedly diverted. An interaction is forced into acceleration; the clock strips away rhetorical safety and exposes priorities. This instance centers on a priest begins confessing complicity, then trustees demand names for legal triage.",
+  "summary": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is deadline compression that punishes delay; this record is situated in a priest begins confessing complicity, then trustees demand names for legal triage.",
   "support_strength": "high"
 }

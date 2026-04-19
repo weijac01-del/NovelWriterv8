@@ -9,7 +9,7 @@
   "label": "Hostile Compliance \u2014 a negotiator accepts a corridor search while tagging each breach for later sanctions",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-HOSTILE-STATUS-ASYMMETRY-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-HOSTILE-STATUS-ASYMMETRY-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-HOSTILE-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "hostile compliance interaction in which hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing.",
-    "Obedience is performed while resistance runs underneath. Pressure emerges when the lower-status participant needs to challenge terms without triggering direct sanction. In this record, the trigger condition is a negotiator accepts a corridor search while tagging each breach for later sanctions.",
-    "For coerced execution, status may derive from class, title, tenure, legality, age, or social capital."
+    "hostile compliance dynamic where the key move is uneven risk of speaking across rank positions.",
+    "the key move is uneven risk of speaking across rank positions acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a negotiator accepts a corridor search while tagging each breach for later sanctions.",
+    "Adapt setting, but keep the status asymmetry trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/hostile_compliance/PPP-HOSTILE-STATUS-ASYMMETRY-V1.json",
-  "summary": "Obedience is performed while resistance runs underneath. Hierarchy shapes speech risk; lower-status actors must encode resistance while higher-status actors police framing. This instance centers on a negotiator accepts a corridor search while tagging each breach for later sanctions.",
+  "summary": "Orders are obeyed in form while resistance is relocated into method, timing, or documentation; the key move is uneven risk of speaking across rank positions; this record is situated in a negotiator accepts a corridor search while tagging each breach for later sanctions.",
   "support_strength": "high"
 }

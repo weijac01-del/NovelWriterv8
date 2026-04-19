@@ -9,7 +9,7 @@
   "label": "Hostile Compliance \u2014 a medic follows command protocol while quietly triaging the ignored casualty first",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-HOSTILE-MISREAD-SIGNAL-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-HOSTILE-MISREAD-SIGNAL-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-HOSTILE-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "hostile compliance interaction in which a cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized.",
-    "Obedience is performed while resistance runs underneath. Pressure spikes when one side commits publicly to the wrong interpretation and builds action around it. In this record, the trigger condition is a medic follows command protocol while quietly triaging the ignored casualty first.",
-    "For coerced execution, signal can be gesture, timing, silence, procedural move, or partial statement."
+    "hostile compliance dynamic where the key move is branch divergence caused by signal misinterpretation.",
+    "the key move is branch divergence caused by signal misinterpretation acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a medic follows command protocol while quietly triaging the ignored casualty first.",
+    "Adapt setting, but keep the misread signal trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/hostile_compliance/PPP-HOSTILE-MISREAD-SIGNAL-V1.json",
-  "summary": "Obedience is performed while resistance runs underneath. A cue is interpreted incorrectly, sending the interaction down a wrong branch that must later be corrected or weaponized. This instance centers on a medic follows command protocol while quietly triaging the ignored casualty first.",
+  "summary": "Orders are obeyed in form while resistance is relocated into method, timing, or documentation; the key move is branch divergence caused by signal misinterpretation; this record is situated in a medic follows command protocol while quietly triaging the ignored casualty first.",
   "support_strength": "high"
 }

@@ -9,7 +9,7 @@
   "label": "Hostile Compliance \u2014 a son agrees to family terms but reassigns asset control to an independent trustee",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-HOSTILE-PRIVATE-LOCK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-HOSTILE-PRIVATE-LOCK-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-HOSTILE-PRIVATE-LOCK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "hostile compliance interaction in which key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate.",
-    "Obedience is performed while resistance runs underneath. Pressure rises when decisions must be made before the lock holder is willing or able to open access. In this record, the trigger condition is a son agrees to family terms but reassigns asset control to an independent trustee.",
-    "For coerced execution, lock may be legal privilege, private chat, secure room, biometric device, or emotional confidence."
+    "hostile compliance dynamic where the key move is gated information access controlling decisions.",
+    "the key move is gated information access controlling decisions acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a son agrees to family terms but reassigns asset control to an independent trustee.",
+    "Adapt setting, but keep the private lock trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/hostile_compliance/PPP-HOSTILE-PRIVATE-LOCK-V1.json",
-  "summary": "Obedience is performed while resistance runs underneath. Key facts are trapped in a private channel; conflict turns on who can unlock, authenticate, or bypass that gate. This instance centers on a son agrees to family terms but reassigns asset control to an independent trustee.",
+  "summary": "Orders are obeyed in form while resistance is relocated into method, timing, or documentation; the key move is gated information access controlling decisions; this record is situated in a son agrees to family terms but reassigns asset control to an independent trustee.",
   "support_strength": "high"
 }

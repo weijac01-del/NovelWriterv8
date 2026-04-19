@@ -9,7 +9,7 @@
   "label": "Confession Derailment \u2014 a teenager starts admitting arson, but the parent redirects to insurance fraud exposure",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-CONFESS-CHECKBACK-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-CONFESS-CHECKBACK-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-CONFESS-CHECKBACK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "confession derailment interaction in which a matter thought settled is reopened later; the return visit is where hidden terms become actionable.",
-    "Confession momentum is repeatedly diverted. Pressure arrives when the checkback exposes a clause, promise, or omission that was never truly closed. In this record, the trigger condition is a teenager starts admitting arson, but the parent redirects to insurance fraud exposure.",
-    "For admission control, checkback can be written as text message, hearing reconvening, bedside revisit, or corridor ambush."
+    "confession derailment dynamic where the key move is reopening prior terms in a follow-up encounter.",
+    "the key move is reopening prior terms in a follow-up encounter acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a teenager starts admitting arson, but the parent redirects to insurance fraud exposure.",
+    "Adapt setting, but keep the checkback trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-CHECKBACK-V1.json",
-  "summary": "Confession momentum is repeatedly diverted. A matter thought settled is reopened later; the return visit is where hidden terms become actionable. This instance centers on a teenager starts admitting arson, but the parent redirects to insurance fraud exposure.",
+  "summary": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is reopening prior terms in a follow-up encounter; this record is situated in a teenager starts admitting arson, but the parent redirects to insurance fraud exposure.",
   "support_strength": "high"
 }

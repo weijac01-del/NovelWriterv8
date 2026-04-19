@@ -9,7 +9,7 @@
   "label": "False Alignment Before Rupture \u2014 co-authored grant pitch right before one researcher files an authorship grievance",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-ALIGN-HIDDEN-RESISTANCE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-ALIGN-HIDDEN-RESISTANCE-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-ALIGN-HIDDEN-RESISTANCE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "false alignment before rupture interaction in which one party signals cooperation while quietly executing a counter-line that undermines the apparent agreement.",
-    "Apparent alignment is staged for tactical betrayal. Introduce evidence that compliance and sabotage are running simultaneously. In this record, the trigger condition is co-authored grant pitch right before one researcher files an authorship grievance.",
-    "For mask management, concealed resistance can be administrative, emotional, procedural, financial, or operational."
+    "false alignment before rupture dynamic where the key move is covert counter-action under surface cooperation.",
+    "the key move is covert counter-action under surface cooperation acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in co-authored grant pitch right before one researcher files an authorship grievance.",
+    "Adapt setting, but keep the hidden resistance trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-HIDDEN-RESISTANCE-V1.json",
-  "summary": "Apparent alignment is staged for tactical betrayal. One party signals cooperation while quietly executing a counter-line that undermines the apparent agreement. This instance centers on co-authored grant pitch right before one researcher files an authorship grievance.",
+  "summary": "Participants perform agreement while staging a future break that depends on this temporary alignment; the key move is covert counter-action under surface cooperation; this record is situated in co-authored grant pitch right before one researcher files an authorship grievance.",
   "support_strength": "high"
 }

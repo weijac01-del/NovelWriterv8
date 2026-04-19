@@ -9,7 +9,7 @@
   "label": "Interruption Seizure \u2014 a plea explanation is interrupted with forensic timing evidence that flips suspicion",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Second-pass rewrite on PPP-INTERRUPT-HIDDEN-RESISTANCE-V1 removing matrix scaffolds and establishing variant-specific mechanics.",
+    "notes": "Third-pass family-differentiation rewrite for PPP-INTERRUPT-HIDDEN-RESISTANCE-V1 to remove cross-family variant-lane scaffold reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-INTERRUPT-HIDDEN-RESISTANCE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "interruption seizure interaction in which one party signals cooperation while quietly executing a counter-line that undermines the apparent agreement.",
-    "Turn ownership is captured mid-flow. Introduce evidence that compliance and sabotage are running simultaneously. In this record, the trigger condition is a plea explanation is interrupted with forensic timing evidence that flips suspicion.",
-    "For floor control, concealed resistance can be administrative, emotional, procedural, financial, or operational."
+    "interruption seizure dynamic where the key move is covert counter-action under surface cooperation.",
+    "the key move is covert counter-action under surface cooperation acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a plea explanation is interrupted with forensic timing evidence that flips suspicion.",
+    "Adapt setting, but keep the hidden resistance trigger as the decisive pressure driver."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/interruption_seizure/PPP-INTERRUPT-HIDDEN-RESISTANCE-V1.json",
-  "summary": "Turn ownership is captured mid-flow. One party signals cooperation while quietly executing a counter-line that undermines the apparent agreement. This instance centers on a plea explanation is interrupted with forensic timing evidence that flips suspicion.",
+  "summary": "A speaker seizes control by interrupting at a structural weak point and rerouting the exchange objective; the key move is covert counter-action under surface cooperation; this record is situated in a plea explanation is interrupted with forensic timing evidence that flips suspicion.",
   "support_strength": "high"
 }

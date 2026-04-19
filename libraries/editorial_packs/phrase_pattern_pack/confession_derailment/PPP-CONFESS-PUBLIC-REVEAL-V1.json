@@ -1,12 +1,12 @@
 {
-  "abstract_shape": "An attempted admission is repeatedly diverted into damage control before full truth lands; the key move is witness exposure that converts private leverage into collective judgment; this record is situated in a campaign aide admits leaking memo drafts, then counsel reframes around donor crimes.",
+  "abstract_shape": "A confession starts, is cut off, and gets rechanneled through fragments: each interrupted sentence becomes evidence that others weaponize before the speaker can finish the admission.",
   "allowed_variations": [
-    "Adapt setting, but keep the public reveal trigger as the decisive pressure driver.",
-    "You may alter pacing if the public reveal branch still changes who controls evidence or authority.",
-    "Leave the ending unresolved only when the public reveal outcome still commits at least one party to a new constraint."
+    "Change setting and social rank, but keep the confession incomplete at the public-reveal moment.",
+    "Allow one attempted restart of admission only if an intervening interruption repackages the fragment as competing evidence.",
+    "You may delay final accountability, but the scene must preserve an unfinished confession thread that can be resumed or suppressed later."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "Confession Derailment record centered on a campaign aide admits leaking memo drafts, then counsel reframes around donor crimes; engine: the key move is witness exposure that converts private leverage into collective judgment.",
+  "definition": "Confession Derailment record centered on a campaign aide admits leaking memo drafts, then counsel reframes around donor crimes; engine: interrupted admission fragments become contested public evidence before completion.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
@@ -43,9 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "The public reveal mechanism is named but no turn is forced to absorb a concrete cost.",
-    "Responses remain interchangeable after the public reveal pivot, indicating the scaffold could be removed without effect.",
-    "Follow-through fails to alter permissions, obligations, or credibility after the public reveal event."
+    "The speaker delivers a full clean confession before interruption, eliminating derailment mechanics.",
+    "Interruptions add volume but do not alter which confession fragments are admissible or quotable.",
+    "Public reveal behaves as generic embarrassment rather than contested custody of incomplete testimony."
   ],
   "nonverbal_pairings": [
     "halted breath before disclosure",
@@ -57,7 +57,7 @@
     "Differentiate records by what interrupts admission and what authority shift follows."
   ],
   "pattern_family": "confession_derailment",
-  "pressure_vector": "the key move is witness exposure that converts private leverage into collective judgment acts as the active pressure source; the scene cannot progress without choosing who absorbs cost in a campaign aide admits leaking memo drafts, then counsel reframes around donor crimes.",
+  "pressure_vector": "Pressure comes from evidentiary interruption timing: once partial admission leaks to witnesses, rivals race to lock in fragment interpretation before the confessor can complete context.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
     "notes": "Third-pass family-differentiation rewrite for PPP-CONFESS-PUBLIC-REVEAL-V1 to remove cross-family variant-lane scaffold reuse.",
@@ -72,21 +72,21 @@
     ]
   },
   "record_id": "PPP-CONFESS-PUBLIC-REVEAL-V1",
-  "relational_dynamic": "confession derailment dynamic where the key move is witness exposure that converts private leverage into collective judgment.",
+  "relational_dynamic": "confession derailment through interruption-managed fragments, where control hinges on who defines unfinished admission content first.",
   "repair_implication": {
     "downstream_use": "Use this pattern family when revising confession derailment scenes with weak mechanical differentiation.",
     "failure_if_ignored": "confession derailment scenes lose governing mechanics and become stylistic conflict only.",
-    "repair_guidance": "Repair by restoring the interrupted admission line and making the diversion impose a concrete evidentiary cost. Ensure the public reveal pivot cannot be replaced by a generic disagreement beat."
+    "repair_guidance": "Repair by reinstating a broken confession line, then showing interruption timing converting half-spoken admission into actionable evidence claims; if no fragment custody fight appears, rebuild the scene."
   },
-  "resolution_or_nonresolution_shape": "End state is determined by whether follow-through changes who owns narrative authority over the admitted act.",
+  "resolution_or_nonresolution_shape": "Resolution depends on whether a complete admission is forced, permanently blocked, or replaced by an official narrative built from partial confession fragments.",
   "scene_use_case": "a campaign aide admits leaking memo drafts, then counsel reframes around donor crimes",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "Follow-through changes who owns narrative authority over the admitted act.",
-    "pressure_move": "Pressure source: the key move is witness exposure that converts private leverage into collective judgment, producing immediate decision cost in a campaign aide admits leaking memo drafts, then counsel reframes around donor crimes.",
-    "response_move": "Possible responses are: force completion of the confession, bargain for partial truth, or weaponize the diversion to trap the confessor.",
-    "setup_move": "A speaker begins to confess and another actor immediately reframes the exchange around liability containment. Contextual trigger: a campaign aide admits leaking memo drafts, then counsel reframes around donor crimes."
+    "follow_through_move": "Follow-through tracks who controls the official version: completed confession, frozen partial record, or strategic ambiguity that keeps liability contested.",
+    "pressure_move": "Interrupt mid-admission and force the room to react to partial statements as if they were complete, freezing transcript fragments into competing evidence.",
+    "response_move": "Responses include forcing continuation under oath-like constraints, sealing the fragment as sufficient proof, or reframing the fragment as misdirection to block full confession.",
+    "setup_move": "Start with a speaker attempting a damaging admission in front of witnesses while another actor prepares procedural interruption points."
   }
 }
