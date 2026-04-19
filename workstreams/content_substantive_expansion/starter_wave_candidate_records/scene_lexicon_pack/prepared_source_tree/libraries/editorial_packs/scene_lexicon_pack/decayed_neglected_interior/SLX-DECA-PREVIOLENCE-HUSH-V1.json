@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
+  "definition": "In decay, contamination, and unstable memory traces, this entry captures compressed interval before overt force. The scene works when movement depends on testing load-bearing paths and contamination boundaries while extracting reliable truth when the structure itself destroys evidence.",
+  "scene_family": "decayed_neglected_interior",
+  "subtype": "previolence_hush",
+  "environment_type": "abandoned rooms, collapsed service floors, and neglected interiors marked by residue",
+  "narrative_function": "Narratively, this scene should foreground use stillness as active tactical phase. Keep action grounded in movement depends on testing load-bearing paths and contamination boundaries, because extracting reliable truth when the structure itself destroys evidence.",
+  "emotional_pressure_profile": {
+    "baseline": "At baseline, micro-signals and positioning decide first advantage. The family context makes that volatile: extracting reliable truth when the structure itself destroys evidence.",
+    "escalation_triggers": [
+      "Escalates when probe intent through clipped exchanges; once that slips, contamination transfer, collapse timing, and salvage handling becomes disputed evidence.",
+      "Tension jumps if set fallback route before contact, then doubles when records around contamination transfer, collapse timing, and salvage handling no longer agree.",
+      "Escalates through operational failure: use stillness as active tactical phase; then social rupture: compressed interval before overt force."
+    ],
+    "release_valves": [
+      "Relief comes from narrow task clarity: adjust stance, spacing, and tool access without open strike.",
+      "Partial release appears when someone secures one controllable lane: identify break points in crowd or terrain."
+    ]
+  },
+  "sensory_channels": [
+    "wet plaster odor and rust flakes marking long neglect",
+    "water drip echoes masking source direction",
+    "soft rot underfoot shifting route safety minute by minute; in previolence hush, this cue tells characters when to adjust stance, spacing, and tool access without open strike."
+  ],
+  "action_affordances": [
+    "Adjust stance, spacing, and tool access without open strike while respecting that movement depends on testing load-bearing paths and contamination boundaries.",
+    "Identify break points in crowd or terrain with explicit reference to contamination transfer, collapse timing, and salvage handling.",
+    "Set fallback route before contact before structural failure and biohazard exposure escalate with occupancy time becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Probe intent through clipped exchanges through trust forms through risk-sharing tasks rather than declarations.",
+    "Signal restraint while preparing breach in ways legible to patchy occupancy; small groups avoid lingering in unstable sectors.",
+    "Decide who has permission to initiate without losing control of property abandonment, squatter norms, and scavenger pecking order."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve first-move attribution and missed de-escalation points must persist.",
+    "Track contamination transfer, collapse timing, and salvage handling so later chapters cannot hand-wave causality.",
+    "If extracting reliable truth when the structure itself destroys evidence, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic previolence hush beats that ignore decayed neglected interior mechanics.",
+    "Avoid treating decayed neglected interior as backdrop; make movement depends on testing load-bearing paths and contamination boundaries materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-INTERRUPT-PRIVATE-LOCK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for previolence_hush turn-shape support in decayed_neglected_interior."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when extracting reliable truth when the structure itself destroys evidence."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled decayed_neglected_interior constraints or incorrect previolence_hush sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses decay, contamination, and unstable memory traces causality.",
+    "repair_guidance": "Rebuild the scene around movement depends on testing load-bearing paths and contamination boundaries, then re-author beats so first-move attribution and missed de-escalation points must persist is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with decayed_neglected_interior mechanics: movement depends on testing load-bearing paths and contamination boundaries + trust forms through risk-sharing tasks rather than declarations."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on contamination transfer, collapse timing, and salvage handling and explicit handling of first-move attribution and missed de-escalation points must persist."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: use stillness as active tactical phase."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-DECA-PREVIOLENCE-HUSH-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "low-light windows when hidden residue becomes visible under raking light",
+  "weather_bias": "rain multiplies seepage, mold spread, and floor collapse risk",
+  "crowding_profile": "patchy occupancy; small groups avoid lingering in unstable sectors",
+  "class_or_institutional_signal": "property abandonment, squatter norms, and scavenger pecking order",
+  "threat_profile": "structural failure and biohazard exposure escalate with occupancy time",
+  "dialogue_effect": "Dialogue is shaped by trust forms through risk-sharing tasks rather than declarations and the subtype demand to probe intent through clipped exchanges.",
+  "pacing_effect": "Pacing oscillates between micro-signals and positioning decide first advantage and route constraints where movement depends on testing load-bearing paths and contamination boundaries."
+}

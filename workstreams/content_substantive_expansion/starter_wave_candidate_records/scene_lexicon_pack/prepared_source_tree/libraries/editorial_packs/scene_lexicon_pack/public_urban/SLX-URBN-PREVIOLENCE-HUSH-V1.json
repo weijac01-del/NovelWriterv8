@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-URBN-PREVIOLENCE-HUSH-V1",
+  "definition": "In crowd flow, interruption, and social spillover, this entry captures compressed interval before overt force. The scene works when movement exploits crosswalk phases, alley cuts, and curb bottlenecks while executing intent while strangers reinterpret every visible action.",
+  "scene_family": "public_urban",
+  "subtype": "previolence_hush",
+  "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
+  "narrative_function": "Narratively, this scene should foreground use stillness as active tactical phase. Keep action grounded in movement exploits crosswalk phases, alley cuts, and curb bottlenecks, because executing intent while strangers reinterpret every visible action.",
+  "emotional_pressure_profile": {
+    "baseline": "At baseline, micro-signals and positioning decide first advantage. The family context makes that volatile: executing intent while strangers reinterpret every visible action.",
+    "escalation_triggers": [
+      "Escalates when probe intent through clipped exchanges; once that slips, camera angles, witness drift, and route timestamps becomes disputed evidence.",
+      "Tension jumps if set fallback route before contact, then doubles when records around camera angles, witness drift, and route timestamps no longer agree.",
+      "Escalates through operational failure: use stillness as active tactical phase; then social rupture: compressed interval before overt force."
+    ],
+    "release_valves": [
+      "Relief comes from narrow task clarity: adjust stance, spacing, and tool access without open strike.",
+      "Partial release appears when someone secures one controllable lane: identify break points in crowd or terrain."
+    ]
+  },
+  "sensory_channels": [
+    "sirens, vendor calls, and traffic horns layering urgency",
+    "LED signage and storefront glare shifting sightlines",
+    "crosswalk signals and bus brakes controlling burst movement; in previolence hush, this cue tells characters when to adjust stance, spacing, and tool access without open strike."
+  ],
+  "action_affordances": [
+    "Adjust stance, spacing, and tool access without open strike while respecting that movement exploits crosswalk phases, alley cuts, and curb bottlenecks.",
+    "Identify break points in crowd or terrain with explicit reference to camera angles, witness drift, and route timestamps.",
+    "Set fallback route before contact before visibility accelerates rumor, intervention, and misidentification becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Probe intent through clipped exchanges through public-face management amid hecklers, bystanders, and opportunists.",
+    "Signal restraint while preparing breach in ways legible to high-turnover mixed-intent density.",
+    "Decide who has permission to initiate without losing control of neighborhood prestige gradients and policing asymmetry."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve first-move attribution and missed de-escalation points must persist.",
+    "Track camera angles, witness drift, and route timestamps so later chapters cannot hand-wave causality.",
+    "If executing intent while strangers reinterpret every visible action, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic previolence hush beats that ignore public urban mechanics.",
+    "Avoid treating public urban as backdrop; make movement exploits crosswalk phases, alley cuts, and curb bottlenecks materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-DISCLOSE-STATUS-ASYMMETRY-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for previolence_hush turn-shape support in public_urban."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when executing intent while strangers reinterpret every visible action."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled public_urban constraints or incorrect previolence_hush sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses crowd flow, interruption, and social spillover causality.",
+    "repair_guidance": "Rebuild the scene around movement exploits crosswalk phases, alley cuts, and curb bottlenecks, then re-author beats so first-move attribution and missed de-escalation points must persist is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with public_urban mechanics: movement exploits crosswalk phases, alley cuts, and curb bottlenecks + public-face management amid hecklers, bystanders, and opportunists."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on camera angles, witness drift, and route timestamps and explicit handling of first-move attribution and missed de-escalation points must persist."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: use stillness as active tactical phase."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-URBN-PREVIOLENCE-HUSH-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "rush spikes, lunch churn, and late-night thinning",
+  "weather_bias": "weather reroutes foot traffic and compresses shelter zones",
+  "crowding_profile": "high-turnover mixed-intent density",
+  "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
+  "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
+  "dialogue_effect": "Dialogue is shaped by public-face management amid hecklers, bystanders, and opportunists and the subtype demand to probe intent through clipped exchanges.",
+  "pacing_effect": "Pacing oscillates between micro-signals and positioning decide first advantage and route constraints where movement exploits crosswalk phases, alley cuts, and curb bottlenecks."
+}

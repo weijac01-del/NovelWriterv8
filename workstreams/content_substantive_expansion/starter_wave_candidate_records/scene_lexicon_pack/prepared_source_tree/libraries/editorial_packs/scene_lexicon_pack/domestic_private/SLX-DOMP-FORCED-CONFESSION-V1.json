@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DOMP-FORCED-CONFESSION-V1",
+  "definition": "The dramatic engine is truth extraction under social or procedural pressure. In this family, leverage comes from movement is constrained by room ownership, sleeping schedules, and care obligations, and failure comes from acting fast without shattering bonds that must persist tomorrow.",
+  "scene_family": "domestic_private",
+  "subtype": "forced_confession",
+  "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
+  "narrative_function": "Best used when you need make confession mechanics specific to place power, not generic intimidation; structure beats around movement is constrained by room ownership, sleeping schedules, and care obligations and the fact that acting fast without shattering bonds that must persist tomorrow.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline tension is concealment costs rise until admission becomes least costly option; the environment intensifies it because acting fast without shattering bonds that must persist tomorrow.",
+    "escalation_triggers": [
+      "Escalates through operational failure: weaponize bystander presence or absence; then social rupture: manage fallout for the confessor and extractor.",
+      "Escalation point: sequence prompts to collapse denial pathways. Next phase hits when the group realizes acting fast without shattering bonds that must persist tomorrow.",
+      "A spike occurs when exact wording, scope, and conditions of confession govern later disputes; a second spike follows when history shorthand, caregiving duties, and boundary-setting through space fractures."
+    ],
+    "release_valves": [
+      "The scene exhales when movement and authority realign around one executable objective.",
+      "Relief comes from narrow task clarity: control exits, witnesses, or paperwork to pin the subject."
+    ]
+  },
+  "sensory_channels": [
+    "appliance hum and kettle clicks revealing who is awake",
+    "laundry detergent, medicine, and cooked food anchoring memory",
+    "floorboard creaks exposing movement across rooms; in forced confession, this cue tells characters when to control exits, witnesses, or paperwork to pin the subject."
+  ],
+  "action_affordances": [
+    "Control exits, witnesses, or paperwork to pin the subject while respecting that movement is constrained by room ownership, sleeping schedules, and care obligations.",
+    "Sequence prompts to collapse denial pathways with explicit reference to key access, household routines, and shared history receipts.",
+    "Trade partial safety for complete admission before intimate knowledge enables precise manipulation and concealment becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Balance coercion against credibility through history shorthand, caregiving duties, and boundary-setting through space.",
+    "Weaponize bystander presence or absence in ways legible to small-group compression with interruptions from dependents.",
+    "Manage fallout for the confessor and extractor without losing control of tenancy control, inheritance leverage, and unpaid care burden."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve exact wording, scope, and conditions of confession govern later disputes.",
+    "Track key access, household routines, and shared history receipts so later chapters cannot hand-wave causality.",
+    "If acting fast without shattering bonds that must persist tomorrow, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic forced confession beats that ignore domestic private mechanics.",
+    "Avoid treating domestic private as backdrop; make movement is constrained by room ownership, sleeping schedules, and care obligations materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for forced_confession turn-shape support in domestic_private."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when acting fast without shattering bonds that must persist tomorrow."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled domestic_private constraints or incorrect forced_confession sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ownership, caregiving labor, and trapped familiarity causality.",
+    "repair_guidance": "Rebuild the scene around movement is constrained by room ownership, sleeping schedules, and care obligations, then re-author beats so exact wording, scope, and conditions of confession govern later disputes is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with domestic_private mechanics: movement is constrained by room ownership, sleeping schedules, and care obligations + history shorthand, caregiving duties, and boundary-setting through space."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on key access, household routines, and shared history receipts and explicit handling of exact wording, scope, and conditions of confession govern later disputes."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: make confession mechanics specific to place power, not generic intimidation."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-DOMP-FORCED-CONFESSION-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "early-morning prep and late-night decompression windows",
+  "weather_bias": "storms expose roof/heating fragility and force co-location",
+  "crowding_profile": "small-group compression with interruptions from dependents",
+  "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
+  "threat_profile": "intimate knowledge enables precise manipulation and concealment",
+  "dialogue_effect": "Dialogue is shaped by history shorthand, caregiving duties, and boundary-setting through space and the subtype demand to balance coercion against credibility.",
+  "pacing_effect": "Pacing oscillates between concealment costs rise until admission becomes least costly option and route constraints where movement is constrained by room ownership, sleeping schedules, and care obligations."
+}

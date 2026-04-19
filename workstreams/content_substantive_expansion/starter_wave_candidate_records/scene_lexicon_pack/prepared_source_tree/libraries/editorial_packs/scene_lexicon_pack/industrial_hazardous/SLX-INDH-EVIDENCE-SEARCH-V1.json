@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-INDH-EVIDENCE-SEARCH-V1",
+  "definition": "finding and interpreting clues in a resistant environment is modeled here through machinery, compliance, and bodily risk; outcomes depend on whether characters exploit that advantage before choosing speed without triggering catastrophic misexecution.",
+  "scene_family": "industrial_hazardous",
+  "subtype": "evidence_search",
+  "environment_type": "plants, yards, and machine floors where procedural safety governs survival",
+  "narrative_function": "This is for sequences where turn search method into narrative conflict, not background activity. Momentum should emerge from movement follows lockout zones, line-of-fire geometry, and machine cadence; pressure spikes because choosing speed without triggering catastrophic misexecution.",
+  "emotional_pressure_profile": {
+    "baseline": "Begin from uncertainty rises as each clue can clarify or contaminate the case; amplify through the local rule that choosing speed without triggering catastrophic misexecution.",
+    "escalation_triggers": [
+      "Tension jumps if coordinate handoffs between searchers and verifiers, then doubles when records around equipment state, permit authority, and incident chain no longer agree.",
+      "Escalates through operational failure: test competing interpretations against environmental constraints; then social rupture: decide when to stop searching and secure findings.",
+      "Escalation point: turn search method into narrative conflict, not background activity. Next phase hits when the group realizes choosing speed without triggering catastrophic misexecution."
+    ],
+    "release_valves": [
+      "Pressure drops only after a concrete verification step, usually tied to equipment state, permit authority, and incident chain.",
+      "Temporary relief arrives when roles are re-assigned through readback protocol, role badges, and shift hierarchy disputes."
+    ]
+  },
+  "sensory_channels": [
+    "alarm chirps and rotating beacons overriding conversation",
+    "ozone, coolant, and hot metal indicating active systems",
+    "grating vibration revealing hidden load cycles; in evidence search, this cue tells characters when to segment search zones and preserve chain integrity."
+  ],
+  "action_affordances": [
+    "Segment search zones and preserve chain integrity while respecting that movement follows lockout zones, line-of-fire geometry, and machine cadence.",
+    "Test competing interpretations against environmental constraints with explicit reference to equipment state, permit authority, and incident chain.",
+    "Decide when to stop searching and secure findings before machine momentum punishes hesitation and misheard commands becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Challenge confidence levels in real time through readback protocol, role badges, and shift hierarchy disputes.",
+    "Withhold partial findings for leverage or safety in ways legible to clustered crews rotating around active assets.",
+    "Coordinate handoffs between searchers and verifiers without losing control of certification tiers, contractor status, and control-room authority."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve who found what, where, and in what condition must remain auditable.",
+    "Track equipment state, permit authority, and incident chain so later chapters cannot hand-wave causality.",
+    "If choosing speed without triggering catastrophic misexecution, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic evidence search beats that ignore industrial hazardous mechanics.",
+    "Avoid treating industrial hazardous as backdrop; make movement follows lockout zones, line-of-fire geometry, and machine cadence materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-ALIGN-AFTERMATH-LEDGER-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for evidence_search turn-shape support in industrial_hazardous."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when choosing speed without triggering catastrophic misexecution."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled industrial_hazardous constraints or incorrect evidence_search sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses machinery, compliance, and bodily risk causality.",
+    "repair_guidance": "Rebuild the scene around movement follows lockout zones, line-of-fire geometry, and machine cadence, then re-author beats so who found what, where, and in what condition must remain auditable is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with industrial_hazardous mechanics: movement follows lockout zones, line-of-fire geometry, and machine cadence + readback protocol, role badges, and shift hierarchy disputes."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on equipment state, permit authority, and incident chain and explicit handling of who found what, where, and in what condition must remain auditable."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: turn search method into narrative conflict, not background activity."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-INDH-EVIDENCE-SEARCH-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "shift change and maintenance handoff windows",
+  "weather_bias": "heat or rain modifies traction, runoff hazards, and shutdown plans",
+  "crowding_profile": "clustered crews rotating around active assets",
+  "class_or_institutional_signal": "certification tiers, contractor status, and control-room authority",
+  "threat_profile": "machine momentum punishes hesitation and misheard commands",
+  "dialogue_effect": "Dialogue is shaped by readback protocol, role badges, and shift hierarchy disputes and the subtype demand to challenge confidence levels in real time.",
+  "pacing_effect": "Pacing oscillates between uncertainty rises as each clue can clarify or contaminate the case and route constraints where movement follows lockout zones, line-of-fire geometry, and machine cadence."
+}

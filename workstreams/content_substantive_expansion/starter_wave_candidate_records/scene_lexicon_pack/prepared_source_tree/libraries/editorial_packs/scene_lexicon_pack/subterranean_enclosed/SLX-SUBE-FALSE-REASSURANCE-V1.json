@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-SUBE-FALSE-REASSURANCE-V1",
+  "definition": "Use this lexicon profile when comfort script that suppresses acknowledged danger must be staged with concrete space mechanics: movement depends on chokepoints, vertical shafts, and limited lighting; counterforce: keeping orientation and group cohesion when options collapse quickly.",
+  "scene_family": "subterranean_enclosed",
+  "subtype": "false_reassurance",
+  "environment_type": "tunnels, service caverns, bunkers, and below-grade networks with constrained egress",
+  "narrative_function": "Choose this record if the scene must deliver show how calming language can worsen later fallout. Keep staging truthful to movement depends on chokepoints, vertical shafts, and limited lighting while acknowledging keeping orientation and group cohesion when options collapse quickly.",
+  "emotional_pressure_profile": {
+    "baseline": "Pressure starts with surface calm conflicts with accumulating objective risk, then sharpens as keeping orientation and group cohesion when options collapse quickly.",
+    "escalation_triggers": [
+      "A spike occurs when reassure one party while signaling another to prepare; a second spike follows when short command packets, touch signals, and panic containment fractures.",
+      "Escalates when maintain routine while quietly staging contingencies; once that slips, route marks, battery use, and blocked exits becomes disputed evidence.",
+      "Tension jumps if comfort script that suppresses acknowledged danger, then doubles when records around route marks, battery use, and blocked exits no longer agree."
+    ],
+    "release_valves": [
+      "Temporary relief arrives when roles are re-assigned through short command packets, touch signals, and panic containment.",
+      "The scene exhales when movement and authority realign around one executable objective."
+    ]
+  },
+  "sensory_channels": [
+    "echo delay obscuring speaker distance",
+    "stale air pockets and metallic dampness signaling dead zones",
+    "dripping pipe resonance masking footfall direction; in false reassurance, this cue tells characters when to maintain routine while quietly staging contingencies."
+  ],
+  "action_affordances": [
+    "Maintain routine while quietly staging contingencies while respecting that movement depends on chokepoints, vertical shafts, and limited lighting.",
+    "Choose what danger data to disclose or withhold with explicit reference to route marks, battery use, and blocked exits.",
+    "Delay alarm triggers to preserve short-term order before one wrong branch can trap the group before conflict resolves becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Reassure one party while signaling another to prepare through short command packets, touch signals, and panic containment.",
+    "Contest optimism without provoking collapse in ways legible to small clusters forced into single-file segments.",
+    "Track who buys the script and who quietly defects without losing control of maintenance-key authority and insider tunnel knowledge."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve moments where reassurance delayed necessary action must stay visible.",
+    "Track route marks, battery use, and blocked exits so later chapters cannot hand-wave causality.",
+    "If keeping orientation and group cohesion when options collapse quickly, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic false reassurance beats that ignore subterranean enclosed mechanics.",
+    "Avoid treating subterranean enclosed as backdrop; make movement depends on chokepoints, vertical shafts, and limited lighting materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-HOSTILE-PRIVATE-LOCK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for false_reassurance turn-shape support in subterranean_enclosed."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when keeping orientation and group cohesion when options collapse quickly."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled subterranean_enclosed constraints or incorrect false_reassurance sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses compression, disorientation, and hidden systems causality.",
+    "repair_guidance": "Rebuild the scene around movement depends on chokepoints, vertical shafts, and limited lighting, then re-author beats so moments where reassurance delayed necessary action must stay visible is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with subterranean_enclosed mechanics: movement depends on chokepoints, vertical shafts, and limited lighting + short command packets, touch signals, and panic containment."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on route marks, battery use, and blocked exits and explicit handling of moments where reassurance delayed necessary action must stay visible."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: show how calming language can worsen later fallout."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-SUBE-FALSE-REASSURANCE-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "clock drift from absence of daylight cues",
+  "weather_bias": "surface storms can flood routes and reverse airflow",
+  "crowding_profile": "small clusters forced into single-file segments",
+  "class_or_institutional_signal": "maintenance-key authority and insider tunnel knowledge",
+  "threat_profile": "one wrong branch can trap the group before conflict resolves",
+  "dialogue_effect": "Dialogue is shaped by short command packets, touch signals, and panic containment and the subtype demand to reassure one party while signaling another to prepare.",
+  "pacing_effect": "Pacing oscillates between surface calm conflicts with accumulating objective risk and route constraints where movement depends on chokepoints, vertical shafts, and limited lighting."
+}

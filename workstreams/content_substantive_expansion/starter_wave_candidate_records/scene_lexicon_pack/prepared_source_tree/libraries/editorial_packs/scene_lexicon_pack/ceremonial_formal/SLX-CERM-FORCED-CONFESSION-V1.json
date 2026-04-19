@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CERM-FORCED-CONFESSION-V1",
+  "definition": "The dramatic engine is truth extraction under social or procedural pressure. In this family, leverage comes from movement lanes are pre-scripted by processional order and guard spacing, and failure comes from breaking protocol to solve urgency without detonating legitimacy.",
+  "scene_family": "ceremonial_formal",
+  "subtype": "forced_confession",
+  "environment_type": "state halls, sanctuaries, and ceremonial courts governed by protocol choreography",
+  "narrative_function": "Best used when you need make confession mechanics specific to place power, not generic intimidation; structure beats around movement lanes are pre-scripted by processional order and guard spacing and the fact that breaking protocol to solve urgency without detonating legitimacy.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline tension is concealment costs rise until admission becomes least costly option; the environment intensifies it because breaking protocol to solve urgency without detonating legitimacy.",
+    "escalation_triggers": [
+      "Escalates through operational failure: weaponize bystander presence or absence; then social rupture: manage fallout for the confessor and extractor.",
+      "Escalation point: sequence prompts to collapse denial pathways. Next phase hits when the group realizes breaking protocol to solve urgency without detonating legitimacy.",
+      "A spike occurs when exact wording, scope, and conditions of confession govern later disputes; a second spike follows when deference formulas, title address, and sanctioned interruptions fractures."
+    ],
+    "release_valves": [
+      "The scene exhales when movement and authority realign around one executable objective.",
+      "Relief comes from narrow task clarity: control exits, witnesses, or paperwork to pin the subject."
+    ]
+  },
+  "sensory_channels": [
+    "bronze bells and fabric drag telegraphing rank movement",
+    "incense, wax, and polished wood signaling ritual maintenance",
+    "applause pauses and oath silence creating timed pressure pockets; in forced confession, this cue tells characters when to control exits, witnesses, or paperwork to pin the subject."
+  ],
+  "action_affordances": [
+    "Control exits, witnesses, or paperwork to pin the subject while respecting that movement lanes are pre-scripted by processional order and guard spacing.",
+    "Sequence prompts to collapse denial pathways with explicit reference to witness order, vow language, and object custody.",
+    "Trade partial safety for complete admission before symbolic error can trigger legal retaliation before physical force becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Balance coercion against credibility through deference formulas, title address, and sanctioned interruptions.",
+    "Weaponize bystander presence or absence in ways legible to tiered audience with high-status witnesses and archival recorders.",
+    "Manage fallout for the confessor and extractor without losing control of rank insignia, lineage seating, and speaking permissions."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve exact wording, scope, and conditions of confession govern later disputes.",
+    "Track witness order, vow language, and object custody so later chapters cannot hand-wave causality.",
+    "If breaking protocol to solve urgency without detonating legitimacy, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic forced confession beats that ignore ceremonial formal mechanics.",
+    "Avoid treating ceremonial formal as backdrop; make movement lanes are pre-scripted by processional order and guard spacing materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-DISCLOSE-MISREAD-SIGNAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for forced_confession turn-shape support in ceremonial_formal."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when breaking protocol to solve urgency without detonating legitimacy."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled ceremonial_formal constraints or incorrect forced_confession sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ritual protocol and symbolic legitimacy causality.",
+    "repair_guidance": "Rebuild the scene around movement lanes are pre-scripted by processional order and guard spacing, then re-author beats so exact wording, scope, and conditions of confession govern later disputes is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with ceremonial_formal mechanics: movement lanes are pre-scripted by processional order and guard spacing + deference formulas, title address, and sanctioned interruptions."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on witness order, vow language, and object custody and explicit handling of exact wording, scope, and conditions of confession govern later disputes."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: make confession mechanics specific to place power, not generic intimidation."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-CERM-FORCED-CONFESSION-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "assembly windows and vow ceremonies near dusk",
+  "weather_bias": "weather buffered indoors but arrival rituals still expose delays",
+  "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
+  "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
+  "threat_profile": "symbolic error can trigger legal retaliation before physical force",
+  "dialogue_effect": "Dialogue is shaped by deference formulas, title address, and sanctioned interruptions and the subtype demand to balance coercion against credibility.",
+  "pacing_effect": "Pacing oscillates between concealment costs rise until admission becomes least costly option and route constraints where movement lanes are pre-scripted by processional order and guard spacing."
+}

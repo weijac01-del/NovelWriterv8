@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-SUBE-STATUS-NEGOTIATION-V1",
+  "definition": "contesting rank and entitlement in real time is modeled here through compression, disorientation, and hidden systems; outcomes depend on whether characters exploit that advantage before keeping orientation and group cohesion when options collapse quickly.",
+  "scene_family": "subterranean_enclosed",
+  "subtype": "status_negotiation",
+  "environment_type": "tunnels, service caverns, bunkers, and below-grade networks with constrained egress",
+  "narrative_function": "This is for sequences where translate status posture into concrete access outcomes. Momentum should emerge from movement depends on chokepoints, vertical shafts, and limited lighting; pressure spikes because keeping orientation and group cohesion when options collapse quickly.",
+  "emotional_pressure_profile": {
+    "baseline": "Begin from symbolic slights can trigger material retaliation; amplify through the local rule that keeping orientation and group cohesion when options collapse quickly.",
+    "escalation_triggers": [
+      "Tension jumps if coerce recognition without losing legitimacy, then doubles when records around route marks, battery use, and blocked exits no longer agree.",
+      "Escalates through operational failure: test boundaries with controlled concessions; then social rupture: lock gains through procedural or social acknowledgment.",
+      "Escalation point: translate status posture into concrete access outcomes. Next phase hits when the group realizes keeping orientation and group cohesion when options collapse quickly."
+    ],
+    "release_valves": [
+      "Pressure drops only after a concrete verification step, usually tied to route marks, battery use, and blocked exits.",
+      "Temporary relief arrives when roles are re-assigned through short command packets, touch signals, and panic containment."
+    ]
+  },
+  "sensory_channels": [
+    "echo delay obscuring speaker distance",
+    "stale air pockets and metallic dampness signaling dead zones",
+    "dripping pipe resonance masking footfall direction; in status negotiation, this cue tells characters when to reorder speaking turns, seating, or task ownership."
+  ],
+  "action_affordances": [
+    "Reorder speaking turns, seating, or task ownership while respecting that movement depends on chokepoints, vertical shafts, and limited lighting.",
+    "Test boundaries with controlled concessions with explicit reference to route marks, battery use, and blocked exits.",
+    "Lock gains through procedural or social acknowledgment before one wrong branch can trap the group before conflict resolves becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Trade deference for access through short command packets, touch signals, and panic containment.",
+    "Escalate from implication to explicit claim in ways legible to small clusters forced into single-file segments.",
+    "Coerce recognition without losing legitimacy without losing control of maintenance-key authority and insider tunnel knowledge."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve status moves must carry forward into later alliances and sanctions.",
+    "Track route marks, battery use, and blocked exits so later chapters cannot hand-wave causality.",
+    "If keeping orientation and group cohesion when options collapse quickly, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic status negotiation beats that ignore subterranean enclosed mechanics.",
+    "Avoid treating subterranean enclosed as backdrop; make movement depends on chokepoints, vertical shafts, and limited lighting materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-INTERRUPT-CHECKBACK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for status_negotiation turn-shape support in subterranean_enclosed."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when keeping orientation and group cohesion when options collapse quickly."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled subterranean_enclosed constraints or incorrect status_negotiation sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses compression, disorientation, and hidden systems causality.",
+    "repair_guidance": "Rebuild the scene around movement depends on chokepoints, vertical shafts, and limited lighting, then re-author beats so status moves must carry forward into later alliances and sanctions is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with subterranean_enclosed mechanics: movement depends on chokepoints, vertical shafts, and limited lighting + short command packets, touch signals, and panic containment."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on route marks, battery use, and blocked exits and explicit handling of status moves must carry forward into later alliances and sanctions."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: translate status posture into concrete access outcomes."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-SUBE-STATUS-NEGOTIATION-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "clock drift from absence of daylight cues",
+  "weather_bias": "surface storms can flood routes and reverse airflow",
+  "crowding_profile": "small clusters forced into single-file segments",
+  "class_or_institutional_signal": "maintenance-key authority and insider tunnel knowledge",
+  "threat_profile": "one wrong branch can trap the group before conflict resolves",
+  "dialogue_effect": "Dialogue is shaped by short command packets, touch signals, and panic containment and the subtype demand to trade deference for access.",
+  "pacing_effect": "Pacing oscillates between symbolic slights can trigger material retaliation and route constraints where movement depends on chokepoints, vertical shafts, and limited lighting."
+}

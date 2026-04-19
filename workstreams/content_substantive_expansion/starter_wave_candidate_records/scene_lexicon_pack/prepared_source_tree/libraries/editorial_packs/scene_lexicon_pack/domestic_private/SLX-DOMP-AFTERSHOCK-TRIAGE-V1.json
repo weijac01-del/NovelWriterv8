@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DOMP-AFTERSHOCK-TRIAGE-V1",
+  "definition": "In ownership, caregiving labor, and trapped familiarity, this entry captures sorting damage and scarce capacity immediately after rupture. The scene works when movement is constrained by room ownership, sleeping schedules, and care obligations while acting fast without shattering bonds that must persist tomorrow.",
+  "scene_family": "domestic_private",
+  "subtype": "aftershock_triage",
+  "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
+  "narrative_function": "Narratively, this scene should foreground prioritize survivability while recording irreversible losses. Keep action grounded in movement is constrained by room ownership, sleeping schedules, and care obligations, because acting fast without shattering bonds that must persist tomorrow.",
+  "emotional_pressure_profile": {
+    "baseline": "At baseline, shock converts into task triage before grief can settle. The family context makes that volatile: acting fast without shattering bonds that must persist tomorrow.",
+    "escalation_triggers": [
+      "Escalates when argue over triage ethics versus personal loyalty; once that slips, key access, household routines, and shared history receipts becomes disputed evidence.",
+      "Tension jumps if stabilize movement lanes for repeated returns, then doubles when records around key access, household routines, and shared history receipts no longer agree.",
+      "Escalates through operational failure: prioritize survivability while recording irreversible losses; then social rupture: sorting damage and scarce capacity immediately after rupture."
+    ],
+    "release_valves": [
+      "Relief comes from narrow task clarity: assign treatment or salvage priority in explicit rounds.",
+      "Partial release appears when someone secures one controllable lane: separate reversible damage from permanent loss."
+    ]
+  },
+  "sensory_channels": [
+    "appliance hum and kettle clicks revealing who is awake",
+    "laundry detergent, medicine, and cooked food anchoring memory",
+    "floorboard creaks exposing movement across rooms; in aftershock triage, this cue tells characters when to assign treatment or salvage priority in explicit rounds."
+  ],
+  "action_affordances": [
+    "Assign treatment or salvage priority in explicit rounds while respecting that movement is constrained by room ownership, sleeping schedules, and care obligations.",
+    "Separate reversible damage from permanent loss with explicit reference to key access, household routines, and shared history receipts.",
+    "Stabilize movement lanes for repeated returns before intimate knowledge enables precise manipulation and concealment becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Argue over triage ethics versus personal loyalty through history shorthand, caregiving duties, and boundary-setting through space.",
+    "Delegate authority to whoever has best situational data in ways legible to small-group compression with interruptions from dependents.",
+    "Contain blame spirals long enough to execute decisions without losing control of tenancy control, inheritance leverage, and unpaid care burden."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve triage order, declared priorities, and deferred casualties must match later consequences.",
+    "Track key access, household routines, and shared history receipts so later chapters cannot hand-wave causality.",
+    "If acting fast without shattering bonds that must persist tomorrow, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic aftershock triage beats that ignore domestic private mechanics.",
+    "Avoid treating domestic private as backdrop; make movement is constrained by room ownership, sleeping schedules, and care obligations materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-REASSURE-MISREAD-SIGNAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for aftershock_triage turn-shape support in domestic_private."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when acting fast without shattering bonds that must persist tomorrow."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled domestic_private constraints or incorrect aftershock_triage sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ownership, caregiving labor, and trapped familiarity causality.",
+    "repair_guidance": "Rebuild the scene around movement is constrained by room ownership, sleeping schedules, and care obligations, then re-author beats so triage order, declared priorities, and deferred casualties must match later consequences is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with domestic_private mechanics: movement is constrained by room ownership, sleeping schedules, and care obligations + history shorthand, caregiving duties, and boundary-setting through space."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on key access, household routines, and shared history receipts and explicit handling of triage order, declared priorities, and deferred casualties must match later consequences."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: prioritize survivability while recording irreversible losses."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-DOMP-AFTERSHOCK-TRIAGE-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "early-morning prep and late-night decompression windows",
+  "weather_bias": "storms expose roof/heating fragility and force co-location",
+  "crowding_profile": "small-group compression with interruptions from dependents",
+  "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
+  "threat_profile": "intimate knowledge enables precise manipulation and concealment",
+  "dialogue_effect": "Dialogue is shaped by history shorthand, caregiving duties, and boundary-setting through space and the subtype demand to argue over triage ethics versus personal loyalty.",
+  "pacing_effect": "Pacing oscillates between shock converts into task triage before grief can settle and route constraints where movement is constrained by room ownership, sleeping schedules, and care obligations."
+}

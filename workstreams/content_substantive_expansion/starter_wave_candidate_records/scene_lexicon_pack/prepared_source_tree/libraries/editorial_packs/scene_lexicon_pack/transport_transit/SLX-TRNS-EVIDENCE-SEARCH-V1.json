@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-TRNS-EVIDENCE-SEARCH-V1",
+  "definition": "finding and interpreting clues in a resistant environment is modeled here through departure pressure, wayfinding, and temporary proximity; outcomes depend on whether characters exploit that advantage before coordinating decisive action before the route closes.",
+  "scene_family": "transport_transit",
+  "subtype": "evidence_search",
+  "environment_type": "stations, platforms, terminals, and moving vehicles tied to route schedules",
+  "narrative_function": "This is for sequences where turn search method into narrative conflict, not background activity. Momentum should emerge from movement is clock-bound by departures, transfers, and carriage segmentation; pressure spikes because coordinating decisive action before the route closes.",
+  "emotional_pressure_profile": {
+    "baseline": "Begin from uncertainty rises as each clue can clarify or contaminate the case; amplify through the local rule that coordinating decisive action before the route closes.",
+    "escalation_triggers": [
+      "Tension jumps if coordinate handoffs between searchers and verifiers, then doubles when records around boarding events, missed links, and luggage custody no longer agree.",
+      "Escalates through operational failure: test competing interpretations against environmental constraints; then social rupture: decide when to stop searching and secure findings.",
+      "Escalation point: turn search method into narrative conflict, not background activity. Next phase hits when the group realizes coordinating decisive action before the route closes."
+    ],
+    "release_valves": [
+      "Pressure drops only after a concrete verification step, usually tied to boarding events, missed links, and luggage custody.",
+      "Temporary relief arrives when roles are re-assigned through stranger coordination under countdown and limited trust."
+    ]
+  },
+  "sensory_channels": [
+    "PA announcements colliding with wheel and engine noise",
+    "braking sway and platform vibration shifting stance",
+    "ticket-gate beeps and door chimes creating hard cutoffs; in evidence search, this cue tells characters when to segment search zones and preserve chain integrity."
+  ],
+  "action_affordances": [
+    "Segment search zones and preserve chain integrity while respecting that movement is clock-bound by departures, transfers, and carriage segmentation.",
+    "Test competing interpretations against environmental constraints with explicit reference to boarding events, missed links, and luggage custody.",
+    "Decide when to stop searching and secure findings before delay cascades strand characters into unwanted exposure becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Challenge confidence levels in real time through stranger coordination under countdown and limited trust.",
+    "Withhold partial findings for leverage or safety in ways legible to surging density near arrivals and departures.",
+    "Coordinate handoffs between searchers and verifiers without losing control of fare class, priority boarding, and accessibility priority."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve who found what, where, and in what condition must remain auditable.",
+    "Track boarding events, missed links, and luggage custody so later chapters cannot hand-wave causality.",
+    "If coordinating decisive action before the route closes, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic evidence search beats that ignore transport transit mechanics.",
+    "Avoid treating transport transit as backdrop; make movement is clock-bound by departures, transfers, and carriage segmentation materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-REASSURE-AFTERMATH-LEDGER-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for evidence_search turn-shape support in transport_transit."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when coordinating decisive action before the route closes."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled transport_transit constraints or incorrect evidence_search sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses departure pressure, wayfinding, and temporary proximity causality.",
+    "repair_guidance": "Rebuild the scene around movement is clock-bound by departures, transfers, and carriage segmentation, then re-author beats so who found what, where, and in what condition must remain auditable is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with transport_transit mechanics: movement is clock-bound by departures, transfers, and carriage segmentation + stranger coordination under countdown and limited trust."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on boarding events, missed links, and luggage custody and explicit handling of who found what, where, and in what condition must remain auditable."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: turn search method into narrative conflict, not background activity."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-TRNS-EVIDENCE-SEARCH-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "commute peaks and overnight fatigue runs",
+  "weather_bias": "storms propagate delay chains and platform bottlenecks",
+  "crowding_profile": "surging density near arrivals and departures",
+  "class_or_institutional_signal": "fare class, priority boarding, and accessibility priority",
+  "threat_profile": "delay cascades strand characters into unwanted exposure",
+  "dialogue_effect": "Dialogue is shaped by stranger coordination under countdown and limited trust and the subtype demand to challenge confidence levels in real time.",
+  "pacing_effect": "Pacing oscillates between uncertainty rises as each clue can clarify or contaminate the case and route constraints where movement is clock-bound by departures, transfers, and carriage segmentation."
+}

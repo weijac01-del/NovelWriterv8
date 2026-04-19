@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-INDH-SURVEILLANCE-HANDOFF-V1",
+  "definition": "Use this lexicon profile when transfer under observation pressure must be staged with concrete space mechanics: movement follows lockout zones, line-of-fire geometry, and machine cadence; counterforce: choosing speed without triggering catastrophic misexecution.",
+  "scene_family": "industrial_hazardous",
+  "subtype": "surveillance_handoff",
+  "environment_type": "plants, yards, and machine floors where procedural safety governs survival",
+  "narrative_function": "Choose this record if the scene must deliver make transfer logistics inseparable from concealment strategy. Keep staging truthful to movement follows lockout zones, line-of-fire geometry, and machine cadence while acknowledging choosing speed without triggering catastrophic misexecution.",
+  "emotional_pressure_profile": {
+    "baseline": "Pressure starts with handoff must succeed while watchers infer intent from tiny anomalies, then sharpens as choosing speed without triggering catastrophic misexecution.",
+    "escalation_triggers": [
+      "A spike occurs when coordinate through layered communication channels; a second spike follows when readback protocol, role badges, and shift hierarchy disputes fractures.",
+      "Escalates when select transfer node with controllable sightlines; once that slips, equipment state, permit authority, and incident chain becomes disputed evidence.",
+      "Tension jumps if transfer under observation pressure, then doubles when records around equipment state, permit authority, and incident chain no longer agree."
+    ],
+    "release_valves": [
+      "Temporary relief arrives when roles are re-assigned through readback protocol, role badges, and shift hierarchy disputes.",
+      "The scene exhales when movement and authority realign around one executable objective."
+    ]
+  },
+  "sensory_channels": [
+    "alarm chirps and rotating beacons overriding conversation",
+    "ozone, coolant, and hot metal indicating active systems",
+    "grating vibration revealing hidden load cycles; in surveillance handoff, this cue tells characters when to select transfer node with controllable sightlines."
+  ],
+  "action_affordances": [
+    "Select transfer node with controllable sightlines while respecting that movement follows lockout zones, line-of-fire geometry, and machine cadence.",
+    "Split decoy and true custody routes with explicit reference to equipment state, permit authority, and incident chain.",
+    "Verify receipt without explicit admission before machine momentum punishes hesitation and misheard commands becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Coordinate through layered communication channels through readback protocol, role badges, and shift hierarchy disputes.",
+    "Calibrate trust under incomplete visibility in ways legible to clustered crews rotating around active assets.",
+    "Choose who can plausibly deny involvement without losing control of certification tiers, contractor status, and control-room authority."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve chain of possession and watcher footprint must remain coherent.",
+    "Track equipment state, permit authority, and incident chain so later chapters cannot hand-wave causality.",
+    "If choosing speed without triggering catastrophic misexecution, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic surveillance handoff beats that ignore industrial hazardous mechanics.",
+    "Avoid treating industrial hazardous as backdrop; make movement follows lockout zones, line-of-fire geometry, and machine cadence materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for surveillance_handoff turn-shape support in industrial_hazardous."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when choosing speed without triggering catastrophic misexecution."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled industrial_hazardous constraints or incorrect surveillance_handoff sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses machinery, compliance, and bodily risk causality.",
+    "repair_guidance": "Rebuild the scene around movement follows lockout zones, line-of-fire geometry, and machine cadence, then re-author beats so chain of possession and watcher footprint must remain coherent is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with industrial_hazardous mechanics: movement follows lockout zones, line-of-fire geometry, and machine cadence + readback protocol, role badges, and shift hierarchy disputes."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on equipment state, permit authority, and incident chain and explicit handling of chain of possession and watcher footprint must remain coherent."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: make transfer logistics inseparable from concealment strategy."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-INDH-SURVEILLANCE-HANDOFF-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "shift change and maintenance handoff windows",
+  "weather_bias": "heat or rain modifies traction, runoff hazards, and shutdown plans",
+  "crowding_profile": "clustered crews rotating around active assets",
+  "class_or_institutional_signal": "certification tiers, contractor status, and control-room authority",
+  "threat_profile": "machine momentum punishes hesitation and misheard commands",
+  "dialogue_effect": "Dialogue is shaped by readback protocol, role badges, and shift hierarchy disputes and the subtype demand to coordinate through layered communication channels.",
+  "pacing_effect": "Pacing oscillates between handoff must succeed while watchers infer intent from tiny anomalies and route constraints where movement follows lockout zones, line-of-fire geometry, and machine cadence."
+}

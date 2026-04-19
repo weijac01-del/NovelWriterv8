@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-LUXS-FALSE-REASSURANCE-V1",
+  "definition": "Use this lexicon profile when comfort script that suppresses acknowledged danger must be staged with concrete space mechanics: movement is filtered through hosts, reservations, and discreet staff choreography; counterforce: protecting leverage while avoiding visible loss of face.",
+  "scene_family": "luxury_status_space",
+  "subtype": "false_reassurance",
+  "environment_type": "clubs, hotels, private galleries, and elite venues where polish is enforcement",
+  "narrative_function": "Choose this record if the scene must deliver show how calming language can worsen later fallout. Keep staging truthful to movement is filtered through hosts, reservations, and discreet staff choreography while acknowledging protecting leverage while avoiding visible loss of face.",
+  "emotional_pressure_profile": {
+    "baseline": "Pressure starts with surface calm conflicts with accumulating objective risk, then sharpens as protecting leverage while avoiding visible loss of face.",
+    "escalation_triggers": [
+      "A spike occurs when reassure one party while signaling another to prepare; a second spike follows when courtesy attacks, selective introductions, and velvet-rope exclusions fractures.",
+      "Escalates when maintain routine while quietly staging contingencies; once that slips, seating maps, invitation trails, and staff witness memory becomes disputed evidence.",
+      "Tension jumps if comfort script that suppresses acknowledged danger, then doubles when records around seating maps, invitation trails, and staff witness memory no longer agree."
+    ],
+    "release_valves": [
+      "Temporary relief arrives when roles are re-assigned through courtesy attacks, selective introductions, and velvet-rope exclusions.",
+      "The scene exhales when movement and authority realign around one executable objective."
+    ]
+  },
+  "sensory_channels": [
+    "muted carpet acoustics magnifying whispers",
+    "champagne glass clink and piano bleed marking social tempo",
+    "perfume gradients and climate control signaling curated access; in false reassurance, this cue tells characters when to maintain routine while quietly staging contingencies."
+  ],
+  "action_affordances": [
+    "Maintain routine while quietly staging contingencies while respecting that movement is filtered through hosts, reservations, and discreet staff choreography.",
+    "Choose what danger data to disclose or withhold with explicit reference to seating maps, invitation trails, and staff witness memory.",
+    "Delay alarm triggers to preserve short-term order before social expulsion cascades into legal and financial isolation becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Reassure one party while signaling another to prepare through courtesy attacks, selective introductions, and velvet-rope exclusions.",
+    "Contest optimism without provoking collapse in ways legible to curated density with high reputational surveillance.",
+    "Track who buys the script and who quietly defects without losing control of membership tiers, patron lineage, and service deference codes."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve moments where reassurance delayed necessary action must stay visible.",
+    "Track seating maps, invitation trails, and staff witness memory so later chapters cannot hand-wave causality.",
+    "If protecting leverage while avoiding visible loss of face, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic false reassurance beats that ignore luxury status space mechanics.",
+    "Avoid treating luxury status space as backdrop; make movement is filtered through hosts, reservations, and discreet staff choreography materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-REPAIR-STATUS-ASYMMETRY-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for false_reassurance turn-shape support in luxury_status_space."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when protecting leverage while avoiding visible loss of face."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled luxury_status_space constraints or incorrect false_reassurance sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses rank display, gatekeeping, and elegant exposure causality.",
+    "repair_guidance": "Rebuild the scene around movement is filtered through hosts, reservations, and discreet staff choreography, then re-author beats so moments where reassurance delayed necessary action must stay visible is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with luxury_status_space mechanics: movement is filtered through hosts, reservations, and discreet staff choreography + courtesy attacks, selective introductions, and velvet-rope exclusions."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on seating maps, invitation trails, and staff witness memory and explicit handling of moments where reassurance delayed necessary action must stay visible."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: show how calming language can worsen later fallout."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-LUXS-FALSE-REASSURANCE-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "cocktail arrivals and late-evening deal windows",
+  "weather_bias": "rain/snow alter entry optics, wardrobe control, and valet timing",
+  "crowding_profile": "curated density with high reputational surveillance",
+  "class_or_institutional_signal": "membership tiers, patron lineage, and service deference codes",
+  "threat_profile": "social expulsion cascades into legal and financial isolation",
+  "dialogue_effect": "Dialogue is shaped by courtesy attacks, selective introductions, and velvet-rope exclusions and the subtype demand to reassure one party while signaling another to prepare.",
+  "pacing_effect": "Pacing oscillates between surface calm conflicts with accumulating objective risk and route constraints where movement is filtered through hosts, reservations, and discreet staff choreography."
+}

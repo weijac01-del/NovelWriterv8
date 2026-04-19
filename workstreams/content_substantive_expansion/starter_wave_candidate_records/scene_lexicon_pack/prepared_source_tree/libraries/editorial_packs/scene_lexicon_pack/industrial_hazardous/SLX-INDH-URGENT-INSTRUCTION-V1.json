@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+  "definition": "The dramatic engine is orders needing immediate comprehension and execution. In this family, leverage comes from movement follows lockout zones, line-of-fire geometry, and machine cadence, and failure comes from choosing speed without triggering catastrophic misexecution.",
+  "scene_family": "industrial_hazardous",
+  "subtype": "urgent_instruction",
+  "environment_type": "plants, yards, and machine floors where procedural safety governs survival",
+  "narrative_function": "Best used when you need ensure command clarity drives movement and consequence; structure beats around movement follows lockout zones, line-of-fire geometry, and machine cadence and the fact that choosing speed without triggering catastrophic misexecution.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline tension is seconds matter; misunderstanding produces irreversible loss; the environment intensifies it because choosing speed without triggering catastrophic misexecution.",
+    "escalation_triggers": [
+      "Escalates through operational failure: route authority to best-positioned actor; then social rupture: resolve challenge quickly when command legitimacy is disputed.",
+      "Escalation point: confirm understanding before motion. Next phase hits when the group realizes choosing speed without triggering catastrophic misexecution.",
+      "A spike occurs when instruction versions and execution deviations must remain traceable; a second spike follows when readback protocol, role badges, and shift hierarchy disputes fractures."
+    ],
+    "release_valves": [
+      "The scene exhales when movement and authority realign around one executable objective.",
+      "Relief comes from narrow task clarity: deliver concise directives with explicit priority and fallback."
+    ]
+  },
+  "sensory_channels": [
+    "alarm chirps and rotating beacons overriding conversation",
+    "ozone, coolant, and hot metal indicating active systems",
+    "grating vibration revealing hidden load cycles; in urgent instruction, this cue tells characters when to deliver concise directives with explicit priority and fallback."
+  ],
+  "action_affordances": [
+    "Deliver concise directives with explicit priority and fallback while respecting that movement follows lockout zones, line-of-fire geometry, and machine cadence.",
+    "Confirm understanding before motion with explicit reference to equipment state, permit authority, and incident chain.",
+    "Re-task as conditions shift before machine momentum punishes hesitation and misheard commands becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Enforce readback without paralysis through readback protocol, role badges, and shift hierarchy disputes.",
+    "Route authority to best-positioned actor in ways legible to clustered crews rotating around active assets.",
+    "Resolve challenge quickly when command legitimacy is disputed without losing control of certification tiers, contractor status, and control-room authority."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve instruction versions and execution deviations must remain traceable.",
+    "Track equipment state, permit authority, and incident chain so later chapters cannot hand-wave causality.",
+    "If choosing speed without triggering catastrophic misexecution, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic urgent instruction beats that ignore industrial hazardous mechanics.",
+    "Avoid treating industrial hazardous as backdrop; make movement follows lockout zones, line-of-fire geometry, and machine cadence materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-INSTRUCT-PRIVATE-LOCK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for urgent_instruction turn-shape support in industrial_hazardous."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when choosing speed without triggering catastrophic misexecution."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled industrial_hazardous constraints or incorrect urgent_instruction sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses machinery, compliance, and bodily risk causality.",
+    "repair_guidance": "Rebuild the scene around movement follows lockout zones, line-of-fire geometry, and machine cadence, then re-author beats so instruction versions and execution deviations must remain traceable is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with industrial_hazardous mechanics: movement follows lockout zones, line-of-fire geometry, and machine cadence + readback protocol, role badges, and shift hierarchy disputes."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on equipment state, permit authority, and incident chain and explicit handling of instruction versions and execution deviations must remain traceable."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: ensure command clarity drives movement and consequence."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-INDH-URGENT-INSTRUCTION-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "shift change and maintenance handoff windows",
+  "weather_bias": "heat or rain modifies traction, runoff hazards, and shutdown plans",
+  "crowding_profile": "clustered crews rotating around active assets",
+  "class_or_institutional_signal": "certification tiers, contractor status, and control-room authority",
+  "threat_profile": "machine momentum punishes hesitation and misheard commands",
+  "dialogue_effect": "Dialogue is shaped by readback protocol, role badges, and shift hierarchy disputes and the subtype demand to enforce readback without paralysis.",
+  "pacing_effect": "Pacing oscillates between seconds matter; misunderstanding produces irreversible loss and route constraints where movement follows lockout zones, line-of-fire geometry, and machine cadence."
+}

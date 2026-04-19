@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DOMP-EVIDENCE-SEARCH-V1",
+  "definition": "finding and interpreting clues in a resistant environment is modeled here through ownership, caregiving labor, and trapped familiarity; outcomes depend on whether characters exploit that advantage before acting fast without shattering bonds that must persist tomorrow.",
+  "scene_family": "domestic_private",
+  "subtype": "evidence_search",
+  "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
+  "narrative_function": "This is for sequences where turn search method into narrative conflict, not background activity. Momentum should emerge from movement is constrained by room ownership, sleeping schedules, and care obligations; pressure spikes because acting fast without shattering bonds that must persist tomorrow.",
+  "emotional_pressure_profile": {
+    "baseline": "Begin from uncertainty rises as each clue can clarify or contaminate the case; amplify through the local rule that acting fast without shattering bonds that must persist tomorrow.",
+    "escalation_triggers": [
+      "Tension jumps if coordinate handoffs between searchers and verifiers, then doubles when records around key access, household routines, and shared history receipts no longer agree.",
+      "Escalates through operational failure: test competing interpretations against environmental constraints; then social rupture: decide when to stop searching and secure findings.",
+      "Escalation point: turn search method into narrative conflict, not background activity. Next phase hits when the group realizes acting fast without shattering bonds that must persist tomorrow."
+    ],
+    "release_valves": [
+      "Pressure drops only after a concrete verification step, usually tied to key access, household routines, and shared history receipts.",
+      "Temporary relief arrives when roles are re-assigned through history shorthand, caregiving duties, and boundary-setting through space."
+    ]
+  },
+  "sensory_channels": [
+    "appliance hum and kettle clicks revealing who is awake",
+    "laundry detergent, medicine, and cooked food anchoring memory",
+    "floorboard creaks exposing movement across rooms; in evidence search, this cue tells characters when to segment search zones and preserve chain integrity."
+  ],
+  "action_affordances": [
+    "Segment search zones and preserve chain integrity while respecting that movement is constrained by room ownership, sleeping schedules, and care obligations.",
+    "Test competing interpretations against environmental constraints with explicit reference to key access, household routines, and shared history receipts.",
+    "Decide when to stop searching and secure findings before intimate knowledge enables precise manipulation and concealment becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Challenge confidence levels in real time through history shorthand, caregiving duties, and boundary-setting through space.",
+    "Withhold partial findings for leverage or safety in ways legible to small-group compression with interruptions from dependents.",
+    "Coordinate handoffs between searchers and verifiers without losing control of tenancy control, inheritance leverage, and unpaid care burden."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve who found what, where, and in what condition must remain auditable.",
+    "Track key access, household routines, and shared history receipts so later chapters cannot hand-wave causality.",
+    "If acting fast without shattering bonds that must persist tomorrow, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic evidence search beats that ignore domestic private mechanics.",
+    "Avoid treating domestic private as backdrop; make movement is constrained by room ownership, sleeping schedules, and care obligations materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-REFUSE-CLOCK-PRESSURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for evidence_search turn-shape support in domestic_private."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when acting fast without shattering bonds that must persist tomorrow."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled domestic_private constraints or incorrect evidence_search sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ownership, caregiving labor, and trapped familiarity causality.",
+    "repair_guidance": "Rebuild the scene around movement is constrained by room ownership, sleeping schedules, and care obligations, then re-author beats so who found what, where, and in what condition must remain auditable is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with domestic_private mechanics: movement is constrained by room ownership, sleeping schedules, and care obligations + history shorthand, caregiving duties, and boundary-setting through space."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on key access, household routines, and shared history receipts and explicit handling of who found what, where, and in what condition must remain auditable."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: turn search method into narrative conflict, not background activity."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-DOMP-EVIDENCE-SEARCH-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "early-morning prep and late-night decompression windows",
+  "weather_bias": "storms expose roof/heating fragility and force co-location",
+  "crowding_profile": "small-group compression with interruptions from dependents",
+  "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
+  "threat_profile": "intimate knowledge enables precise manipulation and concealment",
+  "dialogue_effect": "Dialogue is shaped by history shorthand, caregiving duties, and boundary-setting through space and the subtype demand to challenge confidence levels in real time.",
+  "pacing_effect": "Pacing oscillates between uncertainty rises as each clue can clarify or contaminate the case and route constraints where movement is constrained by room ownership, sleeping schedules, and care obligations."
+}

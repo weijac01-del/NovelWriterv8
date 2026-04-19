@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-SUBE-PUBLIC-MASKING-V1",
+  "definition": "This record treats maintaining social face while conflict leaks underneath as an environmental problem, not a mood note: movement depends on chokepoints, vertical shafts, and limited lighting, yet keeping orientation and group cohesion when options collapse quickly.",
+  "scene_family": "subterranean_enclosed",
+  "subtype": "public_masking",
+  "environment_type": "tunnels, service caverns, bunkers, and below-grade networks with constrained egress",
+  "narrative_function": "Apply when the chapter requires run dual-channel behavior where performance and intent diverge; every turn should respect that movement depends on chokepoints, vertical shafts, and limited lighting and that keeping orientation and group cohesion when options collapse quickly.",
+  "emotional_pressure_profile": {
+    "baseline": "The emotional floor is reputation management competes with urgent private stakes, but stress climbs fast once keeping orientation and group cohesion when options collapse quickly.",
+    "escalation_triggers": [
+      "Escalation point: recruit allies without exposing core dispute. Next phase hits when the group realizes keeping orientation and group cohesion when options collapse quickly.",
+      "A spike occurs when perform expected role behaviors while rerouting objectives; a second spike follows when short command packets, touch signals, and panic containment fractures.",
+      "Escalates when witness memory of visible cracks drives later trust shifts; once that slips, route marks, battery use, and blocked exits becomes disputed evidence."
+    ],
+    "release_valves": [
+      "Partial release appears when someone secures one controllable lane: embed signals inside socially acceptable gestures.",
+      "Pressure drops only after a concrete verification step, usually tied to route marks, battery use, and blocked exits."
+    ]
+  },
+  "sensory_channels": [
+    "echo delay obscuring speaker distance",
+    "stale air pockets and metallic dampness signaling dead zones",
+    "dripping pipe resonance masking footfall direction; in public masking, this cue tells characters when to perform expected role behaviors while rerouting objectives."
+  ],
+  "action_affordances": [
+    "Perform expected role behaviors while rerouting objectives while respecting that movement depends on chokepoints, vertical shafts, and limited lighting.",
+    "Embed signals inside socially acceptable gestures with explicit reference to route marks, battery use, and blocked exits.",
+    "Choose when mask maintenance is no longer worth cost before one wrong branch can trap the group before conflict resolves becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Encode conflict in polite phrasing through short command packets, touch signals, and panic containment.",
+    "Recruit allies without exposing core dispute in ways legible to small clusters forced into single-file segments.",
+    "Read who detects the mask fracture without losing control of maintenance-key authority and insider tunnel knowledge."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve witness memory of visible cracks drives later trust shifts.",
+    "Track route marks, battery use, and blocked exits so later chapters cannot hand-wave causality.",
+    "If keeping orientation and group cohesion when options collapse quickly, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic public masking beats that ignore subterranean enclosed mechanics.",
+    "Avoid treating subterranean enclosed as backdrop; make movement depends on chokepoints, vertical shafts, and limited lighting materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-INSTRUCT-PUBLIC-REVEAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for public_masking turn-shape support in subterranean_enclosed."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when keeping orientation and group cohesion when options collapse quickly."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled subterranean_enclosed constraints or incorrect public_masking sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses compression, disorientation, and hidden systems causality.",
+    "repair_guidance": "Rebuild the scene around movement depends on chokepoints, vertical shafts, and limited lighting, then re-author beats so witness memory of visible cracks drives later trust shifts is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with subterranean_enclosed mechanics: movement depends on chokepoints, vertical shafts, and limited lighting + short command packets, touch signals, and panic containment."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on route marks, battery use, and blocked exits and explicit handling of witness memory of visible cracks drives later trust shifts."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: run dual-channel behavior where performance and intent diverge."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-SUBE-PUBLIC-MASKING-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "clock drift from absence of daylight cues",
+  "weather_bias": "surface storms can flood routes and reverse airflow",
+  "crowding_profile": "small clusters forced into single-file segments",
+  "class_or_institutional_signal": "maintenance-key authority and insider tunnel knowledge",
+  "threat_profile": "one wrong branch can trap the group before conflict resolves",
+  "dialogue_effect": "Dialogue is shaped by short command packets, touch signals, and panic containment and the subtype demand to encode conflict in polite phrasing.",
+  "pacing_effect": "Pacing oscillates between reputation management competes with urgent private stakes and route constraints where movement depends on chokepoints, vertical shafts, and limited lighting."
+}

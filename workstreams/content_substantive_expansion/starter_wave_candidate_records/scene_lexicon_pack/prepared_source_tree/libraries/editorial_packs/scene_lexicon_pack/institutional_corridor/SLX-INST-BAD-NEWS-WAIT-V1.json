@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
+  "definition": "This record treats holding pattern before verdict, diagnosis, or confirmation lands as an environmental problem, not a mood note: movement is bottlenecked by desks, door controls, and queue rules, yet making consequential moves while every delay is publicly witnessed.",
+  "scene_family": "institutional_corridor",
+  "subtype": "bad_news_wait",
+  "environment_type": "hospitals, courts, schools, and offices organized by corridor throughput",
+  "narrative_function": "Apply when the chapter requires show anticipation reshaping behavior before facts arrive; every turn should respect that movement is bottlenecked by desks, door controls, and queue rules and that making consequential moves while every delay is publicly witnessed.",
+  "emotional_pressure_profile": {
+    "baseline": "The emotional floor is silence stretches and minor cues become disproportionate signals, but stress climbs fast once making consequential moves while every delay is publicly witnessed.",
+    "escalation_triggers": [
+      "Escalation point: negotiate who receives news first. Next phase hits when the group realizes making consequential moves while every delay is publicly witnessed.",
+      "A spike occurs when prepare contingencies without triggering panic; a second spike follows when negotiation with clerks, nurses, marshals, and schedulers fractures.",
+      "Escalates when pre-news promises and assumptions must be reconciled after the reveal; once that slips, timestamps, room assignments, and gatekeeper decisions becomes disputed evidence."
+    ],
+    "release_valves": [
+      "Partial release appears when someone secures one controllable lane: monitor gatekeepers for pre-announcement tells.",
+      "Pressure drops only after a concrete verification step, usually tied to timestamps, room assignments, and gatekeeper decisions."
+    ]
+  },
+  "sensory_channels": [
+    "fluorescent buzz and paging tones fragmenting focus",
+    "rolling carts and shoe traffic creating queue rhythm",
+    "door buzzers and status boards announcing procedural changes; in bad news wait, this cue tells characters when to prepare contingencies without triggering panic."
+  ],
+  "action_affordances": [
+    "Prepare contingencies without triggering panic while respecting that movement is bottlenecked by desks, door controls, and queue rules.",
+    "Monitor gatekeepers for pre-announcement tells with explicit reference to timestamps, room assignments, and gatekeeper decisions.",
+    "Occupy hands with rituals to keep panic functional before bureaucratic delay compounds harm while records preserve accountability becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Trade rumors while policing hope through negotiation with clerks, nurses, marshals, and schedulers.",
+    "Negotiate who receives news first in ways legible to rolling queue of observers, escorts, and staff.",
+    "Use denial as temporary social glue without losing control of badge colors, triage classes, and admin override powers."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve pre-news promises and assumptions must be reconciled after the reveal.",
+    "Track timestamps, room assignments, and gatekeeper decisions so later chapters cannot hand-wave causality.",
+    "If making consequential moves while every delay is publicly witnessed, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic bad news wait beats that ignore institutional corridor mechanics.",
+    "Avoid treating institutional corridor as backdrop; make movement is bottlenecked by desks, door controls, and queue rules materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-INTERRUPT-HIDDEN-RESISTANCE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for bad_news_wait turn-shape support in institutional_corridor."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when making consequential moves while every delay is publicly witnessed."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled institutional_corridor constraints or incorrect bad_news_wait sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses waiting logic, administrative exposure, and observation causality.",
+    "repair_guidance": "Rebuild the scene around movement is bottlenecked by desks, door controls, and queue rules, then re-author beats so pre-news promises and assumptions must be reconciled after the reveal is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with institutional_corridor mechanics: movement is bottlenecked by desks, door controls, and queue rules + negotiation with clerks, nurses, marshals, and schedulers."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on timestamps, room assignments, and gatekeeper decisions and explicit handling of pre-news promises and assumptions must be reconciled after the reveal."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: show anticipation reshaping behavior before facts arrive."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-INST-BAD-NEWS-WAIT-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "business-hour congestion plus after-hours understaffing",
+  "weather_bias": "weather surges can flood intake and reorder priorities",
+  "crowding_profile": "rolling queue of observers, escorts, and staff",
+  "class_or_institutional_signal": "badge colors, triage classes, and admin override powers",
+  "threat_profile": "bureaucratic delay compounds harm while records preserve accountability",
+  "dialogue_effect": "Dialogue is shaped by negotiation with clerks, nurses, marshals, and schedulers and the subtype demand to trade rumors while policing hope.",
+  "pacing_effect": "Pacing oscillates between silence stretches and minor cues become disproportionate signals and route constraints where movement is bottlenecked by desks, door controls, and queue rules."
+}

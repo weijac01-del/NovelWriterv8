@@ -1,0 +1,2452 @@
+{
+  "audit_scope": "live pack collision diagnosis for corrective staging pass",
+  "record_count": 100,
+  "global_findings": {
+    "dominant_definition_scaffold_count": 9,
+    "reused_link_targets_top10": [
+      {
+        "target": "phrase_pattern_pack:PPP-HOSTILE-AFTERMATH-LEDGER-V1",
+        "count": 10
+      },
+      {
+        "target": "repair_precedents:PREC-CONT-CRITICAL-GLOBAL-V1",
+        "count": 10
+      },
+      {
+        "target": "phrase_pattern_pack:PPP-REASSURE-MISREAD-SIGNAL-V1",
+        "count": 10
+      },
+      {
+        "target": "repair_precedents:PREC-EXPO-MEDIUM-HOLDING-V1",
+        "count": 10
+      },
+      {
+        "target": "phrase_pattern_pack:PPP-REPAIR-CHECKBACK-V1",
+        "count": 10
+      },
+      {
+        "target": "repair_precedents:PREC-CONT-HIGH-PUBLIC-V1",
+        "count": 10
+      },
+      {
+        "target": "phrase_pattern_pack:PPP-REASSURE-HIDDEN-RESISTANCE-V1",
+        "count": 10
+      },
+      {
+        "target": "repair_precedents:PREC-SCENE-MEDIUM-HOLDING-V1",
+        "count": 10
+      },
+      {
+        "target": "phrase_pattern_pack:PPP-CONFESS-PRIVATE-LOCK-V1",
+        "count": 10
+      },
+      {
+        "target": "repair_precedents:PREC-CONTR-HIGH-PUBLIC-V1",
+        "count": 10
+      }
+    ],
+    "overall_verdict": "live pack remains matrix-scaffolded"
+  },
+  "rows": [
+    {
+      "record_id": "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "aftershock_triage",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-AFTERSHOCK-TRIAGE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-AFTERSHOCK-TRIAGE-V1",
+        "similarity_score": 0.702,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-CERM-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.558,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-CERM-BAD-NEWS-WAIT-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "bad_news_wait",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-BAD-NEWS-WAIT-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-INDH-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.72,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-CERM-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.576,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-CERM-EVIDENCE-SEARCH-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "evidence_search",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-EVIDENCE-SEARCH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-INDH-EVIDENCE-SEARCH-V1",
+        "similarity_score": 0.705,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-CERM-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.563,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-CERM-FALSE-REASSURANCE-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "false_reassurance",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-FALSE-REASSURANCE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.713,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-CERM-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.576,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-CERM-FORCED-CONFESSION-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "forced_confession",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-FORCED-CONFESSION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-FORCED-CONFESSION-V1",
+        "similarity_score": 0.701,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-CERM-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.575,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-CERM-PREVIOLENCE-HUSH-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "previolence_hush",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-PREVIOLENCE-HUSH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.693,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.579,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-CERM-PUBLIC-MASKING-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "public_masking",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-PUBLIC-MASKING-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-PUBLIC-MASKING-V1",
+        "similarity_score": 0.715,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.586,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-CERM-STATUS-NEGOTIATION-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "status_negotiation",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-STATUS-NEGOTIATION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.716,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.588,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "surveillance_handoff",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-SURVEILLANCE-HANDOFF-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.701,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-CERM-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.588,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-CERM-URGENT-INSTRUCTION-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "urgent_instruction",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-URGENT-INSTRUCTION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+        "similarity_score": 0.712,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-CERM-FORCED-CONFESSION-V1",
+        "similarity_score": 0.561,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "aftershock_triage",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/decayed_neglected_interior/SLX-DECA-AFTERSHOCK-TRIAGE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-AFTERSHOCK-TRIAGE-V1",
+        "similarity_score": 0.707,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.567,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DECA-BAD-NEWS-WAIT-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "bad_news_wait",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/decayed_neglected_interior/SLX-DECA-BAD-NEWS-WAIT-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-INDH-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.712,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DECA-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.572,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DECA-EVIDENCE-SEARCH-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "evidence_search",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/decayed_neglected_interior/SLX-DECA-EVIDENCE-SEARCH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-INDH-EVIDENCE-SEARCH-V1",
+        "similarity_score": 0.713,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DECA-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.572,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DECA-FALSE-REASSURANCE-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "false_reassurance",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/decayed_neglected_interior/SLX-DECA-FALSE-REASSURANCE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.711,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DECA-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.574,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DECA-FORCED-CONFESSION-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "forced_confession",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/decayed_neglected_interior/SLX-DECA-FORCED-CONFESSION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-INDH-FORCED-CONFESSION-V1",
+        "similarity_score": 0.702,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.571,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "previolence_hush",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/decayed_neglected_interior/SLX-DECA-PREVIOLENCE-HUSH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.699,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DECA-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.59,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DECA-PUBLIC-MASKING-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "public_masking",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/decayed_neglected_interior/SLX-DECA-PUBLIC-MASKING-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-PUBLIC-MASKING-V1",
+        "similarity_score": 0.709,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DECA-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.582,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DECA-STATUS-NEGOTIATION-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "status_negotiation",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/decayed_neglected_interior/SLX-DECA-STATUS-NEGOTIATION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.724,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DECA-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.593,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DECA-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "surveillance_handoff",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/decayed_neglected_interior/SLX-DECA-SURVEILLANCE-HANDOFF-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.697,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DECA-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.593,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DECA-URGENT-INSTRUCTION-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "urgent_instruction",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/decayed_neglected_interior/SLX-DECA-URGENT-INSTRUCTION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+        "similarity_score": 0.708,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DECA-FORCED-CONFESSION-V1",
+        "similarity_score": 0.564,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DOMP-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "domestic_private",
+      "subtype": "aftershock_triage",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/domestic_private/SLX-DOMP-AFTERSHOCK-TRIAGE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-AFTERSHOCK-TRIAGE-V1",
+        "similarity_score": 0.698,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.555,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 1,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 1,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DOMP-BAD-NEWS-WAIT-V1",
+      "scene_family": "domestic_private",
+      "subtype": "bad_news_wait",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/domestic_private/SLX-DOMP-BAD-NEWS-WAIT-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.709,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DOMP-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.566,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 1,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 1,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DOMP-EVIDENCE-SEARCH-V1",
+      "scene_family": "domestic_private",
+      "subtype": "evidence_search",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/domestic_private/SLX-DOMP-EVIDENCE-SEARCH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DECA-EVIDENCE-SEARCH-V1",
+        "similarity_score": 0.706,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.563,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 1,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 1,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DOMP-FALSE-REASSURANCE-V1",
+      "scene_family": "domestic_private",
+      "subtype": "false_reassurance",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/domestic_private/SLX-DOMP-FALSE-REASSURANCE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.706,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DOMP-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.571,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 1,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 1,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DOMP-FORCED-CONFESSION-V1",
+      "scene_family": "domestic_private",
+      "subtype": "forced_confession",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/domestic_private/SLX-DOMP-FORCED-CONFESSION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-FORCED-CONFESSION-V1",
+        "similarity_score": 0.697,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.572,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 1,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 1,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
+      "scene_family": "domestic_private",
+      "subtype": "previolence_hush",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/domestic_private/SLX-DOMP-PREVIOLENCE-HUSH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.699,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.578,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 1,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 1,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DOMP-PUBLIC-MASKING-V1",
+      "scene_family": "domestic_private",
+      "subtype": "public_masking",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/domestic_private/SLX-DOMP-PUBLIC-MASKING-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
+        "similarity_score": 0.718,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.579,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 1,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 1,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DOMP-STATUS-NEGOTIATION-V1",
+      "scene_family": "domestic_private",
+      "subtype": "status_negotiation",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/domestic_private/SLX-DOMP-STATUS-NEGOTIATION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.714,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.575,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 1,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 1,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "domestic_private",
+      "subtype": "surveillance_handoff",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/domestic_private/SLX-DOMP-SURVEILLANCE-HANDOFF-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.699,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DOMP-PUBLIC-MASKING-V1",
+        "similarity_score": 0.579,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 1,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 1,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-DOMP-URGENT-INSTRUCTION-V1",
+      "scene_family": "domestic_private",
+      "subtype": "urgent_instruction",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/domestic_private/SLX-DOMP-URGENT-INSTRUCTION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-URGENT-INSTRUCTION-V1",
+        "similarity_score": 0.697,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.558,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 1,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 1,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INDH-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "aftershock_triage",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/industrial_hazardous/SLX-INDH-AFTERSHOCK-TRIAGE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
+        "similarity_score": 0.703,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INDH-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.558,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INDH-BAD-NEWS-WAIT-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "bad_news_wait",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/industrial_hazardous/SLX-INDH-BAD-NEWS-WAIT-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-CERM-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.72,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INDH-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.574,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INDH-EVIDENCE-SEARCH-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "evidence_search",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/industrial_hazardous/SLX-INDH-EVIDENCE-SEARCH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DECA-EVIDENCE-SEARCH-V1",
+        "similarity_score": 0.713,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INDH-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.564,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INDH-FALSE-REASSURANCE-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "false_reassurance",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/industrial_hazardous/SLX-INDH-FALSE-REASSURANCE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-CERM-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.707,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INDH-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.574,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INDH-FORCED-CONFESSION-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "forced_confession",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/industrial_hazardous/SLX-INDH-FORCED-CONFESSION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DECA-FORCED-CONFESSION-V1",
+        "similarity_score": 0.702,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INDH-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.573,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INDH-PREVIOLENCE-HUSH-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "previolence_hush",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/industrial_hazardous/SLX-INDH-PREVIOLENCE-HUSH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.699,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INDH-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.577,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INDH-PUBLIC-MASKING-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "public_masking",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/industrial_hazardous/SLX-INDH-PUBLIC-MASKING-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-CERM-PUBLIC-MASKING-V1",
+        "similarity_score": 0.713,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INDH-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.575,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INDH-STATUS-NEGOTIATION-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "status_negotiation",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/industrial_hazardous/SLX-INDH-STATUS-NEGOTIATION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.706,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INDH-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.591,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INDH-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "surveillance_handoff",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/industrial_hazardous/SLX-INDH-SURVEILLANCE-HANDOFF-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.697,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INDH-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.591,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "urgent_instruction",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/industrial_hazardous/SLX-INDH-URGENT-INSTRUCTION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-CERM-URGENT-INSTRUCTION-V1",
+        "similarity_score": 0.712,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INDH-FORCED-CONFESSION-V1",
+        "similarity_score": 0.565,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INST-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "aftershock_triage",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/institutional_corridor/SLX-INST-AFTERSHOCK-TRIAGE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-AFTERSHOCK-TRIAGE-V1",
+        "similarity_score": 0.692,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INST-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.568,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "bad_news_wait",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/institutional_corridor/SLX-INST-BAD-NEWS-WAIT-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.697,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INST-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.571,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INST-EVIDENCE-SEARCH-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "evidence_search",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/institutional_corridor/SLX-INST-EVIDENCE-SEARCH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-EVIDENCE-SEARCH-V1",
+        "similarity_score": 0.696,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INST-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.571,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INST-FALSE-REASSURANCE-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "false_reassurance",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/institutional_corridor/SLX-INST-FALSE-REASSURANCE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.703,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INST-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.582,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INST-FORCED-CONFESSION-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "forced_confession",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/institutional_corridor/SLX-INST-FORCED-CONFESSION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-FORCED-CONFESSION-V1",
+        "similarity_score": 0.697,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INST-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.589,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INST-PREVIOLENCE-HUSH-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "previolence_hush",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/institutional_corridor/SLX-INST-PREVIOLENCE-HUSH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.684,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INST-FORCED-CONFESSION-V1",
+        "similarity_score": 0.589,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INST-PUBLIC-MASKING-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "public_masking",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/institutional_corridor/SLX-INST-PUBLIC-MASKING-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-PUBLIC-MASKING-V1",
+        "similarity_score": 0.707,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INST-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.581,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INST-STATUS-NEGOTIATION-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "status_negotiation",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/institutional_corridor/SLX-INST-STATUS-NEGOTIATION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.699,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INST-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.597,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INST-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "surveillance_handoff",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/institutional_corridor/SLX-INST-SURVEILLANCE-HANDOFF-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.691,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INST-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.597,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "urgent_instruction",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/institutional_corridor/SLX-INST-URGENT-INSTRUCTION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-URGENT-INSTRUCTION-V1",
+        "similarity_score": 0.691,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-INST-FORCED-CONFESSION-V1",
+        "similarity_score": 0.569,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-LUXS-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "aftershock_triage",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/luxury_status_space/SLX-LUXS-AFTERSHOCK-TRIAGE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
+        "similarity_score": 0.707,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.558,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-LUXS-BAD-NEWS-WAIT-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "bad_news_wait",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/luxury_status_space/SLX-LUXS-BAD-NEWS-WAIT-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DECA-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.71,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-LUXS-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.574,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-LUXS-EVIDENCE-SEARCH-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "evidence_search",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/luxury_status_space/SLX-LUXS-EVIDENCE-SEARCH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DECA-EVIDENCE-SEARCH-V1",
+        "similarity_score": 0.707,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.565,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-LUXS-FALSE-REASSURANCE-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "false_reassurance",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/luxury_status_space/SLX-LUXS-FALSE-REASSURANCE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DECA-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.711,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.581,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-LUXS-FORCED-CONFESSION-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "forced_confession",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/luxury_status_space/SLX-LUXS-FORCED-CONFESSION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DECA-FORCED-CONFESSION-V1",
+        "similarity_score": 0.701,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.578,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-LUXS-PREVIOLENCE-HUSH-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "previolence_hush",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/luxury_status_space/SLX-LUXS-PREVIOLENCE-HUSH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.697,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.593,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-LUXS-PUBLIC-MASKING-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "public_masking",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/luxury_status_space/SLX-LUXS-PUBLIC-MASKING-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
+        "similarity_score": 0.713,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.581,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "status_negotiation",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/luxury_status_space/SLX-LUXS-STATUS-NEGOTIATION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DECA-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.724,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.611,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "surveillance_handoff",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/luxury_status_space/SLX-LUXS-SURVEILLANCE-HANDOFF-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.695,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.611,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-LUXS-URGENT-INSTRUCTION-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "urgent_instruction",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/luxury_status_space/SLX-LUXS-URGENT-INSTRUCTION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DECA-URGENT-INSTRUCTION-V1",
+        "similarity_score": 0.7,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.572,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-URBN-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "public_urban",
+      "subtype": "aftershock_triage",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/public_urban/SLX-URBN-AFTERSHOCK-TRIAGE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
+        "similarity_score": 0.702,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-URBN-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.551,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-URBN-BAD-NEWS-WAIT-V1",
+      "scene_family": "public_urban",
+      "subtype": "bad_news_wait",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/public_urban/SLX-URBN-BAD-NEWS-WAIT-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.709,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-URBN-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.569,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-URBN-EVIDENCE-SEARCH-V1",
+      "scene_family": "public_urban",
+      "subtype": "evidence_search",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/public_urban/SLX-URBN-EVIDENCE-SEARCH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-EVIDENCE-SEARCH-V1",
+        "similarity_score": 0.704,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-URBN-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.554,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-URBN-FALSE-REASSURANCE-V1",
+      "scene_family": "public_urban",
+      "subtype": "false_reassurance",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/public_urban/SLX-URBN-FALSE-REASSURANCE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-CERM-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.713,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-URBN-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.571,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-URBN-FORCED-CONFESSION-V1",
+      "scene_family": "public_urban",
+      "subtype": "forced_confession",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/public_urban/SLX-URBN-FORCED-CONFESSION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-CERM-FORCED-CONFESSION-V1",
+        "similarity_score": 0.701,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-URBN-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.569,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-URBN-PREVIOLENCE-HUSH-V1",
+      "scene_family": "public_urban",
+      "subtype": "previolence_hush",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/public_urban/SLX-URBN-PREVIOLENCE-HUSH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.698,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.572,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
+      "scene_family": "public_urban",
+      "subtype": "public_masking",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/public_urban/SLX-URBN-PUBLIC-MASKING-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-PUBLIC-MASKING-V1",
+        "similarity_score": 0.718,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.585,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-URBN-STATUS-NEGOTIATION-V1",
+      "scene_family": "public_urban",
+      "subtype": "status_negotiation",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/public_urban/SLX-URBN-STATUS-NEGOTIATION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.714,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.584,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "public_urban",
+      "subtype": "surveillance_handoff",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/public_urban/SLX-URBN-SURVEILLANCE-HANDOFF-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.701,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
+        "similarity_score": 0.585,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-URBN-URGENT-INSTRUCTION-V1",
+      "scene_family": "public_urban",
+      "subtype": "urgent_instruction",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/public_urban/SLX-URBN-URGENT-INSTRUCTION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-CERM-URGENT-INSTRUCTION-V1",
+        "similarity_score": 0.698,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-URBN-FORCED-CONFESSION-V1",
+        "similarity_score": 0.557,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-SUBE-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "aftershock_triage",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/subterranean_enclosed/SLX-SUBE-AFTERSHOCK-TRIAGE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-AFTERSHOCK-TRIAGE-V1",
+        "similarity_score": 0.689,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-SUBE-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.571,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-SUBE-BAD-NEWS-WAIT-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "bad_news_wait",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/subterranean_enclosed/SLX-SUBE-BAD-NEWS-WAIT-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-WILD-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.691,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-SUBE-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.571,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-SUBE-EVIDENCE-SEARCH-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "evidence_search",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/subterranean_enclosed/SLX-SUBE-EVIDENCE-SEARCH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-EVIDENCE-SEARCH-V1",
+        "similarity_score": 0.69,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-SUBE-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.574,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-SUBE-FALSE-REASSURANCE-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "false_reassurance",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/subterranean_enclosed/SLX-SUBE-FALSE-REASSURANCE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.689,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-SUBE-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.577,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-SUBE-FORCED-CONFESSION-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "forced_confession",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/subterranean_enclosed/SLX-SUBE-FORCED-CONFESSION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-FORCED-CONFESSION-V1",
+        "similarity_score": 0.695,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-SUBE-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.586,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-SUBE-PREVIOLENCE-HUSH-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "previolence_hush",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/subterranean_enclosed/SLX-SUBE-PREVIOLENCE-HUSH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.691,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-SUBE-FORCED-CONFESSION-V1",
+        "similarity_score": 0.586,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-SUBE-PUBLIC-MASKING-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "public_masking",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/subterranean_enclosed/SLX-SUBE-PUBLIC-MASKING-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
+        "similarity_score": 0.699,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-SUBE-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.581,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-SUBE-STATUS-NEGOTIATION-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "status_negotiation",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/subterranean_enclosed/SLX-SUBE-STATUS-NEGOTIATION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.684,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-SUBE-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.592,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-SUBE-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "surveillance_handoff",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/subterranean_enclosed/SLX-SUBE-SURVEILLANCE-HANDOFF-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.676,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-SUBE-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.592,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-SUBE-URGENT-INSTRUCTION-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "urgent_instruction",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/subterranean_enclosed/SLX-SUBE-URGENT-INSTRUCTION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+        "similarity_score": 0.681,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-SUBE-FORCED-CONFESSION-V1",
+        "similarity_score": 0.571,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-TRNS-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "transport_transit",
+      "subtype": "aftershock_triage",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-AFTERSHOCK-TRIAGE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-AFTERSHOCK-TRIAGE-V1",
+        "similarity_score": 0.683,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-TRNS-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.586,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-TRNS-BAD-NEWS-WAIT-V1",
+      "scene_family": "transport_transit",
+      "subtype": "bad_news_wait",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-BAD-NEWS-WAIT-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.688,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-TRNS-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.588,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-TRNS-EVIDENCE-SEARCH-V1",
+      "scene_family": "transport_transit",
+      "subtype": "evidence_search",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-EVIDENCE-SEARCH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-EVIDENCE-SEARCH-V1",
+        "similarity_score": 0.679,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-TRNS-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.58,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-TRNS-FALSE-REASSURANCE-V1",
+      "scene_family": "transport_transit",
+      "subtype": "false_reassurance",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-FALSE-REASSURANCE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.681,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-TRNS-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.588,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-TRNS-FORCED-CONFESSION-V1",
+      "scene_family": "transport_transit",
+      "subtype": "forced_confession",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-FORCED-CONFESSION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-FORCED-CONFESSION-V1",
+        "similarity_score": 0.68,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-TRNS-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.587,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-TRNS-PREVIOLENCE-HUSH-V1",
+      "scene_family": "transport_transit",
+      "subtype": "previolence_hush",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-PREVIOLENCE-HUSH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.669,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-TRNS-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.597,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-TRNS-PUBLIC-MASKING-V1",
+      "scene_family": "transport_transit",
+      "subtype": "public_masking",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-PUBLIC-MASKING-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
+        "similarity_score": 0.684,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-TRNS-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.594,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-TRNS-STATUS-NEGOTIATION-V1",
+      "scene_family": "transport_transit",
+      "subtype": "status_negotiation",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-STATUS-NEGOTIATION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.684,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-TRNS-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.602,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-TRNS-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "transport_transit",
+      "subtype": "surveillance_handoff",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-SURVEILLANCE-HANDOFF-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.672,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-TRNS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.602,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-TRNS-URGENT-INSTRUCTION-V1",
+      "scene_family": "transport_transit",
+      "subtype": "urgent_instruction",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-URGENT-INSTRUCTION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-URGENT-INSTRUCTION-V1",
+        "similarity_score": 0.676,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-TRNS-FORCED-CONFESSION-V1",
+        "similarity_score": 0.583,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-WILD-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "aftershock_triage",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-AFTERSHOCK-TRIAGE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-AFTERSHOCK-TRIAGE-V1",
+        "similarity_score": 0.687,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-WILD-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.559,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-WILD-BAD-NEWS-WAIT-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "bad_news_wait",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-BAD-NEWS-WAIT-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-INDH-BAD-NEWS-WAIT-V1",
+        "similarity_score": 0.696,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-WILD-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.571,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-WILD-EVIDENCE-SEARCH-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "evidence_search",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-EVIDENCE-SEARCH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-EVIDENCE-SEARCH-V1",
+        "similarity_score": 0.692,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-WILD-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.564,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-WILD-FALSE-REASSURANCE-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "false_reassurance",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-FALSE-REASSURANCE-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-FALSE-REASSURANCE-V1",
+        "similarity_score": 0.694,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-WILD-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.573,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-WILD-FORCED-CONFESSION-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "forced_confession",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-FORCED-CONFESSION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-SUBE-FORCED-CONFESSION-V1",
+        "similarity_score": 0.689,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-WILD-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.576,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-WILD-PREVIOLENCE-HUSH-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "previolence_hush",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-PREVIOLENCE-HUSH-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.69,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-WILD-FORCED-CONFESSION-V1",
+        "similarity_score": 0.576,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-WILD-PUBLIC-MASKING-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "public_masking",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-PUBLIC-MASKING-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
+        "similarity_score": 0.706,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-WILD-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.577,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-WILD-STATUS-NEGOTIATION-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "status_negotiation",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-STATUS-NEGOTIATION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.696,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-WILD-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.585,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-WILD-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "surveillance_handoff",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-SURVEILLANCE-HANDOFF-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+        "similarity_score": 0.68,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-WILD-STATUS-NEGOTIATION-V1",
+        "similarity_score": 0.585,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    },
+    {
+      "record_id": "SLX-WILD-URGENT-INSTRUCTION-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "urgent_instruction",
+      "current_live_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-URGENT-INSTRUCTION-V1.json",
+      "nearest_same_subtype_collision": {
+        "record_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+        "similarity_score": 0.683,
+        "why": "Highest overlap in normalized narrative/pressure/repair vocabulary among subtype peers."
+      },
+      "nearest_same_family_collision": {
+        "record_id": "SLX-WILD-PREVIOLENCE-HUSH-V1",
+        "similarity_score": 0.557,
+        "why": "Highest overlap in family-local sensory/action/interaction scaffold language across subtype peers."
+      },
+      "shared_sentence_scaffolds": {
+        "normalized_definition_cluster_size": 9,
+        "provenance_formula": true,
+        "repair_formula_reuse": false
+      },
+      "runtime_summary_duplication": 9,
+      "bad_link_reuse": [],
+      "verdict": "rewrite_required"
+    }
+  ]
+}

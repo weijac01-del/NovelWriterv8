@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-WILD-AFTERSHOCK-TRIAGE-V1",
+  "definition": "In isolation, terrain risk, and bodily limits, this entry captures sorting damage and scarce capacity immediately after rupture. The scene works when movement is shaped by terrain grade, shelter access, and daylight margin while solving interpersonal conflict while survival tasks remain non-negotiable.",
+  "scene_family": "wilderness_exposure",
+  "subtype": "aftershock_triage",
+  "environment_type": "open terrain, ridgelines, forests, and waterways where weather is an actor",
+  "narrative_function": "Narratively, this scene should foreground prioritize survivability while recording irreversible losses. Keep action grounded in movement is shaped by terrain grade, shelter access, and daylight margin, because solving interpersonal conflict while survival tasks remain non-negotiable.",
+  "emotional_pressure_profile": {
+    "baseline": "At baseline, shock converts into task triage before grief can settle. The family context makes that volatile: solving interpersonal conflict while survival tasks remain non-negotiable.",
+    "escalation_triggers": [
+      "Escalates when argue over triage ethics versus personal loyalty; once that slips, supply burn, route marks, and weather-front timing becomes disputed evidence.",
+      "Tension jumps if stabilize movement lanes for repeated returns, then doubles when records around supply burn, route marks, and weather-front timing no longer agree.",
+      "Escalates through operational failure: prioritize survivability while recording irreversible losses; then social rupture: sorting damage and scarce capacity immediately after rupture."
+    ],
+    "release_valves": [
+      "Relief comes from narrow task clarity: assign treatment or salvage priority in explicit rounds.",
+      "Partial release appears when someone secures one controllable lane: separate reversible damage from permanent loss."
+    ]
+  },
+  "sensory_channels": [
+    "wind shear and temperature drops signaling storm movement",
+    "footing feedback through mud, scree, or ice",
+    "wildlife alarms and water noise indicating nearby hazards; in aftershock triage, this cue tells characters when to assign treatment or salvage priority in explicit rounds."
+  ],
+  "action_affordances": [
+    "Assign treatment or salvage priority in explicit rounds while respecting that movement is shaped by terrain grade, shelter access, and daylight margin.",
+    "Separate reversible damage from permanent loss with explicit reference to supply burn, route marks, and weather-front timing.",
+    "Stabilize movement lanes for repeated returns before environmental escalation outruns social negotiation becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Argue over triage ethics versus personal loyalty through leadership tested by navigation competence and stamina.",
+    "Delegate authority to whoever has best situational data in ways legible to tiny isolated groups with long no-witness intervals.",
+    "Contain blame spirals long enough to execute decisions without losing control of gear ownership, local guide status, and fieldcraft hierarchy."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve triage order, declared priorities, and deferred casualties must match later consequences.",
+    "Track supply burn, route marks, and weather-front timing so later chapters cannot hand-wave causality.",
+    "If solving interpersonal conflict while survival tasks remain non-negotiable, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic aftershock triage beats that ignore wilderness exposure mechanics.",
+    "Avoid treating wilderness exposure as backdrop; make movement is shaped by terrain grade, shelter access, and daylight margin materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-HOSTILE-PUBLIC-REVEAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for aftershock_triage turn-shape support in wilderness_exposure."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when solving interpersonal conflict while survival tasks remain non-negotiable."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled wilderness_exposure constraints or incorrect aftershock_triage sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses isolation, terrain risk, and bodily limits causality.",
+    "repair_guidance": "Rebuild the scene around movement is shaped by terrain grade, shelter access, and daylight margin, then re-author beats so triage order, declared priorities, and deferred casualties must match later consequences is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with wilderness_exposure mechanics: movement is shaped by terrain grade, shelter access, and daylight margin + leadership tested by navigation competence and stamina."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on supply burn, route marks, and weather-front timing and explicit handling of triage order, declared priorities, and deferred casualties must match later consequences."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: prioritize survivability while recording irreversible losses."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-WILD-AFTERSHOCK-TRIAGE-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "dawn/dusk transitions and weather-driven stop points",
+  "weather_bias": "weather is primary pressure vector, not backdrop",
+  "crowding_profile": "tiny isolated groups with long no-witness intervals",
+  "class_or_institutional_signal": "gear ownership, local guide status, and fieldcraft hierarchy",
+  "threat_profile": "environmental escalation outruns social negotiation",
+  "dialogue_effect": "Dialogue is shaped by leadership tested by navigation competence and stamina and the subtype demand to argue over triage ethics versus personal loyalty.",
+  "pacing_effect": "Pacing oscillates between shock converts into task triage before grief can settle and route constraints where movement is shaped by terrain grade, shelter access, and daylight margin."
+}

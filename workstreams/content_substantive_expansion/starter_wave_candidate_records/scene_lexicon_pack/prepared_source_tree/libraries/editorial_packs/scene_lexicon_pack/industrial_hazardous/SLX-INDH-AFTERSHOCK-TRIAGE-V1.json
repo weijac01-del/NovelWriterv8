@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-INDH-AFTERSHOCK-TRIAGE-V1",
+  "definition": "In machinery, compliance, and bodily risk, this entry captures sorting damage and scarce capacity immediately after rupture. The scene works when movement follows lockout zones, line-of-fire geometry, and machine cadence while choosing speed without triggering catastrophic misexecution.",
+  "scene_family": "industrial_hazardous",
+  "subtype": "aftershock_triage",
+  "environment_type": "plants, yards, and machine floors where procedural safety governs survival",
+  "narrative_function": "Narratively, this scene should foreground prioritize survivability while recording irreversible losses. Keep action grounded in movement follows lockout zones, line-of-fire geometry, and machine cadence, because choosing speed without triggering catastrophic misexecution.",
+  "emotional_pressure_profile": {
+    "baseline": "At baseline, shock converts into task triage before grief can settle. The family context makes that volatile: choosing speed without triggering catastrophic misexecution.",
+    "escalation_triggers": [
+      "Escalates when argue over triage ethics versus personal loyalty; once that slips, equipment state, permit authority, and incident chain becomes disputed evidence.",
+      "Tension jumps if stabilize movement lanes for repeated returns, then doubles when records around equipment state, permit authority, and incident chain no longer agree.",
+      "Escalates through operational failure: prioritize survivability while recording irreversible losses; then social rupture: sorting damage and scarce capacity immediately after rupture."
+    ],
+    "release_valves": [
+      "Relief comes from narrow task clarity: assign treatment or salvage priority in explicit rounds.",
+      "Partial release appears when someone secures one controllable lane: separate reversible damage from permanent loss."
+    ]
+  },
+  "sensory_channels": [
+    "alarm chirps and rotating beacons overriding conversation",
+    "ozone, coolant, and hot metal indicating active systems",
+    "grating vibration revealing hidden load cycles; in aftershock triage, this cue tells characters when to assign treatment or salvage priority in explicit rounds."
+  ],
+  "action_affordances": [
+    "Assign treatment or salvage priority in explicit rounds while respecting that movement follows lockout zones, line-of-fire geometry, and machine cadence.",
+    "Separate reversible damage from permanent loss with explicit reference to equipment state, permit authority, and incident chain.",
+    "Stabilize movement lanes for repeated returns before machine momentum punishes hesitation and misheard commands becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Argue over triage ethics versus personal loyalty through readback protocol, role badges, and shift hierarchy disputes.",
+    "Delegate authority to whoever has best situational data in ways legible to clustered crews rotating around active assets.",
+    "Contain blame spirals long enough to execute decisions without losing control of certification tiers, contractor status, and control-room authority."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve triage order, declared priorities, and deferred casualties must match later consequences.",
+    "Track equipment state, permit authority, and incident chain so later chapters cannot hand-wave causality.",
+    "If choosing speed without triggering catastrophic misexecution, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic aftershock triage beats that ignore industrial hazardous mechanics.",
+    "Avoid treating industrial hazardous as backdrop; make movement follows lockout zones, line-of-fire geometry, and machine cadence materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-DISCLOSE-CLOCK-PRESSURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for aftershock_triage turn-shape support in industrial_hazardous."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when choosing speed without triggering catastrophic misexecution."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled industrial_hazardous constraints or incorrect aftershock_triage sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses machinery, compliance, and bodily risk causality.",
+    "repair_guidance": "Rebuild the scene around movement follows lockout zones, line-of-fire geometry, and machine cadence, then re-author beats so triage order, declared priorities, and deferred casualties must match later consequences is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with industrial_hazardous mechanics: movement follows lockout zones, line-of-fire geometry, and machine cadence + readback protocol, role badges, and shift hierarchy disputes."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on equipment state, permit authority, and incident chain and explicit handling of triage order, declared priorities, and deferred casualties must match later consequences."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: prioritize survivability while recording irreversible losses."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-INDH-AFTERSHOCK-TRIAGE-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "shift change and maintenance handoff windows",
+  "weather_bias": "heat or rain modifies traction, runoff hazards, and shutdown plans",
+  "crowding_profile": "clustered crews rotating around active assets",
+  "class_or_institutional_signal": "certification tiers, contractor status, and control-room authority",
+  "threat_profile": "machine momentum punishes hesitation and misheard commands",
+  "dialogue_effect": "Dialogue is shaped by readback protocol, role badges, and shift hierarchy disputes and the subtype demand to argue over triage ethics versus personal loyalty.",
+  "pacing_effect": "Pacing oscillates between shock converts into task triage before grief can settle and route constraints where movement follows lockout zones, line-of-fire geometry, and machine cadence."
+}

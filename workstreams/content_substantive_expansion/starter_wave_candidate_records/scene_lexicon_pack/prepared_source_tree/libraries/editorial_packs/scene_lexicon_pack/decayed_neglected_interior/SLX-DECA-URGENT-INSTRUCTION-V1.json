@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DECA-URGENT-INSTRUCTION-V1",
+  "definition": "The dramatic engine is orders needing immediate comprehension and execution. In this family, leverage comes from movement depends on testing load-bearing paths and contamination boundaries, and failure comes from extracting reliable truth when the structure itself destroys evidence.",
+  "scene_family": "decayed_neglected_interior",
+  "subtype": "urgent_instruction",
+  "environment_type": "abandoned rooms, collapsed service floors, and neglected interiors marked by residue",
+  "narrative_function": "Best used when you need ensure command clarity drives movement and consequence; structure beats around movement depends on testing load-bearing paths and contamination boundaries and the fact that extracting reliable truth when the structure itself destroys evidence.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline tension is seconds matter; misunderstanding produces irreversible loss; the environment intensifies it because extracting reliable truth when the structure itself destroys evidence.",
+    "escalation_triggers": [
+      "Escalates through operational failure: route authority to best-positioned actor; then social rupture: resolve challenge quickly when command legitimacy is disputed.",
+      "Escalation point: confirm understanding before motion. Next phase hits when the group realizes extracting reliable truth when the structure itself destroys evidence.",
+      "A spike occurs when instruction versions and execution deviations must remain traceable; a second spike follows when trust forms through risk-sharing tasks rather than declarations fractures."
+    ],
+    "release_valves": [
+      "The scene exhales when movement and authority realign around one executable objective.",
+      "Relief comes from narrow task clarity: deliver concise directives with explicit priority and fallback."
+    ]
+  },
+  "sensory_channels": [
+    "wet plaster odor and rust flakes marking long neglect",
+    "water drip echoes masking source direction",
+    "soft rot underfoot shifting route safety minute by minute; in urgent instruction, this cue tells characters when to deliver concise directives with explicit priority and fallback."
+  ],
+  "action_affordances": [
+    "Deliver concise directives with explicit priority and fallback while respecting that movement depends on testing load-bearing paths and contamination boundaries.",
+    "Confirm understanding before motion with explicit reference to contamination transfer, collapse timing, and salvage handling.",
+    "Re-task as conditions shift before structural failure and biohazard exposure escalate with occupancy time becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Enforce readback without paralysis through trust forms through risk-sharing tasks rather than declarations.",
+    "Route authority to best-positioned actor in ways legible to patchy occupancy; small groups avoid lingering in unstable sectors.",
+    "Resolve challenge quickly when command legitimacy is disputed without losing control of property abandonment, squatter norms, and scavenger pecking order."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve instruction versions and execution deviations must remain traceable.",
+    "Track contamination transfer, collapse timing, and salvage handling so later chapters cannot hand-wave causality.",
+    "If extracting reliable truth when the structure itself destroys evidence, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic urgent instruction beats that ignore decayed neglected interior mechanics.",
+    "Avoid treating decayed neglected interior as backdrop; make movement depends on testing load-bearing paths and contamination boundaries materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-REASSURE-CHECKBACK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for urgent_instruction turn-shape support in decayed_neglected_interior."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when extracting reliable truth when the structure itself destroys evidence."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled decayed_neglected_interior constraints or incorrect urgent_instruction sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses decay, contamination, and unstable memory traces causality.",
+    "repair_guidance": "Rebuild the scene around movement depends on testing load-bearing paths and contamination boundaries, then re-author beats so instruction versions and execution deviations must remain traceable is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with decayed_neglected_interior mechanics: movement depends on testing load-bearing paths and contamination boundaries + trust forms through risk-sharing tasks rather than declarations."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on contamination transfer, collapse timing, and salvage handling and explicit handling of instruction versions and execution deviations must remain traceable."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: ensure command clarity drives movement and consequence."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-DECA-URGENT-INSTRUCTION-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "low-light windows when hidden residue becomes visible under raking light",
+  "weather_bias": "rain multiplies seepage, mold spread, and floor collapse risk",
+  "crowding_profile": "patchy occupancy; small groups avoid lingering in unstable sectors",
+  "class_or_institutional_signal": "property abandonment, squatter norms, and scavenger pecking order",
+  "threat_profile": "structural failure and biohazard exposure escalate with occupancy time",
+  "dialogue_effect": "Dialogue is shaped by trust forms through risk-sharing tasks rather than declarations and the subtype demand to enforce readback without paralysis.",
+  "pacing_effect": "Pacing oscillates between seconds matter; misunderstanding produces irreversible loss and route constraints where movement depends on testing load-bearing paths and contamination boundaries."
+}

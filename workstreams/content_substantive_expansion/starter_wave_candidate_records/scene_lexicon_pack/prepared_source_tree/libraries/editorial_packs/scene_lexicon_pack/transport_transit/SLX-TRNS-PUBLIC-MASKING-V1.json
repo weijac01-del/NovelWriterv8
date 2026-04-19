@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-TRNS-PUBLIC-MASKING-V1",
+  "definition": "This record treats maintaining social face while conflict leaks underneath as an environmental problem, not a mood note: movement is clock-bound by departures, transfers, and carriage segmentation, yet coordinating decisive action before the route closes.",
+  "scene_family": "transport_transit",
+  "subtype": "public_masking",
+  "environment_type": "stations, platforms, terminals, and moving vehicles tied to route schedules",
+  "narrative_function": "Apply when the chapter requires run dual-channel behavior where performance and intent diverge; every turn should respect that movement is clock-bound by departures, transfers, and carriage segmentation and that coordinating decisive action before the route closes.",
+  "emotional_pressure_profile": {
+    "baseline": "The emotional floor is reputation management competes with urgent private stakes, but stress climbs fast once coordinating decisive action before the route closes.",
+    "escalation_triggers": [
+      "Escalation point: recruit allies without exposing core dispute. Next phase hits when the group realizes coordinating decisive action before the route closes.",
+      "A spike occurs when perform expected role behaviors while rerouting objectives; a second spike follows when stranger coordination under countdown and limited trust fractures.",
+      "Escalates when witness memory of visible cracks drives later trust shifts; once that slips, boarding events, missed links, and luggage custody becomes disputed evidence."
+    ],
+    "release_valves": [
+      "Partial release appears when someone secures one controllable lane: embed signals inside socially acceptable gestures.",
+      "Pressure drops only after a concrete verification step, usually tied to boarding events, missed links, and luggage custody."
+    ]
+  },
+  "sensory_channels": [
+    "PA announcements colliding with wheel and engine noise",
+    "braking sway and platform vibration shifting stance",
+    "ticket-gate beeps and door chimes creating hard cutoffs; in public masking, this cue tells characters when to perform expected role behaviors while rerouting objectives."
+  ],
+  "action_affordances": [
+    "Perform expected role behaviors while rerouting objectives while respecting that movement is clock-bound by departures, transfers, and carriage segmentation.",
+    "Embed signals inside socially acceptable gestures with explicit reference to boarding events, missed links, and luggage custody.",
+    "Choose when mask maintenance is no longer worth cost before delay cascades strand characters into unwanted exposure becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Encode conflict in polite phrasing through stranger coordination under countdown and limited trust.",
+    "Recruit allies without exposing core dispute in ways legible to surging density near arrivals and departures.",
+    "Read who detects the mask fracture without losing control of fare class, priority boarding, and accessibility priority."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve witness memory of visible cracks drives later trust shifts.",
+    "Track boarding events, missed links, and luggage custody so later chapters cannot hand-wave causality.",
+    "If coordinating decisive action before the route closes, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic public masking beats that ignore transport transit mechanics.",
+    "Avoid treating transport transit as backdrop; make movement is clock-bound by departures, transfers, and carriage segmentation materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-REFUSE-MISREAD-SIGNAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for public_masking turn-shape support in transport_transit."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when coordinating decisive action before the route closes."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled transport_transit constraints or incorrect public_masking sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses departure pressure, wayfinding, and temporary proximity causality.",
+    "repair_guidance": "Rebuild the scene around movement is clock-bound by departures, transfers, and carriage segmentation, then re-author beats so witness memory of visible cracks drives later trust shifts is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with transport_transit mechanics: movement is clock-bound by departures, transfers, and carriage segmentation + stranger coordination under countdown and limited trust."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on boarding events, missed links, and luggage custody and explicit handling of witness memory of visible cracks drives later trust shifts."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: run dual-channel behavior where performance and intent diverge."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-TRNS-PUBLIC-MASKING-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "commute peaks and overnight fatigue runs",
+  "weather_bias": "storms propagate delay chains and platform bottlenecks",
+  "crowding_profile": "surging density near arrivals and departures",
+  "class_or_institutional_signal": "fare class, priority boarding, and accessibility priority",
+  "threat_profile": "delay cascades strand characters into unwanted exposure",
+  "dialogue_effect": "Dialogue is shaped by stranger coordination under countdown and limited trust and the subtype demand to encode conflict in polite phrasing.",
+  "pacing_effect": "Pacing oscillates between reputation management competes with urgent private stakes and route constraints where movement is clock-bound by departures, transfers, and carriage segmentation."
+}

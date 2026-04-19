@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-SUBE-SURVEILLANCE-HANDOFF-V1",
+  "definition": "Use this lexicon profile when transfer under observation pressure must be staged with concrete space mechanics: movement depends on chokepoints, vertical shafts, and limited lighting; counterforce: keeping orientation and group cohesion when options collapse quickly.",
+  "scene_family": "subterranean_enclosed",
+  "subtype": "surveillance_handoff",
+  "environment_type": "tunnels, service caverns, bunkers, and below-grade networks with constrained egress",
+  "narrative_function": "Choose this record if the scene must deliver make transfer logistics inseparable from concealment strategy. Keep staging truthful to movement depends on chokepoints, vertical shafts, and limited lighting while acknowledging keeping orientation and group cohesion when options collapse quickly.",
+  "emotional_pressure_profile": {
+    "baseline": "Pressure starts with handoff must succeed while watchers infer intent from tiny anomalies, then sharpens as keeping orientation and group cohesion when options collapse quickly.",
+    "escalation_triggers": [
+      "A spike occurs when coordinate through layered communication channels; a second spike follows when short command packets, touch signals, and panic containment fractures.",
+      "Escalates when select transfer node with controllable sightlines; once that slips, route marks, battery use, and blocked exits becomes disputed evidence.",
+      "Tension jumps if transfer under observation pressure, then doubles when records around route marks, battery use, and blocked exits no longer agree."
+    ],
+    "release_valves": [
+      "Temporary relief arrives when roles are re-assigned through short command packets, touch signals, and panic containment.",
+      "The scene exhales when movement and authority realign around one executable objective."
+    ]
+  },
+  "sensory_channels": [
+    "echo delay obscuring speaker distance",
+    "stale air pockets and metallic dampness signaling dead zones",
+    "dripping pipe resonance masking footfall direction; in surveillance handoff, this cue tells characters when to select transfer node with controllable sightlines."
+  ],
+  "action_affordances": [
+    "Select transfer node with controllable sightlines while respecting that movement depends on chokepoints, vertical shafts, and limited lighting.",
+    "Split decoy and true custody routes with explicit reference to route marks, battery use, and blocked exits.",
+    "Verify receipt without explicit admission before one wrong branch can trap the group before conflict resolves becomes irreversible."
+  ],
+  "interaction_affordances": [
+    "Coordinate through layered communication channels through short command packets, touch signals, and panic containment.",
+    "Calibrate trust under incomplete visibility in ways legible to small clusters forced into single-file segments.",
+    "Choose who can plausibly deny involvement without losing control of maintenance-key authority and insider tunnel knowledge."
+  ],
+  "continuity_risks": [
+    "Continuity must preserve chain of possession and watcher footprint must remain coherent.",
+    "Track route marks, battery use, and blocked exits so later chapters cannot hand-wave causality.",
+    "If keeping orientation and group cohesion when options collapse quickly, subsequent scenes must acknowledge timing and cost."
+  ],
+  "cliche_or_taboo_signals": [
+    "Avoid generic surveillance handoff beats that ignore subterranean enclosed mechanics.",
+    "Avoid treating subterranean enclosed as backdrop; make movement depends on chokepoints, vertical shafts, and limited lighting materially visible."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-INTERRUPT-MISREAD-SIGNAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Selected for surveillance_handoff turn-shape support in subterranean_enclosed."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Selected for likely failure recovery when keeping orientation and group cohesion when options collapse quickly."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled subterranean_enclosed constraints or incorrect surveillance_handoff sequencing.",
+    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses compression, disorientation, and hidden systems causality.",
+    "repair_guidance": "Rebuild the scene around movement depends on chokepoints, vertical shafts, and limited lighting, then re-author beats so chain of possession and watcher footprint must remain coherent is observable in action and aftermath."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prime prompts with subterranean_enclosed mechanics: movement depends on chokepoints, vertical shafts, and limited lighting + short command packets, touch signals, and panic containment."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check generated chapters for continuity on route marks, battery use, and blocked exits and explicit handling of chain of possession and watcher footprint must remain coherent."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "When scenes flatten, force revision around subtype objective: make transfer logistics inseparable from concealment strategy."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_corrective_pass_pr27",
+    "rights": "owned",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+    ],
+    "notes": "Corrective staging rewrite after PR #27 review for SLX-SUBE-SURVEILLANCE-HANDOFF-V1; authored from pair-specific causality rather than template slots."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "clock drift from absence of daylight cues",
+  "weather_bias": "surface storms can flood routes and reverse airflow",
+  "crowding_profile": "small clusters forced into single-file segments",
+  "class_or_institutional_signal": "maintenance-key authority and insider tunnel knowledge",
+  "threat_profile": "one wrong branch can trap the group before conflict resolves",
+  "dialogue_effect": "Dialogue is shaped by short command packets, touch signals, and panic containment and the subtype demand to coordinate through layered communication channels.",
+  "pacing_effect": "Pacing oscillates between handoff must succeed while watchers infer intent from tiny anomalies and route constraints where movement depends on chokepoints, vertical shafts, and limited lighting."
+}
