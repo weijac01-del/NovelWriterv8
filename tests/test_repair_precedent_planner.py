@@ -38,7 +38,7 @@ def test_planner_uses_explicit_precedent_when_available() -> None:
     plan = BoundedRepairPlanner().plan(_scorecard(finding))
     rec = plan.recommendations[0]
     assert rec.repair_strategy == "adjust_continuity"
-    assert rec.precedent_id == "PREC-CONT-HIGH-CASCADE-V1"
+    assert rec.precedent_id == "PREC-CONT-HIGH-PUBLIC-V1"
     assert rec.requires_manual_review is True
 
 

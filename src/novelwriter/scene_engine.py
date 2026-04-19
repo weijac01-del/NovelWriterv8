@@ -7,13 +7,11 @@ tracking of revelations and beat coverage.
 
 from __future__ import annotations
 
-import json
 import logging
 import math
 import re
 import secrets
 from datetime import UTC, date, datetime
-from pathlib import Path as _Path
 from typing import Any
 
 from novelwriter.artifacts import (
@@ -638,9 +636,7 @@ class SceneDrafter:
                 ]
                 if signal_labels:
                     signal_str = ", ".join(signal_labels[:10])
-                    lines.append(
-                        f"Scene variety signals (apply where relevant): {signal_str}."
-                    )
+                    lines.append(f"Scene variety signals (apply where relevant): {signal_str}.")
         return "\n".join(lines)
 
     @staticmethod
@@ -1270,6 +1266,7 @@ class SetupPayoffTracker:
 
 _scene_engine_logger = logging.getLogger(__name__)
 
+
 def load_scene_lexicon() -> dict:
     """Load promoted scene lexicon signals for richer scene variety."""
     try:
@@ -1280,7 +1277,9 @@ def load_scene_lexicon() -> dict:
         _scene_engine_logger.warning("Failed to load promoted scene lexicon catalog: %s", exc)
         return {}
     if not options:
-        _scene_engine_logger.warning("Promoted scene lexicon catalog is empty — returning empty dict.")
+        _scene_engine_logger.warning(
+            "Promoted scene lexicon catalog is empty — returning empty dict."
+        )
         return {}
     return {
         "signals": [

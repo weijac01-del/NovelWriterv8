@@ -309,7 +309,7 @@ class FamilyValidationReport(BaseModel):
     failure_reasons: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def _check_total_scores(self) -> "FamilyValidationReport":
+    def _check_total_scores(self) -> FamilyValidationReport:
         if self.score.total != (
             self.score.record_count
             + self.score.record_thickness

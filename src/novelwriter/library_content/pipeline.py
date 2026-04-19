@@ -2,10 +2,11 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from .models import (
     DictionDomainRecord,
@@ -77,7 +78,13 @@ class LoadedRecord:
     record: LibraryRecord
 
 
-FamilyModel = SceneLexiconRecord | DictionDomainRecord | VoiceArchetypeRecord | PhrasePatternRecord | RepairPrecedentRecord
+FamilyModel = (
+    SceneLexiconRecord
+    | DictionDomainRecord
+    | VoiceArchetypeRecord
+    | PhrasePatternRecord
+    | RepairPrecedentRecord
+)
 
 FAMILY_MODELS: dict[str, type[FamilyModel]] = {
     "scene_lexicon_pack": SceneLexiconRecord,
@@ -106,8 +113,20 @@ def _promotion_manifest_path(repo_root: Path) -> Path:
 
 def _runtime_catalog_path(repo_root: Path, family: str) -> Path:
     if family == "repair_precedents":
-        return repo_root / "libraries" / "repair_precedents" / "promoted_runtime" / "runtime_option_catalog.json"
-    return repo_root / "libraries" / "editorial_packs" / "promoted_runtime" / "runtime_option_catalog.json"
+        return (
+            repo_root
+            / "libraries"
+            / "repair_precedents"
+            / "promoted_runtime"
+            / "runtime_option_catalog.json"
+        )
+    return (
+        repo_root
+        / "libraries"
+        / "editorial_packs"
+        / "promoted_runtime"
+        / "runtime_option_catalog.json"
+    )
 
 
 def _write_json(path: Path, payload: Any) -> None:
@@ -242,7 +261,9 @@ def _repair_variety(records: list[LoadedRecord]) -> tuple[int, dict[str, int], l
     return (5, dict(counts), []) if not failures else (0, dict(counts), failures)
 
 
-VARIETY_SCORERS: dict[str, Callable[[list[LoadedRecord]], tuple[int, dict[str, int], list[str]]]] = {
+VARIETY_SCORERS: dict[
+    str, Callable[[list[LoadedRecord]], tuple[int, dict[str, int], list[str]]]
+] = {
     "scene_lexicon_pack": _scene_variety,
     "diction_pack": _diction_variety,
     "voice_pack": _voice_variety,
@@ -265,7 +286,9 @@ def _default_record_id(records: list[LoadedRecord]) -> str:
 def _runtime_label(loaded: LoadedRecord) -> str:
     record = loaded.record
     if isinstance(record, SceneLexiconRecord):
-        return f"{record.scene_family.replace('_', ' ').title()} — {record.subtype.replace('_', ' ')}"
+        scene_family = record.scene_family.replace("_", " ").title()
+        subtype = record.subtype.replace("_", " ")
+        return f"{scene_family} — {subtype}"
     if isinstance(record, DictionDomainRecord):
         return f"{record.domain.title()} — {record.subdomain.replace('_', ' ')}"
     if isinstance(record, VoiceArchetypeRecord):
@@ -273,7 +296,9 @@ def _runtime_label(loaded: LoadedRecord) -> str:
     if isinstance(record, PhrasePatternRecord):
         return f"{record.pattern_family.replace('_', ' ').title()} — {record.scene_use_case}"
     if isinstance(record, RepairPrecedentRecord):
-        return f"{record.defect_category.replace('_', ' ').title()} — {record.severity.value.title()}"
+        defect_category = record.defect_category.replace("_", " ").title()
+        severity = record.severity.value.title()
+        return f"{defect_category} — {severity}"
     raise TypeError(f"Unsupported record type: {type(record)!r}")
 
 
@@ -295,11 +320,23 @@ def _runtime_summary(loaded: LoadedRecord) -> str:
 def _runtime_selection_cues(loaded: LoadedRecord) -> list[str]:
     record = loaded.record
     if isinstance(record, SceneLexiconRecord):
-        return [*record.sensory_channels[:2], *record.action_affordances[:1], *record.interaction_affordances[:1]]
+        return [
+            *record.sensory_channels[:2],
+            *record.action_affordances[:1],
+            *record.interaction_affordances[:1],
+        ]
     if isinstance(record, DictionDomainRecord):
-        return [*record.core_terms[:2], *record.false_note_signals[:1], record.density_guidance.value]
+        return [
+            *record.core_terms[:2],
+            *record.false_note_signals[:1],
+            record.density_guidance.value,
+        ]
     if isinstance(record, VoiceArchetypeRecord):
-        return [*record.dialogue_markers[:2], *record.interiority_markers[:1], record.directness_profile]
+        return [
+            *record.dialogue_markers[:2],
+            *record.interiority_markers[:1],
+            record.directness_profile,
+        ]
     if isinstance(record, PhrasePatternRecord):
         return [record.relational_dynamic, record.pressure_vector, *record.allowed_variations[:1]]
     if isinstance(record, RepairPrecedentRecord):
@@ -339,7 +376,11 @@ def _runtime_record_payload(loaded: LoadedRecord, repo_root: Path) -> RuntimeOpt
     )
 
 
-def _emit_family_runtime_outputs(repo_root: Path, family: str, records: list[LoadedRecord]) -> list[str]:
+def _emit_family_runtime_outputs(
+    repo_root: Path,
+    family: str,
+    records: list[LoadedRecord],
+) -> list[str]:
     promoted_root = _promoted_root(repo_root, family)
     if promoted_root.exists():
         for existing in promoted_root.glob("**/*.json"):
@@ -380,7 +421,10 @@ def _emit_family_runtime_outputs(repo_root: Path, family: str, records: list[Loa
         default_record_id=default_record_id,
         records=option_entries,
     ).model_dump()
-    _write_json(catalog_path, {"schema_version": "library.runtime-option-catalog.v1", "families": families})
+    _write_json(
+        catalog_path,
+        {"schema_version": "library.runtime-option-catalog.v1", "families": families},
+    )
     output_paths.append(str(catalog_path.relative_to(repo_root)))
     return output_paths
 
@@ -491,7 +535,10 @@ def build_repo_library_content(
     if governance_root is not None:
         _write_json(governance_root / "repo_library_content_report.json", report_payload)
     else:
-        _write_json(CONTENT_ROOT / "00_governance" / "repo_library_content_report.json", report_payload)
+        _write_json(
+            CONTENT_ROOT / "00_governance" / "repo_library_content_report.json",
+            report_payload,
+        )
     clear_library_content_caches()
     return report_payload
 
@@ -512,7 +559,9 @@ def validate_promoted_library_outputs(repo_root: Path | None = None) -> dict[str
         if family not in TARGET_FAMILIES:
             continue
         if not report.passed or not report.promoted:
-            raise LibraryContentError(f"Family {family} is not marked as passed/promoted in the manifest.")
+            raise LibraryContentError(
+                f"Family {family} is not marked as passed/promoted in the manifest."
+            )
         if not report.output_paths:
             raise LibraryContentError(f"Family {family} has no promoted output paths.")
         for output_path in report.output_paths:
@@ -536,7 +585,13 @@ def validate_promoted_library_outputs(repo_root: Path | None = None) -> dict[str
 @lru_cache(maxsize=4)
 def load_runtime_option_catalog(repo_root: Path | None = None) -> dict[str, Any]:
     repo_root = repo_root or REPO_ROOT
-    path = repo_root / "libraries" / "editorial_packs" / "promoted_runtime" / "runtime_option_catalog.json"
+    path = (
+        repo_root
+        / "libraries"
+        / "editorial_packs"
+        / "promoted_runtime"
+        / "runtime_option_catalog.json"
+    )
     if not path.exists():
         return {"families": {}}
     return _read_json(path)
@@ -545,7 +600,13 @@ def load_runtime_option_catalog(repo_root: Path | None = None) -> dict[str, Any]
 @lru_cache(maxsize=4)
 def load_repair_runtime_option_catalog(repo_root: Path | None = None) -> dict[str, Any]:
     repo_root = repo_root or REPO_ROOT
-    path = repo_root / "libraries" / "repair_precedents" / "promoted_runtime" / "runtime_option_catalog.json"
+    path = (
+        repo_root
+        / "libraries"
+        / "repair_precedents"
+        / "promoted_runtime"
+        / "runtime_option_catalog.json"
+    )
     if not path.exists():
         return {"families": {}}
     return _read_json(path)
@@ -561,7 +622,10 @@ def load_promotion_manifest(repo_root: Path | None = None) -> dict[str, Any]:
 
 
 @lru_cache(maxsize=64)
-def load_runtime_option_payload(source_path: str, repo_root: Path | None = None) -> dict[str, Any] | None:
+def load_runtime_option_payload(
+    source_path: str,
+    repo_root: Path | None = None,
+) -> dict[str, Any] | None:
     repo_root = repo_root or REPO_ROOT
     absolute = repo_root / source_path
     if not absolute.exists():

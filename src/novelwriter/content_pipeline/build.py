@@ -7,6 +7,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from novelwriter.library_content import (
+    build_repo_library_content,
+    validate_promoted_library_outputs,
+    validate_repo_library_content,
+)
+
 from .models import (
     AssetDisplay,
     AssetEnvelope,
@@ -27,11 +33,6 @@ from .paths import (
     CONTENT_ROOT,
     RAW_SOURCE_ROOT,
     REPO_ROOT,
-)
-from novelwriter.library_content import (
-    build_repo_library_content,
-    validate_promoted_library_outputs,
-    validate_repo_library_content,
 )
 
 SCHEMA_VERSION = "content.asset-envelope.v1"
@@ -1098,7 +1099,9 @@ def build_content_tree(content_root: Path | None = None) -> dict[str, Any]:
     )
 
     if root.resolve() == CONTENT_ROOT.resolve():
-        library_report = build_repo_library_content(REPO_ROOT, governance_root=roots.governance_root)
+        library_report = build_repo_library_content(
+            REPO_ROOT, governance_root=roots.governance_root
+        )
     else:
         library_report = None
 

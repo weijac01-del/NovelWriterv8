@@ -618,7 +618,7 @@ def _archive_siege_runtime_control_selection_map(
     selected_packs = (
         runtime.get("selected_packs", {}) if isinstance(runtime.get("selected_packs"), dict) else {}
     )
-    return {
+    selections = {
         "story_architecture.framework_id": (
             _archive_siege_selected_framework_id() if framework_id is None else framework_id
         ),
@@ -643,6 +643,17 @@ def _archive_siege_runtime_control_selection_map(
             selected_packs.get("narrative_graph_id") or ""
         ),
     }
+    for control_path in PROJECT_RUNTIME_CONTROL_PATHS:
+        selected_id = selections.get(control_path, "")
+        if not control_path.startswith("runtime_controls.selected_packs."):
+            continue
+        options = _archive_siege_runtime_control_options(control_path)
+        option_ids = {option["id"] for option in options}
+        if selected_id and selected_id in option_ids:
+            continue
+        if options:
+            selections[control_path] = str(options[0].get("id") or "")
+    return selections
 
 
 def _archive_siege_runtime_control_signature(
@@ -14685,8 +14696,10 @@ def create_app() -> FastAPI:
         Wave 1: Chapter Packets only.
         Returns a review artifact for the user to inspect before committing.
         """
-        from novelwriter.imports.v2.mappers.chapter_packet import map_chapter_packet  # registers semantic checker
         from novelwriter.imports.v2.ingestion import ingest_file
+        from novelwriter.imports.v2.mappers.chapter_packet import (
+            map_chapter_packet,  # registers semantic checker
+        )
         from novelwriter.imports.v2.review import build_review_artifact
         from novelwriter.imports.v2.types import PlanningDocumentKind
 

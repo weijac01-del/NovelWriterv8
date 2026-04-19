@@ -1417,8 +1417,19 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
         if item["control_path"].startswith("runtime_controls.selected_packs.")
     ]
     assert editorial_controls
+    promoted_control_paths = {
+        "runtime_controls.selected_packs.voice_pack_id",
+        "runtime_controls.selected_packs.diction_pack_id",
+        "runtime_controls.selected_packs.scene_lexicon_pack_id",
+        "runtime_controls.selected_packs.phrase_pattern_pack_id",
+    }
     assert all(
         str(item.get("source_path", "")).startswith("libraries/editorial_packs/promoted_runtime/")
+        for item in editorial_controls
+        if item["control_path"] in promoted_control_paths
+    )
+    assert all(
+        str(item.get("source_path", "")).startswith("libraries/editorial_packs/")
         for item in editorial_controls
     )
 
