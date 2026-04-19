@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Guarded loyalist \u2014 embattled second",
+  "cadence_profile": {
+    "interruption_style": "loyalty challenge prompts interruptions under pressure",
+    "pause_style": "quiet warning asides pauses when recalibrating",
+    "sentence_shape": "leader-intent reframes with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Guarded loyalist \u2014 embattled second is a reusable voice-control record for deputy leadership balancing loyalty to leader with team dissent mediation with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "leader-intent reframes",
+    "quiet warning asides",
+    "loyalty challenge prompts"
+  ],
+  "directness_profile": "Second loyalist voice: loyalty mediation under faction strain.",
+  "downstream_uses": [
+    {
+      "guidance": "Apply VP-GRD-SECOND-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Flag lines that omit VP-GRD-SECOND-V1 stress behavior or replace it with sibling-pair defaults.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Restore mediator-deputy framing and divided-loyalty interior calculus.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "pure bodyguard perimeter language",
+    "open rebellion rhetoric without loyalty conflict"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "fantasy",
+    "historical"
+  ],
+  "hedging_profile": "low",
+  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "idiolect": {
+    "directness": "mid",
+    "formality": "mid",
+    "hedging_rate": "low",
+    "metaphor_tendency": "low",
+    "verbosity": "low"
+  },
+  "interiority_markers": [
+    "betrayal-risk mapping",
+    "chain-of-command strain checks",
+    "conscience-versus-duty debate"
+  ],
+  "interruption_behavior": "loyalty challenge prompts interruptions under pressure",
+  "intimacy_behavior": "Shows intimacy through private truth-telling when public dissent is risky.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never"
+    ],
+    "preferred_terms": [
+      "order",
+      "fallback",
+      "trust",
+      "line",
+      "holdfast"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "Selected to anchor VP-GRD-SECOND-V1 to domain diction pathways specific to its role context.",
+      "record_id": "DP-BUREAUCRATIC-CASEWORK-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Selected to anchor VP-GRD-SECOND-V1 to voice repair pathways specific to its role context.",
+      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "staging_pairwise_dedup_rewrite",
+    "notes": "Staging rewrite for VP-GRD-SECOND-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-GRD-SECOND-V1",
+  "repair_implication": {
+    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
+    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
+    "repair_guidance": "Restore mediator-deputy framing and divided-loyalty interior calculus."
+  },
+  "role_context": "deputy leadership balancing loyalty to leader with team dissent mediation",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "status_behavior": "Claims status by translating leader intent into survivable team directives.",
+  "stress_shift": "Stress creates terse mediation language and loyalty tests for wavering allies.",
+  "support_strength": "high"
+}

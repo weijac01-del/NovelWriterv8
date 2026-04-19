@@ -1,0 +1,76 @@
+{
+  "bad_archetype_family_template_example": {
+    "example": "Two records differ only by archetype label and genre_overlays.",
+    "expected_failure_rules": [
+      7,
+      9,
+      10
+    ],
+    "template_fields": [
+      "role_context",
+      "status_behavior",
+      "intimacy_behavior",
+      "stress_shift",
+      "lexical_preferences.preferred_terms"
+    ]
+  },
+  "bad_pairwise_duplicate_example": {
+    "expected_failure_rules": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "record_a": {
+      "dialogue_markers": [
+        "goal-first wording",
+        "checkback questions",
+        "compressed corrective phrases"
+      ],
+      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "stress_shift": "Under stress, sentences get even shorter and checks replace explanation."
+    },
+    "record_b": {
+      "dialogue_markers": [
+        "goal-first wording",
+        "checkback questions",
+        "compressed corrective phrases"
+      ],
+      "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
+      "stress_shift": "Under stress, sentences get even shorter and checks replace explanation."
+    }
+  },
+  "bad_shared_linked_construct_rationale_example": {
+    "expected_failure_rules": [
+      6,
+      7
+    ],
+    "linked_constructs": [
+      {
+        "family": "diction_pack",
+        "rationale": "The diction record keeps the voice grounded in a matching register.",
+        "record_id": "DP-MEDICAL-TRIAGE-V1",
+        "relation": "supports_register"
+      }
+    ],
+    "record_ids": [
+      "VP-WRM-CAREGIVER-V1",
+      "VP-WRM-CREW-CHIEF-V1"
+    ]
+  },
+  "bad_shared_repair_scaffold_example": {
+    "expected_failure_rules": [
+      3,
+      7
+    ],
+    "record_ids": [
+      "VP-BRT-RESEARCH-V1",
+      "VP-BRT-SEMINAR-V1"
+    ],
+    "shared_repair_implication": {
+      "downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
+      "failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior.",
+      "repair_guidance": "Rebuild cadence, markers, and stress shift before revising content-level beats."
+    }
+  }
+}

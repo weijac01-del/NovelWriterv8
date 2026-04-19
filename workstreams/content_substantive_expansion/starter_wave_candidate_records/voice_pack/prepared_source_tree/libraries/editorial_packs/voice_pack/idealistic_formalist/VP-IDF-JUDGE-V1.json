@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Idealistic formalist \u2014 appellate judge",
+  "cadence_profile": {
+    "interruption_style": "holding-limited caveats interruptions under pressure",
+    "pause_style": "standard-of-review signals pauses when recalibrating",
+    "sentence_shape": "issue-framing clauses with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Idealistic formalist \u2014 appellate judge is a reusable voice-control record for formal adjudication where legitimacy depends on principled procedural clarity with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "issue-framing clauses",
+    "standard-of-review signals",
+    "holding-limited caveats"
+  ],
+  "directness_profile": "Judicial formalist voice: principle through procedural rigor.",
+  "downstream_uses": [
+    {
+      "guidance": "Apply VP-IDF-JUDGE-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Flag lines that omit VP-IDF-JUDGE-V1 stress behavior or replace it with sibling-pair defaults.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Rebuild rule-application scaffolding and procedural legitimacy markers.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "activist rally diction replacing legal reasoning",
+    "folk wisdom substituting for doctrine"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "legal",
+    "historical"
+  ],
+  "hedging_profile": "low",
+  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "idiolect": {
+    "directness": "mid",
+    "formality": "high",
+    "hedging_rate": "low",
+    "metaphor_tendency": "low",
+    "verbosity": "mid"
+  },
+  "interiority_markers": [
+    "precedent consistency checks",
+    "institutional legitimacy anxiety",
+    "equity-versus-rule tension"
+  ],
+  "interruption_behavior": "holding-limited caveats interruptions under pressure",
+  "intimacy_behavior": "Intimacy appears only as measured acknowledgment of human stakes.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never"
+    ],
+    "preferred_terms": [
+      "holding",
+      "record",
+      "standard",
+      "statute",
+      "narrowly"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "Selected to anchor VP-IDF-JUDGE-V1 to domain diction pathways specific to its role context.",
+      "record_id": "DP-LEGAL-TRIAL-PREP-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Selected to anchor VP-IDF-JUDGE-V1 to voice repair pathways specific to its role context.",
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "staging_pairwise_dedup_rewrite",
+    "notes": "Staging rewrite for VP-IDF-JUDGE-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-IDF-JUDGE-V1",
+  "repair_implication": {
+    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
+    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
+    "repair_guidance": "Rebuild rule-application scaffolding and procedural legitimacy markers."
+  },
+  "role_context": "formal adjudication where legitimacy depends on principled procedural clarity",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "status_behavior": "Embodies status through process legitimacy and explicit reasoning hierarchy.",
+  "stress_shift": "Stress tightens language into doctrine-first holdings with reduced narrative latitude.",
+  "support_strength": "high"
+}

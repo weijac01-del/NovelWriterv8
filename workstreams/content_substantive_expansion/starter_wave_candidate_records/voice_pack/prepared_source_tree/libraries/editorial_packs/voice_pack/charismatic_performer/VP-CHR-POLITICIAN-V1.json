@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Charismatic performer \u2014 campaign persuader",
+  "cadence_profile": {
+    "interruption_style": "opponent-contrast refrains interruptions under pressure",
+    "pause_style": "future-tense promises pauses when recalibrating",
+    "sentence_shape": "call-and-response prompts with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Charismatic performer \u2014 campaign persuader is a reusable voice-control record for crowd persuasion under coalition-building constraints with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "call-and-response prompts",
+    "future-tense promises",
+    "opponent-contrast refrains"
+  ],
+  "directness_profile": "Campaign charisma voice: collective mandate performance.",
+  "downstream_uses": [
+    {
+      "guidance": "Apply VP-CHR-POLITICIAN-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Flag lines that omit VP-CHR-POLITICIAN-V1 stress behavior or replace it with sibling-pair defaults.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Restore coalition address patterns and policy-to-value bridges.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "celebrity self-reference dominating policy",
+    "nihilistic sarcasm toward supporters"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "political",
+    "thriller"
+  ],
+  "hedging_profile": "low",
+  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "idiolect": {
+    "directness": "mid",
+    "formality": "mid",
+    "hedging_rate": "low",
+    "metaphor_tendency": "mid",
+    "verbosity": "high"
+  },
+  "interiority_markers": [
+    "poll-volatility scanning",
+    "coalition fragility math",
+    "message-discipline checks"
+  ],
+  "interruption_behavior": "opponent-contrast refrains interruptions under pressure",
+  "intimacy_behavior": "Manufactures intimacy through inclusive pronouns and ritual recognition.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never"
+    ],
+    "preferred_terms": [
+      "together",
+      "mandate",
+      "future",
+      "neighbors",
+      "deliver"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "Selected to anchor VP-CHR-POLITICIAN-V1 to domain diction pathways specific to its role context.",
+      "record_id": "DP-BUREAUCRATIC-CASEWORK-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Selected to anchor VP-CHR-POLITICIAN-V1 to voice repair pathways specific to its role context.",
+      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "mid",
+  "provenance": {
+    "method": "staging_pairwise_dedup_rewrite",
+    "notes": "Staging rewrite for VP-CHR-POLITICIAN-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-CHR-POLITICIAN-V1",
+  "repair_implication": {
+    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
+    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
+    "repair_guidance": "Restore coalition address patterns and policy-to-value bridges."
+  },
+  "role_context": "crowd persuasion under coalition-building constraints",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "status_behavior": "Projects status as borrowed mandate from the audience, not personal genius.",
+  "stress_shift": "Stress adds slogan recursion and selective personal disclosure to retain coalition.",
+  "support_strength": "high"
+}

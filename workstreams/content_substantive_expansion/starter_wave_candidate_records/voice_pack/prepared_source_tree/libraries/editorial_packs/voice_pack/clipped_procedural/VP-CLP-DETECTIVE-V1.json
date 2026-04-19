@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Clipped procedural \u2014 field detective",
+  "cadence_profile": {
+    "interruption_style": "contradiction callbacks interruptions under pressure",
+    "pause_style": "fact-only followups pauses when recalibrating",
+    "sentence_shape": "timeline pinning with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Clipped procedural \u2014 field detective is a reusable voice-control record for on-scene investigative interviews with evolving evidence constraints with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "timeline pinning",
+    "fact-only followups",
+    "contradiction callbacks"
+  ],
+  "directness_profile": "Detective clipped voice: investigative sequence dominance.",
+  "downstream_uses": [
+    {
+      "guidance": "Apply VP-CLP-DETECTIVE-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Flag lines that omit VP-CLP-DETECTIVE-V1 stress behavior or replace it with sibling-pair defaults.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Rebuild interrogation sequence and chronology control markers.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "dispatch-radio jargon replacing interview craft",
+    "long empathy speeches with no probing"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "mystery",
+    "crime"
+  ],
+  "hedging_profile": "low",
+  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "idiolect": {
+    "directness": "high",
+    "formality": "mid",
+    "hedging_rate": "low",
+    "metaphor_tendency": "low",
+    "verbosity": "low"
+  },
+  "interiority_markers": [
+    "pattern-fit testing",
+    "deception probability scoring",
+    "lead-priority shuffling"
+  ],
+  "interruption_behavior": "contradiction callbacks interruptions under pressure",
+  "intimacy_behavior": "Permits intimacy only when it yields verifiable chronology.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never"
+    ],
+    "preferred_terms": [
+      "timeline",
+      "entry",
+      "witness",
+      "confirm",
+      "motive"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "Selected to anchor VP-CLP-DETECTIVE-V1 to domain diction pathways specific to its role context.",
+      "record_id": "DP-LEGAL-TRIAL-PREP-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Selected to anchor VP-CLP-DETECTIVE-V1 to voice repair pathways specific to its role context.",
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "staging_pairwise_dedup_rewrite",
+    "notes": "Staging rewrite for VP-CLP-DETECTIVE-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-CLP-DETECTIVE-V1",
+  "repair_implication": {
+    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
+    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
+    "repair_guidance": "Rebuild interrogation sequence and chronology control markers."
+  },
+  "role_context": "on-scene investigative interviews with evolving evidence constraints",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "status_behavior": "Asserts status by owning sequence control of questions and evidence reveal.",
+  "stress_shift": "Stress narrows utterances to timestamps, verbs, and contradiction checks.",
+  "support_strength": "high"
+}

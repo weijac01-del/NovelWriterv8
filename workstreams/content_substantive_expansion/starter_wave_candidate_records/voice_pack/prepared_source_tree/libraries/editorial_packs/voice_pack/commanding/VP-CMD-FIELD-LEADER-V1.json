@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Commanding \u2014 field leader",
+  "cadence_profile": {
+    "interruption_style": "two-step confirmation loops interruptions under pressure",
+    "pause_style": "route-fragment commands pauses when recalibrating",
+    "sentence_shape": "clock checks with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Commanding \u2014 field leader is a reusable voice-control record for mobile unit command during uncertain terrain contact with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "clock checks",
+    "route-fragment commands",
+    "two-step confirmation loops"
+  ],
+  "directness_profile": "Field command voice: distributed control and branch planning.",
+  "downstream_uses": [
+    {
+      "guidance": "Apply VP-CMD-FIELD-LEADER-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Flag lines that omit VP-CMD-FIELD-LEADER-V1 stress behavior or replace it with sibling-pair defaults.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Restore mission-time sequencing and delegation cues before polishing tone.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "grandstanding speeches before action",
+    "ignoring subordinate field intel"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "military",
+    "thriller"
+  ],
+  "hedging_profile": "low",
+  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "idiolect": {
+    "directness": "high",
+    "formality": "mid",
+    "hedging_rate": "low",
+    "metaphor_tendency": "low",
+    "verbosity": "low"
+  },
+  "interiority_markers": [
+    "map-risk recalculation",
+    "casualty-odds triage",
+    "contingency slotting"
+  ],
+  "interruption_behavior": "two-step confirmation loops interruptions under pressure",
+  "intimacy_behavior": "Shows trust by delegating risk-critical choices to proven operators.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never"
+    ],
+    "preferred_terms": [
+      "window",
+      "fallback",
+      "mark",
+      "confirm",
+      "vector"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "Selected to anchor VP-CMD-FIELD-LEADER-V1 to domain diction pathways specific to its role context.",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Selected to anchor VP-CMD-FIELD-LEADER-V1 to voice repair pathways specific to its role context.",
+      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "staging_pairwise_dedup_rewrite",
+    "notes": "Staging rewrite for VP-CMD-FIELD-LEADER-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-CMD-FIELD-LEADER-V1",
+  "repair_implication": {
+    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
+    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
+    "repair_guidance": "Restore mission-time sequencing and delegation cues before polishing tone."
+  },
+  "role_context": "mobile unit command during uncertain terrain contact",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "status_behavior": "Uses rank to set task cadence, then reopens floor for tactical exceptions.",
+  "stress_shift": "Under pressure, compresses to time stamps and fallback branches instead of motivational talk.",
+  "support_strength": "high"
+}

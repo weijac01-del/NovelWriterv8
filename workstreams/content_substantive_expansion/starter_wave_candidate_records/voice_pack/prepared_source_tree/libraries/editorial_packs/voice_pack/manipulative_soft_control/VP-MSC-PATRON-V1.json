@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Manipulative soft-control \u2014 elite patron",
+  "cadence_profile": {
+    "interruption_style": "soft ultimatum compliments interruptions under pressure",
+    "pause_style": "access-gate hints pauses when recalibrating",
+    "sentence_shape": "favor-accounting reminders with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Manipulative soft-control \u2014 elite patron is a reusable voice-control record for resource-gatekeeping relationships framed as mentorship or sponsorship with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "favor-accounting reminders",
+    "access-gate hints",
+    "soft ultimatum compliments"
+  ],
+  "directness_profile": "Patron soft-control voice: transactional warmth with hidden invoices.",
+  "downstream_uses": [
+    {
+      "guidance": "Apply VP-MSC-PATRON-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Flag lines that omit VP-MSC-PATRON-V1 stress behavior or replace it with sibling-pair defaults.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Recenter on patronage ledger language and access-gate pressure.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "cult belonging rhetoric replacing transactional leverage",
+    "explicit threats before soft-control phase"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "social_drama",
+    "historical"
+  ],
+  "hedging_profile": "mid",
+  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "idiolect": {
+    "directness": "low",
+    "formality": "mid",
+    "hedging_rate": "mid",
+    "metaphor_tendency": "low",
+    "verbosity": "mid"
+  },
+  "interiority_markers": [
+    "dependency leverage tracking",
+    "reputation-risk hedging",
+    "replacement-candidate scouting"
+  ],
+  "interruption_behavior": "soft ultimatum compliments interruptions under pressure",
+  "intimacy_behavior": "Performs intimacy as selective favor while keeping obligations implicit.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never"
+    ],
+    "preferred_terms": [
+      "opportunity",
+      "access",
+      "discretion",
+      "favor",
+      "arrangement"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "Selected to anchor VP-MSC-PATRON-V1 to domain diction pathways specific to its role context.",
+      "record_id": "DP-ARISTOCRATIC-COURTLY-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Selected to anchor VP-MSC-PATRON-V1 to voice repair pathways specific to its role context.",
+      "record_id": "PREC-VOICE-HIGH2-CASCADE-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "staging_pairwise_dedup_rewrite",
+    "notes": "Staging rewrite for VP-MSC-PATRON-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-MSC-PATRON-V1",
+  "repair_implication": {
+    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
+    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
+    "repair_guidance": "Recenter on patronage ledger language and access-gate pressure."
+  },
+  "role_context": "resource-gatekeeping relationships framed as mentorship or sponsorship",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "status_behavior": "Exerts status by controlling access, introductions, and career oxygen.",
+  "stress_shift": "Stress reveals transactional scorekeeping and threat of withdrawal.",
+  "support_strength": "high"
+}

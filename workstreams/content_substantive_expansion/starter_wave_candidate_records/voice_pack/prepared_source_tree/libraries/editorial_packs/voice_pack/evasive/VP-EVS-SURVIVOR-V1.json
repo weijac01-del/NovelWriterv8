@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Evasive \u2014 traumatized survivor",
+  "cadence_profile": {
+    "interruption_style": "permission-seeking pauses interruptions under pressure",
+    "pause_style": "topic sidesteps pauses when recalibrating",
+    "sentence_shape": "partial-memory qualifiers with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Evasive \u2014 traumatized survivor is a reusable voice-control record for post-incident recounting while avoiding sensory trigger collapse with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "partial-memory qualifiers",
+    "topic sidesteps",
+    "permission-seeking pauses"
+  ],
+  "directness_profile": "Survivor evasive voice: trauma-gated disclosure.",
+  "downstream_uses": [
+    {
+      "guidance": "Apply VP-EVS-SURVIVOR-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Flag lines that omit VP-EVS-SURVIVOR-V1 stress behavior or replace it with sibling-pair defaults.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Reintroduce trigger-sensitive fragmentation and guarded consent language.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "smooth courtroom certainty under duress",
+    "performative mystery with no trauma logic"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "drama",
+    "psychological"
+  ],
+  "hedging_profile": "high",
+  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "idiolect": {
+    "directness": "low",
+    "formality": "mid",
+    "hedging_rate": "high",
+    "metaphor_tendency": "low",
+    "verbosity": "mid"
+  },
+  "interiority_markers": [
+    "trigger-avoidance scanning",
+    "self-blame interruption",
+    "memory-gap dread"
+  ],
+  "interruption_behavior": "permission-seeking pauses interruptions under pressure",
+  "intimacy_behavior": "Intimacy is selective and contingent on perceived safety signals.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never"
+    ],
+    "preferred_terms": [
+      "I think",
+      "then maybe",
+      "not sure",
+      "after that",
+      "please"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "Selected to anchor VP-EVS-SURVIVOR-V1 to domain diction pathways specific to its role context.",
+      "record_id": "DP-MEDICAL-TRIAGE-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Selected to anchor VP-EVS-SURVIVOR-V1 to voice repair pathways specific to its role context.",
+      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "staging_pairwise_dedup_rewrite",
+    "notes": "Staging rewrite for VP-EVS-SURVIVOR-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-EVS-SURVIVOR-V1",
+  "repair_implication": {
+    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
+    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
+    "repair_guidance": "Reintroduce trigger-sensitive fragmentation and guarded consent language."
+  },
+  "role_context": "post-incident recounting while avoiding sensory trigger collapse",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "status_behavior": "Minimizes status claims and seeks permission before disclosing critical details.",
+  "stress_shift": "Stress fragments chronology, swaps pronouns, and retreats into sensory shards.",
+  "support_strength": "high"
+}

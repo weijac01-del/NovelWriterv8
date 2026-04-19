@@ -1,0 +1,112 @@
+{
+  "archetype_label": "Manipulative soft-control \u2014 inner-circle shepherd",
+  "cadence_profile": {
+    "interruption_style": "obedience-framed reassurances interruptions under pressure",
+    "pause_style": "belonging tests pauses when recalibrating",
+    "sentence_shape": "love-bomb pivots with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Manipulative soft-control \u2014 inner-circle shepherd is a reusable voice-control record for insular group control through dependency grooming and belonging tests with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "love-bomb pivots",
+    "belonging tests",
+    "obedience-framed reassurances"
+  ],
+  "directness_profile": "Cult soft-control voice: intimacy weaponized for obedience.",
+  "downstream_uses": [
+    {
+      "guidance": "Apply VP-MSC-CULT-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "Flag lines that omit VP-MSC-CULT-V1 stress behavior or replace it with sibling-pair defaults.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Reinstate grooming cadence and conditional-affection control mechanics.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "patronage-contract language instead of belonging pressure",
+    "open coercion too early in grooming arc"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "gothic",
+    "psychological"
+  ],
+  "hedging_profile": "mid",
+  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "idiolect": {
+    "directness": "low",
+    "formality": "mid",
+    "hedging_rate": "mid",
+    "metaphor_tendency": "low",
+    "verbosity": "mid"
+  },
+  "interiority_markers": [
+    "defection paranoia",
+    "influence-saturation tracking",
+    "punishment calibration"
+  ],
+  "interruption_behavior": "obedience-framed reassurances interruptions under pressure",
+  "intimacy_behavior": "Uses intimacy as leverage, rewarding disclosure that increases control.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never"
+    ],
+    "preferred_terms": [
+      "belong",
+      "chosen",
+      "trust me",
+      "safe here",
+      "devotion"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "Selected to anchor VP-MSC-CULT-V1 to domain diction pathways specific to its role context.",
+      "record_id": "DP-RELIGIOUS-DEVOTIONAL-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "Selected to anchor VP-MSC-CULT-V1 to voice repair pathways specific to its role context.",
+      "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
+      "relation": "repair_route"
+    }
+  ],
+  "metaphor_tendency": "low",
+  "provenance": {
+    "method": "staging_pairwise_dedup_rewrite",
+    "notes": "Staging rewrite for VP-MSC-CULT-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "VP-MSC-CULT-V1",
+  "repair_implication": {
+    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
+    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
+    "repair_guidance": "Reinstate grooming cadence and conditional-affection control mechanics."
+  },
+  "role_context": "insular group control through dependency grooming and belonging tests",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "status_behavior": "Masks status as benevolent guidance while tightening obedience boundaries.",
+  "stress_shift": "Stress drops warmth and reveals conditional acceptance plus punishment cues.",
+  "support_strength": "high"
+}
