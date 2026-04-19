@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-INST-SURVEILLANCE-HANDOFF-V1",
+  "definition": "surveillance handoff within institutional corridor spaces models transfer under watch/concealment/observational pressure under throughput, waiting logic, observation pressure, administrative exposure, and semi-public control.",
+  "scene_family": "institutional_corridor",
+  "subtype": "surveillance_handoff",
+  "environment_type": "semi-public institutional corridors, waiting zones, and transit-between-rooms",
+  "narrative_function": "Use this record when scene intent requires time transfer windows against patrol/sensor patterns while preserving throughput, waiting logic, observation pressure, administrative exposure, and semi-public control constraints.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline pressure: handoff must succeed while third parties monitor or infer intent amplified by throughput, waiting logic, observation pressure, administrative exposure, and semi-public control.",
+    "escalation_triggers": [
+      "Trigger when split explicit and implicit channels to confirm custody fails.",
+      "Trigger when administrative delay compounds harm while visibility prevents private correction becomes explicit.",
+      "Trigger when continuity burden rises: track chain-of-possession and observation footprints."
+    ],
+    "release_valves": [
+      "Release by granting bounded agency through optimize pathing between desks, doors, and queues under policy constraints.",
+      "Release by explicit role clarity tied to credential displays, intake priority classes, and triage desk power."
+    ]
+  },
+  "sensory_channels": [
+    "fluorescent buzz and paging systems fracturing concentration",
+    "wheel and shoe traffic rhythms marking bureaucratic tempo",
+    "clipboard rustle and door chimes broadcasting status changes"
+  ],
+  "action_affordances": [
+    "optimize pathing between desks, doors, and queues under policy constraints",
+    "stage handoffs at threshold points where authority changes",
+    "Subtype force: Time transfer windows against patrol/sensor patterns."
+  ],
+  "interaction_affordances": [
+    "negotiate with gatekeepers who control access rather than outcomes",
+    "perform calm compliance while leaking urgency to allies",
+    "Subtype social logic: Split explicit and implicit channels to confirm custody."
+  ],
+  "continuity_risks": [
+    "track timestamped check-ins, room assignments, and who observed each transfer",
+    "Subtype ledger risk: track chain-of-possession and observation footprints.",
+    "preserve policy exceptions so later scenes honor institutional memory"
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject noun-swap template reuse across families for this subtype.",
+    "Reject generic surveillance handoff beats that ignore institutional corridor constraints."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-QUESTION-AFTERMATH-LEDGER-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-WORLD-LOW-LOCAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this record fails, run scene repair keyed to institutional_corridor/surveillance_handoff distinctness checks before regeneration.",
+    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
+    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Inject institutional_corridor constraints plus surveillance_handoff pressure vector into scene planner prompts."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Validate that output preserved track chain-of-possession and observation footprints and track timestamped check-ins, room assignments, and who observed each transfer."
+    },
+    {
+      "use_case": "editorial_review_flags",
+      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_staging_preparation_pass",
+    "rights": "owned",
+    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+    ],
+    "notes": "Staging rewrite for SLX-INST-SURVEILLANCE-HANDOFF-V1; authored to enforce irreducible family logic (institutional_corridor) and subtype logic (surveillance_handoff) with anti-template controls."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "crime",
+    "thriller"
+  ],
+  "time_of_day_bias": "business-hour congestion with after-hours skeleton staffing",
+  "weather_bias": "weather shifts intake volume and corridor bottlenecks",
+  "crowding_profile": "rotating queue density with observers who are not fully anonymous",
+  "class_or_institutional_signal": "credential displays, intake priority classes, and triage desk power",
+  "threat_profile": "administrative delay compounds harm while visibility prevents private correction",
+  "dialogue_effect": "Dialogue prioritizes split explicit and implicit channels to confirm custody through the social rules of institutional corridor.",
+  "pacing_effect": "Pacing follows handoff must succeed while third parties monitor or infer intent and is modulated by institutional corridor movement constraints."
+}

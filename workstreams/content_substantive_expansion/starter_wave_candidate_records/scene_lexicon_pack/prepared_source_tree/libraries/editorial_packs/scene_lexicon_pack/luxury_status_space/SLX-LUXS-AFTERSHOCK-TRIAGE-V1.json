@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-LUXS-AFTERSHOCK-TRIAGE-V1",
+  "definition": "aftershock triage within luxury status space spaces models sorting damage, priorities, survivability, and immediate post-event organization under rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance.",
+  "scene_family": "luxury_status_space",
+  "subtype": "aftershock_triage",
+  "environment_type": "high-polish status venues where service choreography and rank display govern behavior",
+  "narrative_function": "Use this record when scene intent requires rank casualties, assets, and decisions by survivability impact while preserving rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance constraints.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline pressure: shock-to-organization pivot where compassion competes with urgency amplified by rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance.",
+    "escalation_triggers": [
+      "Trigger when force quick role assignment and conflict over who is saved first fails.",
+      "Trigger when social expulsion can trigger financial and legal fallout without overt violence becomes explicit.",
+      "Trigger when continuity burden rises: log irreversible losses and who made triage calls."
+    ],
+    "release_valves": [
+      "Release by granting bounded agency through use concierge pathways and reservation systems as leverage points.",
+      "Release by explicit role clarity tied to membership tiers, dress code enforcement, and discretionary access control."
+    ]
+  },
+  "sensory_channels": [
+    "muted acoustics that magnify whispers and social snubs",
+    "curated scent and lighting controlling perceived legitimacy",
+    "glass, marble, and textiles that expose every uncontrolled movement"
+  ],
+  "action_affordances": [
+    "use concierge pathways and reservation systems as leverage points",
+    "convert etiquette rituals into timing delays or accelerants",
+    "Subtype force: Rank casualties, assets, and decisions by survivability impact."
+  ],
+  "interaction_affordances": [
+    "signal dominance through who gets introduced, seated, or deferred to",
+    "deliver threats as polished suggestions that preserve plausible deniability",
+    "Subtype social logic: Force quick role assignment and conflict over who is saved first."
+  ],
+  "continuity_risks": [
+    "track invitations, seating order, and service staff witness chains",
+    "Subtype ledger risk: log irreversible losses and who made triage calls.",
+    "preserve micro-humiliations that drive later retaliation"
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject noun-swap template reuse across families for this subtype.",
+    "Reject generic aftershock triage beats that ignore luxury status space constraints."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-QUESTION-CLOCK-PRESSURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this record fails, run scene repair keyed to luxury_status_space/aftershock_triage distinctness checks before regeneration.",
+    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
+    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Inject luxury_status_space constraints plus aftershock_triage pressure vector into scene planner prompts."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Validate that output preserved log irreversible losses and who made triage calls and track invitations, seating order, and service staff witness chains."
+    },
+    {
+      "use_case": "editorial_review_flags",
+      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_preparation_pass",
+    "rights": "owned",
+    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+    ],
+    "notes": "Staging rewrite for SLX-LUXS-AFTERSHOCK-TRIAGE-V1; authored to enforce irreducible family logic (luxury_status_space) and subtype logic (aftershock_triage) with anti-template controls."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "crime",
+    "thriller"
+  ],
+  "time_of_day_bias": "evening peak for ceremonies and deal-making",
+  "weather_bias": "weather alters arrivals, wardrobe vulnerability, and entry gating",
+  "crowding_profile": "curated density with high witness value per observer",
+  "class_or_institutional_signal": "membership tiers, dress code enforcement, and discretionary access control",
+  "threat_profile": "social expulsion can trigger financial and legal fallout without overt violence",
+  "dialogue_effect": "Dialogue prioritizes force quick role assignment and conflict over who is saved first through the social rules of luxury status space.",
+  "pacing_effect": "Pacing follows shock-to-organization pivot where compassion competes with urgency and is modulated by luxury status space movement constraints."
+}

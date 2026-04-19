@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+  "definition": "surveillance handoff within ceremonial formal spaces models transfer under watch/concealment/observational pressure under decorum, ritualized status, symbolic staging, spectacle pressure, and protocol enforcement.",
+  "scene_family": "ceremonial_formal",
+  "subtype": "surveillance_handoff",
+  "environment_type": "ritualized civic or sacred venues with codified protocol",
+  "narrative_function": "Use this record when scene intent requires time transfer windows against patrol/sensor patterns while preserving decorum, ritualized status, symbolic staging, spectacle pressure, and protocol enforcement constraints.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline pressure: handoff must succeed while third parties monitor or infer intent amplified by decorum, ritualized status, symbolic staging, spectacle pressure, and protocol enforcement.",
+    "escalation_triggers": [
+      "Trigger when split explicit and implicit channels to confirm custody fails.",
+      "Trigger when symbolic misstep can trigger social or legal collapse before physical danger appears becomes explicit.",
+      "Trigger when continuity burden rises: track chain-of-possession and observation footprints."
+    ],
+    "release_valves": [
+      "Release by granting bounded agency through re-sequence processional order to prioritize survivability without collapsing legitimacy.",
+      "Release by explicit role clarity tied to precedence ladders, vestment markers, and sanctioned speaking rights."
+    ]
+  },
+  "sensory_channels": [
+    "ceremonial fabrics rustling under movement bans",
+    "amplified footfall on polished stone during formal procession",
+    "incense, wax, and metal polish marking sacred maintenance"
+  ],
+  "action_affordances": [
+    "re-sequence processional order to prioritize survivability without collapsing legitimacy",
+    "use ceremonial objects as lawful tokens that authorize movement or speech",
+    "Subtype force: Time transfer windows against patrol/sensor patterns."
+  ],
+  "interaction_affordances": [
+    "invoke rank formulae to force admission while preserving face",
+    "stage deference gestures that conceal coercive bargaining",
+    "Subtype social logic: Split explicit and implicit channels to confirm custody."
+  ],
+  "continuity_risks": [
+    "track which vows, witness positions, and symbolic objects were present at each decision",
+    "Subtype ledger risk: track chain-of-possession and observation footprints.",
+    "preserve exact order of protocol breaches because sanctions escalate by sequence"
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject noun-swap template reuse across families for this subtype.",
+    "Reject generic surveillance handoff beats that ignore ceremonial formal constraints."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-DISCLOSE-AFTERMATH-LEDGER-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this record fails, run scene repair keyed to ceremonial_formal/surveillance_handoff distinctness checks before regeneration.",
+    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
+    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Inject ceremonial_formal constraints plus surveillance_handoff pressure vector into scene planner prompts."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Validate that output preserved track chain-of-possession and observation footprints and track which vows, witness positions, and symbolic objects were present at each decision."
+    },
+    {
+      "use_case": "editorial_review_flags",
+      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_preparation_pass",
+    "rights": "owned",
+    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+    ],
+    "notes": "Staging rewrite for SLX-CERM-SURVEILLANCE-HANDOFF-V1; authored to enforce irreducible family logic (ceremonial_formal) and subtype logic (surveillance_handoff) with anti-template controls."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "crime",
+    "thriller"
+  ],
+  "time_of_day_bias": "late afternoon toward formal convening hours",
+  "weather_bias": "weather muted by interior ritual architecture",
+  "crowding_profile": "dense ritual audience with focal sight-lines",
+  "class_or_institutional_signal": "precedence ladders, vestment markers, and sanctioned speaking rights",
+  "threat_profile": "symbolic misstep can trigger social or legal collapse before physical danger appears",
+  "dialogue_effect": "Dialogue prioritizes split explicit and implicit channels to confirm custody through the social rules of ceremonial formal.",
+  "pacing_effect": "Pacing follows handoff must succeed while third parties monitor or infer intent and is modulated by ceremonial formal movement constraints."
+}

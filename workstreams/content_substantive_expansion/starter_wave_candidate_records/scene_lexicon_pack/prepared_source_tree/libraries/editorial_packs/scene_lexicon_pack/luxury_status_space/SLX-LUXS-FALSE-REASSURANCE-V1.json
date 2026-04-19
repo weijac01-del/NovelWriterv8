@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-LUXS-FALSE-REASSURANCE-V1",
+  "definition": "false reassurance within luxury status space spaces models comfort language masking real danger under rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance.",
+  "scene_family": "luxury_status_space",
+  "subtype": "false_reassurance",
+  "environment_type": "high-polish status venues where service choreography and rank display govern behavior",
+  "narrative_function": "Use this record when scene intent requires maintain routines while quietly preparing for failure while preserving rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance constraints.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline pressure: calming rhetoric suppressing signals that demand action amplified by rank display, polish, gatekeeping, quiet humiliation, and exposure through elegance.",
+    "escalation_triggers": [
+      "Trigger when test who believes the comfort script versus the risk data fails.",
+      "Trigger when social expulsion can trigger financial and legal fallout without overt violence becomes explicit.",
+      "Trigger when continuity burden rises: track moments where reassurance delayed necessary action."
+    ],
+    "release_valves": [
+      "Release by granting bounded agency through use concierge pathways and reservation systems as leverage points.",
+      "Release by explicit role clarity tied to membership tiers, dress code enforcement, and discretionary access control."
+    ]
+  },
+  "sensory_channels": [
+    "muted acoustics that magnify whispers and social snubs",
+    "curated scent and lighting controlling perceived legitimacy",
+    "glass, marble, and textiles that expose every uncontrolled movement"
+  ],
+  "action_affordances": [
+    "use concierge pathways and reservation systems as leverage points",
+    "convert etiquette rituals into timing delays or accelerants",
+    "Subtype force: Maintain routines while quietly preparing for failure."
+  ],
+  "interaction_affordances": [
+    "signal dominance through who gets introduced, seated, or deferred to",
+    "deliver threats as polished suggestions that preserve plausible deniability",
+    "Subtype social logic: Test who believes the comfort script versus the risk data."
+  ],
+  "continuity_risks": [
+    "track invitations, seating order, and service staff witness chains",
+    "Subtype ledger risk: track moments where reassurance delayed necessary action.",
+    "preserve micro-humiliations that drive later retaliation"
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject noun-swap template reuse across families for this subtype.",
+    "Reject generic false reassurance beats that ignore luxury status space constraints."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-QUESTION-PRIVATE-LOCK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-CONT-LOW-LOCAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this record fails, run scene repair keyed to luxury_status_space/false_reassurance distinctness checks before regeneration.",
+    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
+    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Inject luxury_status_space constraints plus false_reassurance pressure vector into scene planner prompts."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Validate that output preserved track moments where reassurance delayed necessary action and track invitations, seating order, and service staff witness chains."
+    },
+    {
+      "use_case": "editorial_review_flags",
+      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_preparation_pass",
+    "rights": "owned",
+    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+    ],
+    "notes": "Staging rewrite for SLX-LUXS-FALSE-REASSURANCE-V1; authored to enforce irreducible family logic (luxury_status_space) and subtype logic (false_reassurance) with anti-template controls."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "crime",
+    "thriller"
+  ],
+  "time_of_day_bias": "evening peak for ceremonies and deal-making",
+  "weather_bias": "weather alters arrivals, wardrobe vulnerability, and entry gating",
+  "crowding_profile": "curated density with high witness value per observer",
+  "class_or_institutional_signal": "membership tiers, dress code enforcement, and discretionary access control",
+  "threat_profile": "social expulsion can trigger financial and legal fallout without overt violence",
+  "dialogue_effect": "Dialogue prioritizes test who believes the comfort script versus the risk data through the social rules of luxury status space.",
+  "pacing_effect": "Pacing follows calming rhetoric suppressing signals that demand action and is modulated by luxury status space movement constraints."
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DOMP-URGENT-INSTRUCTION-V1",
+  "definition": "urgent instruction within domestic private spaces models orders that must be heard, understood, and executed immediately under ownership, familiarity, caregiving labor, trapped intimacy, and household logistics.",
+  "scene_family": "domestic_private",
+  "subtype": "urgent_instruction",
+  "environment_type": "homes and private dwellings carrying shared routines and private history",
+  "narrative_function": "Use this record when scene intent requires deliver concise commands, confirm comprehension, and re-task fast while preserving ownership, familiarity, caregiving labor, trapped intimacy, and household logistics constraints.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline pressure: communication clarity under severe time and consequence pressure amplified by ownership, familiarity, caregiving labor, trapped intimacy, and household logistics.",
+    "escalation_triggers": [
+      "Trigger when enforce readback and role accountability under stress fails.",
+      "Trigger when intimate knowledge enables precise psychological pressure and concealment becomes explicit.",
+      "Trigger when continuity burden rises: track instruction versions and execution deviations."
+    ],
+    "release_valves": [
+      "Release by granting bounded agency through reassign household tasks to reveal hidden power shifts.",
+      "Release by explicit role clarity tied to property control, tenancy status, and unpaid care burden."
+    ]
+  },
+  "sensory_channels": [
+    "appliance hum and domestic smell signatures tied to memory",
+    "soft-floor acoustics revealing who is awake or listening",
+    "personal objects creating emotional choke points in movement paths"
+  ],
+  "action_affordances": [
+    "reassign household tasks to reveal hidden power shifts",
+    "use room ownership boundaries to force or avoid disclosure",
+    "Subtype force: Deliver concise commands, confirm comprehension, and re-task fast."
+  ],
+  "interaction_affordances": [
+    "weaponize shared history through shorthand references",
+    "perform care while negotiating betrayal in the same exchange",
+    "Subtype social logic: Enforce readback and role accountability under stress."
+  ],
+  "continuity_risks": [
+    "track who had access to keys, schedules, and private storage",
+    "Subtype ledger risk: track instruction versions and execution deviations.",
+    "preserve household timeline details that constrain alibis and emotional reversals"
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject noun-swap template reuse across families for this subtype.",
+    "Reject generic urgent instruction beats that ignore domestic private constraints."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-HOSTILE-PRIVATE-LOCK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
+      "relation": "failure_repair",
+      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this record fails, run scene repair keyed to domestic_private/urgent_instruction distinctness checks before regeneration.",
+    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
+    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Inject domestic_private constraints plus urgent_instruction pressure vector into scene planner prompts."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Validate that output preserved track instruction versions and execution deviations and track who had access to keys, schedules, and private storage."
+    },
+    {
+      "use_case": "editorial_review_flags",
+      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_preparation_pass",
+    "rights": "owned",
+    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+    ],
+    "notes": "Staging rewrite for SLX-DOMP-URGENT-INSTRUCTION-V1; authored to enforce irreducible family logic (domestic_private) and subtype logic (urgent_instruction) with anti-template controls."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "crime",
+    "thriller"
+  ],
+  "time_of_day_bias": "early morning and late-night domestic transition windows",
+  "weather_bias": "outside weather leaks through windows, heating strain, and utility routines",
+  "crowding_profile": "small-group compression with intermittent family interruptions",
+  "class_or_institutional_signal": "property control, tenancy status, and unpaid care burden",
+  "threat_profile": "intimate knowledge enables precise psychological pressure and concealment",
+  "dialogue_effect": "Dialogue prioritizes enforce readback and role accountability under stress through the social rules of domestic private.",
+  "pacing_effect": "Pacing follows communication clarity under severe time and consequence pressure and is modulated by domestic private movement constraints."
+}

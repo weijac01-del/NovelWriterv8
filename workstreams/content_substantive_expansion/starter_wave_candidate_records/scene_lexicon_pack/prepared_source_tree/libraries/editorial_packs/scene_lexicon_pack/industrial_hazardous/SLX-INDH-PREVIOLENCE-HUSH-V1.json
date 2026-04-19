@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-INDH-PREVIOLENCE-HUSH-V1",
+  "definition": "previolence hush within industrial hazardous spaces models constrained moment before open force under machinery, procedural danger, compliance pressure, bodily risk, and misexecution costs.",
+  "scene_family": "industrial_hazardous",
+  "subtype": "previolence_hush",
+  "environment_type": "active or recently active industrial sites with machine and compliance risk",
+  "narrative_function": "Use this record when scene intent requires position bodies and tools before first overt strike while preserving machinery, procedural danger, compliance pressure, bodily risk, and misexecution costs constraints.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline pressure: compressed stillness where everyone anticipates imminent rupture amplified by machinery, procedural danger, compliance pressure, bodily risk, and misexecution costs.",
+    "escalation_triggers": [
+      "Trigger when read micro-signals to predict who initiates force fails.",
+      "Trigger when equipment momentum punishes delay and communication drift becomes explicit.",
+      "Trigger when continuity burden rises: track first-move responsibility and missed de-escalation points."
+    ],
+    "release_valves": [
+      "Release by granting bounded agency through sequence tasks by lockout/tagout realities instead of narrative convenience.",
+      "Release by explicit role clarity tied to badge access, certification tiers, and contractor-vs-staff hierarchy."
+    ]
+  },
+  "sensory_channels": [
+    "alarm tones and machine harmonics masking human voice",
+    "oil, ozone, and heated metal signaling operational state",
+    "vibration through grating floors indicating unseen active systems"
+  ],
+  "action_affordances": [
+    "sequence tasks by lockout/tagout realities instead of narrative convenience",
+    "secure kill-switch control before high-risk movement",
+    "Subtype force: Position bodies and tools before first overt strike."
+  ],
+  "interaction_affordances": [
+    "issue closed-loop commands requiring verbal readback",
+    "contest authority through certification and shift-role claims",
+    "Subtype social logic: Read micro-signals to predict who initiates force."
+  ],
+  "continuity_risks": [
+    "track equipment state transitions and who authorized overrides",
+    "Subtype ledger risk: track first-move responsibility and missed de-escalation points.",
+    "preserve injury mechanism details for legal/procedural consequences"
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject noun-swap template reuse across families for this subtype.",
+    "Reject generic previolence hush beats that ignore industrial hazardous constraints."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-INSTRUCT-HIDDEN-RESISTANCE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this record fails, run scene repair keyed to industrial_hazardous/previolence_hush distinctness checks before regeneration.",
+    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
+    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Inject industrial_hazardous constraints plus previolence_hush pressure vector into scene planner prompts."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Validate that output preserved track first-move responsibility and missed de-escalation points and track equipment state transitions and who authorized overrides."
+    },
+    {
+      "use_case": "editorial_review_flags",
+      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_staging_preparation_pass",
+    "rights": "owned",
+    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+    ],
+    "notes": "Staging rewrite for SLX-INDH-PREVIOLENCE-HUSH-V1; authored to enforce irreducible family logic (industrial_hazardous) and subtype logic (previolence_hush) with anti-template controls."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "crime",
+    "thriller"
+  ],
+  "time_of_day_bias": "shift-change overlap periods",
+  "weather_bias": "external weather affects runoff, visibility, and hazard controls",
+  "crowding_profile": "task-clustered crews moving on shift cadence",
+  "class_or_institutional_signal": "badge access, certification tiers, and contractor-vs-staff hierarchy",
+  "threat_profile": "equipment momentum punishes delay and communication drift",
+  "dialogue_effect": "Dialogue prioritizes read micro-signals to predict who initiates force through the social rules of industrial hazardous.",
+  "pacing_effect": "Pacing follows compressed stillness where everyone anticipates imminent rupture and is modulated by industrial hazardous movement constraints."
+}

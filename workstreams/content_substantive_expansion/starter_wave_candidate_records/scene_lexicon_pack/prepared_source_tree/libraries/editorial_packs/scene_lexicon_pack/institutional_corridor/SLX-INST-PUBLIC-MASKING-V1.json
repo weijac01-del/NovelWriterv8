@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-INST-PUBLIC-MASKING-V1",
+  "definition": "public masking within institutional corridor spaces models face-maintenance while conflict leaks through under throughput, waiting logic, observation pressure, administrative exposure, and semi-public control.",
+  "scene_family": "institutional_corridor",
+  "subtype": "public_masking",
+  "environment_type": "semi-public institutional corridors, waiting zones, and transit-between-rooms",
+  "narrative_function": "Use this record when scene intent requires perform normal tasks while covertly redirecting stakes while preserving throughput, waiting logic, observation pressure, administrative exposure, and semi-public control constraints.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline pressure: dual-track behavior: polished exterior over unstable interior amplified by throughput, waiting logic, observation pressure, administrative exposure, and semi-public control.",
+    "escalation_triggers": [
+      "Trigger when encode dissent in socially acceptable exchanges fails.",
+      "Trigger when administrative delay compounds harm while visibility prevents private correction becomes explicit.",
+      "Trigger when continuity burden rises: track who noticed cracks in the public persona."
+    ],
+    "release_valves": [
+      "Release by granting bounded agency through optimize pathing between desks, doors, and queues under policy constraints.",
+      "Release by explicit role clarity tied to credential displays, intake priority classes, and triage desk power."
+    ]
+  },
+  "sensory_channels": [
+    "fluorescent buzz and paging systems fracturing concentration",
+    "wheel and shoe traffic rhythms marking bureaucratic tempo",
+    "clipboard rustle and door chimes broadcasting status changes"
+  ],
+  "action_affordances": [
+    "optimize pathing between desks, doors, and queues under policy constraints",
+    "stage handoffs at threshold points where authority changes",
+    "Subtype force: Perform normal tasks while covertly redirecting stakes."
+  ],
+  "interaction_affordances": [
+    "negotiate with gatekeepers who control access rather than outcomes",
+    "perform calm compliance while leaking urgency to allies",
+    "Subtype social logic: Encode dissent in socially acceptable exchanges."
+  ],
+  "continuity_risks": [
+    "track timestamped check-ins, room assignments, and who observed each transfer",
+    "Subtype ledger risk: track who noticed cracks in the public persona.",
+    "preserve policy exceptions so later scenes honor institutional memory"
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject noun-swap template reuse across families for this subtype.",
+    "Reject generic public masking beats that ignore institutional corridor constraints."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-INTERRUPT-PUBLIC-REVEAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this record fails, run scene repair keyed to institutional_corridor/public_masking distinctness checks before regeneration.",
+    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
+    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Inject institutional_corridor constraints plus public_masking pressure vector into scene planner prompts."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Validate that output preserved track who noticed cracks in the public persona and track timestamped check-ins, room assignments, and who observed each transfer."
+    },
+    {
+      "use_case": "editorial_review_flags",
+      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_staging_preparation_pass",
+    "rights": "owned",
+    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+    ],
+    "notes": "Staging rewrite for SLX-INST-PUBLIC-MASKING-V1; authored to enforce irreducible family logic (institutional_corridor) and subtype logic (public_masking) with anti-template controls."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "crime",
+    "thriller"
+  ],
+  "time_of_day_bias": "business-hour congestion with after-hours skeleton staffing",
+  "weather_bias": "weather shifts intake volume and corridor bottlenecks",
+  "crowding_profile": "rotating queue density with observers who are not fully anonymous",
+  "class_or_institutional_signal": "credential displays, intake priority classes, and triage desk power",
+  "threat_profile": "administrative delay compounds harm while visibility prevents private correction",
+  "dialogue_effect": "Dialogue prioritizes encode dissent in socially acceptable exchanges through the social rules of institutional corridor.",
+  "pacing_effect": "Pacing follows dual-track behavior: polished exterior over unstable interior and is modulated by institutional corridor movement constraints."
+}

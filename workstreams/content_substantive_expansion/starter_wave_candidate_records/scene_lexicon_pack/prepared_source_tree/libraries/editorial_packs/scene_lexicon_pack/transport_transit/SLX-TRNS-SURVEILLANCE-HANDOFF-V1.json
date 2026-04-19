@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-TRNS-SURVEILLANCE-HANDOFF-V1",
+  "definition": "surveillance handoff within transport transit spaces models transfer under watch/concealment/observational pressure under movement timing, wayfinding, temporary proximity, departure pressure, and route dependence.",
+  "scene_family": "transport_transit",
+  "subtype": "surveillance_handoff",
+  "environment_type": "vehicles, stations, and transit thresholds shaped by schedules and route dependency",
+  "narrative_function": "Use this record when scene intent requires time transfer windows against patrol/sensor patterns while preserving movement timing, wayfinding, temporary proximity, departure pressure, and route dependence constraints.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline pressure: handoff must succeed while third parties monitor or infer intent amplified by movement timing, wayfinding, temporary proximity, departure pressure, and route dependence.",
+    "escalation_triggers": [
+      "Trigger when split explicit and implicit channels to confirm custody fails.",
+      "Trigger when route disruptions strand characters into unplanned exposure becomes explicit.",
+      "Trigger when continuity burden rises: track chain-of-possession and observation footprints."
+    ],
+    "release_valves": [
+      "Release by granting bounded agency through sequence decisions against departure clocks and transfer windows.",
+      "Release by explicit role clarity tied to fare class, priority boarding, and mobility-access accommodations."
+    ]
+  },
+  "sensory_channels": [
+    "announcement systems competing with wheel and engine noise",
+    "motion sway and braking rhythms that alter footing and speech",
+    "ticket gate beeps and door alarms creating hard temporal edges"
+  ],
+  "action_affordances": [
+    "sequence decisions against departure clocks and transfer windows",
+    "use seat maps, platform flow, and carriage segmentation for tactical positioning",
+    "Subtype force: Time transfer windows against patrol/sensor patterns."
+  ],
+  "interaction_affordances": [
+    "coordinate among strangers forced into temporary intimacy",
+    "trade information under countdown pressure where follow-up may be impossible",
+    "Subtype social logic: Split explicit and implicit channels to confirm custody."
+  ],
+  "continuity_risks": [
+    "track tickets, transfers, and missed connections with exact timing",
+    "Subtype ledger risk: track chain-of-possession and observation footprints.",
+    "preserve who boarded/exited at each node for later causality"
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject noun-swap template reuse across families for this subtype.",
+    "Reject generic surveillance handoff beats that ignore transport transit constraints."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-RELN-LOW-LOCAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this record fails, run scene repair keyed to transport_transit/surveillance_handoff distinctness checks before regeneration.",
+    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
+    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Inject transport_transit constraints plus surveillance_handoff pressure vector into scene planner prompts."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Validate that output preserved track chain-of-possession and observation footprints and track tickets, transfers, and missed connections with exact timing."
+    },
+    {
+      "use_case": "editorial_review_flags",
+      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_staging_preparation_pass",
+    "rights": "owned",
+    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+    ],
+    "notes": "Staging rewrite for SLX-TRNS-SURVEILLANCE-HANDOFF-V1; authored to enforce irreducible family logic (transport_transit) and subtype logic (surveillance_handoff) with anti-template controls."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "crime",
+    "thriller"
+  ],
+  "time_of_day_bias": "commute peaks or red-eye fatigue windows",
+  "weather_bias": "weather cascades through delay networks and reroute decisions",
+  "crowding_profile": "fluid crowding spikes at arrivals/departures",
+  "class_or_institutional_signal": "fare class, priority boarding, and mobility-access accommodations",
+  "threat_profile": "route disruptions strand characters into unplanned exposure",
+  "dialogue_effect": "Dialogue prioritizes split explicit and implicit channels to confirm custody through the social rules of transport transit.",
+  "pacing_effect": "Pacing follows handoff must succeed while third parties monitor or infer intent and is modulated by transport transit movement constraints."
+}

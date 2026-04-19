@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-WILD-SURVEILLANCE-HANDOFF-V1",
+  "definition": "surveillance handoff within wilderness exposure spaces models transfer under watch/concealment/observational pressure under weather force, terrain constraint, isolation, bodily limits, and navigation risk.",
+  "scene_family": "wilderness_exposure",
+  "subtype": "surveillance_handoff",
+  "environment_type": "open natural terrain where environment actively shapes survivability",
+  "narrative_function": "Use this record when scene intent requires time transfer windows against patrol/sensor patterns while preserving weather force, terrain constraint, isolation, bodily limits, and navigation risk constraints.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline pressure: handoff must succeed while third parties monitor or infer intent amplified by weather force, terrain constraint, isolation, bodily limits, and navigation risk.",
+    "escalation_triggers": [
+      "Trigger when split explicit and implicit channels to confirm custody fails.",
+      "Trigger when environment escalation can outpace interpersonal conflict timelines becomes explicit.",
+      "Trigger when continuity burden rises: track chain-of-possession and observation footprints."
+    ],
+    "release_valves": [
+      "Release by granting bounded agency through prioritize shelter, water, and route marking before secondary goals.",
+      "Release by explicit role clarity tied to outdoor skill hierarchy, gear ownership, and guide dependence."
+    ]
+  },
+  "sensory_channels": [
+    "wind shifts carrying temperature and storm warning cues",
+    "terrain feedback through footing, breath, and muscle fatigue",
+    "water, insect, and wildlife sound signatures indicating nearby risk"
+  ],
+  "action_affordances": [
+    "prioritize shelter, water, and route marking before secondary goals",
+    "use terrain features for concealment, signaling, or controlled retreat",
+    "Subtype force: Time transfer windows against patrol/sensor patterns."
+  ],
+  "interaction_affordances": [
+    "calibrate trust through shared labor under exposure",
+    "resolve authority through navigation competence and endurance",
+    "Subtype social logic: Split explicit and implicit channels to confirm custody."
+  ],
+  "continuity_risks": [
+    "track supplies, injury load, and changing weather fronts across scenes",
+    "Subtype ledger risk: track chain-of-possession and observation footprints.",
+    "preserve route logic and daylight constraints in all later movement"
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject noun-swap template reuse across families for this subtype.",
+    "Reject generic surveillance handoff beats that ignore wilderness exposure constraints."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-ALIGN-CLOCK-PRESSURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-WORLD-LOW-LOCAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this record fails, run scene repair keyed to wilderness_exposure/surveillance_handoff distinctness checks before regeneration.",
+    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
+    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Inject wilderness_exposure constraints plus surveillance_handoff pressure vector into scene planner prompts."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Validate that output preserved track chain-of-possession and observation footprints and track supplies, injury load, and changing weather fronts across scenes."
+    },
+    {
+      "use_case": "editorial_review_flags",
+      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_preparation_pass",
+    "rights": "owned",
+    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+    ],
+    "notes": "Staging rewrite for SLX-WILD-SURVEILLANCE-HANDOFF-V1; authored to enforce irreducible family logic (wilderness_exposure) and subtype logic (surveillance_handoff) with anti-template controls."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "crime",
+    "thriller"
+  ],
+  "time_of_day_bias": "dawn/dusk exposure transitions with limited margin",
+  "weather_bias": "weather is a primary antagonist, not backdrop",
+  "crowding_profile": "small isolated groups with long stretches of no witnesses",
+  "class_or_institutional_signal": "outdoor skill hierarchy, gear ownership, and guide dependence",
+  "threat_profile": "environment escalation can outpace interpersonal conflict timelines",
+  "dialogue_effect": "Dialogue prioritizes split explicit and implicit channels to confirm custody through the social rules of wilderness exposure.",
+  "pacing_effect": "Pacing follows handoff must succeed while third parties monitor or infer intent and is modulated by wilderness exposure movement constraints."
+}

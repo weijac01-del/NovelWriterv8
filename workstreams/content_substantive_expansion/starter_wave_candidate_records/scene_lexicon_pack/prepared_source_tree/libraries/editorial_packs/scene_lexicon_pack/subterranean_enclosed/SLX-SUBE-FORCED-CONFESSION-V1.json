@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-SUBE-FORCED-CONFESSION-V1",
+  "definition": "forced confession within subterranean enclosed spaces models truth extracted by social/procedural/spatial pressure under compression, claustrophobia, acoustics, reduced escape options, hidden systems, and disorientation.",
+  "scene_family": "subterranean_enclosed",
+  "subtype": "forced_confession",
+  "environment_type": "below-grade enclosed spaces with constrained egress and unstable orientation cues",
+  "narrative_function": "Use this record when scene intent requires control exits, witnesses, and leverage points to force disclosure while preserving compression, claustrophobia, acoustics, reduced escape options, hidden systems, and disorientation constraints.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline pressure: escalating containment until withholding costs exceed admission amplified by compression, claustrophobia, acoustics, reduced escape options, hidden systems, and disorientation.",
+    "escalation_triggers": [
+      "Trigger when balance coercion, credibility, and face-saving concessions fails.",
+      "Trigger when orientation failure quickly compounds into entrapment becomes explicit.",
+      "Trigger when continuity burden rises: track exact wording and conditions of the confession."
+    ],
+    "release_valves": [
+      "Release by granting bounded agency through map junction decisions in real time to prevent recursive loops.",
+      "Release by explicit role clarity tied to maintenance access privileges and unofficial tunnel knowledge economies."
+    ]
+  },
+  "sensory_channels": [
+    "echo lag that obscures distance and speaker location",
+    "airflow shifts signaling unseen shafts or mechanical vents",
+    "mineral dampness and stale heat pockets affecting stamina"
+  ],
+  "action_affordances": [
+    "map junction decisions in real time to prevent recursive loops",
+    "prioritize breathable zones and light discipline over speed",
+    "Subtype force: Control exits, witnesses, and leverage points to force disclosure."
+  ],
+  "interaction_affordances": [
+    "speak in clipped packets because echoes distort nuance",
+    "negotiate leadership through navigation competence",
+    "Subtype social logic: Balance coercion, credibility, and face-saving concessions."
+  ],
+  "continuity_risks": [
+    "track route marks, spent light sources, and failed branch choices",
+    "Subtype ledger risk: track exact wording and conditions of the confession.",
+    "preserve who knew hidden systems before entering"
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject noun-swap template reuse across families for this subtype.",
+    "Reject generic forced confession beats that ignore subterranean enclosed constraints."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-REFUSE-AFTERMATH-LEDGER-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-MEDIUM-HOLDING-V1",
+      "relation": "failure_repair",
+      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this record fails, run scene repair keyed to subterranean_enclosed/forced_confession distinctness checks before regeneration.",
+    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
+    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Inject subterranean_enclosed constraints plus forced_confession pressure vector into scene planner prompts."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Validate that output preserved track exact wording and conditions of the confession and track route marks, spent light sources, and failed branch choices."
+    },
+    {
+      "use_case": "editorial_review_flags",
+      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_preparation_pass",
+    "rights": "owned",
+    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+    ],
+    "notes": "Staging rewrite for SLX-SUBE-FORCED-CONFESSION-V1; authored to enforce irreducible family logic (subterranean_enclosed) and subtype logic (forced_confession) with anti-template controls."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "crime",
+    "thriller"
+  ],
+  "time_of_day_bias": "time blurs without natural light references",
+  "weather_bias": "surface storms can flood exits and alter airflow",
+  "crowding_profile": "small moving clusters with periodic forced single-file compression",
+  "class_or_institutional_signal": "maintenance access privileges and unofficial tunnel knowledge economies",
+  "threat_profile": "orientation failure quickly compounds into entrapment",
+  "dialogue_effect": "Dialogue prioritizes balance coercion, credibility, and face-saving concessions through the social rules of subterranean enclosed.",
+  "pacing_effect": "Pacing follows escalating containment until withholding costs exceed admission and is modulated by subterranean enclosed movement constraints."
+}

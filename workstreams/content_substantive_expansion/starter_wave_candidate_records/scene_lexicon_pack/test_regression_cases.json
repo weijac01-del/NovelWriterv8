@@ -1,0 +1,43 @@
+{
+  "bad_same_subtype_cross_family_duplicate": {
+    "description": "Two urgent_instruction records that only swap family nouns.",
+    "record_ids": [
+      "SLX-DOMP-URGENT-INSTRUCTION-V1",
+      "SLX-URBN-URGENT-INSTRUCTION-V1"
+    ],
+    "expected_failure_rules": [
+      3,
+      10
+    ]
+  },
+  "bad_same_family_cross_subtype_duplicate": {
+    "description": "Two public_urban records with subtype labels changed but same scaffolding.",
+    "record_ids": [
+      "SLX-URBN-BAD-NEWS-WAIT-V1",
+      "SLX-URBN-PREVIOLENCE-HUSH-V1"
+    ],
+    "expected_failure_rules": [
+      4,
+      10
+    ]
+  },
+  "bad_runtime_summary_template_case": {
+    "template": "[Subtype] in a [scene family] scene turns [bucket formula] into a pressure system ...",
+    "expected_failure_rules": [
+      1,
+      10
+    ]
+  },
+  "bad_provenance_template_case": {
+    "template": "Authored for [scene family] coverage bucket [subtype]",
+    "expected_failure_rules": [
+      2
+    ]
+  },
+  "bad_repair_scaffold_reuse_case": {
+    "description": "Identical repair_implication object reused across too many records.",
+    "expected_failure_rules": [
+      5
+    ]
+  }
+}

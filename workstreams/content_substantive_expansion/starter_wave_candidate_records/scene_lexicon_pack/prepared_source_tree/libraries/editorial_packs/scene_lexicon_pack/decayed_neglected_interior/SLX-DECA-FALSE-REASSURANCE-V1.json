@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DECA-FALSE-REASSURANCE-V1",
+  "definition": "false reassurance within decayed neglected interior spaces models comfort language masking real danger under rot, instability, residue memory, contamination, and structural unease.",
+  "scene_family": "decayed_neglected_interior",
+  "subtype": "false_reassurance",
+  "environment_type": "abandoned interiors shaped by neglect, residue, and structural decay",
+  "narrative_function": "Use this record when scene intent requires maintain routines while quietly preparing for failure while preserving rot, instability, residue memory, contamination, and structural unease constraints.",
+  "emotional_pressure_profile": {
+    "baseline": "Baseline pressure: calming rhetoric suppressing signals that demand action amplified by rot, instability, residue memory, contamination, and structural unease.",
+    "escalation_triggers": [
+      "Trigger when test who believes the comfort script versus the risk data fails.",
+      "Trigger when hidden structural failure plus biohazard exposure escalates with time in scene becomes explicit.",
+      "Trigger when continuity burden rises: track moments where reassurance delayed necessary action."
+    ],
+    "release_valves": [
+      "Release by granting bounded agency through test load-bearing routes before committing body weight.",
+      "Release by explicit role clarity tied to ownership abandonment, utility shutoff, and informal squatter hierarchies."
+    ]
+  },
+  "sensory_channels": [
+    "wet plaster and mold odor indicating long-term neglect",
+    "drip echoes and floor groans that mislead spatial judgment",
+    "dust plumes carrying residue from earlier violence or collapse"
+  ],
+  "action_affordances": [
+    "test load-bearing routes before committing body weight",
+    "improvise tools from salvage while avoiding contamination spread",
+    "Subtype force: Maintain routines while quietly preparing for failure."
+  ],
+  "interaction_affordances": [
+    "coordinate in short bursts because sound carries unpredictably through rot pockets",
+    "trade trust via practical risk-sharing rather than declarations",
+    "Subtype social logic: Test who believes the comfort script versus the risk data."
+  ],
+  "continuity_risks": [
+    "track contamination transfer across clothing and tools",
+    "Subtype ledger risk: track moments where reassurance delayed necessary action.",
+    "preserve timeline of structural failures so later scenes cannot ignore prior damage"
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject noun-swap template reuse across families for this subtype.",
+    "Reject generic false reassurance beats that ignore decayed neglected interior constraints."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-DISCLOSE-PRIVATE-LOCK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Phrase pattern anchor chosen to diversify scene interaction architecture."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-LOW-LOCAL-V1",
+      "relation": "failure_repair",
+      "rationale": "Repair precedent chosen to bind scene failure modes to concrete recovery behavior."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "If this record fails, run scene repair keyed to decayed_neglected_interior/false_reassurance distinctness checks before regeneration.",
+    "failure_if_ignored": "Scene collapses into reusable matrix template with weak environmental causality.",
+    "repair_guidance": "Rebuild sensory-action-interaction-pressure chain from family-specific constraints and subtype-specific event logic; then re-validate link diversity."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Inject decayed_neglected_interior constraints plus false_reassurance pressure vector into scene planner prompts."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Validate that output preserved track moments where reassurance delayed necessary action and track contamination transfer across clothing and tools."
+    },
+    {
+      "use_case": "editorial_review_flags",
+      "guidance": "Flag if produced scene can be converted to another family by noun substitution only."
+    }
+  ],
+  "support_strength": "medium",
+  "provenance": {
+    "source": "repo_staging_preparation_pass",
+    "rights": "owned",
+    "method": "manual_reauthoring_with_matrix_collision_controls",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md"
+    ],
+    "notes": "Staging rewrite for SLX-DECA-FALSE-REASSURANCE-V1; authored to enforce irreducible family logic (decayed_neglected_interior) and subtype logic (false_reassurance) with anti-template controls."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "crime",
+    "thriller"
+  ],
+  "time_of_day_bias": "dusk or low-light occupancy windows",
+  "weather_bias": "rain amplification through breaches and seepage",
+  "crowding_profile": "sparse, fragmented occupancy",
+  "class_or_institutional_signal": "ownership abandonment, utility shutoff, and informal squatter hierarchies",
+  "threat_profile": "hidden structural failure plus biohazard exposure escalates with time in scene",
+  "dialogue_effect": "Dialogue prioritizes test who believes the comfort script versus the risk data through the social rules of decayed neglected interior.",
+  "pacing_effect": "Pacing follows calming rhetoric suppressing signals that demand action and is modulated by decayed neglected interior movement constraints."
+}
