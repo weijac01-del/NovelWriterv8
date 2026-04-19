@@ -14493,8 +14493,8 @@ def create_app() -> FastAPI:
         Wave 1: Chapter Packets only.
         Returns a review artifact for the user to inspect before committing.
         """
+        from novelwriter.imports.v2.mappers.chapter_packet import map_chapter_packet  # registers semantic checker
         from novelwriter.imports.v2.ingestion import ingest_file
-        from novelwriter.imports.v2.mappers.chapter_packet import map_chapter_packet
         from novelwriter.imports.v2.review import build_review_artifact
         from novelwriter.imports.v2.types import PlanningDocumentKind
 

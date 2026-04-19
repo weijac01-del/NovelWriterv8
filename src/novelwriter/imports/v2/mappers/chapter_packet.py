@@ -100,11 +100,45 @@ def check_chapter_packet_semantics(fields: dict[str, Any]) -> list[ImportError]:
     """Semantic-sufficiency checker for Chapter Packets.
 
     Returns a list of import errors for issues that don't prevent parsing
-    but indicate incomplete or shallow content.
+    but indicate incomplete, shallow, or type-invalid content.
     """
     errors: list[ImportError] = []
 
-    # planned_scenes should have meaningful content
+    # Type checks — wrong types are hard errors (malformed)
+    title = fields.get("title")
+    if title is not None and not isinstance(title, str):
+        errors.append(
+            ImportError(
+                error_code="field_type_error",
+                message=f"Field 'title' must be a string, got {type(title).__name__}.",
+                field_path="title",
+                severity=ImportErrorSeverity.error,
+            )
+        )
+
+    chapter_job = fields.get("chapter_job")
+    if chapter_job is not None and not isinstance(chapter_job, str):
+        errors.append(
+            ImportError(
+                error_code="field_type_error",
+                message=f"Field 'chapter_job' must be a string, got {type(chapter_job).__name__}.",
+                field_path="chapter_job",
+                severity=ImportErrorSeverity.error,
+            )
+        )
+
+    planned_scenes = fields.get("planned_scenes")
+    if planned_scenes is not None and not isinstance(planned_scenes, list):
+        errors.append(
+            ImportError(
+                error_code="field_type_error",
+                message=f"Field 'planned_scenes' must be a list, got {type(planned_scenes).__name__}.",
+                field_path="planned_scenes",
+                severity=ImportErrorSeverity.error,
+            )
+        )
+
+    # Semantic checks (warnings only — these don't block commit)
     scenes = fields.get("planned_scenes", [])
     if isinstance(scenes, list) and len(scenes) > 0:
         for i, scene in enumerate(scenes):
@@ -120,7 +154,6 @@ def check_chapter_packet_semantics(fields: dict[str, Any]) -> list[ImportError]:
                     )
 
     # chapter_job should not be too generic
-    chapter_job = fields.get("chapter_job", "")
     if isinstance(chapter_job, str) and chapter_job.strip():
         words = chapter_job.strip().split()
         if len(words) < 5:
@@ -134,3 +167,13 @@ def check_chapter_packet_semantics(fields: dict[str, Any]) -> list[ImportError]:
             )
 
     return errors
+
+
+# Register semantic checker for the live classifier path
+def _register_checkers() -> None:
+    from novelwriter.imports.v2.classifier import register_semantic_checker
+    from novelwriter.imports.v2.types import PlanningDocumentKind
+    register_semantic_checker(PlanningDocumentKind.chapter_packet, check_chapter_packet_semantics)
+
+
+_register_checkers()

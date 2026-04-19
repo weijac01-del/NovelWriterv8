@@ -55,9 +55,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Cambridge Elements source on pragmatics of fiction, including participation structure, interaction, performance, and characterisation through indexical linguistic features."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "characterisation_relational_signals",
@@ -107,9 +105,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Cambridge Elements source on pragmatics of fiction, including participation structure, interaction, performance, and characterisation through indexical linguistic features."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "characterisation_relational_signals",
@@ -157,9 +153,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Cambridge Elements source on pragmatics of fiction, including participation structure, interaction, performance, and characterisation through indexical linguistic features."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "characterisation_relational_signals",
@@ -208,8 +202,6 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Cambridge Elements source on pragmatics of fiction, including participation structure, interaction, performance, and characterisation through indexical linguistic features."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   }
 ]
