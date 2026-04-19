@@ -11,6 +11,16 @@ import { formatProviderFieldLabel } from '../utils/displayLabels';
 import { useAppStore, type ThemePreference } from '../store/appStore';
 import type { ProviderConfig } from '../types/api';
 
+// All provider config keys that must be excluded from the user-facing technical
+// details panel. Includes standard non-display fields (provider_id, display_name,
+// enabled, active) plus internal implementation keys that must never be surfaced
+// to users (engine type, mock posture, connection type, runtime mode, etc.).
+const INTERNAL_PROVIDER_KEYS = new Set([
+  'provider_id', 'display_name', 'enabled', 'active',
+  'provider_type', 'engine_type', 'mock_mode', 'connection_type',
+  'runtime_mode', 'connection_posture', 'is_mock', 'use_mock',
+]);
+
 function providerStatus(provider: ProviderConfig): { label: string; variant: 'success' | 'warning' | 'neutral' } {
   const enabled = Boolean(provider.enabled ?? provider.active ?? true);
   if (enabled) return { label: 'Ready', variant: 'success' };
@@ -99,7 +109,7 @@ export function SettingsPage() {
         </div>
       </Card>
 
-      <div style={{ marginTop: 'var(--space-4)' }}>
+      <div className="settings-writing-tools-section">
         <Card title="Writing tools" subtitle="Choose which writing tools are ready when you start a session.">
           <div className="settings-engine-header">
             <p className="settings-engine-summary">
@@ -119,7 +129,7 @@ export function SettingsPage() {
           <div className="settings-engine-list">
             {providers.map((provider) => {
               const status = providerStatus(provider);
-              const technical = Object.entries(provider).filter(([k]) => !['provider_id', 'display_name', 'enabled', 'active'].includes(k));
+              const technical = Object.entries(provider).filter(([k]) => !INTERNAL_PROVIDER_KEYS.has(k));
               return (
                 <section key={provider.provider_id} className="settings-engine-card" aria-label={`${provider.display_name} settings`}>
                   <div className="settings-engine-card-header">

@@ -21,9 +21,10 @@ describe('SearchPage', () => {
 
     expect(screen.getByRole('heading', { name: 'Search' })).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Search scope' })).toBeInTheDocument();
-    expect(screen.getByText(/Start with a quick search/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /chapter 12 draft/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /blueprint outline/i })).toBeInTheDocument();
+    expect(screen.getByText(/Search everything in your project/i)).toBeInTheDocument();
+    expect(screen.getByText(/Find chapter drafts, Blueprint documents/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Blueprint$/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Chapter draft$/i })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /archive siege chapter packet/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /runtime quick draft run/i })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /all results/i })).toBeInTheDocument();

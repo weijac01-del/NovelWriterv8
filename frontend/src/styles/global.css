@@ -7164,3 +7164,53 @@ a:focus-visible {
     align-items: flex-start;
   }
 }
+
+/* ----- Settings page desktop 2-column layout ----- */
+.settings-page {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.settings-writing-tools-section {
+  /* margin-top handled by grid gap on desktop */
+  margin-top: 0;
+}
+
+@media (min-width: 900px) {
+  .settings-page {
+    grid-template-columns: minmax(220px, 340px) 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .settings-page .page-header {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ----- Mode card detail line ----- */
+.mode-card-detail {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  line-height: var(--leading-relaxed);
+  margin-top: 0.1rem;
+}
+
+/* ----- Improved helper text readability ----- */
+.settings-engine-intro {
+  font-size: var(--text-sm);
+}
+
+.search-empty-body {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+.search-empty-title {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
+}

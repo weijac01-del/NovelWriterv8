@@ -149,9 +149,9 @@ export function ProjectSelectionPage() {
       {/* ── Hero Section (empty state for new users) ── */}
       {!hasProjects && (
         <div className="hero-section">
-          <h1 className="hero-title">Your next novel starts here</h1>
+          <h1 className="hero-title">Start your first novel</h1>
           <p className="hero-subtitle">
-            Create a new project to get started. Use the New Project action in the rail.
+            Create a project to begin planning, drafting, and refining your novel with structured guidance. Use <strong>New Project</strong> in the left rail to get started.
           </p>
         </div>
       )}

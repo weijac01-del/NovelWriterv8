@@ -25,7 +25,7 @@ describe('app routes', () => {
     render(<App />);
 
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: /Your next novel starts here/ })).toBeInTheDocument(),
+      expect(screen.getByRole('heading', { name: /Start your first novel/ })).toBeInTheDocument(),
     );
   });
 
@@ -34,7 +34,7 @@ describe('app routes', () => {
     render(<App />);
 
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: /Your next novel starts here/ })).toBeInTheDocument(),
+      expect(screen.getByRole('heading', { name: /Start your first novel/ })).toBeInTheDocument(),
     );
 
     expect(window.location.pathname).toBe('/projects');
@@ -80,7 +80,7 @@ describe('app routes', () => {
     render(<App />);
 
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: /Your next novel starts here/ })).toBeInTheDocument(),
+      expect(screen.getByRole('heading', { name: /Start your first novel/ })).toBeInTheDocument(),
     );
 
     expect(window.location.pathname).toBe('/projects');

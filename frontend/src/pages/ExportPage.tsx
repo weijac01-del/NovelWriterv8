@@ -16,9 +16,7 @@ import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
-import {
-  formatSpecLockLabel,
-} from '../utils/displayLabels';
+
 import {
   buildExportBlockerList,
   resolveExportCheckpointId,
@@ -66,7 +64,7 @@ function blockerGroupSummary(category: ExportBlockerEntry['category'], count: nu
     case 'revision':
       return `${count} revision task${count === 1 ? '' : 's'} remain${count === 1 ? 's' : ''} open.`;
     case 'governance':
-      return `${count} Blueprint governance check${count === 1 ? ' is' : 's are'} still blocking export.`;
+      return `${count} readiness check${count === 1 ? ' is' : 's are'} still blocking export.`;
     default:
       return `${count} item${count === 1 ? '' : 's'} need${count === 1 ? 's' : ''} review before export.`;
   }
@@ -106,7 +104,6 @@ export function ExportPage() {
     handoff,
     blockers,
     hasEditorialIssues,
-    isSpecLocked,
     exportAllowed,
     primarySurface,
     resolvePath,
@@ -301,18 +298,6 @@ export function ExportPage() {
     }
     return [...grouped.entries()];
   }, [structuredBlockers]);
-  const topBlockerSummary = useMemo(() => {
-    if (blockersByCategory.length === 0) return 'No blockers are currently recorded.';
-    return blockersByCategory
-      .map(([, group]) => {
-        const leadBlocker = group[0];
-        if (!leadBlocker) return null;
-        return blockerGroupSummary(leadBlocker.category, group.length);
-      })
-      .filter((item): item is string => Boolean(item))
-      .slice(0, 3)
-      .join(' ');
-  }, [blockersByCategory]);
   const approvedCount = releaseState?.approved_count ?? 0;
   const totalCount = releaseState?.total_count ?? 0;
   const hasLayeredStatusMismatch = Boolean(releaseState?.ready) && hasTrueBlockers;
@@ -378,9 +363,6 @@ export function ExportPage() {
             <Badge label={`${structuredBlockers.length} blocker${structuredBlockers.length === 1 ? '' : 's'}`} variant="error" />
           </div>
           <div className="card-body">
-            <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
-              {topBlockerSummary}
-            </p>
             <div className="flex flex-col gap-2">
               {blockersByCategory.map(([category, group]) => {
                 const leadBlocker = group[0];
@@ -418,21 +400,18 @@ export function ExportPage() {
       {/* Readiness Summary */}
       <div className="card mb-4" data-testid="export-readiness-summary">
         <div className="card-header">
-          <h3 className="card-title">Export verdict</h3>
+          <h3 className="card-title">Export status</h3>
         </div>
         <div className="card-body">
-          <div className="flex gap-2 flex-wrap" style={{ marginBottom: '0.75rem' }}>
-            <Badge
-              label={readinessModel.status === 'ready' ? 'Ready to Export' : readinessModel.badgeLabel}
-              variant={readinessModel.badgeVariant}
-            />
-            <Badge label={`Blueprint: ${formatSpecLockLabel(isSpecLocked)}`} variant={isSpecLocked ? 'success' : 'warning'} />
-            <Badge label={`Chapters Approved: ${approvedCount}/${totalCount}`} variant={approvedCount > 0 ? 'info' : 'neutral'} />
-          </div>
+          {totalCount > 0 && (
+            <div className="flex gap-2 flex-wrap" style={{ marginBottom: '0.75rem' }}>
+              <Badge label={`${approvedCount} of ${totalCount} chapters approved`} variant={approvedCount > 0 ? 'info' : 'neutral'} />
+            </div>
+          )}
           {hasLayeredStatusMismatch ? (
-            <DetailsDisclosure title="Why this verdict may differ from internal release signals">
+            <DetailsDisclosure title="Why export may still be blocked">
               <p className="text-sm text-muted" data-testid="export-layered-status-note" style={{ margin: 0 }}>
-                Internal release tracking can report ready while writer-facing blockers are still open. The blocker list above is the source of truth for when export can run.
+                Some progress signals may show as ready before all writer-facing checks are resolved. The blocker list above is the source of truth for when export can run.
               </p>
             </DetailsDisclosure>
           ) : null}
@@ -628,13 +607,10 @@ export function ExportPage() {
         const blockedChapters = Math.max(totalCount - approvedCount, 0);
         return (
           <>
-            <p className="text-xs text-muted" style={{ marginBottom: '0.5rem' }}>
-              Technical readiness details (internal)
-            </p>
-            <DetailsDisclosure title="Release readiness summary">
+            <DetailsDisclosure title="Chapter progress details">
               <div className="card mb-4" data-testid="export-release-state">
             <div className="card-header">
-              <h3 className="card-title">Release Readiness</h3>
+              <h3 className="card-title">Chapter progress</h3>
               <Badge
                 label={releaseState.ready ? 'Ready' : `${blockerCount} blocker${blockerCount !== 1 ? 's' : ''}`}
                 variant={releaseState.ready ? 'success' : 'warning'}

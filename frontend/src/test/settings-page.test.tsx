@@ -72,4 +72,35 @@ describe('SettingsPage', () => {
     expect(mockToastSuccess).toHaveBeenCalledTimes(2);
     expect(mockToastSuccess).toHaveBeenLastCalledWith('Appearance saved: Dark theme.', { id: 'settings-theme-saved' });
   });
+
+  it('does not expose internal implementation keys in technical details even when toggled', async () => {
+    mockGetProviders.mockResolvedValue({
+      providers: [
+        {
+          provider_id: 'engine-1',
+          display_name: 'Primary Engine',
+          enabled: true,
+          provider_type: 'mock',
+          engine_type: 'langchain_mock',
+          endpoint: 'https://engine.example.com',
+          api_key: 'secret',
+          active: true,
+        },
+      ],
+    });
+
+    renderWithRoute(<SettingsPage />, '/settings', '/settings');
+
+    fireEvent.click(await screen.findByRole('button', { name: /show technical details/i }));
+
+    // Internal implementation values must not appear
+    expect(screen.queryByText('mock')).not.toBeInTheDocument();
+    expect(screen.queryByText('langchain_mock')).not.toBeInTheDocument();
+    // Technical labels for internal keys must not appear
+    expect(screen.queryByText('Engine Type')).not.toBeInTheDocument();
+
+    // Non-internal connection details should still show
+    expect(screen.getByText('Connected to https://engine.example.com')).toBeInTheDocument();
+    expect(screen.getByText('Saved')).toBeInTheDocument();
+  });
 });

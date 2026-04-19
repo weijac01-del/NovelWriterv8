@@ -1087,7 +1087,7 @@ describe('ExportPage integration', () => {
         { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
       );
 
-      const summaryDisclosure = await screen.findByRole('button', { name: 'Release readiness summary' });
+      const summaryDisclosure = await screen.findByRole('button', { name: 'Chapter progress details' });
       fireEvent.click(summaryDisclosure);
       const nextStepLink = await screen.findByRole('link', { name: 'Open Blueprint' });
       expect(nextStepLink).toHaveAttribute('href', `/blueprint?project_id=${PROJECT_ID}`);
@@ -1120,7 +1120,7 @@ describe('ExportPage integration', () => {
         { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
       );
 
-      const summaryDisclosure = await screen.findByRole('button', { name: 'Release readiness summary' });
+      const summaryDisclosure = await screen.findByRole('button', { name: 'Chapter progress details' });
       fireEvent.click(summaryDisclosure);
       const nextStepLink = await screen.findByRole('link', { name: 'Open Writing Studio' });
       expect(nextStepLink).toHaveAttribute('href', `/workstation?project_id=${PROJECT_ID}`);
@@ -1159,7 +1159,7 @@ describe('ExportPage integration', () => {
       expect(screen.getAllByText('Blocked').length).toBeGreaterThanOrEqual(1);
       expect(screen.queryByText('Ready to Export')).not.toBeInTheDocument();
       expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
-      const summaryDisclosure = await screen.findByRole('button', { name: 'Release readiness summary' });
+      const summaryDisclosure = await screen.findByRole('button', { name: 'Chapter progress details' });
       fireEvent.click(summaryDisclosure);
       const nextStepLink = await screen.findByRole('link', { name: 'Open Blueprint' });
       expect(nextStepLink).toHaveAttribute('href', `/blueprint?project_id=${PROJECT_ID}`);
@@ -1624,7 +1624,7 @@ describe('No-regression checks', () => {
     expect(screen.getByText(/No export actions are available yet/)).toBeInTheDocument();
   });
 
-  it('ExportPage renders internal readiness disclosure', async () => {
+  it('ExportPage renders chapter progress disclosure without internal labels', async () => {
     vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff());
     vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
     vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph() as never);
@@ -1641,7 +1641,10 @@ describe('No-regression checks', () => {
     );
 
     expect(await screen.findByRole('heading', { name: 'Export' })).toBeInTheDocument();
-    expect(screen.getByText('Technical readiness details (internal)')).toBeInTheDocument();
+    // Internal label must not be exposed
+    expect(screen.queryByText('Technical readiness details (internal)')).not.toBeInTheDocument();
+    // Chapter progress disclosure should be present (collapsed by default)
+    expect(screen.getByRole('button', { name: 'Chapter progress details' })).toBeInTheDocument();
   });
 
   it('uses writer-facing blocked summary language and export verdict header', async () => {
@@ -1681,9 +1684,9 @@ describe('No-regression checks', () => {
     );
 
     expect(await screen.findByRole('heading', { name: 'Export' })).toBeInTheDocument();
-    expect(screen.getByText('Export verdict')).toBeInTheDocument();
+    expect(screen.getByText('Export status')).toBeInTheDocument();
     expect(screen.getByText('What is blocking export')).toBeInTheDocument();
-    expect(screen.getAllByText(/Blueprint governance check is still blocking export/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/readiness check is still blocking export/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/chapter still needs drafting or approval/i).length).toBeGreaterThan(0);
     expect(screen.queryByText('Ready to Export')).not.toBeInTheDocument();
     expect(screen.queryByText('Release Readiness')).not.toBeInTheDocument();
@@ -1726,7 +1729,7 @@ describe('No-regression checks', () => {
 
     expect(await screen.findByRole('heading', { name: 'Export' })).toBeInTheDocument();
     const mismatchDisclosure = screen.getByRole('button', {
-      name: 'Why this verdict may differ from internal release signals',
+      name: 'Why export may still be blocked',
     });
     expect(mismatchDisclosure).toBeInTheDocument();
     expect(screen.queryByTestId('export-layered-status-note')).not.toBeInTheDocument();
@@ -1736,7 +1739,7 @@ describe('No-regression checks', () => {
     );
   });
 
-  it('keeps internal technical details secondary under disclosure labels', async () => {
+  it('shows export status card and chapter progress details without internal labels', async () => {
     vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff());
     vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
     vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph() as never);
@@ -1753,9 +1756,12 @@ describe('No-regression checks', () => {
     );
 
     expect(await screen.findByRole('heading', { name: 'Export' })).toBeInTheDocument();
-    expect(screen.getByText('Export verdict')).toBeInTheDocument();
-    expect(screen.getByText('Technical readiness details (internal)')).toBeInTheDocument();
-    expect(screen.getByText('Release readiness summary')).toBeInTheDocument();
+    // Renamed from "Export verdict" — no internal jargon
+    expect(screen.getByText('Export status')).toBeInTheDocument();
+    // Internal label removed
+    expect(screen.queryByText('Technical readiness details (internal)')).not.toBeInTheDocument();
+    // Disclosure uses user-friendly label
+    expect(screen.getByRole('button', { name: 'Chapter progress details' })).toBeInTheDocument();
   });
 
   it('ExportPage shows project context gate when no project', async () => {

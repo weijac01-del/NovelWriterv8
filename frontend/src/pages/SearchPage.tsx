@@ -14,10 +14,10 @@ const SCOPE_DESCRIPTIONS: Record<'all' | 'run' | 'artifact', string> = {
 };
 
 const QUICK_SEARCH_SUGGESTIONS = [
-  'Chapter 12 draft',
-  'Blueprint outline',
-  'Latest editorial review',
-  'Latest run status',
+  'Blueprint',
+  'Chapter draft',
+  'Editorial review',
+  'Planning',
 ];
 
 export function SearchPage() {
@@ -112,8 +112,8 @@ export function SearchPage() {
 
       {query.trim().length < 2 ? (
         <div className="search-empty-note">
-          <p className="search-empty-title">Start with a quick search</p>
-          <p className="search-empty-body">Look up chapter packets, workflow runs, and project documents from one place.</p>
+          <p className="search-empty-title">Search everything in your project</p>
+          <p className="search-empty-body">Find chapter drafts, Blueprint documents, editorial reviews, and workflow history from one place.</p>
           <div className="search-suggestion-row">
             {QUICK_SEARCH_SUGGESTIONS.map((suggestion) => (
               <button key={suggestion} type="button" className="search-suggestion-chip" onClick={() => applyQuery(suggestion)}>
@@ -142,7 +142,7 @@ export function SearchPage() {
             <h3 className="card-title">Results ({results.length})</h3>
           </div>
           {results.length === 0 ? (
-            <div className="search-empty-note">No matches yet. Try a project title, chapter name, or broader phrase.</div>
+            <div className="search-empty-note">No matches found. Try a different term — project title, chapter name, or a word from your Blueprint.</div>
           ) : (
             <div className="space-y-3">
               {Object.entries(grouped).map(([kind, items]) => (

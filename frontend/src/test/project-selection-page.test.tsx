@@ -77,10 +77,12 @@ describe('project selection page', () => {
     renderWithRoute(<ProjectSelectionPage />, '/projects', '/projects');
 
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: /Your next novel starts here/ })).toBeInTheDocument(),
+      expect(screen.getByRole('heading', { name: /Start your first novel/ })).toBeInTheDocument(),
     );
-    expect(screen.getByText(/create a new project to get started/i)).toBeInTheDocument();
-    expect(screen.getByText(/use the New Project action in the rail/i)).toBeInTheDocument();
+    expect(screen.getByText(/create a project to begin planning/i)).toBeInTheDocument();
+    // Text is split by a <strong> element; verify the paragraph contains both parts
+    const heroP = screen.getByText(/create a project to begin planning/i).closest('p');
+    expect(heroP).toHaveTextContent('left rail');
     expect(screen.queryByRole('button', { name: /new project/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /create your first project/i })).not.toBeInTheDocument();
   });
