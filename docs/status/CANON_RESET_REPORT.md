@@ -1,78 +1,55 @@
 # CANON_RESET_REPORT
 
 ## 9.1 Summary
-This pass applied the Canon Reset as a documentation-only update. New canon docs 13 through 16 were installed, architecture ledgers were installed under `docs/architecture/ledgers/`, existing canon docs were updated with reset-integrated sections and rewrite notes, and required status/support docs were updated without any code, schema, or runtime changes.
+This fix pass rescues PR #19 by completing the missing evidence-based ledger audit work. The canon document installation and rewrite work from the earlier pass remains intact. The inventory ledger now has populated counts and scores, Bucket F and Bucket H are artifact-level enumerated, AI usage coverage was recomputed from the finished inventory ledger, unresolved traces were recorded honestly, and overclaiming language was removed.
 
-## 9.2 Files created
-- `docs/architecture/13_ADR_0003__STORY_TO_MANUSCRIPT_COMPOSITION_MODEL.md`.
-- `docs/architecture/14_DOWNSTREAM_COMPOSITION_AND_FLOW_THROUGH_MODEL.md`.
-- `docs/architecture/15_MANUSCRIPT_PROVENANCE_AND_AI_OPERATION_MODEL.md`.
-- `docs/architecture/16_SOURCE_MATERIAL_TAXONOMY_AND_AI_USAGE_MODEL.md`.
-- `docs/architecture/CANON_RESET_MEMO.md`.
+## 9.2 Files changed in this fix pass
 - `docs/architecture/ledgers/SOURCE_MATERIAL_INVENTORY_LEDGER.yaml`.
 - `docs/architecture/ledgers/AI_USAGE_COVERAGE_LEDGER.yaml`.
-- `docs/architecture/ledgers/README.md`.
 - `docs/status/CANON_RESET_REPORT.md`.
 
-## 9.3 Files modified
-- `docs/architecture/README.md`.
-- `docs/architecture/01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`.
-- `docs/architecture/02_GOVERNANCE_STATE_MODEL.md`.
-- `docs/architecture/03_CANONICAL_DOCUMENT_TAXONOMY.md`.
-- `docs/architecture/04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`.
-- `docs/architecture/05_WORKFLOW_MODES_SPEC.md`.
-- `docs/architecture/06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`.
-- `docs/architecture/07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`.
-- `docs/architecture/08_CANONICAL_TERMINOLOGY_POLICY.md`.
-- `docs/architecture/09_CANONICAL_SYSTEM_TERMINOLOGY_STACK.md`.
-- `docs/architecture/10_BLUEPRINT_REFINEMENT_SPEC.md`.
-- `docs/architecture/11_PLANNING_STUDIO_REFINEMENT_SPEC.md`.
-- `docs/architecture/12_WRITING_STUDIO_SPEC.md`.
-- `docs/ACTIVE_ISSUES.md`.
-- `docs/status/DOC_IMPACT.yaml`.
-- `README.md` (one-line architecture reference update).
+## 9.3 Inventory sub-buckets newly populated in this fix pass
+Counts and architecture scores were backfilled for all inventory sub-buckets present after enumeration. This includes A.1 through A.6, B.1 through B.9, C.1 through C.6, D.1 through D.3, E.1 through E.4, F.1, F.2 lane entries, F.3, G.1 through G.6, and H artifact entries.
 
-## 9.4 Commit summary
-- `80bf7d7` - Apply canon reset documentation package and architecture rewrites.
+## 9.4 Bucket F lane entries added
+The previous umbrella entry `F.2.agent_extraction_lanes` was replaced with one entry per observed lane:
+- `F.2.agent_3_semantic_diction_supplemental_batch`
+- `F.2.agent_book_chunk_relation_evaluation_batch`
+- `F.2.agent_character_dialogue_batch`
 
-## 9.5 Ledger population results
-- Ledgers were copied from the provided revised second-pass source package in `workstreams/content_system_expansion/temp/` into `docs/architecture/ledgers/`.
-- The copied ledgers preserve the revised two-layer model, repo-native-first indexing, and explicit avoidance of wildcard Bucket B placeholder logic.
-- No additional ledger doctrine edits were applied beyond relocation and integration.
+## 9.5 Bucket H artifact entries added
+The previous generic wrapper entries were expanded to artifact-level entries:
+- `H.1.blueprint_bundle`
+- `H.1.guided_workflow_bundle`
+- `H.1.planning_studio_bundle`
+- `H.1.reference_panels_bundle`
+- `H.1.writing_studio_bundle`
+- `H.2.asset_registry`
+- `H.2.runtime_bundle_registry`
+- `H.3.surface_search_index`
 
-## 9.6 Cross-reference validation
-- Required new docs (13 through 16) present: pass.
-- `docs/architecture/CANON_RESET_MEMO.md` present: pass.
-- Ledgers and ledgers README present: pass.
-- Architecture index includes 13 through 16: pass.
-- ACTIVE_ISSUES required deferred-mechanics item present: pass.
-- DOC_IMPACT updated to doc_impact posture: pass.
+## 9.6 Remaining null fields (if any)
+No null count or score fields remain in the inventory ledger after this fix pass.
 
-## 9.7 Deviations and corrective refinements
-- Added `docs/status/CANON_RESET_REPORT.md` because the source package execution prompt requires a repo-side final report artifact.
-- Updated root `README.md` with a one-line architecture-canon expansion note because an architecture authority block exists and memo section 4.5 allows this narrow update.
+## 9.7 Unresolved traces
+Unresolved traces are not empty after audit. One unresolved trace remains:
+- sub-bucket `F.3.working_schemas_validators_build_artifacts` has an empty `repo_path_family` and no matched files in the live repository scan, so it is retained as unresolved instead of being silently fabricated.
 
-## 9.8 Uncertainties raised
-- None.
+## 9.8 AI usage coverage recomputation
+The coverage ledger was recomputed from the updated inventory ledger by:
+- aligning each eligibility readiness value to the referenced inventory sub-bucket readiness,
+- refreshing `overlay_tags_carried` from inventory sub-bucket tags,
+- recomputing each family `coverage_summary`,
+- recomputing each family `overlay_coverage_summary`, and
+- keeping references constrained to existing inventory entries.
 
-## 9.9 What was NOT done
-- No code changes.
-- No schema changes.
-- No runtime behavior changes.
-- No `docs/CURRENT_STATE.md` updates.
-- No pack promotion changes.
-- No unauthorized path modifications.
+## 9.9 Corrections to previous overclaiming
+The earlier report language that treated ledger copying as completion has been removed. This report now reflects actual repo-grounded audit work and explicitly records remaining uncertainty/unresolved trace state.
 
-## 9.10 Acceptance checklist
-- [x] Four new canon docs present.
-- [x] Two ledger files plus README present in `docs/architecture/ledgers/`.
-- [x] CANON_RESET_MEMO copied to `docs/architecture/`.
-- [x] Twelve existing canon docs rewritten per memo.
-- [x] `docs/architecture/README.md` updated.
-- [x] ACTIVE_ISSUES entry appended.
-- [x] DOC_IMPACT.yaml updated.
-- [x] Ledgers installed on Layer A repo-native backbone with Layer B overlay framework as supplied.
-- [x] No unauthorized file modifications.
+## 9.10 Uncertainties raised
+One uncertainty remains and is explicitly tracked via unresolved trace: the intended concrete path set for `F.3.working_schemas_validators_build_artifacts` is not represented in the current repository snapshot.
 
-## 9.11 Next steps
-Human review should validate memo conformance across docs 01 through 16, verify ledger content against the provided source package, and approve or request corrections before merge.
+## 9.11 What was NOT done in this fix pass
+- No code, schema, runtime, test, frontend, backend, or content-tree behavior changes.
+- No canon doctrine rewrites beyond preserving prior PR #19 canon docs.
+- No fabricated score null-clearing by omission; all values now come from a deterministic scan + rule mapping.

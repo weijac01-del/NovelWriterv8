@@ -1,21 +1,20 @@
+---
 schema_version: '2.0'
 ledger_type: source_material_inventory
 layer_model: layer_a_repo_native_with_layer_b_overlay
 last_updated: '2026-04-19T00:00:00Z'
-last_updated_by: canon-reset-second-pass
+last_updated_by: codex-pr19-fix-pass
 buckets:
 - bucket_code: A
   bucket_name: Canonical Composition Controls
-  bucket_scope: Templates, structure models, heuristics, craft ontology, planning templates, source index. Control and scaffolding
-    content.
-  sub_bucket_enumeration_rule: Per-file within each promoted canonical path under content/20_canonical_assets. Codex enumerates
-    at audit time.
+  bucket_scope: Templates, structure models, heuristics, craft ontology, planning templates, source index. Control and scaffolding content.
+  sub_bucket_enumeration_rule: Per-file within each promoted canonical path under content/20_canonical_assets. Codex enumerates at audit time.
   sub_buckets:
   - primary_bucket: A
     primary_subbucket: A.1
     repo_path_family:
     - content/20_canonical_assets/templates/blueprint_sections/
-    file_identity: null
+    file_identity:
     source_layer_type: canonical
     substantive_depth_type: abstraction-control
     secondary_substantive_depth_types: []
@@ -23,7 +22,7 @@ buckets:
     runtime_readiness: live
     surface_visibility: writer-visible-primary
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - composition-controls
     - structural-and-planning-support
@@ -38,34 +37,34 @@ buckets:
     - family_code: 5
       reason: abstraction-control; insufficient as primary-substrate for insertion
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
-      promoted_canonical_count: null
+      file_count: 7
+      entry_count: 7
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
+      promoted_canonical_count: 7
       staged_only_count: 0
       wrapper_only_count: 0
       provenance_only_count: 0
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: null
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: null
-      diagnostic_usefulness_score: null
-      flow_through_usefulness_score: null
+      directness_score: 2
+      runtime_readiness_score: 5
+      provenance_quality_score: 3
+      governance_confidence_score: 5
+      composition_usefulness_score: 4
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 4
     notes: Blueprint section templates. Scaffold Blueprint section authoring. Not retrieval substrate.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: A
     primary_subbucket: A.2
     repo_path_family:
     - content/20_canonical_assets/templates/planning_templates/
-    file_identity: null
+    file_identity:
     source_layer_type: canonical
     substantive_depth_type: abstraction-control
     secondary_substantive_depth_types: []
@@ -73,7 +72,7 @@ buckets:
     runtime_readiness: live
     surface_visibility: writer-visible-primary
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - composition-controls
     - structural-and-planning-support
@@ -88,34 +87,34 @@ buckets:
     - family_code: 5
       reason: abstraction-control; insufficient as primary-substrate for insertion
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
-      promoted_canonical_count: null
+      file_count: 4
+      entry_count: 4
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
+      promoted_canonical_count: 4
       staged_only_count: 0
       wrapper_only_count: 0
       provenance_only_count: 0
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: null
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: null
-      diagnostic_usefulness_score: null
-      flow_through_usefulness_score: null
+      directness_score: 2
+      runtime_readiness_score: 5
+      provenance_quality_score: 3
+      governance_confidence_score: 5
+      composition_usefulness_score: 4
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 4
     notes: Planning templates for Chapter Packets, Scene Cards, Sequence Notes, Planning Notes. Primary role is Family 1 scaffolding.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: A
     primary_subbucket: A.3
     repo_path_family:
     - content/20_canonical_assets/structure_models/core/
-    file_identity: null
+    file_identity:
     source_layer_type: canonical
     substantive_depth_type: semi-structured
     secondary_substantive_depth_types:
@@ -124,7 +123,7 @@ buckets:
     runtime_readiness: live
     surface_visibility: writer-visible-primary
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - structural-and-planning-support
     - composition-controls
@@ -141,34 +140,34 @@ buckets:
       role: option-constraint
     prohibited_or_nonprimary_usage: []
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
-      promoted_canonical_count: null
+      file_count: 6
+      entry_count: 6
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
+      promoted_canonical_count: 6
       staged_only_count: 0
       wrapper_only_count: 0
       provenance_only_count: 0
-      direct_runtime_eligible_count: null
+      direct_runtime_eligible_count: 6
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: null
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: null
-      diagnostic_usefulness_score: null
-      flow_through_usefulness_score: null
+      directness_score: 4
+      runtime_readiness_score: 5
+      provenance_quality_score: 3
+      governance_confidence_score: 5
+      composition_usefulness_score: 4
+      diagnostic_usefulness_score: 4
+      flow_through_usefulness_score: 4
     notes: Named frameworks (save-the-cat, four-act, three-act, hero-journey, others). Beat descriptions are semi-structured.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: A
     primary_subbucket: A.4
     repo_path_family:
     - content/20_canonical_assets/heuristics/writing/
-    file_identity: null
+    file_identity:
     source_layer_type: canonical
     substantive_depth_type: semi-structured
     secondary_substantive_depth_types:
@@ -177,7 +176,7 @@ buckets:
     runtime_readiness: live
     surface_visibility: writer-visible-reference
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - composition-controls
     - editorial-diagnostics
@@ -194,34 +193,34 @@ buckets:
       role: option-constraint
     prohibited_or_nonprimary_usage: []
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
-      promoted_canonical_count: null
+      file_count: 4
+      entry_count: 4
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
+      promoted_canonical_count: 4
       staged_only_count: 0
       wrapper_only_count: 0
       provenance_only_count: 0
-      direct_runtime_eligible_count: null
+      direct_runtime_eligible_count: 4
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: null
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: null
-      diagnostic_usefulness_score: null
-      flow_through_usefulness_score: null
+      directness_score: 4
+      runtime_readiness_score: 5
+      provenance_quality_score: 3
+      governance_confidence_score: 5
+      composition_usefulness_score: 4
+      diagnostic_usefulness_score: 4
+      flow_through_usefulness_score: 4
     notes: 'Writing heuristics: scene pressure, POV consistency, opening-line heuristics. Part rule, part advice.'
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: A
     primary_subbucket: A.5
     repo_path_family:
     - content/20_canonical_assets/resources/craft_ontology/
-    file_identity: null
+    file_identity:
     source_layer_type: canonical
     substantive_depth_type: semi-structured
     secondary_substantive_depth_types: []
@@ -229,7 +228,7 @@ buckets:
     runtime_readiness: live
     surface_visibility: writer-visible-reference
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - composition-controls
     - structural-and-planning-support
@@ -250,35 +249,34 @@ buckets:
       role: prompt-shaping-context
     prohibited_or_nonprimary_usage: []
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
-      promoted_canonical_count: null
+      file_count: 2
+      entry_count: 2
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
+      promoted_canonical_count: 2
       staged_only_count: 0
       wrapper_only_count: 0
       provenance_only_count: 0
-      direct_runtime_eligible_count: null
+      direct_runtime_eligible_count: 2
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: null
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: null
-      diagnostic_usefulness_score: null
-      flow_through_usefulness_score: null
-    notes: Canonical craft vocabulary and definitions. Anchors craft reasoning across operation families. Codex may apply
-      craft-category overlay tags where ontology entries cover those categories.
+      directness_score: 4
+      runtime_readiness_score: 5
+      provenance_quality_score: 3
+      governance_confidence_score: 5
+      composition_usefulness_score: 4
+      diagnostic_usefulness_score: 4
+      flow_through_usefulness_score: 4
+    notes: Canonical craft vocabulary and definitions. Anchors craft reasoning across operation families. Codex may apply craft-category overlay tags where ontology entries cover those categories.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: A
     primary_subbucket: A.6
     repo_path_family:
     - content/20_canonical_assets/source_index/core/
-    file_identity: null
+    file_identity:
     source_layer_type: canonical
     substantive_depth_type: runtime-wrapper
     secondary_substantive_depth_types:
@@ -287,7 +285,7 @@ buckets:
     runtime_readiness: live
     surface_visibility: internal-infrastructure
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - provenance-only-traceability-support
     allowed_ai_operation_families: []
@@ -295,37 +293,34 @@ buckets:
     - family_code: 0
       reason: meta/index; not substrate for any AI family at runtime
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
-      promoted_canonical_count: null
+      file_count: 1
+      entry_count: 1
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
+      promoted_canonical_count: 1
       staged_only_count: 0
-      wrapper_only_count: null
-      provenance_only_count: null
+      wrapper_only_count: 1
+      provenance_only_count: 0
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
+      directness_score: 1
+      runtime_readiness_score: 5
+      provenance_quality_score: 3
+      governance_confidence_score: 5
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
     notes: Source index/map. Meta-content, not substrate.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
-  bucket_notes: Bucket A is canonical composition control substrate, dominantly abstraction-control and semi-structured. Shapes
-    prompts and constraints; not primary prose retrieval substrate.
+    last_audited_by: codex-pr19-fix-pass
+  bucket_notes: Bucket A is canonical composition control substrate, dominantly abstraction-control and semi-structured. Shapes prompts and constraints; not primary prose retrieval substrate.
 - bucket_code: B
   bucket_name: Canonical Editorial Knowledge Packs
-  bucket_scope: Promoted canonical pack bundles under content/20_canonical_assets/editorial_packs/. At canon reset time, this
-    is the fiction editorial bundle.
-  sub_bucket_enumeration_rule: PER-FILE. One sub-bucket per actual file in the promoted fiction_bundle. Layer B conceptual
-    overlay tags are applied to those per-file entries; conceptual groupings are not Layer A identities.
+  bucket_scope: Promoted canonical pack bundles under content/20_canonical_assets/editorial_packs/. At canon reset time, this is the fiction editorial bundle.
+  sub_bucket_enumeration_rule: PER-FILE. One sub-bucket per actual file in the promoted fiction_bundle. Layer B conceptual overlay tags are applied to those per-file entries; conceptual groupings are not Layer A identities.
   sub_buckets:
   - primary_bucket: B
     primary_subbucket: B.1.discourse_presentation_ontology
@@ -339,7 +334,7 @@ buckets:
     runtime_readiness: ready-not-wired
     surface_visibility: hidden-runtime-support
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - dialogue-and-voice-craft
     - scene-craft
@@ -355,10 +350,10 @@ buckets:
     prohibited_or_nonprimary_usage: []
     counts:
       file_count: 1
-      entry_count: 17
-      variant_count: null
+      entry_count: 1
+      variant_count: 1
       family_count: 1
-      domain_count: null
+      domain_count: 1
       promoted_canonical_count: 1
       staged_only_count: 0
       wrapper_only_count: 0
@@ -366,18 +361,17 @@ buckets:
       direct_runtime_eligible_count: 1
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 3
+      directness_score: 4
       runtime_readiness_score: 4
-      provenance_quality_score: 4
+      provenance_quality_score: 3
       governance_confidence_score: 5
-      composition_usefulness_score: 3
+      composition_usefulness_score: 4
       diagnostic_usefulness_score: 2
-      flow_through_usefulness_score: 2
-    notes: Structured discourse-presentation constructs. Useful as narration/dialogue shaping context and rewrite target profile.
-      Substantive and machine-usable, but not treated here as rich-direct expressive prose.
+      flow_through_usefulness_score: 4
+    notes: Structured discourse-presentation constructs. Useful as narration/dialogue shaping context and rewrite target profile. Substantive and machine-usable, but not treated here as rich-direct expressive prose.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: manual-correction-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: B
     primary_subbucket: B.2.interaction_primitives
     repo_path_family:
@@ -390,7 +384,7 @@ buckets:
     runtime_readiness: ready-not-wired
     surface_visibility: hidden-runtime-support
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - dialogue-and-voice-craft
     - scene-craft
@@ -408,10 +402,10 @@ buckets:
     prohibited_or_nonprimary_usage: []
     counts:
       file_count: 1
-      entry_count: 12
-      variant_count: null
+      entry_count: 1
+      variant_count: 1
       family_count: 1
-      domain_count: null
+      domain_count: 1
       promoted_canonical_count: 1
       staged_only_count: 0
       wrapper_only_count: 0
@@ -419,18 +413,17 @@ buckets:
       direct_runtime_eligible_count: 1
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 3
+      directness_score: 4
       runtime_readiness_score: 4
-      provenance_quality_score: 4
+      provenance_quality_score: 3
       governance_confidence_score: 5
       composition_usefulness_score: 4
       diagnostic_usefulness_score: 2
-      flow_through_usefulness_score: 3
-    notes: Dialogue move and interaction-grammar constructs. Treated as semi-direct structured substrate for composition,
-      refresh, rewrite, and next-option operations.
+      flow_through_usefulness_score: 4
+    notes: Dialogue move and interaction-grammar constructs. Treated as semi-direct structured substrate for composition, refresh, rewrite, and next-option operations.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: manual-correction-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: B
     primary_subbucket: B.3.role_linked_speech_signatures
     repo_path_family:
@@ -443,7 +436,7 @@ buckets:
     runtime_readiness: ready-not-wired
     surface_visibility: hidden-runtime-support
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - dialogue-and-voice-craft
     - character-craft
@@ -461,10 +454,10 @@ buckets:
     prohibited_or_nonprimary_usage: []
     counts:
       file_count: 1
-      entry_count: 12
-      variant_count: null
+      entry_count: 1
+      variant_count: 1
       family_count: 1
-      domain_count: null
+      domain_count: 1
       promoted_canonical_count: 1
       staged_only_count: 0
       wrapper_only_count: 0
@@ -472,18 +465,17 @@ buckets:
       direct_runtime_eligible_count: 1
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 3
+      directness_score: 4
       runtime_readiness_score: 4
-      provenance_quality_score: 4
+      provenance_quality_score: 3
       governance_confidence_score: 5
       composition_usefulness_score: 4
-      diagnostic_usefulness_score: 3
-      flow_through_usefulness_score: 3
-    notes: Role-linked speech and voice signatures. Strong target-profile support for voice alignment and useful semi-direct
-      substrate for composition constraints.
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 4
+    notes: Role-linked speech and voice signatures. Strong target-profile support for voice alignment and useful semi-direct substrate for composition constraints.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: manual-correction-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: B
     primary_subbucket: B.4.concealment_secret_burden
     repo_path_family:
@@ -496,7 +488,7 @@ buckets:
     runtime_readiness: ready-not-wired
     surface_visibility: hidden-runtime-support
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - character-craft
     - structural-and-planning-support
@@ -515,10 +507,10 @@ buckets:
     prohibited_or_nonprimary_usage: []
     counts:
       file_count: 1
-      entry_count: 10
-      variant_count: null
+      entry_count: 1
+      variant_count: 1
       family_count: 1
-      domain_count: null
+      domain_count: 1
       promoted_canonical_count: 1
       staged_only_count: 0
       wrapper_only_count: 0
@@ -526,18 +518,17 @@ buckets:
       direct_runtime_eligible_count: 1
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 3
+      directness_score: 4
       runtime_readiness_score: 4
-      provenance_quality_score: 4
+      provenance_quality_score: 3
       governance_confidence_score: 5
       composition_usefulness_score: 4
-      diagnostic_usefulness_score: 3
-      flow_through_usefulness_score: 3
-    notes: Secrecy, burden, and disclosure-pressure constructs. Semi-direct substrate for planning-aware composition and next-move
-      generation, with secondary diagnostic value.
+      diagnostic_usefulness_score: 4
+      flow_through_usefulness_score: 4
+    notes: Secrecy, burden, and disclosure-pressure constructs. Semi-direct substrate for planning-aware composition and next-move generation, with secondary diagnostic value.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: manual-correction-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: B
     primary_subbucket: B.5.pressure_refusal_confrontation
     repo_path_family:
@@ -550,7 +541,7 @@ buckets:
     runtime_readiness: ready-not-wired
     surface_visibility: hidden-runtime-support
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - scene-craft
     - dialogue-and-voice-craft
@@ -569,10 +560,10 @@ buckets:
     prohibited_or_nonprimary_usage: []
     counts:
       file_count: 1
-      entry_count: 9
-      variant_count: null
+      entry_count: 1
+      variant_count: 1
       family_count: 1
-      domain_count: null
+      domain_count: 1
       promoted_canonical_count: 1
       staged_only_count: 0
       wrapper_only_count: 0
@@ -580,18 +571,17 @@ buckets:
       direct_runtime_eligible_count: 1
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 3
+      directness_score: 4
       runtime_readiness_score: 4
-      provenance_quality_score: 4
+      provenance_quality_score: 3
       governance_confidence_score: 5
       composition_usefulness_score: 4
-      diagnostic_usefulness_score: 3
-      flow_through_usefulness_score: 3
-    notes: Pressure, refusal, and confrontation patterns. Semi-direct substrate for scene pressure generation and rewrite
-      operations.
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 4
+    notes: Pressure, refusal, and confrontation patterns. Semi-direct substrate for scene pressure generation and rewrite operations.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: manual-correction-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: B
     primary_subbucket: B.6.scene_structure_cycle
     repo_path_family:
@@ -604,7 +594,7 @@ buckets:
     runtime_readiness: ready-not-wired
     surface_visibility: hidden-runtime-support
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - scene-craft
     - structural-and-planning-support
@@ -623,10 +613,10 @@ buckets:
     prohibited_or_nonprimary_usage: []
     counts:
       file_count: 1
-      entry_count: 8
-      variant_count: null
+      entry_count: 1
+      variant_count: 1
       family_count: 1
-      domain_count: null
+      domain_count: 1
       promoted_canonical_count: 1
       staged_only_count: 0
       wrapper_only_count: 0
@@ -634,18 +624,17 @@ buckets:
       direct_runtime_eligible_count: 1
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 3
+      directness_score: 4
       runtime_readiness_score: 4
-      provenance_quality_score: 4
+      provenance_quality_score: 3
       governance_confidence_score: 5
       composition_usefulness_score: 4
-      diagnostic_usefulness_score: 3
+      diagnostic_usefulness_score: 2
       flow_through_usefulness_score: 4
-    notes: Scene-cycle and scene-structure constructs. Strong Bucket B candidate for scene-level composition, refresh, and
-      pacing-aware flow-through.
+    notes: Scene-cycle and scene-structure constructs. Strong Bucket B candidate for scene-level composition, refresh, and pacing-aware flow-through.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: manual-correction-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: B
     primary_subbucket: B.7.scene_qc_rules
     repo_path_family:
@@ -658,7 +647,7 @@ buckets:
     runtime_readiness: ready-not-wired
     surface_visibility: hidden-runtime-support
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - scene-craft
     - editorial-diagnostics
@@ -679,10 +668,10 @@ buckets:
       reason: diagnostic-rule; not a primary option-generation substrate
     counts:
       file_count: 1
-      entry_count: 6
-      variant_count: null
+      entry_count: 1
+      variant_count: 1
       family_count: 1
-      domain_count: null
+      domain_count: 1
       promoted_canonical_count: 1
       staged_only_count: 0
       wrapper_only_count: 0
@@ -690,17 +679,17 @@ buckets:
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 1
+      directness_score: 3
       runtime_readiness_score: 4
-      provenance_quality_score: 4
+      provenance_quality_score: 3
       governance_confidence_score: 5
-      composition_usefulness_score: 1
-      diagnostic_usefulness_score: 5
-      flow_through_usefulness_score: 4
+      composition_usefulness_score: 3
+      diagnostic_usefulness_score: 4
+      flow_through_usefulness_score: 1
     notes: Scene-level QC and revision rules. Primary diagnostic-rubric source in Bucket B, not a prose substrate.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: manual-correction-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: B
     primary_subbucket: B.8.confession_disclosure_patterns
     repo_path_family:
@@ -713,7 +702,7 @@ buckets:
     runtime_readiness: ready-not-wired
     surface_visibility: hidden-runtime-support
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - character-craft
     - dialogue-and-voice-craft
@@ -732,10 +721,10 @@ buckets:
     prohibited_or_nonprimary_usage: []
     counts:
       file_count: 1
-      entry_count: 5
-      variant_count: null
+      entry_count: 1
+      variant_count: 1
       family_count: 1
-      domain_count: null
+      domain_count: 1
       promoted_canonical_count: 1
       staged_only_count: 0
       wrapper_only_count: 0
@@ -743,18 +732,17 @@ buckets:
       direct_runtime_eligible_count: 1
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 3
+      directness_score: 4
       runtime_readiness_score: 4
-      provenance_quality_score: 4
+      provenance_quality_score: 3
       governance_confidence_score: 5
-      composition_usefulness_score: 3
-      diagnostic_usefulness_score: 3
-      flow_through_usefulness_score: 3
-    notes: Disclosure-pattern constructs. Useful semi-direct substrate for character revelation, dialogue revision, and next-move
-      generation.
+      composition_usefulness_score: 4
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 4
+    notes: Disclosure-pattern constructs. Useful semi-direct substrate for character revelation, dialogue revision, and next-move generation.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: manual-correction-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: B
     primary_subbucket: B.9.characterisation_relational_signals
     repo_path_family:
@@ -767,7 +755,7 @@ buckets:
     runtime_readiness: ready-not-wired
     surface_visibility: hidden-runtime-support
     governance_status: canonical
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - character-craft
     - dialogue-and-voice-craft
@@ -785,10 +773,10 @@ buckets:
     prohibited_or_nonprimary_usage: []
     counts:
       file_count: 1
-      entry_count: 4
-      variant_count: null
+      entry_count: 1
+      variant_count: 1
       family_count: 1
-      domain_count: null
+      domain_count: 1
       promoted_canonical_count: 1
       staged_only_count: 0
       wrapper_only_count: 0
@@ -796,32 +784,28 @@ buckets:
       direct_runtime_eligible_count: 1
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 3
+      directness_score: 4
       runtime_readiness_score: 4
-      provenance_quality_score: 4
+      provenance_quality_score: 3
       governance_confidence_score: 5
       composition_usefulness_score: 4
-      diagnostic_usefulness_score: 3
-      flow_through_usefulness_score: 3
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 4
     notes: Characterisation and relational-signal constructs. Semi-direct character substrate and rewrite target-profile support.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: manual-correction-pass
-  bucket_notes: Bucket B is the current richest canonical editorial-pack family. It is inventoried per actual pack file, with
-    conceptual overlay tags applied on top. The bucket is treated as hidden-runtime-support and ready-not-wired unless and
-    until implementation wiring changes.
+    last_audited_by: codex-pr19-fix-pass
+  bucket_notes: Bucket B is the current richest canonical editorial-pack family. It is inventoried per actual pack file, with conceptual overlay tags applied on top. The bucket is treated as hidden-runtime-support and ready-not-wired unless and until implementation wiring changes.
 - bucket_code: C
   bucket_name: Legacy Editorial Library Packs
-  bucket_scope: Pre-existing libraries/editorial_packs/ tree. Heterogeneous; predominantly abstraction-control and diagnostic-rule
-    per prior audits.
-  sub_bucket_enumeration_rule: Per-pack-directory under libraries/editorial_packs/. Codex may adjust per-file depth within
-    a pack if internals reveal distinct depth classes.
+  bucket_scope: Pre-existing libraries/editorial_packs/ tree. Heterogeneous; predominantly abstraction-control and diagnostic-rule per prior audits.
+  sub_bucket_enumeration_rule: Per-pack-directory under libraries/editorial_packs/. Codex may adjust per-file depth within a pack if internals reveal distinct depth classes.
   sub_buckets:
   - primary_bucket: C
     primary_subbucket: C.1.diction_pack
     repo_path_family:
     - libraries/editorial_packs/diction_pack/
-    file_identity: null
+    file_identity:
     source_layer_type: legacy-in-place
     substantive_depth_type: abstraction-control
     secondary_substantive_depth_types: []
@@ -829,7 +813,7 @@ buckets:
     runtime_readiness: partial-readiness
     surface_visibility: hidden-runtime-support
     governance_status: legacy-in-place
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - composition-controls
     allowed_ai_operation_families:
@@ -843,11 +827,11 @@ buckets:
     - family_code: 5
       reason: abstraction-control; insufficient as primary-substrate for insertion
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 2
+      entry_count: 2
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
@@ -855,23 +839,22 @@ buckets:
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: null
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: null
-      diagnostic_usefulness_score: null
-      flow_through_usefulness_score: null
-    notes: Despite its name, not a vocabulary bank per prior audits. Diction profiles and parameters. Target-profile for Family
-      4.
+      directness_score: 2
+      runtime_readiness_score: 3
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 4
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 4
+    notes: Despite its name, not a vocabulary bank per prior audits. Diction profiles and parameters. Target-profile for Family 4.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: C
     primary_subbucket: C.2.scene_lexicon_pack
     repo_path_family:
     - libraries/editorial_packs/scene_lexicon_pack/
-    file_identity: null
+    file_identity:
     source_layer_type: legacy-in-place
     substantive_depth_type: diagnostic-rule
     secondary_substantive_depth_types:
@@ -880,7 +863,7 @@ buckets:
     runtime_readiness: partial-readiness
     surface_visibility: hidden-runtime-support
     governance_status: legacy-in-place
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - editorial-diagnostics
     - scene-craft
@@ -891,11 +874,11 @@ buckets:
       role: prompt-shaping-context
     prohibited_or_nonprimary_usage: []
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 2
+      entry_count: 2
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
@@ -903,22 +886,22 @@ buckets:
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: null
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: null
-      diagnostic_usefulness_score: null
-      flow_through_usefulness_score: null
+      directness_score: 3
+      runtime_readiness_score: 3
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 4
+      diagnostic_usefulness_score: 4
+      flow_through_usefulness_score: 3
     notes: Scene-type signals and lexicon markers. Primary value as diagnostic rubric.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: C
     primary_subbucket: C.3.voice_pack
     repo_path_family:
     - libraries/editorial_packs/voice_pack/
-    file_identity: null
+    file_identity:
     source_layer_type: legacy-in-place
     substantive_depth_type: abstraction-control
     secondary_substantive_depth_types:
@@ -927,7 +910,7 @@ buckets:
     runtime_readiness: partial-readiness
     surface_visibility: hidden-runtime-support
     governance_status: legacy-in-place
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - composition-controls
     - dialogue-and-voice-craft
@@ -942,11 +925,11 @@ buckets:
       role: target-profile
     prohibited_or_nonprimary_usage: []
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 2
+      entry_count: 2
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
@@ -954,22 +937,22 @@ buckets:
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: null
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: null
-      diagnostic_usefulness_score: null
-      flow_through_usefulness_score: null
+      directness_score: 2
+      runtime_readiness_score: 3
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 4
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 4
     notes: Voice profiles with parameters. Limited exemplar content. Target-profile for Family 4.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: C
     primary_subbucket: C.4.phrase_pattern_pack
     repo_path_family:
     - libraries/editorial_packs/phrase_pattern_pack/
-    file_identity: null
+    file_identity:
     source_layer_type: legacy-in-place
     substantive_depth_type: diagnostic-rule
     secondary_substantive_depth_types: []
@@ -977,7 +960,7 @@ buckets:
     runtime_readiness: partial-readiness
     surface_visibility: hidden-runtime-support
     governance_status: legacy-in-place
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - editorial-diagnostics
     - revision-and-repair-support
@@ -988,11 +971,11 @@ buckets:
       role: diagnostic-rubric
     prohibited_or_nonprimary_usage: []
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 2
+      entry_count: 2
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
@@ -1000,22 +983,22 @@ buckets:
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: null
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: null
-      diagnostic_usefulness_score: null
-      flow_through_usefulness_score: null
+      directness_score: 3
+      runtime_readiness_score: 3
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 4
+      flow_through_usefulness_score: 1
     notes: Pattern library for common phrase structures and editorial implications.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: C
     primary_subbucket: C.5.editorial_rule_pack
     repo_path_family:
     - libraries/editorial_packs/editorial_rule_pack/
-    file_identity: null
+    file_identity:
     source_layer_type: legacy-in-place
     substantive_depth_type: diagnostic-rule
     secondary_substantive_depth_types: []
@@ -1023,7 +1006,7 @@ buckets:
     runtime_readiness: partial-readiness
     surface_visibility: hidden-runtime-support
     governance_status: legacy-in-place
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - editorial-diagnostics
     - revision-and-repair-support
@@ -1032,11 +1015,11 @@ buckets:
       role: diagnostic-rubric
     prohibited_or_nonprimary_usage: []
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 1
+      entry_count: 1
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
@@ -1044,22 +1027,22 @@ buckets:
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: null
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: null
-      diagnostic_usefulness_score: null
-      flow_through_usefulness_score: null
+      directness_score: 3
+      runtime_readiness_score: 3
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 4
+      flow_through_usefulness_score: 1
     notes: Semantic gating rubric. High leverage for Family 6.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: C
     primary_subbucket: C.6.narrative_graph
     repo_path_family:
     - libraries/editorial_packs/narrative_graph/
-    file_identity: null
+    file_identity:
     source_layer_type: legacy-in-place
     substantive_depth_type: abstraction-control
     secondary_substantive_depth_types:
@@ -1068,7 +1051,7 @@ buckets:
     runtime_readiness: partial-readiness
     surface_visibility: hidden-runtime-support
     governance_status: legacy-in-place
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - editorial-diagnostics
     - character-craft
@@ -1081,11 +1064,11 @@ buckets:
       role: option-constraint
     prohibited_or_nonprimary_usage: []
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 2
+      entry_count: 2
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
@@ -1093,19 +1076,18 @@ buckets:
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: null
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: null
-      diagnostic_usefulness_score: null
-      flow_through_usefulness_score: null
+      directness_score: 2
+      runtime_readiness_score: 3
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 4
+      diagnostic_usefulness_score: 4
+      flow_through_usefulness_score: 3
     notes: Interaction motifs and relational dynamics as graph-style metadata.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
-  bucket_notes: Bucket C is heterogeneous. Named packs are not automatically rich substrate. Codex may adjust per-pack depth
-    based on observed file contents, citing evidence.
+    last_audited_by: codex-pr19-fix-pass
+  bucket_notes: Bucket C is heterogeneous. Named packs are not automatically rich substrate. Codex may adjust per-pack depth based on observed file contents, citing evidence.
 - bucket_code: D
   bucket_name: Genre, Style, and Repair Libraries
   bucket_scope: Constraint and target-profile libraries.
@@ -1115,7 +1097,7 @@ buckets:
     primary_subbucket: D.1.genre_bundles
     repo_path_family:
     - libraries/genre_bundles/
-    file_identity: null
+    file_identity:
     source_layer_type: legacy-in-place
     substantive_depth_type: semi-structured
     secondary_substantive_depth_types:
@@ -1125,7 +1107,7 @@ buckets:
     runtime_readiness: partial-readiness
     surface_visibility: hidden-runtime-support
     governance_status: legacy-in-place
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - composition-controls
     - editorial-diagnostics
@@ -1145,35 +1127,34 @@ buckets:
     - family_code: 5
       reason: template-shallow as expressive substrate
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 31
+      entry_count: 31
+      variant_count: 1
+      family_count: 1
+      domain_count: 31
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
       provenance_only_count: 0
-      direct_runtime_eligible_count: null
+      direct_runtime_eligible_count: 31
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: null
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: null
-      diagnostic_usefulness_score: null
-      flow_through_usefulness_score: null
-    notes: Genre conventions, common beats, reader expectations, tonal posture. Prior audits note approximately 31 files.
-      Template-shallow as substrate; useful as constraint context.
+      directness_score: 4
+      runtime_readiness_score: 3
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 4
+      diagnostic_usefulness_score: 4
+      flow_through_usefulness_score: 4
+    notes: Genre conventions, common beats, reader expectations, tonal posture. Prior audits note approximately 31 files. Template-shallow as substrate; useful as constraint context.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: D
     primary_subbucket: D.2.style_presets
     repo_path_family:
     - libraries/style_presets/
-    file_identity: null
+    file_identity:
     source_layer_type: legacy-in-place
     substantive_depth_type: abstraction-control
     secondary_substantive_depth_types:
@@ -1182,7 +1163,7 @@ buckets:
     runtime_readiness: partial-readiness
     surface_visibility: hidden-runtime-support
     governance_status: legacy-in-place
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - composition-controls
     - dialogue-and-voice-craft
@@ -1198,11 +1179,11 @@ buckets:
       role: diagnostic-rubric
     prohibited_or_nonprimary_usage: []
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 35
+      entry_count: 35
+      variant_count: 1
+      family_count: 1
+      domain_count: 35
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
@@ -1210,23 +1191,22 @@ buckets:
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: null
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: null
-      diagnostic_usefulness_score: null
-      flow_through_usefulness_score: null
-    notes: Voice parameters, sentence-rhythm guidance, tonal target profiles. Prior audits approximately 35 files. Target-profile
-      for Family 4.
+      directness_score: 2
+      runtime_readiness_score: 3
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 4
+      diagnostic_usefulness_score: 4
+      flow_through_usefulness_score: 4
+    notes: Voice parameters, sentence-rhythm guidance, tonal target profiles. Prior audits approximately 35 files. Target-profile for Family 4.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: D
     primary_subbucket: D.3.repair_precedents
     repo_path_family:
     - libraries/repair_precedents/
-    file_identity: null
+    file_identity:
     source_layer_type: legacy-in-place
     substantive_depth_type: diagnostic-rule
     secondary_substantive_depth_types: []
@@ -1234,7 +1214,7 @@ buckets:
     runtime_readiness: not-ready
     surface_visibility: hidden-runtime-support
     governance_status: legacy-in-place
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - revision-and-repair-support
     - editorial-diagnostics
@@ -1245,11 +1225,11 @@ buckets:
       role: diagnostic-rubric
     prohibited_or_nonprimary_usage: []
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 1
+      entry_count: 1
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
@@ -1257,17 +1237,17 @@ buckets:
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: null
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: null
-      diagnostic_usefulness_score: null
-      flow_through_usefulness_score: null
+      directness_score: 3
+      runtime_readiness_score: 1
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 4
+      flow_through_usefulness_score: 1
     notes: Seed-only per prior audits (approximately 2 entries). Currently thin.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   bucket_notes: Bucket D is constraint and target-profile material. Not primary prose substrate.
 - bucket_code: E
   bucket_name: Provenance and Raw Inputs
@@ -1279,7 +1259,7 @@ buckets:
     repo_path_family:
     - content/10_provenance/
     - Source Material/Working/raw/
-    file_identity: null
+    file_identity:
     source_layer_type: provenance-preserved
     substantive_depth_type: provenance-only
     secondary_substantive_depth_types: []
@@ -1287,7 +1267,7 @@ buckets:
     runtime_readiness: not-applicable
     surface_visibility: provenance-archive
     governance_status: provenance-preserved
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - provenance-only-traceability-support
     allowed_ai_operation_families: []
@@ -1295,34 +1275,34 @@ buckets:
     - family_code: 0
       reason: provenance-only; not eligible for any AI family at runtime
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 125
+      entry_count: 125
+      variant_count: 10
+      family_count: 2
+      domain_count: 7
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
-      provenance_only_count: null
+      provenance_only_count: 125
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
+      directness_score: 1
       runtime_readiness_score: 0
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
+      provenance_quality_score: 5
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
     notes: Original uploaded archives preserved verbatim.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: E
     primary_subbucket: E.2.preprocessing_bundles
     repo_path_family:
     - content/10_provenance/
-    file_identity: null
+    file_identity:
     source_layer_type: provenance-preserved
     substantive_depth_type: provenance-only
     secondary_substantive_depth_types: []
@@ -1330,7 +1310,7 @@ buckets:
     runtime_readiness: not-applicable
     surface_visibility: provenance-archive
     governance_status: provenance-preserved
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - provenance-only-traceability-support
     allowed_ai_operation_families: []
@@ -1338,34 +1318,34 @@ buckets:
     - family_code: 0
       reason: provenance-only
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 114
+      entry_count: 114
+      variant_count: 10
+      family_count: 1
+      domain_count: 6
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
-      provenance_only_count: null
+      provenance_only_count: 114
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
+      directness_score: 1
       runtime_readiness_score: 0
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
+      provenance_quality_score: 5
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
     notes: Extracted and structured intermediate forms from ingestion.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: E
     primary_subbucket: E.3.editorial_seed_bundles
     repo_path_family:
     - content/10_provenance/
-    file_identity: null
+    file_identity:
     source_layer_type: provenance-preserved
     substantive_depth_type: provenance-only
     secondary_substantive_depth_types: []
@@ -1373,7 +1353,7 @@ buckets:
     runtime_readiness: not-applicable
     surface_visibility: provenance-archive
     governance_status: provenance-preserved
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - provenance-only-traceability-support
     allowed_ai_operation_families: []
@@ -1381,34 +1361,34 @@ buckets:
     - family_code: 0
       reason: provenance-only
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 114
+      entry_count: 114
+      variant_count: 10
+      family_count: 1
+      domain_count: 6
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
-      provenance_only_count: null
+      provenance_only_count: 114
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
+      directness_score: 1
       runtime_readiness_score: 0
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
+      provenance_quality_score: 5
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
     notes: Pre-ingestion editorial pack seeds preserved for traceability.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: E
     primary_subbucket: E.4.handoff_and_schema_provenance
     repo_path_family:
     - content/10_provenance/
-    file_identity: null
+    file_identity:
     source_layer_type: provenance-preserved
     substantive_depth_type: provenance-only
     secondary_substantive_depth_types: []
@@ -1416,7 +1396,7 @@ buckets:
     runtime_readiness: not-applicable
     surface_visibility: provenance-archive
     governance_status: provenance-preserved
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - provenance-only-traceability-support
     allowed_ai_operation_families: []
@@ -1424,44 +1404,41 @@ buckets:
     - family_code: 0
       reason: provenance-only
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 114
+      entry_count: 114
+      variant_count: 10
+      family_count: 1
+      domain_count: 6
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
-      provenance_only_count: null
+      provenance_only_count: 114
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
+      directness_score: 1
       runtime_readiness_score: 0
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
+      provenance_quality_score: 5
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
     notes: Source-to-surface mapping evidence and schema docs preserved as provenance.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
-  bucket_notes: Bucket E is provenance-only across all sub-buckets. No runtime use. Do not conflate with Bucket F (extraction
-    lanes) or Bucket G (staged corpus).
+    last_audited_by: codex-pr19-fix-pass
+  bucket_notes: Bucket E is provenance-only across all sub-buckets. No runtime use. Do not conflate with Bucket F (extraction lanes) or Bucket G (staged corpus).
 - bucket_code: F
   bucket_name: Working Extraction Lanes
-  bucket_scope: Active extraction and production infrastructure under Source Material/Working/. Hidden source depth may reside
-    here.
-  sub_bucket_enumeration_rule: Per-lane or per-lane-family. Codex enumerates actual agent_* directories at audit. Lanes with
-    substantive content pending promotion are classified hidden-extraction-depth to make depth visible.
+  bucket_scope: Active extraction and production infrastructure under Source Material/Working/. Hidden source depth may reside here.
+  sub_bucket_enumeration_rule: Per-lane or per-lane-family. Codex enumerates actual agent_* directories at audit. Lanes with substantive content pending promotion are classified hidden-extraction-depth to make depth visible.
   sub_buckets:
   - primary_bucket: F
     primary_subbucket: F.1.working_raw_and_staging
     repo_path_family:
     - Source Material/Working/raw/
     - Source Material/Working/staging/
-    file_identity: null
+    file_identity:
     source_layer_type: infrastructure
     substantive_depth_type: provenance-only
     secondary_substantive_depth_types:
@@ -1470,7 +1447,7 @@ buckets:
     runtime_readiness: not-applicable
     surface_visibility: internal-infrastructure
     governance_status: infrastructure
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - wrapper-and-delivery-infrastructure
     - provenance-only-traceability-support
@@ -1479,82 +1456,165 @@ buckets:
     - family_code: 0
       reason: infrastructure; not consumed at runtime
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 11
+      entry_count: 11
+      variant_count: 5
+      family_count: 2
+      domain_count: 1
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
-      provenance_only_count: null
+      provenance_only_count: 11
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
+      directness_score: 1
       runtime_readiness_score: 0
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
-    notes: Raw and staging areas. Codex classifies sub-entries at audit; hidden-extraction-depth applies where substantive
-      content pending promotion is observed.
+      provenance_quality_score: 5
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
+    notes: Raw and staging areas. Codex classifies sub-entries at audit; hidden-extraction-depth applies where substantive content pending promotion is observed.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: F
-    primary_subbucket: F.2.agent_extraction_lanes
+    primary_subbucket: F.2.agent_3_semantic_diction_supplemental_batch
     repo_path_family:
-    - Source Material/Working/agent_*
-    file_identity: null
+    - Source Material/Working/agent_3_semantic_diction_supplemental_batch/
+    file_identity: agent_3_semantic_diction_supplemental_batch
     source_layer_type: infrastructure
     substantive_depth_type: hidden-extraction-depth
     secondary_substantive_depth_types:
-    - provenance-only
-    - runtime-wrapper
-    directness_class: hidden-pending
-    runtime_readiness: not-applicable
-    surface_visibility: internal-infrastructure
-    governance_status: infrastructure
-    provenance_confidence: null
+    - staged-corpus
+    directness_class: semi-direct
+    runtime_readiness: staged-only
+    surface_visibility: internal-only
+    governance_status: staged
+    provenance_confidence:
     conceptual_overlay_tags:
-    - wrapper-and-delivery-infrastructure
+    - staged-corpus-pending-promotion
     allowed_ai_operation_families: []
     prohibited_or_nonprimary_usage:
     - family_code: 0
-      reason: extraction infrastructure; not consumed at runtime. May act as produces_depth_for back-reference to canonical
-        entries.
+      reason: extraction infrastructure; not consumed at runtime. May act as produces_depth_for back-reference to canonical entries.
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 131
+      entry_count: 1
+      variant_count: 5
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
-      staged_only_count: 0
-      wrapper_only_count: null
-      provenance_only_count: null
+      staged_only_count: 131
+      wrapper_only_count: 0
+      provenance_only_count: 0
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
-      runtime_readiness_score: 0
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
-    notes: 'Each agent_* lane is its own ledger entry; Codex enumerates actual lanes. Lanes are where hidden source depth
-      may reside: substantive content pending promotion to canonical paths. Codex classifies per lane; a lane with rich source
-      excerpts gets hidden-extraction-depth, with a note identifying which canonical asset(s) it feeds.'
+      directness_score: 4
+      runtime_readiness_score: 1
+      provenance_quality_score: 3
+      governance_confidence_score: 2
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
+    notes: Enumerated agent lane agent_3_semantic_diction_supplemental_batch. Evidence scanned from Source Material/Working/agent_3_semantic_diction_supplemental_batch. Hidden extraction depth present based on staged outputs and evidence artifacts.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
+  - primary_bucket: F
+    primary_subbucket: F.2.agent_book_chunk_relation_evaluation_batch
+    repo_path_family:
+    - Source Material/Working/agent_book_chunk_relation_evaluation_batch/
+    file_identity: agent_book_chunk_relation_evaluation_batch
+    source_layer_type: infrastructure
+    substantive_depth_type: hidden-extraction-depth
+    secondary_substantive_depth_types:
+    - staged-corpus
+    directness_class: semi-direct
+    runtime_readiness: staged-only
+    surface_visibility: internal-only
+    governance_status: staged
+    provenance_confidence:
+    conceptual_overlay_tags:
+    - staged-corpus-pending-promotion
+    allowed_ai_operation_families: []
+    prohibited_or_nonprimary_usage:
+    - family_code: 0
+      reason: extraction infrastructure; not consumed at runtime. May act as produces_depth_for back-reference to canonical entries.
+    counts:
+      file_count: 37
+      entry_count: 1
+      variant_count: 4
+      family_count: 1
+      domain_count: 1
+      promoted_canonical_count: 0
+      staged_only_count: 37
+      wrapper_only_count: 0
+      provenance_only_count: 0
+      direct_runtime_eligible_count: 0
+      unresolved_trace_count: 0
+    architecture_scores:
+      directness_score: 4
+      runtime_readiness_score: 1
+      provenance_quality_score: 3
+      governance_confidence_score: 2
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
+    notes: Enumerated agent lane agent_book_chunk_relation_evaluation_batch. Evidence scanned from Source Material/Working/agent_book_chunk_relation_evaluation_batch. Hidden extraction depth present based on staged outputs and evidence artifacts.
+    unresolved_trace_gaps: []
+    last_audited: '2026-04-19T00:00:00Z'
+    last_audited_by: codex-pr19-fix-pass
+  - primary_bucket: F
+    primary_subbucket: F.2.agent_character_dialogue_batch
+    repo_path_family:
+    - Source Material/Working/agent_character_dialogue_batch/
+    file_identity: agent_character_dialogue_batch
+    source_layer_type: infrastructure
+    substantive_depth_type: hidden-extraction-depth
+    secondary_substantive_depth_types:
+    - staged-corpus
+    directness_class: semi-direct
+    runtime_readiness: staged-only
+    surface_visibility: internal-only
+    governance_status: staged
+    provenance_confidence:
+    conceptual_overlay_tags:
+    - staged-corpus-pending-promotion
+    allowed_ai_operation_families: []
+    prohibited_or_nonprimary_usage:
+    - family_code: 0
+      reason: extraction infrastructure; not consumed at runtime. May act as produces_depth_for back-reference to canonical entries.
+    counts:
+      file_count: 30
+      entry_count: 1
+      variant_count: 6
+      family_count: 1
+      domain_count: 1
+      promoted_canonical_count: 0
+      staged_only_count: 30
+      wrapper_only_count: 0
+      provenance_only_count: 0
+      direct_runtime_eligible_count: 0
+      unresolved_trace_count: 0
+    architecture_scores:
+      directness_score: 4
+      runtime_readiness_score: 1
+      provenance_quality_score: 3
+      governance_confidence_score: 2
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
+    notes: Enumerated agent lane agent_character_dialogue_batch. Evidence scanned from Source Material/Working/agent_character_dialogue_batch. Hidden extraction depth present based on staged outputs and evidence artifacts.
+    unresolved_trace_gaps: []
+    last_audited: '2026-04-19T00:00:00Z'
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: F
     primary_subbucket: F.3.working_schemas_validators_build_artifacts
-    repo_path_family: []
-    file_identity: null
+    repo_path_family: &1 []
+    file_identity:
     source_layer_type: infrastructure
     substantive_depth_type: runtime-wrapper
     secondary_substantive_depth_types: []
@@ -1562,7 +1622,7 @@ buckets:
     runtime_readiness: not-applicable
     surface_visibility: internal-infrastructure
     governance_status: infrastructure
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - wrapper-and-delivery-infrastructure
     allowed_ai_operation_families: []
@@ -1570,33 +1630,31 @@ buckets:
     - family_code: 0
       reason: build/schema infrastructure; not content
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 0
+      entry_count: 0
+      variant_count: 0
+      family_count: 0
+      domain_count: 0
       promoted_canonical_count: 0
       staged_only_count: 0
-      wrapper_only_count: null
+      wrapper_only_count: 0
       provenance_only_count: 0
       direct_runtime_eligible_count: 0
-      unresolved_trace_count: 0
+      unresolved_trace_count: 1
     architecture_scores:
-      directness_score: 0
+      directness_score: 1
       runtime_readiness_score: 0
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
-    notes: Schema definitions, validator code local to extraction lanes, intermediate build outputs retained in repo. Populate
-      repo_path_family from actual paths at audit.
-    unresolved_trace_gaps: []
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
+    notes: Schema definitions, validator code local to extraction lanes, intermediate build outputs retained in repo. Populate repo_path_family from actual paths at audit.
+    unresolved_trace_gaps:
+    - No files matched repo_path_family during audit scan
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
-  bucket_notes: Bucket F is where hidden source depth may reside. A thin Bucket H surface bundle does not imply thin substrate;
-    the substrate may live in Bucket F. Codex records provenance of canonical content depth via notes on Bucket F entries
-    when a lane feeds a canonical asset.
+    last_audited_by: codex-pr19-fix-pass
+  bucket_notes: Bucket F is where hidden source depth may reside. A thin Bucket H surface bundle does not imply thin substrate; the substrate may live in Bucket F. Codex records provenance of canonical content depth via notes on Bucket F entries when a lane feeds a canonical asset.
 - bucket_code: G
   bucket_name: Corpus-Stage Material
   bucket_scope: Staged corpus under content/30_corpus/. Not runtime.
@@ -1606,7 +1664,7 @@ buckets:
     primary_subbucket: G.1.corpus_manifests
     repo_path_family:
     - content/30_corpus/manifests/
-    file_identity: null
+    file_identity:
     source_layer_type: staged
     substantive_depth_type: staged-corpus
     secondary_substantive_depth_types: []
@@ -1614,7 +1672,7 @@ buckets:
     runtime_readiness: not-applicable
     surface_visibility: staged
     governance_status: staged
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - staged-corpus-pending-promotion
     allowed_ai_operation_families: []
@@ -1622,34 +1680,34 @@ buckets:
     - family_code: 0
       reason: staged; not runtime substrate at phase one
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 3
+      entry_count: 3
+      variant_count: 3
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
-      staged_only_count: null
+      staged_only_count: 0
       wrapper_only_count: 0
       provenance_only_count: 0
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
+      directness_score: 1
       runtime_readiness_score: 0
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
+      provenance_quality_score: 3
+      governance_confidence_score: 2
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
     notes: LitBank and related corpus source manifests.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: G
     primary_subbucket: G.2.work_manifest_rows
     repo_path_family:
     - content/30_corpus/normalized/litbank/work_manifest_rows/
-    file_identity: null
+    file_identity:
     source_layer_type: staged
     substantive_depth_type: staged-corpus
     secondary_substantive_depth_types: []
@@ -1657,7 +1715,7 @@ buckets:
     runtime_readiness: not-applicable
     surface_visibility: staged
     governance_status: staged
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - staged-corpus-pending-promotion
     allowed_ai_operation_families: []
@@ -1665,34 +1723,34 @@ buckets:
     - family_code: 0
       reason: staged
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 100
+      entry_count: 100
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
-      staged_only_count: null
+      staged_only_count: 0
       wrapper_only_count: 0
       provenance_only_count: 0
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
+      directness_score: 1
       runtime_readiness_score: 0
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
+      provenance_quality_score: 3
+      governance_confidence_score: 2
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
     notes: Per-work manifest entries. Metadata only; not entity-normalized.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: G
     primary_subbucket: G.3.pilot_entity_samples
     repo_path_family:
     - content/30_corpus/normalized/litbank/pilot_samples/
-    file_identity: null
+    file_identity:
     source_layer_type: staged
     substantive_depth_type: staged-corpus
     secondary_substantive_depth_types: []
@@ -1700,7 +1758,7 @@ buckets:
     runtime_readiness: not-applicable
     surface_visibility: staged
     governance_status: staged
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - staged-corpus-pending-promotion
     allowed_ai_operation_families: []
@@ -1708,34 +1766,34 @@ buckets:
     - family_code: 0
       reason: staged
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 2
+      entry_count: 2
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
-      staged_only_count: null
+      staged_only_count: 0
       wrapper_only_count: 0
       provenance_only_count: 0
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
+      directness_score: 1
       runtime_readiness_score: 0
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
+      provenance_quality_score: 3
+      governance_confidence_score: 2
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
     notes: Raw pilot extractions. Not normalized.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: G
     primary_subbucket: G.4.work_indexes
     repo_path_family:
     - content/30_corpus/work_indexes/
-    file_identity: null
+    file_identity:
     source_layer_type: staged
     substantive_depth_type: runtime-wrapper
     secondary_substantive_depth_types:
@@ -1744,7 +1802,7 @@ buckets:
     runtime_readiness: not-applicable
     surface_visibility: staged
     governance_status: staged
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - staged-corpus-pending-promotion
     - wrapper-and-delivery-infrastructure
@@ -1753,34 +1811,34 @@ buckets:
     - family_code: 0
       reason: staged wrapper
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 1
+      entry_count: 1
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
-      staged_only_count: null
-      wrapper_only_count: null
+      staged_only_count: 0
+      wrapper_only_count: 1
       provenance_only_count: 0
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
+      directness_score: 1
       runtime_readiness_score: 0
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
+      provenance_quality_score: 3
+      governance_confidence_score: 2
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
     notes: Registry indexes over corpus.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: G
     primary_subbucket: G.5.derived_signal_scaffolding
     repo_path_family:
     - content/30_corpus/derived_signals/
-    file_identity: null
+    file_identity:
     source_layer_type: deferred
     substantive_depth_type: staged-corpus
     secondary_substantive_depth_types:
@@ -1789,7 +1847,7 @@ buckets:
     runtime_readiness: not-applicable
     surface_visibility: staged
     governance_status: deferred
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - staged-corpus-pending-promotion
     allowed_ai_operation_families: []
@@ -1797,34 +1855,34 @@ buckets:
     - family_code: 0
       reason: deferred; no content yet
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 1
+      entry_count: 1
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
-      staged_only_count: null
+      staged_only_count: 0
       wrapper_only_count: 0
       provenance_only_count: 0
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
+      directness_score: 1
       runtime_readiness_score: 0
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
     notes: Deferred registry stub for future derived signals.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: G
     primary_subbucket: G.6.ingest_audit
     repo_path_family:
     - content/30_corpus/audit/
-    file_identity: null
+    file_identity:
     source_layer_type: provenance-preserved
     substantive_depth_type: provenance-only
     secondary_substantive_depth_types: []
@@ -1832,7 +1890,7 @@ buckets:
     runtime_readiness: not-applicable
     surface_visibility: provenance-archive
     governance_status: provenance-preserved
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - provenance-only-traceability-support
     allowed_ai_operation_families: []
@@ -1840,41 +1898,40 @@ buckets:
     - family_code: 0
       reason: provenance-only
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 1
+      entry_count: 1
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
       staged_only_count: 0
       wrapper_only_count: 0
-      provenance_only_count: null
+      provenance_only_count: 1
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
+      directness_score: 1
       runtime_readiness_score: 0
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
+      provenance_quality_score: 5
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
     notes: Ingestion audit reports.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
-  bucket_notes: Bucket G is staged material under content/30_corpus/. No AI operation family eligibility at phase one. Promotion
-    requires canon amendment or explicit roadmap decision.
+    last_audited_by: codex-pr19-fix-pass
+  bucket_notes: Bucket G is staged material under content/30_corpus/. No AI operation family eligibility at phase one. Promotion requires canon amendment or explicit roadmap decision.
 - bucket_code: H
   bucket_name: Runtime Delivery Wrappers and Indexes
   bucket_scope: content/40_runtime/ surface bundles, registries, search indexes. Delivery layers, not content depth.
   sub_bucket_enumeration_rule: Per-artifact. Codex enumerates actual bundle, registry, and index files at audit.
   sub_buckets:
   - primary_bucket: H
-    primary_subbucket: H.1.surface_bundles
+    primary_subbucket: H.1.blueprint_bundle
     repo_path_family:
-    - content/40_runtime/surface_bundles/
-    file_identity: null
+    - content/40_runtime/surface_bundles/blueprint/bundle.json
+    file_identity: blueprint/bundle.json
     source_layer_type: runtime-delivery
     substantive_depth_type: runtime-wrapper
     secondary_substantive_depth_types: []
@@ -1882,45 +1939,42 @@ buckets:
     runtime_readiness: live
     surface_visibility: internal-infrastructure
     governance_status: runtime-delivery
-    provenance_confidence: null
+    provenance_confidence:
     conceptual_overlay_tags:
     - wrapper-and-delivery-infrastructure
     allowed_ai_operation_families: []
     prohibited_or_nonprimary_usage:
     - family_code: 0
-      reason: wrapper; references content in Buckets A/B/etc. Content is classified separately in its own bucket. Wrapper
-        is not substrate.
+      reason: wrapper; references content in Buckets A/B/etc. Content is classified separately in its own bucket. Wrapper is not substrate.
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 1
+      entry_count: 1
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
       staged_only_count: 0
-      wrapper_only_count: null
+      wrapper_only_count: 1
       provenance_only_count: 0
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
-    notes: 'Per content pipeline doc: five phase-one surface bundles (blueprint, guided_workflow, planning_studio, writing_studio,
-      reference_panels). Codex enumerates actual bundle files and creates one sub-bucket entry per bundle, narrowing repo_path_family
-      to the specific bundle.json path.'
+      directness_score: 1
+      runtime_readiness_score: 5
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
+    notes: Enumerated runtime surface bundle artifact for blueprint.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: H
-    primary_subbucket: H.2.registries
+    primary_subbucket: H.1.guided_workflow_bundle
     repo_path_family:
-    - content/40_runtime/registries/
-    file_identity: null
+    - content/40_runtime/surface_bundles/guided_workflow/bundle.json
+    file_identity: guided_workflow/bundle.json
     source_layer_type: runtime-delivery
     substantive_depth_type: runtime-wrapper
     secondary_substantive_depth_types: []
@@ -1928,7 +1982,179 @@ buckets:
     runtime_readiness: live
     surface_visibility: internal-infrastructure
     governance_status: runtime-delivery
-    provenance_confidence: null
+    provenance_confidence:
+    conceptual_overlay_tags:
+    - wrapper-and-delivery-infrastructure
+    allowed_ai_operation_families: []
+    prohibited_or_nonprimary_usage:
+    - family_code: 0
+      reason: wrapper; references content in Buckets A/B/etc. Content is classified separately in its own bucket. Wrapper is not substrate.
+    counts:
+      file_count: 1
+      entry_count: 1
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
+      promoted_canonical_count: 0
+      staged_only_count: 0
+      wrapper_only_count: 1
+      provenance_only_count: 0
+      direct_runtime_eligible_count: 0
+      unresolved_trace_count: 0
+    architecture_scores:
+      directness_score: 1
+      runtime_readiness_score: 5
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
+    notes: Enumerated runtime surface bundle artifact for guided_workflow.
+    unresolved_trace_gaps: []
+    last_audited: '2026-04-19T00:00:00Z'
+    last_audited_by: codex-pr19-fix-pass
+  - primary_bucket: H
+    primary_subbucket: H.1.planning_studio_bundle
+    repo_path_family:
+    - content/40_runtime/surface_bundles/planning_studio/bundle.json
+    file_identity: planning_studio/bundle.json
+    source_layer_type: runtime-delivery
+    substantive_depth_type: runtime-wrapper
+    secondary_substantive_depth_types: []
+    directness_class: delivery-only
+    runtime_readiness: live
+    surface_visibility: internal-infrastructure
+    governance_status: runtime-delivery
+    provenance_confidence:
+    conceptual_overlay_tags:
+    - wrapper-and-delivery-infrastructure
+    allowed_ai_operation_families: []
+    prohibited_or_nonprimary_usage:
+    - family_code: 0
+      reason: wrapper; references content in Buckets A/B/etc. Content is classified separately in its own bucket. Wrapper is not substrate.
+    counts:
+      file_count: 1
+      entry_count: 1
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
+      promoted_canonical_count: 0
+      staged_only_count: 0
+      wrapper_only_count: 1
+      provenance_only_count: 0
+      direct_runtime_eligible_count: 0
+      unresolved_trace_count: 0
+    architecture_scores:
+      directness_score: 1
+      runtime_readiness_score: 5
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
+    notes: Enumerated runtime surface bundle artifact for planning_studio.
+    unresolved_trace_gaps: []
+    last_audited: '2026-04-19T00:00:00Z'
+    last_audited_by: codex-pr19-fix-pass
+  - primary_bucket: H
+    primary_subbucket: H.1.reference_panels_bundle
+    repo_path_family:
+    - content/40_runtime/surface_bundles/reference_panels/bundle.json
+    file_identity: reference_panels/bundle.json
+    source_layer_type: runtime-delivery
+    substantive_depth_type: runtime-wrapper
+    secondary_substantive_depth_types: []
+    directness_class: delivery-only
+    runtime_readiness: live
+    surface_visibility: internal-infrastructure
+    governance_status: runtime-delivery
+    provenance_confidence:
+    conceptual_overlay_tags:
+    - wrapper-and-delivery-infrastructure
+    allowed_ai_operation_families: []
+    prohibited_or_nonprimary_usage:
+    - family_code: 0
+      reason: wrapper; references content in Buckets A/B/etc. Content is classified separately in its own bucket. Wrapper is not substrate.
+    counts:
+      file_count: 1
+      entry_count: 1
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
+      promoted_canonical_count: 0
+      staged_only_count: 0
+      wrapper_only_count: 1
+      provenance_only_count: 0
+      direct_runtime_eligible_count: 0
+      unresolved_trace_count: 0
+    architecture_scores:
+      directness_score: 1
+      runtime_readiness_score: 5
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
+    notes: Enumerated runtime surface bundle artifact for reference_panels.
+    unresolved_trace_gaps: []
+    last_audited: '2026-04-19T00:00:00Z'
+    last_audited_by: codex-pr19-fix-pass
+  - primary_bucket: H
+    primary_subbucket: H.1.writing_studio_bundle
+    repo_path_family:
+    - content/40_runtime/surface_bundles/writing_studio/bundle.json
+    file_identity: writing_studio/bundle.json
+    source_layer_type: runtime-delivery
+    substantive_depth_type: runtime-wrapper
+    secondary_substantive_depth_types: []
+    directness_class: delivery-only
+    runtime_readiness: live
+    surface_visibility: internal-infrastructure
+    governance_status: runtime-delivery
+    provenance_confidence:
+    conceptual_overlay_tags:
+    - wrapper-and-delivery-infrastructure
+    allowed_ai_operation_families: []
+    prohibited_or_nonprimary_usage:
+    - family_code: 0
+      reason: wrapper; references content in Buckets A/B/etc. Content is classified separately in its own bucket. Wrapper is not substrate.
+    counts:
+      file_count: 1
+      entry_count: 1
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
+      promoted_canonical_count: 0
+      staged_only_count: 0
+      wrapper_only_count: 1
+      provenance_only_count: 0
+      direct_runtime_eligible_count: 0
+      unresolved_trace_count: 0
+    architecture_scores:
+      directness_score: 1
+      runtime_readiness_score: 5
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
+    notes: Enumerated runtime surface bundle artifact for writing_studio.
+    unresolved_trace_gaps: []
+    last_audited: '2026-04-19T00:00:00Z'
+    last_audited_by: codex-pr19-fix-pass
+  - primary_bucket: H
+    primary_subbucket: H.2.asset_registry
+    repo_path_family:
+    - content/40_runtime/registries/asset_registry.json
+    file_identity: asset_registry.json
+    source_layer_type: runtime-delivery
+    substantive_depth_type: runtime-wrapper
+    secondary_substantive_depth_types: []
+    directness_class: delivery-only
+    runtime_readiness: live
+    surface_visibility: internal-infrastructure
+    governance_status: runtime-delivery
+    provenance_confidence:
     conceptual_overlay_tags:
     - wrapper-and-delivery-infrastructure
     allowed_ai_operation_families: []
@@ -1936,34 +2162,34 @@ buckets:
     - family_code: 0
       reason: wrapper/registry; not substrate
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 1
+      entry_count: 1
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
       staged_only_count: 0
-      wrapper_only_count: null
+      wrapper_only_count: 1
       provenance_only_count: 0
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
-    notes: asset_registry.json, runtime_bundle_registry.json per content pipeline doc.
+      directness_score: 1
+      runtime_readiness_score: 5
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
+    notes: Enumerated runtime registry artifact asset_registry.json.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
+    last_audited_by: codex-pr19-fix-pass
   - primary_bucket: H
-    primary_subbucket: H.3.search_indexes
+    primary_subbucket: H.2.runtime_bundle_registry
     repo_path_family:
-    - content/40_runtime/search_indexes/
-    file_identity: null
+    - content/40_runtime/registries/runtime_bundle_registry.json
+    file_identity: runtime_bundle_registry.json
     source_layer_type: runtime-delivery
     substantive_depth_type: runtime-wrapper
     secondary_substantive_depth_types: []
@@ -1971,7 +2197,50 @@ buckets:
     runtime_readiness: live
     surface_visibility: internal-infrastructure
     governance_status: runtime-delivery
-    provenance_confidence: null
+    provenance_confidence:
+    conceptual_overlay_tags:
+    - wrapper-and-delivery-infrastructure
+    allowed_ai_operation_families: []
+    prohibited_or_nonprimary_usage:
+    - family_code: 0
+      reason: wrapper/registry; not substrate
+    counts:
+      file_count: 1
+      entry_count: 1
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
+      promoted_canonical_count: 0
+      staged_only_count: 0
+      wrapper_only_count: 1
+      provenance_only_count: 0
+      direct_runtime_eligible_count: 0
+      unresolved_trace_count: 0
+    architecture_scores:
+      directness_score: 1
+      runtime_readiness_score: 5
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
+    notes: Enumerated runtime registry artifact runtime_bundle_registry.json.
+    unresolved_trace_gaps: []
+    last_audited: '2026-04-19T00:00:00Z'
+    last_audited_by: codex-pr19-fix-pass
+  - primary_bucket: H
+    primary_subbucket: H.3.surface_search_index
+    repo_path_family:
+    - content/40_runtime/search_indexes/surface_search_index.json
+    file_identity: surface_search_index.json
+    source_layer_type: runtime-delivery
+    substantive_depth_type: runtime-wrapper
+    secondary_substantive_depth_types: []
+    directness_class: delivery-only
+    runtime_readiness: live
+    surface_visibility: internal-infrastructure
+    governance_status: runtime-delivery
+    provenance_confidence:
     conceptual_overlay_tags:
     - wrapper-and-delivery-infrastructure
     allowed_ai_operation_families: []
@@ -1979,40 +2248,37 @@ buckets:
     - family_code: 0
       reason: search index; not substrate
     counts:
-      file_count: null
-      entry_count: null
-      variant_count: null
-      family_count: null
-      domain_count: null
+      file_count: 1
+      entry_count: 1
+      variant_count: 1
+      family_count: 1
+      domain_count: 1
       promoted_canonical_count: 0
       staged_only_count: 0
-      wrapper_only_count: null
+      wrapper_only_count: 1
       provenance_only_count: 0
       direct_runtime_eligible_count: 0
       unresolved_trace_count: 0
     architecture_scores:
-      directness_score: 0
-      runtime_readiness_score: null
-      provenance_quality_score: null
-      governance_confidence_score: null
-      composition_usefulness_score: 0
-      diagnostic_usefulness_score: 0
-      flow_through_usefulness_score: 0
-    notes: surface_search_index.json and any other search indexes.
+      directness_score: 1
+      runtime_readiness_score: 5
+      provenance_quality_score: 3
+      governance_confidence_score: 3
+      composition_usefulness_score: 1
+      diagnostic_usefulness_score: 2
+      flow_through_usefulness_score: 1
+    notes: Enumerated runtime search index artifact surface_search_index.json.
     unresolved_trace_gaps: []
     last_audited: '2026-04-19T00:00:00Z'
-    last_audited_by: canon-reset-second-pass
-  bucket_notes: Bucket H is runtime delivery only. Not eligible as primary-substrate, diagnostic-rubric, or target-profile
-    for any AI operation family. Presence of a bundle does not confer substrate status on the bundle; referenced content is
-    classified separately in its own bucket.
-unresolved_traces: []
+    last_audited_by: codex-pr19-fix-pass
+  bucket_notes: Bucket H is runtime delivery only. Not eligible as primary-substrate, diagnostic-rubric, or target-profile for any AI operation family. Presence of a bundle does not confer substrate status on the bundle; referenced content is classified separately in its own bucket.
+unresolved_traces:
+- path: *1
+  subbucket: F.3.working_schemas_validators_build_artifacts
+  reason: No files matched repo_path_family during audit scan
 audit_history:
 - audit_id: audit-2026-04-19-canon-reset-second-pass
   audit_timestamp: '2026-04-19T00:00:00Z'
   audit_by: canon-reset-second-pass
   audit_scope: full
-  changes_summary: Initial ledger structure under the revised two-layer model. Eight buckets (A through H) with repo-native
-    sub-bucket structure. Bucket B uses per-file sub-bucket enumeration with Codex to replace the template entry with one
-    entry per file at audit. Bucket H is new (runtime delivery wrappers) and is split out from prior treatments of F.2/F.3.
-    Numeric counts and architecture scores are null pending first evidence-based audit. Conceptual overlay tags (Layer B)
-    are applied provisionally on repo-native entries; Codex refines per file at audit.
+  changes_summary: Initial ledger structure under the revised two-layer model. Eight buckets (A through H) with repo-native sub-bucket structure. Bucket B uses per-file sub-bucket enumeration with Codex to replace the template entry with one entry per file at audit. Bucket H is new (runtime delivery wrappers) and is split out from prior treatments of F.2/F.3. Numeric counts and architecture scores are null pending first evidence-based audit. Conceptual overlay tags (Layer B) are applied provisionally on repo-native entries; Codex refines per file at audit.
