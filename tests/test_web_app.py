@@ -131,8 +131,17 @@ def test_create_project_persists_setup_context(tmp_path: Path):
     spec_payload = web_app_module._load_artifact_for_read(saved.spec_id)
     assert spec_payload["metadata"]["type"] == "novel_spec"
     assert spec_payload["lock_status"] == "unlocked"
+    assert spec_payload["metadata"]["tags"] == []
+    assert "Archive Siege" not in json.dumps(spec_payload)
     assert spec_payload["chapter_plan"]["chapter_count"] == 24
+    assert spec_payload["chapter_plan"]["chapter_targets"] == [
+        f"Chapter {index}: Extend Blueprint chapter intent."
+        for index in range(1, 25)
+    ]
     assert spec_payload["commercial_positioning"]["genre"] == "Fantasy"
+    assert spec_payload["commercial_positioning"]["promise_statement"] == "A hidden city wakes."
+    assert spec_payload["characters"] == []
+    assert spec_payload["story_architecture"]["framework_id"] is None
 
 
 def test_blueprint_provision_endpoint_creates_shell_for_legacy_project(tmp_path: Path):
@@ -145,8 +154,20 @@ def test_blueprint_provision_endpoint_creates_shell_for_legacy_project(tmp_path:
     record = web_app_module._load_project_record(project_id)
 
     # Simulate a legacy pre-fix project with no spec_id/artifact.
+    original_spec_id = record.spec_id
     record = record.model_copy(update={"spec_id": None})
     web_app_module._save_project_record(record)
+    if original_spec_id:
+        artifact_path = web_app_module._artifact_path(original_spec_id)
+        if artifact_path.exists():
+            artifact_path.unlink()
+
+    legacy_handoff = client.get(f"/api/projects/{project_id}/handoff-state")
+    assert legacy_handoff.status_code == 200
+    legacy_body = legacy_handoff.json()
+    assert legacy_body["project_lifecycle"] == "setup"
+    assert legacy_body["recommended_surfaces"][0]["surface"] == "blueprint"
+    assert legacy_body["recommended_surfaces"][0]["label"] == "Create Blueprint"
 
     first = client.post(f"/api/projects/{project_id}/blueprint/provision")
     assert first.status_code == 200
@@ -212,6 +233,29 @@ def test_project_handoff_uses_project_evidence_without_active_session(tmp_path: 
     assert payload["workflow_phase"] == "planning_exists_drafting_not_started"
     assert payload["spec_locked"] is True
     assert payload["recommended_surfaces"][0]["surface"] == "planning-studio"
+
+
+def test_project_handoff_after_project_creation_starts_on_blueprint_shell(tmp_path: Path):
+    client = _build_client(tmp_path)
+    created = client.post(
+        "/api/projects",
+        json={"title": "Auto Blueprint", "workflow_mode": "hybrid", "context": {}},
+    )
+    assert created.status_code == 200
+    project_id = created.json()["project_id"]
+
+    handoff = client.get(f"/api/projects/{project_id}/handoff-state")
+    assert handoff.status_code == 200
+    body = handoff.json()
+    assert body["workflow_status"] == "running"
+    assert body["workflow_phase"] == "blueprint_exists_not_locked"
+    assert body["project_lifecycle"] == "blueprint_in_progress"
+    assert body["spec_locked"] is False
+    assert body["progress"]["current_stage"] == "Blueprint"
+    assert body["recommended_surfaces"][0]["surface"] == "blueprint"
+    assert body["recommended_surfaces"][0]["label"] == "Finish Blueprint"
+    assert body["draft_ready"] is False
+    assert "Blueprint must be locked before drafting." in body["draft_blockers"]
 
 
 def test_runs_endpoint_does_not_auto_include_seeded_archive_siege(tmp_path: Path):
@@ -2356,7 +2400,7 @@ def test_workflow_state_survives_empty_file(tmp_path: Path, monkeypatch):
 
 
 def test_project_handoff_state_exposes_semantic_phase_fields(tmp_path: Path):
-    """Handoff-state includes semantic phase/substatus derived from durable evidence."""
+    """Handoff-state reflects the default post-create Blueprint-shell lifecycle."""
     client = _build_client(tmp_path)
     created = client.post(
         "/api/projects",
@@ -2372,8 +2416,8 @@ def test_project_handoff_state_exposes_semantic_phase_fields(tmp_path: Path):
     handoff = client.get(f"/api/projects/{project_id}/handoff-state")
     assert handoff.status_code == 200
     body = handoff.json()
-    assert body["workflow_status"] == "not_started"
-    assert body["workflow_phase"] == "no_work_started"
+    assert body["workflow_status"] == "running"
+    assert body["workflow_phase"] == "blueprint_exists_not_locked"
     assert isinstance(body["workflow_substatus"], str)
     assert body["workflow_substatus"]
 

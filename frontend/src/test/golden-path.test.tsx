@@ -377,7 +377,8 @@ describe('Golden Path — Blueprint Review Confidence Flow', () => {
     expect(screen.getByRole('link', { name: /Edit in Blueprint/i })).toHaveAttribute('href', '/blueprint?project_id=PROJ-001&focus=SPEC-001');
 
     const lockButton = screen.getByRole('button', { name: /Lock Blueprint and continue/i });
-    expect(screen.getByRole('button', { name: /Save Blueprint and return to Blueprint/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Return to Blueprint/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Blueprint and return to Blueprint/i })).not.toBeInTheDocument();
     expect(lockButton).toBeDisabled();
     expect(screen.getByText(/Confirm your review above to lock the Blueprint/i)).toBeInTheDocument();
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
@@ -401,7 +402,7 @@ describe('Golden Path — Blueprint Review Confidence Flow', () => {
       expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
     });
 
-    await user.click(screen.getByRole('button', { name: /Save Blueprint and return to Blueprint/i }));
+    await user.click(screen.getByRole('button', { name: /Return to Blueprint/i }));
     expect(await screen.findByText('Blueprint Surface')).toBeInTheDocument();
     expect(mockLockAndContinue).not.toHaveBeenCalled();
   });

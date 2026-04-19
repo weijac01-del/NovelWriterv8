@@ -62,6 +62,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 - Project switch handling rewrites project-scoped return links to avoid stale-project replay.
 - Missing/deleted project handling prevents stale project-ID re-persistence during reentry.
 - Project handoff/progress state derives from durable evidence (Blueprint/planning/chapter/revision/export artifacts) rather than guided-session status alone.
+- Project Overview / handoff truth treats a newly auto-provisioned unlocked Blueprint shell as Blueprint-in-progress, recommends Blueprint as the next owner surface, and routes legacy no-Blueprint projects to Blueprint creation rather than implying Guided Workflow is required.
 
 ### Document detail and export behavior
 - Document Detail surfaces writer-facing blocked/repair guidance for missing governance/runtime metadata rather than permissive defaults.

@@ -1275,18 +1275,10 @@ def _apply_project_setup_context_to_blueprint(
             target_chapters = None
         if target_chapters and target_chapters > 0:
             chapter_plan["chapter_count"] = target_chapters
-            targets = chapter_plan.get("chapter_targets")
-            if isinstance(targets, list):
-                if len(targets) < target_chapters:
-                    targets.extend(
-                        [
-                            f"Chapter {index}: Extend Blueprint chapter intent."
-                            for index in range(len(targets) + 1, target_chapters + 1)
-                        ]
-                    )
-                elif len(targets) > target_chapters:
-                    del targets[target_chapters:]
-                chapter_plan["chapter_targets"] = targets
+            chapter_plan["chapter_targets"] = [
+                f"Chapter {index}: Extend Blueprint chapter intent."
+                for index in range(1, target_chapters + 1)
+            ]
 
     if target_word_count_raw:
         try:
@@ -1298,31 +1290,118 @@ def _apply_project_setup_context_to_blueprint(
 
 
 def _build_project_blueprint_shell(record: ProjectRecord, spec_id: str) -> dict[str, Any]:
-    payload = _load_classified_json(
-        EXAMPLE_DIR / "novel_spec.json",
-        allow_non_live=False,
-        context="Blueprint shell template",
-    )
-    payload.pop("_classification", None)
-    metadata = payload.setdefault("metadata", {})
-    metadata["id"] = spec_id
-    metadata["type"] = "novel_spec"
-    metadata["status"] = "draft"
-    metadata["summary"] = f"Blueprint draft for {record.title}."
-    metadata["depends_on"] = []
-
-    payload["lock_status"] = "unlocked"
+    created_on = datetime.now(tz=UTC).date().isoformat()
+    payload = NovelSpec.model_validate(
+        {
+            "metadata": {
+                "id": spec_id,
+                "type": "novel_spec",
+                "status": "draft",
+                "version": "v1.0",
+                "created": created_on,
+                "updated": created_on,
+                "depends_on": [],
+                "tags": [],
+                "provenance": {"source": "generated", "rights": "owned"},
+                "summary": f"Blueprint draft for {record.title}.",
+            },
+            "lock_status": "unlocked",
+            "mode_metadata": _project_mode_metadata(record.project_id),
+            "governance": {
+                "lifecycle_state": "draft",
+                "review_state": "unreviewed",
+                "governing_state": "unlocked",
+                "freshness_state": "fresh",
+                "readiness_state": "not_checked",
+                "reconcile_state": "not_required",
+                "export_state": "not_ready",
+                "compatibility_fields": {
+                    "metadata.status": "draft",
+                    "lock_status": "unlocked",
+                },
+                "notes": [],
+            },
+            "linked_documents": [],
+            "dependencies": [],
+            "governing_baseline": None,
+            "compiled_governing_snapshot": None,
+            "schema_authority": None,
+            "child_document_summaries": [],
+            "commercial_positioning": {
+                "genre": "",
+                "subgenre": "",
+                "audience_segment": "",
+                "promise_statement": "",
+                "trope_bundle": {"must": [], "prefer": [], "avoid": []},
+                "comps_shape": [],
+                "series_strategy": "",
+            },
+            "story_architecture": {
+                "beat_model": "",
+                "framework_id": None,
+                "framework_notes": "",
+                "act_summaries": [],
+                "midpoint_turn": "",
+                "climax_design": "",
+                "theme_statement": "",
+                "twist_budget": 0,
+            },
+            "characters": [],
+            "relationships": [],
+            "setting_plan": {
+                "setting_overview": "",
+                "rules": [],
+                "locations": [],
+            },
+            "world_rules": [],
+            "chapter_plan": {
+                "chapter_count": 0,
+                "target_word_count": 0,
+                "chapter_targets": [],
+                "pov_plan": "",
+                "cliffhanger_cadence": "",
+            },
+            "style_controls": {
+                "palette_id": "STYLE-PRESET-DEFAULT",
+                "tone": 0.5,
+                "diction": 0.5,
+                "rhythm": 0.5,
+                "narration_distance": 0.5,
+                "content_intensity": 0.5,
+                "banned_moves": [],
+            },
+            "runtime_controls": {
+                "genre_bundle_id": None,
+                "style_preset_id": None,
+                "selected_packs": {},
+                "control_notes": [],
+            },
+            "continuity_plan": {
+                "canonical_facts": [],
+                "setup_payoff_pairs": [],
+                "unresolved_threads": [],
+            },
+            "qa_expectations": [],
+            "revision_posture": {
+                "priorities": [],
+                "non_regression_constraints": [],
+            },
+            "export_posture": {
+                "working_bundle": {
+                    "scope": "project",
+                    "required_artifacts": [],
+                    "audit_notes": [],
+                },
+                "release_bundle": {
+                    "scope": "release",
+                    "required_artifacts": [],
+                    "audit_notes": [],
+                },
+            },
+        }
+    ).model_dump(mode="json")
     payload["lock_owner"] = None
     payload["lock_reason"] = None
-    payload["mode_metadata"] = _project_mode_metadata(record.project_id)
-
-    # Shell Blueprint has no approved downstream governance snapshot yet.
-    payload["governance"] = {}
-    payload["linked_documents"] = []
-    payload["dependencies"] = []
-    payload["governing_baseline"] = {}
-    payload["compiled_governing_snapshot"] = {}
-
     _apply_project_setup_context_to_blueprint(payload, record.setup_context)
 
     now = datetime.now(tz=UTC).isoformat()
@@ -11274,13 +11353,11 @@ def create_app() -> FastAPI:
                 "blueprint_locked_planning_not_seeded",
                 "Blueprint is locked, but planning has not been seeded.",
             )
-        if has_project_activity:
-            return (
-                "setup",
-                "setup_exists_blueprint_not_created",
-                "Project setup exists, but a Blueprint has not been created yet.",
-            )
-        return ("not_started", "no_work_started", "No durable project work exists yet.")
+        return (
+            "setup",
+            "setup_exists_blueprint_not_created",
+            "Project setup exists, but a Blueprint has not been created yet.",
+        )
 
     def _action_gate(allowed: bool, reasons: list[str], surface: str) -> dict[str, Any]:
         return {
@@ -11533,6 +11610,8 @@ def create_app() -> FastAPI:
             workflow_status = "running"
         elif has_failed_run:
             workflow_status = "failed"
+        elif artifact_evidence_error:
+            workflow_status = "not_started"
         elif export_ready:
             workflow_status = "completed"
         elif has_project_activity:
@@ -11674,22 +11753,22 @@ def create_app() -> FastAPI:
                         "params": {},
                     }
                 )
+        elif spec_payload is None:
+            recommended_surfaces.append(
+                {
+                    "surface": "blueprint",
+                    "label": "Create Blueprint",
+                    "reason": "Project setup exists, but the governing Blueprint still needs to be created on the Blueprint surface",
+                    "priority": 1,
+                    "params": {},
+                }
+            )
         elif not has_project_activity:
             recommended_surfaces.append(
                 {
                     "surface": "workflow",
                     "label": "Start Workflow",
                     "reason": "Begin the guided workflow for this project",
-                    "priority": 1,
-                    "params": {},
-                }
-            )
-        elif spec_payload is None:
-            recommended_surfaces.append(
-                {
-                    "surface": "workflow",
-                    "label": "Generate Blueprint",
-                    "reason": "Project setup exists, but the governing Blueprint has not been created yet",
                     "priority": 1,
                     "params": {},
                 }

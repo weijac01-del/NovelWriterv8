@@ -1,9 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { BlueprintPage } from '../pages/BlueprintPage';
-import { provisionProjectBlueprint } from '../api/client';
+import { getArtifactDetail, getArtifacts, provisionProjectBlueprint } from '../api/client';
 
 // Fresh project: no spec artifact exists, empty artifacts list
 vi.mock('../api/client', () => ({
@@ -70,6 +70,12 @@ vi.mock('react-router-dom', async () => {
 });
 
 describe('BlueprintPage fresh project (no spec artifact)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(getArtifacts).mockResolvedValue({ artifacts: [] } as never);
+    vi.mocked(getArtifactDetail).mockResolvedValue({ artifact: {} } as never);
+  });
+
   it('creates a Blueprint shell on the Blueprint surface', async () => {
     const user = userEvent.setup();
     renderWithProviders(<BlueprintPage />);
@@ -131,5 +137,81 @@ describe('BlueprintPage fresh project (no spec artifact)', () => {
 
     expect(screen.getByText('Blueprint Sections')).toBeInTheDocument();
     expect(screen.queryByText(/Foundation Documents/i)).not.toBeInTheDocument();
+  });
+});
+
+describe('BlueprintPage default auto-provisioned project path', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(getArtifacts).mockResolvedValue({
+      artifacts: [
+        {
+          artifact_id: 'SPEC-001',
+          type: 'novel_spec',
+          lock_status: 'unlocked',
+          project_id: 'PROJ-001',
+          checkpoint_id: null,
+          producer_step: 'project_bootstrap',
+          project_ids: ['PROJ-001'],
+          run_ids: [],
+          revision_id: 'SPEC-001',
+          revision_count: 1,
+          updated_at: '2026-01-01T00:00:00Z',
+          updated_by: 'project-bootstrap',
+        },
+      ],
+    } as never);
+    vi.mocked(getArtifactDetail).mockResolvedValue({
+      artifact: {
+        metadata: {
+          id: 'SPEC-001',
+          type: 'novel_spec',
+          status: 'draft',
+          version: 'v1.0',
+          created: '2026-01-01',
+          updated: '2026-01-01',
+          depends_on: [],
+          tags: [],
+          provenance: { source: 'generated', rights: 'owned' },
+          summary: 'Blueprint draft for My Fresh Novel.',
+        },
+        lock_status: 'unlocked',
+        commercial_positioning: {
+          genre: '',
+          subgenre: '',
+          audience_segment: '',
+          promise_statement: '',
+          trope_bundle: { must: [], prefer: [], avoid: [] },
+          comps_shape: [],
+          series_strategy: '',
+        },
+        story_architecture: {
+          beat_model: '',
+          framework_id: null,
+          framework_notes: '',
+          act_summaries: [],
+          midpoint_turn: '',
+          climax_design: '',
+          theme_statement: '',
+          twist_budget: 0,
+        },
+        chapter_plan: {
+          chapter_count: 0,
+          target_word_count: 0,
+          chapter_targets: [],
+          pov_plan: '',
+          cliffhanger_cadence: '',
+        },
+      },
+    } as never);
+  });
+
+  it('opens the default Blueprint surface directly instead of showing the legacy create card', async () => {
+    renderWithProviders(<BlueprintPage />);
+
+    expect(await screen.findByTestId('blueprint-sections')).toBeInTheDocument();
+    expect(screen.queryByTestId('blueprint-fresh-state')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Create Blueprint/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Generate in Guided Workflow/i })).not.toBeInTheDocument();
   });
 });

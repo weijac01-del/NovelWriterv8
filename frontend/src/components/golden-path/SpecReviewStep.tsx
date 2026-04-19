@@ -202,7 +202,7 @@ export function SpecReviewStep({
               type="button"
               onClick={onReturnToBlueprint}
             >
-              Save Blueprint and return to Blueprint
+              Return to Blueprint
             </button>
           )}
           <button
