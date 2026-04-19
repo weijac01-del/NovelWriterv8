@@ -104,4 +104,30 @@ describe('SettingsPage', () => {
     expect(screen.getByText('Connected to https://engine.example.com')).toBeInTheDocument();
     expect(screen.getByText('Saved')).toBeInTheDocument();
   });
+
+  it('renders Appearance card and Writing tools section as separate sibling layout regions', async () => {
+    mockGetProviders.mockResolvedValue({ providers: [] });
+
+    renderWithRoute(<SettingsPage />, '/settings', '/settings');
+
+    // Both headings must be visible at the same time — not hidden behind tabs or accordions
+    const appearanceHeading = await screen.findByRole('heading', { name: 'Appearance' });
+    const writingToolsHeading = await screen.findByRole('heading', { name: 'Writing tools' });
+    expect(appearanceHeading).toBeInTheDocument();
+    expect(writingToolsHeading).toBeInTheDocument();
+
+    // They must share a common ancestor (.settings-page) meaning they're
+    // both in the same CSS grid layout — not sequential in separate tab panels
+    const settingsPage = appearanceHeading.closest('.settings-page');
+    expect(settingsPage).not.toBeNull();
+    expect(settingsPage).toContainElement(writingToolsHeading);
+
+    // The writing tools section must be inside .settings-writing-tools-section
+    const writingToolsSection = writingToolsHeading.closest('.settings-writing-tools-section');
+    expect(writingToolsSection).not.toBeNull();
+
+    // Appearance card must be a direct child of .settings-page (not nested in writing-tools)
+    const appearanceCard = appearanceHeading.closest('.card') ?? appearanceHeading.parentElement;
+    expect(writingToolsSection).not.toContainElement(appearanceCard as HTMLElement);
+  });
 });

@@ -36,7 +36,7 @@ type ExportReadinessStatus =
 function blockerGroupTitle(category: ExportBlockerEntry['category']) {
   switch (category) {
     case 'blueprint':
-      return 'Blueprint readiness';
+      return 'Story setup';
     case 'chapter_approval':
       return 'Chapter progress';
     case 'editorial':
@@ -46,7 +46,7 @@ function blockerGroupTitle(category: ExportBlockerEntry['category']) {
     case 'revision':
       return 'Revisions';
     case 'governance':
-      return 'Blueprint checks';
+      return 'Readiness checks';
     default:
       return 'Other blockers';
   }
@@ -55,7 +55,7 @@ function blockerGroupTitle(category: ExportBlockerEntry['category']) {
 function blockerGroupSummary(category: ExportBlockerEntry['category'], count: number) {
   switch (category) {
     case 'blueprint':
-      return `${count} Blueprint decision${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} attention.`;
+      return `${count} setup item${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} attention before you can export.`;
     case 'chapter_approval':
       return `${count} chapter${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} drafting or approval.`;
     case 'editorial':
@@ -412,7 +412,7 @@ export function ExportPage() {
           {hasLayeredStatusMismatch ? (
             <DetailsDisclosure title="Why export may still be blocked">
               <p className="text-sm text-muted" data-testid="export-layered-status-note" style={{ margin: 0 }}>
-                Some progress signals may show as ready before all writer-facing checks are resolved. The blocker list above is the source of truth for when export can run.
+                Some checks may appear complete before all steps are fully resolved. The blocker list above is what you need to clear before export can run.
               </p>
             </DetailsDisclosure>
           ) : null}

@@ -749,7 +749,7 @@ describe('ExportPage integration', () => {
 
       // Must appear in blockers section, NOT warnings
       expect(await screen.findByTestId('export-unblock-primary')).toBeInTheDocument();
-      expect(screen.getByText('Blueprint checks')).toBeInTheDocument();
+      expect(screen.getByText('Readiness checks')).toBeInTheDocument();
       // The page should not say Ready when governance blocks
       const notReadyBadges = screen.getAllByText('Blocked');
       expect(notReadyBadges.length).toBeGreaterThanOrEqual(1);
@@ -1800,7 +1800,7 @@ describe('No-regression checks', () => {
     expect(screen.queryByTestId('export-layered-status-note')).not.toBeInTheDocument();
     fireEvent.click(mismatchDisclosure);
     expect(screen.getByTestId('export-layered-status-note')).toHaveTextContent(
-      'The blocker list above is the source of truth for when export can run.',
+      'The blocker list above is what you need to clear before export can run.',
     );
   });
 

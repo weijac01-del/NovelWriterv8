@@ -90,6 +90,34 @@ describe('project selection page', () => {
     expect(screen.queryByRole('button', { name: /create your first project/i })).not.toBeInTheDocument();
   });
 
+  it('renders project cards in a grid container for multi-project density', async () => {
+    useAppStore.setState({
+      currentProjectId: null,
+      currentProjectTitle: null,
+      currentProjectRecord: null,
+      lastProjectId: null,
+    });
+
+    renderWithRoute(<ProjectSelectionPage />, '/projects', '/projects');
+
+    // Wait for projects to load
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { name: /Your Projects/ })).toBeInTheDocument(),
+    );
+
+    // Project cards must be rendered inside .project-cards-grid for CSS grid layout
+    const grid = document.querySelector('.project-cards-grid');
+    expect(grid).not.toBeNull();
+
+    // Both projects render as article elements inside the grid
+    const cards = grid?.querySelectorAll('article.project-card');
+    expect(cards?.length).toBeGreaterThanOrEqual(2);
+
+    // Each card shows a project title
+    expect(screen.getByText('Test Project')).toBeInTheDocument();
+    expect(screen.getByText('Second Project')).toBeInTheDocument();
+  });
+
   it('selecting an existing project still navigates to that project dashboard', async () => {
     const user = userEvent.setup();
 
