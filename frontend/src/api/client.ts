@@ -967,3 +967,95 @@ export const getGovernedSurfaceBundle = (surface: GovernedSurfaceName) =>
 
 export const getGovernedFrameworkRegistry = () =>
   request<GovernedFrameworkRegistry>('/api/governed-content/framework-registry');
+
+// ---------------------------------------------------------------------------
+// V2 Planning-Document Import (Wave 1: Chapter Packets only)
+// ---------------------------------------------------------------------------
+
+export interface V2ImportResponse {
+  review_artifact: {
+    target_summary: string;
+    result_status: string;
+    parsed_fields: Record<string, unknown>;
+    synthesized_preview: string;
+    warnings: string[];
+    open_questions: string[];
+    unmapped_source_material: string[];
+    validation_failures: Array<{
+      error_code: string;
+      message: string;
+      field_path?: string | null;
+      severity: string;
+    }>;
+    classification: string;
+  };
+  envelope: Record<string, unknown> | null;
+  mapped_fields?: Record<string, unknown>;
+}
+
+export interface V2CommitResponse {
+  success: boolean;
+  committed_fields: Record<string, unknown>;
+  document_kind: string;
+  document_id: string;
+  error?: string;
+}
+
+export interface V2GeneratePromptResponse {
+  content: string;
+  filename: string;
+}
+
+export const v2ImportFile = async (
+  file: File,
+  projectId: string,
+  documentKind: string,
+  documentId: string,
+): Promise<V2ImportResponse> => {
+  const endpoint = '/api/planning/v2/import';
+  const resolvedProjectId = requireProjectId(projectId, endpoint, 'POST');
+  const params = new URLSearchParams({
+    project_id: resolvedProjectId,
+    document_kind: documentKind,
+    document_id: documentId,
+  });
+  const formData = new FormData();
+  formData.append('file', file);
+  return request<V2ImportResponse>(`${endpoint}?${params}`, { method: 'POST', body: formData });
+};
+
+export const v2CommitImport = async (
+  projectId: string,
+  documentKind: string,
+  documentId: string,
+  envelope: Record<string, unknown>,
+): Promise<V2CommitResponse> => {
+  return request<V2CommitResponse>('/api/planning/v2/commit', {
+    method: 'POST',
+    body: JSON.stringify({
+      project_id: projectId,
+      document_kind: documentKind,
+      document_id: documentId,
+      envelope,
+    }),
+  });
+};
+
+export const v2GeneratePrompt = async (
+  projectId: string,
+  documentKind: string,
+  documentId: string,
+  targetLabel: string,
+  extraContext?: string,
+): Promise<V2GeneratePromptResponse> => {
+  return request<V2GeneratePromptResponse>('/api/planning/v2/generate-prompt', {
+    method: 'POST',
+    body: JSON.stringify({
+      project_id: projectId,
+      document_kind: documentKind,
+      document_id: documentId,
+      target_label: targetLabel,
+      extra_context: extraContext ?? '',
+    }),
+  });
+};

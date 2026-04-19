@@ -97,7 +97,7 @@ export function V2ImportModal({
         <Dialog.Overlay className="dialog-overlay" />
         <Dialog.Content className="dialog-content" aria-describedby="v2-import-description">
           <Dialog.Title>
-            Import Planning Data — {CLASSIFICATION_LABELS[documentKind as ClassificationState] ?? documentKind}
+            Import Planning Data — {documentLabel}
           </Dialog.Title>
           <p id="v2-import-description" className="text-muted">
             Upload an AI-generated result file for: <strong>{documentLabel}</strong>

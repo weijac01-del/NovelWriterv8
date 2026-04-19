@@ -41,11 +41,13 @@ def validate_commit_allowed(
     """Check whether commit should be allowed.
 
     Returns ``None`` if commit is allowed, or an error message if blocked.
+    Only acceptable results can be committed.
     """
-    if validation.classification == ClassificationState.malformed:
-        return "Cannot commit a malformed result."
-    if validation.classification == ClassificationState.ambiguous:
-        return "Cannot commit an ambiguous result without explicit user resolution."
+    if validation.classification != ClassificationState.acceptable:
+        return (
+            f"Cannot commit: classification is '{validation.classification.value}'. "
+            "Only results classified as 'acceptable' can be committed."
+        )
     return None
 
 
