@@ -1,0 +1,791 @@
+{
+  "family": "repair_precedents",
+  "final_staged_record_count": 50,
+  "live_record_disposition": {
+    "kept_reused": [],
+    "rewritten": [
+      "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "PREC-CONT-HIGH-PUBLIC-V1",
+      "PREC-CONT-HIGH2-CASCADE-V1",
+      "PREC-CONT-LOW-LOCAL-V1",
+      "PREC-CONT-MEDIUM-HOLDING-V1",
+      "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "PREC-CONTR-HIGH-PUBLIC-V1",
+      "PREC-CONTR-HIGH2-CASCADE-V1",
+      "PREC-CONTR-LOW-LOCAL-V1",
+      "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "PREC-DICT-HIGH-PUBLIC-V1",
+      "PREC-DICT-HIGH2-CASCADE-V1",
+      "PREC-DICT-LOW-LOCAL-V1",
+      "PREC-DICT-MEDIUM-HOLDING-V1",
+      "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "PREC-EXPO-HIGH-PUBLIC-V1",
+      "PREC-EXPO-HIGH2-CASCADE-V1",
+      "PREC-EXPO-LOW-LOCAL-V1",
+      "PREC-EXPO-MEDIUM-HOLDING-V1",
+      "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "PREC-PACE-HIGH-PUBLIC-V1",
+      "PREC-PACE-HIGH2-CASCADE-V1",
+      "PREC-PACE-LOW-LOCAL-V1",
+      "PREC-PACE-MEDIUM-HOLDING-V1",
+      "PREC-RELN-CRITICAL-GLOBAL-V1",
+      "PREC-RELN-HIGH-PUBLIC-V1",
+      "PREC-RELN-HIGH2-CASCADE-V1",
+      "PREC-RELN-LOW-LOCAL-V1",
+      "PREC-RELN-MEDIUM-HOLDING-V1",
+      "PREC-SCENE-CRITICAL-GLOBAL-V1",
+      "PREC-SCENE-HIGH-PUBLIC-V1",
+      "PREC-SCENE-HIGH2-CASCADE-V1",
+      "PREC-SCENE-LOW-LOCAL-V1",
+      "PREC-SCENE-MEDIUM-HOLDING-V1",
+      "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+      "PREC-STRUCT-HIGH-PUBLIC-V1",
+      "PREC-STRUCT-HIGH2-CASCADE-V1",
+      "PREC-STRUCT-LOW-LOCAL-V1",
+      "PREC-STRUCT-MEDIUM-HOLDING-V1",
+      "PREC-VOICE-CRITICAL-GLOBAL-V1",
+      "PREC-VOICE-HIGH-PUBLIC-V1",
+      "PREC-VOICE-HIGH2-CASCADE-V1",
+      "PREC-VOICE-LOW-LOCAL-V1",
+      "PREC-VOICE-MEDIUM-HOLDING-V1",
+      "PREC-WORLD-CRITICAL-GLOBAL-V1",
+      "PREC-WORLD-HIGH-PUBLIC-V1",
+      "PREC-WORLD-HIGH2-CASCADE-V1",
+      "PREC-WORLD-LOW-LOCAL-V1",
+      "PREC-WORLD-MEDIUM-HOLDING-V1"
+    ],
+    "replaced": []
+  },
+  "same_category_severity_collisions_found": [
+    {
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-CONT-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-CONT-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-CONT-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-CONTR-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-DICT-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-DICT-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-DICT-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-EXPO-HIGH-PUBLIC-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-EXPO-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-EXPO-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-EXPO-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-EXPO-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-PACE-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-PACE-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-PACE-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-RELN-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-SCENE-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-SCENE-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-STRUCT-HIGH-PUBLIC-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-STRUCT-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-STRUCT-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-STRUCT-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-STRUCT-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-VOICE-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-VOICE-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-VOICE-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-WORLD-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-WORLD-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    },
+    {
+      "record_id": "PREC-WORLD-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+        "similarity": 1.0
+      }
+    }
+  ],
+  "same_severity_category_collisions_found": [
+    {
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-CONT-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-CONT-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-CONT-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-CONTR-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONT-LOW-LOCAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONT-MEDIUM-HOLDING-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "similarity": 0.913
+      }
+    },
+    {
+      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.913
+      }
+    },
+    {
+      "record_id": "PREC-DICT-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.913
+      }
+    },
+    {
+      "record_id": "PREC-DICT-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+        "similarity": 0.913
+      }
+    },
+    {
+      "record_id": "PREC-DICT-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+        "similarity": 0.913
+      }
+    },
+    {
+      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-EXPO-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-EXPO-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-EXPO-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-EXPO-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-PACE-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-PACE-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-PACE-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-RELN-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-SCENE-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-SCENE-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-STRUCT-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-STRUCT-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-STRUCT-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-STRUCT-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-VOICE-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-VOICE-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-VOICE-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+        "similarity": 0.933
+      }
+    },
+    {
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "similarity": 0.913
+      }
+    },
+    {
+      "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.913
+      }
+    },
+    {
+      "record_id": "PREC-WORLD-HIGH2-CASCADE-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "similarity": 0.913
+      }
+    },
+    {
+      "record_id": "PREC-WORLD-LOW-LOCAL-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+        "similarity": 0.913
+      }
+    },
+    {
+      "record_id": "PREC-WORLD-MEDIUM-HOLDING-V1",
+      "overlap_with": {
+        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+        "similarity": 0.913
+      }
+    }
+  ],
+  "pack_wide_boilerplate_seams_found": [
+    "continuity_risks",
+    "downstream_uses",
+    "escalation_rule",
+    "validation_checks",
+    "provenance-template",
+    "linked-construct/rationale",
+    "repair_implication",
+    "runtime-summary duplication risk"
+  ],
+  "validator_rules_the_integration_pass_must_implement": [
+    "rule_1",
+    "rule_2",
+    "rule_3",
+    "rule_4",
+    "rule_5",
+    "rule_6",
+    "rule_7",
+    "rule_8",
+    "rule_9",
+    "rule_10",
+    "rule_11",
+    "rule_12"
+  ],
+  "unresolved_link_target_limitations": [
+    "Link targets are existence-based selections; integration should perform qualitative rationale review."
+  ]
+}

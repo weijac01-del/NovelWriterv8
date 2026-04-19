@@ -1,0 +1,89 @@
+{
+  "continuity_risks": [
+    "Partial pacing_distortion fixes can reintroduce hidden defects in callbacks.",
+    "Over-correction of pacing_distortion may destabilize adjacent quality dimensions."
+  ],
+  "defect_category": "pacing_distortion",
+  "definition": "Operational repair precedent for pacing_distortion at high-public severity focused on tempo calibration, drag/compression control, and event-weight matching.",
+  "detection_signals": [
+    "Primary indicator: tempo calibration, drag/compression control, and event-weight matching defect is observable at high-public level.",
+    "Cause trace indicates scene durations and transition compression became mismatched to event consequence weight.",
+    "Post-edit replay still reproduces pacing_distortion symptoms after superficial edits.",
+    "Boundary check confirms defect remains localized."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Classifies pacing_distortion failure evidence for high-public handling.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Guides operative repair sequencing for pacing_distortion.",
+      "use_case": "repair"
+    },
+    {
+      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
+      "use_case": "constraint_enforcement"
+    }
+  ],
+  "escalation_rule": "Escalate if any reader-visible defect survives first full repair cycle. Category trigger: escalate when pacing_distortion resolution changes governing project truth.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [
+    "Genre sensitivity: ensure pacing_distortion repair preserves consequence signaling."
+  ],
+  "human_review_trigger": "pacing_distortion requires adjudication when repair alters canonical commitments. Human review strongly recommended before acceptance.",
+  "likely_cause": "scene durations and transition compression became mismatched to event consequence weight",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Context for pacing_distortion remediation at high-public severity.",
+      "record_id": "SLX-SUBE-STATUS-NEGOTIATION-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "Interaction rewrite shape supporting pacing_distortion repair.",
+      "record_id": "PPP-REFUSE-STATUS-ASYMMETRY-V1",
+      "relation": "repair_dialogue_shape"
+    }
+  ],
+  "provenance": {
+    "method": "staging_substantive_reauthoring",
+    "notes": "Staging re-authored to eliminate matrix boilerplate; category=pacing_distortion; severity_variant=HIGH-PUBLIC; pass=repair_precedents_preintegration_v1",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
+  "repair_implication": {
+    "downstream_use": "Used by planner for pacing_distortion triage/execution at high-public tier.",
+    "failure_if_ignored": "Ignoring this precedent allows pacing_distortion damage to persist or propagate beyond acceptable bounds.",
+    "repair_guidance": "Apply strategy tempo_high_public and fail open to human review if gates fail."
+  },
+  "repair_steps": [
+    "Identify first governing beat where pacing_distortion diverges.",
+    "Apply tempo repair at source before downstream symptoms.",
+    "Revalidate downstream chain for collateral defects caused by pacing_distortion repair."
+  ],
+  "repair_strategy": "tempo_high_public",
+  "scene_specific_notes": [
+    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving pacing_distortion."
+  ],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "reader-visible damage with immediate interpretive consequences in published-facing beats; category focus: tempo calibration, drag/compression control, and event-weight matching.",
+  "severity": "high",
+  "support_strength": "high",
+  "validation_checks": [
+    "Category check: verify tempo calibration, drag/compression control, and event-weight matching constraints now hold.",
+    "Severity check: confirm repaired scope matches high-public expectations.",
+    "Downstream check: no adjacent beat regresses after pacing_distortion repair."
+  ],
+  "voice_specific_notes": [],
+  "when_regeneration_is_required": "Regenerate when pacing_distortion cannot be repaired without recurring failures or cross-chapter collateral under high-public posture.",
+  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores tempo calibration, drag/compression control, and event-weight matching and downstream checks pass for high-public."
+}

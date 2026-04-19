@@ -1,0 +1,88 @@
+{
+  "continuity_risks": [
+    "Partial relational_incoherence fixes can reintroduce hidden defects in callbacks.",
+    "Over-correction of relational_incoherence may destabilize adjacent quality dimensions.",
+    "relational_incoherence at high2-cascade can dislocate linked constructs if cross-family references are not revalidated."
+  ],
+  "defect_category": "relational_incoherence",
+  "definition": "Operational repair precedent for relational_incoherence at high2-cascade severity focused on interpersonal logic, motivation consistency, and response credibility.",
+  "detection_signals": [
+    "Primary indicator: interpersonal logic, motivation consistency, and response credibility defect is observable at high2-cascade level.",
+    "Cause trace indicates character response logic diverged from established motives, trust history, or status dynamics.",
+    "Post-edit replay still reproduces relational_incoherence symptoms after superficial edits.",
+    "Dependency walk shows propagation across downstream beats/chapters."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Classifies relational_incoherence failure evidence for high2-cascade handling.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Guides operative repair sequencing for relational_incoherence.",
+      "use_case": "repair"
+    },
+    {
+      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
+      "use_case": "constraint_enforcement"
+    }
+  ],
+  "escalation_rule": "Escalate immediately after root-cause mapping; require human gate before commit. Category trigger: escalate when relational_incoherence resolution changes governing project truth.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [],
+  "human_review_trigger": "relational_incoherence requires adjudication when repair alters canonical commitments. Human review required for acceptance due to cascade risk.",
+  "likely_cause": "character response logic diverged from established motives, trust history, or status dynamics",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Context for relational_incoherence remediation at high2-cascade severity.",
+      "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "Anchors behavior while repairing relational_incoherence.",
+      "record_id": "VP-GRD-DETAIL-V1",
+      "relation": "voice_alignment_reference"
+    }
+  ],
+  "provenance": {
+    "method": "staging_substantive_reauthoring",
+    "notes": "Staging re-authored to eliminate matrix boilerplate; category=relational_incoherence; severity_variant=HIGH2-CASCADE; pass=repair_precedents_preintegration_v1",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
+  "repair_implication": {
+    "downstream_use": "Used by planner for relational_incoherence triage/execution at high2-cascade tier.",
+    "failure_if_ignored": "Ignoring this precedent allows relational_incoherence damage to persist or propagate beyond acceptable bounds.",
+    "repair_guidance": "Apply strategy motive_high2_cascade and fail open to human review if gates fail."
+  },
+  "repair_steps": [
+    "Identify first governing beat where relational_incoherence diverges.",
+    "Apply motive repair at source before downstream symptoms.",
+    "Revalidate downstream chain for collateral defects caused by relational_incoherence repair."
+  ],
+  "repair_strategy": "motive_high2_cascade",
+  "scene_specific_notes": [],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "multi-beat propagation spanning chapter boundaries with compounding collateral risk; category focus: interpersonal logic, motivation consistency, and response credibility.",
+  "severity": "high",
+  "support_strength": "high",
+  "validation_checks": [
+    "Category check: verify interpersonal logic, motivation consistency, and response credibility constraints now hold.",
+    "Severity check: confirm repaired scope matches high2-cascade expectations.",
+    "Downstream check: no adjacent beat regresses after relational_incoherence repair."
+  ],
+  "voice_specific_notes": [
+    "Voice guardrail: ensure relational_incoherence repair does not flatten speaker cadence."
+  ],
+  "when_regeneration_is_required": "Regenerate when relational_incoherence cannot be repaired without recurring failures or cross-chapter collateral under high2-cascade posture.",
+  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores interpersonal logic, motivation consistency, and response credibility and downstream checks pass for high2-cascade."
+}

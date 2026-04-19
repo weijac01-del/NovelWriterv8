@@ -1,0 +1,86 @@
+{
+  "continuity_risks": [
+    "Partial continuity_drift fixes can reintroduce hidden defects in callbacks.",
+    "Over-correction of continuity_drift may destabilize adjacent quality dimensions."
+  ],
+  "defect_category": "continuity_drift",
+  "definition": "Operational repair precedent for continuity_drift at low-local severity focused on sequence integrity, state carryover, and temporal anchor coherence.",
+  "detection_signals": [
+    "Primary indicator: sequence integrity, state carryover, and temporal anchor coherence defect is observable at low-local level.",
+    "Cause trace indicates timeline anchors and state handoff markers were edited without propagating downstream state references.",
+    "Post-edit replay still reproduces continuity_drift symptoms after superficial edits.",
+    "Boundary check confirms defect remains localized."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Classifies continuity_drift failure evidence for low-local handling.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Guides operative repair sequencing for continuity_drift.",
+      "use_case": "repair"
+    },
+    {
+      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
+      "use_case": "constraint_enforcement"
+    }
+  ],
+  "escalation_rule": "Escalate only after one targeted repair pass fails category-specific validation. Category trigger: escalate when continuity_drift resolution changes governing project truth.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [],
+  "likely_cause": "timeline anchors and state handoff markers were edited without propagating downstream state references",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Context for continuity_drift remediation at low-local severity.",
+      "record_id": "SLX-SUBE-STATUS-NEGOTIATION-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "Interaction rewrite shape supporting continuity_drift repair.",
+      "record_id": "PPP-REFUSE-PRIVATE-LOCK-V1",
+      "relation": "repair_dialogue_shape"
+    }
+  ],
+  "provenance": {
+    "method": "staging_substantive_reauthoring",
+    "notes": "Staging re-authored to eliminate matrix boilerplate; category=continuity_drift; severity_variant=LOW-LOCAL; pass=repair_precedents_preintegration_v1",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-CONT-LOW-LOCAL-V1",
+  "repair_implication": {
+    "downstream_use": "Used by planner for continuity_drift triage/execution at low-local tier.",
+    "failure_if_ignored": "Ignoring this precedent allows continuity_drift damage to persist or propagate beyond acceptable bounds.",
+    "repair_guidance": "Apply strategy timeline_low_local and fail open to human review if gates fail."
+  },
+  "repair_steps": [
+    "Identify first governing beat where continuity_drift diverges.",
+    "Apply timeline repair at source before downstream symptoms.",
+    "Revalidate downstream chain for collateral defects caused by continuity_drift repair."
+  ],
+  "repair_strategy": "timeline_low_local",
+  "scene_specific_notes": [
+    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving continuity_drift."
+  ],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "bounded to one beat or short span with limited collateral exposure; category focus: sequence integrity, state carryover, and temporal anchor coherence.",
+  "severity": "low",
+  "support_strength": "medium",
+  "validation_checks": [
+    "Category check: verify sequence integrity, state carryover, and temporal anchor coherence constraints now hold.",
+    "Severity check: confirm repaired scope matches low-local expectations.",
+    "Downstream check: no adjacent beat regresses after continuity_drift repair."
+  ],
+  "voice_specific_notes": [],
+  "when_regeneration_is_required": "Regenerate when continuity_drift cannot be repaired without recurring failures or cross-chapter collateral under low-local posture.",
+  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores sequence integrity, state carryover, and temporal anchor coherence and downstream checks pass for low-local."
+}

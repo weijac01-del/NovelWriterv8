@@ -1,0 +1,1752 @@
+[
+  {
+    "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+    "defect_category": "continuity_drift",
+    "severity": "critical",
+    "current_live_path": "libraries/repair_precedents/continuity_drift/PREC-CONT-CRITICAL-GLOBAL-V1.json",
+    "unique_operational_promise": "Repair continuity_drift at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+    "defect_category": "continuity_drift",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/continuity_drift/PREC-CONT-HIGH-PUBLIC-V1.json",
+    "unique_operational_promise": "Repair continuity_drift at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-CONT-HIGH2-CASCADE-V1",
+    "defect_category": "continuity_drift",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/continuity_drift/PREC-CONT-HIGH2-CASCADE-V1.json",
+    "unique_operational_promise": "Repair continuity_drift at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-CONT-LOW-LOCAL-V1",
+    "defect_category": "continuity_drift",
+    "severity": "low",
+    "current_live_path": "libraries/repair_precedents/continuity_drift/PREC-CONT-LOW-LOCAL-V1.json",
+    "unique_operational_promise": "Repair continuity_drift at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-CONT-MEDIUM-HOLDING-V1",
+    "defect_category": "continuity_drift",
+    "severity": "medium",
+    "current_live_path": "libraries/repair_precedents/continuity_drift/PREC-CONT-MEDIUM-HOLDING-V1.json",
+    "unique_operational_promise": "Repair continuity_drift at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+    "defect_category": "contradiction",
+    "severity": "critical",
+    "current_live_path": "libraries/repair_precedents/contradiction/PREC-CONTR-CRITICAL-GLOBAL-V1.json",
+    "unique_operational_promise": "Repair contradiction at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+    "defect_category": "contradiction",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/contradiction/PREC-CONTR-HIGH-PUBLIC-V1.json",
+    "unique_operational_promise": "Repair contradiction at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-CONTR-HIGH2-CASCADE-V1",
+    "defect_category": "contradiction",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/contradiction/PREC-CONTR-HIGH2-CASCADE-V1.json",
+    "unique_operational_promise": "Repair contradiction at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+    "defect_category": "contradiction",
+    "severity": "low",
+    "current_live_path": "libraries/repair_precedents/contradiction/PREC-CONTR-LOW-LOCAL-V1.json",
+    "unique_operational_promise": "Repair contradiction at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONT-LOW-LOCAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+    "defect_category": "contradiction",
+    "severity": "medium",
+    "current_live_path": "libraries/repair_precedents/contradiction/PREC-CONTR-MEDIUM-HOLDING-V1.json",
+    "unique_operational_promise": "Repair contradiction at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONT-MEDIUM-HOLDING-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+    "defect_category": "diction_false_note",
+    "severity": "critical",
+    "current_live_path": "libraries/repair_precedents/diction_false_note/PREC-DICT-CRITICAL-GLOBAL-V1.json",
+    "unique_operational_promise": "Repair diction_false_note at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "similarity": 0.913
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+    "defect_category": "diction_false_note",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/diction_false_note/PREC-DICT-HIGH-PUBLIC-V1.json",
+    "unique_operational_promise": "Repair diction_false_note at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.913
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-DICT-HIGH2-CASCADE-V1",
+    "defect_category": "diction_false_note",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/diction_false_note/PREC-DICT-HIGH2-CASCADE-V1.json",
+    "unique_operational_promise": "Repair diction_false_note at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.913
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-DICT-LOW-LOCAL-V1",
+    "defect_category": "diction_false_note",
+    "severity": "low",
+    "current_live_path": "libraries/repair_precedents/diction_false_note/PREC-DICT-LOW-LOCAL-V1.json",
+    "unique_operational_promise": "Repair diction_false_note at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+      "similarity": 0.913
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-DICT-MEDIUM-HOLDING-V1",
+    "defect_category": "diction_false_note",
+    "severity": "medium",
+    "current_live_path": "libraries/repair_precedents/diction_false_note/PREC-DICT-MEDIUM-HOLDING-V1.json",
+    "unique_operational_promise": "Repair diction_false_note at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "similarity": 0.913
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+    "defect_category": "exposition_overload",
+    "severity": "critical",
+    "current_live_path": "libraries/repair_precedents/exposition_overload/PREC-EXPO-CRITICAL-GLOBAL-V1.json",
+    "unique_operational_promise": "Repair exposition_overload at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-EXPO-HIGH-PUBLIC-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-EXPO-HIGH-PUBLIC-V1",
+    "defect_category": "exposition_overload",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/exposition_overload/PREC-EXPO-HIGH-PUBLIC-V1.json",
+    "unique_operational_promise": "Repair exposition_overload at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-EXPO-HIGH2-CASCADE-V1",
+    "defect_category": "exposition_overload",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/exposition_overload/PREC-EXPO-HIGH2-CASCADE-V1.json",
+    "unique_operational_promise": "Repair exposition_overload at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-EXPO-LOW-LOCAL-V1",
+    "defect_category": "exposition_overload",
+    "severity": "low",
+    "current_live_path": "libraries/repair_precedents/exposition_overload/PREC-EXPO-LOW-LOCAL-V1.json",
+    "unique_operational_promise": "Repair exposition_overload at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-EXPO-MEDIUM-HOLDING-V1",
+    "defect_category": "exposition_overload",
+    "severity": "medium",
+    "current_live_path": "libraries/repair_precedents/exposition_overload/PREC-EXPO-MEDIUM-HOLDING-V1.json",
+    "unique_operational_promise": "Repair exposition_overload at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+    "defect_category": "pacing_distortion",
+    "severity": "critical",
+    "current_live_path": "libraries/repair_precedents/pacing_distortion/PREC-PACE-CRITICAL-GLOBAL-V1.json",
+    "unique_operational_promise": "Repair pacing_distortion at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
+    "defect_category": "pacing_distortion",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/pacing_distortion/PREC-PACE-HIGH-PUBLIC-V1.json",
+    "unique_operational_promise": "Repair pacing_distortion at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-PACE-HIGH2-CASCADE-V1",
+    "defect_category": "pacing_distortion",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/pacing_distortion/PREC-PACE-HIGH2-CASCADE-V1.json",
+    "unique_operational_promise": "Repair pacing_distortion at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-PACE-LOW-LOCAL-V1",
+    "defect_category": "pacing_distortion",
+    "severity": "low",
+    "current_live_path": "libraries/repair_precedents/pacing_distortion/PREC-PACE-LOW-LOCAL-V1.json",
+    "unique_operational_promise": "Repair pacing_distortion at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-PACE-MEDIUM-HOLDING-V1",
+    "defect_category": "pacing_distortion",
+    "severity": "medium",
+    "current_live_path": "libraries/repair_precedents/pacing_distortion/PREC-PACE-MEDIUM-HOLDING-V1.json",
+    "unique_operational_promise": "Repair pacing_distortion at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+    "defect_category": "relational_incoherence",
+    "severity": "critical",
+    "current_live_path": "libraries/repair_precedents/relational_incoherence/PREC-RELN-CRITICAL-GLOBAL-V1.json",
+    "unique_operational_promise": "Repair relational_incoherence at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
+    "defect_category": "relational_incoherence",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/relational_incoherence/PREC-RELN-HIGH-PUBLIC-V1.json",
+    "unique_operational_promise": "Repair relational_incoherence at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
+    "defect_category": "relational_incoherence",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/relational_incoherence/PREC-RELN-HIGH2-CASCADE-V1.json",
+    "unique_operational_promise": "Repair relational_incoherence at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-RELN-LOW-LOCAL-V1",
+    "defect_category": "relational_incoherence",
+    "severity": "low",
+    "current_live_path": "libraries/repair_precedents/relational_incoherence/PREC-RELN-LOW-LOCAL-V1.json",
+    "unique_operational_promise": "Repair relational_incoherence at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
+    "defect_category": "relational_incoherence",
+    "severity": "medium",
+    "current_live_path": "libraries/repair_precedents/relational_incoherence/PREC-RELN-MEDIUM-HOLDING-V1.json",
+    "unique_operational_promise": "Repair relational_incoherence at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+    "defect_category": "scene_pressure_failure",
+    "severity": "critical",
+    "current_live_path": "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-CRITICAL-GLOBAL-V1.json",
+    "unique_operational_promise": "Repair scene_pressure_failure at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+    "defect_category": "scene_pressure_failure",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-HIGH-PUBLIC-V1.json",
+    "unique_operational_promise": "Repair scene_pressure_failure at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-SCENE-HIGH2-CASCADE-V1",
+    "defect_category": "scene_pressure_failure",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-HIGH2-CASCADE-V1.json",
+    "unique_operational_promise": "Repair scene_pressure_failure at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-SCENE-LOW-LOCAL-V1",
+    "defect_category": "scene_pressure_failure",
+    "severity": "low",
+    "current_live_path": "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-LOW-LOCAL-V1.json",
+    "unique_operational_promise": "Repair scene_pressure_failure at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
+    "defect_category": "scene_pressure_failure",
+    "severity": "medium",
+    "current_live_path": "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-MEDIUM-HOLDING-V1.json",
+    "unique_operational_promise": "Repair scene_pressure_failure at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+    "defect_category": "structure_beat_mismatch",
+    "severity": "critical",
+    "current_live_path": "libraries/repair_precedents/structure_beat_mismatch/PREC-STRUCT-CRITICAL-GLOBAL-V1.json",
+    "unique_operational_promise": "Repair structure_beat_mismatch at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-STRUCT-HIGH-PUBLIC-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-STRUCT-HIGH-PUBLIC-V1",
+    "defect_category": "structure_beat_mismatch",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/structure_beat_mismatch/PREC-STRUCT-HIGH-PUBLIC-V1.json",
+    "unique_operational_promise": "Repair structure_beat_mismatch at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-STRUCT-HIGH2-CASCADE-V1",
+    "defect_category": "structure_beat_mismatch",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/structure_beat_mismatch/PREC-STRUCT-HIGH2-CASCADE-V1.json",
+    "unique_operational_promise": "Repair structure_beat_mismatch at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-STRUCT-LOW-LOCAL-V1",
+    "defect_category": "structure_beat_mismatch",
+    "severity": "low",
+    "current_live_path": "libraries/repair_precedents/structure_beat_mismatch/PREC-STRUCT-LOW-LOCAL-V1.json",
+    "unique_operational_promise": "Repair structure_beat_mismatch at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-STRUCT-MEDIUM-HOLDING-V1",
+    "defect_category": "structure_beat_mismatch",
+    "severity": "medium",
+    "current_live_path": "libraries/repair_precedents/structure_beat_mismatch/PREC-STRUCT-MEDIUM-HOLDING-V1.json",
+    "unique_operational_promise": "Repair structure_beat_mismatch at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+    "defect_category": "voice_collapse",
+    "severity": "critical",
+    "current_live_path": "libraries/repair_precedents/voice_collapse/PREC-VOICE-CRITICAL-GLOBAL-V1.json",
+    "unique_operational_promise": "Repair voice_collapse at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+    "defect_category": "voice_collapse",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/voice_collapse/PREC-VOICE-HIGH-PUBLIC-V1.json",
+    "unique_operational_promise": "Repair voice_collapse at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-VOICE-HIGH2-CASCADE-V1",
+    "defect_category": "voice_collapse",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/voice_collapse/PREC-VOICE-HIGH2-CASCADE-V1.json",
+    "unique_operational_promise": "Repair voice_collapse at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-VOICE-LOW-LOCAL-V1",
+    "defect_category": "voice_collapse",
+    "severity": "low",
+    "current_live_path": "libraries/repair_precedents/voice_collapse/PREC-VOICE-LOW-LOCAL-V1.json",
+    "unique_operational_promise": "Repair voice_collapse at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-VOICE-MEDIUM-HOLDING-V1",
+    "defect_category": "voice_collapse",
+    "severity": "medium",
+    "current_live_path": "libraries/repair_precedents/voice_collapse/PREC-VOICE-MEDIUM-HOLDING-V1.json",
+    "unique_operational_promise": "Repair voice_collapse at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "similarity": 0.933
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+    "defect_category": "world_rule_breach",
+    "severity": "critical",
+    "current_live_path": "libraries/repair_precedents/world_rule_breach/PREC-WORLD-CRITICAL-GLOBAL-V1.json",
+    "unique_operational_promise": "Repair world_rule_breach at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "similarity": 0.913
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
+    "defect_category": "world_rule_breach",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/world_rule_breach/PREC-WORLD-HIGH-PUBLIC-V1.json",
+    "unique_operational_promise": "Repair world_rule_breach at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.913
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-WORLD-HIGH2-CASCADE-V1",
+    "defect_category": "world_rule_breach",
+    "severity": "high",
+    "current_live_path": "libraries/repair_precedents/world_rule_breach/PREC-WORLD-HIGH2-CASCADE-V1.json",
+    "unique_operational_promise": "Repair world_rule_breach at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "similarity": 0.913
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-WORLD-LOW-LOCAL-V1",
+    "defect_category": "world_rule_breach",
+    "severity": "low",
+    "current_live_path": "libraries/repair_precedents/world_rule_breach/PREC-WORLD-LOW-LOCAL-V1.json",
+    "unique_operational_promise": "Repair world_rule_breach at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+      "similarity": 0.913
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  },
+  {
+    "record_id": "PREC-WORLD-MEDIUM-HOLDING-V1",
+    "defect_category": "world_rule_breach",
+    "severity": "medium",
+    "current_live_path": "libraries/repair_precedents/world_rule_breach/PREC-WORLD-MEDIUM-HOLDING-V1.json",
+    "unique_operational_promise": "Repair world_rule_breach at declared severity with explicit surgical/regeneration split.",
+    "likely_boilerplate_fields": [
+      "continuity_risks",
+      "downstream_uses",
+      "escalation_rule",
+      "genre_specific_notes",
+      "human_review_trigger",
+      "linked_constructs",
+      "repair_implication",
+      "validation_checks",
+      "scene_specific_notes",
+      "provenance"
+    ],
+    "nearest_overlap_same_category_record_in_another_severity": {
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+      "similarity": 1.0
+    },
+    "nearest_overlap_same_severity_record_in_another_category": {
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "similarity": 0.913
+    },
+    "verdict": "rewrite",
+    "repeated_downstream_use_scaffold": true,
+    "repeated_repair_scaffold": true,
+    "repeated_escalation_scaffold": true,
+    "repeated_validation_check_scaffold": true,
+    "repeated_provenance_scaffold": true,
+    "repeated_linked_construct_scaffold": true,
+    "runtime_summary_duplication_risk": "high"
+  }
+]

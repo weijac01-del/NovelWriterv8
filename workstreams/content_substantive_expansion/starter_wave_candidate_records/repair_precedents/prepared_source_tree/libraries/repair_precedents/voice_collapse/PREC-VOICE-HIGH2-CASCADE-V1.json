@@ -1,0 +1,88 @@
+{
+  "continuity_risks": [
+    "Partial voice_collapse fixes can reintroduce hidden defects in callbacks.",
+    "Over-correction of voice_collapse may destabilize adjacent quality dimensions.",
+    "voice_collapse at high2-cascade can dislocate linked constructs if cross-family references are not revalidated."
+  ],
+  "defect_category": "voice_collapse",
+  "definition": "Operational repair precedent for voice_collapse at high2-cascade severity focused on speaker distinctiveness, cadence, and interiority signature continuity.",
+  "detection_signals": [
+    "Primary indicator: speaker distinctiveness, cadence, and interiority signature continuity defect is observable at high2-cascade level.",
+    "Cause trace indicates speaker idiolect markers were flattened by normalization edits and lost distinctive interiority patterns.",
+    "Post-edit replay still reproduces voice_collapse symptoms after superficial edits.",
+    "Dependency walk shows propagation across downstream beats/chapters."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Classifies voice_collapse failure evidence for high2-cascade handling.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Guides operative repair sequencing for voice_collapse.",
+      "use_case": "repair"
+    },
+    {
+      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
+      "use_case": "constraint_enforcement"
+    }
+  ],
+  "escalation_rule": "Escalate immediately after root-cause mapping; require human gate before commit. Category trigger: escalate when voice_collapse resolution changes governing project truth.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [],
+  "human_review_trigger": "voice_collapse requires adjudication when repair alters canonical commitments. Human review required for acceptance due to cascade risk.",
+  "likely_cause": "speaker idiolect markers were flattened by normalization edits and lost distinctive interiority patterns",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Context for voice_collapse remediation at high2-cascade severity.",
+      "record_id": "SLX-SUBE-STATUS-NEGOTIATION-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "Anchors behavior while repairing voice_collapse.",
+      "record_id": "VP-EVS-WITNESS-V1",
+      "relation": "voice_alignment_reference"
+    }
+  ],
+  "provenance": {
+    "method": "staging_substantive_reauthoring",
+    "notes": "Staging re-authored to eliminate matrix boilerplate; category=voice_collapse; severity_variant=HIGH2-CASCADE; pass=repair_precedents_preintegration_v1",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-VOICE-HIGH2-CASCADE-V1",
+  "repair_implication": {
+    "downstream_use": "Used by planner for voice_collapse triage/execution at high2-cascade tier.",
+    "failure_if_ignored": "Ignoring this precedent allows voice_collapse damage to persist or propagate beyond acceptable bounds.",
+    "repair_guidance": "Apply strategy voice_high2_cascade and fail open to human review if gates fail."
+  },
+  "repair_steps": [
+    "Identify first governing beat where voice_collapse diverges.",
+    "Apply voice repair at source before downstream symptoms.",
+    "Revalidate downstream chain for collateral defects caused by voice_collapse repair."
+  ],
+  "repair_strategy": "voice_high2_cascade",
+  "scene_specific_notes": [],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "multi-beat propagation spanning chapter boundaries with compounding collateral risk; category focus: speaker distinctiveness, cadence, and interiority signature continuity.",
+  "severity": "high",
+  "support_strength": "high",
+  "validation_checks": [
+    "Category check: verify speaker distinctiveness, cadence, and interiority signature continuity constraints now hold.",
+    "Severity check: confirm repaired scope matches high2-cascade expectations.",
+    "Downstream check: no adjacent beat regresses after voice_collapse repair."
+  ],
+  "voice_specific_notes": [
+    "Voice guardrail: ensure voice_collapse repair does not flatten speaker cadence."
+  ],
+  "when_regeneration_is_required": "Regenerate when voice_collapse cannot be repaired without recurring failures or cross-chapter collateral under high2-cascade posture.",
+  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores speaker distinctiveness, cadence, and interiority signature continuity and downstream checks pass for high2-cascade."
+}

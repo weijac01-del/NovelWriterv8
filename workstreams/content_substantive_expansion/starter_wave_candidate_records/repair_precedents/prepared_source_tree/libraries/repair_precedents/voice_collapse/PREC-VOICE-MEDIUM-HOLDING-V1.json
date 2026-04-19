@@ -1,0 +1,86 @@
+{
+  "continuity_risks": [
+    "Partial voice_collapse fixes can reintroduce hidden defects in callbacks.",
+    "Over-correction of voice_collapse may destabilize adjacent quality dimensions."
+  ],
+  "defect_category": "voice_collapse",
+  "definition": "Operational repair precedent for voice_collapse at medium-holding severity focused on speaker distinctiveness, cadence, and interiority signature continuity.",
+  "detection_signals": [
+    "Primary indicator: speaker distinctiveness, cadence, and interiority signature continuity defect is observable at medium-holding level.",
+    "Cause trace indicates speaker idiolect markers were flattened by normalization edits and lost distinctive interiority patterns.",
+    "Post-edit replay still reproduces voice_collapse symptoms after superficial edits.",
+    "Boundary check confirms defect remains localized."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Classifies voice_collapse failure evidence for medium-holding handling.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Guides operative repair sequencing for voice_collapse.",
+      "use_case": "repair"
+    },
+    {
+      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
+      "use_case": "constraint_enforcement"
+    }
+  ],
+  "escalation_rule": "Escalate after bounded chapter reconcile pass if confidence remains medium-low. Category trigger: escalate when voice_collapse resolution changes governing project truth.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [],
+  "likely_cause": "speaker idiolect markers were flattened by normalization edits and lost distinctive interiority patterns",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Context for voice_collapse remediation at medium-holding severity.",
+      "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "voice_pack",
+      "rationale": "Anchors behavior while repairing voice_collapse.",
+      "record_id": "VP-IDF-JUDGE-V1",
+      "relation": "voice_alignment_reference"
+    }
+  ],
+  "provenance": {
+    "method": "staging_substantive_reauthoring",
+    "notes": "Staging re-authored to eliminate matrix boilerplate; category=voice_collapse; severity_variant=MEDIUM-HOLDING; pass=repair_precedents_preintegration_v1",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-VOICE-MEDIUM-HOLDING-V1",
+  "repair_implication": {
+    "downstream_use": "Used by planner for voice_collapse triage/execution at medium-holding tier.",
+    "failure_if_ignored": "Ignoring this precedent allows voice_collapse damage to persist or propagate beyond acceptable bounds.",
+    "repair_guidance": "Apply strategy voice_medium_holding and fail open to human review if gates fail."
+  },
+  "repair_steps": [
+    "Identify first governing beat where voice_collapse diverges.",
+    "Apply voice repair at source before downstream symptoms.",
+    "Revalidate downstream chain for collateral defects caused by voice_collapse repair."
+  ],
+  "repair_strategy": "voice_medium_holding",
+  "scene_specific_notes": [],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "contained to one chapter but actively destabilizing adjacent beats if deferred; category focus: speaker distinctiveness, cadence, and interiority signature continuity.",
+  "severity": "medium",
+  "support_strength": "medium",
+  "validation_checks": [
+    "Category check: verify speaker distinctiveness, cadence, and interiority signature continuity constraints now hold.",
+    "Severity check: confirm repaired scope matches medium-holding expectations.",
+    "Downstream check: no adjacent beat regresses after voice_collapse repair."
+  ],
+  "voice_specific_notes": [
+    "Voice guardrail: ensure voice_collapse repair does not flatten speaker cadence."
+  ],
+  "when_regeneration_is_required": "Regenerate when voice_collapse cannot be repaired without recurring failures or cross-chapter collateral under medium-holding posture.",
+  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores speaker distinctiveness, cadence, and interiority signature continuity and downstream checks pass for medium-holding."
+}

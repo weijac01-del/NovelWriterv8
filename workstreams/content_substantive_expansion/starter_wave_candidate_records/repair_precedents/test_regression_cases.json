@@ -1,0 +1,35 @@
+{
+  "bad_same_category_different_severity_duplicate": {
+    "expected_failure_rules": [
+      1,
+      9
+    ]
+  },
+  "bad_same_severity_different_category_duplicate": {
+    "expected_failure_rules": [
+      2,
+      10,
+      12
+    ]
+  },
+  "bad_shared_escalation_scaffold_case": {
+    "expected_failure_rules": [
+      5
+    ]
+  },
+  "bad_shared_validation_check_scaffold_case": {
+    "expected_failure_rules": [
+      6
+    ]
+  },
+  "bad_shared_provenance_template_case": {
+    "expected_failure_rules": [
+      7
+    ]
+  },
+  "bad_shared_linked_construct_rationale_case": {
+    "expected_failure_rules": [
+      8
+    ]
+  }
+}

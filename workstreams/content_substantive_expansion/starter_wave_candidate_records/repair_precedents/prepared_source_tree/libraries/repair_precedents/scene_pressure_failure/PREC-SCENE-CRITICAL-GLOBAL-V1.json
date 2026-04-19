@@ -1,0 +1,90 @@
+{
+  "continuity_risks": [
+    "Partial scene_pressure_failure fixes can reintroduce hidden defects in callbacks.",
+    "Over-correction of scene_pressure_failure may destabilize adjacent quality dimensions.",
+    "scene_pressure_failure at critical-global can dislocate linked constructs if cross-family references are not revalidated."
+  ],
+  "defect_category": "scene_pressure_failure",
+  "definition": "Operational repair precedent for scene_pressure_failure at critical-global severity focused on scene-level pressure mechanics and escalating constraint behavior.",
+  "detection_signals": [
+    "Primary indicator: scene-level pressure mechanics and escalating constraint behavior defect is observable at critical-global level.",
+    "Cause trace indicates scene objective, obstacle, and consequence loop was under-specified so pressure never compounds.",
+    "Post-edit replay still reproduces scene_pressure_failure symptoms after superficial edits.",
+    "Dependency walk shows propagation across downstream beats/chapters."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Classifies scene_pressure_failure failure evidence for critical-global handling.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Guides operative repair sequencing for scene_pressure_failure.",
+      "use_case": "repair"
+    },
+    {
+      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
+      "use_case": "constraint_enforcement"
+    }
+  ],
+  "escalation_rule": "Immediate human escalation mandatory before any commit. Category trigger: escalate when scene_pressure_failure resolution changes governing project truth.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [
+    "Genre sensitivity: ensure scene_pressure_failure repair preserves consequence signaling."
+  ],
+  "human_review_trigger": "scene_pressure_failure requires adjudication when repair alters canonical commitments. Human review mandatory with adjudication record.",
+  "likely_cause": "scene objective, obstacle, and consequence loop was under-specified so pressure never compounds",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Context for scene_pressure_failure remediation at critical-global severity.",
+      "record_id": "SLX-SUBE-FALSE-REASSURANCE-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "Interaction rewrite shape supporting scene_pressure_failure repair.",
+      "record_id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
+      "relation": "repair_dialogue_shape"
+    }
+  ],
+  "provenance": {
+    "method": "staging_substantive_reauthoring",
+    "notes": "Staging re-authored to eliminate matrix boilerplate; category=scene_pressure_failure; severity_variant=CRITICAL-GLOBAL; pass=repair_precedents_preintegration_v1",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+  "repair_implication": {
+    "downstream_use": "Used by planner for scene_pressure_failure triage/execution at critical-global tier.",
+    "failure_if_ignored": "Ignoring this precedent allows scene_pressure_failure damage to persist or propagate beyond acceptable bounds.",
+    "repair_guidance": "Apply strategy pressure_critical_global and fail open to human review if gates fail."
+  },
+  "repair_steps": [
+    "Identify first governing beat where scene_pressure_failure diverges.",
+    "Apply pressure repair at source before downstream symptoms.",
+    "Revalidate downstream chain for collateral defects caused by scene_pressure_failure repair."
+  ],
+  "repair_strategy": "pressure_critical_global",
+  "scene_specific_notes": [
+    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving scene_pressure_failure."
+  ],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "systemic failure touching major governing truth and project-wide coherence; category focus: scene-level pressure mechanics and escalating constraint behavior.",
+  "severity": "critical",
+  "support_strength": "high",
+  "validation_checks": [
+    "Category check: verify scene-level pressure mechanics and escalating constraint behavior constraints now hold.",
+    "Severity check: confirm repaired scope matches critical-global expectations.",
+    "Downstream check: no adjacent beat regresses after scene_pressure_failure repair."
+  ],
+  "voice_specific_notes": [],
+  "when_regeneration_is_required": "Regenerate when scene_pressure_failure cannot be repaired without recurring failures or cross-chapter collateral under critical-global posture.",
+  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores scene-level pressure mechanics and escalating constraint behavior and downstream checks pass for critical-global."
+}

@@ -1,0 +1,86 @@
+{
+  "continuity_risks": [
+    "Partial world_rule_breach fixes can reintroduce hidden defects in callbacks.",
+    "Over-correction of world_rule_breach may destabilize adjacent quality dimensions.",
+    "world_rule_breach at high2-cascade can dislocate linked constructs if cross-family references are not revalidated."
+  ],
+  "defect_category": "world_rule_breach",
+  "definition": "Operational repair precedent for world_rule_breach at high2-cascade severity focused on rule-system integrity, governance compliance, and causal legitimacy.",
+  "detection_signals": [
+    "Primary indicator: rule-system integrity, governance compliance, and causal legitimacy defect is observable at high2-cascade level.",
+    "Cause trace indicates explicit world governance rules were violated by scene outcomes that ignored established constraints.",
+    "Post-edit replay still reproduces world_rule_breach symptoms after superficial edits.",
+    "Dependency walk shows propagation across downstream beats/chapters."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Classifies world_rule_breach failure evidence for high2-cascade handling.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Guides operative repair sequencing for world_rule_breach.",
+      "use_case": "repair"
+    },
+    {
+      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
+      "use_case": "constraint_enforcement"
+    }
+  ],
+  "escalation_rule": "Escalate immediately after root-cause mapping; require human gate before commit. Category trigger: escalate when world_rule_breach resolution changes governing project truth.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [],
+  "human_review_trigger": "world_rule_breach requires adjudication when repair alters canonical commitments. Human review required for acceptance due to cascade risk.",
+  "likely_cause": "explicit world governance rules were violated by scene outcomes that ignored established constraints",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Context for world_rule_breach remediation at high2-cascade severity.",
+      "record_id": "SLX-CERM-FORCED-CONFESSION-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "diction_pack",
+      "rationale": "Governs lexical precision for world_rule_breach repairs.",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "relation": "register_or_term_governance"
+    }
+  ],
+  "provenance": {
+    "method": "staging_substantive_reauthoring",
+    "notes": "Staging re-authored to eliminate matrix boilerplate; category=world_rule_breach; severity_variant=HIGH2-CASCADE; pass=repair_precedents_preintegration_v1",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-WORLD-HIGH2-CASCADE-V1",
+  "repair_implication": {
+    "downstream_use": "Used by planner for world_rule_breach triage/execution at high2-cascade tier.",
+    "failure_if_ignored": "Ignoring this precedent allows world_rule_breach damage to persist or propagate beyond acceptable bounds.",
+    "repair_guidance": "Apply strategy rule_high2_cascade and fail open to human review if gates fail."
+  },
+  "repair_steps": [
+    "Identify first governing beat where world_rule_breach diverges.",
+    "Apply rule repair at source before downstream symptoms.",
+    "Revalidate downstream chain for collateral defects caused by world_rule_breach repair."
+  ],
+  "repair_strategy": "rule_high2_cascade",
+  "scene_specific_notes": [],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "multi-beat propagation spanning chapter boundaries with compounding collateral risk; category focus: rule-system integrity, governance compliance, and causal legitimacy.",
+  "severity": "high",
+  "support_strength": "high",
+  "validation_checks": [
+    "Category check: verify rule-system integrity, governance compliance, and causal legitimacy constraints now hold.",
+    "Severity check: confirm repaired scope matches high2-cascade expectations.",
+    "Downstream check: no adjacent beat regresses after world_rule_breach repair."
+  ],
+  "voice_specific_notes": [],
+  "when_regeneration_is_required": "Regenerate when world_rule_breach cannot be repaired without recurring failures or cross-chapter collateral under high2-cascade posture.",
+  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores rule-system integrity, governance compliance, and causal legitimacy and downstream checks pass for high2-cascade."
+}
