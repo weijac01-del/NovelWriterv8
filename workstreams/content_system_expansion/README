@@ -1,0 +1,55 @@
+# Content Substantive Expansion Workstream
+
+> Planning/spec workstream.
+> Not architecture canon.
+> Not current implementation truth.
+>
+> Use this folder for forward-looking content-system expansion design only.
+> If these docs conflict with `docs/architecture/README.md` or `docs/CURRENT_STATE.md`, those higher-authority docs control until implementation is adopted and promoted.
+
+## Purpose
+
+This workstream defines the target-shape expansion plan for repo-side library families whose names imply deeper substantive content than the current promoted files actually contain.
+
+The focus is on turning thin control/profile families into real record libraries with:
+- explicit record contracts
+- measurable richness standards
+- coverage matrices
+- build order and acceptance criteria
+
+## Target families
+
+- `scene_lexicon_pack`
+- `diction_pack`
+- `voice_pack`
+- `phrase_pattern_pack`
+- `repair_precedents`
+
+## Doc set
+
+1. `01_TARGET_RECORD_CONTRACTS.md`
+2. `02_RICHNESS_BENCHMARK.md`
+3. `03_COVERAGE_MATRICES.md`
+4. `04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md`
+
+## Why this exists
+
+Repo inspection shows that some library families currently behave more like:
+- control objects
+- profile summaries
+- abstraction-safe scaffolds
+- thin QA gates
+
+than like deep substantive content libraries.
+
+This workstream provides the design package needed before large-scale record authoring and repo integration.
+
+## Adoption rule
+
+Nothing in this folder is live product truth by itself.
+
+A rule, schema, family contract, or richness threshold becomes authoritative only when it is:
+1. implemented,
+2. validated,
+3. reflected in `docs/CURRENT_STATE.md`, and
+4. elevated to higher-authority docs where appropriate.
