@@ -53,9 +53,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "cross_medium_transfer",
       "notes": "High-value feature inventory for dialogue style; transfer from film dialogue to prose fiction should be treated cautiously."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "role_linked_speech_signatures",
@@ -110,9 +108,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "cross_medium_transfer",
       "notes": "High-value feature inventory for dialogue style; transfer from film dialogue to prose fiction should be treated cautiously."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "role_linked_speech_signatures",
@@ -171,9 +167,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "cross_medium_transfer",
       "notes": "High-value feature inventory for dialogue style; transfer from film dialogue to prose fiction should be treated cautiously."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "role_linked_speech_signatures",
@@ -228,9 +222,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "cross_medium_transfer",
       "notes": "High-value feature inventory for dialogue style; transfer from film dialogue to prose fiction should be treated cautiously."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "role_linked_speech_signatures",
@@ -286,9 +278,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "cross_medium_transfer",
       "notes": "High-value feature inventory for dialogue style; transfer from film dialogue to prose fiction should be treated cautiously."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "role_linked_speech_signatures",
@@ -343,9 +333,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "cross_medium_transfer",
       "notes": "High-value feature inventory for dialogue style; transfer from film dialogue to prose fiction should be treated cautiously."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "role_linked_speech_signatures",
@@ -400,9 +388,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "cross_medium_transfer",
       "notes": "High-value feature inventory for dialogue style; transfer from film dialogue to prose fiction should be treated cautiously."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "role_linked_speech_signatures",
@@ -458,9 +444,7 @@
       "pack_usefulness_score": 4,
       "provenance_flag": "cross_medium_transfer",
       "notes": "Supports lexical and syntactic distinctiveness as measurable voice differentiation; based on drama rather than prose fiction."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "role_linked_speech_signatures",
@@ -517,9 +501,7 @@
       "pack_usefulness_score": 4,
       "provenance_flag": "cross_medium_transfer",
       "notes": "Supports lexical and syntactic distinctiveness as measurable voice differentiation; based on drama rather than prose fiction."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "role_linked_speech_signatures",
@@ -578,9 +560,7 @@
       "pack_usefulness_score": 4,
       "provenance_flag": "cross_medium_transfer",
       "notes": "Useful source for address-term negotiations, meta-comments on relational work, and role-understanding disputes; transfer from subtitled drama to prose fiction should be treated cautiously."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "role_linked_speech_signatures",
@@ -637,9 +617,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Useful source for loud dialogue semantics and structural effects of loudness in novels."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "role_linked_speech_signatures",
@@ -696,8 +674,6 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Cambridge Elements source on pragmatics of fiction, including participation structure, interaction, performance, and characterisation through indexical linguistic features."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   }
 ]
