@@ -313,8 +313,19 @@ export function ExportPage() {
       .slice(0, 3)
       .join(' ');
   }, [blockersByCategory]);
-  const approvedCount = releaseState?.approved_count ?? 0;
-  const totalCount = releaseState?.total_count ?? 0;
+  const chapterMetrics = useMemo(() => {
+    if (releaseState && (typeof releaseState.total_count === 'number' || typeof releaseState.approved_count === 'number')) {
+      return {
+        approvedCount: releaseState.approved_count ?? 0,
+        totalCount: releaseState.total_count ?? 0,
+      };
+    }
+    const packets = chapterPacketsQuery.data?.packets ?? [];
+    return {
+      approvedCount: packets.filter((packet) => packet.queue_state === 'approved').length,
+      totalCount: packets.length,
+    };
+  }, [chapterPacketsQuery.data?.packets, releaseState]);
   const showPrimaryExportAction =
     readinessModel.canExport
     && primaryExportAction !== null
@@ -426,7 +437,12 @@ export function ExportPage() {
               variant={readinessModel.badgeVariant}
             />
             <Badge label={`Blueprint: ${formatSpecLockLabel(isSpecLocked)}`} variant={isSpecLocked ? 'success' : 'warning'} />
-            <Badge label={`Chapters Approved: ${approvedCount}/${totalCount}`} variant={approvedCount > 0 ? 'info' : 'neutral'} />
+            {chapterMetrics.totalCount > 0 ? (
+              <Badge
+                label={`Chapters Approved: ${chapterMetrics.approvedCount}/${chapterMetrics.totalCount}`}
+                variant={chapterMetrics.approvedCount > 0 ? 'info' : 'neutral'}
+              />
+            ) : null}
           </div>
           {readinessModel.status === 'not_ready' && (
             <div className="dashboard-alert dashboard-alert--info" data-testid="export-not-meaningful">

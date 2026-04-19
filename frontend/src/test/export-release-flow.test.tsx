@@ -1190,6 +1190,47 @@ describe('ExportPage integration', () => {
       expect(screen.queryByText('Export Release')).not.toBeInTheDocument();
     });
 
+    it('does not show a Ready verdict when canonical blocker truth is not ready, even if raw graph counts look complete', async () => {
+      vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff({
+        is_export_ready: false,
+        export_ready: false,
+        blockers: [{ type: 'export', message: 'Blueprint spec must be locked before export' }],
+        export_blockers: ['Blueprint spec must be locked before export'],
+        release_state: {
+          ready: false,
+          approved_count: 1,
+          total_count: 3,
+          blockers: ['2 chapters not yet approved'],
+        },
+      }));
+      vi.mocked(getGovernanceExportReadiness).mockResolvedValue({ ready: true, blocking_reasons: [] } as never);
+      vi.mocked(getWorkstationGraph).mockResolvedValue(defaultGraph({
+        release_state: {
+          ready: true,
+          approved_count: 3,
+          total_count: 3,
+          blockers: [],
+        },
+      }) as never);
+      vi.mocked(getChapterPackets).mockResolvedValue(defaultPackets({
+        release_state: { ready: true, approved_count: 3, total_count: 3, blockers: [] },
+      }) as never);
+
+      renderWithProviders(
+        <Routes>
+          <Route path="/export" element={<ExportPage />} />
+        </Routes>,
+        ['/export'],
+        { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
+      );
+
+      expect(await screen.findByTestId('export-unblock-primary')).toBeInTheDocument();
+      expect(screen.getAllByText('Blocked').length).toBeGreaterThanOrEqual(1);
+      expect(screen.queryByText('Ready to Export')).not.toBeInTheDocument();
+      expect(screen.getByText('Chapters Approved: 1/3')).toBeInTheDocument();
+      expect(screen.queryByText('Chapters Approved: 3/3')).not.toBeInTheDocument();
+    });
+
     it('uses chapter-packet fallback when release state is missing to confirm meaningful progress', async () => {
       vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff({
         is_export_ready: true,

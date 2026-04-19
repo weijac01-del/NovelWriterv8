@@ -93,6 +93,39 @@ export function useProjectHandoffState(projectId: string | null | undefined) {
   const blueprintPersistence = persistence.blueprint;
   const planningPersistence = persistence.planning;
   const exportPersistence = persistence.export;
+  const draftReasons = actions.draft?.reasons ?? handoff?.draft_blockers ?? [];
+  const draftReasonText = draftReasons.join(' ').toLowerCase();
+  const hasBlueprintDraftDependency =
+    !isSpecLocked
+    || /blueprint|spec|lock/.test(draftReasonText)
+    || ['setup', 'blueprint_in_progress'].includes(handoff?.project_lifecycle ?? '');
+  const hasPlanningDraftDependency =
+    !(handoff?.planning_ready ?? true)
+    || /planning|chapter packet|chapter packets|bootstrapped|bootstrap/.test(draftReasonText)
+    || (handoff?.recommended_surfaces ?? []).some((surface) => surface.surface === 'planning-studio' || surface.surface === 'planning-board');
+  const draftDependencySurface = hasBlueprintDraftDependency
+    ? ({
+      surface: 'blueprint',
+      label: 'Blueprint',
+      reason: 'Blueprint decisions are still required before drafting.',
+      priority: 1,
+      params: {},
+    } as RecommendedSurface)
+    : hasPlanningDraftDependency
+      ? ({
+        surface: 'planning-studio',
+        label: 'Planning Studio',
+        reason: 'Planning and chapter packets are required before drafting.',
+        priority: 1,
+        params: {},
+      } as RecommendedSurface)
+      : ({
+        surface: 'writing-studio',
+        label: 'Writing Studio',
+        reason: 'Drafting can continue in Writing Studio.',
+        priority: 1,
+        params: {},
+      } as RecommendedSurface);
 
   return {
     handoff,
@@ -120,6 +153,8 @@ export function useProjectHandoffState(projectId: string | null | undefined) {
     exportAllowed,
     /** Whether drafting is currently permitted by canonical action gates. */
     draftAllowed,
+    /** Canonical dependency owner to unblock drafting when Writing Studio is gated. */
+    draftDependencySurface,
     /** Whether the workflow has completed. */
     isWorkflowComplete: handoff?.is_workflow_complete ?? false,
     /** Surface-specific persistence postures. */

@@ -536,9 +536,18 @@ export function PlanningHubPage() {
               {bootstrapMutation.isPending ? 'Creating…' : 'Create planning documents'}
             </button>
             {!isSpecLocked ? (
-              <p className="text-xs text-muted" style={{ marginTop: 8 }}>
-                Lock Blueprint before creating Planning Studio documents. Chapter prose stays in Writing Studio.
-              </p>
+              <div style={{ marginTop: 8 }}>
+                <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+                  Lock Blueprint before creating Planning Studio documents. Chapter prose stays in Writing Studio.
+                </p>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => navigate(buildProjectPath('/blueprint', currentProjectId))}
+                >
+                  Open Blueprint
+                </button>
+              </div>
             ) : null}
           </div>
         </div>

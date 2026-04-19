@@ -98,6 +98,9 @@ vi.mock('../api/client', () => ({
     warnings: [],
   }),
   getProjectHandoffState: vi.fn().mockResolvedValue({
+    spec_locked: true,
+    planning_ready: true,
+    project_lifecycle: 'drafting',
     draft_ready: true,
     actions: { draft: { allowed: true, reasons: [] } },
   }),
@@ -678,9 +681,12 @@ describe('Writing Studio', () => {
     expect(screen.getByRole('button', { name: 'Open Planning Studio' })).toBeInTheDocument();
   });
 
-  it('routes chapter-packet dependency gaps to Blueprint when drafting is still gated', async () => {
+  it('routes chapter-packet dependency gaps to Blueprint when Blueprint is unlocked/required', async () => {
     const { getChapterPackets, getProjectHandoffState } = await import('../api/client');
     vi.mocked(getProjectHandoffState).mockResolvedValueOnce({
+      spec_locked: false,
+      planning_ready: false,
+      project_lifecycle: 'blueprint_in_progress',
       draft_ready: false,
       actions: { draft: { allowed: false, reasons: ['Blueprint must be locked before drafting.'] } },
     } as never);
@@ -695,5 +701,28 @@ describe('Writing Studio', () => {
 
     expect(await screen.findByText('No chapters ready yet')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open Blueprint' })).toBeInTheDocument();
+  });
+
+  it('routes chapter-packet dependency gaps to Planning Studio when Blueprint is locked but planning is missing', async () => {
+    const { getChapterPackets, getProjectHandoffState } = await import('../api/client');
+    vi.mocked(getProjectHandoffState).mockResolvedValueOnce({
+      spec_locked: true,
+      planning_ready: false,
+      project_lifecycle: 'planning_in_progress',
+      draft_ready: false,
+      actions: { draft: { allowed: false, reasons: ['Chapter packets have not been bootstrapped yet.'] } },
+      recommended_surfaces: [{ surface: 'planning-studio', label: 'Planning Studio', reason: 'Create chapter packets first.', priority: 1, params: {} }],
+    } as never);
+    vi.mocked(getChapterPackets).mockResolvedValueOnce({
+      project_id: 'PROJ-001',
+      spec_id: 'SPEC-001',
+      packets: [],
+      release_state: { ready: false, approved_count: 0, total_count: 0, blockers: [] },
+    } as never);
+
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
+
+    expect(await screen.findByText('No chapters ready yet')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Planning Studio' })).toBeInTheDocument();
   });
 });

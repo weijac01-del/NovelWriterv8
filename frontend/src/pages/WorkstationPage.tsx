@@ -365,7 +365,7 @@ export function WorkstationPage() {
     resolution,
     hasProject,
   } = useResolvedProject();
-  const { draftAllowed } = useProjectHandoffState(currentProjectId);
+  const { draftDependencySurface } = useProjectHandoffState(currentProjectId);
 
   // Governed content: compact writing cues injected as read-only references.
   const { bundles: governedBundles } = useGovernedContent();
@@ -623,15 +623,25 @@ export function WorkstationPage() {
       </div>
 
       {packets.length === 0 ? (
+        (() => {
+          const dependencyPath = draftDependencySurface.surface === 'blueprint'
+            ? buildProjectPath('/blueprint', currentProjectId)
+            : buildProjectPath('/planning', currentProjectId);
+          const dependencyLabel = draftDependencySurface.surface === 'blueprint'
+            ? 'Open Blueprint'
+            : 'Open Planning Studio';
+          return (
         <EmptyState
           title="No chapters ready yet"
           message="Planning Studio prepares chapter packets before Writing Studio can open chapter prose."
           detail="Initialize or complete planning documents first, then return here to write chapter prose."
           action={{
-            label: draftAllowed ? 'Open Planning Studio' : 'Open Blueprint',
-            onClick: () => navigate(buildProjectPath(draftAllowed ? '/planning' : '/blueprint', currentProjectId)),
+            label: dependencyLabel,
+            onClick: () => navigate(dependencyPath),
           }}
         />
+          );
+        })()
       ) : (
         <Group orientation="horizontal" style={{ minHeight: '70vh' }}>
           <Panel defaultSize={showReferencePane ? 50 : 100} minSize={30}>
