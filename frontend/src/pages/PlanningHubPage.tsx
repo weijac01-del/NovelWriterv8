@@ -505,6 +505,18 @@ export function PlanningHubPage() {
             />
           </div>
           <p className="page-subtitle">{currentProjectTitle ?? currentProjectId}</p>
+          <p className="text-xs text-muted" style={{ marginTop: 6 }}>
+            Planning Studio is the initiation surface for Compose Chapter and Refresh / Flow Through.
+            These controls are intentionally non-operational in the current pre-AI phase.
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <button type="button" className="btn btn-secondary btn-sm" disabled>
+            Compose Chapter (Coming in AI phase)
+          </button>
+          <button type="button" className="btn btn-secondary btn-sm" disabled>
+            Refresh / Flow Through (Coming in AI phase)
+          </button>
         </div>
       </div>
 
