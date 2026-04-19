@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Interruption Seizure \u2014 status asymmetry",
+  "label": "Interruption Seizure \u2014 cutting through rumor exchange by naming a verifiable source",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family interruption_seizure variant STATUS-ASYMMETRY.",
+    "notes": "Corrective rewrite for PPP-INTERRUPT-STATUS-ASYMMETRY-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-INTERRUPT-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one speaker hijacks the turn to stop a revelation or claim space",
-    "turn control becomes the actual conflict",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "interruption seizure exchange where rank imbalance shapes who can risk direct speech",
+    "Primary pressure originates in cutting through rumor exchange by naming a verifiable source: delay increases institutional or relational cost, so every turn must trade something real.",
+    "interrupt-status-asymmetry variation A: Shift domain context (legal, domestic, military, civic) while preserving the cutting through rumor exchange by naming a verifiable source consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/interruption_seizure/PPP-INTERRUPT-STATUS-ASYMMETRY-V1.json",
-  "summary": "setup -> turn control becomes the actual conflict -> response turn -> resolution depends on whether status holds",
+  "summary": "Context sets a provisional truce around cutting through rumor exchange by naming a verifiable source; a hidden objective tied to status asymmetry appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

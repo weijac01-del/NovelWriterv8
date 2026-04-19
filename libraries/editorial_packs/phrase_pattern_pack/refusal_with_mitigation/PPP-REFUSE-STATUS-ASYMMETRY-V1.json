@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> mitigation language tries to control fallout -> response turn -> resolution depends on whether status holds",
+  "abstract_shape": "the diagnosis is delivered with clinical authority -> the patient absorbs the information and identifies the boundary of what they will accept -> the refusal targets the comprehensive protocol while the mitigation offers acceptance of a reduced scope -> the clinician must decide whether partial compliance is clinically meaningful or merely palliative theater -> the scene closes with a negotiated middle ground that satisfies neither party fully",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The treatment can range from surgical to pharmacological to rehabilitative to psychiatric depending on the clinical context and the patients specific boundary.",
+    "The patients refusal boundary can be rooted in bodily autonomy, religious conviction, financial constraint, or prior medical trauma.",
+    "The clinicians dilemma can be whether partial treatment is meaningfully therapeutic or merely creates compliant documentation without genuine clinical benefit."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for refusal with mitigation scenes where a no must land without triggering immediate rupture.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "A refusal-with-mitigation pattern where a patient declines comprehensive treatment while negotiating partial care that creates an ongoing tension between autonomy and clinical adequacy.",
+  "disclosure_bias": "medical information exchanged as negotiation currency",
+  "dominance_bias": "clinical authority constrained by patient right",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character refuses a recommended course of action while accepting a reduced version that neither party finds satisfactory.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the partial acceptance carries genuine clinical ambiguity and whether both parties visibly compromise.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the negotiation produces clean agreement rather than uncomfortable partial compliance.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "one-note boss/subordinate clich\u00e9s",
-    "verbatim borrowed phrasing from any source text"
+    "Resolving the disagreement through persuasion so the patient accepts the full protocol.",
+    "Making the partial treatment option clinically equivalent to the full protocol, removing the compromise mechanic."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Bad-news-wait staging provides the clinical delivery environment where refusal must be negotiated rather than simply recorded.",
+      "record_id": "SLX-CERM-BAD-NEWS-WAIT-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The medic voice captures the clinical authority that must accommodate patient autonomy without abandoning professional judgment.",
+      "record_id": "VP-EXH-MEDIC-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The patient is persuaded to accept the full treatment course, eliminating the refusal-with-mitigation structure.",
+    "The clinician accepts the partial plan without any visible clinical concern, removing the professional tension.",
+    "The scene resolves without either party compromising, leaving the negotiation incomplete."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "the clinician setting down the chart during negotiation",
+    "the patient crossing arms then uncrossing to sign consent",
+    "shared silence after the compromise is stated"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of negotiated compliance mechanics between autonomy and expertise, not specific medical conditions or treatments.",
+    "The partial treatment must carry genuine clinical ambiguity rather than being clearly adequate or clearly useless."
   ],
   "pattern_family": "refusal_with_mitigation",
-  "pressure_vector": "mitigation language tries to control fallout",
+  "pressure_vector": "the patient possesses the legal right to refuse but the clinician possesses the clinical knowledge that partial compliance may be worse than either full treatment or no treatment at all",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family refusal_with_mitigation variant STATUS-ASYMMETRY.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-REFM-TREATMENT-PARTIAL-V1 rewritten onto governed id PPP-REFUSE-STATUS-ASYMMETRY-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REFUSE-STATUS-ASYMMETRY-V1",
-  "relational_dynamic": "a no must land without triggering immediate rupture",
+  "relational_dynamic": "a patient declines a recommended treatment course while negotiating for a partial intervention that manages immediate symptoms without committing to the full protocol",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring refusal with mitigation behavior.",
+    "failure_if_ignored": "The scene fails because the negotiation either produces full compliance through persuasion or full refusal without mitigation, eliminating the structural tension between partial acceptance and clinical adequacy.",
+    "repair_guidance": "Restore by ensuring the patients boundary is specific and legitimate while the clinicians concern about partial treatment is clinically grounded, then verify both parties leave the exchange having compromised uncomfortably."
   },
-  "resolution_or_nonresolution_shape": "ends in preserved relationship or sharpened offense",
-  "scene_use_case": "status asymmetry",
+  "resolution_or_nonresolution_shape": "The scene resolves with a partial treatment protocol that both parties accept under private protest, creating an ongoing tension between patient autonomy and clinical responsibility.",
+  "scene_use_case": "refusing comprehensive medical treatment while accepting limited care",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "clinical pacing interrupted by negotiation pauses",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "rank shapes who can interrupt or refuse",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish status asymmetry and the active pressure line."
+    "follow_through_move": "Close so that both parties leave the exchange having compromised in ways that produce private dissatisfaction, the patient having accepted more than they wanted and the clinician having offered less than they believe is adequate",
+    "pressure_move": "The patient must articulate why the comprehensive treatment crosses a boundary, whether physical, financial, philosophical, or autonomy-based, in terms specific enough that the clinician cannot dismiss it as mere fear",
+    "response_move": "The clinician recalculates the partial option in real time, weighing whether the reduced intervention is worth administering or whether it creates a dangerous illusion of treatment without therapeutic value",
+    "setup_move": "Open with the clinical recommendation delivered in language that assumes compliance, so the patients refusal registers as a disruption to the expected flow rather than an anticipated response"
   }
 }

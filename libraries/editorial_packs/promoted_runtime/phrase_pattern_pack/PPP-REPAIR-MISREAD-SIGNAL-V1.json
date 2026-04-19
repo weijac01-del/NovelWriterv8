@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Repair And Reentry \u2014 misread signal",
+  "label": "Repair And Reentry \u2014 group reintegration after failed mission with accountability round",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family repair_and_reentry variant MISREAD-SIGNAL.",
+    "notes": "Corrective rewrite for PPP-REPAIR-MISREAD-SIGNAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-REPAIR-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "after a conversational break, one or both parties try to re-enter without repeating the crash",
-    "repair language must not erase the original damage",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "repair and reentry exchange where one party misreads a signal and escalates wrong",
+    "Primary pressure originates in group reintegration after failed mission with accountability round: delay increases institutional or relational cost, so every turn must trade something real.",
+    "repair-misread-signal variation A: Shift domain context (legal, domestic, military, civic) while preserving the group reintegration after failed mission with accountability round consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/repair_and_reentry/PPP-REPAIR-MISREAD-SIGNAL-V1.json",
-  "summary": "setup -> repair language must not erase the original damage -> response turn -> rupture arrives from interpretation rather than volume",
+  "summary": "Context sets a provisional truce around group reintegration after failed mission with accountability round; a hidden objective tied to misread signal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "False Alignment Before Rupture \u2014 checkback and repeat",
+  "label": "False Alignment Before Rupture \u2014 apparently cooperative interview before strategic leak release",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family false_alignment_before_rupture variant CHECKBACK.",
+    "notes": "Corrective rewrite for PPP-ALIGN-CHECKBACK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-ALIGN-CHECKBACK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "the scene performs agreement before revealing incompatible intent",
-    "surface harmony is weaponized",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "false alignment before rupture exchange where pressure shifts conversation control",
+    "Primary pressure originates in apparently cooperative interview before strategic leak release: delay increases institutional or relational cost, so every turn must trade something real.",
+    "align-checkback variation A: Shift domain context (legal, domestic, military, civic) while preserving the apparently cooperative interview before strategic leak release consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-CHECKBACK-V1.json",
-  "summary": "setup -> surface harmony is weaponized -> response turn -> the pattern resolves when the instruction or refusal is received accurately",
+  "summary": "Context sets a provisional truce around apparently cooperative interview before strategic leak release; a hidden objective tied to checkback v1 appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

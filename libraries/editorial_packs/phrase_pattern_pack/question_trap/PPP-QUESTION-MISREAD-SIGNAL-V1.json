@@ -1,91 +1,90 @@
 {
-  "abstract_shape": "setup -> each answer removes a safe route -> response turn -> rupture arrives from interpretation rather than volume",
+  "abstract_shape": "the questioner introduces an apparently abstract hypothetical -> the target engages with the hypothetical freely because it seems detached from their real situation -> the questioner adjusts the hypothetical to align more closely with actual events -> the target realizes too late that their answers have committed them to a position on the real issue -> the exchange closes with the target either accepting the implications or attempting an awkward reversal",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The hypothetical can originate as philosophical, historical, or professional speculation as long as it converges toward the real situation.",
+    "The target can catch the convergence early and try to derail it, which reveals awareness but does not escape the implications of earlier answers.",
+    "The convergence can be gradual or sudden, producing different dramatic effects."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for question trap scenes where one party corners another through narrowing questions.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "A question-trap pattern where a hypothetical scenario is gradually narrowed to mirror actual circumstances, extracting real commitments through abstract engagement.",
+  "disclosure_bias": "extractive through abstract engagement",
+  "dominance_bias": "questioner controls the hypothetical terrain",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character must be led to reveal their actual position through engagement with an apparently safe hypothetical.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the hypothetical converges closely enough to actual circumstances to make the targets abstract answers binding.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the hypothetical remains decorative rather than functionally extractive.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "soap-opera miscommunication padding",
-    "verbatim borrowed phrasing from any source text"
+    "Making the hypothetical so obviously parallel that the target never engages freely.",
+    "Letting the hypothetical remain genuinely abstract without ever converging on real circumstances."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "False-reassurance staging supports the deceptive safety of the hypothetical framing.",
+      "record_id": "SLX-DECA-FALSE-REASSURANCE-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The research voice provides the intellectual register that makes hypothetical engagement feel safe.",
+      "record_id": "VP-BRT-RESEARCH-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The hypothetical never converges on the actual situation, so the targets answers remain safely abstract.",
+    "The target engages with the hypothetical but the questioner never draws the parallel to real events.",
+    "The convergence happens but the target easily distinguishes the cases without cost to consistency."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "casual conversational posture during hypothetical phase",
+    "posture stiffening as convergence becomes visible"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of convergence mechanics between hypothetical and real, not specific scenario content.",
+    "The snare must work through structural alignment of abstract and actual, not through clever word games."
   ],
   "pattern_family": "question_trap",
-  "pressure_vector": "each answer removes a safe route",
+  "pressure_vector": "the gradual convergence of hypothetical and actual circumstances traps the target because consistency with their abstract answers commits them to a concrete position they were trying to avoid",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family question_trap variant MISREAD-SIGNAL.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-QTRAP-HYPOTHETICAL-SNARE-V1 rewritten onto governed id PPP-QUESTION-MISREAD-SIGNAL-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-QUESTION-MISREAD-SIGNAL-V1",
-  "relational_dynamic": "one party corners another through narrowing questions",
+  "relational_dynamic": "the questioner poses a hypothetical that mirrors the actual situation closely enough that the targets answer to the hypothetical reveals their real stance without them realizing they have disclosed it",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring question trap behavior.",
+    "failure_if_ignored": "The scene fails because the hypothetical remains entertaining abstraction without ever producing commitments that apply to the real situation.",
+    "repair_guidance": "Rebuild the convergence sequence by making the initial hypothetical engaging enough to draw genuine answers, then tighten the parallel until the target cannot distinguish their abstract reasoning from their real-world position."
   },
-  "resolution_or_nonresolution_shape": "ends in admission, tactical break, or exposed evasion",
-  "scene_use_case": "misread signal",
+  "resolution_or_nonresolution_shape": "The target has either committed to a position through their own abstract reasoning or visibly abandoned consistency, and either outcome reveals their actual stance more clearly than direct questioning would have.",
+  "scene_use_case": "hypothetical scenario used to extract real position",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "intellectually relaxed then suddenly constraining",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "someone mistakes reassurance or silence for agreement",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish misread signal and the active pressure line."
+    "follow_through_move": "Close with the target either accepting the implications of their hypothetical answers for the real situation or transparently retreating from positions they held moments ago",
+    "pressure_move": "Gradually narrow the hypothetical toward the actual circumstances by adjusting details, timelines, or roles until the parallel becomes unmistakable",
+    "response_move": "The target either continues answering consistently and realizes they have committed to a real-world position, or attempts to reverse their earlier answers in ways that reveal strategic rather than principled reasoning",
+    "setup_move": "Introduce a hypothetical scenario that the target can engage with freely because it does not appear to reference their actual situation, inviting honest engagement with abstract principles"
   }
 }

@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Confession Derailment \u2014 checkback and repeat",
+  "label": "Confession Derailment \u2014 admission of theft derailed by sudden caretaker emergency",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family confession_derailment variant CHECKBACK.",
+    "notes": "Corrective rewrite for PPP-CONFESS-CHECKBACK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-CONFESS-CHECKBACK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "an admission is underway but procedural or emotional forces derail it",
-    "the window for honesty is unstable",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "confession derailment exchange where pressure shifts conversation control",
+    "Primary pressure originates in admission of theft derailed by sudden caretaker emergency: delay increases institutional or relational cost, so every turn must trade something real.",
+    "confess-checkback variation A: Shift domain context (legal, domestic, military, civic) while preserving the admission of theft derailed by sudden caretaker emergency consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-CHECKBACK-V1.json",
-  "summary": "setup -> the window for honesty is unstable -> response turn -> the pattern resolves when the instruction or refusal is received accurately",
+  "summary": "Context sets a provisional truce around admission of theft derailed by sudden caretaker emergency; a hidden objective tied to checkback v1 appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> trust and leverage grind against concealment -> response turn -> agreement must survive public face",
+  "abstract_shape": "a demand for disclosure creates pressure to reveal something -> the respondent offers a partial truth that is technically accurate and significant enough to appear responsive -> the partial truth redirects attention away from the protected information -> the questioner must decide whether the disclosure is complete or whether to push further -> the exchange closes with the partial truth either accepted as sufficient or identified as strategic misdirection",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The protected information can be personal, professional, criminal, or relational as long as the partial truth is genuinely significant in its own right.",
+    "The partial truth can be spontaneously selected or pre-planned, which changes the respondents visible composure during delivery.",
+    "The questioner can be satisfied by the partial truth for the moment while noting it for future investigation."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for disclosure resistance scenes where one party needs disclosure while the other protects a secret.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "A disclosure-resistance pattern where selective truth-telling is used to satisfy a disclosure demand while protecting more damaging information.",
+  "disclosure_bias": "resistant through strategic selection",
+  "dominance_bias": "respondent manages the boundary of disclosure",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character must appear to cooperate with disclosure demands while strategically protecting the complete truth.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the partial truth is significant enough to satisfy the demand and whether the protected information is structurally connected to what was shared.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where partial disclosure is either too transparent as a strategy or too complete to leave anything at stake.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "openly borrowed famous lines",
-    "verbatim borrowed phrasing from any source text"
+    "Making the partial truth trivially obvious as a deflection, removing the genuine dilemma for the questioner.",
+    "Treating partial truth as simple lying, losing the structural distinction between truth-selection and fabrication."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Evidence-search staging provides the investigatory context where partial truths are tested.",
+      "record_id": "SLX-DECA-EVIDENCE-SEARCH-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The detail-focused guard voice provides the attentive register needed to sense incomplete disclosure.",
+      "record_id": "VP-GRD-DETAIL-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The partial truth is too insignificant to satisfy the disclosure demand, so it fails as a defensive strategy.",
+    "The questioner has no way to sense that the disclosure is incomplete, removing the tension about whether to push further.",
+    "The partial truth and the withheld truth are disconnected, so revealing one does not structurally protect the other."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "deliberate eye contact during the partial truth",
+    "micro-hesitation before the protected boundary",
+    "relief visible only to reader after acceptance"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep at the level of partial-disclosure mechanics, not specific secrets or revelations.",
+    "The selection logic between what is shared and what is protected must be structural, not content-dependent."
   ],
   "pattern_family": "disclosure_resistance",
-  "pressure_vector": "trust and leverage grind against concealment",
+  "pressure_vector": "a strategically selected partial truth satisfies the immediate demand for disclosure while redirecting attention away from the information the respondent most needs to protect",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family disclosure_resistance variant PUBLIC-REVEAL.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-DRES-PARTIAL-TRUTH-V1 rewritten onto governed id PPP-DISCLOSE-PUBLIC-REVEAL-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-DISCLOSE-PUBLIC-REVEAL-V1",
-  "relational_dynamic": "one party needs disclosure while the other protects a secret",
+  "relational_dynamic": "the respondent volunteers a carefully chosen partial truth to satisfy the questioners demand while protecting the more damaging complete picture",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring disclosure resistance behavior.",
+    "failure_if_ignored": "The scene fails because the partial truth is either too complete to protect anything or too obviously incomplete to satisfy the demand.",
+    "repair_guidance": "Rebuild the partial-truth selection by ensuring the volunteered information is genuinely significant but strategically chosen to redirect attention from the more damaging complete picture."
   },
-  "resolution_or_nonresolution_shape": "ends in partial disclosure or costly refusal",
-  "scene_use_case": "public witness present",
+  "resolution_or_nonresolution_shape": "The more damaging information is either still protected, partially exposed, or fully revealed, and the respondents credibility either survives because the partial truth was accepted or is damaged because the strategic selection was identified.",
+  "scene_use_case": "selective truth-telling to preempt fuller disclosure",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "controlled with visible calibration",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "a third party changes what can be admitted",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish public witness present and the active pressure line."
+    "follow_through_move": "Close with the protected information either still hidden behind the partial truth, partially exposed by the questioners persistence, or revealed by the respondents own inability to maintain the boundary between what was shared and what was withheld",
+    "pressure_move": "Deliver a partial truth that is both technically accurate and emotionally or informationally significant enough to seem like a genuine concession",
+    "response_move": "The questioner either accepts the partial truth as complete, senses incompleteness but cannot identify what is missing, or recognizes the strategic selection and demands the rest",
+    "setup_move": "Create pressure for disclosure that is urgent enough that some response is required, making complete silence or denial untenable"
   }
 }

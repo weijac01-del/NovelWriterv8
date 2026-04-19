@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> mitigation language tries to control fallout -> response turn -> one party leaves with forced leverage",
+  "abstract_shape": "the community invokes tradition to assign the ritual role -> the assigned person recognizes that performing the role would violate a personal boundary that has developed since the tradition was last enacted -> the refusal must honor the rituals importance to others while asserting the personal boundary -> the mitigation offers an alternative contribution that the community can incorporate without restructuring the entire ceremony -> the scene closes with the ritual proceeding in modified form and the communitys relationship to tradition slightly altered by the accommodation",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The ritual can range from religious to secular to familial to professional as long as the tradition-versus-personal-boundary mechanic governs the exchange.",
+    "The personal boundary can be rooted in changed beliefs, new understanding, personal trauma, or evolved identity.",
+    "The alternative contribution can be a different role, a preparatory function, a financial contribution, or an observational presence."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for refusal with mitigation scenes where a no must land without triggering immediate rupture.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "A refusal-with-mitigation pattern where a communal ritual role is declined on personal grounds while an alternative contribution preserves the refusers relationship to the community and the rituals core meaning.",
+  "disclosure_bias": "selectively transparent about the boundary, private about its full origins",
+  "dominance_bias": "communal tradition versus individual autonomy",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character refuses a traditionally assigned role while offering a modified form of participation that respects both personal boundary and communal significance.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that the ritual carries established collective weight and that the alternative contribution requires genuine communal accommodation.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the ritual refusal either carries no communal cost or where the alternative is too thin to function as real mitigation.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "quote-template intimacy beats",
-    "verbatim borrowed phrasing from any source text"
+    "Resolving the conflict by having the person simply perform the role despite their boundary.",
+    "Making the ritual trivial enough that refusal carries no communal weight."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Aftershock-triage staging provides the communal environment where tradition must accommodate individual boundary shifts.",
+      "record_id": "SLX-INDH-AFTERSHOCK-TRIAGE-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The vowed voice captures the register where communal commitment and personal conviction intersect and sometimes conflict.",
+      "record_id": "VP-SPR-VOWED-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The assigned person performs the ritual role, eliminating the refusal and mitigation structure.",
+    "The community accepts the alternative without any division or tension, removing the communal cost.",
+    "The refusal is framed as rejection of the community rather than negotiation with a specific role."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "touching a ritual object without picking it up",
+    "looking at community members individually during the refusal",
+    "standing at the edge of the ceremonial space rather than departing"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of tradition-versus-boundary negotiation mechanics, not specific rituals or belief systems.",
+    "The alternative contribution must be substantive enough that the community can genuinely incorporate it rather than merely tolerate it."
   ],
   "pattern_family": "refusal_with_mitigation",
-  "pressure_vector": "mitigation language tries to control fallout",
+  "pressure_vector": "the ritual tradition carries genuine collective weight but the assigned persons personal development has created a boundary that would make their performance inauthentic in ways the community may not recognize",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family refusal_with_mitigation variant PRIVATE-LOCK.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-REFM-RITUAL-HONOR-V1 rewritten onto governed id PPP-REFUSE-PRIVATE-LOCK-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REFUSE-PRIVATE-LOCK-V1",
-  "relational_dynamic": "a no must land without triggering immediate rupture",
+  "relational_dynamic": "a community member declines to perform a ritual role that tradition assigns them while offering an alternative form of participation that respects the ritual without requiring their direct performance",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring refusal with mitigation behavior.",
+    "failure_if_ignored": "The scene fails because the refusal either trivializes the ritual so the accommodation costs nothing or is so absolute that no mitigation is possible and the exchange becomes a severance from community.",
+    "repair_guidance": "Rebuild by ensuring the ritual carries genuine collective significance established before the refusal, then verify the alternative contribution requires genuine accommodation from the community rather than serving as a polite fiction."
   },
-  "resolution_or_nonresolution_shape": "ends in preserved relationship or sharpened offense",
-  "scene_use_case": "private lock-in",
+  "resolution_or_nonresolution_shape": "The scene resolves with the modified ritual completed and the community divided over whether the accommodation strengthened or weakened the tradition, while the assigned person carries private uncertainty about whether their boundary was legitimate or self-serving.",
+  "scene_use_case": "refusing to participate in a communal ritual while honoring its significance",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "ceremonial pacing disrupted by the negotiation",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "no external witness can diffuse the exchange",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish private lock-in and the active pressure line."
+    "follow_through_move": "Close so that the ritual proceeds with the modification incorporated but the communities relationship to the tradition now includes a precedent for exception that some welcome and others resist",
+    "pressure_move": "The assigned person must deliver the refusal in language that demonstrates genuine respect for the rituals meaning while identifying why their participation would hollow the role rather than fulfill it",
+    "response_move": "The community must process the refusal and the alternative together, with some members finding the accommodation acceptable and others reading it as a diminishment of tradition, creating internal division the assigned person did not intend",
+    "setup_move": "Open with the ritual preparation establishing the communitys investment in the ceremony so the refusal registers as a disruption to a collective project rather than an individual preference"
   }
 }

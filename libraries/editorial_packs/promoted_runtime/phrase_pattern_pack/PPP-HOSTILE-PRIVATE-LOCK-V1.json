@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Hostile Compliance \u2014 private lock-in",
+  "label": "Hostile Compliance \u2014 accepting reassignment while seeding a counter-coalition",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family hostile_compliance variant PRIVATE-LOCK.",
+    "notes": "Corrective rewrite for PPP-HOSTILE-PRIVATE-LOCK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-HOSTILE-PRIVATE-LOCK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "surface compliance hides a brewing counter-move",
-    "obedience and resentment occupy the same turn",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "hostile compliance exchange where a private gate keeps evidence or access constrained",
+    "Primary pressure originates in accepting reassignment while seeding a counter-coalition: delay increases institutional or relational cost, so every turn must trade something real.",
+    "hostile-private-lock variation A: Shift domain context (legal, domestic, military, civic) while preserving the accepting reassignment while seeding a counter-coalition consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/hostile_compliance/PPP-HOSTILE-PRIVATE-LOCK-V1.json",
-  "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> one party leaves with forced leverage",
+  "summary": "Context sets a provisional truce around accepting reassignment while seeding a counter-coalition; a hidden objective tied to private lock appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

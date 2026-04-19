@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> each answer removes a safe route -> response turn -> nonresolution is visible before it is spoken",
+  "abstract_shape": "the questioner references a past favor or act of generosity in apparently casual reminiscence -> the conversational context makes the favor relevant to a current request -> the target recognizes that acknowledging the past favor creates an obligation they did not intend to accept -> refusing the current request now requires either denying the past favor, minimizing its significance, or accepting the debt while refusing to pay it -> any of these options damages the relationship or the targets self-image",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The favor can be financial, emotional, protective, or professional as long as it creates a genuine asymmetry that the current request exploits.",
+    "The invoker can be genuinely hurt by the refusal or strategically using the debt-frame, which changes the moral landscape.",
+    "The target can attempt to shift from debt-frame to mutual-benefit-frame as a defensive move."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for question trap scenes where one party corners another through narrowing questions.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "A question-trap pattern where past generosity is invoked to create a debt-frame that constrains the targets ability to refuse a current request.",
+  "disclosure_bias": "obligatory through remembered generosity",
+  "dominance_bias": "invoker holds the debt-frame",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a past favor is used to create present obligation.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that the past favor creates a specific enough obligation to make refusal structurally costly.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the debt-frame is emotionally present but structurally toothless.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "stock passive-aggressive lines",
-    "verbatim borrowed phrasing from any source text"
+    "Treating the debt-frame as a simple guilt trip without the structural mechanic of obligation-creation.",
+    "Letting the target refuse without any of the three costly options being visibly activated."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Status-negotiation staging supports scenes where social obligation and generosity create asymmetric leverage.",
+      "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The patron voice provides the generous-authority register that activates the debt-frame.",
+      "record_id": "VP-MSC-PATRON-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The past favor is too vague to create a specific obligation, so the debt-frame has no grip.",
+    "The current request is unrelated to the past favor, making the connection feel manipulative without being structurally binding.",
+    "The target refuses cleanly without any visible cost, defeating the debt-frame mechanic."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "warm smile during reminiscence",
+    "slight pause before naming the current need",
+    "maintained closeness that makes refusal physically awkward"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of debt-frame mechanics, not reusable emotional manipulation language.",
+    "The obligation structure must be clear enough to operate across different relational contexts."
   ],
   "pattern_family": "question_trap",
-  "pressure_vector": "each answer removes a safe route",
+  "pressure_vector": "past generosity is invoked to create a transactional frame around a current request, and the target cannot refuse without appearing to deny or devalue what was previously given",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family question_trap variant HIDDEN-RESISTANCE.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-QTRAP-GENEROSITY-DEBT-V1 rewritten onto governed id PPP-QUESTION-HIDDEN-RESISTANCE-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-QUESTION-HIDDEN-RESISTANCE-V1",
-  "relational_dynamic": "one party corners another through narrowing questions",
+  "relational_dynamic": "the questioner invokes past generosity or favors to create a debt-frame that makes refusal of a current request appear ungrateful or disloyal",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring question trap behavior.",
+    "failure_if_ignored": "The scene fails because the past favor does not create a structurally binding obligation, so the refusal carries no dramatic weight.",
+    "repair_guidance": "Rebuild the debt-frame by connecting a specific past favor to the current request through concrete rather than emotional parallels, then verify that each available response carries a real cost."
   },
-  "resolution_or_nonresolution_shape": "ends in admission, tactical break, or exposed evasion",
-  "scene_use_case": "hidden resistance",
+  "resolution_or_nonresolution_shape": "The target either complies with the implied obligation, successfully reframes the past generosity as mutual, or refuses at the cost of the relationship or their reputation within it.",
+  "scene_use_case": "favor leverage in asymmetric relationship",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "warm then constraining",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "surface agreement masks a silent refusal",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish hidden resistance and the active pressure line."
+    "follow_through_move": "Close with the debt-frame either accepted and paid, contested at relational cost, or acknowledged but deferred, creating an ongoing obligation that will resurface",
+    "pressure_move": "Connect the remembered favor to a current situation where the targets cooperation is needed, making the debt-frame practically rather than merely emotionally operative",
+    "response_move": "The target either acknowledges the debt and complies, tries to reframe the past favor as mutual rather than one-directional, or refuses and accepts the relational cost of appearing ungrateful",
+    "setup_move": "Reference a past favor or kindness in a way that appears nostalgic or conversational rather than transactional, establishing the debt-frame before the current request is even named"
   }
 }

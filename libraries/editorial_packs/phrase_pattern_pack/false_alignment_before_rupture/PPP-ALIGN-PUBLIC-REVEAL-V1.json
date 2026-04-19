@@ -1,32 +1,32 @@
 {
-  "abstract_shape": "setup -> surface harmony is weaponized -> response turn -> agreement must survive public face",
+  "abstract_shape": "Context sets a provisional truce around family holiday ceasefire before custody filing reveal; a hidden objective tied to public reveal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "align-public-reveal variation A: Shift domain context (legal, domestic, military, civic) while preserving the family holiday ceasefire before custody filing reveal consequence ledger.",
+    "align-public-reveal variation B: Permit a soft-emotion beat only if it alters leverage around public reveal rather than resetting conflict.",
+    "align-public-reveal variation C: Replace spoken response with documented action when cooperative mask used to stage later break still produces a verifiable state change."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for false alignment before rupture scenes where the scene performs agreement before revealing incompatible intent.",
+  "definition": "A phrase-pattern record for false alignment before rupture, tuned to family holiday ceasefire before custody filing reveal, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use this when a scene needs conflict mechanics tied to explicit consequences.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether turn moves alter leverage or simply restate positions.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Apply when dialogue has heat but no measurable state change.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "openly borrowed famous lines",
-    "verbatim borrowed phrasing from any source text"
+    "Stock argument ping-pong where each turn restates the same claim without changing leverage.",
+    "Instant full resolution that erases the operative debt created by the exchange."
   ],
   "linked_constructs": [
     {
@@ -43,8 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "align-public-reveal failure 1: PPP-ALIGN-PUBLIC-REVEAL-V1 reads as generic quarrel because the family holiday ceasefire before custody filing reveal constraint never forces a costly choice.",
+    "align-public-reveal failure 2: Pressure and response collapse into paraphrase, so public reveal stops functioning as a move-sequence driver.",
+    "align-public-reveal failure 3: Closing beat adds tone but no measurable ledger entry tied to cooperative mask used to stage later break."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -52,14 +53,14 @@
     "physical interruption or reset"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep this at interaction-logic level; never encode reusable dialogue wording.",
+    "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "false_alignment_before_rupture",
-  "pressure_vector": "surface harmony is weaponized",
+  "pressure_vector": "Primary pressure originates in family holiday ceasefire before custody filing reveal: delay increases institutional or relational cost, so every turn must trade something real.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family false_alignment_before_rupture variant PUBLIC-REVEAL.",
+    "notes": "Corrective rewrite for PPP-ALIGN-PUBLIC-REVEAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -71,21 +72,21 @@
     ]
   },
   "record_id": "PPP-ALIGN-PUBLIC-REVEAL-V1",
-  "relational_dynamic": "the scene performs agreement before revealing incompatible intent",
+  "relational_dynamic": "false alignment before rupture exchange where public witness changes incentive and risk",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use this pattern to diagnose whether false alignment before rupture interactions generate real leverage transitions.",
+    "failure_if_ignored": "The false alignment before rupture scene devolves into stylistic conflict with no operational shift.",
+    "repair_guidance": "Reconstruct around family holiday ceasefire before custody filing reveal: define the forced choice, then write the follow-through as a testable downstream consequence."
   },
-  "resolution_or_nonresolution_shape": "ends in sudden split once the true agenda appears",
-  "scene_use_case": "public witness present",
+  "resolution_or_nonresolution_shape": "align-public-reveal: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the public reveal fracture line.",
+  "scene_use_case": "family holiday ceasefire before custody filing reveal",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "a third party changes what can be admitted",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish public witness present and the active pressure line."
+    "follow_through_move": "align-public-reveal Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to family holiday ceasefire before custody filing reveal.",
+    "pressure_move": "align-public-reveal Inject a concrete constraint linked to public reveal, forcing one speaker to act against declared preference.",
+    "response_move": "align-public-reveal Response uses cooperative mask used to stage later break: accept one demand publicly while embedding a condition that changes later options.",
+    "setup_move": "align-public-reveal Frame the exchange around family holiday ceasefire before custody filing reveal with both sides naming incompatible definitions of cooperation."
   }
 }

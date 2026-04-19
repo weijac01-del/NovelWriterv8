@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Disclosure Resistance \u2014 aftermath ledgering",
+  "label": "Disclosure Resistance \u2014 redirecting through counter-interrogation",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family disclosure_resistance variant AFTERMATH-LEDGER.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-DRES-COUNTER-QUESTION-V1 rewritten onto governed id PPP-DISCLOSE-AFTERMATH-LEDGER-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-DISCLOSE-AFTERMATH-LEDGER-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one party needs disclosure while the other protects a secret",
-    "trust and leverage grind against concealment",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "the respondent answers a disclosure demand by questioning the questioners right, motive, or authority to ask, shifting the burden of justification",
+    "challenging the questioners right to ask shifts the conversational burden from the respondent to the questioner, converting a disclosure demand into a legitimacy negotiation",
+    "The standing challenge can target professional authority, personal relationship, moral position, or procedural entitlement."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/disclosure_resistance/PPP-DISCLOSE-AFTERMATH-LEDGER-V1.json",
-  "summary": "setup -> trust and leverage grind against concealment -> response turn -> repair talk either rebuilds terms or hardens blame",
+  "summary": "a disclosure demand is made -> instead of responding to content, the respondent challenges the questioners standing to make the demand -> the questioner must either justify their right to ask, which delays the original question, or reassert the demand without justification, which appears authoritarian -> the exchange becomes a negotiation about the legitimacy of the question itself rather than about the information sought -> the exchange closes with either the original demand reinstated at higher tension or deflected into a legitimacy dispute",
   "support_strength": "high"
 }

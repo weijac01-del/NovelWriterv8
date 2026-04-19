@@ -159,962 +159,962 @@
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
-          "label": "Instruction Under Urgency \u2014 clock pressure",
+          "label": "Instruction Under Urgency \u2014 coded directive during active surveillance operation",
           "provenance": {
-            "notes": "Authored for phrase pattern family instruction_under_urgency variant CLOCK-PRESSURE.",
+            "notes": "Recovered-pass salvage source PPP-IURG-CODED-SURVEILLANCE-V1 rewritten onto governed id PPP-INSTRUCT-CLOCK-PRESSURE-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-CLOCK-PRESSURE-V1.json",
-          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> the pattern breaks when action overtakes speech"
+          "summary": "routine check-in establishes the channels normal rhythm -> the handler detects a compromise indicator that requires immediate extraction -> the coded instruction must be embedded in conversational language that the monitor cannot distinguish from normal traffic -> the agent must decode and comply without confirming receipt in any way that reveals the codes existence -> the exchange closes with the agents next visible action serving as the only confirmation"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-ALIGN-AFTERMATH-LEDGER-V1",
-          "label": "False Alignment Before Rupture \u2014 aftermath ledgering",
+          "label": "False Alignment Before Rupture \u2014 smiling consensus in board meeting before a surprise no-confidence motion",
           "provenance": {
-            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant AFTERMATH-LEDGER.",
+            "notes": "Corrective rewrite for PPP-ALIGN-AFTERMATH-LEDGER-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-AFTERMATH-LEDGER-V1.json",
-          "summary": "setup -> surface harmony is weaponized -> response turn -> repair talk either rebuilds terms or hardens blame"
+          "summary": "Context sets a provisional truce around smiling consensus in board meeting before a surprise no-confidence motion; a hidden objective tied to aftermath ledger appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-ALIGN-CHECKBACK-V1",
-          "label": "False Alignment Before Rupture \u2014 checkback and repeat",
+          "label": "False Alignment Before Rupture \u2014 apparently cooperative interview before strategic leak release",
           "provenance": {
-            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant CHECKBACK.",
+            "notes": "Corrective rewrite for PPP-ALIGN-CHECKBACK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-CHECKBACK-V1.json",
-          "summary": "setup -> surface harmony is weaponized -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+          "summary": "Context sets a provisional truce around apparently cooperative interview before strategic leak release; a hidden objective tied to checkback v1 appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-ALIGN-CLOCK-PRESSURE-V1",
-          "label": "False Alignment Before Rupture \u2014 clock pressure",
+          "label": "False Alignment Before Rupture \u2014 peace-offer dinner that masks preplanned property seizure",
           "provenance": {
-            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant CLOCK-PRESSURE.",
+            "notes": "Corrective rewrite for PPP-ALIGN-CLOCK-PRESSURE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-CLOCK-PRESSURE-V1.json",
-          "summary": "setup -> surface harmony is weaponized -> response turn -> the pattern breaks when action overtakes speech"
+          "summary": "Context sets a provisional truce around peace-offer dinner that masks preplanned property seizure; a hidden objective tied to clock pressure appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-ALIGN-HIDDEN-RESISTANCE-V1",
-          "label": "False Alignment Before Rupture \u2014 hidden resistance",
+          "label": "False Alignment Before Rupture \u2014 joint press statement before one side discloses private messages",
           "provenance": {
-            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant HIDDEN-RESISTANCE.",
+            "notes": "Corrective rewrite for PPP-ALIGN-HIDDEN-RESISTANCE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-HIDDEN-RESISTANCE-V1.json",
-          "summary": "setup -> surface harmony is weaponized -> response turn -> nonresolution is visible before it is spoken"
+          "summary": "Context sets a provisional truce around joint press statement before one side discloses private messages; a hidden objective tied to hidden resistance appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-ALIGN-MISREAD-SIGNAL-V1",
-          "label": "False Alignment Before Rupture \u2014 misread signal",
+          "label": "False Alignment Before Rupture \u2014 shared rescue planning before unilateral extraction order",
           "provenance": {
-            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant MISREAD-SIGNAL.",
+            "notes": "Corrective rewrite for PPP-ALIGN-MISREAD-SIGNAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-MISREAD-SIGNAL-V1.json",
-          "summary": "setup -> surface harmony is weaponized -> response turn -> rupture arrives from interpretation rather than volume"
+          "summary": "Context sets a provisional truce around shared rescue planning before unilateral extraction order; a hidden objective tied to misread signal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-ALIGN-PRIVATE-LOCK-V1",
-          "label": "False Alignment Before Rupture \u2014 private lock-in",
+          "label": "False Alignment Before Rupture \u2014 co-authorship truce before citation sabotage",
           "provenance": {
-            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant PRIVATE-LOCK.",
+            "notes": "Corrective rewrite for PPP-ALIGN-PRIVATE-LOCK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-PRIVATE-LOCK-V1.json",
-          "summary": "setup -> surface harmony is weaponized -> response turn -> one party leaves with forced leverage"
+          "summary": "Context sets a provisional truce around co-authorship truce before citation sabotage; a hidden objective tied to private lock appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-ALIGN-PUBLIC-REVEAL-V1",
-          "label": "False Alignment Before Rupture \u2014 public witness present",
+          "label": "False Alignment Before Rupture \u2014 family holiday ceasefire before custody filing reveal",
           "provenance": {
-            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant PUBLIC-REVEAL.",
+            "notes": "Corrective rewrite for PPP-ALIGN-PUBLIC-REVEAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-PUBLIC-REVEAL-V1.json",
-          "summary": "setup -> surface harmony is weaponized -> response turn -> agreement must survive public face"
+          "summary": "Context sets a provisional truce around family holiday ceasefire before custody filing reveal; a hidden objective tied to public reveal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-ALIGN-STATUS-ASYMMETRY-V1",
-          "label": "False Alignment Before Rupture \u2014 status asymmetry",
+          "label": "False Alignment Before Rupture \u2014 ceasefire negotiation before sniper reposition signal",
           "provenance": {
-            "notes": "Authored for phrase pattern family false_alignment_before_rupture variant STATUS-ASYMMETRY.",
+            "notes": "Corrective rewrite for PPP-ALIGN-STATUS-ASYMMETRY-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-STATUS-ASYMMETRY-V1.json",
-          "summary": "setup -> surface harmony is weaponized -> response turn -> resolution depends on whether status holds"
+          "summary": "Context sets a provisional truce around ceasefire negotiation before sniper reposition signal; a hidden objective tied to status asymmetry appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
-          "label": "Confession Derailment \u2014 aftermath ledgering",
+          "label": "Confession Derailment \u2014 partial confession diverted into chain-of-command reporting",
           "provenance": {
-            "notes": "Authored for phrase pattern family confession_derailment variant AFTERMATH-LEDGER.",
+            "notes": "Corrective rewrite for PPP-CONFESS-AFTERMATH-LEDGER-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-AFTERMATH-LEDGER-V1.json",
-          "summary": "setup -> the window for honesty is unstable -> response turn -> repair talk either rebuilds terms or hardens blame"
+          "summary": "Context sets a provisional truce around partial confession diverted into chain-of-command reporting; a hidden objective tied to aftermath ledger appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-CONFESS-CHECKBACK-V1",
-          "label": "Confession Derailment \u2014 checkback and repeat",
+          "label": "Confession Derailment \u2014 admission of theft derailed by sudden caretaker emergency",
           "provenance": {
-            "notes": "Authored for phrase pattern family confession_derailment variant CHECKBACK.",
+            "notes": "Corrective rewrite for PPP-CONFESS-CHECKBACK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-CHECKBACK-V1.json",
-          "summary": "setup -> the window for honesty is unstable -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+          "summary": "Context sets a provisional truce around admission of theft derailed by sudden caretaker emergency; a hidden objective tied to checkback v1 appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-CONFESS-CLOCK-PRESSURE-V1",
-          "label": "Confession Derailment \u2014 clock pressure",
+          "label": "Confession Derailment \u2014 romantic confession rerouted into a debt disclosure argument",
           "provenance": {
-            "notes": "Authored for phrase pattern family confession_derailment variant CLOCK-PRESSURE.",
+            "notes": "Corrective rewrite for PPP-CONFESS-CLOCK-PRESSURE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-CLOCK-PRESSURE-V1.json",
-          "summary": "setup -> the window for honesty is unstable -> response turn -> the pattern breaks when action overtakes speech"
+          "summary": "Context sets a provisional truce around romantic confession rerouted into a debt disclosure argument; a hidden objective tied to clock pressure appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-CONFESS-HIDDEN-RESISTANCE-V1",
-          "label": "Confession Derailment \u2014 hidden resistance",
+          "label": "Confession Derailment \u2014 confession in therapy disrupted by legal duty-to-report trigger",
           "provenance": {
-            "notes": "Authored for phrase pattern family confession_derailment variant HIDDEN-RESISTANCE.",
+            "notes": "Corrective rewrite for PPP-CONFESS-HIDDEN-RESISTANCE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-HIDDEN-RESISTANCE-V1.json",
-          "summary": "setup -> the window for honesty is unstable -> response turn -> nonresolution is visible before it is spoken"
+          "summary": "Context sets a provisional truce around confession in therapy disrupted by legal duty-to-report trigger; a hidden objective tied to hidden resistance appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-CONFESS-MISREAD-SIGNAL-V1",
-          "label": "Confession Derailment \u2014 misread signal",
+          "label": "Confession Derailment \u2014 apology confession deflected by a demand for timeline precision",
           "provenance": {
-            "notes": "Authored for phrase pattern family confession_derailment variant MISREAD-SIGNAL.",
+            "notes": "Corrective rewrite for PPP-CONFESS-MISREAD-SIGNAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-MISREAD-SIGNAL-V1.json",
-          "summary": "setup -> the window for honesty is unstable -> response turn -> rupture arrives from interpretation rather than volume"
+          "summary": "Context sets a provisional truce around apology confession deflected by a demand for timeline precision; a hidden objective tied to misread signal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-CONFESS-PRIVATE-LOCK-V1",
-          "label": "Confession Derailment \u2014 private lock-in",
+          "label": "Confession Derailment \u2014 whistleblower confession stalled by witness-protection logistics",
           "provenance": {
-            "notes": "Authored for phrase pattern family confession_derailment variant PRIVATE-LOCK.",
+            "notes": "Corrective rewrite for PPP-CONFESS-PRIVATE-LOCK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-PRIVATE-LOCK-V1.json",
-          "summary": "setup -> the window for honesty is unstable -> response turn -> one party leaves with forced leverage"
+          "summary": "Context sets a provisional truce around whistleblower confession stalled by witness-protection logistics; a hidden objective tied to private lock appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-CONFESS-PUBLIC-REVEAL-V1",
-          "label": "Confession Derailment \u2014 public witness present",
+          "label": "Confession Derailment \u2014 familial confession rerouted into inheritance paperwork dispute",
           "provenance": {
-            "notes": "Authored for phrase pattern family confession_derailment variant PUBLIC-REVEAL.",
+            "notes": "Corrective rewrite for PPP-CONFESS-PUBLIC-REVEAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-PUBLIC-REVEAL-V1.json",
-          "summary": "setup -> the window for honesty is unstable -> response turn -> agreement must survive public face"
+          "summary": "Context sets a provisional truce around familial confession rerouted into inheritance paperwork dispute; a hidden objective tied to public reveal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
-          "label": "Confession Derailment \u2014 status asymmetry",
+          "label": "Confession Derailment \u2014 crime confession absorbed into plea-bargain strategy talk",
           "provenance": {
-            "notes": "Authored for phrase pattern family confession_derailment variant STATUS-ASYMMETRY.",
+            "notes": "Corrective rewrite for PPP-CONFESS-STATUS-ASYMMETRY-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-CONFESS-STATUS-ASYMMETRY-V1.json",
-          "summary": "setup -> the window for honesty is unstable -> response turn -> resolution depends on whether status holds"
+          "summary": "Context sets a provisional truce around crime confession absorbed into plea-bargain strategy talk; a hidden objective tied to status asymmetry appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-DISCLOSE-AFTERMATH-LEDGER-V1",
-          "label": "Disclosure Resistance \u2014 aftermath ledgering",
+          "label": "Disclosure Resistance \u2014 redirecting through counter-interrogation",
           "provenance": {
-            "notes": "Authored for phrase pattern family disclosure_resistance variant AFTERMATH-LEDGER.",
+            "notes": "Recovered-pass salvage source PPP-DRES-COUNTER-QUESTION-V1 rewritten onto governed id PPP-DISCLOSE-AFTERMATH-LEDGER-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-AFTERMATH-LEDGER-V1.json",
-          "summary": "setup -> trust and leverage grind against concealment -> response turn -> repair talk either rebuilds terms or hardens blame"
+          "summary": "a disclosure demand is made -> instead of responding to content, the respondent challenges the questioners standing to make the demand -> the questioner must either justify their right to ask, which delays the original question, or reassert the demand without justification, which appears authoritarian -> the exchange becomes a negotiation about the legitimacy of the question itself rather than about the information sought -> the exchange closes with either the original demand reinstated at higher tension or deflected into a legitimacy dispute"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-DISCLOSE-CHECKBACK-V1",
-          "label": "Disclosure Resistance \u2014 checkback and repeat",
+          "label": "Disclosure Resistance \u2014 temporal deferral as disclosure management",
           "provenance": {
-            "notes": "Authored for phrase pattern family disclosure_resistance variant CHECKBACK.",
+            "notes": "Recovered-pass salvage source PPP-DRES-DEADLINE-DEFER-V1 rewritten onto governed id PPP-DISCLOSE-CHECKBACK-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-CHECKBACK-V1.json",
-          "summary": "setup -> trust and leverage grind against concealment -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+          "summary": "a disclosure demand is made and the respondent does not refuse -> instead, the respondent argues that disclosing now would be premature, dangerous, or counterproductive -> the argument for deferral is plausible enough that the questioner must choose between forcing immediate disclosure and accepting the risk of timing-dependent deferral -> the exchange closes with the disclosure either deferred to a future that the respondent controls, forced through with consequences that validate the respondents timing concern, or compromised to a partial-now-full-later arrangement"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-DISCLOSE-CLOCK-PRESSURE-V1",
-          "label": "Disclosure Resistance \u2014 clock pressure",
+          "label": "Disclosure Resistance \u2014 emotional overwhelm used to prevent coherent disclosure",
           "provenance": {
-            "notes": "Authored for phrase pattern family disclosure_resistance variant CLOCK-PRESSURE.",
+            "notes": "Recovered-pass salvage source PPP-DRES-EMOTIONAL-FLOOD-V1 rewritten onto governed id PPP-DISCLOSE-CLOCK-PRESSURE-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-CLOCK-PRESSURE-V1.json",
-          "summary": "setup -> trust and leverage grind against concealment -> response turn -> the pattern breaks when action overtakes speech"
+          "summary": "a disclosure attempt begins with clear enough framing that the listener expects specific content -> emotion visibly interrupts the disclosure -> the listener must decide whether to press through the emotion or back off -> if they press, they risk appearing cruel; if they back off, the disclosure remains incomplete -> the exchange closes with the information partially revealed, deferred, or permanently buried under the emotional episode"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-DISCLOSE-HIDDEN-RESISTANCE-V1",
-          "label": "Disclosure Resistance \u2014 hidden resistance",
+          "label": "Disclosure Resistance \u2014 organizational loyalty used to block personal disclosure",
           "provenance": {
-            "notes": "Authored for phrase pattern family disclosure_resistance variant HIDDEN-RESISTANCE.",
+            "notes": "Recovered-pass salvage source PPP-DRES-INSTITUTIONAL-SHIELD-V1 rewritten onto governed id PPP-DISCLOSE-HIDDEN-RESISTANCE-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-HIDDEN-RESISTANCE-V1.json",
-          "summary": "setup -> trust and leverage grind against concealment -> response turn -> nonresolution is visible before it is spoken"
+          "summary": "a direct question about personal knowledge or involvement is posed -> the respondent redirects to institutional protocol or professional obligation -> the questioner tests whether the cited rule actually covers the specific information requested -> the respondent either escalates the institutional framing or begins to expose the gap between the rule and their personal motivation for non-disclosure -> the exchange closes with the institutional shield either holding or exposed as personal avoidance dressed in procedural language"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-DISCLOSE-MISREAD-SIGNAL-V1",
-          "label": "Disclosure Resistance \u2014 misread signal",
+          "label": "Disclosure Resistance \u2014 personal vulnerability framed as off-limits territory",
           "provenance": {
-            "notes": "Authored for phrase pattern family disclosure_resistance variant MISREAD-SIGNAL.",
+            "notes": "Recovered-pass salvage source PPP-DRES-MEDICAL-METAPHOR-V1 rewritten onto governed id PPP-DISCLOSE-MISREAD-SIGNAL-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-MISREAD-SIGNAL-V1.json",
-          "summary": "setup -> trust and leverage grind against concealment -> response turn -> rupture arrives from interpretation rather than volume"
+          "summary": "a disclosure demand is made -> the respondent signals that the topic touches personal health, trauma, or protected experience -> social norms around these topics create a barrier the questioner must choose to cross or respect -> pressing further risks appearing insensitive or violating implicit social contracts -> the exchange closes with the questioner either respecting the boundary and losing access to the information or pressing through at social cost"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-DISCLOSE-PRIVATE-LOCK-V1",
-          "label": "Disclosure Resistance \u2014 private lock-in",
+          "label": "Disclosure Resistance \u2014 recontextualizing the question to control what counts as an answer",
           "provenance": {
-            "notes": "Authored for phrase pattern family disclosure_resistance variant PRIVATE-LOCK.",
+            "notes": "Recovered-pass salvage source PPP-DRES-NARRATIVE-REFRAME-V1 rewritten onto governed id PPP-DISCLOSE-PRIVATE-LOCK-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-PRIVATE-LOCK-V1.json",
-          "summary": "setup -> trust and leverage grind against concealment -> response turn -> one party leaves with forced leverage"
+          "summary": "a disclosure demand targets specific information -> the respondent begins an apparently responsive narrative -> the narrative reframes what the question is about by providing context, backstory, or alternative framing -> the specific information is either absent from the narrative, present but recontextualized to be harmless, or buried under so much context that its significance is neutralized -> the exchange closes with the questioner either satisfied by the narrative or recognizing that the story was an answer to a different question than the one they asked"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-DISCLOSE-PUBLIC-REVEAL-V1",
-          "label": "Disclosure Resistance \u2014 public witness present",
+          "label": "Disclosure Resistance \u2014 selective truth-telling to preempt fuller disclosure",
           "provenance": {
-            "notes": "Authored for phrase pattern family disclosure_resistance variant PUBLIC-REVEAL.",
+            "notes": "Recovered-pass salvage source PPP-DRES-PARTIAL-TRUTH-V1 rewritten onto governed id PPP-DISCLOSE-PUBLIC-REVEAL-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-PUBLIC-REVEAL-V1.json",
-          "summary": "setup -> trust and leverage grind against concealment -> response turn -> agreement must survive public face"
+          "summary": "a demand for disclosure creates pressure to reveal something -> the respondent offers a partial truth that is technically accurate and significant enough to appear responsive -> the partial truth redirects attention away from the protected information -> the questioner must decide whether the disclosure is complete or whether to push further -> the exchange closes with the partial truth either accepted as sufficient or identified as strategic misdirection"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-DISCLOSE-STATUS-ASYMMETRY-V1",
-          "label": "Disclosure Resistance \u2014 status asymmetry",
+          "label": "Disclosure Resistance \u2014 expertise opacity as disclosure barrier",
           "provenance": {
-            "notes": "Authored for phrase pattern family disclosure_resistance variant STATUS-ASYMMETRY.",
+            "notes": "Recovered-pass salvage source PPP-DRES-TECHNICAL-JARGON-V1 rewritten onto governed id PPP-DISCLOSE-STATUS-ASYMMETRY-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-DISCLOSE-STATUS-ASYMMETRY-V1.json",
-          "summary": "setup -> trust and leverage grind against concealment -> response turn -> resolution depends on whether status holds"
+          "summary": "a disclosure demand targets information the respondent possesses as a specialist -> the respondent provides a technically complete and accurate answer using domain-specific terminology -> the questioner cannot extract the practically relevant information from the technical shell -> asking for clarification either reveals the questioners ignorance or forces the respondent to simplify, which they can resist by claiming accuracy requires technical precision -> the exchange closes with the information technically disclosed but practically inaccessible"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
-          "label": "Hostile Compliance \u2014 aftermath ledgering",
+          "label": "Hostile Compliance \u2014 ordered public apology that doubles as status humiliation",
           "provenance": {
-            "notes": "Authored for phrase pattern family hostile_compliance variant AFTERMATH-LEDGER.",
+            "notes": "Corrective rewrite for PPP-HOSTILE-AFTERMATH-LEDGER-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-AFTERMATH-LEDGER-V1.json",
-          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> repair talk either rebuilds terms or hardens blame"
+          "summary": "Context sets a provisional truce around ordered public apology that doubles as status humiliation; a hidden objective tied to aftermath ledger appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-HOSTILE-CHECKBACK-V1",
-          "label": "Hostile Compliance \u2014 checkback and repeat",
+          "label": "Hostile Compliance \u2014 forced ceremonial attendance after a private betrayal",
           "provenance": {
-            "notes": "Authored for phrase pattern family hostile_compliance variant CHECKBACK.",
+            "notes": "Corrective rewrite for PPP-HOSTILE-CHECKBACK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-CHECKBACK-V1.json",
-          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+          "summary": "Context sets a provisional truce around forced ceremonial attendance after a private betrayal; a hidden objective tied to checkback v1 appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-HOSTILE-CLOCK-PRESSURE-V1",
-          "label": "Hostile Compliance \u2014 clock pressure",
+          "label": "Hostile Compliance \u2014 compliance with a safety protocol while preparing to report misconduct",
           "provenance": {
-            "notes": "Authored for phrase pattern family hostile_compliance variant CLOCK-PRESSURE.",
+            "notes": "Corrective rewrite for PPP-HOSTILE-CLOCK-PRESSURE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-CLOCK-PRESSURE-V1.json",
-          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> the pattern breaks when action overtakes speech"
+          "summary": "Context sets a provisional truce around compliance with a safety protocol while preparing to report misconduct; a hidden objective tied to clock pressure appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
-          "label": "Hostile Compliance \u2014 hidden resistance",
+          "label": "Hostile Compliance \u2014 obedience to a legal settlement while preserving appeal leverage",
           "provenance": {
-            "notes": "Authored for phrase pattern family hostile_compliance variant HIDDEN-RESISTANCE.",
+            "notes": "Corrective rewrite for PPP-HOSTILE-HIDDEN-RESISTANCE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-HIDDEN-RESISTANCE-V1.json",
-          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> nonresolution is visible before it is spoken"
+          "summary": "Context sets a provisional truce around obedience to a legal settlement while preserving appeal leverage; a hidden objective tied to hidden resistance appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-HOSTILE-MISREAD-SIGNAL-V1",
-          "label": "Hostile Compliance \u2014 misread signal",
+          "label": "Hostile Compliance \u2014 managed surrender of evidence under hostile supervision",
           "provenance": {
-            "notes": "Authored for phrase pattern family hostile_compliance variant MISREAD-SIGNAL.",
+            "notes": "Corrective rewrite for PPP-HOSTILE-MISREAD-SIGNAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-MISREAD-SIGNAL-V1.json",
-          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> rupture arrives from interpretation rather than volume"
+          "summary": "Context sets a provisional truce around managed surrender of evidence under hostile supervision; a hidden objective tied to misread signal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-HOSTILE-PRIVATE-LOCK-V1",
-          "label": "Hostile Compliance \u2014 private lock-in",
+          "label": "Hostile Compliance \u2014 accepting reassignment while seeding a counter-coalition",
           "provenance": {
-            "notes": "Authored for phrase pattern family hostile_compliance variant PRIVATE-LOCK.",
+            "notes": "Corrective rewrite for PPP-HOSTILE-PRIVATE-LOCK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-PRIVATE-LOCK-V1.json",
-          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> one party leaves with forced leverage"
+          "summary": "Context sets a provisional truce around accepting reassignment while seeding a counter-coalition; a hidden objective tied to private lock appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-HOSTILE-PUBLIC-REVEAL-V1",
-          "label": "Hostile Compliance \u2014 public witness present",
+          "label": "Hostile Compliance \u2014 performing deference during family arbitration while documenting abuse",
           "provenance": {
-            "notes": "Authored for phrase pattern family hostile_compliance variant PUBLIC-REVEAL.",
+            "notes": "Corrective rewrite for PPP-HOSTILE-PUBLIC-REVEAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-PUBLIC-REVEAL-V1.json",
-          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> agreement must survive public face"
+          "summary": "Context sets a provisional truce around performing deference during family arbitration while documenting abuse; a hidden objective tied to public reveal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-HOSTILE-STATUS-ASYMMETRY-V1",
-          "label": "Hostile Compliance \u2014 status asymmetry",
+          "label": "Hostile Compliance \u2014 executing evacuation orders while quietly protecting a blacklisted ally",
           "provenance": {
-            "notes": "Authored for phrase pattern family hostile_compliance variant STATUS-ASYMMETRY.",
+            "notes": "Corrective rewrite for PPP-HOSTILE-STATUS-ASYMMETRY-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-STATUS-ASYMMETRY-V1.json",
-          "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> resolution depends on whether status holds"
+          "summary": "Context sets a provisional truce around executing evacuation orders while quietly protecting a blacklisted ally; a hidden objective tied to status asymmetry appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INSTRUCT-AFTERMATH-LEDGER-V1",
-          "label": "Instruction Under Urgency \u2014 aftermath ledgering",
+          "label": "Instruction Under Urgency \u2014 contradictory orders from parallel chains of command",
           "provenance": {
-            "notes": "Authored for phrase pattern family instruction_under_urgency variant AFTERMATH-LEDGER.",
+            "notes": "Recovered-pass salvage source PPP-IURG-AUTHORITY-CONFLICT-V1 rewritten onto governed id PPP-INSTRUCT-AFTERMATH-LEDGER-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-AFTERMATH-LEDGER-V1.json",
-          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> repair talk either rebuilds terms or hardens blame"
+          "summary": "two separate authority channels issue directives that cannot both be followed -> the operative recognizes the contradiction before either authority does -> the time window for action closes faster than the communication channel can resolve the conflict -> the operative must select one directive and fabricate compliance with the other or find a third path that partially satisfies both -> the choice itself becomes the operatives political position going forward"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INSTRUCT-CHECKBACK-V1",
-          "label": "Instruction Under Urgency \u2014 checkback and repeat",
+          "label": "Instruction Under Urgency \u2014 command handover when lead operative reaches cognitive overload",
           "provenance": {
-            "notes": "Authored for phrase pattern family instruction_under_urgency variant CHECKBACK.",
+            "notes": "Recovered-pass salvage source PPP-IURG-CAPACITY-HANDOVER-V1 rewritten onto governed id PPP-INSTRUCT-CHECKBACK-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-CHECKBACK-V1.json",
-          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+          "summary": "mounting task density signals the commanders declining capacity before anyone names it -> a critical decision point arrives that the commander cannot process in time -> the handover instruction must be delivered as if it were a routine delegation rather than an admission of failure -> the subordinate must accept authority without hesitation that would signal the gap to others -> the scene closes with the subordinate now carrying decisions they were not prepared for"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INSTRUCT-HIDDEN-RESISTANCE-V1",
-          "label": "Instruction Under Urgency \u2014 hidden resistance",
+          "label": "Instruction Under Urgency \u2014 emergency skill transfer when the expert cannot perform",
           "provenance": {
-            "notes": "Authored for phrase pattern family instruction_under_urgency variant HIDDEN-RESISTANCE.",
+            "notes": "Recovered-pass salvage source PPP-IURG-EXPERTISE-TRANSFER-V1 rewritten onto governed id PPP-INSTRUCT-HIDDEN-RESISTANCE-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-HIDDEN-RESISTANCE-V1.json",
-          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> nonresolution is visible before it is spoken"
+          "summary": "the specialist is incapacitated in a way that removes their physical capability but preserves their knowledge -> the procedure cannot wait for qualified help to arrive -> the specialist must decompose expert intuition into step-by-step verbal instruction in real time -> the untrained person must execute physical actions guided only by voice while managing their own fear -> the scene closes with the procedure complete or failed but the relationship between the two permanently altered by the intimacy of shared crisis"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INSTRUCT-MISREAD-SIGNAL-V1",
-          "label": "Instruction Under Urgency \u2014 misread signal",
+          "label": "Instruction Under Urgency \u2014 resource allocation announcement during supply collapse",
           "provenance": {
-            "notes": "Authored for phrase pattern family instruction_under_urgency variant MISREAD-SIGNAL.",
+            "notes": "Recovered-pass salvage source PPP-IURG-RATIONING-CRISIS-V1 rewritten onto governed id PPP-INSTRUCT-MISREAD-SIGNAL-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-MISREAD-SIGNAL-V1.json",
-          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> rupture arrives from interpretation rather than volume"
+          "summary": "resource shortage reaches the threshold where rationing must be formalized -> the officer must deliver allocation criteria to a mixed audience with competing claims -> each criterion announced visibly benefits one faction and harms another -> objections arise faster than the officer can address them -> the scene closes with the rationing in effect but community cohesion damaged in ways that will outlast the shortage"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INSTRUCT-PRIVATE-LOCK-V1",
-          "label": "Instruction Under Urgency \u2014 private lock-in",
+          "label": "Instruction Under Urgency \u2014 ground-level reality overriding standing operational directives",
           "provenance": {
-            "notes": "Authored for phrase pattern family instruction_under_urgency variant PRIVATE-LOCK.",
+            "notes": "Recovered-pass salvage source PPP-IURG-STANDING-ORDERS-V1 rewritten onto governed id PPP-INSTRUCT-PRIVATE-LOCK-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-PRIVATE-LOCK-V1.json",
-          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> one party leaves with forced leverage"
+          "summary": "standing orders are clear and recently confirmed by higher command -> field conditions reveal that compliance will produce the opposite of the intended outcome -> communication with command is degraded or too slow for real-time authorization -> the junior officer must issue a counter-instruction to their own team that contradicts what everyone was briefed to do -> the scene closes with the deviation in effect and the officer carrying sole accountability for a decision that command did not authorize"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INSTRUCT-PUBLIC-REVEAL-V1",
-          "label": "Instruction Under Urgency \u2014 public witness present",
+          "label": "Instruction Under Urgency \u2014 field triage under mass casualty event",
           "provenance": {
-            "notes": "Authored for phrase pattern family instruction_under_urgency variant PUBLIC-REVEAL.",
+            "notes": "Recovered-pass salvage source PPP-IURG-TRIAGE-OVERRIDE-V1 rewritten onto governed id PPP-INSTRUCT-PUBLIC-REVEAL-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-PUBLIC-REVEAL-V1.json",
-          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> agreement must survive public face"
+          "summary": "arriving chaos forces immediate assessment -> bystander intercepts with personal urgency that conflicts with triage protocol -> the instructor must deliver classification without emotional negotiation -> each subsequent patient forces the instructor to re-assert the protocol against mounting resistance -> the scene closes when the bystander either assists or is physically removed from the decision perimeter"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INSTRUCT-STATUS-ASYMMETRY-V1",
-          "label": "Instruction Under Urgency \u2014 status asymmetry",
+          "label": "Instruction Under Urgency \u2014 compliance demand across a damaged trust relationship",
           "provenance": {
-            "notes": "Authored for phrase pattern family instruction_under_urgency variant STATUS-ASYMMETRY.",
+            "notes": "Recovered-pass salvage source PPP-IURG-TRUST-GAP-COMPLY-V1 rewritten onto governed id PPP-INSTRUCT-STATUS-ASYMMETRY-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-STATUS-ASYMMETRY-V1.json",
-          "summary": "setup -> clock pressure punishes ambiguity -> response turn -> resolution depends on whether status holds"
+          "summary": "prior betrayal is established or referenced so the trust deficit is active -> an urgent situation removes all alternative sources of guidance -> the instruction-giver must deliver directives knowing the recipient has reason to refuse -> the recipient must weigh compliance against the memory of deception in real time -> the scene closes with compliance that is visibly conditional and carries the residue of unresolved grievance"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INTERRUPT-AFTERMATH-LEDGER-V1",
-          "label": "Interruption Seizure \u2014 aftermath ledgering",
+          "label": "Interruption Seizure \u2014 interrupting testimony to seize framing before a panel ruling",
           "provenance": {
-            "notes": "Authored for phrase pattern family interruption_seizure variant AFTERMATH-LEDGER.",
+            "notes": "Corrective rewrite for PPP-INTERRUPT-AFTERMATH-LEDGER-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-AFTERMATH-LEDGER-V1.json",
-          "summary": "setup -> turn control becomes the actual conflict -> response turn -> repair talk either rebuilds terms or hardens blame"
+          "summary": "Context sets a provisional truce around interrupting testimony to seize framing before a panel ruling; a hidden objective tied to aftermath ledger appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INTERRUPT-CHECKBACK-V1",
-          "label": "Interruption Seizure \u2014 checkback and repeat",
+          "label": "Interruption Seizure \u2014 cutting off a confession to prevent self-incrimination on record",
           "provenance": {
-            "notes": "Authored for phrase pattern family interruption_seizure variant CHECKBACK.",
+            "notes": "Corrective rewrite for PPP-INTERRUPT-CHECKBACK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-CHECKBACK-V1.json",
-          "summary": "setup -> turn control becomes the actual conflict -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+          "summary": "Context sets a provisional truce around cutting off a confession to prevent self-incrimination on record; a hidden objective tied to checkback v1 appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INTERRUPT-CLOCK-PRESSURE-V1",
-          "label": "Interruption Seizure \u2014 clock pressure",
+          "label": "Interruption Seizure \u2014 seizing a negotiation turn with a procedural objection",
           "provenance": {
-            "notes": "Authored for phrase pattern family interruption_seizure variant CLOCK-PRESSURE.",
+            "notes": "Corrective rewrite for PPP-INTERRUPT-CLOCK-PRESSURE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-CLOCK-PRESSURE-V1.json",
-          "summary": "setup -> turn control becomes the actual conflict -> response turn -> the pattern breaks when action overtakes speech"
+          "summary": "Context sets a provisional truce around seizing a negotiation turn with a procedural objection; a hidden objective tied to clock pressure appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INTERRUPT-HIDDEN-RESISTANCE-V1",
-          "label": "Interruption Seizure \u2014 hidden resistance",
+          "label": "Interruption Seizure \u2014 interrupting condolence speech with logistics that reassign authority",
           "provenance": {
-            "notes": "Authored for phrase pattern family interruption_seizure variant HIDDEN-RESISTANCE.",
+            "notes": "Corrective rewrite for PPP-INTERRUPT-HIDDEN-RESISTANCE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-HIDDEN-RESISTANCE-V1.json",
-          "summary": "setup -> turn control becomes the actual conflict -> response turn -> nonresolution is visible before it is spoken"
+          "summary": "Context sets a provisional truce around interrupting condolence speech with logistics that reassign authority; a hidden objective tied to hidden resistance appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INTERRUPT-MISREAD-SIGNAL-V1",
-          "label": "Interruption Seizure \u2014 misread signal",
+          "label": "Interruption Seizure \u2014 hijacking briefing flow to redirect blame trajectory",
           "provenance": {
-            "notes": "Authored for phrase pattern family interruption_seizure variant MISREAD-SIGNAL.",
+            "notes": "Corrective rewrite for PPP-INTERRUPT-MISREAD-SIGNAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-MISREAD-SIGNAL-V1.json",
-          "summary": "setup -> turn control becomes the actual conflict -> response turn -> rupture arrives from interpretation rather than volume"
+          "summary": "Context sets a provisional truce around hijacking briefing flow to redirect blame trajectory; a hidden objective tied to misread signal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INTERRUPT-PRIVATE-LOCK-V1",
-          "label": "Interruption Seizure \u2014 private lock-in",
+          "label": "Interruption Seizure \u2014 breaking a lovers argument with a third-party emergency claim",
           "provenance": {
-            "notes": "Authored for phrase pattern family interruption_seizure variant PRIVATE-LOCK.",
+            "notes": "Corrective rewrite for PPP-INTERRUPT-PRIVATE-LOCK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-PRIVATE-LOCK-V1.json",
-          "summary": "setup -> turn control becomes the actual conflict -> response turn -> one party leaves with forced leverage"
+          "summary": "Context sets a provisional truce around breaking a lovers argument with a third-party emergency claim; a hidden objective tied to private lock appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INTERRUPT-PUBLIC-REVEAL-V1",
-          "label": "Interruption Seizure \u2014 public witness present",
+          "label": "Interruption Seizure \u2014 interrupting a vote count with eligibility challenge evidence",
           "provenance": {
-            "notes": "Authored for phrase pattern family interruption_seizure variant PUBLIC-REVEAL.",
+            "notes": "Corrective rewrite for PPP-INTERRUPT-PUBLIC-REVEAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-PUBLIC-REVEAL-V1.json",
-          "summary": "setup -> turn control becomes the actual conflict -> response turn -> agreement must survive public face"
+          "summary": "Context sets a provisional truce around interrupting a vote count with eligibility challenge evidence; a hidden objective tied to public reveal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-INTERRUPT-STATUS-ASYMMETRY-V1",
-          "label": "Interruption Seizure \u2014 status asymmetry",
+          "label": "Interruption Seizure \u2014 cutting through rumor exchange by naming a verifiable source",
           "provenance": {
-            "notes": "Authored for phrase pattern family interruption_seizure variant STATUS-ASYMMETRY.",
+            "notes": "Corrective rewrite for PPP-INTERRUPT-STATUS-ASYMMETRY-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INTERRUPT-STATUS-ASYMMETRY-V1.json",
-          "summary": "setup -> turn control becomes the actual conflict -> response turn -> resolution depends on whether status holds"
+          "summary": "Context sets a provisional truce around cutting through rumor exchange by naming a verifiable source; a hidden objective tied to status asymmetry appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-QUESTION-AFTERMATH-LEDGER-V1",
-          "label": "Question Trap \u2014 aftermath ledgering",
+          "label": "Question Trap \u2014 alibi deconstruction in contested accountability",
           "provenance": {
-            "notes": "Authored for phrase pattern family question_trap variant AFTERMATH-LEDGER.",
+            "notes": "Recovered-pass salvage source PPP-QTRAP-ALIBI-EROSION-V1 rewritten onto governed id PPP-QUESTION-AFTERMATH-LEDGER-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-AFTERMATH-LEDGER-V1.json",
-          "summary": "setup -> each answer removes a safe route -> response turn -> repair talk either rebuilds terms or hardens blame"
+          "summary": "a seemingly sympathetic opening invites the target to elaborate their version -> the questioner requests specifics about timing, sequence, or witnesses -> each supplied detail creates a new verifiable claim that can be checked against known facts -> contradictions accumulate until the original story cannot hold its shape -> the exchange ends with the account either abandoned, modified, or stubbornly maintained at the cost of visible credibility"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-QUESTION-CHECKBACK-V1",
-          "label": "Question Trap \u2014 checkback and repeat",
+          "label": "Question Trap \u2014 group accountability interrogation",
           "provenance": {
-            "notes": "Authored for phrase pattern family question_trap variant CHECKBACK.",
+            "notes": "Recovered-pass salvage source PPP-QTRAP-COMPLICITY-CHAIN-V1 rewritten onto governed id PPP-QUESTION-CHECKBACK-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-CHECKBACK-V1.json",
-          "summary": "setup -> each answer removes a safe route -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+          "summary": "the questioner begins by getting agreement that a decision happened collectively -> they ask each participant what specifically they contributed to the decision -> individual answers start to diverge from the collective narrative -> the group must either maintain a unified account that individuals cannot personally sustain or fragment into individual self-preservation -> the exchange closes with collective solidarity either intact but individually costly or broken with individual positions now on record"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-QUESTION-CLOCK-PRESSURE-V1",
-          "label": "Question Trap \u2014 clock pressure",
+          "label": "Question Trap \u2014 technical competence challenge",
           "provenance": {
-            "notes": "Authored for phrase pattern family question_trap variant CLOCK-PRESSURE.",
+            "notes": "Recovered-pass salvage source PPP-QTRAP-EXPERTISE-FORK-V1 rewritten onto governed id PPP-QUESTION-CLOCK-PRESSURE-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-CLOCK-PRESSURE-V1.json",
-          "summary": "setup -> each answer removes a safe route -> response turn -> the pattern breaks when action overtakes speech"
+          "summary": "a request for expert judgment on a narrow technical matter opens the exchange -> the specialist provides an answer based on available information -> the questioner reveals additional data that complicates or contradicts the initial assessment -> the specialist must either revise their position, which signals initial carelessness, or defend it, which signals rigidity -> subsequent questions probe the revised or defended position for further vulnerabilities"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-QUESTION-HIDDEN-RESISTANCE-V1",
-          "label": "Question Trap \u2014 hidden resistance",
+          "label": "Question Trap \u2014 favor leverage in asymmetric relationship",
           "provenance": {
-            "notes": "Authored for phrase pattern family question_trap variant HIDDEN-RESISTANCE.",
+            "notes": "Recovered-pass salvage source PPP-QTRAP-GENEROSITY-DEBT-V1 rewritten onto governed id PPP-QUESTION-HIDDEN-RESISTANCE-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-HIDDEN-RESISTANCE-V1.json",
-          "summary": "setup -> each answer removes a safe route -> response turn -> nonresolution is visible before it is spoken"
+          "summary": "the questioner references a past favor or act of generosity in apparently casual reminiscence -> the conversational context makes the favor relevant to a current request -> the target recognizes that acknowledging the past favor creates an obligation they did not intend to accept -> refusing the current request now requires either denying the past favor, minimizing its significance, or accepting the debt while refusing to pay it -> any of these options damages the relationship or the targets self-image"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-QUESTION-MISREAD-SIGNAL-V1",
-          "label": "Question Trap \u2014 misread signal",
+          "label": "Question Trap \u2014 hypothetical scenario used to extract real position",
           "provenance": {
-            "notes": "Authored for phrase pattern family question_trap variant MISREAD-SIGNAL.",
+            "notes": "Recovered-pass salvage source PPP-QTRAP-HYPOTHETICAL-SNARE-V1 rewritten onto governed id PPP-QUESTION-MISREAD-SIGNAL-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-MISREAD-SIGNAL-V1.json",
-          "summary": "setup -> each answer removes a safe route -> response turn -> rupture arrives from interpretation rather than volume"
+          "summary": "the questioner introduces an apparently abstract hypothetical -> the target engages with the hypothetical freely because it seems detached from their real situation -> the questioner adjusts the hypothetical to align more closely with actual events -> the target realizes too late that their answers have committed them to a position on the real issue -> the exchange closes with the target either accepting the implications or attempting an awkward reversal"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-QUESTION-PRIVATE-LOCK-V1",
-          "label": "Question Trap \u2014 private lock-in",
+          "label": "Question Trap \u2014 loyalty test under institutional scrutiny",
           "provenance": {
-            "notes": "Authored for phrase pattern family question_trap variant PRIVATE-LOCK.",
+            "notes": "Recovered-pass salvage source PPP-QTRAP-LOYALTY-AUDIT-V1 rewritten onto governed id PPP-QUESTION-PRIVATE-LOCK-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-PRIVATE-LOCK-V1.json",
-          "summary": "setup -> each answer removes a safe route -> response turn -> one party leaves with forced leverage"
+          "summary": "apparent routine check-in opens the exchange -> the questioner references a specific event the target cannot deny knowing about -> each follow-up narrows the set of defensible answers -> the target must either confirm loyalty at personal cost or reveal the gap between stated and actual allegiance -> the exchange closes with a new constraint on the targets future freedom of action"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
-          "label": "Question Trap \u2014 public witness present",
+          "label": "Question Trap \u2014 moral dilemma forced by framing",
           "provenance": {
-            "notes": "Authored for phrase pattern family question_trap variant PUBLIC-REVEAL.",
+            "notes": "Recovered-pass salvage source PPP-QTRAP-MORAL-BIND-V1 rewritten onto governed id PPP-QUESTION-PUBLIC-REVEAL-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-PUBLIC-REVEAL-V1.json",
-          "summary": "setup -> each answer removes a safe route -> response turn -> agreement must survive public face"
+          "summary": "an apparently neutral question about values or priorities is posed -> the respondent commits to a principle -> the questioner introduces a case that makes the stated principle condemn an ally or reveal a past action -> attempts to qualify or retract the principle sound like moral cowardice -> the exchange closes with the respondent either sacrificing consistency or sacrificing loyalty"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-QUESTION-STATUS-ASYMMETRY-V1",
-          "label": "Question Trap \u2014 status asymmetry",
+          "label": "Question Trap \u2014 strategic silence as leverage",
           "provenance": {
-            "notes": "Authored for phrase pattern family question_trap variant STATUS-ASYMMETRY.",
+            "notes": "Recovered-pass salvage source PPP-QTRAP-SILENCE-WEAPONIZE-V1 rewritten onto governed id PPP-QUESTION-STATUS-ASYMMETRY-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-QUESTION-STATUS-ASYMMETRY-V1.json",
-          "summary": "setup -> each answer removes a safe route -> response turn -> resolution depends on whether status holds"
+          "summary": "the questioner asks a question and receives an answer -> instead of following up, the questioner remains silent and attentive -> the silence creates pressure for the target to elaborate, qualify, or fill the gap -> each voluntary addition reveals priorities, anxieties, or information the target intended to withhold -> the questioner eventually responds to the accumulated voluntary disclosures rather than to the original answer"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REASSURE-AFTERMATH-LEDGER-V1",
-          "label": "Reassurance Under Fracture \u2014 aftermath ledgering",
+          "label": "Reassurance Under Fracture \u2014 reassurance through the promise of future resolution",
           "provenance": {
-            "notes": "Authored for phrase pattern family reassurance_under_fracture variant AFTERMATH-LEDGER.",
+            "notes": "Recovered-pass salvage source PPP-RFRAC-BARGAINING-FOR-TIME-V1 rewritten onto governed id PPP-REASSURE-AFTERMATH-LEDGER-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-AFTERMATH-LEDGER-V1.json",
-          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> repair talk either rebuilds terms or hardens blame"
+          "summary": "a present crisis or loss demands immediate comfort -> the speaker cannot provide immediate relief or reversal -> the speaker offers a vision of future resolution as the comfort mechanism -> the distressed party must decide whether the promised future is credible enough to provide present comfort -> the exchange closes with the future promise either providing functional hope, being rejected as too uncertain, or being accepted while both parties know it may not materialize"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REASSURE-CHECKBACK-V1",
-          "label": "Reassurance Under Fracture \u2014 checkback and repeat",
+          "label": "Reassurance Under Fracture \u2014 demonstrating control to reassure through action rather than words",
           "provenance": {
-            "notes": "Authored for phrase pattern family reassurance_under_fracture variant CHECKBACK.",
+            "notes": "Recovered-pass salvage source PPP-RFRAC-COMPETENCE-DISPLAY-V1 rewritten onto governed id PPP-REASSURE-CHECKBACK-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-CHECKBACK-V1.json",
-          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+          "summary": "a crisis or fracture creates distress -> instead of offering verbal reassurance, the competent speaker begins taking practical action -> the action itself communicates that someone is in control and the situation is being managed -> the distressed party draws comfort from the visible competence rather than from promises or emotional validation -> the exchange closes with the competence display either successfully containing the distress, being exposed as performance when the situation exceeds the speakers actual capacity, or being resented because the distressed party needed emotional rather than practical response"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REASSURE-CLOCK-PRESSURE-V1",
-          "label": "Reassurance Under Fracture \u2014 clock pressure",
+          "label": "Reassurance Under Fracture \u2014 safety promised only under specific compliance",
           "provenance": {
-            "notes": "Authored for phrase pattern family reassurance_under_fracture variant CLOCK-PRESSURE.",
+            "notes": "Recovered-pass salvage source PPP-RFRAC-CONDITIONAL-SAFETY-V1 rewritten onto governed id PPP-REASSURE-CLOCK-PRESSURE-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-CLOCK-PRESSURE-V1.json",
-          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> the pattern breaks when action overtakes speech"
+          "summary": "distress creates a need for safety or protection -> the protecting speaker offers safety contingent on compliance with specific conditions -> the conditions may be reasonable or may require the distressed party to sacrifice something they need to keep -> accepting the conditions provides safety at a cost; rejecting them leaves the threat operative -> the exchange closes with either conditional compliance, negotiation of the terms, or rejection that leaves both parties exposed"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REASSURE-HIDDEN-RESISTANCE-V1",
-          "label": "Reassurance Under Fracture \u2014 hidden resistance",
+          "label": "Reassurance Under Fracture \u2014 comfort offered without power to deliver",
           "provenance": {
-            "notes": "Authored for phrase pattern family reassurance_under_fracture variant HIDDEN-RESISTANCE.",
+            "notes": "Recovered-pass salvage source PPP-RFRAC-HOLLOW-PROMISE-V1 rewritten onto governed id PPP-REASSURE-HIDDEN-RESISTANCE-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-HIDDEN-RESISTANCE-V1.json",
-          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> nonresolution is visible before it is spoken"
+          "summary": "distress or crisis creates a demand for reassurance -> the speaker offers comfort or a promise -> the context makes clear the speaker cannot control the outcome they are promising -> the listener must decide whether to accept the hollow comfort for its relational value or reject it for its practical emptiness -> the exchange closes with the promise either functioning as relational glue despite its emptiness or exposed as inadequate by the gap between what was promised and what can be delivered"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REASSURE-MISREAD-SIGNAL-V1",
-          "label": "Reassurance Under Fracture \u2014 misread signal",
+          "label": "Reassurance Under Fracture \u2014 protecting someone by controlling what they know",
           "provenance": {
-            "notes": "Authored for phrase pattern family reassurance_under_fracture variant MISREAD-SIGNAL.",
+            "notes": "Recovered-pass salvage source PPP-RFRAC-INFORMATION-WITHHELD-V1 rewritten onto governed id PPP-REASSURE-MISREAD-SIGNAL-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-MISREAD-SIGNAL-V1.json",
-          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> rupture arrives from interpretation rather than volume"
+          "summary": "a distressed or vulnerable party needs to act or decide -> the reassuring speaker holds information that would change the decision but judges that sharing it now would cause harm -> the speaker offers reassurance that is technically true but informationally incomplete -> the protected party acts on incomplete information -> the exchange closes with the withheld information either remaining hidden, surfacing later to reveal the protection was also a form of control, or being discovered in ways that redefine the relationship"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REASSURE-PRIVATE-LOCK-V1",
-          "label": "Reassurance Under Fracture \u2014 private lock-in",
+          "label": "Reassurance Under Fracture \u2014 forced routine to contain panic",
           "provenance": {
-            "notes": "Authored for phrase pattern family reassurance_under_fracture variant PRIVATE-LOCK.",
+            "notes": "Recovered-pass salvage source PPP-RFRAC-NORMALIZATION-UNDER-SHOCK-V1 rewritten onto governed id PPP-REASSURE-PRIVATE-LOCK-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-PRIVATE-LOCK-V1.json",
-          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> one party leaves with forced leverage"
+          "summary": "an abnormal or crisis situation is visibly present -> one speaker begins performing routine behavior or using normalcy language -> the performance creates a container that the other speaker can either enter or resist -> entering the normalization frame provides temporary relief but suppresses the crisis response -> resisting it acknowledges the crisis but loses the containment benefit -> the exchange closes with the normalization either holding as a functional strategy or breaking under the weight of the actual situation"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REASSURE-PUBLIC-REVEAL-V1",
-          "label": "Reassurance Under Fracture \u2014 public witness present",
+          "label": "Reassurance Under Fracture \u2014 comfort delivered through a third-party or object rather than directly",
           "provenance": {
-            "notes": "Authored for phrase pattern family reassurance_under_fracture variant PUBLIC-REVEAL.",
+            "notes": "Recovered-pass salvage source PPP-RFRAC-PROXY-COMFORT-V1 rewritten onto governed id PPP-REASSURE-PUBLIC-REVEAL-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-PUBLIC-REVEAL-V1.json",
-          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> agreement must survive public face"
+          "summary": "the distressed party needs reassurance that the comforter cannot deliver directly -> the comforter arranges for the comfort to arrive indirectly through a proxy person, object, or situation -> the distressed party receives the comfort but may not recognize its source -> the indirectness either protects both parties or creates a new form of distance -> the exchange closes with the proxy comfort either recognized and deepening the relationship, or unrecognized and preserving the distance that necessitated the proxy"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REASSURE-STATUS-ASYMMETRY-V1",
-          "label": "Reassurance Under Fracture \u2014 status asymmetry",
+          "label": "Reassurance Under Fracture \u2014 mutual agreement to ignore the fracture",
           "provenance": {
-            "notes": "Authored for phrase pattern family reassurance_under_fracture variant STATUS-ASYMMETRY.",
+            "notes": "Recovered-pass salvage source PPP-RFRAC-SHARED-DENIAL-V1 rewritten onto governed id PPP-REASSURE-STATUS-ASYMMETRY-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REASSURE-STATUS-ASYMMETRY-V1.json",
-          "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> resolution depends on whether status holds"
+          "summary": "a fracture or crisis is known to both parties -> neither party names it directly -> both speakers perform normal interaction as if the fracture is not present -> the performance provides functional stability but prevents repair -> one party may eventually break the shared denial, forcing the other to either join in acknowledging the fracture or insist on maintaining the performance -> the exchange closes with the denial either holding as a mutual coping strategy or breaking under accumulated pressure to address the actual situation"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REFUSE-AFTERMATH-LEDGER-V1",
-          "label": "Refusal With Mitigation \u2014 aftermath ledgering",
+          "label": "Refusal With Mitigation \u2014 refusing political allegiance while preserving a personal bond",
           "provenance": {
-            "notes": "Authored for phrase pattern family refusal_with_mitigation variant AFTERMATH-LEDGER.",
+            "notes": "Recovered-pass salvage source PPP-REFM-ALLEGIANCE-PRESERVE-V1 rewritten onto governed id PPP-REFUSE-AFTERMATH-LEDGER-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-AFTERMATH-LEDGER-V1.json",
-          "summary": "setup -> mitigation language tries to control fallout -> response turn -> repair talk either rebuilds terms or hardens blame"
+          "summary": "the faction leader makes the allegiance request using the personal relationship as leverage -> the refuser acknowledges the relationship while identifying the boundary it cannot cross -> the mitigation offers personal fidelity that is genuine but structurally useless to the factions political needs -> the leader must decide whether the personal offer is enough or whether the refusal constitutes a severance -> the scene closes with the relationship redefined around a boundary that may or may not survive the political context"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REFUSE-CHECKBACK-V1",
-          "label": "Refusal With Mitigation \u2014 checkback and repeat",
+          "label": "Refusal With Mitigation \u2014 refusing to share classified intelligence while providing enough context to act",
           "provenance": {
-            "notes": "Authored for phrase pattern family refusal_with_mitigation variant CHECKBACK.",
+            "notes": "Recovered-pass salvage source PPP-REFM-INTEL-RATIONED-V1 rewritten onto governed id PPP-REFUSE-CHECKBACK-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-CHECKBACK-V1.json",
-          "summary": "setup -> mitigation language tries to control fallout -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+          "summary": "the recipient demands full intelligence access to make an operational decision -> the intelligence officer identifies the disclosure as a source-protection violation -> the refusal must be delivered without condescension while the mitigation offers a sanitized product that the recipient can evaluate for sufficiency -> the recipient must decide whether the sanitized version provides enough to act on or whether the refusal constitutes an obstruction -> the scene closes with the recipient proceeding on incomplete information whose gaps they can identify but not fill"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REFUSE-CLOCK-PRESSURE-V1",
-          "label": "Refusal With Mitigation \u2014 clock pressure",
+          "label": "Refusal With Mitigation \u2014 declining a direct order while offering an operational alternative",
           "provenance": {
-            "notes": "Authored for phrase pattern family refusal_with_mitigation variant CLOCK-PRESSURE.",
+            "notes": "Recovered-pass salvage source PPP-REFM-ORDER-REDIRECT-V1 rewritten onto governed id PPP-REFUSE-CLOCK-PRESSURE-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-CLOCK-PRESSURE-V1.json",
-          "summary": "setup -> mitigation language tries to control fallout -> response turn -> the pattern breaks when action overtakes speech"
+          "summary": "the order is delivered with full institutional authority -> the subordinate recognizes a flaw invisible from the officers vantage point -> the refusal must be delivered in language that preserves the officers public standing -> the alternative must be tactically credible enough that the officer can adopt it without appearing overruled -> the scene closes with a plan that neither party originally proposed and whose authorship remains ambiguous"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REFUSE-HIDDEN-RESISTANCE-V1",
-          "label": "Refusal With Mitigation \u2014 hidden resistance",
+          "label": "Refusal With Mitigation \u2014 declining advancement that would require compromising professional standards",
           "provenance": {
-            "notes": "Authored for phrase pattern family refusal_with_mitigation variant HIDDEN-RESISTANCE.",
+            "notes": "Recovered-pass salvage source PPP-REFM-PROMOTION-INTEGRITY-V1 rewritten onto governed id PPP-REFUSE-HIDDEN-RESISTANCE-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-HIDDEN-RESISTANCE-V1.json",
-          "summary": "setup -> mitigation language tries to control fallout -> response turn -> nonresolution is visible before it is spoken"
+          "summary": "the advancement offer arrives framed as recognition and opportunity -> the professional identifies the embedded condition that crosses their ethical boundary -> the refusal must be delivered without moralizing in a way that would alienate the offering party -> the mitigation proposes a restructured arrangement that gives the organization what it needs without requiring the professional to cross the line -> the scene closes with the offering party weighing whether the restructured option serves their actual needs or whether the refusal was a disqualifying act"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REFUSE-MISREAD-SIGNAL-V1",
-          "label": "Refusal With Mitigation \u2014 misread signal",
+          "label": "Refusal With Mitigation \u2014 refusing a rescue attempt while redirecting available resources",
           "provenance": {
-            "notes": "Authored for phrase pattern family refusal_with_mitigation variant MISREAD-SIGNAL.",
+            "notes": "Recovered-pass salvage source PPP-REFM-RESCUE-REDIRECT-V1 rewritten onto governed id PPP-REFUSE-MISREAD-SIGNAL-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-MISREAD-SIGNAL-V1.json",
-          "summary": "setup -> mitigation language tries to control fallout -> response turn -> rupture arrives from interpretation rather than volume"
+          "summary": "rescuers reach the trapped person and begin extraction -> the trapped person assesses their own situation as unrecoverable or too costly relative to other survivors -> the refusal must override the rescuers institutional obligation to extract -> the redirection must be tactically specific enough that rescuers act on it rather than arguing -> the scene closes with the rescuers departing toward other survivors while the trapped person remains"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REFUSE-PRIVATE-LOCK-V1",
-          "label": "Refusal With Mitigation \u2014 private lock-in",
+          "label": "Refusal With Mitigation \u2014 refusing to participate in a communal ritual while honoring its significance",
           "provenance": {
-            "notes": "Authored for phrase pattern family refusal_with_mitigation variant PRIVATE-LOCK.",
+            "notes": "Recovered-pass salvage source PPP-REFM-RITUAL-HONOR-V1 rewritten onto governed id PPP-REFUSE-PRIVATE-LOCK-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-PRIVATE-LOCK-V1.json",
-          "summary": "setup -> mitigation language tries to control fallout -> response turn -> one party leaves with forced leverage"
+          "summary": "the community invokes tradition to assign the ritual role -> the assigned person recognizes that performing the role would violate a personal boundary that has developed since the tradition was last enacted -> the refusal must honor the rituals importance to others while asserting the personal boundary -> the mitigation offers an alternative contribution that the community can incorporate without restructuring the entire ceremony -> the scene closes with the ritual proceeding in modified form and the communitys relationship to tradition slightly altered by the accommodation"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REFUSE-PUBLIC-REVEAL-V1",
-          "label": "Refusal With Mitigation \u2014 public witness present",
+          "label": "Refusal With Mitigation \u2014 refusing to testify while providing oblique guidance to the questioner",
           "provenance": {
-            "notes": "Authored for phrase pattern family refusal_with_mitigation variant PUBLIC-REVEAL.",
+            "notes": "Recovered-pass salvage source PPP-REFM-TESTIMONY-OBLIQUE-V1 rewritten onto governed id PPP-REFUSE-PUBLIC-REVEAL-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-PUBLIC-REVEAL-V1.json",
-          "summary": "setup -> mitigation language tries to control fallout -> response turn -> agreement must survive public face"
+          "summary": "the investigator frames the request as civic or moral obligation -> the witness recognizes the danger of formal testimony but also the cost of total silence -> the witness refuses the official frame while opening a channel of indirect communication -> each oblique hint carries enough specificity to be actionable without crossing into testimony -> the scene closes with the investigator holding new leads whose source cannot be traced to a formal witness statement"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REFUSE-STATUS-ASYMMETRY-V1",
-          "label": "Refusal With Mitigation \u2014 status asymmetry",
+          "label": "Refusal With Mitigation \u2014 refusing comprehensive medical treatment while accepting limited care",
           "provenance": {
-            "notes": "Authored for phrase pattern family refusal_with_mitigation variant STATUS-ASYMMETRY.",
+            "notes": "Recovered-pass salvage source PPP-REFM-TREATMENT-PARTIAL-V1 rewritten onto governed id PPP-REFUSE-STATUS-ASYMMETRY-V1.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REFUSE-STATUS-ASYMMETRY-V1.json",
-          "summary": "setup -> mitigation language tries to control fallout -> response turn -> resolution depends on whether status holds"
+          "summary": "the diagnosis is delivered with clinical authority -> the patient absorbs the information and identifies the boundary of what they will accept -> the refusal targets the comprehensive protocol while the mitigation offers acceptance of a reduced scope -> the clinician must decide whether partial compliance is clinically meaningful or merely palliative theater -> the scene closes with a negotiated middle ground that satisfies neither party fully"
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-          "label": "Repair And Reentry \u2014 aftermath ledgering",
+          "label": "Repair And Reentry \u2014 return after public fallout via narrowly scoped practical help",
           "provenance": {
-            "notes": "Authored for phrase pattern family repair_and_reentry variant AFTERMATH-LEDGER.",
+            "notes": "Corrective rewrite for PPP-REPAIR-AFTERMATH-LEDGER-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-AFTERMATH-LEDGER-V1.json",
-          "summary": "setup -> repair language must not erase the original damage -> response turn -> repair talk either rebuilds terms or hardens blame"
+          "summary": "Context sets a provisional truce around return after public fallout via narrowly scoped practical help; a hidden objective tied to aftermath ledger appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REPAIR-CHECKBACK-V1",
-          "label": "Repair And Reentry \u2014 checkback and repeat",
+          "label": "Repair And Reentry \u2014 reentry after strikebreak conflict through shared task execution",
           "provenance": {
-            "notes": "Authored for phrase pattern family repair_and_reentry variant CHECKBACK.",
+            "notes": "Corrective rewrite for PPP-REPAIR-CHECKBACK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-CHECKBACK-V1.json",
-          "summary": "setup -> repair language must not erase the original damage -> response turn -> the pattern resolves when the instruction or refusal is received accurately"
+          "summary": "Context sets a provisional truce around reentry after strikebreak conflict through shared task execution; a hidden objective tied to checkback v1 appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REPAIR-CLOCK-PRESSURE-V1",
-          "label": "Repair And Reentry \u2014 clock pressure",
+          "label": "Repair And Reentry \u2014 repair attempt after doxxing incident with hard boundary contract",
           "provenance": {
-            "notes": "Authored for phrase pattern family repair_and_reentry variant CLOCK-PRESSURE.",
+            "notes": "Corrective rewrite for PPP-REPAIR-CLOCK-PRESSURE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-CLOCK-PRESSURE-V1.json",
-          "summary": "setup -> repair language must not erase the original damage -> response turn -> the pattern breaks when action overtakes speech"
+          "summary": "Context sets a provisional truce around repair attempt after doxxing incident with hard boundary contract; a hidden objective tied to clock pressure appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REPAIR-HIDDEN-RESISTANCE-V1",
-          "label": "Repair And Reentry \u2014 hidden resistance",
+          "label": "Repair And Reentry \u2014 post-trial relationship repair through evidence review session",
           "provenance": {
-            "notes": "Authored for phrase pattern family repair_and_reentry variant HIDDEN-RESISTANCE.",
+            "notes": "Corrective rewrite for PPP-REPAIR-HIDDEN-RESISTANCE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-HIDDEN-RESISTANCE-V1.json",
-          "summary": "setup -> repair language must not erase the original damage -> response turn -> nonresolution is visible before it is spoken"
+          "summary": "Context sets a provisional truce around post-trial relationship repair through evidence review session; a hidden objective tied to hidden resistance appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REPAIR-MISREAD-SIGNAL-V1",
-          "label": "Repair And Reentry \u2014 misread signal",
+          "label": "Repair And Reentry \u2014 group reintegration after failed mission with accountability round",
           "provenance": {
-            "notes": "Authored for phrase pattern family repair_and_reentry variant MISREAD-SIGNAL.",
+            "notes": "Corrective rewrite for PPP-REPAIR-MISREAD-SIGNAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-MISREAD-SIGNAL-V1.json",
-          "summary": "setup -> repair language must not erase the original damage -> response turn -> rupture arrives from interpretation rather than volume"
+          "summary": "Context sets a provisional truce around group reintegration after failed mission with accountability round; a hidden objective tied to misread signal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REPAIR-PRIVATE-LOCK-V1",
-          "label": "Repair And Reentry \u2014 private lock-in",
+          "label": "Repair And Reentry \u2014 siblings rebuilding trust through jointly managed caregiver crisis",
           "provenance": {
-            "notes": "Authored for phrase pattern family repair_and_reentry variant PRIVATE-LOCK.",
+            "notes": "Corrective rewrite for PPP-REPAIR-PRIVATE-LOCK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-PRIVATE-LOCK-V1.json",
-          "summary": "setup -> repair language must not erase the original damage -> response turn -> one party leaves with forced leverage"
+          "summary": "Context sets a provisional truce around siblings rebuilding trust through jointly managed caregiver crisis; a hidden objective tied to private lock appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
-          "label": "Repair And Reentry \u2014 public witness present",
+          "label": "Repair And Reentry \u2014 professional reentry after plagiarism finding under monitored probation",
           "provenance": {
-            "notes": "Authored for phrase pattern family repair_and_reentry variant PUBLIC-REVEAL.",
+            "notes": "Corrective rewrite for PPP-REPAIR-PUBLIC-REVEAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-PUBLIC-REVEAL-V1.json",
-          "summary": "setup -> repair language must not erase the original damage -> response turn -> agreement must survive public face"
+          "summary": "Context sets a provisional truce around professional reentry after plagiarism finding under monitored probation; a hidden objective tied to public reveal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PPP-REPAIR-STATUS-ASYMMETRY-V1",
-          "label": "Repair And Reentry \u2014 status asymmetry",
+          "label": "Repair And Reentry \u2014 romantic reconnection after ghosting through staged check-ins",
           "provenance": {
-            "notes": "Authored for phrase pattern family repair_and_reentry variant STATUS-ASYMMETRY.",
+            "notes": "Corrective rewrite for PPP-REPAIR-STATUS-ASYMMETRY-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-REPAIR-STATUS-ASYMMETRY-V1.json",
-          "summary": "setup -> repair language must not erase the original damage -> response turn -> resolution depends on whether status holds"
+          "summary": "Context sets a provisional truce around romantic reconnection after ghosting through staged check-ins; a hidden objective tied to status asymmetry appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene."
         }
       ]
     },

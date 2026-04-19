@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Disclosure Resistance \u2014 misread signal",
+  "label": "Disclosure Resistance \u2014 personal vulnerability framed as off-limits territory",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family disclosure_resistance variant MISREAD-SIGNAL.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-DRES-MEDICAL-METAPHOR-V1 rewritten onto governed id PPP-DISCLOSE-MISREAD-SIGNAL-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-DISCLOSE-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one party needs disclosure while the other protects a secret",
-    "trust and leverage grind against concealment",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "the respondent frames the requested information as belonging to a protected category of personal experience that social norms make it improper to press on",
+    "social norms around protected personal categories create a barrier that the questioner cannot cross without appearing insensitive, and the respondent exploits or genuinely invokes this barrier to resist disclosure",
+    "The protected category can be health, trauma, grief, sexuality, or other socially shielded experience as long as the norms barrier is structurally real."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/disclosure_resistance/PPP-DISCLOSE-MISREAD-SIGNAL-V1.json",
-  "summary": "setup -> trust and leverage grind against concealment -> response turn -> rupture arrives from interpretation rather than volume",
+  "summary": "a disclosure demand is made -> the respondent signals that the topic touches personal health, trauma, or protected experience -> social norms around these topics create a barrier the questioner must choose to cross or respect -> pressing further risks appearing insensitive or violating implicit social contracts -> the exchange closes with the questioner either respecting the boundary and losing access to the information or pressing through at social cost",
   "support_strength": "high"
 }

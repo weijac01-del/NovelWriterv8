@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> each answer removes a safe route -> response turn -> resolution depends on whether status holds",
+  "abstract_shape": "the questioner asks a question and receives an answer -> instead of following up, the questioner remains silent and attentive -> the silence creates pressure for the target to elaborate, qualify, or fill the gap -> each voluntary addition reveals priorities, anxieties, or information the target intended to withhold -> the questioner eventually responds to the accumulated voluntary disclosures rather than to the original answer",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The social context can range from therapeutic to adversarial to intimate as long as the silence-as-pressure mechanic drives voluntary disclosure.",
+    "The target can be aware they are being played by the silence and still unable to resist filling it, which adds a layer of visible self-awareness to the pattern.",
+    "The questioner can break silence with a question about the voluntarily disclosed material rather than the original topic."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for question trap scenes where one party corners another through narrowing questions.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "low_to_medium",
+  "definition": "A question-trap pattern where strategic silence after an adequate answer pressures the target into voluntarily expanding their disclosure beyond what was requested.",
+  "disclosure_bias": "extractive through silence-induced elaboration",
+  "dominance_bias": "questioner controls pacing through withholding",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where the questioner gains information through silence rather than through additional questions.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that silences produce voluntary disclosures that change the informational terrain of the conversation.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where silence is atmospheric rather than mechanically productive.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "one-note boss/subordinate clich\u00e9s",
-    "verbatim borrowed phrasing from any source text"
+    "Using silence as a simple dramatic pause rather than as a functional pressure tool that elicits voluntary disclosure.",
+    "Having the questioner fill their own silence, defeating the mechanic."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Pre-violence hush staging provides environmental tension that amplifies silence as pressure.",
+      "record_id": "SLX-INDH-PREVIOLENCE-HUSH-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The guarded second voice models the contained watchfulness suited to silence-based questioning.",
+      "record_id": "VP-GRD-SECOND-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The target sits comfortably in silence without feeling pressure to elaborate, so the mechanic never activates.",
+    "Silences are described as dramatic but do not produce voluntary disclosures that change the informational landscape.",
+    "The questioner responds to the original answer rather than to the accumulated voluntary additions."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "maintained neutral gaze",
+    "pen held still",
+    "controlled breathing visible to the target"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Describe silence mechanics at the structural level, not through specific physical descriptions or timed pauses.",
+    "The pattern must operate across different social registers, not assume a specific interrogation format."
   ],
   "pattern_family": "question_trap",
-  "pressure_vector": "each answer removes a safe route",
+  "pressure_vector": "strategic silence after an adequate answer creates ambiguity about whether the questioner is satisfied, and the targets need to resolve that ambiguity drives voluntary disclosure",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family question_trap variant STATUS-ASYMMETRY.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-QTRAP-SILENCE-WEAPONIZE-V1 rewritten onto governed id PPP-QUESTION-STATUS-ASYMMETRY-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-QUESTION-STATUS-ASYMMETRY-V1",
-  "relational_dynamic": "one party corners another through narrowing questions",
+  "relational_dynamic": "the questioner uses extended pauses and withheld reactions to pressure the target into volunteering information that was not directly requested",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring question trap behavior.",
+    "failure_if_ignored": "Silence becomes merely atmospheric rather than functional, producing a scene where pauses exist but do not drive disclosure.",
+    "repair_guidance": "Rebuild the silence sequence by ensuring the target has a sufficient answer to the original question but faces ambiguity about whether it was accepted, then trace how that ambiguity drives them to volunteer material they intended to protect."
   },
-  "resolution_or_nonresolution_shape": "ends in admission, tactical break, or exposed evasion",
-  "scene_use_case": "status asymmetry",
+  "resolution_or_nonresolution_shape": "The target has voluntarily opened lines of inquiry they intended to keep closed, and the questioner now operates on terrain the target chose to reveal rather than terrain the questioner demanded access to.",
+  "scene_use_case": "strategic silence as leverage",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "slow with sudden shifts when silence breaks",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "rank shapes who can interrupt or refuse",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish status asymmetry and the active pressure line."
+    "follow_through_move": "Respond to the accumulated voluntary disclosures rather than the original answer, shifting the conversation to terrain the target did not intend to open",
+    "pressure_move": "Maintain attentive silence that communicates neither satisfaction nor dissatisfaction, letting the ambiguity of the silence force the target to decide whether their answer was adequate",
+    "response_move": "The target fills the silence with elaborations, qualifications, or redirections that reveal more than the original answer, each addition narrowing their ability to control what has been disclosed",
+    "setup_move": "Ask a question that has a sufficient answer and receive it, but do not acknowledge the answer or move to the next question, creating an open space that the target feels compelled to fill"
   }
 }

@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> trust and leverage grind against concealment -> response turn -> repair talk either rebuilds terms or hardens blame",
+  "abstract_shape": "a disclosure demand is made -> instead of responding to content, the respondent challenges the questioners standing to make the demand -> the questioner must either justify their right to ask, which delays the original question, or reassert the demand without justification, which appears authoritarian -> the exchange becomes a negotiation about the legitimacy of the question itself rather than about the information sought -> the exchange closes with either the original demand reinstated at higher tension or deflected into a legitimacy dispute",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The standing challenge can target professional authority, personal relationship, moral position, or procedural entitlement.",
+    "The counter-question can be genuine or strategic, and the ambiguity about which adds tension.",
+    "The questioner can have unassailable standing that survives the challenge, which shifts the exchange back to disclosure at higher intensity."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for disclosure resistance scenes where one party needs disclosure while the other protects a secret.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "definition": "A disclosure-resistance pattern where the respondent challenges the questioners standing rather than addressing the substance, converting a disclosure demand into a legitimacy negotiation.",
+  "disclosure_bias": "resistant through legitimacy challenge",
+  "dominance_bias": "respondent contests questioner authority",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character deflects disclosure through questioning authority rather than refusing outright.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that the standing challenge creates a genuine negotiation about who has the right to ask rather than a simple delay tactic.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the counter-question is raised but does not affect the power dynamics of the exchange.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "vague healing language",
-    "verbatim borrowed phrasing from any source text"
+    "Letting the counter-question fully derail the exchange without the original demand ever returning.",
+    "Treating all counter-questioning as bad faith without allowing for legitimate standing challenges."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Status-negotiation staging supports scenes where authority to ask is actively contested.",
+      "record_id": "SLX-DOMP-STATUS-NEGOTIATION-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The reformer voice provides the principled-challenge register needed for standing disputes.",
+      "record_id": "VP-IDF-REFORMER-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The counter-question is too weak to genuinely challenge the questioners standing, so it reads as a stalling tactic rather than a real deflection.",
+    "The questioner immediately reasserts authority without the legitimacy challenge having any effect on the exchange dynamics.",
+    "The standing dispute fully replaces the disclosure demand without any resolution of either question."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "body squaring toward the questioner",
+    "arms crossed during standing challenge",
+    "eye contact maintained as power gesture"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep at the level of standing-challenge mechanics, not specific authority structures or legal frameworks.",
+    "The legitimacy dispute must be structural, not dependent on who is objectively right about standing."
   ],
   "pattern_family": "disclosure_resistance",
-  "pressure_vector": "trust and leverage grind against concealment",
+  "pressure_vector": "challenging the questioners right to ask shifts the conversational burden from the respondent to the questioner, converting a disclosure demand into a legitimacy negotiation",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family disclosure_resistance variant AFTERMATH-LEDGER.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-DRES-COUNTER-QUESTION-V1 rewritten onto governed id PPP-DISCLOSE-AFTERMATH-LEDGER-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-DISCLOSE-AFTERMATH-LEDGER-V1",
-  "relational_dynamic": "one party needs disclosure while the other protects a secret",
+  "relational_dynamic": "the respondent answers a disclosure demand by questioning the questioners right, motive, or authority to ask, shifting the burden of justification",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring disclosure resistance behavior.",
+    "failure_if_ignored": "The counter-question fails to shift conversational burden, so the respondent still faces the original demand without having gained any strategic advantage.",
+    "repair_guidance": "Rebuild the standing challenge by ensuring it targets a genuine vulnerability in the questioners authority, then trace how the legitimacy dispute either delays, modifies, or redirects the original demand."
   },
-  "resolution_or_nonresolution_shape": "ends in partial disclosure or costly refusal",
-  "scene_use_case": "aftermath ledgering",
+  "resolution_or_nonresolution_shape": "Either the disclosure demand is reinstated with clearer justified authority, deflected into a dispute about who has standing to ask what, or abandoned because the questioners legitimacy was successfully undermined.",
+  "scene_use_case": "redirecting through counter-interrogation",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "confrontational then procedural",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "people speak after damage while tracking what must now be repaired",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish aftermath ledgering and the active pressure line."
+    "follow_through_move": "Close with the original question either answered at higher relational cost, deferred into a legitimacy dispute, or abandoned because the questioners standing has been sufficiently undermined",
+    "pressure_move": "Challenge the questioners authority, motive, or moral standing rather than the substance of the question, shifting the conversational burden to the questioner",
+    "response_move": "The questioner either defends their right to ask, which consumes conversational energy and delays the disclosure, or pushes past the challenge, which registers as coercive",
+    "setup_move": "Make a direct disclosure demand that assumes the questioner has standing to ask, setting up the conditions for that standing to be challenged"
   }
 }

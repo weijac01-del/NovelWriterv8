@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> clock pressure punishes ambiguity -> response turn -> resolution depends on whether status holds",
+  "abstract_shape": "prior betrayal is established or referenced so the trust deficit is active -> an urgent situation removes all alternative sources of guidance -> the instruction-giver must deliver directives knowing the recipient has reason to refuse -> the recipient must weigh compliance against the memory of deception in real time -> the scene closes with compliance that is visibly conditional and carries the residue of unresolved grievance",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The betrayal can range from a broken promise to active deception to negligent harm as long as it produces a specific trust wound the recipient carries into the urgent moment.",
+    "The urgency can derive from physical danger, time-critical opportunity, or cascading institutional failure depending on the scenes stakes.",
+    "The compliance can range from grudging full execution to selective partial compliance to compliance with deliberate visible markers of resentment."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for instruction under urgency scenes where orders must be understood before the situation degrades.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "definition": "An instruction-under-urgency pattern where damaged trust forces conditional compliance that executes the instruction without restoring the relationship.",
+  "disclosure_bias": "guarded with resentment leaking through action",
+  "dominance_bias": "situational authority undermined by relational history",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character must follow guidance from someone they have concrete reason to distrust because no alternative exists.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the compliance retains visible markers of the trust deficit rather than reading as ordinary cooperation under pressure.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the urgent cooperation either heals the trust wound too easily or prevents compliance entirely.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "one-note boss/subordinate clich\u00e9s",
-    "verbatim borrowed phrasing from any source text"
+    "Allowing the shared crisis to heal the trust wound as a byproduct of cooperation.",
+    "Removing the urgency constraint so the recipient has genuine freedom to refuse."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "False-reassurance staging provides the environment where trust deficits interact with urgent compliance needs.",
+      "record_id": "SLX-CERM-FALSE-REASSURANCE-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The second-guard voice captures the subordinate position of someone who must follow despite personal knowledge of prior deception.",
+      "record_id": "VP-GRD-SECOND-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The recipient fully trusts the instruction-giver by the end of the urgent exchange, collapsing the trust-gap mechanic.",
+    "The urgency is insufficient to override the trust deficit, so the recipient simply refuses without cost.",
+    "The instruction-giver apologizes during the crisis, converting the exchange into a reconciliation scene."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "delayed response before each instruction",
+    "jaw clenched while executing",
+    "eyes checking for alternatives that are not there"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of conditional compliance mechanics, not specific betrayal histories or urgency types.",
+    "The trust deficit must remain structurally active throughout the exchange rather than dissolving under pressure."
   ],
   "pattern_family": "instruction_under_urgency",
-  "pressure_vector": "clock pressure punishes ambiguity",
+  "pressure_vector": "the recipient must act on instructions from a source they have concrete reason to distrust because the situation eliminates the option of waiting for trustworthy guidance",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family instruction_under_urgency variant STATUS-ASYMMETRY.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-IURG-TRUST-GAP-COMPLY-V1 rewritten onto governed id PPP-INSTRUCT-STATUS-ASYMMETRY-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-INSTRUCT-STATUS-ASYMMETRY-V1",
-  "relational_dynamic": "orders must be understood before the situation degrades",
+  "relational_dynamic": "a person who has previously been deceived must follow urgent instructions from the same source that betrayed them because no alternative authority exists",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring instruction under urgency behavior.",
+    "failure_if_ignored": "The scene fails because the urgency either overwhelms the trust deficit entirely, producing clean compliance, or the trust deficit overwhelms the urgency, producing simple refusal without dramatic tension.",
+    "repair_guidance": "Rebuild by ensuring the recipients compliance is visibly incomplete or conditional in a way that registers the trust wound, then verify the crisis does not function as a reconciliation vehicle."
   },
-  "resolution_or_nonresolution_shape": "ends in execution, confusion, or a forced repeat",
-  "scene_use_case": "status asymmetry",
+  "resolution_or_nonresolution_shape": "The scene concludes with the instruction executed but the trust deficit unchanged or deepened, making future cooperation more costly rather than less.",
+  "scene_use_case": "compliance demand across a damaged trust relationship",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "fast",
+  "tempo_bias": "halting and resistant before each compliance beat",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "rank shapes who can interrupt or refuse",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish status asymmetry and the active pressure line."
+    "follow_through_move": "Close so that the instruction was followed but the relational damage is not healed by the shared crisis, leaving the compliance as a transaction rather than a reconciliation",
+    "pressure_move": "The urgency must be genuine enough that the recipient cannot afford the luxury of refusing while the betrayal memory actively degrades the speed and completeness of compliance",
+    "response_move": "The recipient complies in a way that communicates both necessity and resentment, performing the instruction while withholding the cooperation that would come from trust",
+    "setup_move": "Open by establishing the trust wound through a specific recalled moment rather than abstract distrust, so the recipients hesitation has concrete weight"
   }
 }

@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Reassurance Under Fracture \u2014 status asymmetry",
+  "label": "Reassurance Under Fracture \u2014 mutual agreement to ignore the fracture",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family reassurance_under_fracture variant STATUS-ASYMMETRY.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-RFRAC-SHARED-DENIAL-V1 rewritten onto governed id PPP-REASSURE-STATUS-ASYMMETRY-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REASSURE-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "soothing language tries to contain an unstable truth",
-    "comfort language delays an unavoidable decision",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "both speakers tacitly agree to behave as if the fracture has not occurred, creating a cooperative performance that provides functional stability while preventing the damage from being addressed",
+    "both parties cooperatively maintain a performance of normalcy that provides functional stability but prevents the fracture from being named or repaired, and the denial itself becomes a shared project with its own dynamics",
+    "The fracture can be a betrayal, a loss, a failure, or a revelation, as long as both parties know about it and neither names it."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/reassurance_under_fracture/PPP-REASSURE-STATUS-ASYMMETRY-V1.json",
-  "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> resolution depends on whether status holds",
+  "summary": "a fracture or crisis is known to both parties -> neither party names it directly -> both speakers perform normal interaction as if the fracture is not present -> the performance provides functional stability but prevents repair -> one party may eventually break the shared denial, forcing the other to either join in acknowledging the fracture or insist on maintaining the performance -> the exchange closes with the denial either holding as a mutual coping strategy or breaking under accumulated pressure to address the actual situation",
   "support_strength": "high"
 }

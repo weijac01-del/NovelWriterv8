@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Reassurance Under Fracture \u2014 misread signal",
+  "label": "Reassurance Under Fracture \u2014 protecting someone by controlling what they know",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family reassurance_under_fracture variant MISREAD-SIGNAL.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-RFRAC-INFORMATION-WITHHELD-V1 rewritten onto governed id PPP-REASSURE-MISREAD-SIGNAL-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REASSURE-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "soothing language tries to contain an unstable truth",
-    "comfort language delays an unavoidable decision",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "the reassuring speaker withholds critical information because knowing would make the distressed party less functional, less safe, or less able to act, creating a form of protection that also infantilizes or disempowers",
+    "information is withheld for protective reasons, creating reassurance that is technically true but functionally incomplete, and the gap between what is shared and what is withheld defines the power dynamics of the relationship",
+    "The withheld information can be medical, relational, professional, or situational as long as disclosure would genuinely change the protected partys behavior."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/reassurance_under_fracture/PPP-REASSURE-MISREAD-SIGNAL-V1.json",
-  "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> rupture arrives from interpretation rather than volume",
+  "summary": "a distressed or vulnerable party needs to act or decide -> the reassuring speaker holds information that would change the decision but judges that sharing it now would cause harm -> the speaker offers reassurance that is technically true but informationally incomplete -> the protected party acts on incomplete information -> the exchange closes with the withheld information either remaining hidden, surfacing later to reveal the protection was also a form of control, or being discovered in ways that redefine the relationship",
   "support_strength": "high"
 }

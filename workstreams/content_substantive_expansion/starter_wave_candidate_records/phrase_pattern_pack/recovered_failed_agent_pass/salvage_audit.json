@@ -1,0 +1,405 @@
+{
+  "entries": [
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-CONFESS-CHECKBACK-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-CONFESS-CLOCK-PRESSURE-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-CONFESS-HIDDEN-RESISTANCE-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-CONFESS-MISREAD-SIGNAL-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-CONFESS-PRIVATE-LOCK-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-CONFESS-PUBLIC-REVEAL-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-DISCLOSE-AFTERMATH-LEDGER-V1",
+      "source_record_id": "PPP-DRES-COUNTER-QUESTION-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-DISCLOSE-CHECKBACK-V1",
+      "source_record_id": "PPP-DRES-DEADLINE-DEFER-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-DISCLOSE-CLOCK-PRESSURE-V1",
+      "source_record_id": "PPP-DRES-EMOTIONAL-FLOOD-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-DISCLOSE-HIDDEN-RESISTANCE-V1",
+      "source_record_id": "PPP-DRES-INSTITUTIONAL-SHIELD-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-DISCLOSE-MISREAD-SIGNAL-V1",
+      "source_record_id": "PPP-DRES-MEDICAL-METAPHOR-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-DISCLOSE-PRIVATE-LOCK-V1",
+      "source_record_id": "PPP-DRES-NARRATIVE-REFRAME-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-DISCLOSE-PUBLIC-REVEAL-V1",
+      "source_record_id": "PPP-DRES-PARTIAL-TRUTH-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-DISCLOSE-STATUS-ASYMMETRY-V1",
+      "source_record_id": "PPP-DRES-TECHNICAL-JARGON-V1"
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-ALIGN-AFTERMATH-LEDGER-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-ALIGN-CHECKBACK-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-ALIGN-CLOCK-PRESSURE-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-ALIGN-HIDDEN-RESISTANCE-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-ALIGN-MISREAD-SIGNAL-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-ALIGN-PRIVATE-LOCK-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-ALIGN-PUBLIC-REVEAL-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-ALIGN-STATUS-ASYMMETRY-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-HOSTILE-CHECKBACK-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-HOSTILE-CLOCK-PRESSURE-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-HOSTILE-MISREAD-SIGNAL-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-HOSTILE-PRIVATE-LOCK-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-HOSTILE-PUBLIC-REVEAL-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-HOSTILE-STATUS-ASYMMETRY-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-INSTRUCT-AFTERMATH-LEDGER-V1",
+      "source_record_id": "PPP-IURG-AUTHORITY-CONFLICT-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-INSTRUCT-CHECKBACK-V1",
+      "source_record_id": "PPP-IURG-CAPACITY-HANDOVER-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
+      "source_record_id": "PPP-IURG-CODED-SURVEILLANCE-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-INSTRUCT-HIDDEN-RESISTANCE-V1",
+      "source_record_id": "PPP-IURG-EXPERTISE-TRANSFER-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-INSTRUCT-MISREAD-SIGNAL-V1",
+      "source_record_id": "PPP-IURG-RATIONING-CRISIS-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-INSTRUCT-PRIVATE-LOCK-V1",
+      "source_record_id": "PPP-IURG-STANDING-ORDERS-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-INSTRUCT-PUBLIC-REVEAL-V1",
+      "source_record_id": "PPP-IURG-TRIAGE-OVERRIDE-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-INSTRUCT-STATUS-ASYMMETRY-V1",
+      "source_record_id": "PPP-IURG-TRUST-GAP-COMPLY-V1"
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-INTERRUPT-AFTERMATH-LEDGER-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-INTERRUPT-CHECKBACK-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-INTERRUPT-CLOCK-PRESSURE-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-INTERRUPT-HIDDEN-RESISTANCE-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-INTERRUPT-MISREAD-SIGNAL-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-INTERRUPT-PRIVATE-LOCK-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-INTERRUPT-PUBLIC-REVEAL-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-INTERRUPT-STATUS-ASYMMETRY-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-QUESTION-AFTERMATH-LEDGER-V1",
+      "source_record_id": "PPP-QTRAP-ALIBI-EROSION-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-QUESTION-CHECKBACK-V1",
+      "source_record_id": "PPP-QTRAP-COMPLICITY-CHAIN-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-QUESTION-CLOCK-PRESSURE-V1",
+      "source_record_id": "PPP-QTRAP-EXPERTISE-FORK-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-QUESTION-HIDDEN-RESISTANCE-V1",
+      "source_record_id": "PPP-QTRAP-GENEROSITY-DEBT-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-QUESTION-MISREAD-SIGNAL-V1",
+      "source_record_id": "PPP-QTRAP-HYPOTHETICAL-SNARE-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-QUESTION-PRIVATE-LOCK-V1",
+      "source_record_id": "PPP-QTRAP-LOYALTY-AUDIT-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
+      "source_record_id": "PPP-QTRAP-MORAL-BIND-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-QUESTION-STATUS-ASYMMETRY-V1",
+      "source_record_id": "PPP-QTRAP-SILENCE-WEAPONIZE-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REASSURE-AFTERMATH-LEDGER-V1",
+      "source_record_id": "PPP-RFRAC-BARGAINING-FOR-TIME-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REASSURE-CHECKBACK-V1",
+      "source_record_id": "PPP-RFRAC-COMPETENCE-DISPLAY-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REASSURE-CLOCK-PRESSURE-V1",
+      "source_record_id": "PPP-RFRAC-CONDITIONAL-SAFETY-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REASSURE-HIDDEN-RESISTANCE-V1",
+      "source_record_id": "PPP-RFRAC-HOLLOW-PROMISE-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REASSURE-MISREAD-SIGNAL-V1",
+      "source_record_id": "PPP-RFRAC-INFORMATION-WITHHELD-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REASSURE-PRIVATE-LOCK-V1",
+      "source_record_id": "PPP-RFRAC-NORMALIZATION-UNDER-SHOCK-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REASSURE-PUBLIC-REVEAL-V1",
+      "source_record_id": "PPP-RFRAC-PROXY-COMFORT-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REASSURE-STATUS-ASYMMETRY-V1",
+      "source_record_id": "PPP-RFRAC-SHARED-DENIAL-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REFUSE-AFTERMATH-LEDGER-V1",
+      "source_record_id": "PPP-REFM-ALLEGIANCE-PRESERVE-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REFUSE-CHECKBACK-V1",
+      "source_record_id": "PPP-REFM-INTEL-RATIONED-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REFUSE-CLOCK-PRESSURE-V1",
+      "source_record_id": "PPP-REFM-ORDER-REDIRECT-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REFUSE-HIDDEN-RESISTANCE-V1",
+      "source_record_id": "PPP-REFM-PROMOTION-INTEGRITY-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REFUSE-MISREAD-SIGNAL-V1",
+      "source_record_id": "PPP-REFM-RESCUE-REDIRECT-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REFUSE-PRIVATE-LOCK-V1",
+      "source_record_id": "PPP-REFM-RITUAL-HONOR-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REFUSE-PUBLIC-REVEAL-V1",
+      "source_record_id": "PPP-REFM-TESTIMONY-OBLIQUE-V1"
+    },
+    {
+      "decision": "rewrite_heavily_from_recovered",
+      "record_id": "PPP-REFUSE-STATUS-ASYMMETRY-V1",
+      "source_record_id": "PPP-REFM-TREATMENT-PARTIAL-V1"
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-REPAIR-CHECKBACK-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-REPAIR-CLOCK-PRESSURE-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-REPAIR-HIDDEN-RESISTANCE-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-REPAIR-MISREAD-SIGNAL-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-REPAIR-PRIVATE-LOCK-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
+      "source_record_id": null
+    },
+    {
+      "decision": "rewrite_heavily",
+      "record_id": "PPP-REPAIR-STATUS-ASYMMETRY-V1",
+      "source_record_id": null
+    }
+  ],
+  "schema_version": "phrase_pattern.recovery_audit.v1"
+}

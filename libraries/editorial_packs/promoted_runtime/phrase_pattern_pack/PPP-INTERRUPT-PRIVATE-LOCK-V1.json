@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Interruption Seizure \u2014 private lock-in",
+  "label": "Interruption Seizure \u2014 breaking a lovers argument with a third-party emergency claim",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family interruption_seizure variant PRIVATE-LOCK.",
+    "notes": "Corrective rewrite for PPP-INTERRUPT-PRIVATE-LOCK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-INTERRUPT-PRIVATE-LOCK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one speaker hijacks the turn to stop a revelation or claim space",
-    "turn control becomes the actual conflict",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "interruption seizure exchange where a private gate keeps evidence or access constrained",
+    "Primary pressure originates in breaking a lovers argument with a third-party emergency claim: delay increases institutional or relational cost, so every turn must trade something real.",
+    "interrupt-private-lock variation A: Shift domain context (legal, domestic, military, civic) while preserving the breaking a lovers argument with a third-party emergency claim consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/interruption_seizure/PPP-INTERRUPT-PRIVATE-LOCK-V1.json",
-  "summary": "setup -> turn control becomes the actual conflict -> response turn -> one party leaves with forced leverage",
+  "summary": "Context sets a provisional truce around breaking a lovers argument with a third-party emergency claim; a hidden objective tied to private lock appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

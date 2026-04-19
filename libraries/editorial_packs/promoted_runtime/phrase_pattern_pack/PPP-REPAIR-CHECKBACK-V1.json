@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Repair And Reentry \u2014 checkback and repeat",
+  "label": "Repair And Reentry \u2014 reentry after strikebreak conflict through shared task execution",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family repair_and_reentry variant CHECKBACK.",
+    "notes": "Corrective rewrite for PPP-REPAIR-CHECKBACK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-REPAIR-CHECKBACK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "after a conversational break, one or both parties try to re-enter without repeating the crash",
-    "repair language must not erase the original damage",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "repair and reentry exchange where pressure shifts conversation control",
+    "Primary pressure originates in reentry after strikebreak conflict through shared task execution: delay increases institutional or relational cost, so every turn must trade something real.",
+    "repair-checkback variation A: Shift domain context (legal, domestic, military, civic) while preserving the reentry after strikebreak conflict through shared task execution consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/repair_and_reentry/PPP-REPAIR-CHECKBACK-V1.json",
-  "summary": "setup -> repair language must not erase the original damage -> response turn -> the pattern resolves when the instruction or refusal is received accurately",
+  "summary": "Context sets a provisional truce around reentry after strikebreak conflict through shared task execution; a hidden objective tied to checkback v1 appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> comfort language delays an unavoidable decision -> response turn -> one party leaves with forced leverage",
+  "abstract_shape": "an abnormal or crisis situation is visibly present -> one speaker begins performing routine behavior or using normalcy language -> the performance creates a container that the other speaker can either enter or resist -> entering the normalization frame provides temporary relief but suppresses the crisis response -> resisting it acknowledges the crisis but loses the containment benefit -> the exchange closes with the normalization either holding as a functional strategy or breaking under the weight of the actual situation",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The crisis can be physical danger, institutional collapse, relational rupture, or medical emergency as long as the gap between performed normalcy and actual severity is structurally present.",
+    "The normalizer can be terrified underneath the performance, and the audience can be aware of this.",
+    "The performance can fail gradually or suddenly, and the failure mode matters for scene dynamics."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for reassurance under fracture scenes where soothing language tries to contain an unstable truth.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "high",
+  "definition": "A reassurance pattern where forced normalcy language and routine behavior contain panic but suppress the crisis response, creating tension between functional calm and emotional dishonesty.",
+  "disclosure_bias": "suppressive through performed routine",
+  "dominance_bias": "normalizer holds the frame",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character uses performed normalcy as active crisis management.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that the normalization is visible as a deliberate performance and that it is tested by accumulating pressure.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where normalization is described but never structurally tested by escalating reality.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "quote-template intimacy beats",
-    "verbatim borrowed phrasing from any source text"
+    "Treating the normalization as simple denial rather than a functional containment strategy.",
+    "Making the crisis so overwhelming that any normalization attempt is implausible."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Pre-violence hush staging provides the environmental tension that tests normalization frames.",
+      "record_id": "SLX-CERM-PREVIOLENCE-HUSH-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The siege-captain voice provides the command-calm register suited to forced normalization under crisis.",
+      "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The crisis is not severe enough to make the normalcy performance visible as a deliberate strategy.",
+    "The other speaker neither enters nor resists the normalization frame, leaving the mechanic inert.",
+    "The scene resolves the crisis before the normalization frame is tested by accumulating pressure."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "deliberate slow movements",
+    "everyday gestures in extraordinary context",
+    "controlled voice pitch"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep at the level of normalization-as-containment mechanics, not specific crisis scenarios or emotional responses.",
+    "The forced-calm dynamic must be structural, not dependent on specific threat types."
   ],
   "pattern_family": "reassurance_under_fracture",
-  "pressure_vector": "comfort language delays an unavoidable decision",
+  "pressure_vector": "forced normalcy language and routine behavior create a containment frame that suppresses panic but does not address the underlying crisis, making the performance functionally useful and emotionally dishonest simultaneously",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family reassurance_under_fracture variant PRIVATE-LOCK.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-RFRAC-NORMALIZATION-UNDER-SHOCK-V1 rewritten onto governed id PPP-REASSURE-PRIVATE-LOCK-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REASSURE-PRIVATE-LOCK-V1",
-  "relational_dynamic": "soothing language tries to contain an unstable truth",
+  "relational_dynamic": "one speaker imposes normalcy language and routine behavior while the situation is visibly abnormal, using the performance of calm as a containment strategy",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring reassurance under fracture behavior.",
+    "failure_if_ignored": "The normalization frame is never tested against escalating reality, so the scene lacks the tension between performed calm and actual severity.",
+    "repair_guidance": "Rebuild the exchange by ensuring the normalization is visibly a performance from the start, then test it against accumulating pressure until it either holds, bends, or breaks."
   },
-  "resolution_or_nonresolution_shape": "ends in punctured reassurance or uneasy compliance",
-  "scene_use_case": "private lock-in",
+  "resolution_or_nonresolution_shape": "The normalization either holds long enough for functional action, breaks under the weight of accumulating reality, or transitions into genuine stability as the crisis is actually managed.",
+  "scene_use_case": "forced routine to contain panic",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "artificially even",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "no external witness can diffuse the exchange",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish private lock-in and the active pressure line."
+    "follow_through_move": "Close with the normalization either successfully containing the panic long enough for functional action, breaking catastrophically when the situation exceeds the frames capacity, or transforming into genuine calm as the crisis actually stabilizes",
+    "pressure_move": "Use the performance of normalcy as active containment, forcing the other speaker to either enter the calm frame or break it by acknowledging the actual severity",
+    "response_move": "The other speaker either enters the normalization frame and gains temporary functional stability, resists the frame and forces both speakers to confront the crisis directly, or oscillates between the two",
+    "setup_move": "Establish a visible crisis or abnormality, then have one speaker begin performing routine behavior or using everyday language as if the situation is manageable"
   }
 }

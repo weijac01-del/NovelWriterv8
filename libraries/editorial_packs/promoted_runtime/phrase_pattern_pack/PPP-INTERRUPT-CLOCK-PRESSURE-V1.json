@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Interruption Seizure \u2014 clock pressure",
+  "label": "Interruption Seizure \u2014 seizing a negotiation turn with a procedural objection",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family interruption_seizure variant CLOCK-PRESSURE.",
+    "notes": "Corrective rewrite for PPP-INTERRUPT-CLOCK-PRESSURE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-INTERRUPT-CLOCK-PRESSURE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one speaker hijacks the turn to stop a revelation or claim space",
-    "turn control becomes the actual conflict",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "interruption seizure exchange where time compression forces priority over politeness",
+    "Primary pressure originates in seizing a negotiation turn with a procedural objection: delay increases institutional or relational cost, so every turn must trade something real.",
+    "interrupt-clock-pressure variation A: Shift domain context (legal, domestic, military, civic) while preserving the seizing a negotiation turn with a procedural objection consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/interruption_seizure/PPP-INTERRUPT-CLOCK-PRESSURE-V1.json",
-  "summary": "setup -> turn control becomes the actual conflict -> response turn -> the pattern breaks when action overtakes speech",
+  "summary": "Context sets a provisional truce around seizing a negotiation turn with a procedural objection; a hidden objective tied to clock pressure appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

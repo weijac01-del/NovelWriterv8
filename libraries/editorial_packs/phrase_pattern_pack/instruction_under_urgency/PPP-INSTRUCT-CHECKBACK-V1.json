@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> clock pressure punishes ambiguity -> response turn -> the pattern resolves when the instruction or refusal is received accurately",
+  "abstract_shape": "mounting task density signals the commanders declining capacity before anyone names it -> a critical decision point arrives that the commander cannot process in time -> the handover instruction must be delivered as if it were a routine delegation rather than an admission of failure -> the subordinate must accept authority without hesitation that would signal the gap to others -> the scene closes with the subordinate now carrying decisions they were not prepared for",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The crisis environment can range from military operations to emergency medicine to organizational meltdown as long as the invisible-failure mechanic governs the transfer.",
+    "The commanders overload can manifest as cognitive fragmentation, emotional flooding, or physical exhaustion depending on the scenes duration and intensity.",
+    "The subordinates readiness gap can range from slight to severe, altering the emotional stakes of the acceptance without changing the structural pattern."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for instruction under urgency scenes where orders must be understood before the situation degrades.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "high",
+  "definition": "An instruction-under-urgency pattern where cognitive overload forces an invisible authority transfer that must read as routine delegation while carrying unacknowledged emotional weight.",
+  "disclosure_bias": "concealed from team, visible to reader",
+  "dominance_bias": "shifting from established authority to reluctant assumption",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a leader must hand off command without the transfer itself becoming a destabilizing event.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that the commanders overload is legible to the reader but invisible to the in-scene team, and that the subordinates acceptance carries private cost.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the handover either becomes publicly visible as failure or proceeds without emotional stakes.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "empty military-copy wording",
-    "verbatim borrowed phrasing from any source text"
+    "Allowing the handover to be openly acknowledged as a failure by either participant in the presence of others.",
+    "Removing the subordinates private uncertainty so the transfer carries no dramatic weight."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Dominant-position urgent instruction staging governs the authority-transfer environment.",
+      "record_id": "SLX-DOMP-URGENT-INSTRUCTION-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The field-leader voice provides the command register that must be maintained even during internal collapse.",
+      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The commander openly admits incapacity to the team, removing the invisible-transfer mechanic entirely.",
+    "The subordinate visibly hesitates in a way that signals the leadership gap to observers.",
+    "The handover resolves the commanders distress rather than transferring it, flattening the emotional exchange."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "hands trembling until gripped together",
+    "voice dropping to private register for the transfer",
+    "the subordinate straightening posture as weight lands"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of invisible authority transfer mechanics, not specific command structures or organizational hierarchies.",
+    "The subordinates acceptance must carry genuine private cost rather than functioning as a competence demonstration."
   ],
   "pattern_family": "instruction_under_urgency",
-  "pressure_vector": "clock pressure punishes ambiguity",
+  "pressure_vector": "the handover must be invisible to observers as an admission of incapacity because visible weakness at the command level would accelerate the crisis",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family instruction_under_urgency variant CHECKBACK.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-IURG-CAPACITY-HANDOVER-V1 rewritten onto governed id PPP-INSTRUCT-CHECKBACK-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-INSTRUCT-CHECKBACK-V1",
-  "relational_dynamic": "orders must be understood before the situation degrades",
+  "relational_dynamic": "an overwhelmed incident commander must transfer authority to a less experienced subordinate mid-crisis without the transfer itself creating a visible gap in leadership",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring instruction under urgency behavior.",
+    "failure_if_ignored": "The scene fails because the handover either becomes a public admission of failure that destabilizes the team or occurs so smoothly that no dramatic tension registers between the commanders need and the subordinates unreadiness.",
+    "repair_guidance": "Restore by ensuring the commanders declining capacity is visible to the reader but not to the team, then verify the subordinates acceptance carries private weight that the public surface does not acknowledge."
   },
-  "resolution_or_nonresolution_shape": "ends in execution, confusion, or a forced repeat",
-  "scene_use_case": "checkback and repeat",
+  "resolution_or_nonresolution_shape": "The scene resolves with functional authority transferred but the emotional cost distributed unevenly between a commander who failed silently and a subordinate carrying weight they did not seek.",
+  "scene_use_case": "command handover when lead operative reaches cognitive overload",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "fast",
+  "tempo_bias": "decelerating for the commander while accelerating for the subordinate",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "precision matters more than eloquence",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish checkback and repeat and the active pressure line."
+    "follow_through_move": "Close so that the commanders private relief and the subordinates private terror coexist beneath a surface that reads as organized leadership transition",
+    "pressure_move": "The handover must be framed as tactical delegation so that observers read it as a command decision rather than a collapse, even though both participants know the truth",
+    "response_move": "The subordinate absorbs the authority transfer through immediate action that demonstrates acceptance, suppressing any visible uncertainty that would cascade through the team",
+    "setup_move": "Open with the commanders competence visibly eroding through small delays, repeated questions, or a moment where trained response fails to engage automatically"
   }
 }

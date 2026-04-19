@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> comfort language delays an unavoidable decision -> response turn -> agreement must survive public face",
+  "abstract_shape": "the distressed party needs reassurance that the comforter cannot deliver directly -> the comforter arranges for the comfort to arrive indirectly through a proxy person, object, or situation -> the distressed party receives the comfort but may not recognize its source -> the indirectness either protects both parties or creates a new form of distance -> the exchange closes with the proxy comfort either recognized and deepening the relationship, or unrecognized and preserving the distance that necessitated the proxy",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The proxy can be a person, an object with shared significance, a practical arrangement, or a message through a third party.",
+    "The block on direct comfort can be mutual or one-sided, which changes the dynamics of the proxy delivery.",
+    "The distressed party can be aware that direct comfort is being avoided and interpret the proxy as either thoughtful or cowardly."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for reassurance under fracture scenes where soothing language tries to contain an unstable truth.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "low_to_medium",
+  "definition": "A reassurance pattern where direct comfort is blocked and must travel through a proxy, creating tension between the relational intention and the indirectness of delivery.",
+  "disclosure_bias": "protective through indirectness",
+  "dominance_bias": "comforter manages from a distance",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character must provide comfort without direct emotional exchange.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that the proxy channel is structurally necessary and that the comfort is calibrated to arrive despite the indirectness.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where indirect comfort is present but the structural reason for indirectness is absent or the proxy fails to transmit.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "openly borrowed famous lines",
-    "verbatim borrowed phrasing from any source text"
+    "Making the proxy so transparent that it is functionally identical to direct comfort, removing the indirect mechanic.",
+    "Treating the proxy as a simple communication tool rather than a structurally distinct comfort mechanism."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "False-reassurance staging supports the indirect quality of proxy comfort.",
+      "record_id": "SLX-SUBE-FALSE-REASSURANCE-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The household voice provides the domestic register where indirect care is a common comfort mode.",
+      "record_id": "VP-EXH-HOUSEHOLD-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "Direct comfort is available and used, making the proxy unnecessary and the pattern inoperative.",
+    "The proxy is too opaque for the comfort to be received at all, defeating the purpose.",
+    "The proxy arrives but the distressed party is unable to receive comfort in any form, making the channel irrelevant."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "object placement as stand-in for touch",
+    "physical distance maintained while proxy operates",
+    "watching the proxy arrive without being seen"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep at the level of indirect-comfort mechanics, not specific proxy objects or third-party relationships.",
+    "The proxy must be structurally necessary, not merely a stylistic choice."
   ],
   "pattern_family": "reassurance_under_fracture",
-  "pressure_vector": "comfort language delays an unavoidable decision",
+  "pressure_vector": "direct reassurance is blocked by relational constraints, so comfort must travel through a proxy, and the indirectness either protects both parties or adds a new layer of distance to the fracture",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family reassurance_under_fracture variant PUBLIC-REVEAL.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-RFRAC-PROXY-COMFORT-V1 rewritten onto governed id PPP-REASSURE-PUBLIC-REVEAL-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REASSURE-PUBLIC-REVEAL-V1",
-  "relational_dynamic": "soothing language tries to contain an unstable truth",
+  "relational_dynamic": "one speaker cannot or will not offer reassurance directly but arranges for comfort to arrive through another person, an object, or a structured situation",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring reassurance under fracture behavior.",
+    "failure_if_ignored": "The scene fails because comfort is either delivered directly, removing the proxy mechanic, or the proxy is so opaque that no comfort arrives.",
+    "repair_guidance": "Rebuild the proxy channel by ensuring direct comfort is genuinely blocked, then verify the indirect delivery is calibrated to be receivable without being transparent."
   },
-  "resolution_or_nonresolution_shape": "ends in punctured reassurance or uneasy compliance",
-  "scene_use_case": "public witness present",
+  "resolution_or_nonresolution_shape": "The comfort either arrives through the proxy and serves its relational purpose, is recognized and opens a direct channel, or fails because the indirectness compounds the original distance.",
+  "scene_use_case": "comfort delivered through a third-party or object rather than directly",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "quiet and careful",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "a third party changes what can be admitted",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish public witness present and the active pressure line."
+    "follow_through_move": "Close with the proxy comfort either serving its purpose and maintaining the necessary distance, being recognized in a way that opens a direct channel, or failing because the indirectness itself becomes another source of hurt",
+    "pressure_move": "Deliver the reassurance indirectly through a person, object, gesture, or arranged situation that the distressed party can accept without the vulnerability of direct emotional exchange",
+    "response_move": "The distressed party either receives the comfort without recognizing the source, recognizes the source and is moved by the indirectness, or recognizes the source and resents the inability to be direct",
+    "setup_move": "Establish that direct reassurance is blocked by pride, history, role constraints, or emotional incapacity, then introduce the proxy through which comfort will be channeled"
   }
 }

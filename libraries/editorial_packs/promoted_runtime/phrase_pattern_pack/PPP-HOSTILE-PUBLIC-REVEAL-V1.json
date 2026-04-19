@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Hostile Compliance \u2014 public witness present",
+  "label": "Hostile Compliance \u2014 performing deference during family arbitration while documenting abuse",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family hostile_compliance variant PUBLIC-REVEAL.",
+    "notes": "Corrective rewrite for PPP-HOSTILE-PUBLIC-REVEAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-HOSTILE-PUBLIC-REVEAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "surface compliance hides a brewing counter-move",
-    "obedience and resentment occupy the same turn",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "hostile compliance exchange where public witness changes incentive and risk",
+    "Primary pressure originates in performing deference during family arbitration while documenting abuse: delay increases institutional or relational cost, so every turn must trade something real.",
+    "hostile-public-reveal variation A: Shift domain context (legal, domestic, military, civic) while preserving the performing deference during family arbitration while documenting abuse consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/hostile_compliance/PPP-HOSTILE-PUBLIC-REVEAL-V1.json",
-  "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> agreement must survive public face",
+  "summary": "Context sets a provisional truce around performing deference during family arbitration while documenting abuse; a hidden objective tied to public reveal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

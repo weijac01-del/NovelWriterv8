@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Confession Derailment \u2014 public witness present",
+  "label": "Confession Derailment \u2014 familial confession rerouted into inheritance paperwork dispute",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family confession_derailment variant PUBLIC-REVEAL.",
+    "notes": "Corrective rewrite for PPP-CONFESS-PUBLIC-REVEAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-CONFESS-PUBLIC-REVEAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "an admission is underway but procedural or emotional forces derail it",
-    "the window for honesty is unstable",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "confession derailment exchange where public witness changes incentive and risk",
+    "Primary pressure originates in familial confession rerouted into inheritance paperwork dispute: delay increases institutional or relational cost, so every turn must trade something real.",
+    "confess-public-reveal variation A: Shift domain context (legal, domestic, military, civic) while preserving the familial confession rerouted into inheritance paperwork dispute consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-PUBLIC-REVEAL-V1.json",
-  "summary": "setup -> the window for honesty is unstable -> response turn -> agreement must survive public face",
+  "summary": "Context sets a provisional truce around familial confession rerouted into inheritance paperwork dispute; a hidden objective tied to public reveal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Disclosure Resistance \u2014 clock pressure",
+  "label": "Disclosure Resistance \u2014 emotional overwhelm used to prevent coherent disclosure",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family disclosure_resistance variant CLOCK-PRESSURE.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-DRES-EMOTIONAL-FLOOD-V1 rewritten onto governed id PPP-DISCLOSE-CLOCK-PRESSURE-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-DISCLOSE-CLOCK-PRESSURE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one party needs disclosure while the other protects a secret",
-    "trust and leverage grind against concealment",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "a person begins to disclose but is overtaken by emotion that prevents the disclosure from completing, leaving the listener unable to distinguish genuine overwhelm from strategic avoidance",
+    "emotional overwhelm interrupts disclosure at the critical moment, and the listener cannot press without appearing insensitive, creating a protection mechanism that may or may not be deliberate",
+    "The emotion can be grief, anger, shame, or fear as long as it interrupts at a narratively critical moment."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/disclosure_resistance/PPP-DISCLOSE-CLOCK-PRESSURE-V1.json",
-  "summary": "setup -> trust and leverage grind against concealment -> response turn -> the pattern breaks when action overtakes speech",
+  "summary": "a disclosure attempt begins with clear enough framing that the listener expects specific content -> emotion visibly interrupts the disclosure -> the listener must decide whether to press through the emotion or back off -> if they press, they risk appearing cruel; if they back off, the disclosure remains incomplete -> the exchange closes with the information partially revealed, deferred, or permanently buried under the emotional episode",
   "support_strength": "high"
 }

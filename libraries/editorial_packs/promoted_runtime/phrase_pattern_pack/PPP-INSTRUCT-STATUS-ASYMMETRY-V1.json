@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Instruction Under Urgency \u2014 status asymmetry",
+  "label": "Instruction Under Urgency \u2014 compliance demand across a damaged trust relationship",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family instruction_under_urgency variant STATUS-ASYMMETRY.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-IURG-TRUST-GAP-COMPLY-V1 rewritten onto governed id PPP-INSTRUCT-STATUS-ASYMMETRY-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-INSTRUCT-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "orders must be understood before the situation degrades",
-    "clock pressure punishes ambiguity",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "a person who has previously been deceived must follow urgent instructions from the same source that betrayed them because no alternative authority exists",
+    "the recipient must act on instructions from a source they have concrete reason to distrust because the situation eliminates the option of waiting for trustworthy guidance",
+    "The betrayal can range from a broken promise to active deception to negligent harm as long as it produces a specific trust wound the recipient carries into the urgent moment."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-STATUS-ASYMMETRY-V1.json",
-  "summary": "setup -> clock pressure punishes ambiguity -> response turn -> resolution depends on whether status holds",
+  "summary": "prior betrayal is established or referenced so the trust deficit is active -> an urgent situation removes all alternative sources of guidance -> the instruction-giver must deliver directives knowing the recipient has reason to refuse -> the recipient must weigh compliance against the memory of deception in real time -> the scene closes with compliance that is visibly conditional and carries the residue of unresolved grievance",
   "support_strength": "high"
 }

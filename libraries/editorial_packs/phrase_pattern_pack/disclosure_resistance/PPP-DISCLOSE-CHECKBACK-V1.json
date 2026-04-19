@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> trust and leverage grind against concealment -> response turn -> the pattern resolves when the instruction or refusal is received accurately",
+  "abstract_shape": "a disclosure demand is made and the respondent does not refuse -> instead, the respondent argues that disclosing now would be premature, dangerous, or counterproductive -> the argument for deferral is plausible enough that the questioner must choose between forcing immediate disclosure and accepting the risk of timing-dependent deferral -> the exchange closes with the disclosure either deferred to a future that the respondent controls, forced through with consequences that validate the respondents timing concern, or compromised to a partial-now-full-later arrangement",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The timing justification can cite physical danger, legal process, diplomatic sensitivity, or personal readiness as long as the argument is structurally plausible.",
+    "The deferral can be genuine or strategic, and the exchange can leave this ambiguous.",
+    "A partial-now-full-later compromise can emerge as a structural middle path."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for disclosure resistance scenes where one party needs disclosure while the other protects a secret.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "A disclosure-resistance pattern where the respondent accepts the obligation to disclose but defers the timing, creating a gap between accepted duty and actual delivery that may or may not close.",
+  "disclosure_bias": "resistant through temporal management",
+  "dominance_bias": "respondent controls timeline",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character manages disclosure through timing control rather than outright refusal.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the timing argument is plausible enough to create a real dilemma and whether the deferral includes any mechanism for enforcement.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where deferral is accepted without any structural tension about whether the disclosure will actually occur.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "empty military-copy wording",
-    "verbatim borrowed phrasing from any source text"
+    "Treating deferral as simple refusal rather than a distinct resistance strategy with its own mechanics.",
+    "Making the timing argument implausible, which turns deferral into transparent stalling."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Bad-news-wait staging supports the temporal-management quality of deferred disclosure.",
+      "record_id": "SLX-TRNS-BAD-NEWS-WAIT-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The field-leader voice provides the operational-timing register suited to deferral arguments.",
+      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The timing argument is not plausible enough to create a genuine dilemma for the questioner.",
+    "The questioner forces immediate disclosure without any consequences that would validate the timing concern.",
+    "The deferral is accepted without any mechanism for ensuring the deferred disclosure actually occurs."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "open palms signaling acceptance in principle",
+    "calendar or timeline reference",
+    "slight physical retreat after securing the deferral"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep at the level of temporal-deferral mechanics, not specific timing justifications.",
+    "The deferral pattern must work across different urgency contexts without assuming specific stakes."
   ],
   "pattern_family": "disclosure_resistance",
-  "pressure_vector": "trust and leverage grind against concealment",
+  "pressure_vector": "deferral frames the obligation to disclose as accepted while moving the actual disclosure to a future moment the respondent controls, creating the risk that delay becomes permanent avoidance",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family disclosure_resistance variant CHECKBACK.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-DRES-DEADLINE-DEFER-V1 rewritten onto governed id PPP-DISCLOSE-CHECKBACK-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-DISCLOSE-CHECKBACK-V1",
-  "relational_dynamic": "one party needs disclosure while the other protects a secret",
+  "relational_dynamic": "the respondent accepts the obligation to disclose but frames the timing as critically important, deferring the disclosure to a future moment that may never arrive or that changes the strategic landscape",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring disclosure resistance behavior.",
+    "failure_if_ignored": "The deferral is either too transparently strategic to be accepted or too easily forced through, removing the genuine dilemma about whether to wait.",
+    "repair_guidance": "Rebuild the timing argument so it cites a specific plausible risk of immediate disclosure, then verify the questioner faces a genuine choice between accepting that risk and accepting the risk of permanent deferral."
   },
-  "resolution_or_nonresolution_shape": "ends in partial disclosure or costly refusal",
-  "scene_use_case": "checkback and repeat",
+  "resolution_or_nonresolution_shape": "The disclosure is either deferred to a future the respondent controls, forced through with consequences that reveal whether the timing concern was legitimate, or split across time in a way that satisfies neither party fully.",
+  "scene_use_case": "temporal deferral as disclosure management",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "negotiating and deferring",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "precision matters more than eloquence",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish checkback and repeat and the active pressure line."
+    "follow_through_move": "Close with the disclosure either deferred to respondent-controlled timing, forced through with consequences that test whether the timing concern was genuine, or split into immediate partial and deferred complete disclosure",
+    "pressure_move": "Argue that the timing of disclosure is as important as the content, citing specific risks, dependencies, or stakeholders that make immediate disclosure premature or dangerous",
+    "response_move": "The questioner weighs the plausibility of the timing argument against the risk that deferral becomes permanent avoidance, and must decide whether to force the issue or accept the respondents timeline",
+    "setup_move": "Make a disclosure demand that the respondent accepts in principle, creating the conditions for a timing-based rather than content-based resistance"
   }
 }

@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Disclosure Resistance \u2014 checkback and repeat",
+  "label": "Disclosure Resistance \u2014 temporal deferral as disclosure management",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family disclosure_resistance variant CHECKBACK.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-DRES-DEADLINE-DEFER-V1 rewritten onto governed id PPP-DISCLOSE-CHECKBACK-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-DISCLOSE-CHECKBACK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one party needs disclosure while the other protects a secret",
-    "trust and leverage grind against concealment",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "the respondent accepts the obligation to disclose but frames the timing as critically important, deferring the disclosure to a future moment that may never arrive or that changes the strategic landscape",
+    "deferral frames the obligation to disclose as accepted while moving the actual disclosure to a future moment the respondent controls, creating the risk that delay becomes permanent avoidance",
+    "The timing justification can cite physical danger, legal process, diplomatic sensitivity, or personal readiness as long as the argument is structurally plausible."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/disclosure_resistance/PPP-DISCLOSE-CHECKBACK-V1.json",
-  "summary": "setup -> trust and leverage grind against concealment -> response turn -> the pattern resolves when the instruction or refusal is received accurately",
+  "summary": "a disclosure demand is made and the respondent does not refuse -> instead, the respondent argues that disclosing now would be premature, dangerous, or counterproductive -> the argument for deferral is plausible enough that the questioner must choose between forcing immediate disclosure and accepting the risk of timing-dependent deferral -> the exchange closes with the disclosure either deferred to a future that the respondent controls, forced through with consequences that validate the respondents timing concern, or compromised to a partial-now-full-later arrangement",
   "support_strength": "high"
 }

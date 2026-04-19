@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Question Trap \u2014 hidden resistance",
+  "label": "Question Trap \u2014 favor leverage in asymmetric relationship",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family question_trap variant HIDDEN-RESISTANCE.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-QTRAP-GENEROSITY-DEBT-V1 rewritten onto governed id PPP-QUESTION-HIDDEN-RESISTANCE-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-QUESTION-HIDDEN-RESISTANCE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one party corners another through narrowing questions",
-    "each answer removes a safe route",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "the questioner invokes past generosity or favors to create a debt-frame that makes refusal of a current request appear ungrateful or disloyal",
+    "past generosity is invoked to create a transactional frame around a current request, and the target cannot refuse without appearing to deny or devalue what was previously given",
+    "The favor can be financial, emotional, protective, or professional as long as it creates a genuine asymmetry that the current request exploits."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-HIDDEN-RESISTANCE-V1.json",
-  "summary": "setup -> each answer removes a safe route -> response turn -> nonresolution is visible before it is spoken",
+  "summary": "the questioner references a past favor or act of generosity in apparently casual reminiscence -> the conversational context makes the favor relevant to a current request -> the target recognizes that acknowledging the past favor creates an obligation they did not intend to accept -> refusing the current request now requires either denying the past favor, minimizing its significance, or accepting the debt while refusing to pay it -> any of these options damages the relationship or the targets self-image",
   "support_strength": "high"
 }

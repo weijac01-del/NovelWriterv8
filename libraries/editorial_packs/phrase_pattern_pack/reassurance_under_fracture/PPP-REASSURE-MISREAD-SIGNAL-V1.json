@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> comfort language delays an unavoidable decision -> response turn -> rupture arrives from interpretation rather than volume",
+  "abstract_shape": "a distressed or vulnerable party needs to act or decide -> the reassuring speaker holds information that would change the decision but judges that sharing it now would cause harm -> the speaker offers reassurance that is technically true but informationally incomplete -> the protected party acts on incomplete information -> the exchange closes with the withheld information either remaining hidden, surfacing later to reveal the protection was also a form of control, or being discovered in ways that redefine the relationship",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The withheld information can be medical, relational, professional, or situational as long as disclosure would genuinely change the protected partys behavior.",
+    "The speaker can be right that withholding is the better choice, which complicates moral judgment of the pattern.",
+    "The discovery of the withholding can happen immediately or much later, which changes the relational consequences."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for reassurance under fracture scenes where soothing language tries to contain an unstable truth.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "A reassurance pattern where critical information is withheld for protective reasons, creating technically true but informationally incomplete comfort that functions as both protection and control.",
+  "disclosure_bias": "protective through managed incompleteness",
+  "dominance_bias": "reassurer controls through information asymmetry",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character protects someone by controlling what they know.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the withheld information would genuinely change behavior and whether the ethical ambiguity is preserved.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the withholding is presented as purely protective without the control dimension being visible.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "soap-opera miscommunication padding",
-    "verbatim borrowed phrasing from any source text"
+    "Treating protective withholding as straightforward lying without accounting for the genuine protective intention.",
+    "Resolving the ethical ambiguity by making the withholding clearly right or clearly wrong."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Bad-news-wait staging supports the tension of withholding information for protective reasons.",
+      "record_id": "SLX-WILD-BAD-NEWS-WAIT-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The medic voice provides the protective-authority register where information withholding is a professional judgment call.",
+      "record_id": "VP-EXH-MEDIC-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The withheld information would not actually change the distressed partys behavior, so the withholding is structurally irrelevant.",
+    "The withholding is never at risk of discovery, removing the tension about whether the protection will hold.",
+    "The scene presents the withholding as purely benevolent without acknowledging the control dimension."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "steady voice hiding internal conflict",
+    "brief look away when the incomplete truth is offered",
+    "physical proximity maintained to compensate for informational distance"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep at the level of protective-withholding mechanics, not specific medical or security information.",
+    "The ethical ambiguity between protection and control must remain structurally intact."
   ],
   "pattern_family": "reassurance_under_fracture",
-  "pressure_vector": "comfort language delays an unavoidable decision",
+  "pressure_vector": "information is withheld for protective reasons, creating reassurance that is technically true but functionally incomplete, and the gap between what is shared and what is withheld defines the power dynamics of the relationship",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family reassurance_under_fracture variant MISREAD-SIGNAL.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-RFRAC-INFORMATION-WITHHELD-V1 rewritten onto governed id PPP-REASSURE-MISREAD-SIGNAL-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REASSURE-MISREAD-SIGNAL-V1",
-  "relational_dynamic": "soothing language tries to contain an unstable truth",
+  "relational_dynamic": "the reassuring speaker withholds critical information because knowing would make the distressed party less functional, less safe, or less able to act, creating a form of protection that also infantilizes or disempowers",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring reassurance under fracture behavior.",
+    "failure_if_ignored": "The scene fails because the withholding is either morally unambiguous or informationally irrelevant, removing the tension between protection and disempowerment.",
+    "repair_guidance": "Rebuild the withholding by ensuring the information would genuinely change behavior, then verify the ethical ambiguity between protection and control is structurally present in the outcome."
   },
-  "resolution_or_nonresolution_shape": "ends in punctured reassurance or uneasy compliance",
-  "scene_use_case": "misread signal",
+  "resolution_or_nonresolution_shape": "The withholding either serves its protective purpose, is exposed as a form of control, or is complicated by outcomes that validate the judgment call in ways the protected party still resents.",
+  "scene_use_case": "protecting someone by controlling what they know",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "careful and measured",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "someone mistakes reassurance or silence for agreement",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish misread signal and the active pressure line."
+    "follow_through_move": "Close with the protective withholding either justified by the outcome, exposed as paternalistic when the protected party discovers the gap, or complicated by the fact that the withheld information would have led to a worse decision",
+    "pressure_move": "Offer reassurance that is technically truthful but informationally incomplete, using the incompleteness to guide the distressed party toward a decision the speaker believes is better for them",
+    "response_move": "The protected party either acts on the incomplete information without suspecting the gap, senses the incompleteness and presses for more, or discovers the withheld information and must reassess the entire exchange",
+    "setup_move": "Establish that the reassuring speaker holds information whose disclosure would change the distressed partys behavior, then make a judgment call to withhold it for protective reasons"
   }
 }

@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Refusal With Mitigation \u2014 clock pressure",
+  "label": "Refusal With Mitigation \u2014 declining a direct order while offering an operational alternative",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family refusal_with_mitigation variant CLOCK-PRESSURE.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-REFM-ORDER-REDIRECT-V1 rewritten onto governed id PPP-REFUSE-CLOCK-PRESSURE-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REFUSE-CLOCK-PRESSURE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "a no must land without triggering immediate rupture",
-    "mitigation language tries to control fallout",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "a subordinate refuses a commanding officers instruction because they possess ground-level intelligence the officer lacks, while offering a modified plan that preserves the officers objective",
+    "the subordinate must refuse without damaging the officers authority because the institutional structure requires that the officer appear to retain command even when the decision originated below",
+    "The institutional context can range from military hierarchy to corporate chain to familial authority as long as the public-face preservation mechanic governs the refusal."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/refusal_with_mitigation/PPP-REFUSE-CLOCK-PRESSURE-V1.json",
-  "summary": "setup -> mitigation language tries to control fallout -> response turn -> the pattern breaks when action overtakes speech",
+  "summary": "the order is delivered with full institutional authority -> the subordinate recognizes a flaw invisible from the officers vantage point -> the refusal must be delivered in language that preserves the officers public standing -> the alternative must be tactically credible enough that the officer can adopt it without appearing overruled -> the scene closes with a plan that neither party originally proposed and whose authorship remains ambiguous",
   "support_strength": "high"
 }

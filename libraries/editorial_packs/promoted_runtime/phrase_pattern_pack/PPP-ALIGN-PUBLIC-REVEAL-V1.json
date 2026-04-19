@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "False Alignment Before Rupture \u2014 public witness present",
+  "label": "False Alignment Before Rupture \u2014 family holiday ceasefire before custody filing reveal",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family false_alignment_before_rupture variant PUBLIC-REVEAL.",
+    "notes": "Corrective rewrite for PPP-ALIGN-PUBLIC-REVEAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-ALIGN-PUBLIC-REVEAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "the scene performs agreement before revealing incompatible intent",
-    "surface harmony is weaponized",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "false alignment before rupture exchange where public witness changes incentive and risk",
+    "Primary pressure originates in family holiday ceasefire before custody filing reveal: delay increases institutional or relational cost, so every turn must trade something real.",
+    "align-public-reveal variation A: Shift domain context (legal, domestic, military, civic) while preserving the family holiday ceasefire before custody filing reveal consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-PUBLIC-REVEAL-V1.json",
-  "summary": "setup -> surface harmony is weaponized -> response turn -> agreement must survive public face",
+  "summary": "Context sets a provisional truce around family holiday ceasefire before custody filing reveal; a hidden objective tied to public reveal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

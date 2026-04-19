@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> comfort language delays an unavoidable decision -> response turn -> resolution depends on whether status holds",
+  "abstract_shape": "a fracture or crisis is known to both parties -> neither party names it directly -> both speakers perform normal interaction as if the fracture is not present -> the performance provides functional stability but prevents repair -> one party may eventually break the shared denial, forcing the other to either join in acknowledging the fracture or insist on maintaining the performance -> the exchange closes with the denial either holding as a mutual coping strategy or breaking under accumulated pressure to address the actual situation",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The fracture can be a betrayal, a loss, a failure, or a revelation, as long as both parties know about it and neither names it.",
+    "The denial can be genuinely comforting for both parties or painfully obvious to one party while the other seems comfortable.",
+    "A third party who does not share the denial can serve as an external force that threatens the performance."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for reassurance under fracture scenes where soothing language tries to contain an unstable truth.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "low on surface, high underneath",
+  "definition": "A reassurance pattern where both parties cooperatively maintain a performance of normalcy that prevents the fracture from being named, providing functional stability at the cost of repair.",
+  "disclosure_bias": "mutually suppressive",
+  "dominance_bias": "neither dominates, both maintain the frame",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where both parties are aware of a problem and mutually choose not to name it.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that the denial is cooperative, that the fracture is known to both parties, and that the performance is testable by external pressure.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where shared denial is mentioned but the cooperative performance is not visible as a deliberate mutual strategy.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "one-note boss/subordinate clich\u00e9s",
-    "verbatim borrowed phrasing from any source text"
+    "Treating shared denial as pathological without acknowledging its functional value as a coping strategy.",
+    "Resolving the denial immediately through one parties honesty without showing the cost of breaking the shared performance."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Public-masking staging supports the performance quality of shared denial in social contexts.",
+      "record_id": "SLX-LUXS-PUBLIC-MASKING-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The guarded second voice provides the contained watchfulness that maintains a denial performance.",
+      "record_id": "VP-GRD-SECOND-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "Only one party is aware of the fracture, which is avoidance rather than shared denial.",
+    "The denial is never tested by an event, question, or third party that threatens to expose it.",
+    "The performance of normalcy is indistinguishable from genuine normalcy, making the denial invisible to the reader."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "practiced smiles",
+    "careful avoidance of certain rooms or objects",
+    "over-attentive mundane behavior"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep at the level of cooperative-denial mechanics, not specific fracture content.",
+    "The mutual quality of the performance must be structural, not merely both parties being quiet about the same thing."
   ],
   "pattern_family": "reassurance_under_fracture",
-  "pressure_vector": "comfort language delays an unavoidable decision",
+  "pressure_vector": "both parties cooperatively maintain a performance of normalcy that provides functional stability but prevents the fracture from being named or repaired, and the denial itself becomes a shared project with its own dynamics",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family reassurance_under_fracture variant STATUS-ASYMMETRY.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-RFRAC-SHARED-DENIAL-V1 rewritten onto governed id PPP-REASSURE-STATUS-ASYMMETRY-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REASSURE-STATUS-ASYMMETRY-V1",
-  "relational_dynamic": "soothing language tries to contain an unstable truth",
+  "relational_dynamic": "both speakers tacitly agree to behave as if the fracture has not occurred, creating a cooperative performance that provides functional stability while preventing the damage from being addressed",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring reassurance under fracture behavior.",
+    "failure_if_ignored": "The scene fails because the denial is never tested or the fracture is too abstract for the denial to be visible as a deliberate performance.",
+    "repair_guidance": "Rebuild the denial by establishing specific fracture knowledge in both parties, then sustain the normalcy performance while introducing pressure that makes the denial progressively harder to maintain."
   },
-  "resolution_or_nonresolution_shape": "ends in punctured reassurance or uneasy compliance",
-  "scene_use_case": "status asymmetry",
+  "resolution_or_nonresolution_shape": "The shared denial either holds as a mutual coping strategy, breaks under the weight of what is being avoided, or gradually transforms into a more honest interaction as the performance becomes unsustainable.",
+  "scene_use_case": "mutual agreement to ignore the fracture",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "artificially pleasant",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "rank shapes who can interrupt or refuse",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish status asymmetry and the active pressure line."
+    "follow_through_move": "Close with the shared denial either successfully maintained as a long-term coping mechanism, broken by accumulating pressure in a way that forces both parties to confront what they have been avoiding, or gradually eroded as the performance becomes too exhausting to sustain",
+    "pressure_move": "Sustain the performance of normalcy by keeping conversation on safe topics, using routine patterns, and avoiding the linguistic territory that would require acknowledging the fracture",
+    "response_move": "Either both parties maintain the denial and gain functional stability at the cost of repair, or one party makes a move toward naming the fracture and the other must decide whether to join or resist",
+    "setup_move": "Establish that both parties are aware of a fracture but neither initiates naming it, creating the conditions for cooperative denial"
   }
 }

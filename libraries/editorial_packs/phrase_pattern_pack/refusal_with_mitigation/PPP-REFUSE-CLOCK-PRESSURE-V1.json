@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> mitigation language tries to control fallout -> response turn -> the pattern breaks when action overtakes speech",
+  "abstract_shape": "the order is delivered with full institutional authority -> the subordinate recognizes a flaw invisible from the officers vantage point -> the refusal must be delivered in language that preserves the officers public standing -> the alternative must be tactically credible enough that the officer can adopt it without appearing overruled -> the scene closes with a plan that neither party originally proposed and whose authorship remains ambiguous",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The institutional context can range from military hierarchy to corporate chain to familial authority as long as the public-face preservation mechanic governs the refusal.",
+    "The officers flaw can be informational, experiential, or perceptual depending on the operational domain.",
+    "The hybrid plan can lean more toward the original order or the alternative depending on the power balance and the officers flexibility."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for refusal with mitigation scenes where a no must land without triggering immediate rupture.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "A refusal-with-mitigation pattern where a subordinate declines an order while offering an alternative that preserves the commanding officers public authority and institutional standing.",
+  "disclosure_bias": "intelligence shared through operational language",
+  "dominance_bias": "subordinate initiative within deferential framing",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character refuses authority while providing a face-saving alternative.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that the refusal preserves the officers public standing and that the hybrid plan obscures its own authorship.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the refusal either humiliates the officer or proceeds without genuine tactical justification.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "generic countdown dialogue",
-    "verbatim borrowed phrasing from any source text"
+    "Allowing the subordinate to refuse without offering any alternative path.",
+    "Making the officers original order so obviously flawed that the refusal carries no social risk."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Status-negotiation staging provides the hierarchical environment where refusal must preserve face.",
+      "record_id": "SLX-DOMP-STATUS-NEGOTIATION-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The detail-guard voice captures the subordinate register that must refuse while maintaining deference.",
+      "record_id": "VP-GRD-DETAIL-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The subordinate simply complies despite knowing better, removing the refusal mechanic entirely.",
+    "The officer is publicly embarrassed by the refusal, making the exchange a power confrontation rather than a mitigation.",
+    "The alternative is adopted without any friction, so the refusal carries no dramatic weight."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "stepping closer to lower the conversations visibility",
+    "maps or documents used as shared focal point",
+    "the officer turning away briefly before accepting"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of face-preserving refusal mechanics, never specify particular tactical or operational content.",
+    "The officers adoption of the alternative must involve visible internal recalculation rather than immediate acceptance."
   ],
   "pattern_family": "refusal_with_mitigation",
-  "pressure_vector": "mitigation language tries to control fallout",
+  "pressure_vector": "the subordinate must refuse without damaging the officers authority because the institutional structure requires that the officer appear to retain command even when the decision originated below",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family refusal_with_mitigation variant CLOCK-PRESSURE.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-REFM-ORDER-REDIRECT-V1 rewritten onto governed id PPP-REFUSE-CLOCK-PRESSURE-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REFUSE-CLOCK-PRESSURE-V1",
-  "relational_dynamic": "a no must land without triggering immediate rupture",
+  "relational_dynamic": "a subordinate refuses a commanding officers instruction because they possess ground-level intelligence the officer lacks, while offering a modified plan that preserves the officers objective",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring refusal with mitigation behavior.",
+    "failure_if_ignored": "The scene fails because the refusal either humiliates the officer, collapsing the mitigation mechanic, or the alternative is so obvious that the refusal was unnecessary.",
+    "repair_guidance": "Restore by ensuring the subordinates refusal is delivered in language the officer can reframe as input, then verify the hybrid plan carries enough of both perspectives that neither party fully owns the outcome."
   },
-  "resolution_or_nonresolution_shape": "ends in preserved relationship or sharpened offense",
-  "scene_use_case": "clock pressure",
+  "resolution_or_nonresolution_shape": "The scene resolves with a hybrid plan in motion whose authorship is diplomatically obscured, preserving the command structure while incorporating ground-level intelligence that the original order lacked.",
+  "scene_use_case": "declining a direct order while offering an operational alternative",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "fast",
+  "tempo_bias": "deliberate with careful pauses for the officer to recalculate",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "a deadline makes every extra sentence costly",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish clock pressure and the active pressure line."
+    "follow_through_move": "Close so that the modified plan carries elements of both the original order and the subordinates alternative, and the question of who made the decision remains unresolved in a way that serves both parties",
+    "pressure_move": "The subordinate must frame the refusal as operational intelligence rather than insubordination, using language that gives the officer room to recharacterize the exchange as consultation rather than defiance",
+    "response_move": "The officer absorbs the refusal through a visible recalculation that the audience can track, moving from authority challenged to problem reassessed without passing through visible humiliation",
+    "setup_move": "Open with the order delivered in a context where compliance would normally be automatic, establishing the weight of what the subordinate is about to refuse"
   }
 }

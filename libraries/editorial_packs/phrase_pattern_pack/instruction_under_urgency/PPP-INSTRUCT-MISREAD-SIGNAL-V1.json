@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> clock pressure punishes ambiguity -> response turn -> rupture arrives from interpretation rather than volume",
+  "abstract_shape": "resource shortage reaches the threshold where rationing must be formalized -> the officer must deliver allocation criteria to a mixed audience with competing claims -> each criterion announced visibly benefits one faction and harms another -> objections arise faster than the officer can address them -> the scene closes with the rationing in effect but community cohesion damaged in ways that will outlast the shortage",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The resource can range from food and water to medical supplies to housing to fuel depending on the crisis context and the communitys specific vulnerabilities.",
+    "The factional lines can follow class, geography, occupation, age, or kinship structures as long as the rationing criteria visibly map onto them.",
+    "The officers personal relationship to the favored or harmed groups can add or remove layers of complicity."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for instruction under urgency scenes where orders must be understood before the situation degrades.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "definition": "An instruction-under-urgency pattern where public resource allocation forces visible social fracture that the announcing officer must absorb without losing functional authority.",
+  "disclosure_bias": "forced transparency about distributive consequences",
+  "dominance_bias": "administrative authority eroding under social pressure",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character must announce distribution rules that create visible winners and losers in a community under stress.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether each allocation criterion produces a legible social cost rather than proceeding as neutral administration.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the rationing announcement either provokes no social friction or collapses into violence without the administrative tension.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "soap-opera miscommunication padding",
-    "verbatim borrowed phrasing from any source text"
+    "Allowing the officer to find allocation criteria that satisfy all factions.",
+    "Removing the public announcement mechanic so the rationing happens without a visible moment of social fracture."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Status-negotiation staging governs the public-announcement environment where resource allocation intersects with social hierarchy.",
+      "record_id": "SLX-CERM-STATUS-NEGOTIATION-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The reformer voice captures the tension between systemic fairness claims and visible distributive consequences.",
+      "record_id": "VP-IDF-REFORMER-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The rationing criteria are universally accepted as fair, removing the social fracture mechanic.",
+    "The officer delivers the announcement without any audience member visibly reacting to the distributive implications.",
+    "The scene resolves with community cohesion intact, negating the structural cost of rationing."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "hands gripping the podium edges",
+    "scanning the crowd for the first sign of organized resistance",
+    "voice steady while sweat visible"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of public announcement mechanics under distributive conflict, not specific resource types or community structures.",
+    "The officers authority must be maintained through functional necessity rather than through moral legitimacy."
   ],
   "pattern_family": "instruction_under_urgency",
-  "pressure_vector": "clock pressure punishes ambiguity",
+  "pressure_vector": "the officer must deliver allocation rules that are technically defensible but socially corrosive to a community that will hold the messenger responsible for the systems choices",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family instruction_under_urgency variant MISREAD-SIGNAL.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-IURG-RATIONING-CRISIS-V1 rewritten onto governed id PPP-INSTRUCT-MISREAD-SIGNAL-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-INSTRUCT-MISREAD-SIGNAL-V1",
-  "relational_dynamic": "orders must be understood before the situation degrades",
+  "relational_dynamic": "a supply officer must publicly announce rationing rules that will visibly favor some groups over others in a community already fracturing along those lines",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring instruction under urgency behavior.",
+    "failure_if_ignored": "The scene fails because the rationing criteria either provoke no visible social cost or produce such immediate violence that the administrative mechanic collapses into pure confrontation.",
+    "repair_guidance": "Rebuild by ensuring each criterion visibly reshuffles the communitys internal hierarchy, then verify the officers authority survives the announcement but at a cost legible to both the community and the reader."
   },
-  "resolution_or_nonresolution_shape": "ends in execution, confusion, or a forced repeat",
-  "scene_use_case": "misread signal",
+  "resolution_or_nonresolution_shape": "The scene concludes with the rationing framework accepted under duress but the officers personal standing permanently altered by the act of announcement.",
+  "scene_use_case": "resource allocation announcement during supply collapse",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "fast",
+  "tempo_bias": "measured delivery against rising audience agitation",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "someone mistakes reassurance or silence for agreement",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish misread signal and the active pressure line."
+    "follow_through_move": "Close so that the rationing rules are operational but the officers relationship to the community has shifted from trusted administrator to visible instrument of a system that distributes suffering unevenly",
+    "pressure_move": "Each allocation criterion creates an immediate winner and loser in the audience, and the officers attempt to frame criteria as neutral technical decisions is undermined by the visible reactions of those affected",
+    "response_move": "The officer absorbs objections without yielding on the criteria while acknowledging the cost in language that stops short of apology, maintaining functional authority without claiming moral authority",
+    "setup_move": "Open with the physical evidence of shortage visible before anyone speaks, so the announcement confirms what bodies already know rather than delivering news"
   }
 }

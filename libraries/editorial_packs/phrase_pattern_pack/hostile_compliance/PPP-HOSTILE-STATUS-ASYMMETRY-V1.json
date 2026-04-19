@@ -1,32 +1,32 @@
 {
-  "abstract_shape": "setup -> obedience and resentment occupy the same turn -> response turn -> resolution depends on whether status holds",
+  "abstract_shape": "Context sets a provisional truce around executing evacuation orders while quietly protecting a blacklisted ally; a hidden objective tied to status asymmetry appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "hostile-status-asymmetry variation A: Shift domain context (legal, domestic, military, civic) while preserving the executing evacuation orders while quietly protecting a blacklisted ally consequence ledger.",
+    "hostile-status-asymmetry variation B: Permit a soft-emotion beat only if it alters leverage around status asymmetry rather than resetting conflict.",
+    "hostile-status-asymmetry variation C: Replace spoken response with documented action when obedience performed under resentment still produces a verifiable state change."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for hostile compliance scenes where surface compliance hides a brewing counter-move.",
+  "definition": "A phrase-pattern record for hostile compliance, tuned to executing evacuation orders while quietly protecting a blacklisted ally, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use this when a scene needs conflict mechanics tied to explicit consequences.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether turn moves alter leverage or simply restate positions.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Apply when dialogue has heat but no measurable state change.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "one-note boss/subordinate clich\u00e9s",
-    "verbatim borrowed phrasing from any source text"
+    "Stock argument ping-pong where each turn restates the same claim without changing leverage.",
+    "Instant full resolution that erases the operative debt created by the exchange."
   ],
   "linked_constructs": [
     {
@@ -43,8 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "hostile-status-asymmetry failure 1: PPP-HOSTILE-STATUS-ASYMMETRY-V1 reads as generic quarrel because the executing evacuation orders while quietly protecting a blacklisted ally constraint never forces a costly choice.",
+    "hostile-status-asymmetry failure 2: Pressure and response collapse into paraphrase, so status asymmetry stops functioning as a move-sequence driver.",
+    "hostile-status-asymmetry failure 3: Closing beat adds tone but no measurable ledger entry tied to obedience performed under resentment."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -52,14 +53,14 @@
     "physical interruption or reset"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep this at interaction-logic level; never encode reusable dialogue wording.",
+    "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "hostile_compliance",
-  "pressure_vector": "obedience and resentment occupy the same turn",
+  "pressure_vector": "Primary pressure originates in executing evacuation orders while quietly protecting a blacklisted ally: delay increases institutional or relational cost, so every turn must trade something real.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family hostile_compliance variant STATUS-ASYMMETRY.",
+    "notes": "Corrective rewrite for PPP-HOSTILE-STATUS-ASYMMETRY-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -71,21 +72,21 @@
     ]
   },
   "record_id": "PPP-HOSTILE-STATUS-ASYMMETRY-V1",
-  "relational_dynamic": "surface compliance hides a brewing counter-move",
+  "relational_dynamic": "hostile compliance exchange where rank imbalance shapes who can risk direct speech",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use this pattern to diagnose whether hostile compliance interactions generate real leverage transitions.",
+    "failure_if_ignored": "The hostile compliance scene devolves into stylistic conflict with no operational shift.",
+    "repair_guidance": "Reconstruct around executing evacuation orders while quietly protecting a blacklisted ally: define the forced choice, then write the follow-through as a testable downstream consequence."
   },
-  "resolution_or_nonresolution_shape": "ends in brittle temporary peace or delayed rupture",
-  "scene_use_case": "status asymmetry",
+  "resolution_or_nonresolution_shape": "hostile-status-asymmetry: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the status asymmetry fracture line.",
+  "scene_use_case": "executing evacuation orders while quietly protecting a blacklisted ally",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "rank shapes who can interrupt or refuse",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish status asymmetry and the active pressure line."
+    "follow_through_move": "hostile-status-asymmetry Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to executing evacuation orders while quietly protecting a blacklisted ally.",
+    "pressure_move": "hostile-status-asymmetry Inject a concrete constraint linked to status asymmetry, forcing one speaker to act against declared preference.",
+    "response_move": "hostile-status-asymmetry Response uses obedience performed under resentment: accept one demand publicly while embedding a condition that changes later options.",
+    "setup_move": "hostile-status-asymmetry Frame the exchange around executing evacuation orders while quietly protecting a blacklisted ally with both sides naming incompatible definitions of cooperation."
   }
 }

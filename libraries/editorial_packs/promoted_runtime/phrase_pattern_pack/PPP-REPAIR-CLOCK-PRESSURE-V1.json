@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Repair And Reentry \u2014 clock pressure",
+  "label": "Repair And Reentry \u2014 repair attempt after doxxing incident with hard boundary contract",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family repair_and_reentry variant CLOCK-PRESSURE.",
+    "notes": "Corrective rewrite for PPP-REPAIR-CLOCK-PRESSURE-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-REPAIR-CLOCK-PRESSURE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "after a conversational break, one or both parties try to re-enter without repeating the crash",
-    "repair language must not erase the original damage",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "repair and reentry exchange where time compression forces priority over politeness",
+    "Primary pressure originates in repair attempt after doxxing incident with hard boundary contract: delay increases institutional or relational cost, so every turn must trade something real.",
+    "repair-clock-pressure variation A: Shift domain context (legal, domestic, military, civic) while preserving the repair attempt after doxxing incident with hard boundary contract consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/repair_and_reentry/PPP-REPAIR-CLOCK-PRESSURE-V1.json",
-  "summary": "setup -> repair language must not erase the original damage -> response turn -> the pattern breaks when action overtakes speech",
+  "summary": "Context sets a provisional truce around repair attempt after doxxing incident with hard boundary contract; a hidden objective tied to clock pressure appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

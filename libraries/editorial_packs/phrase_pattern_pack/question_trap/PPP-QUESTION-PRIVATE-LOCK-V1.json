@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> each answer removes a safe route -> response turn -> one party leaves with forced leverage",
+  "abstract_shape": "apparent routine check-in opens the exchange -> the questioner references a specific event the target cannot deny knowing about -> each follow-up narrows the set of defensible answers -> the target must either confirm loyalty at personal cost or reveal the gap between stated and actual allegiance -> the exchange closes with a new constraint on the targets future freedom of action",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The institutional context can shift from military to corporate to familial hierarchy as long as the evidence-gap narrowing mechanic stays intact.",
+    "The loyalty dimension can concern personal allegiance, ideological commitment, or professional reliability depending on the scenes relational stakes.",
+    "The exchange can end in extracted compliance, tactical retreat, or a counter-move that reframes the loyalty question back at the questioner."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for question trap scenes where one party corners another through narrowing questions.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "definition": "A question-trap pattern where institutional loyalty is tested through evidence-gap narrowing rather than confrontational accusation.",
+  "disclosure_bias": "extractive through narrowing",
+  "dominance_bias": "questioner-controlled through information asymmetry",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a figure of authority tests allegiance by methodically closing escape routes rather than demanding answers outright.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether each successive question genuinely eliminates a deflection option the target previously had available.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the interrogation stalls because the questioner fails to reference specific leverage.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "quote-template intimacy beats",
-    "verbatim borrowed phrasing from any source text"
+    "Reducing the exchange to generic interrogation without the specific evidence-narrowing mechanic.",
+    "Letting the target evade without material cost to credibility or operational freedom."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Surveillance-handoff staging provides environmental tension for loyalty audit encounters.",
+      "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The detective voice pattern suits the methodical questioning style needed here.",
+      "record_id": "VP-CLP-DETECTIVE-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The questioner never references specific evidence, so the exchange functions as abstract suspicion rather than a closing trap.",
+    "Each question gives the target equal room to maneuver instead of progressively tightening available answers.",
+    "The exchange resolves without any party gaining or losing concrete leverage."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "deliberate file placement",
+    "sustained eye contact during silence",
+    "controlled posture shift after each answer"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of move-shape and interrogation logic, never generate reusable dialogue phrasing.",
+    "The loyalty-test mechanic must be structural, not dependent on specific institutional vocabulary."
   ],
   "pattern_family": "question_trap",
-  "pressure_vector": "each answer removes a safe route",
+  "pressure_vector": "the questioner already holds partial evidence and each question is designed to narrow the gap between what the target claims and what can be independently verified",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family question_trap variant PRIVATE-LOCK.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-QTRAP-LOYALTY-AUDIT-V1 rewritten onto governed id PPP-QUESTION-PRIVATE-LOCK-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-QUESTION-PRIVATE-LOCK-V1",
-  "relational_dynamic": "one party corners another through narrowing questions",
+  "relational_dynamic": "a senior figure probes a subordinate whose allegiance has become ambiguous after a policy breach",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring question trap behavior.",
+    "failure_if_ignored": "The scene drifts into generic confrontation where neither party gains ground, leaving the loyalty question unresolved and dramatically inert.",
+    "repair_guidance": "Restore the evidence-narrowing sequence by ensuring each question references something the target cannot fully deny, then verify the closing beat produces a concrete shift in leverage or obligation."
   },
-  "resolution_or_nonresolution_shape": "ends in admission, tactical break, or exposed evasion",
-  "scene_use_case": "private lock-in",
+  "resolution_or_nonresolution_shape": "The exchange ends with the targets operational autonomy reduced by a specific new constraint, whether a promise extracted under pressure, a concession the target did not intend to make, or an exposed contradiction that limits future credibility.",
+  "scene_use_case": "loyalty test under institutional scrutiny",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "measured and tightening",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "no external witness can diffuse the exchange",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish private lock-in and the active pressure line."
+    "follow_through_move": "Close the exchange so that one party now holds a concrete new obligation, concession, or exposed vulnerability that was not on the table before the conversation started",
+    "pressure_move": "Each subsequent question must eliminate one previously available deflection, forcing the target to choose between progressively more costly admissions",
+    "response_move": "The target attempts to maintain plausible alignment while searching for language that preserves future room to maneuver without directly contradicting what the questioner already knows",
+    "setup_move": "Open with a procedural framing that treats the conversation as ordinary, but name one specific fact that signals the questioner already holds evidence the target did not expect to be known"
   }
 }

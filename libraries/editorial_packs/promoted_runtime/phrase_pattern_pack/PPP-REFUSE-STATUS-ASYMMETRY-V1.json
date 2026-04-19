@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Refusal With Mitigation \u2014 status asymmetry",
+  "label": "Refusal With Mitigation \u2014 refusing comprehensive medical treatment while accepting limited care",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family refusal_with_mitigation variant STATUS-ASYMMETRY.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-REFM-TREATMENT-PARTIAL-V1 rewritten onto governed id PPP-REFUSE-STATUS-ASYMMETRY-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REFUSE-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "a no must land without triggering immediate rupture",
-    "mitigation language tries to control fallout",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "a patient declines a recommended treatment course while negotiating for a partial intervention that manages immediate symptoms without committing to the full protocol",
+    "the patient possesses the legal right to refuse but the clinician possesses the clinical knowledge that partial compliance may be worse than either full treatment or no treatment at all",
+    "The treatment can range from surgical to pharmacological to rehabilitative to psychiatric depending on the clinical context and the patients specific boundary."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/refusal_with_mitigation/PPP-REFUSE-STATUS-ASYMMETRY-V1.json",
-  "summary": "setup -> mitigation language tries to control fallout -> response turn -> resolution depends on whether status holds",
+  "summary": "the diagnosis is delivered with clinical authority -> the patient absorbs the information and identifies the boundary of what they will accept -> the refusal targets the comprehensive protocol while the mitigation offers acceptance of a reduced scope -> the clinician must decide whether partial compliance is clinically meaningful or merely palliative theater -> the scene closes with a negotiated middle ground that satisfies neither party fully",
   "support_strength": "high"
 }

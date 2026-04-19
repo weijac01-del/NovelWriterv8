@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> clock pressure punishes ambiguity -> response turn -> one party leaves with forced leverage",
+  "abstract_shape": "standing orders are clear and recently confirmed by higher command -> field conditions reveal that compliance will produce the opposite of the intended outcome -> communication with command is degraded or too slow for real-time authorization -> the junior officer must issue a counter-instruction to their own team that contradicts what everyone was briefed to do -> the scene closes with the deviation in effect and the officer carrying sole accountability for a decision that command did not authorize",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The operational context can range from military to humanitarian to corporate crisis response as long as the standing-orders-versus-ground-truth mechanic governs the deviation.",
+    "The communication degradation can be technical failure, bureaucratic delay, or the speed of events outpacing the authorization loop.",
+    "The teams response to the counter-instruction can range from immediate compliance to visible hesitation to a subordinate who insists on following the original orders."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for instruction under urgency scenes where orders must be understood before the situation degrades.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "high",
+  "definition": "An instruction-under-urgency pattern where ground-level reality forces unauthorized deviation from standing orders, placing personal accountability on the deviating officer.",
+  "disclosure_bias": "the deviation itself discloses the officers values",
+  "dominance_bias": "local authority asserted against institutional backing",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character must override institutional instructions based on firsthand knowledge that higher authority cannot access in time.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that the standing orders are genuinely authoritative before deviation and that the deviation carries real personal risk rather than functioning as obvious heroism.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the deviation either lacks personal cost or the standing orders were never credible enough to make the contradiction matter.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "quote-template intimacy beats",
-    "verbatim borrowed phrasing from any source text"
+    "Allowing command to authorize the deviation in time, removing the unauthorized-decision mechanic.",
+    "Making the standing orders obviously wrong from the beginning so the deviation requires no courage."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Pre-violence hush staging provides the tension environment where institutional orders confront ground-level reality.",
+      "record_id": "SLX-INST-PREVIOLENCE-HUSH-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The field-leader voice carries the authority register needed for issuing counter-instructions against standing orders.",
+      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The officer contacts command and receives timely authorization, eliminating the personal accountability mechanic.",
+    "The standing orders were already flexible enough to accommodate the ground reality without formal deviation.",
+    "The team follows the deviation without anyone acknowledging that it contradicts their briefing."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "hand on radio then releasing it",
+    "meeting each team members eyes before issuing the counter-order",
+    "straightening into the weight of the decision"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of unauthorized-deviation mechanics under temporal compression, not specific operational doctrines or command structures.",
+    "The officers personal risk must be visible as a structural element of the deviation rather than a heroic gesture."
   ],
   "pattern_family": "instruction_under_urgency",
-  "pressure_vector": "clock pressure punishes ambiguity",
+  "pressure_vector": "the standing orders are clear and authoritative but the ground reality has made compliance into a form of institutional self-harm that only the person at the contact point can see",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family instruction_under_urgency variant PRIVATE-LOCK.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-IURG-STANDING-ORDERS-V1 rewritten onto governed id PPP-INSTRUCT-PRIVATE-LOCK-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-INSTRUCT-PRIVATE-LOCK-V1",
-  "relational_dynamic": "orders must be understood before the situation degrades",
+  "relational_dynamic": "a junior officer at the point of contact must deviate from standing orders because conditions on the ground have rendered the original plan catastrophically inapplicable",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring instruction under urgency behavior.",
+    "failure_if_ignored": "The scene fails because the deviation either carries no personal risk to the officer or the standing orders were never genuinely authoritative, so the contradiction lacks dramatic weight.",
+    "repair_guidance": "Rebuild by ensuring the standing orders are recently confirmed and clearly applicable before the ground reality invalidates them, then verify the officers deviation carries visible personal accountability that the urgency does not erase."
   },
-  "resolution_or_nonresolution_shape": "ends in execution, confusion, or a forced repeat",
-  "scene_use_case": "private lock-in",
+  "resolution_or_nonresolution_shape": "The scene resolves with the deviation executed and the original orders suspended by local authority, but the officers future now depends on whether the outcome retroactively justifies a decision that was unauthorized at the moment it was made.",
+  "scene_use_case": "ground-level reality overriding standing operational directives",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "fast",
+  "tempo_bias": "compressed between the last confirmation and the first divergent action",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "no external witness can diffuse the exchange",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish private lock-in and the active pressure line."
+    "follow_through_move": "Close so that the team executes the deviation based on the officers personal authority rather than institutional backing, and the officers internal calculus about career, conscience, and consequence is visible without being narrated",
+    "pressure_move": "The ground reality must make the standing orders not merely suboptimal but actively dangerous, forcing the deviation from a rational choice into a moral obligation that the officer cannot delegate upward in time",
+    "response_move": "The officer issues the counter-instruction with the authority of their position but the vulnerability of someone who knows they will be judged by a standard they are currently violating",
+    "setup_move": "Open with the standing orders being physically present, whether as a briefing document, a radio confirmation, or a memorized directive, so the deviation is measured against something concrete"
   }
 }

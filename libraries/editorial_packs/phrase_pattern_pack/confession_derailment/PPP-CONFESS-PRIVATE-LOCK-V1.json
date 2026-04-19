@@ -1,32 +1,32 @@
 {
-  "abstract_shape": "setup -> the window for honesty is unstable -> response turn -> one party leaves with forced leverage",
+  "abstract_shape": "Context sets a provisional truce around whistleblower confession stalled by witness-protection logistics; a hidden objective tied to private lock appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "confess-private-lock variation A: Shift domain context (legal, domestic, military, civic) while preserving the whistleblower confession stalled by witness-protection logistics consequence ledger.",
+    "confess-private-lock variation B: Permit a soft-emotion beat only if it alters leverage around private lock rather than resetting conflict.",
+    "confess-private-lock variation C: Replace spoken response with documented action when disclosure momentum diverted before completion still produces a verifiable state change."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for confession derailment scenes where an admission is underway but procedural or emotional forces derail it.",
+  "definition": "A phrase-pattern record for confession derailment, tuned to whistleblower confession stalled by witness-protection logistics, where interaction value is measured by consequence transfer rather than rhetorical surface variation.",
   "disclosure_bias": "prefers partial revelation over full exposition",
   "dominance_bias": "variable with clear turn-control consequences",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use this when a scene needs conflict mechanics tied to explicit consequences.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether turn moves alter leverage or simply restate positions.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Apply when dialogue has heat but no measurable state change.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "quote-template intimacy beats",
-    "verbatim borrowed phrasing from any source text"
+    "Stock argument ping-pong where each turn restates the same claim without changing leverage.",
+    "Instant full resolution that erases the operative debt created by the exchange."
   ],
   "linked_constructs": [
     {
@@ -43,8 +43,9 @@
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "confess-private-lock failure 1: PPP-CONFESS-PRIVATE-LOCK-V1 reads as generic quarrel because the whistleblower confession stalled by witness-protection logistics constraint never forces a costly choice.",
+    "confess-private-lock failure 2: Pressure and response collapse into paraphrase, so private lock stops functioning as a move-sequence driver.",
+    "confess-private-lock failure 3: Closing beat adds tone but no measurable ledger entry tied to disclosure momentum diverted before completion."
   ],
   "nonverbal_pairings": [
     "silence",
@@ -52,14 +53,14 @@
     "physical interruption or reset"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep this at interaction-logic level; never encode reusable dialogue wording.",
+    "Differentiate this record by move sequence and consequence shape, not by swapping nouns in a shared template."
   ],
   "pattern_family": "confession_derailment",
-  "pressure_vector": "the window for honesty is unstable",
+  "pressure_vector": "Primary pressure originates in whistleblower confession stalled by witness-protection logistics: delay increases institutional or relational cost, so every turn must trade something real.",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family confession_derailment variant PRIVATE-LOCK.",
+    "notes": "Corrective rewrite for PPP-CONFESS-PRIVATE-LOCK-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -71,21 +72,21 @@
     ]
   },
   "record_id": "PPP-CONFESS-PRIVATE-LOCK-V1",
-  "relational_dynamic": "an admission is underway but procedural or emotional forces derail it",
+  "relational_dynamic": "confession derailment exchange where a private gate keeps evidence or access constrained",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use this pattern to diagnose whether confession derailment interactions generate real leverage transitions.",
+    "failure_if_ignored": "The confession derailment scene devolves into stylistic conflict with no operational shift.",
+    "repair_guidance": "Reconstruct around whistleblower confession stalled by witness-protection logistics: define the forced choice, then write the follow-through as a testable downstream consequence."
   },
-  "resolution_or_nonresolution_shape": "ends in broken confession or redirected truth",
-  "scene_use_case": "private lock-in",
+  "resolution_or_nonresolution_shape": "confess-private-lock: Ends as either constrained cooperation with an explicit debt ledger, or a strategic pause where both parties prepare next-turn escalation from the private lock fracture line.",
+  "scene_use_case": "whistleblower confession stalled by witness-protection logistics",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "moderate",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "no external witness can diffuse the exchange",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish private lock-in and the active pressure line."
+    "follow_through_move": "confess-private-lock Close by recording a durable state change (access, duty, witness exposure, or timeline commitment) specific to whistleblower confession stalled by witness-protection logistics.",
+    "pressure_move": "confess-private-lock Inject a concrete constraint linked to private lock, forcing one speaker to act against declared preference.",
+    "response_move": "confess-private-lock Response uses disclosure momentum diverted before completion: accept one demand publicly while embedding a condition that changes later options.",
+    "setup_move": "confess-private-lock Frame the exchange around whistleblower confession stalled by witness-protection logistics with both sides naming incompatible definitions of cooperation."
   }
 }

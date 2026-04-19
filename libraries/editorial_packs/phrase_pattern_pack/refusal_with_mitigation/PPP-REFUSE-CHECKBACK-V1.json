@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> mitigation language tries to control fallout -> response turn -> the pattern resolves when the instruction or refusal is received accurately",
+  "abstract_shape": "the recipient demands full intelligence access to make an operational decision -> the intelligence officer identifies the disclosure as a source-protection violation -> the refusal must be delivered without condescension while the mitigation offers a sanitized product that the recipient can evaluate for sufficiency -> the recipient must decide whether the sanitized version provides enough to act on or whether the refusal constitutes an obstruction -> the scene closes with the recipient proceeding on incomplete information whose gaps they can identify but not fill",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The intelligence context can range from military to diplomatic to corporate to criminal as long as the source-protection versus operational-need tension governs the exchange.",
+    "The sanitized product can range from risk assessments to probability judgments to redacted summaries depending on the intelligence discipline.",
+    "The recipients expertise in evaluating sanitized intelligence affects whether they can detect the gaps and compensate or whether they proceed blind to what they are missing."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for refusal with mitigation scenes where a no must land without triggering immediate rupture.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "A refusal-with-mitigation pattern where classified intelligence is withheld while a sanitized assessment provides enough operational guidance to proceed with identified but unfilled gaps.",
+  "disclosure_bias": "precisely calibrated partial transparency",
+  "dominance_bias": "intelligence authority versus operational urgency",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character refuses full information sharing while providing a reduced version that enables action under acknowledged uncertainty.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the sanitized product is visibly incomplete from the recipients perspective and whether the decision to proceed carries the weight of those gaps.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the intelligence refusal either provides too much or too little for the mitigation mechanic to function.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "empty military-copy wording",
-    "verbatim borrowed phrasing from any source text"
+    "Allowing the officer to share full intelligence, removing the source-protection constraint.",
+    "Making the sanitized version so complete that the refusal carries no operational cost."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Surveillance-handoff staging governs the information-exchange environment where classified and operational needs intersect.",
+      "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The dispatch voice provides the controlled information-delivery register needed for sanitized intelligence products.",
+      "record_id": "VP-CLP-DISPATCH-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The intelligence officer shares the full classified material, eliminating the refusal and mitigation structure.",
+    "The sanitized assessment is so thorough that the recipient has no awareness of missing information.",
+    "The recipient refuses to act on partial intelligence, converting the exchange into a standoff rather than a mitigation."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "sliding a redacted document across the table",
+    "the recipient scanning for what is not there",
+    "the officer maintaining neutral expression while the recipient calculates"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of information-rationing mechanics between protection and operational need, not specific intelligence methods or classified content.",
+    "The sanitized product must carry visible gaps that the recipient can identify even if they cannot fill them."
   ],
   "pattern_family": "refusal_with_mitigation",
-  "pressure_vector": "mitigation language tries to control fallout",
+  "pressure_vector": "the operational decision requires intelligence depth that the officer cannot provide without compromising capabilities that serve a longer timeline than the immediate operation",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family refusal_with_mitigation variant CHECKBACK.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-REFM-INTEL-RATIONED-V1 rewritten onto governed id PPP-REFUSE-CHECKBACK-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REFUSE-CHECKBACK-V1",
-  "relational_dynamic": "a no must land without triggering immediate rupture",
+  "relational_dynamic": "an intelligence officer declines to reveal source material while offering a sanitized assessment that gives the recipient enough operational guidance to proceed without the underlying evidence",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring refusal with mitigation behavior.",
+    "failure_if_ignored": "The scene fails because the sanitized intelligence either provides everything the recipient needs, making the refusal invisible, or provides so little that the mitigation is functionally a refusal without alternative.",
+    "repair_guidance": "Restore by ensuring the sanitized product is genuinely useful but visibly incomplete, then verify the recipients decision to proceed carries the weight of identified but unfilled intelligence gaps."
   },
-  "resolution_or_nonresolution_shape": "ends in preserved relationship or sharpened offense",
-  "scene_use_case": "checkback and repeat",
+  "resolution_or_nonresolution_shape": "The scene resolves with the recipient in motion based on sanitized intelligence, carrying both the operational assessment and the knowledge of what they were not told, which will color their interpretation of whatever outcome follows.",
+  "scene_use_case": "refusing to share classified intelligence while providing enough context to act",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "controlled and information-dense with deliberate pauses around gaps",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "precision matters more than eloquence",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish checkback and repeat and the active pressure line."
+    "follow_through_move": "Close so that the recipient acts on the sanitized product while privately marking the intelligence officers refusal as either a professional necessity or a bureaucratic obstruction depending on the outcome they have not yet reached",
+    "pressure_move": "The intelligence officer must refuse in terms that acknowledge the recipients legitimate operational need while identifying the specific harm that full disclosure would cause to sources, methods, or future collection capability",
+    "response_move": "The recipient processes the sanitized assessment visibly, testing its sufficiency against their operational requirements and deciding whether the gaps are tolerable or whether proceeding on partial intelligence introduces unacceptable risk",
+    "setup_move": "Open with the operational pressure that makes the intelligence demand reasonable from the recipients perspective, establishing that the request is not frivolous but the refusal is still necessary"
   }
 }

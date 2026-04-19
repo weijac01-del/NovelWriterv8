@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "False Alignment Before Rupture \u2014 status asymmetry",
+  "label": "False Alignment Before Rupture \u2014 ceasefire negotiation before sniper reposition signal",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family false_alignment_before_rupture variant STATUS-ASYMMETRY.",
+    "notes": "Corrective rewrite for PPP-ALIGN-STATUS-ASYMMETRY-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-ALIGN-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "the scene performs agreement before revealing incompatible intent",
-    "surface harmony is weaponized",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "false alignment before rupture exchange where rank imbalance shapes who can risk direct speech",
+    "Primary pressure originates in ceasefire negotiation before sniper reposition signal: delay increases institutional or relational cost, so every turn must trade something real.",
+    "align-status-asymmetry variation A: Shift domain context (legal, domestic, military, civic) while preserving the ceasefire negotiation before sniper reposition signal consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-STATUS-ASYMMETRY-V1.json",
-  "summary": "setup -> surface harmony is weaponized -> response turn -> resolution depends on whether status holds",
+  "summary": "Context sets a provisional truce around ceasefire negotiation before sniper reposition signal; a hidden objective tied to status asymmetry appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

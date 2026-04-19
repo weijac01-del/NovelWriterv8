@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Question Trap \u2014 misread signal",
+  "label": "Question Trap \u2014 hypothetical scenario used to extract real position",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family question_trap variant MISREAD-SIGNAL.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-QTRAP-HYPOTHETICAL-SNARE-V1 rewritten onto governed id PPP-QUESTION-MISREAD-SIGNAL-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-QUESTION-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one party corners another through narrowing questions",
-    "each answer removes a safe route",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "the questioner poses a hypothetical that mirrors the actual situation closely enough that the targets answer to the hypothetical reveals their real stance without them realizing they have disclosed it",
+    "the gradual convergence of hypothetical and actual circumstances traps the target because consistency with their abstract answers commits them to a concrete position they were trying to avoid",
+    "The hypothetical can originate as philosophical, historical, or professional speculation as long as it converges toward the real situation."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-MISREAD-SIGNAL-V1.json",
-  "summary": "setup -> each answer removes a safe route -> response turn -> rupture arrives from interpretation rather than volume",
+  "summary": "the questioner introduces an apparently abstract hypothetical -> the target engages with the hypothetical freely because it seems detached from their real situation -> the questioner adjusts the hypothetical to align more closely with actual events -> the target realizes too late that their answers have committed them to a position on the real issue -> the exchange closes with the target either accepting the implications or attempting an awkward reversal",
   "support_strength": "high"
 }

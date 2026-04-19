@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> mitigation language tries to control fallout -> response turn -> rupture arrives from interpretation rather than volume",
+  "abstract_shape": "rescuers reach the trapped person and begin extraction -> the trapped person assesses their own situation as unrecoverable or too costly relative to other survivors -> the refusal must override the rescuers institutional obligation to extract -> the redirection must be tactically specific enough that rescuers act on it rather than arguing -> the scene closes with the rescuers departing toward other survivors while the trapped person remains",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The environment can range from collapsed structures to flooded zones to wilderness to combat zones as long as the capacity-versus-information exchange mechanic governs the decision.",
+    "The trapped persons self-assessment can be based on injury severity, structural instability, or time-to-recovery calculations depending on context.",
+    "The rescuers resistance to the refusal can range from brief professional protest to sustained emotional argument depending on their relationship to the trapped person."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for refusal with mitigation scenes where a no must land without triggering immediate rupture.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "high",
+  "definition": "A refusal-with-mitigation pattern where a trapped person refuses their own extraction while providing intelligence that redirects rescue capacity toward other survivors.",
+  "disclosure_bias": "full tactical disclosure to justify the refusal",
+  "dominance_bias": "the trapped person commands through information despite physical powerlessness",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character refuses help while offering something more valuable than their own rescue.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the refusal is grounded in tactical assessment rather than sacrificial gesture and whether the intelligence provided is specific enough to compel action.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the refusal reads as heroic sacrifice rather than field-level triage or where the redirect intelligence is too vague to be actionable.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "soap-opera miscommunication padding",
-    "verbatim borrowed phrasing from any source text"
+    "Allowing the rescuers to extract the trapped person and still reach the others, removing the trade-off mechanic.",
+    "Making the trapped persons situation obviously hopeless so the refusal requires no courage or judgment."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Aftershock-triage staging provides the crisis environment where rescue capacity must be allocated against competing claims.",
+      "record_id": "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The survivor voice captures the authority of someone who has already assessed their own situation from inside the crisis.",
+      "record_id": "VP-EVS-SURVIVOR-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The rescuers extract the trapped person successfully, eliminating the sacrifice-for-information exchange.",
+    "The trapped person provides no useful intelligence about other survivors, so the refusal has no mitigation value.",
+    "The scene presents the trapped person as overtly heroic rather than tactically rational, converting the exchange into a sacrifice narrative."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "voice steady despite visible pain",
+    "pointing in the direction of other survivors",
+    "a small wave or nod that serves as farewell and dismissal simultaneously"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of triage-by-the-trapped mechanics, not specific rescue procedures or injury details.",
+    "The trapped persons decision must be presented as a tactical assessment rather than a heroic gesture."
   ],
   "pattern_family": "refusal_with_mitigation",
-  "pressure_vector": "mitigation language tries to control fallout",
+  "pressure_vector": "the trapped person holds location intelligence about other survivors that will expire if the rescuers spend their limited capacity on an extraction the trapped person has judged unrecoverable",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family refusal_with_mitigation variant MISREAD-SIGNAL.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-REFM-RESCUE-REDIRECT-V1 rewritten onto governed id PPP-REFUSE-MISREAD-SIGNAL-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REFUSE-MISREAD-SIGNAL-V1",
-  "relational_dynamic": "a no must land without triggering immediate rupture",
+  "relational_dynamic": "a trapped individual refuses extraction efforts directed at themselves and instead provides intelligence that redirects rescuers toward other survivors whose location only the trapped person knows",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring refusal with mitigation behavior.",
+    "failure_if_ignored": "The scene fails because the refusal either reads as self-sacrificing heroism rather than tactical assessment or the intelligence provided is too vague to justify the rescuers departure.",
+    "repair_guidance": "Restore by ensuring the trapped persons refusal is grounded in specific self-assessment rather than noble gesture, then verify the intelligence about other survivors is detailed enough to make the rescuers departure feel like compliance with a tactical directive rather than abandonment."
   },
-  "resolution_or_nonresolution_shape": "ends in preserved relationship or sharpened offense",
-  "scene_use_case": "misread signal",
+  "resolution_or_nonresolution_shape": "The scene resolves with the rescuers in motion toward other survivors based on intelligence only the trapped person could provide, while the trapped persons fate remains a consequence of their own assessment.",
+  "scene_use_case": "refusing a rescue attempt while redirecting available resources",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "compressed by the urgency of the intelligence expiring",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "someone mistakes reassurance or silence for agreement",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish misread signal and the active pressure line."
+    "follow_through_move": "Close so that the departure is the rescuers action but the decision belongs to the trapped person, and the weight of that decision sits in the silence between the last exchange and the first step away",
+    "pressure_move": "The trapped person must deliver the refusal in terms the rescuers cannot argue against while simultaneously providing location intelligence detailed enough to compel immediate action elsewhere",
+    "response_move": "The rescuers absorb the refusal through a visible calculation where institutional obligation to the present victim competes with tactical obligation to the others, and the trapped persons calm specificity tips the balance",
+    "setup_move": "Open with the rescuers arrival creating a brief moment of hope that the trapped persons subsequent refusal must extinguish without sentimentality or dramatic posturing"
   }
 }

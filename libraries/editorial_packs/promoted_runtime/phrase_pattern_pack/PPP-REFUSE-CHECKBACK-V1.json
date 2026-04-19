@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Refusal With Mitigation \u2014 checkback and repeat",
+  "label": "Refusal With Mitigation \u2014 refusing to share classified intelligence while providing enough context to act",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family refusal_with_mitigation variant CHECKBACK.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-REFM-INTEL-RATIONED-V1 rewritten onto governed id PPP-REFUSE-CHECKBACK-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REFUSE-CHECKBACK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "a no must land without triggering immediate rupture",
-    "mitigation language tries to control fallout",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "an intelligence officer declines to reveal source material while offering a sanitized assessment that gives the recipient enough operational guidance to proceed without the underlying evidence",
+    "the operational decision requires intelligence depth that the officer cannot provide without compromising capabilities that serve a longer timeline than the immediate operation",
+    "The intelligence context can range from military to diplomatic to corporate to criminal as long as the source-protection versus operational-need tension governs the exchange."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/refusal_with_mitigation/PPP-REFUSE-CHECKBACK-V1.json",
-  "summary": "setup -> mitigation language tries to control fallout -> response turn -> the pattern resolves when the instruction or refusal is received accurately",
+  "summary": "the recipient demands full intelligence access to make an operational decision -> the intelligence officer identifies the disclosure as a source-protection violation -> the refusal must be delivered without condescension while the mitigation offers a sanitized product that the recipient can evaluate for sufficiency -> the recipient must decide whether the sanitized version provides enough to act on or whether the refusal constitutes an obstruction -> the scene closes with the recipient proceeding on incomplete information whose gaps they can identify but not fill",
   "support_strength": "high"
 }

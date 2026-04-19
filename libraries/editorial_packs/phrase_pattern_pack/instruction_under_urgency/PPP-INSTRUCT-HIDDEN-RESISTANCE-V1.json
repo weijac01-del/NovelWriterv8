@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> clock pressure punishes ambiguity -> response turn -> nonresolution is visible before it is spoken",
+  "abstract_shape": "the specialist is incapacitated in a way that removes their physical capability but preserves their knowledge -> the procedure cannot wait for qualified help to arrive -> the specialist must decompose expert intuition into step-by-step verbal instruction in real time -> the untrained person must execute physical actions guided only by voice while managing their own fear -> the scene closes with the procedure complete or failed but the relationship between the two permanently altered by the intimacy of shared crisis",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The procedure can range from surgical to mechanical to navigational to chemical depending on the specialists domain and the crisis context.",
+    "The specialists incapacity can be physical injury, restraint, distance, or sensory impairment as long as it prevents direct action while preserving the ability to instruct.",
+    "The novices emotional trajectory can move from panic to focus or from false confidence to genuine fear depending on the procedures difficulty curve."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for instruction under urgency scenes where orders must be understood before the situation degrades.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "high",
+  "definition": "An instruction-under-urgency pattern where physical incapacity forces an expert to transfer complex capability through voice alone to untrained hands under time pressure.",
+  "disclosure_bias": "forced by the need to externalize internal expertise",
+  "dominance_bias": "expert authority constrained by physical dependency",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where knowledge must travel from an incapacitated expert to a novice who must act on verbal guidance without understanding.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that each instruction step creates visible friction between expert knowledge and novice execution rather than proceeding as smooth pedagogy.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the expertise transfer either lacks tension or overwhelms the novice to the point of narrative stasis.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "stock passive-aggressive lines",
-    "verbatim borrowed phrasing from any source text"
+    "Allowing the specialist to partially perform the procedure themselves, diluting the transfer mechanic.",
+    "Making the novice already competent enough that the verbal guidance is merely confirmatory."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Aftershock-triage staging provides the crisis environment where expertise must transfer through voice alone.",
+      "record_id": "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The caregiver voice captures the specialists shift from expert authority to vulnerable dependency on the novices hands.",
+      "record_id": "VP-WRM-CAREGIVER-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The specialist recovers enough to take over the procedure before the transfer mechanic fully engages.",
+    "The verbal instructions are so clear and complete that the novice never struggles, removing the dramatic tension.",
+    "The novice refuses to attempt the procedure, collapsing the transfer into a refusal scene."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "the specialists eyes tracking the novices hands with visible frustration",
+    "the novice wiping hands before each step",
+    "both breathing audibly between instructions"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of knowledge-transfer mechanics under physical separation, not specific procedures or technical domains.",
+    "The transfer must strain both parties in distinct ways rather than functioning as a smooth teaching moment."
   ],
   "pattern_family": "instruction_under_urgency",
-  "pressure_vector": "clock pressure punishes ambiguity",
+  "pressure_vector": "the specialists knowledge cannot reach the problem except through the untrained hands of someone who must trust verbal guidance over their own instincts",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family instruction_under_urgency variant HIDDEN-RESISTANCE.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-IURG-EXPERTISE-TRANSFER-V1 rewritten onto governed id PPP-INSTRUCT-HIDDEN-RESISTANCE-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-INSTRUCT-HIDDEN-RESISTANCE-V1",
-  "relational_dynamic": "orders must be understood before the situation degrades",
+  "relational_dynamic": "an injured specialist must talk an untrained person through a complex procedure they cannot perform themselves due to physical incapacity",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring instruction under urgency behavior.",
+    "failure_if_ignored": "The scene fails because the expertise transfer either proceeds so smoothly that no tension registers between knowledge and execution or the novice is so overwhelmed that no meaningful progress occurs.",
+    "repair_guidance": "Restore by ensuring each instruction step forces the novice to translate abstract verbal guidance into uncertain physical action, then verify the specialists frustration at their own incapacity is visible alongside their need to maintain the novices confidence."
   },
-  "resolution_or_nonresolution_shape": "ends in execution, confusion, or a forced repeat",
-  "scene_use_case": "hidden resistance",
+  "resolution_or_nonresolution_shape": "The scene resolves with the procedure executed to the limit of what verbal guidance and untrained hands can achieve, leaving both participants changed by the forced intimacy of crisis collaboration.",
+  "scene_use_case": "emergency skill transfer when the expert cannot perform",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "fast",
+  "tempo_bias": "instruction-paced with growing urgency between steps",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "surface agreement masks a silent refusal",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish hidden resistance and the active pressure line."
+    "follow_through_move": "Close so that the procedure outcome is clear but the relationship between specialist and novice has been fundamentally redrawn by the experience of shared vulnerability and mutual dependence",
+    "pressure_move": "Each instruction must bridge the gap between expert knowledge and novice hands, with the specialists frustration at their own incapacity competing with the need to keep the novice calm and precise",
+    "response_move": "The novice translates verbal instruction into physical action with increasing confidence or increasing terror depending on the procedures progression, and the specialists voice becomes their primary tool of control",
+    "setup_move": "Open with the specialists injury or incapacity established through physical detail that makes their inability to perform the procedure viscerally clear"
   }
 }

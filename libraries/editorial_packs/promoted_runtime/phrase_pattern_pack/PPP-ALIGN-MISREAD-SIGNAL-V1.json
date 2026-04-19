@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "False Alignment Before Rupture \u2014 misread signal",
+  "label": "False Alignment Before Rupture \u2014 shared rescue planning before unilateral extraction order",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family false_alignment_before_rupture variant MISREAD-SIGNAL.",
+    "notes": "Corrective rewrite for PPP-ALIGN-MISREAD-SIGNAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-ALIGN-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "the scene performs agreement before revealing incompatible intent",
-    "surface harmony is weaponized",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "false alignment before rupture exchange where one party misreads a signal and escalates wrong",
+    "Primary pressure originates in shared rescue planning before unilateral extraction order: delay increases institutional or relational cost, so every turn must trade something real.",
+    "align-misread-signal variation A: Shift domain context (legal, domestic, military, civic) while preserving the shared rescue planning before unilateral extraction order consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-MISREAD-SIGNAL-V1.json",
-  "summary": "setup -> surface harmony is weaponized -> response turn -> rupture arrives from interpretation rather than volume",
+  "summary": "Context sets a provisional truce around shared rescue planning before unilateral extraction order; a hidden objective tied to misread signal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

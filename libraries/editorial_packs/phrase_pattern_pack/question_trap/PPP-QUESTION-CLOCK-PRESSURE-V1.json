@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> each answer removes a safe route -> response turn -> the pattern breaks when action overtakes speech",
+  "abstract_shape": "a request for expert judgment on a narrow technical matter opens the exchange -> the specialist provides an answer based on available information -> the questioner reveals additional data that complicates or contradicts the initial assessment -> the specialist must either revise their position, which signals initial carelessness, or defend it, which signals rigidity -> subsequent questions probe the revised or defended position for further vulnerabilities",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The domain can shift from medical to legal to engineering to financial as long as the competence-fork mechanic remains operational.",
+    "The questioner can be a peer, a subordinate testing authority, or a higher authority stress-testing reliability.",
+    "The withheld information can be genuine or strategically misleading, which changes the specialists optimal response."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for question trap scenes where one party corners another through narrowing questions.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "A question-trap pattern where professional competence is tested by forcing a specialist into an assessment that is then challenged by withheld evidence.",
+  "disclosure_bias": "extractive through demonstrated gap",
+  "dominance_bias": "questioner controls information flow",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where authority must be tested through technical challenge rather than interpersonal confrontation.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that the specialist is forced to commit to a position before contradicting evidence is introduced.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the expertise challenge never produces a visible stake because the specialist avoids committing.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "generic countdown dialogue",
-    "verbatim borrowed phrasing from any source text"
+    "Reducing the challenge to a simple gotcha that does not test real expertise dynamics.",
+    "Letting the specialist deflect without committing to any assessable position."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Evidence-search staging provides the institutional context for competence testing.",
+      "record_id": "SLX-INST-EVIDENCE-SEARCH-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The seminar voice supports the analytical register of technical challenge exchanges.",
+      "record_id": "VP-BRT-SEMINAR-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The specialist hedges so thoroughly that no testable position is ever established.",
+    "The withheld information is too tangential to genuinely challenge the initial assessment.",
+    "The exchange ends without any change in how the specialists competence is perceived by others present."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "document or evidence reveal",
+    "professional mask maintenance",
+    "table-directed gaze during awkward pauses"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of expertise-testing mechanics, never generate domain-specific technical content.",
+    "The fork must work across technical domains, not assume specific professional knowledge."
   ],
   "pattern_family": "question_trap",
-  "pressure_vector": "each answer removes a safe route",
+  "pressure_vector": "withheld information is strategically introduced after the specialist commits to an assessment, making correction look like incompetence and persistence look like inflexibility",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family question_trap variant CLOCK-PRESSURE.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-QTRAP-EXPERTISE-FORK-V1 rewritten onto governed id PPP-QUESTION-CLOCK-PRESSURE-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-QUESTION-CLOCK-PRESSURE-V1",
-  "relational_dynamic": "one party corners another through narrowing questions",
+  "relational_dynamic": "a questioner forces a specialist to choose between admitting ignorance in their domain and offering a confident answer that can be immediately tested",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring question trap behavior.",
+    "failure_if_ignored": "The expertise test fails to force a real choice between revision and defense, producing a scene where professional competence is discussed but never materially tested.",
+    "repair_guidance": "Ensure the initial question is narrow enough to require a definitive answer, then verify the withheld information genuinely complicates that answer rather than changing the subject."
   },
-  "resolution_or_nonresolution_shape": "ends in admission, tactical break, or exposed evasion",
-  "scene_use_case": "clock pressure",
+  "resolution_or_nonresolution_shape": "The specialists authority is either strengthened by honest self-correction or diminished by visible entrenchment, and this outcome shapes how their judgment is weighted in subsequent decisions.",
+  "scene_use_case": "technical competence challenge",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "fast",
+  "tempo_bias": "initially collegial then rapidly tightening",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "a deadline makes every extra sentence costly",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish clock pressure and the active pressure line."
+    "follow_through_move": "Close with the specialists credibility either reinforced through honest revision or damaged through visible stubbornness, establishing the terms under which their expertise will be received going forward",
+    "pressure_move": "Introduce previously withheld information that makes the initial answer visibly incomplete or wrong, forcing the specialist into a revision-or-defense choice",
+    "response_move": "The specialist either revises their position while trying to minimize the appearance of error, defends the original answer against mounting evidence, or attempts to reframe the question to avoid the binary",
+    "setup_move": "Pose a technical question narrow enough that the specialist feels compelled to demonstrate competence by giving a definitive answer rather than hedging"
   }
 }

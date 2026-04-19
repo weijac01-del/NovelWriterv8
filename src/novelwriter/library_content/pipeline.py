@@ -22,6 +22,7 @@ from .models import (
     SceneLexiconRecord,
     VoiceArchetypeRecord,
 )
+from .phrase_pattern_validator import validate_phrase_pattern_pack
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 CONTENT_ROOT = REPO_ROOT / "content"
@@ -217,6 +218,12 @@ def _score_thickness(records: list[LoadedRecord]) -> tuple[int, list[str]]:
             failures.append(f"{record.record_id} lacks required linked constructs.")
         if len(record.downstream_uses) < 2:
             failures.append(f"{record.record_id} lacks downstream uses.")
+
+    if records and records[0].family == "phrase_pattern_pack":
+        phrase_records = [loaded.record for loaded in records if isinstance(loaded.record, PhrasePatternRecord)]
+        phrase_report = validate_phrase_pattern_pack(phrase_records)
+        failures.extend(phrase_report.failure_reasons)
+
     return (5, []) if not failures else (0, failures)
 
 

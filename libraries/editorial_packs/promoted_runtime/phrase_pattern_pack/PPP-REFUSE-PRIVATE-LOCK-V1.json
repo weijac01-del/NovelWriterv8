@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Refusal With Mitigation \u2014 private lock-in",
+  "label": "Refusal With Mitigation \u2014 refusing to participate in a communal ritual while honoring its significance",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family refusal_with_mitigation variant PRIVATE-LOCK.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-REFM-RITUAL-HONOR-V1 rewritten onto governed id PPP-REFUSE-PRIVATE-LOCK-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REFUSE-PRIVATE-LOCK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "a no must land without triggering immediate rupture",
-    "mitigation language tries to control fallout",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "a community member declines to perform a ritual role that tradition assigns them while offering an alternative form of participation that respects the ritual without requiring their direct performance",
+    "the ritual tradition carries genuine collective weight but the assigned persons personal development has created a boundary that would make their performance inauthentic in ways the community may not recognize",
+    "The ritual can range from religious to secular to familial to professional as long as the tradition-versus-personal-boundary mechanic governs the exchange."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/refusal_with_mitigation/PPP-REFUSE-PRIVATE-LOCK-V1.json",
-  "summary": "setup -> mitigation language tries to control fallout -> response turn -> one party leaves with forced leverage",
+  "summary": "the community invokes tradition to assign the ritual role -> the assigned person recognizes that performing the role would violate a personal boundary that has developed since the tradition was last enacted -> the refusal must honor the rituals importance to others while asserting the personal boundary -> the mitigation offers an alternative contribution that the community can incorporate without restructuring the entire ceremony -> the scene closes with the ritual proceeding in modified form and the communitys relationship to tradition slightly altered by the accommodation",
   "support_strength": "high"
 }

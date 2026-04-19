@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Interruption Seizure \u2014 aftermath ledgering",
+  "label": "Interruption Seizure \u2014 interrupting testimony to seize framing before a panel ruling",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family interruption_seizure variant AFTERMATH-LEDGER.",
+    "notes": "Corrective rewrite for PPP-INTERRUPT-AFTERMATH-LEDGER-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-INTERRUPT-AFTERMATH-LEDGER-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one speaker hijacks the turn to stop a revelation or claim space",
-    "turn control becomes the actual conflict",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "interruption seizure exchange where aftermath costs are inventoried and no claim is free",
+    "Primary pressure originates in interrupting testimony to seize framing before a panel ruling: delay increases institutional or relational cost, so every turn must trade something real.",
+    "interrupt-aftermath-ledger variation A: Shift domain context (legal, domestic, military, civic) while preserving the interrupting testimony to seize framing before a panel ruling consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/interruption_seizure/PPP-INTERRUPT-AFTERMATH-LEDGER-V1.json",
-  "summary": "setup -> turn control becomes the actual conflict -> response turn -> repair talk either rebuilds terms or hardens blame",
+  "summary": "Context sets a provisional truce around interrupting testimony to seize framing before a panel ruling; a hidden objective tied to aftermath ledger appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

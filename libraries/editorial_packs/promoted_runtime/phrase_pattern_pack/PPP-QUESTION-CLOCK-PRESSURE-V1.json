@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Question Trap \u2014 clock pressure",
+  "label": "Question Trap \u2014 technical competence challenge",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family question_trap variant CLOCK-PRESSURE.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-QTRAP-EXPERTISE-FORK-V1 rewritten onto governed id PPP-QUESTION-CLOCK-PRESSURE-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-QUESTION-CLOCK-PRESSURE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one party corners another through narrowing questions",
-    "each answer removes a safe route",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "a questioner forces a specialist to choose between admitting ignorance in their domain and offering a confident answer that can be immediately tested",
+    "withheld information is strategically introduced after the specialist commits to an assessment, making correction look like incompetence and persistence look like inflexibility",
+    "The domain can shift from medical to legal to engineering to financial as long as the competence-fork mechanic remains operational."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-CLOCK-PRESSURE-V1.json",
-  "summary": "setup -> each answer removes a safe route -> response turn -> the pattern breaks when action overtakes speech",
+  "summary": "a request for expert judgment on a narrow technical matter opens the exchange -> the specialist provides an answer based on available information -> the questioner reveals additional data that complicates or contradicts the initial assessment -> the specialist must either revise their position, which signals initial carelessness, or defend it, which signals rigidity -> subsequent questions probe the revised or defended position for further vulnerabilities",
   "support_strength": "high"
 }

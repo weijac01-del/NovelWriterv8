@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Instruction Under Urgency \u2014 clock pressure",
+  "label": "Instruction Under Urgency \u2014 coded directive during active surveillance operation",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family instruction_under_urgency variant CLOCK-PRESSURE.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-IURG-CODED-SURVEILLANCE-V1 rewritten onto governed id PPP-INSTRUCT-CLOCK-PRESSURE-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "orders must be understood before the situation degrades",
-    "clock pressure punishes ambiguity",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "a handler must transmit an abort instruction to a field agent using only pre-established codes while a third party monitors the channel",
+    "the instruction must travel through a channel that is actively hostile to its content and any deviation from conversational norms will expose the operation",
+    "The surveillance context can shift from electronic intercept to in-person observation to digital messaging as long as the dual-register communication mechanic persists."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-CLOCK-PRESSURE-V1.json",
-  "summary": "setup -> clock pressure punishes ambiguity -> response turn -> the pattern breaks when action overtakes speech",
+  "summary": "routine check-in establishes the channels normal rhythm -> the handler detects a compromise indicator that requires immediate extraction -> the coded instruction must be embedded in conversational language that the monitor cannot distinguish from normal traffic -> the agent must decode and comply without confirming receipt in any way that reveals the codes existence -> the exchange closes with the agents next visible action serving as the only confirmation",
   "support_strength": "high"
 }

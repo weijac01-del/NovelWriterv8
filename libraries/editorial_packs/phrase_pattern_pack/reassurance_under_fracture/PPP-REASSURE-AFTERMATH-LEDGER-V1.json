@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> comfort language delays an unavoidable decision -> response turn -> repair talk either rebuilds terms or hardens blame",
+  "abstract_shape": "a present crisis or loss demands immediate comfort -> the speaker cannot provide immediate relief or reversal -> the speaker offers a vision of future resolution as the comfort mechanism -> the distressed party must decide whether the promised future is credible enough to provide present comfort -> the exchange closes with the future promise either providing functional hope, being rejected as too uncertain, or being accepted while both parties know it may not materialize",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The promised future can be specific and actionable or vague and aspirational, which changes its comfort value.",
+    "The speaker can be genuinely committed to the future action or using the promise to manage the present without intending follow-through.",
+    "The exchange can include a moment where the speaker admits uncertainty about the future promise, which paradoxically increases its credibility."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for reassurance under fracture scenes where soothing language tries to contain an unstable truth.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "A reassurance pattern where comfort is deferred to an imagined future resolution, creating tension between present pain and promised recovery.",
+  "disclosure_bias": "forward-looking to manage present pain",
+  "dominance_bias": "reassurer navigates between acknowledgment and projection",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character offers hope about the future because they cannot address the present.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the future promise is specific enough to comfort and uncertain enough to generate tension.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the future promise is either too vague to engage with or too certain to coexist with doubt.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "vague healing language",
-    "verbatim borrowed phrasing from any source text"
+    "Making the future promise so specific and guaranteed that it functions as real reassurance rather than deferred comfort.",
+    "Treating all future promises as empty without accounting for the genuine comfort they can provide in a crisis."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "False-reassurance staging supports the deferred quality of future-oriented comfort.",
+      "record_id": "SLX-TRNS-FALSE-REASSURANCE-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The confessor voice provides the hope-under-uncertainty register suited to future-oriented reassurance.",
+      "record_id": "VP-SPR-CONFESSOR-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The promised future is too vague to provide any comfort or too certain to generate tension about whether it will materialize.",
+    "The distressed party does not engage with the future promise at all, making the deferral mechanism inert.",
+    "The future promise is immediately testable, collapsing the temporal gap that gives the pattern its structure."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "physical grounding gesture during the promise",
+    "gaze directed ahead rather than at the listener",
+    "voice shifting from acknowledging to resolving"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep at the level of temporal-comfort mechanics, not specific promised outcomes.",
+    "The hope-skepticism coexistence must be structural, not resolved by the narrative outcome."
   ],
   "pattern_family": "reassurance_under_fracture",
-  "pressure_vector": "comfort language delays an unavoidable decision",
+  "pressure_vector": "comfort is deferred from the present to an imagined future, and the gap between current pain and promised resolution creates a space where hope and skepticism coexist",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family reassurance_under_fracture variant AFTERMATH-LEDGER.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-RFRAC-BARGAINING-FOR-TIME-V1 rewritten onto governed id PPP-REASSURE-AFTERMATH-LEDGER-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REASSURE-AFTERMATH-LEDGER-V1",
-  "relational_dynamic": "soothing language tries to contain an unstable truth",
+  "relational_dynamic": "the reassuring speaker admits the current situation is bad but promises that future actions will make it right, deferring comfort from the present to an imagined better future",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring reassurance under fracture behavior.",
+    "failure_if_ignored": "The scene fails because the future promise is either too vague to comfort or too reliable to generate tension, removing the productive gap between present pain and future hope.",
+    "repair_guidance": "Rebuild the future promise by making it specific enough to be testable and uncertain enough to coexist with doubt, then verify the distressed party genuinely engages with both the hope and the skepticism."
   },
-  "resolution_or_nonresolution_shape": "ends in punctured reassurance or uneasy compliance",
-  "scene_use_case": "aftermath ledgering",
+  "resolution_or_nonresolution_shape": "The distressed party either draws enough functional comfort from the future promise to act in the present, or finds the deferral insufficient and demands present-tense address of the fracture.",
+  "scene_use_case": "reassurance through the promise of future resolution",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "present-tense distress meeting future-tense hope",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "people speak after damage while tracking what must now be repaired",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish aftermath ledgering and the active pressure line."
+    "follow_through_move": "Close with the future-oriented reassurance either providing sufficient hope for present function, being tested by immediate events that make the promise harder to sustain, or being tacitly acknowledged as more aspirational than reliable",
+    "pressure_move": "Make the future promise specific enough to be testable and credible enough to provide some comfort, while the gap between present pain and future resolution remains visible",
+    "response_move": "The distressed party either finds enough comfort in the future promise to function in the present, rejects the deferral because present pain demands present relief, or accepts the promise while visibly doubting its feasibility",
+    "setup_move": "Acknowledge the present difficulty honestly rather than minimizing it, then pivot to a specific future action or outcome that the speaker commits to pursuing"
   }
 }

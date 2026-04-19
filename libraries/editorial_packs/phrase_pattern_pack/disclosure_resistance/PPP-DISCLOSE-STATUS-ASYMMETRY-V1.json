@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> trust and leverage grind against concealment -> response turn -> resolution depends on whether status holds",
+  "abstract_shape": "a disclosure demand targets information the respondent possesses as a specialist -> the respondent provides a technically complete and accurate answer using domain-specific terminology -> the questioner cannot extract the practically relevant information from the technical shell -> asking for clarification either reveals the questioners ignorance or forces the respondent to simplify, which they can resist by claiming accuracy requires technical precision -> the exchange closes with the information technically disclosed but practically inaccessible",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The domain can be medical, legal, financial, engineering, or academic as long as the jargon barrier is functionally real.",
+    "The respondent can be genuinely trying to be accurate or strategically using precision as concealment, and the distinction matters for repair.",
+    "A third party with cross-domain knowledge can serve as a translator who disrupts the opacity barrier."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for disclosure resistance scenes where one party needs disclosure while the other protects a secret.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "low_to_medium",
+  "definition": "A disclosure-resistance pattern where technical precision is used to provide technically complete but practically impenetrable answers.",
+  "disclosure_bias": "resistant through terminological control",
+  "dominance_bias": "respondent holds the expertise advantage",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character answers fully in technical language that the questioner cannot practically decode.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the technical answer is domain-plausible and whether the questioner has realistic options for cracking the opacity.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where technical language is present but does not function as a genuine information-access barrier.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "one-note boss/subordinate clich\u00e9s",
-    "verbatim borrowed phrasing from any source text"
+    "Making the jargon so implausible that no questioner would accept it as a genuine answer.",
+    "Treating all technical precision as deliberate obfuscation without allowing for genuine expertise communication."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Evidence-search staging supports the investigatory context where technical opacity is tested.",
+      "record_id": "SLX-INST-EVIDENCE-SEARCH-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The research voice provides the expertise register that makes the jargon barrier credible.",
+      "record_id": "VP-BRT-RESEARCH-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The technical language is not domain-plausible, so it reads as fake expertise rather than functional opacity.",
+    "The questioner immediately understands the technical answer, defeating the opacity mechanic.",
+    "The scene does not establish the practical consequences of the information being accessible or inaccessible."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "professional confidence during technical delivery",
+    "slight impatience when asked to simplify",
+    "gesture toward documents or screens during explanation"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep at the level of expertise-opacity mechanics, not specific technical vocabularies or domain content.",
+    "The jargon barrier must be structural, operating through information-access asymmetry rather than specific terminology."
   ],
   "pattern_family": "disclosure_resistance",
-  "pressure_vector": "trust and leverage grind against concealment",
+  "pressure_vector": "technical accuracy is used as a disclosure barrier because the respondent can claim they answered fully while the questioner cannot extract the relevant practical content from domain-specific language",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family disclosure_resistance variant STATUS-ASYMMETRY.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-DRES-TECHNICAL-JARGON-V1 rewritten onto governed id PPP-DISCLOSE-STATUS-ASYMMETRY-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-DISCLOSE-STATUS-ASYMMETRY-V1",
-  "relational_dynamic": "one party needs disclosure while the other protects a secret",
+  "relational_dynamic": "the respondent buries the requested information in technical language that is accurate but functionally impenetrable to the questioner, making the disclosure technically complete but practically useless",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring disclosure resistance behavior.",
+    "failure_if_ignored": "The scene fails because the technical answer is either too obviously evasive or too genuinely helpful, losing the productive ambiguity between accuracy and concealment.",
+    "repair_guidance": "Rebuild the opacity barrier by ensuring the technical answer is domain-plausible and complete while being practically impenetrable, then verify the questioner has a genuine choice between accepting opacity and revealing ignorance."
   },
-  "resolution_or_nonresolution_shape": "ends in partial disclosure or costly refusal",
-  "scene_use_case": "status asymmetry",
+  "resolution_or_nonresolution_shape": "The information is either practically inaccessible despite being technically disclosed, partially decoded by a persistent or knowledgeable questioner, or successfully simplified when the respondent chooses or is forced to translate.",
+  "scene_use_case": "expertise opacity as disclosure barrier",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "measured and precise",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "rank shapes who can interrupt or refuse",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish status asymmetry and the active pressure line."
+    "follow_through_move": "Close with the information either practically protected behind technical jargon, successfully simplified after the questioner persists, or partially accessible to a questioner who holds enough expertise to decode it",
+    "pressure_move": "Deliver a technically complete answer in domain-specific language that is accurate but impenetrable to the non-specialist questioner, burying practical content under terminological precision",
+    "response_move": "The questioner either accepts the technical answer without understanding it, asks for simplification and reveals their ignorance, or brings in their own technical knowledge to crack the opacity",
+    "setup_move": "Make a disclosure demand that targets information the respondent holds as domain expertise, creating the conditions for a technical-opacity defense"
   }
 }

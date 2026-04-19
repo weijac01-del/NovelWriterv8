@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> clock pressure punishes ambiguity -> response turn -> agreement must survive public face",
+  "abstract_shape": "arriving chaos forces immediate assessment -> bystander intercepts with personal urgency that conflicts with triage protocol -> the instructor must deliver classification without emotional negotiation -> each subsequent patient forces the instructor to re-assert the protocol against mounting resistance -> the scene closes when the bystander either assists or is physically removed from the decision perimeter",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The mass casualty context can range from natural disaster to industrial accident to combat zone as long as the triage logic remains the governing constraint.",
+    "The bystanders connection to the prioritized victim can be familial, romantic, or professional without changing the structural conflict.",
+    "The instructors authority can derive from formal training, battlefield experience, or improvised leadership depending on the scenes social context."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for instruction under urgency scenes where orders must be understood before the situation degrades.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "high",
+  "definition": "An instruction-under-urgency pattern where triage protocol must override legitimate emotional claims without the instructor losing visible humanity.",
+  "disclosure_bias": "minimal and action-coded",
+  "dominance_bias": "protocol-driven authority that does not invite challenge",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where emergency classification forces a character to deny compassionate requests in real time.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that each triage decision creates a visible conflict between protocol and emotional cost rather than proceeding as routine.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the urgency flattens into procedural execution without dramatic tension between competing human claims.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "openly borrowed famous lines",
-    "verbatim borrowed phrasing from any source text"
+    "Resolving the conflict through persuasion rather than protocol enforcement.",
+    "Removing the emotional dimension so the triage becomes purely procedural."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Urgent-instruction staging governs the high-stakes delivery environment.",
+      "record_id": "SLX-CERM-URGENT-INSTRUCTION-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The medic voice provides the clipped, competence-driven register required for triage authority.",
+      "record_id": "VP-EXH-MEDIC-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The instructor pauses triage to address the bystanders emotional state at length, breaking the urgency mechanic.",
+    "The bystanders interference never creates a genuine obstacle to protocol execution.",
+    "The scene resolves without visible cost to the instructor, flattening the dramatic tension."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "hands already moving to next patient while speaking",
+    "brief eye contact that acknowledges without yielding",
+    "body positioned to block interference"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of decision mechanics under competing claims, not specific medical terminology or procedures.",
+    "The triage logic must function as a structural constraint rather than a plot device that can be bent by sufficient emotion."
   ],
   "pattern_family": "instruction_under_urgency",
-  "pressure_vector": "clock pressure punishes ambiguity",
+  "pressure_vector": "the bystander represents a legitimate emotional claim that the instructor cannot honor without compromising the survival calculus for everyone present",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family instruction_under_urgency variant PUBLIC-REVEAL.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-IURG-TRIAGE-OVERRIDE-V1 rewritten onto governed id PPP-INSTRUCT-PUBLIC-REVEAL-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-INSTRUCT-PUBLIC-REVEAL-V1",
-  "relational_dynamic": "orders must be understood before the situation degrades",
+  "relational_dynamic": "a paramedic must issue triage classifications that override a bystanders emotional pleas to prioritize a specific victim",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring instruction under urgency behavior.",
+    "failure_if_ignored": "The scene fails because the instructor either capitulates to emotional pressure, breaking the urgency logic, or remains so detached that no dramatic tension registers between protocol and human cost.",
+    "repair_guidance": "Restore by ensuring each triage decision visibly costs the instructor something, then verify the bystander interaction forces a genuine choice between protocol and compassion rather than resolving through either pure compliance or pure refusal."
   },
-  "resolution_or_nonresolution_shape": "ends in execution, confusion, or a forced repeat",
-  "scene_use_case": "public witness present",
+  "resolution_or_nonresolution_shape": "The scene resolves with the triage protocol intact but the instructors emotional cost visible in a single unguarded moment after the bystander is no longer watching.",
+  "scene_use_case": "field triage under mass casualty event",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "fast",
+  "tempo_bias": "rapid and compressed with no negotiation windows",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "a third party changes what can be admitted",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish public witness present and the active pressure line."
+    "follow_through_move": "Close the exchange so that the bystanders relationship to the scene has materially changed, whether through reluctant compliance, active assistance, or forced removal that carries its own emotional residue",
+    "pressure_move": "The bystander escalates from request to demand to physical interference, each time forcing the instructor to choose between engagement and continued triage execution",
+    "response_move": "The instructor communicates through action and clipped directives that carry authority not from rank but from demonstrated competence under visible pressure",
+    "setup_move": "Open with sensory overload that establishes the triage environment and the instructors trained response kicking in before conscious deliberation begins"
   }
 }

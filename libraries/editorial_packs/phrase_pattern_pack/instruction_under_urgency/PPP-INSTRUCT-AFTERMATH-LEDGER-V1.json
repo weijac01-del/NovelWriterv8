@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> clock pressure punishes ambiguity -> response turn -> repair talk either rebuilds terms or hardens blame",
+  "abstract_shape": "two separate authority channels issue directives that cannot both be followed -> the operative recognizes the contradiction before either authority does -> the time window for action closes faster than the communication channel can resolve the conflict -> the operative must select one directive and fabricate compliance with the other or find a third path that partially satisfies both -> the choice itself becomes the operatives political position going forward",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The parallel authorities can be military branches, government agencies, familial obligations, or institutional hierarchies as long as both carry genuine legitimacy.",
+    "The operatives choice can be driven by tactical assessment, personal loyalty, ethical conviction, or survival instinct depending on character and context.",
+    "The deferred confrontation can range from a formal inquiry to a private reckoning to a permanent alliance shift."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for instruction under urgency scenes where orders must be understood before the situation degrades.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "high",
+  "definition": "An instruction-under-urgency pattern where contradictory directives from parallel authorities force a choice that reveals character and creates deferred accountability.",
+  "disclosure_bias": "forced by the choice itself",
+  "dominance_bias": "split between competing legitimate authorities",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character receives irreconcilable instructions and must commit before clarification arrives.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that both directives carry real consequences and that the choice reveals character rather than merely tactical preference.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the contradiction resolves too easily or the operative avoids committing to either directive.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "vague healing language",
-    "verbatim borrowed phrasing from any source text"
+    "Allowing the operative to contact a higher authority who resolves the contradiction cleanly.",
+    "Making one directive obviously superior so the choice carries no real weight."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Status-negotiation staging governs the dual-authority environment where conflicting instructions originate.",
+      "record_id": "SLX-DOMP-STATUS-NEGOTIATION-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The siege-captain voice provides the decisive register needed for irreversible tactical choices.",
+      "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The operative manages to fully comply with both directives through clever maneuvering, removing the contradiction mechanic.",
+    "One authority clearly outranks the other, reducing the conflict to a simple chain-of-command question.",
+    "The operative delays long enough for external events to resolve the contradiction without a choice being made."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "eyes moving between two communication channels",
+    "hands pausing over equipment before committing",
+    "a single deep breath before irreversible action"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of forced-choice mechanics under temporal compression, not specific military or institutional command structures.",
+    "The operatives choice must reveal character rather than merely demonstrating tactical competence."
   ],
   "pattern_family": "instruction_under_urgency",
-  "pressure_vector": "clock pressure punishes ambiguity",
+  "pressure_vector": "two legitimate authorities issue irreconcilable instructions simultaneously and the operative must choose before the contradiction can be resolved through the chain of command",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family instruction_under_urgency variant AFTERMATH-LEDGER.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-IURG-AUTHORITY-CONFLICT-V1 rewritten onto governed id PPP-INSTRUCT-AFTERMATH-LEDGER-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-INSTRUCT-AFTERMATH-LEDGER-V1",
-  "relational_dynamic": "orders must be understood before the situation degrades",
+  "relational_dynamic": "a field operative receives mutually exclusive urgent directives from two legitimate authorities and must act before clarification is possible",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring instruction under urgency behavior.",
+    "failure_if_ignored": "The scene fails because the contradiction either resolves itself before the operative must choose or the choice is so obvious that no genuine conflict registers between the competing directives.",
+    "repair_guidance": "Restore by ensuring both directives carry genuine consequences for non-compliance, then verify the operatives selection reveals something about their priorities that was previously hidden from both authorities and the reader."
   },
-  "resolution_or_nonresolution_shape": "ends in execution, confusion, or a forced repeat",
-  "scene_use_case": "aftermath ledgering",
+  "resolution_or_nonresolution_shape": "The scene resolves with one directive executed and the other deferred into a future accountability moment that will force the operative to defend a choice they made under conditions that did not allow deliberation.",
+  "scene_use_case": "contradictory orders from parallel chains of command",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "fast",
+  "tempo_bias": "compressed to the point where deliberation is a luxury",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "people speak after damage while tracking what must now be repaired",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish aftermath ledgering and the active pressure line."
+    "follow_through_move": "Close so that the operative must now account for the unchosen directive to the authority who issued it, creating a deferred confrontation that the urgency postponed but did not eliminate",
+    "pressure_move": "The pressure escalates as the operatives attempt to clarify produces only repetition of the original contradictory instructions, confirming that the conflict originates above their level",
+    "response_move": "The operative acts on one directive through a specific physical or logistical commitment that forecloses the other, and the choice reveals something about their values or alliances that was previously ambiguous",
+    "setup_move": "Open with both directives arriving in close succession so the operative experiences them as a collision rather than a sequence, preventing the natural hierarchy of first-received from governing the choice"
   }
 }

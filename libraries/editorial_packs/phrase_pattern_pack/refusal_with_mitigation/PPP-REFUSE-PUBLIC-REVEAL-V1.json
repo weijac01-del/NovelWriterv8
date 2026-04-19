@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> mitigation language tries to control fallout -> response turn -> agreement must survive public face",
+  "abstract_shape": "the investigator frames the request as civic or moral obligation -> the witness recognizes the danger of formal testimony but also the cost of total silence -> the witness refuses the official frame while opening a channel of indirect communication -> each oblique hint carries enough specificity to be actionable without crossing into testimony -> the scene closes with the investigator holding new leads whose source cannot be traced to a formal witness statement",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The investigative context can range from criminal to corporate to political as long as the formal-versus-oblique communication mechanic governs the exchange.",
+    "The witnesses danger can come from institutional retaliation, criminal threat, social ostracism, or familial consequences.",
+    "The oblique channel can operate through suggestion, redirection, strategic omission, or questions posed back to the investigator."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for refusal with mitigation scenes where a no must land without triggering immediate rupture.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "A refusal-with-mitigation pattern where a witness declines formal testimony while providing oblique guidance that creates actionable intelligence through deniable channels.",
+  "disclosure_bias": "oblique and plausibly deniable",
+  "dominance_bias": "witness-controlled through information rationing",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character refuses to go on record while indirectly steering an investigation.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that the oblique hints are specific enough to be actionable but indirect enough to be deniable.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the witness either provides direct testimony or remains so opaque that no information transfers.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "openly borrowed famous lines",
-    "verbatim borrowed phrasing from any source text"
+    "Allowing the witness to provide direct testimony under protection, removing the oblique-guidance mechanic.",
+    "Making the oblique hints so transparent that they functionally constitute testimony."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Evidence-search staging provides the investigative environment where formal and oblique channels coexist.",
+      "record_id": "SLX-CERM-EVIDENCE-SEARCH-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The detective voice provides the investigative register that can decode oblique guidance in real time.",
+      "record_id": "VP-CLP-DETECTIVE-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The witness delivers direct information that would be admissible as testimony, collapsing the oblique channel into straightforward cooperation.",
+    "The oblique guidance is too vague to produce actionable leads, making the exchange dramatically inert.",
+    "The investigator fails to decode the witnesses indirection, so no information transfer actually occurs."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "glancing at the recording device before speaking",
+    "leaning forward during the oblique hints then pulling back",
+    "maintaining eye contact during the deniable portions"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of formal-versus-informal information transfer mechanics, never specify particular evidence or investigative content.",
+    "The oblique channel must operate through recognizable social mechanics rather than coded language."
   ],
   "pattern_family": "refusal_with_mitigation",
-  "pressure_vector": "mitigation language tries to control fallout",
+  "pressure_vector": "the witness possesses critical information but formal testimony would expose them to retaliation that the institutional framework cannot prevent",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family refusal_with_mitigation variant PUBLIC-REVEAL.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-REFM-TESTIMONY-OBLIQUE-V1 rewritten onto governed id PPP-REFUSE-PUBLIC-REVEAL-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REFUSE-PUBLIC-REVEAL-V1",
-  "relational_dynamic": "a no must land without triggering immediate rupture",
+  "relational_dynamic": "a witness declines to give formal testimony while steering the investigator toward evidence through indirection that never constitutes a statement on record",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring refusal with mitigation behavior.",
+    "failure_if_ignored": "The scene fails because the oblique guidance either functionally constitutes testimony, removing the deniability structure, or is too opaque to generate investigative value.",
+    "repair_guidance": "Rebuild by ensuring the witness maintains a clear boundary between what they will and will not say on record, then verify the oblique channel produces leads specific enough to be actionable while remaining formally deniable."
   },
-  "resolution_or_nonresolution_shape": "ends in preserved relationship or sharpened offense",
-  "scene_use_case": "public witness present",
+  "resolution_or_nonresolution_shape": "The scene resolves with the investigator holding leads traceable to the witnesses guidance but not attributable to any formal statement, creating an intelligence relationship that both parties will deny if questioned.",
+  "scene_use_case": "refusing to testify while providing oblique guidance to the questioner",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "cautious with strategic acceleration around key hints",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "a third party changes what can be admitted",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish public witness present and the active pressure line."
+    "follow_through_move": "Close so that the investigator leaves with actionable intelligence while the witness maintains deniability, and both understand the unspoken contract that governs what has just occurred",
+    "pressure_move": "The witness must decline the formal mechanism in language that is legally clear while simultaneously offering observations, questions, or redirections that function as investigative leads without constituting sworn statements",
+    "response_move": "The investigator must decode the oblique guidance in real time, asking follow-up questions that the witness can answer without entering the formal record while both parties maintain the fiction that no information exchange is occurring",
+    "setup_move": "Open with the official request delivered in language that emphasizes the witnesses duty, establishing the formal frame that the witness will refuse while creating the obligation pressure that motivates the oblique channel"
   }
 }

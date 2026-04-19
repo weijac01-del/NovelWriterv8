@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "False Alignment Before Rupture \u2014 aftermath ledgering",
+  "label": "False Alignment Before Rupture \u2014 smiling consensus in board meeting before a surprise no-confidence motion",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family false_alignment_before_rupture variant AFTERMATH-LEDGER.",
+    "notes": "Corrective rewrite for PPP-ALIGN-AFTERMATH-LEDGER-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-ALIGN-AFTERMATH-LEDGER-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "the scene performs agreement before revealing incompatible intent",
-    "surface harmony is weaponized",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "false alignment before rupture exchange where aftermath costs are inventoried and no claim is free",
+    "Primary pressure originates in smiling consensus in board meeting before a surprise no-confidence motion: delay increases institutional or relational cost, so every turn must trade something real.",
+    "align-aftermath-ledger variation A: Shift domain context (legal, domestic, military, civic) while preserving the smiling consensus in board meeting before a surprise no-confidence motion consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-AFTERMATH-LEDGER-V1.json",
-  "summary": "setup -> surface harmony is weaponized -> response turn -> repair talk either rebuilds terms or hardens blame",
+  "summary": "Context sets a provisional truce around smiling consensus in board meeting before a surprise no-confidence motion; a hidden objective tied to aftermath ledger appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Question Trap \u2014 status asymmetry",
+  "label": "Question Trap \u2014 strategic silence as leverage",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family question_trap variant STATUS-ASYMMETRY.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-QTRAP-SILENCE-WEAPONIZE-V1 rewritten onto governed id PPP-QUESTION-STATUS-ASYMMETRY-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-QUESTION-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one party corners another through narrowing questions",
-    "each answer removes a safe route",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "the questioner uses extended pauses and withheld reactions to pressure the target into volunteering information that was not directly requested",
+    "strategic silence after an adequate answer creates ambiguity about whether the questioner is satisfied, and the targets need to resolve that ambiguity drives voluntary disclosure",
+    "The social context can range from therapeutic to adversarial to intimate as long as the silence-as-pressure mechanic drives voluntary disclosure."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-STATUS-ASYMMETRY-V1.json",
-  "summary": "setup -> each answer removes a safe route -> response turn -> resolution depends on whether status holds",
+  "summary": "the questioner asks a question and receives an answer -> instead of following up, the questioner remains silent and attentive -> the silence creates pressure for the target to elaborate, qualify, or fill the gap -> each voluntary addition reveals priorities, anxieties, or information the target intended to withhold -> the questioner eventually responds to the accumulated voluntary disclosures rather than to the original answer",
   "support_strength": "high"
 }

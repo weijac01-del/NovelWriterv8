@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> comfort language delays an unavoidable decision -> response turn -> the pattern breaks when action overtakes speech",
+  "abstract_shape": "distress creates a need for safety or protection -> the protecting speaker offers safety contingent on compliance with specific conditions -> the conditions may be reasonable or may require the distressed party to sacrifice something they need to keep -> accepting the conditions provides safety at a cost; rejecting them leaves the threat operative -> the exchange closes with either conditional compliance, negotiation of the terms, or rejection that leaves both parties exposed",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The conditions can be informational, behavioral, relational, or financial as long as they represent a genuine cost to the distressed party.",
+    "The protecting speaker can set conditions out of genuine concern for the protected partys safety or out of strategic self-interest, and the ambiguity matters.",
+    "The conditions can escalate after initial acceptance, revealing the full cost gradually."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for reassurance under fracture scenes where soothing language tries to contain an unstable truth.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "definition": "A reassurance pattern where safety is offered contingent on compliance, converting the reassurance itself into a new form of pressure.",
+  "disclosure_bias": "extractive through conditional protection",
+  "dominance_bias": "protector sets the terms",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where protection is offered with strings attached that the distressed party must calculate.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that the conditions represent a genuine cost and that the distressed party has a real choice between compliance and refusal.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where conditional safety is offered but the conditions are never tested or enforced.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "generic countdown dialogue",
-    "verbatim borrowed phrasing from any source text"
+    "Making the conditions so extreme that no reasonable person would accept them, removing the genuine dilemma.",
+    "Treating conditional safety as purely manipulative when the conditions may be genuinely necessary."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "False-reassurance staging supports scenes where safety comes with conditions.",
+      "record_id": "SLX-DOMP-FALSE-REASSURANCE-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The warlord voice provides the conditional-authority register where protection comes at a price.",
+      "record_id": "VP-VOL-WARLORD-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The conditions are so trivial that accepting them costs nothing, removing the negotiation mechanic.",
+    "The distressed party has viable alternatives to the offered protection, making the conditions irrelevant.",
+    "The conditions are never enforced or tested, so the compliance-for-safety dynamic remains theoretical."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "hand extended with visible hesitation",
+    "body positioned between threat and protected party",
+    "eye contact held during condition-setting"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep at the level of conditional-safety mechanics, not specific threat or compliance content.",
+    "The cost-benefit calculation must be structural, not dependent on specific stakes."
   ],
   "pattern_family": "reassurance_under_fracture",
-  "pressure_vector": "comfort language delays an unavoidable decision",
+  "pressure_vector": "safety is offered with conditions that convert reassurance into a new form of pressure because the distressed party must comply with terms that may cost them something they need in order to access protection",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family reassurance_under_fracture variant CLOCK-PRESSURE.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-RFRAC-CONDITIONAL-SAFETY-V1 rewritten onto governed id PPP-REASSURE-CLOCK-PRESSURE-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REASSURE-CLOCK-PRESSURE-V1",
-  "relational_dynamic": "soothing language tries to contain an unstable truth",
+  "relational_dynamic": "one speaker offers protection or safety but attaches conditions that the distressed party may not be able to meet, creating reassurance that functions as a new form of pressure",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring reassurance under fracture behavior.",
+    "failure_if_ignored": "The conditional safety is either so generous it does not function as pressure or so onerous it is immediately rejected, losing the genuine negotiation.",
+    "repair_guidance": "Rebuild the conditions so they represent a real but not catastrophic cost, then verify the distressed party faces a genuine calculation about whether the protection is worth what it requires."
   },
-  "resolution_or_nonresolution_shape": "ends in punctured reassurance or uneasy compliance",
-  "scene_use_case": "clock pressure",
+  "resolution_or_nonresolution_shape": "The distressed party either accepts conditional protection and pays the ongoing cost, negotiates reduced conditions, or refuses and faces the threat without the offered safety.",
+  "scene_use_case": "safety promised only under specific compliance",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "fast",
+  "tempo_bias": "negotiating under duress",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "a deadline makes every extra sentence costly",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish clock pressure and the active pressure line."
+    "follow_through_move": "Close with the conditional safety either accepted and its costs becoming visible over time, negotiated into a workable but imperfect arrangement, or rejected in a way that redefines the relationship between protector and protected",
+    "pressure_move": "Make the conditions specific enough that the distressed party must calculate what they lose by accepting versus what they lose by refusing, converting reassurance into a negotiation",
+    "response_move": "The distressed party either accepts the conditions and gains safety at cost, negotiates the terms to reduce the cost, or rejects the conditions and faces the original threat without the offered protection",
+    "setup_move": "Establish a threat that creates genuine need for protection, then offer that protection contingent on specific behavioral or informational compliance"
   }
 }

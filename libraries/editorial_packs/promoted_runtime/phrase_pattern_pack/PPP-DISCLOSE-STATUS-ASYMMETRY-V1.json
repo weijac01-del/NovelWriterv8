@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Disclosure Resistance \u2014 status asymmetry",
+  "label": "Disclosure Resistance \u2014 expertise opacity as disclosure barrier",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family disclosure_resistance variant STATUS-ASYMMETRY.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-DRES-TECHNICAL-JARGON-V1 rewritten onto governed id PPP-DISCLOSE-STATUS-ASYMMETRY-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-DISCLOSE-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one party needs disclosure while the other protects a secret",
-    "trust and leverage grind against concealment",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "the respondent buries the requested information in technical language that is accurate but functionally impenetrable to the questioner, making the disclosure technically complete but practically useless",
+    "technical accuracy is used as a disclosure barrier because the respondent can claim they answered fully while the questioner cannot extract the relevant practical content from domain-specific language",
+    "The domain can be medical, legal, financial, engineering, or academic as long as the jargon barrier is functionally real."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/disclosure_resistance/PPP-DISCLOSE-STATUS-ASYMMETRY-V1.json",
-  "summary": "setup -> trust and leverage grind against concealment -> response turn -> resolution depends on whether status holds",
+  "summary": "a disclosure demand targets information the respondent possesses as a specialist -> the respondent provides a technically complete and accurate answer using domain-specific terminology -> the questioner cannot extract the practically relevant information from the technical shell -> asking for clarification either reveals the questioners ignorance or forces the respondent to simplify, which they can resist by claiming accuracy requires technical precision -> the exchange closes with the information technically disclosed but practically inaccessible",
   "support_strength": "high"
 }

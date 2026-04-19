@@ -1,24 +1,14 @@
-result: doc_impact
-current_state_updated: true
-active_issues_updated: false
-active_issues_changes: []
-current_state_sections:
-  - "Runtime and validation footprint"
-justification: "Repaired the repo-side substantive library pass by fixing cross-record graph integrity, strengthening promotion/catalog/manifest validation, making scene lexicon runtime consumption substantive, hiding still-unwired promoted selectors, and keeping repair precedent loading record-based."
+result: no_doc_impact
+justification: "Corrective pass rewrote phrase_pattern_pack source records, added phrase-specific anti-template validation, added targeted tests, regenerated promoted library outputs/manifest, and added seed/recovery audit artifacts without changing runtime user-facing behavior or CURRENT_STATE truth claims."
 related_code_paths:
-  - "src/novelwriter/library_content/"
-  - "src/novelwriter/content_pipeline/build.py"
-  - "src/novelwriter/web/app.py"
-  - "src/novelwriter/repair/precedents.py"
-  - "src/novelwriter/scene_engine.py"
-  - "libraries/editorial_packs/"
-  - "libraries/repair_precedents/"
-  - "docs/CURRENT_STATE.md"
-  - "docs/content_pipeline.md"
+  - "libraries/editorial_packs/phrase_pattern_pack/"
+  - "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/"
+  - "src/novelwriter/library_content/phrase_pattern_validator.py"
+  - "src/novelwriter/library_content/pipeline.py"
+  - "tests/test_phrase_pattern_pack.py"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/seed_triage.json"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/salvage_audit.json"
 verification_summary:
-  - "repo-side target families validate against machine-enforced contracts"
-  - "richness and coverage thresholds pass for all five target families"
-  - "promotion manifest and promoted runtime catalogs regenerate from validated source libraries"
-  - "graph integrity now validates real linked-construct targets across all five target families"
-  - "scene lexicon selector/runtime path uses promoted reductions plus validated source fields"
-  - "voice/diction/phrase promoted families are not surfaced as live selectors until a truthful consumer exists"
+  - "phrase_pattern_pack passes contract + phrase-specific anti-template validation"
+  - "repo library build regenerates coherent promoted runtime outputs and promotion manifest"
+  - "no runtime selector or user-facing flow was newly introduced"

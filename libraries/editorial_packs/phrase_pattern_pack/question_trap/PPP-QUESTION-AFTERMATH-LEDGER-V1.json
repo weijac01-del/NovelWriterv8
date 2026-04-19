@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> each answer removes a safe route -> response turn -> repair talk either rebuilds terms or hardens blame",
+  "abstract_shape": "a seemingly sympathetic opening invites the target to elaborate their version -> the questioner requests specifics about timing, sequence, or witnesses -> each supplied detail creates a new verifiable claim that can be checked against known facts -> contradictions accumulate until the original story cannot hold its shape -> the exchange ends with the account either abandoned, modified, or stubbornly maintained at the cost of visible credibility",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The interrogation setting can shift from legal to familial to workplace as long as the detail-accumulation mechanic drives the pressure.",
+    "The questioner can be genuinely seeking truth or strategically building a case, but the mechanical progression of contradiction-accumulation must remain.",
+    "The initial sympathetic framing can be replaced by collegial casualness or bureaucratic routine if it still encourages the target to volunteer specifics."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for question trap scenes where one party corners another through narrowing questions.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "A question-trap pattern where a constructed account is systematically eroded through requested specifics that generate internal contradictions.",
+  "disclosure_bias": "extractive through detail accumulation",
+  "dominance_bias": "questioner leads through apparent patience",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where an account must be challenged through detail accumulation rather than direct accusation.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that each round of questioning adds a new verifiable claim that the target cannot harmonize with earlier statements.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the interrogation fails to generate cumulative pressure because questions stay too general.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "vague healing language",
-    "verbatim borrowed phrasing from any source text"
+    "Letting the target provide vague answers that never create verifiable commitments.",
+    "Treating the questioners knowledge as static rather than growing through each answer."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Evidence-search environments provide contextual cues for the forensic quality of questioning.",
+      "record_id": "SLX-CERM-EVIDENCE-SEARCH-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The dispatch voice provides the calm procedural tone suited to systematic alibi deconstruction.",
+      "record_id": "VP-CLP-DISPATCH-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The target never commits to specific enough claims to generate contradictions, so the scene reads as unfocused conversation.",
+    "Contradictions are pointed out immediately rather than allowed to accumulate, turning the scene into serial gotcha moments without structural pressure.",
+    "The questioner telegraphs what they already know, removing the traps effectiveness."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "note-taking after each answer",
+    "slight pause before follow-up",
+    "casual posture that belies precision"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep at the level of account-erosion mechanics, not reusable courtroom or police-procedural language.",
+    "The contradiction-accumulation arc must be structural, not dependent on genre-specific dialogue conventions."
   ],
   "pattern_family": "question_trap",
-  "pressure_vector": "each answer removes a safe route",
+  "pressure_vector": "each requested detail creates a new point of failure in the constructed account because unrehearsed specifics cannot maintain internal consistency under sustained questioning",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family question_trap variant AFTERMATH-LEDGER.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-QTRAP-ALIBI-EROSION-V1 rewritten onto governed id PPP-QUESTION-AFTERMATH-LEDGER-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-QUESTION-AFTERMATH-LEDGER-V1",
-  "relational_dynamic": "one party corners another through narrowing questions",
+  "relational_dynamic": "an investigator or peer systematically dismantles a constructed story by forcing the teller to supply details that contradict each other",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring question trap behavior.",
+    "failure_if_ignored": "The scene becomes a flat back-and-forth where the account is neither reinforced nor damaged, producing no dramatic movement.",
+    "repair_guidance": "Rebuild the detail-request sequence so each answer commits the target to a new verifiable claim, then trace how accumulated specifics create structural contradictions the target cannot reconcile."
   },
-  "resolution_or_nonresolution_shape": "ends in admission, tactical break, or exposed evasion",
-  "scene_use_case": "aftermath ledgering",
+  "resolution_or_nonresolution_shape": "The targets account is either visibly damaged, voluntarily revised, or maintained at the cost of credibility that will affect subsequent interactions and negotiations.",
+  "scene_use_case": "alibi deconstruction in contested accountability",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "patient and cumulative",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "people speak after damage while tracking what must now be repaired",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish aftermath ledgering and the active pressure line."
+    "follow_through_move": "Close with the accumulated contradictions either forcing a revised account, an open admission of fabrication, or a stubborn maintenance of the story that costs the teller visible credibility for future exchanges",
+    "pressure_move": "Ask for granular specifics about timing, location, or third parties that the target has not rehearsed, creating points of failure in the constructed account",
+    "response_move": "The target either provides details that immediately conflict with earlier claims, attempts to hedge by giving vague answers that signal awareness of the trap, or doubles down on a version that both parties now know is unstable",
+    "setup_move": "Begin with apparent acceptance of the targets version, encouraging them to add detail and feel safe enough to commit to specifics they will not be able to retract"
   }
 }

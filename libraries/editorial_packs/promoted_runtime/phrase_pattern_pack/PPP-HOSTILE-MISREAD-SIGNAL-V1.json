@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Hostile Compliance \u2014 misread signal",
+  "label": "Hostile Compliance \u2014 managed surrender of evidence under hostile supervision",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family hostile_compliance variant MISREAD-SIGNAL.",
+    "notes": "Corrective rewrite for PPP-HOSTILE-MISREAD-SIGNAL-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-HOSTILE-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "surface compliance hides a brewing counter-move",
-    "obedience and resentment occupy the same turn",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "hostile compliance exchange where one party misreads a signal and escalates wrong",
+    "Primary pressure originates in managed surrender of evidence under hostile supervision: delay increases institutional or relational cost, so every turn must trade something real.",
+    "hostile-misread-signal variation A: Shift domain context (legal, domestic, military, civic) while preserving the managed surrender of evidence under hostile supervision consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/hostile_compliance/PPP-HOSTILE-MISREAD-SIGNAL-V1.json",
-  "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> rupture arrives from interpretation rather than volume",
+  "summary": "Context sets a provisional truce around managed surrender of evidence under hostile supervision; a hidden objective tied to misread signal appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

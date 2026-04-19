@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Instruction Under Urgency \u2014 misread signal",
+  "label": "Instruction Under Urgency \u2014 resource allocation announcement during supply collapse",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family instruction_under_urgency variant MISREAD-SIGNAL.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-IURG-RATIONING-CRISIS-V1 rewritten onto governed id PPP-INSTRUCT-MISREAD-SIGNAL-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-INSTRUCT-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "orders must be understood before the situation degrades",
-    "clock pressure punishes ambiguity",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "a supply officer must publicly announce rationing rules that will visibly favor some groups over others in a community already fracturing along those lines",
+    "the officer must deliver allocation rules that are technically defensible but socially corrosive to a community that will hold the messenger responsible for the systems choices",
+    "The resource can range from food and water to medical supplies to housing to fuel depending on the crisis context and the communitys specific vulnerabilities."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-MISREAD-SIGNAL-V1.json",
-  "summary": "setup -> clock pressure punishes ambiguity -> response turn -> rupture arrives from interpretation rather than volume",
+  "summary": "resource shortage reaches the threshold where rationing must be formalized -> the officer must deliver allocation criteria to a mixed audience with competing claims -> each criterion announced visibly benefits one faction and harms another -> objections arise faster than the officer can address them -> the scene closes with the rationing in effect but community cohesion damaged in ways that will outlast the shortage",
   "support_strength": "high"
 }

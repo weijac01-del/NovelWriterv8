@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> mitigation language tries to control fallout -> response turn -> repair talk either rebuilds terms or hardens blame",
+  "abstract_shape": "the faction leader makes the allegiance request using the personal relationship as leverage -> the refuser acknowledges the relationship while identifying the boundary it cannot cross -> the mitigation offers personal fidelity that is genuine but structurally useless to the factions political needs -> the leader must decide whether the personal offer is enough or whether the refusal constitutes a severance -> the scene closes with the relationship redefined around a boundary that may or may not survive the political context",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The political context can range from revolutionary movement to electoral campaign to institutional faction to dynastic succession as long as the personal-political boundary drives the refusal.",
+    "The refusers reason can be principled disagreement, strategic calculation, prior commitment to another cause, or self-preservation depending on character and context.",
+    "The leaders response to the private-loyalty offer can range from grudging acceptance to cold rejection to strategic postponement."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for refusal with mitigation scenes where a no must land without triggering immediate rupture.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "A refusal-with-mitigation pattern where political allegiance is declined while personal loyalty is offered as a genuine but structurally insufficient alternative.",
+  "disclosure_bias": "selectively transparent about personal feeling while guarded about political reasoning",
+  "dominance_bias": "the leaders political position versus the refusers personal autonomy",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a character must separate personal fidelity from political commitment while preserving both to the extent possible.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that the personal loyalty offer is genuine rather than performative and that the political refusal creates a real relational cost.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the personal-political boundary is too clean or where the mitigation offer eliminates the refusals sting.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "vague healing language",
-    "verbatim borrowed phrasing from any source text"
+    "Resolving the refusal by having the refuser join the faction after all, collapsing the boundary mechanic.",
+    "Making the political cause so obviously wrong that the refusal requires no relational sacrifice."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Status-negotiation staging governs the environment where personal and political allegiance must be separated.",
+      "record_id": "SLX-DECA-STATUS-NEGOTIATION-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The politician voice captures the leaders ability to blur personal and political demands.",
+      "record_id": "VP-CHR-POLITICIAN-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The refuser joins the political faction, eliminating the personal-political boundary that drives the scene.",
+    "The leader accepts the personal loyalty without any tension or loss, making the refusal painless.",
+    "The relationship ends cleanly at the refusal, so the ongoing tension of the diminished bond never develops."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "reaching for the leaders hand then stopping",
+    "maintaining eye contact through the refusal",
+    "a physical step backward that marks the new boundary"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of personal-political boundary mechanics, not specific political ideologies or faction structures.",
+    "The mitigation must be genuinely offered rather than performative, creating real ambiguity about whether it constitutes enough."
   ],
   "pattern_family": "refusal_with_mitigation",
-  "pressure_vector": "mitigation language tries to control fallout",
+  "pressure_vector": "the personal relationship carries genuine weight but the political dimension requires a form of commitment that the refuser cannot provide without compromising their own position or principles",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family refusal_with_mitigation variant AFTERMATH-LEDGER.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-REFM-ALLEGIANCE-PRESERVE-V1 rewritten onto governed id PPP-REFUSE-AFTERMATH-LEDGER-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-REFUSE-AFTERMATH-LEDGER-V1",
-  "relational_dynamic": "a no must land without triggering immediate rupture",
+  "relational_dynamic": "a figure declines to join a political faction led by someone they care about personally, while offering continued private loyalty that cannot extend to the public cause",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring refusal with mitigation behavior.",
+    "failure_if_ignored": "The scene fails because the refusal either costs the refuser nothing personally or the personal loyalty offer is so obviously insufficient that the mitigation mechanic never engages.",
+    "repair_guidance": "Rebuild by ensuring the personal bond is established through specific shared history rather than abstract affection, then verify the political refusal creates a genuine wound that the private loyalty offer cannot fully heal."
   },
-  "resolution_or_nonresolution_shape": "ends in preserved relationship or sharpened offense",
-  "scene_use_case": "aftermath ledgering",
+  "resolution_or_nonresolution_shape": "The scene resolves with the personal bond formally preserved but practically diminished, and the question of whether private loyalty survives public separation left genuinely unresolved.",
+  "scene_use_case": "refusing political allegiance while preserving a personal bond",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "slow and weighted with personal history",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "people speak after damage while tracking what must now be repaired",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish aftermath ledgering and the active pressure line."
+    "follow_through_move": "Close so that both parties understand the new boundary but disagree about whether it constitutes loyalty or betrayal, and the relationship continues in a diminished form whose viability is uncertain",
+    "pressure_move": "The faction leader must make the request in terms that blur the line between political allegiance and personal loyalty, so the refusers task is to separate them without seeming to devalue either",
+    "response_move": "The refuser delivers the decline by naming the specific boundary between personal and political commitment, offering everything on one side while withdrawing from the other, and accepting that this distinction may not be legible to the leader",
+    "setup_move": "Open with the personal history between the two made present through a specific shared reference that establishes the relationship before the political demand arrives"
   }
 }

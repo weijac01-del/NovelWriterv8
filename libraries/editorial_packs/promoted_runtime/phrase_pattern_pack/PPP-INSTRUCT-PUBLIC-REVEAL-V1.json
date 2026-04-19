@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Instruction Under Urgency \u2014 public witness present",
+  "label": "Instruction Under Urgency \u2014 field triage under mass casualty event",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family instruction_under_urgency variant PUBLIC-REVEAL.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-IURG-TRIAGE-OVERRIDE-V1 rewritten onto governed id PPP-INSTRUCT-PUBLIC-REVEAL-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-INSTRUCT-PUBLIC-REVEAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "orders must be understood before the situation degrades",
-    "clock pressure punishes ambiguity",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "a paramedic must issue triage classifications that override a bystanders emotional pleas to prioritize a specific victim",
+    "the bystander represents a legitimate emotional claim that the instructor cannot honor without compromising the survival calculus for everyone present",
+    "The mass casualty context can range from natural disaster to industrial accident to combat zone as long as the triage logic remains the governing constraint."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/instruction_under_urgency/PPP-INSTRUCT-PUBLIC-REVEAL-V1.json",
-  "summary": "setup -> clock pressure punishes ambiguity -> response turn -> agreement must survive public face",
+  "summary": "arriving chaos forces immediate assessment -> bystander intercepts with personal urgency that conflicts with triage protocol -> the instructor must deliver classification without emotional negotiation -> each subsequent patient forces the instructor to re-assert the protocol against mounting resistance -> the scene closes when the bystander either assists or is physically removed from the decision perimeter",
   "support_strength": "high"
 }

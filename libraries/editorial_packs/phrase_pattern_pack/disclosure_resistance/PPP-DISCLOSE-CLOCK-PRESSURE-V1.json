@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> trust and leverage grind against concealment -> response turn -> the pattern breaks when action overtakes speech",
+  "abstract_shape": "a disclosure attempt begins with clear enough framing that the listener expects specific content -> emotion visibly interrupts the disclosure -> the listener must decide whether to press through the emotion or back off -> if they press, they risk appearing cruel; if they back off, the disclosure remains incomplete -> the exchange closes with the information partially revealed, deferred, or permanently buried under the emotional episode",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The emotion can be grief, anger, shame, or fear as long as it interrupts at a narratively critical moment.",
+    "The discloser can be genuinely overwhelmed and strategically aware that the overwhelm serves a protective function simultaneously.",
+    "The listener can be a trusted intimate, a professional, or an adversary, which changes the ethics of pressing through."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for disclosure resistance scenes where one party needs disclosure while the other protects a secret.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "definition": "A disclosure-resistance pattern where emotional overwhelm interrupts disclosure at the critical moment, leaving the listener unable to determine whether the barrier is genuine or protective.",
+  "disclosure_bias": "resistant through emotional interruption",
+  "dominance_bias": "discloser controls through vulnerability display",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where a disclosure attempt fails through emotional overwhelm rather than deliberate refusal.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Verify that the emotion interrupts at a structurally critical moment and that the listener faces a genuine press-or-withdraw dilemma.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where emotional overwhelm is atmospherically present but does not function as a disclosure-resistance mechanism.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "generic countdown dialogue",
-    "verbatim borrowed phrasing from any source text"
+    "Treating emotional overwhelm as always genuine or always strategic without maintaining the ambiguity.",
+    "Letting the listener press through without any relational cost for doing so."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Bad-news-wait staging supports the emotional tension of disclosure attempts that fail to complete.",
+      "record_id": "SLX-CERM-BAD-NEWS-WAIT-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The survivor voice provides the emotional register where overwhelm and disclosure coexist.",
+      "record_id": "VP-EVS-SURVIVOR-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The emotion arrives before any specific content has been framed, so the listener does not know what they are missing.",
+    "The listener presses through the emotion without visible cost, defeating the protective function of the overwhelm.",
+    "The scene resolves the ambiguity too cleanly, telling the reader whether the emotion was strategic or genuine."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "voice breaking at critical word",
+    "hands covering face at the disclosure point",
+    "body turning away from the listener"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Describe the emotional-interruption mechanic structurally, not through specific emotional displays or physiological descriptions.",
+    "The ambiguity between genuine and strategic overwhelm must remain structurally intact, not resolved by authorial commentary."
   ],
   "pattern_family": "disclosure_resistance",
-  "pressure_vector": "trust and leverage grind against concealment",
+  "pressure_vector": "emotional overwhelm interrupts disclosure at the critical moment, and the listener cannot press without appearing insensitive, creating a protection mechanism that may or may not be deliberate",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family disclosure_resistance variant CLOCK-PRESSURE.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-DRES-EMOTIONAL-FLOOD-V1 rewritten onto governed id PPP-DISCLOSE-CLOCK-PRESSURE-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-DISCLOSE-CLOCK-PRESSURE-V1",
-  "relational_dynamic": "one party needs disclosure while the other protects a secret",
+  "relational_dynamic": "a person begins to disclose but is overtaken by emotion that prevents the disclosure from completing, leaving the listener unable to distinguish genuine overwhelm from strategic avoidance",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring disclosure resistance behavior.",
+    "failure_if_ignored": "The scene either forces a clean disclosure through the emotion or treats the emotion as an absolute block, losing the productive ambiguity that makes the pattern operationally interesting.",
+    "repair_guidance": "Rebuild the sequence by ensuring the disclosure is framed specifically enough that the listener knows what kind of information is being withheld, then verify the emotional interruption arrives at a structurally critical moment."
   },
-  "resolution_or_nonresolution_shape": "ends in partial disclosure or costly refusal",
-  "scene_use_case": "clock pressure",
+  "resolution_or_nonresolution_shape": "The disclosure is either deferred, fragmented, or buried, and the listener is left with partial information and uncertainty about whether the emotional barrier was genuine or strategic.",
+  "scene_use_case": "emotional overwhelm used to prevent coherent disclosure",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "fast",
+  "tempo_bias": "building then fragmenting",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "a deadline makes every extra sentence costly",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish clock pressure and the active pressure line."
+    "follow_through_move": "Close with the listener either having received a partial, contextless fragment of the disclosure or having withdrawn from the attempt, and the ambiguity about whether the emotion was protective or genuine persists",
+    "pressure_move": "Present the listener with a choice between pressing for the disclosure through visible distress, which risks relational damage, and backing off, which lets the information remain protected",
+    "response_move": "The discloser either genuinely cannot continue and the emotion is authentic, or uses the emotional display to protect the information while appearing to have tried to share it",
+    "setup_move": "Begin the disclosure with enough specificity that the listener is primed to expect concrete information, then allow emotion to interrupt before the critical content arrives"
   }
 }

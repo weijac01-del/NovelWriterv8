@@ -6,28 +6,27 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Question Trap \u2014 public witness present",
+  "label": "Question Trap \u2014 moral dilemma forced by framing",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family question_trap variant PUBLIC-REVEAL.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-QTRAP-MORAL-BIND-V1 rewritten onto governed id PPP-QUESTION-PUBLIC-REVEAL-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one party corners another through narrowing questions",
-    "each answer removes a safe route",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "one speaker frames a situation so that any answer the other gives either condemns someone they care about or exposes their own complicity",
+    "the questioner forces a collision between the respondents stated values and their actual relational commitments by introducing evidence that makes consistency and loyalty mutually exclusive",
+    "The moral domain can be professional ethics, personal loyalty, political consistency, or religious obligation as long as the bind between principle and relationship is structurally present."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-PUBLIC-REVEAL-V1.json",
-  "summary": "setup -> each answer removes a safe route -> response turn -> agreement must survive public face",
+  "summary": "an apparently neutral question about values or priorities is posed -> the respondent commits to a principle -> the questioner introduces a case that makes the stated principle condemn an ally or reveal a past action -> attempts to qualify or retract the principle sound like moral cowardice -> the exchange closes with the respondent either sacrificing consistency or sacrificing loyalty",
   "support_strength": "high"
 }

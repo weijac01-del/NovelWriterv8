@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "phrase_pattern_pack",
-  "label": "Hostile Compliance \u2014 status asymmetry",
+  "label": "Hostile Compliance \u2014 executing evacuation orders while quietly protecting a blacklisted ally",
   "provenance": {
     "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family hostile_compliance variant STATUS-ASYMMETRY.",
+    "notes": "Corrective rewrite for PPP-HOSTILE-STATUS-ASYMMETRY-V1 to remove matrix slot-fill behavior and install distinct move mechanics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,11 +23,11 @@
   "record_id": "PPP-HOSTILE-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "surface compliance hides a brewing counter-move",
-    "obedience and resentment occupy the same turn",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "hostile compliance exchange where rank imbalance shapes who can risk direct speech",
+    "Primary pressure originates in executing evacuation orders while quietly protecting a blacklisted ally: delay increases institutional or relational cost, so every turn must trade something real.",
+    "hostile-status-asymmetry variation A: Shift domain context (legal, domestic, military, civic) while preserving the executing evacuation orders while quietly protecting a blacklisted ally consequence ledger."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/hostile_compliance/PPP-HOSTILE-STATUS-ASYMMETRY-V1.json",
-  "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> resolution depends on whether status holds",
+  "summary": "Context sets a provisional truce around executing evacuation orders while quietly protecting a blacklisted ally; a hidden objective tied to status asymmetry appears in the second beat; turn control shifts through contested evidence, then locks on a consequence that cannot be unwound in-scene.",
   "support_strength": "high"
 }

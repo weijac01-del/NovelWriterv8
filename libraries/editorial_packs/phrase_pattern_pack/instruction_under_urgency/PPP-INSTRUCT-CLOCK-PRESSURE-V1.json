@@ -1,91 +1,91 @@
 {
-  "abstract_shape": "setup -> clock pressure punishes ambiguity -> response turn -> the pattern breaks when action overtakes speech",
+  "abstract_shape": "routine check-in establishes the channels normal rhythm -> the handler detects a compromise indicator that requires immediate extraction -> the coded instruction must be embedded in conversational language that the monitor cannot distinguish from normal traffic -> the agent must decode and comply without confirming receipt in any way that reveals the codes existence -> the exchange closes with the agents next visible action serving as the only confirmation",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "The surveillance context can shift from electronic intercept to in-person observation to digital messaging as long as the dual-register communication mechanic persists.",
+    "The coded system can be verbal, gestural, or written depending on the channels constraints and the prior relationship between handler and agent.",
+    "The compromise indicator can range from a missed signal to an overheard phrase to a visual confirmation of a tail."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for instruction under urgency scenes where orders must be understood before the situation degrades.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "high",
+  "definition": "An instruction-under-urgency pattern where operational directives must travel through hostile channels using dual-register communication that functions as both ordinary conversation and tactical command.",
+  "disclosure_bias": "encrypted within ordinary register",
+  "dominance_bias": "handler-controlled through information architecture",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting scenes where characters must communicate critical instructions through monitored or compromised channels.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the coded language would pass scrutiny from an uninitiated observer while remaining unambiguous to the intended recipient.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Repair scenes where the coded communication is either too transparent or too opaque to function as a believable dual-register exchange.",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "generic countdown dialogue",
-    "verbatim borrowed phrasing from any source text"
+    "Making the code transparent enough that a reader can decode it without the established context.",
+    "Removing the monitoring threat so the dual-register becomes unnecessary."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Surveillance-handoff staging provides the monitored-channel environment that drives the dual-register constraint.",
+      "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
       "relation": "setting_synergy"
     },
     {
-      "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "family": "voice_pack",
+      "rationale": "The dispatch voice provides the controlled, information-dense register needed for coded communication.",
+      "record_id": "VP-CLP-DISPATCH-V1",
+      "relation": "voice_alignment"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The coded instruction is so obvious that any attentive monitor would recognize it as anomalous communication.",
+    "The agent explicitly confirms receipt in a way that breaks the conversational cover.",
+    "The handler abandons the coded system and delivers the instruction in plain language under pressure."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "steady vocal cadence maintained through crisis",
+    "controlled breathing between transmissions",
+    "hands gripping equipment while voice remains casual"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the pattern at the level of dual-register communication mechanics, never specify actual codes or cipher systems.",
+    "The tension must derive from the channel constraints rather than from the content of the instruction itself."
   ],
   "pattern_family": "instruction_under_urgency",
-  "pressure_vector": "clock pressure punishes ambiguity",
+  "pressure_vector": "the instruction must travel through a channel that is actively hostile to its content and any deviation from conversational norms will expose the operation",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family instruction_under_urgency variant CLOCK-PRESSURE.",
+    "method": "substantive_corpus_rewrite",
+    "notes": "Recovered-pass salvage source PPP-IURG-CODED-SURVEILLANCE-V1 rewritten onto governed id PPP-INSTRUCT-CLOCK-PRESSURE-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_substantive_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_substantive_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/recovered_failed_agent_pass/recovered_40_phrase_pattern_records.json"
     ]
   },
   "record_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
-  "relational_dynamic": "orders must be understood before the situation degrades",
+  "relational_dynamic": "a handler must transmit an abort instruction to a field agent using only pre-established codes while a third party monitors the channel",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use for prompt shaping, diagnostics, and structural revision in scenes requiring instruction under urgency behavior.",
+    "failure_if_ignored": "The scene fails because the coded exchange either reads as transparently covert to any observer or collapses into plain instruction that would expose the operation.",
+    "repair_guidance": "Rebuild by ensuring the coded language functions as plausible ordinary conversation when read by an uninitiated party, then verify the agents compliance is visible only through subsequent action rather than verbal confirmation."
   },
-  "resolution_or_nonresolution_shape": "ends in execution, confusion, or a forced repeat",
-  "scene_use_case": "clock pressure",
+  "resolution_or_nonresolution_shape": "The exchange concludes with the agent in motion toward extraction while the monitoring party registers nothing anomalous in the conversation record.",
+  "scene_use_case": "coded directive during active surveillance operation",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "fast",
+  "tempo_bias": "deliberately paced to match established communication rhythms",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "a deadline makes every extra sentence costly",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish clock pressure and the active pressure line."
+    "follow_through_move": "Close so that an outside observer would perceive an unremarkable conversation while the actual participants have executed a complete tactical redirect",
+    "pressure_move": "The handler must compress a complex tactical instruction into language that functions simultaneously as ordinary conversation and as an unambiguous operational directive",
+    "response_move": "The agent responds in a way that appears to continue normal exchange while executing a physical or logistical pivot that constitutes compliance with the coded order",
+    "setup_move": "Open with the routine communication pattern that has been established across prior check-ins so the departure from normal carries weight only for the intended recipient"
   }
 }
