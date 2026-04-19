@@ -14549,13 +14549,11 @@ def create_app() -> FastAPI:
         content = b"".join(chunks)
         envelope, validation_result = ingest_file(filename, content, kind)
 
-        # Surface identity mismatch as a warning, not a hard block on import/preview
-        id_mismatch_warning: str | None = None
+        # Enforce target identity: envelope document_id must match request
         if envelope is not None and envelope.target_document.document_id != document_id:
-            id_mismatch_warning = (
-                f"Envelope document_id '{envelope.target_document.document_id}' "
-                f"does not match request document_id '{document_id}'. "
-                "This will block commit unless corrected."
+            raise HTTPException(
+                status_code=422,
+                detail=f"Envelope document_id '{envelope.target_document.document_id}' does not match request document_id '{document_id}'.",
             )
 
         if envelope is None:
@@ -14580,8 +14578,6 @@ def create_app() -> FastAPI:
         preview = mapped_fields.get("planning_notes", mapped_fields.get("notes", ""))
 
         artifact = build_review_artifact(envelope, validation_result, preview)
-        if id_mismatch_warning:
-            artifact.warnings = list(artifact.warnings) + [id_mismatch_warning]
         return {
             "review_artifact": artifact.model_dump(mode="json"),
             "envelope": envelope.model_dump(mode="json"),
@@ -14604,9 +14600,9 @@ def create_app() -> FastAPI:
         Expects: project_id, document_kind, document_id, envelope (full V2 envelope JSON).
         """
         from novelwriter.imports.v2.classifier import classify_result
+        from novelwriter.imports.v2.commit import validate_commit_allowed
         from novelwriter.imports.v2.mappers.chapter_packet import map_chapter_packet
         from novelwriter.imports.v2.types import (
-            ClassificationState,
             PlanningDocumentKind,
             V2Envelope,
         )
@@ -14660,13 +14656,11 @@ def create_app() -> FastAPI:
                 detail=f"Envelope document_id '{envelope.target_document.document_id}' does not match request document_id '{document_id}'.",
             )
 
-        # Server-side re-classify — only acceptable results can be committed
+        # Server-side re-classify — use shared commit validation layer
         validation = classify_result(envelope, kind)
-        if validation.classification != ClassificationState.acceptable:
-            raise HTTPException(
-                status_code=422,
-                detail=f"Cannot commit: classification is '{validation.classification.value}', only 'acceptable' results can be committed.",
-            )
+        commit_error = validate_commit_allowed(validation)
+        if commit_error is not None:
+            raise HTTPException(status_code=422, detail=commit_error)
 
         # Server-side re-map ERC → IAC fields
         try:
@@ -14754,14 +14748,32 @@ def create_app() -> FastAPI:
             )
 
         document_id = body.get("document_id", "")
-        extra_context = body.get("extra_context", "")
-        target_label = body.get("target_label", document_id)
+        if not document_id:
+            raise HTTPException(status_code=422, detail="document_id is required.")
 
-        # Load real project spec/Blueprint data
+        extra_context = body.get("extra_context", "")
+
+        # Load the real chapter packet — fail if it does not exist
+        try:
+            packet = _load_chapter_packet(document_id, project_id)
+        except HTTPException:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Chapter packet '{document_id}' not found for project '{project_id}'.",
+            )
+
+        # Derive authoritative target identity from the real packet (not client label)
+        packet_title = packet.get("title", "") or document_id
+        target_label = packet_title
+
+        # Load real project spec/Blueprint data — fail if unavailable
         try:
             spec_payload = _project_spec_payload(project_id)
         except HTTPException:
-            spec_payload = {}
+            raise HTTPException(
+                status_code=500,
+                detail=f"Failed to load project spec/Blueprint for project '{project_id}'. Cannot generate prompt without Blueprint context.",
+            )
 
         # Extract Blueprint section data from the real spec
         # Map writer-section field_paths to actual spec content
@@ -14806,18 +14818,13 @@ def create_app() -> FastAPI:
             section_statuses=section_statuses,
         )
 
-        # Load current document context for chapter packets
+        # Build current document context from the already-loaded packet
         current_doc_context = ""
-        if document_id:
-            try:
-                packet = _load_chapter_packet(document_id, project_id)
-                title = packet.get("title", "")
-                snapshot = packet.get("planning_snapshot", {})
-                notes = snapshot.get("planning_notes", "") if isinstance(snapshot, dict) else ""
-                if title or notes:
-                    current_doc_context = f"Title: {title}\n\n{notes}" if notes else f"Title: {title}"
-            except HTTPException:
-                pass
+        title = packet.get("title", "")
+        snapshot = packet.get("planning_snapshot", {})
+        notes = snapshot.get("planning_notes", "") if isinstance(snapshot, dict) else ""
+        if title or notes:
+            current_doc_context = f"Title: {title}\n\n{notes}" if notes else f"Title: {title}"
 
         content, filename = generate_prompt_for_download(
             kind=kind,
