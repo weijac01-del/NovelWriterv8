@@ -220,6 +220,25 @@ export function ExportPage() {
     chapterPacketsQuery.isPending,
   ]);
   const hasMeaningfulChapterProgress = progressState === 'meaningful';
+  const chapterMetrics = useMemo(() => {
+    if (releaseState && (typeof releaseState.total_count === 'number' || typeof releaseState.approved_count === 'number')) {
+      return {
+        approvedCount: releaseState.approved_count ?? 0,
+        totalCount: releaseState.total_count ?? 0,
+      };
+    }
+    const packets = chapterPacketsQuery.data?.packets ?? [];
+    return {
+      approvedCount: packets.filter((packet) => packet.queue_state === 'approved').length,
+      totalCount: packets.length,
+    };
+  }, [chapterPacketsQuery.data?.packets, releaseState]);
+  const hasApprovalMetric = chapterMetrics.totalCount > 0;
+  const approvalReadinessConsistent = !hasApprovalMetric || chapterMetrics.approvedCount > 0;
+  const approvalMetricConsistent =
+    chapterMetrics.approvedCount >= 0
+    && chapterMetrics.totalCount >= 0
+    && chapterMetrics.approvedCount <= chapterMetrics.totalCount;
   const recommendedNextStep = useMemo(() => {
     if (!primarySurface || primarySurface.surface === 'export') return null;
     return {
@@ -272,6 +291,28 @@ export function ExportPage() {
         actionsMode: 'hidden' as const,
       };
     }
+    if (!approvalMetricConsistent) {
+      return {
+        status: 'progress_unavailable' as ExportReadinessStatus,
+        badgeLabel: 'Progress Unavailable',
+        badgeVariant: 'warning' as const,
+        canExport: false,
+        summaryMessage: 'Chapter approval metrics are inconsistent, so export stays paused until chapter readiness is reconciled.',
+        actionsMessage: 'Export actions are paused until chapter approval metrics are consistent.',
+        actionsMode: 'hidden' as const,
+      };
+    }
+    if (!approvalReadinessConsistent) {
+      return {
+        status: 'not_ready' as ExportReadinessStatus,
+        badgeLabel: 'Not Ready Yet',
+        badgeVariant: 'info' as const,
+        canExport: false,
+        summaryMessage: 'Approve at least one drafted chapter before export can run.',
+        actionsMessage: 'Export actions stay paused until chapter approvals are in place.',
+        actionsMode: 'hidden' as const,
+      };
+    }
     if (!exportAllowed) {
       return {
         status: 'awaiting_gate' as ExportReadinessStatus,
@@ -292,7 +333,14 @@ export function ExportPage() {
       actionsMessage: 'Choose the export package you want to create.',
       actionsMode: 'enabled' as const,
     };
-  }, [exportAllowed, hasMeaningfulChapterProgress, hasTrueBlockers, progressState]);
+  }, [
+    approvalMetricConsistent,
+    approvalReadinessConsistent,
+    exportAllowed,
+    hasMeaningfulChapterProgress,
+    hasTrueBlockers,
+    progressState,
+  ]);
   const blockersByCategory = useMemo(() => {
     const grouped = new Map<string, ExportBlockerEntry[]>();
     for (const blocker of structuredBlockers) {
@@ -313,19 +361,6 @@ export function ExportPage() {
       .slice(0, 3)
       .join(' ');
   }, [blockersByCategory]);
-  const chapterMetrics = useMemo(() => {
-    if (releaseState && (typeof releaseState.total_count === 'number' || typeof releaseState.approved_count === 'number')) {
-      return {
-        approvedCount: releaseState.approved_count ?? 0,
-        totalCount: releaseState.total_count ?? 0,
-      };
-    }
-    const packets = chapterPacketsQuery.data?.packets ?? [];
-    return {
-      approvedCount: packets.filter((packet) => packet.queue_state === 'approved').length,
-      totalCount: packets.length,
-    };
-  }, [chapterPacketsQuery.data?.packets, releaseState]);
   const showPrimaryExportAction =
     readinessModel.canExport
     && primaryExportAction !== null

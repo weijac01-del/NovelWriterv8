@@ -1231,7 +1231,7 @@ describe('ExportPage integration', () => {
       expect(screen.queryByText('Chapters Approved: 3/3')).not.toBeInTheDocument();
     });
 
-    it('uses chapter-packet fallback when release state is missing to confirm meaningful progress', async () => {
+    it('keeps verdict and chapter metrics reconciled when release state is missing from handoff/graph', async () => {
       vi.mocked(getProjectHandoffState).mockResolvedValue(defaultHandoff({
         is_export_ready: true,
         export_ready: true,
@@ -1282,9 +1282,12 @@ describe('ExportPage integration', () => {
         { project: { ...DEFAULT_TEST_PROJECT, project_id: PROJECT_ID, title: PROJECT_TITLE } },
       );
 
-      expect(await screen.findByText('Ready')).toBeInTheDocument();
+      expect(await screen.findByTestId('export-not-meaningful')).toBeInTheDocument();
+      expect(screen.getAllByText('Not Ready Yet').length).toBeGreaterThanOrEqual(1);
+      expect(screen.getByText('Chapters Approved: 0/1')).toBeInTheDocument();
       expect(screen.queryByTestId('export-progress-unavailable')).not.toBeInTheDocument();
-      expect(screen.getByText('Export Release')).toBeInTheDocument();
+      expect(screen.queryByTestId('export-primary-action')).not.toBeInTheDocument();
+      expect(screen.queryByText('Export Release')).not.toBeInTheDocument();
     });
   });
 

@@ -6,6 +6,6 @@ active_issues_changes: []
 justification: "This patch resolves frontend UX/readiness consistency defects and strengthens existing tests without changing architecture canon, status-claim semantics in CURRENT_STATE, or ACTIVE_ISSUES ledger entries."
 related_code_paths: ["docs/status/DOC_IMPACT.yaml", "frontend/src/pages/DashboardPage.tsx", "frontend/src/pages/ExportPage.tsx", "frontend/src/pages/PlanningHubPage.tsx", "frontend/src/pages/WorkstationPage.tsx", "frontend/src/hooks/useProjectHandoffState.ts", "frontend/src/test/dashboard-page.test.tsx", "frontend/src/test/export-release-flow.test.tsx", "frontend/src/test/planning-hub-availability.test.tsx", "frontend/src/test/workstation-page.test.tsx", "frontend/src/test/workstation-truth.test.tsx", "frontend/src/test/workstation-editor-contract.test.tsx", "frontend/src/test/chapter-draft-import.test.tsx"]
 verification_summary:
-  - "cd frontend && npx vitest run src/test/export-release-flow.test.tsx src/test/planning-hub-availability.test.tsx src/test/workstation-page.test.tsx src/test/workstation-truth.test.tsx src/test/workstation-editor-contract.test.tsx src/test/chapter-draft-import.test.tsx"
+  - "cd frontend && npx vitest run src/test/export-release-flow.test.tsx src/test/planning-hub-availability.test.tsx src/test/workstation-page.test.tsx"
   - "cd frontend && npx vitest run src/test/dashboard-page.test.tsx src/test/golden-path.test.tsx"
   - "cd frontend && npx tsc -b --noEmit"
