@@ -3,9 +3,25 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { useAppStore } from '../store/appStore';
 import { getProjects } from '../api/client';
 
+const mockToasterProps = vi.hoisted(() => vi.fn());
+
 vi.mock('../api/client', () => ({
   getProjects: vi.fn().mockResolvedValue({ projects: [] }),
   getRuns: vi.fn().mockResolvedValue({ runs: [] }),
+}));
+
+vi.mock('sonner', () => ({
+  Toaster: (props: Record<string, unknown>) => {
+    mockToasterProps(props);
+    return (
+      <div
+        data-testid="app-toaster"
+        data-position={String(props.position ?? '')}
+        data-rich-colors={String(Boolean(props.richColors))}
+        data-close-button={String(Boolean(props.closeButton))}
+      />
+    );
+  },
 }));
 
 import App from '../App';
@@ -105,5 +121,16 @@ describe('app routes', () => {
     expect(decodeURIComponent(window.location.search)).toContain(
       'return_to=/workstation?project_id=TEST-001&tab=binder',
     );
+  });
+
+  it('mounts the shared toaster with the app-level placement and controls', async () => {
+    window.history.pushState({}, '', '/projects');
+    render(<App />);
+
+    const toaster = await screen.findByTestId('app-toaster');
+    expect(toaster).toHaveAttribute('data-position', 'top-right');
+    expect(toaster).toHaveAttribute('data-rich-colors', 'true');
+    expect(toaster).toHaveAttribute('data-close-button', 'true');
+    expect(mockToasterProps).toHaveBeenCalled();
   });
 });

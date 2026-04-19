@@ -63,6 +63,9 @@ describe('project selection page', () => {
     expect(screen.queryByText(/Drafting is active for this project/i)).not.toBeInTheDocument();
     expect(screen.getAllByText('Test Project')).toHaveLength(1);
     expect(screen.queryByRole('button', { name: /create your first project/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /continue project$/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /continue project second project/i })).toBeInTheDocument();
+    expect(document.querySelectorAll('.project-card')).toHaveLength(1);
   });
 
   it('renders a direct in-page New Project CTA when no projects exist', async () => {

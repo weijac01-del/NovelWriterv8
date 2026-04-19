@@ -36,7 +36,7 @@ type ExportReadinessStatus =
 function blockerGroupTitle(category: ExportBlockerEntry['category']) {
   switch (category) {
     case 'blueprint':
-      return 'Story setup';
+      return 'Story plan updates';
     case 'chapter_approval':
       return 'Chapter progress';
     case 'editorial':
@@ -46,7 +46,7 @@ function blockerGroupTitle(category: ExportBlockerEntry['category']) {
     case 'revision':
       return 'Revisions';
     case 'governance':
-      return 'Readiness checks';
+      return 'Story plan conflicts';
     default:
       return 'Other blockers';
   }
@@ -55,7 +55,7 @@ function blockerGroupTitle(category: ExportBlockerEntry['category']) {
 function blockerGroupSummary(category: ExportBlockerEntry['category'], count: number) {
   switch (category) {
     case 'blueprint':
-      return `${count} setup item${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} attention before you can export.`;
+      return `${count} story plan item${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} updates before export.`;
     case 'chapter_approval':
       return `${count} chapter${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} drafting or approval.`;
     case 'editorial':
@@ -65,7 +65,7 @@ function blockerGroupSummary(category: ExportBlockerEntry['category'], count: nu
     case 'revision':
       return `${count} revision task${count === 1 ? '' : 's'} remain${count === 1 ? 's' : ''} open.`;
     case 'governance':
-      return `${count} readiness check${count === 1 ? ' is' : 's are'} still blocking export.`;
+      return `${count} story plan conflict${count === 1 ? ' is' : 's are'} still blocking export.`;
     default:
       return `${count} item${count === 1 ? '' : 's'} need${count === 1 ? 's' : ''} review before export.`;
   }
@@ -76,7 +76,7 @@ function nextStepSummary(entry: ExportBlockerEntry | null) {
   switch (entry.category) {
     case 'blueprint':
     case 'governance':
-      return 'Update Blueprint decisions before exporting.';
+      return 'Open Blueprint, update the blocked story plan items, then return to Export.';
     case 'chapter_approval':
       return 'Finish chapter drafting and approvals before exporting.';
     case 'provenance':
@@ -171,7 +171,7 @@ export function ExportPage() {
   const advisoryWarnings = useMemo(() => {
     const items: string[] = [];
     if (hasEditorialIssues) {
-      items.push('There are unresolved editorial findings that should be reviewed before export.');
+      items.push('Editorial Review still has open findings. Resolve them in Writing Studio before exporting.');
     }
     return items;
   }, [hasEditorialIssues]);
@@ -318,7 +318,7 @@ export function ExportPage() {
         badgeVariant: 'info' as const,
         canExport: false,
         summaryMessage: 'Chapter progress exists, but final export checks are not complete yet.',
-        actionsMessage: 'These export actions stay disabled until the remaining readiness checks clear.',
+        actionsMessage: 'Finish the remaining blockers in the linked page, then return here to export.',
         actionsMode: 'disabled' as const,
       };
     }
@@ -466,7 +466,7 @@ export function ExportPage() {
               label={readinessModel.status === 'ready' ? 'Ready to Export' : readinessModel.badgeLabel}
               variant={readinessModel.badgeVariant}
             />
-            <Badge label={`Blueprint: ${formatSpecLockLabel(isSpecLocked)}`} variant={isSpecLocked ? 'success' : 'warning'} />
+            <Badge label={`Story plan: ${formatSpecLockLabel(isSpecLocked)}`} variant={isSpecLocked ? 'success' : 'warning'} />
             {chapterMetrics.totalCount > 0 ? (
               <Badge
                 label={`Chapters Approved: ${chapterMetrics.approvedCount}/${chapterMetrics.totalCount}`}

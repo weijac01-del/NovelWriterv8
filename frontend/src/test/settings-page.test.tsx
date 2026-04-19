@@ -49,6 +49,9 @@ describe('SettingsPage', () => {
     expect(await screen.findByRole('heading', { name: 'Writing tools' })).toBeInTheDocument();
     expect(await screen.findByText((_, element) => element?.textContent === '1 ready now · 2 connected')).toBeInTheDocument();
     expect(screen.getByText(/available in Workflow and Writing Studio/i)).toBeInTheDocument();
+    const providerSections = await screen.findAllByRole('region', { name: /settings$/i });
+    expect(providerSections).toHaveLength(2);
+    expect(screen.queryByText('Connected to https://engine.example.com')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /show technical details/i }));
 
