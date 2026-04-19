@@ -132,10 +132,7 @@ def check_chapter_packet_semantics(fields: dict[str, Any]) -> list[ImportError]:
         errors.append(
             ImportError(
                 error_code="field_type_error",
-                message=(
-                    f"Field 'planned_scenes' must be a list, "
-                    f"got {type(planned_scenes).__name__}."
-                ),
+                message=f"Field 'planned_scenes' must be a list, got {type(planned_scenes).__name__}.",
                 field_path="planned_scenes",
                 severity=ImportErrorSeverity.error,
             )
@@ -163,10 +160,7 @@ def check_chapter_packet_semantics(fields: dict[str, Any]) -> list[ImportError]:
             errors.append(
                 ImportError(
                     error_code="shallow_chapter_job",
-                    message=(
-                        "Chapter job description is too brief to be actionable "
-                        "(fewer than 5 words)."
-                    ),
+                    message="Chapter job description is too brief to be actionable (fewer than 5 words).",
                     field_path="chapter_job",
                     severity=ImportErrorSeverity.error,
                 )
