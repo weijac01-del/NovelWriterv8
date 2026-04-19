@@ -14696,16 +14696,15 @@ def create_app() -> FastAPI:
         file: UploadFile = File(...),
         project_id: str | None = None,
         document_kind: str | None = None,
+        document_id: str | None = None,
     ) -> dict:
         """Upload, parse, validate, and classify a V2 return file.
 
+        Wave 1: Chapter Packets only.
         Returns a review artifact for the user to inspect before committing.
         """
         from novelwriter.imports.v2.ingestion import ingest_file
         from novelwriter.imports.v2.mappers.chapter_packet import map_chapter_packet
-        from novelwriter.imports.v2.mappers.planning_notes import map_planning_notes
-        from novelwriter.imports.v2.mappers.scene_card import map_scene_card
-        from novelwriter.imports.v2.mappers.sequence_notes import map_sequence_notes
         from novelwriter.imports.v2.review import build_review_artifact
         from novelwriter.imports.v2.types import PlanningDocumentKind
 
@@ -14718,6 +14717,25 @@ def create_app() -> FastAPI:
         except ValueError:
             raise HTTPException(
                 status_code=422, detail=f"Invalid document_kind: {document_kind!r}."
+            )
+
+        # Wave 1: only chapter_packet is live
+        if kind != PlanningDocumentKind.chapter_packet:
+            raise HTTPException(
+                status_code=422,
+                detail=f"V2 import is not yet supported for '{kind.value}'. Only chapter_packet is live in Wave 1.",
+            )
+
+        if not document_id:
+            raise HTTPException(status_code=422, detail="document_id is required.")
+
+        # Verify the chapter packet exists
+        try:
+            _load_chapter_packet(document_id, project_id)
+        except HTTPException:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Chapter packet '{document_id}' not found for project '{project_id}'.",
             )
 
         filename = file.filename or ""
@@ -14741,6 +14759,13 @@ def create_app() -> FastAPI:
         content = b"".join(chunks)
         envelope, validation_result = ingest_file(filename, content, kind)
 
+        # Enforce target identity: envelope document_id must match request
+        if envelope is not None and envelope.target_document.document_id != document_id:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Envelope document_id '{envelope.target_document.document_id}' does not match request document_id '{document_id}'.",
+            )
+
         if envelope is None:
             # Malformed — return review artifact with errors only
             from novelwriter.imports.v2.types import ReviewArtifact
@@ -14753,19 +14778,9 @@ def create_app() -> FastAPI:
             )
             return {"review_artifact": artifact.model_dump(mode="json"), "envelope": None}
 
-        # Map to IAC
-        mapper_map = {
-            PlanningDocumentKind.chapter_packet: map_chapter_packet,
-            PlanningDocumentKind.scene_card: map_scene_card,
-            PlanningDocumentKind.planning_notes: map_planning_notes,
-            PlanningDocumentKind.sequence_notes: map_sequence_notes,
-        }
-        mapper = mapper_map.get(kind)
-        if mapper is None:
-            raise HTTPException(status_code=422, detail=f"No mapper for kind: {kind}.")
-
+        # Map to IAC — Wave 1: chapter_packet only
         try:
-            mapped_fields = mapper(envelope.fields)
+            mapped_fields = map_chapter_packet(envelope.fields)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc))
 
@@ -14785,9 +14800,22 @@ def create_app() -> FastAPI:
     ) -> dict:
         """Approve and commit validated V2 import to the live save path.
 
-        Expects: project_id, document_kind, document_id, mapped_fields.
+        Wave 1: Chapter Packets only. Performs a real commit through
+        ``_update_packet_planning()`` — the same path used by the Planning
+        Studio manual editor.
+
+        Server-side re-parses and re-validates the envelope before commit.
+        Does NOT trust client-supplied mapped_fields or target identity.
+
+        Expects: project_id, document_kind, document_id, envelope (full V2 envelope JSON).
         """
-        from novelwriter.imports.v2.types import PlanningDocumentKind
+        from novelwriter.imports.v2.classifier import classify_result
+        from novelwriter.imports.v2.mappers.chapter_packet import map_chapter_packet
+        from novelwriter.imports.v2.types import (
+            ClassificationState,
+            PlanningDocumentKind,
+            V2Envelope,
+        )
 
         project_id = body.get("project_id")
         if not project_id:
@@ -14803,19 +14831,91 @@ def create_app() -> FastAPI:
                 status_code=422, detail=f"Invalid document_kind: {document_kind_str!r}."
             )
 
+        # Wave 1: only chapter_packet is live
+        if kind != PlanningDocumentKind.chapter_packet:
+            raise HTTPException(
+                status_code=422,
+                detail=f"V2 commit is not yet supported for '{kind.value}'. Only chapter_packet is live in Wave 1.",
+            )
+
         document_id = body.get("document_id")
         if not document_id:
             raise HTTPException(status_code=422, detail="document_id is required.")
 
-        mapped_fields = body.get("mapped_fields", {})
-        if not mapped_fields:
-            raise HTTPException(status_code=422, detail="mapped_fields is required.")
+        # Server-side re-parse the envelope — never trust client mapped_fields
+        raw_envelope = body.get("envelope")
+        if not raw_envelope or not isinstance(raw_envelope, dict):
+            raise HTTPException(status_code=422, detail="envelope is required (full V2 envelope JSON).")
 
+        try:
+            envelope = V2Envelope.model_validate(raw_envelope)
+        except Exception as exc:
+            raise HTTPException(
+                status_code=422, detail=f"Invalid envelope: {exc}"
+            )
+
+        # Enforce target identity: envelope target must match request
+        if envelope.target_document.kind != kind:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Envelope target kind '{envelope.target_document.kind}' does not match request kind '{kind.value}'.",
+            )
+        if envelope.target_document.document_id != document_id:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Envelope document_id '{envelope.target_document.document_id}' does not match request document_id '{document_id}'.",
+            )
+
+        # Server-side re-classify — only acceptable results can be committed
+        validation = classify_result(envelope, kind)
+        if validation.classification != ClassificationState.acceptable:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Cannot commit: classification is '{validation.classification.value}', only 'acceptable' results can be committed.",
+            )
+
+        # Server-side re-map ERC → IAC fields
+        try:
+            mapped_fields = map_chapter_packet(envelope.fields)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=f"ERC mapping failed: {exc}")
+
+        title = mapped_fields.get("title", "").strip()
+        planning_notes = mapped_fields.get("planning_notes", "")
+        if not title:
+            raise HTTPException(status_code=422, detail="Mapped title is empty — cannot commit.")
+
+        # Verify the chapter packet exists and belongs to this project
+        try:
+            _load_chapter_packet(document_id, project_id)
+        except HTTPException:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Chapter packet '{document_id}' not found for project '{project_id}'.",
+            )
+
+        # Real commit through the actual Planning Studio save path
+        try:
+            updated_packet = _update_packet_planning(
+                document_id,
+                title=title,
+                planning_notes=planning_notes,
+                note="V2 import committed via Planning Studio prompt-pack flow.",
+                project_id=project_id,
+            )
+        except Exception as exc:
+            raise HTTPException(
+                status_code=500,
+                detail=f"Commit failed: {exc}",
+            )
+
+        release_state = _chapter_packet_release_state(project_id)
         return {
             "success": True,
-            "committed_fields": mapped_fields,
+            "committed_fields": {"title": title, "planning_notes": planning_notes},
             "document_kind": kind.value,
             "document_id": document_id,
+            "packet": _chapter_packet_api_payload(updated_packet, project_id, release_state),
         }
 
     @app.post("/api/planning/v2/generate-prompt")
@@ -14823,6 +14923,8 @@ def create_app() -> FastAPI:
         body: dict,
     ) -> dict:
         """Generate a Markdown prompt file for a selected planning document.
+
+        Wave 1: Chapter Packets only. Uses real project Blueprint context.
 
         Expects: project_id, document_kind, document_id.
         Optional: extra_context.
@@ -14850,24 +14952,85 @@ def create_app() -> FastAPI:
                 status_code=422, detail=f"Invalid document_kind: {document_kind_str!r}."
             )
 
+        # Wave 1: only chapter_packet is live
+        if kind != PlanningDocumentKind.chapter_packet:
+            raise HTTPException(
+                status_code=422,
+                detail=f"V2 prompt generation is not yet supported for '{kind.value}'. Only chapter_packet is live in Wave 1.",
+            )
+
         document_id = body.get("document_id", "")
         extra_context = body.get("extra_context", "")
         target_label = body.get("target_label", document_id)
 
-        # Build Blueprint context from current project spec
-        # For now, provide minimal context; full integration with
-        # the project spec reader happens when the project system
-        # fully supports Blueprint section extraction.
+        # Load real project spec/Blueprint data
+        try:
+            spec_payload = _project_spec_payload(project_id)
+        except HTTPException:
+            spec_payload = {}
+
+        # Extract Blueprint section data from the real spec
+        # Map writer-section field_paths to actual spec content
+        section_data: dict[str, dict[str, Any]] = {}
+        section_statuses: dict[str, str] = {}
+        _section_field_map = {
+            "Premise & Positioning": ["metadata.summary", "commercial_positioning"],
+            "Story Structure": ["story_architecture"],
+            "Cast": ["characters", "relationships"],
+            "World & Continuity": ["setting_plan", "world_rules", "continuity_plan"],
+            "Chapter Spine": ["chapter_plan"],
+            "Style & Editorial Intent": [
+                "style_controls",
+                "runtime_controls",
+                "qa_expectations",
+            ],
+            "Revision Guardrails": ["revision_posture", "export_posture"],
+        }
+
+        for section_name, field_paths in _section_field_map.items():
+            content_dict: dict[str, Any] = {}
+            for fp in field_paths:
+                parts = fp.split(".")
+                value = spec_payload
+                for part in parts:
+                    if isinstance(value, dict):
+                        value = value.get(part)
+                    else:
+                        value = None
+                        break
+                if value is not None:
+                    content_dict[fp.replace(".", "_")] = value
+            if content_dict:
+                section_data[section_name] = content_dict
+                section_statuses[section_name] = "complete"
+            else:
+                section_statuses[section_name] = "not-started"
+
         blueprint = normalize_blueprint(
-            spec_data={"title": target_label, "project_summary": ""},
-            section_data={},
+            spec_data=spec_payload,
+            section_data=section_data,
+            section_statuses=section_statuses,
         )
+
+        # Load current document context for chapter packets
+        current_doc_context = ""
+        if document_id:
+            try:
+                packet = _load_chapter_packet(document_id, project_id)
+                title = packet.get("title", "")
+                snapshot = packet.get("planning_snapshot", {})
+                notes = snapshot.get("planning_notes", "") if isinstance(snapshot, dict) else ""
+                if title or notes:
+                    current_doc_context = f"Title: {title}\n\n{notes}" if notes else f"Title: {title}"
+            except HTTPException:
+                pass
 
         content, filename = generate_prompt_for_download(
             kind=kind,
             target_label=target_label,
             target_identity=f"{kind.value}: {target_label} (id: {document_id})",
             blueprint=blueprint,
+            current_doc_context=current_doc_context,
             extra_context=extra_context,
         )
 

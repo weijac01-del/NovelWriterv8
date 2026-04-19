@@ -1,5 +1,7 @@
 {
   "bundle_id": "guided_workflow_bundle",
+  "_layer": "static_governed_bundle",
+  "_is_live_state": false,
   "compactness_model": {
     "low_clutter": true,
     "max_summary_words": 25,

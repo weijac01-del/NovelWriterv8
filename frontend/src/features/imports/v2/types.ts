@@ -123,8 +123,9 @@ export const CLASSIFICATION_COLORS: Record<ClassificationState, string> = {
 
 /**
  * Whether a classification state allows commit.
- * Acceptable and incomplete allow commit; ambiguous and malformed block it.
+ * Only acceptable results can be committed. Incomplete, ambiguous, and
+ * malformed results are blocked.
  */
 export function isCommitAllowed(classification: ClassificationState): boolean {
-  return classification === 'acceptable' || classification === 'incomplete';
+  return classification === 'acceptable';
 }
