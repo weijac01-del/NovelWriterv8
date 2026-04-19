@@ -27,10 +27,15 @@ This report covers the canon-reset documentation package installation (PR #19) t
 - `docs/architecture/ledgers/AI_USAGE_COVERAGE_LEDGER.yaml` (coverage recomputed)
 - `docs/status/CANON_RESET_REPORT.md`
 
-**pr19-reconciliation-pass (this pass):**
+**pr19-reconciliation-pass:**
 - `docs/architecture/ledgers/SOURCE_MATERIAL_INVENTORY_LEDGER.yaml` (Bucket B values reconciled)
 - `docs/architecture/ledgers/AI_USAGE_COVERAGE_LEDGER.yaml` (audit metadata updated)
-- `docs/status/CANON_RESET_REPORT.md` (this file rewritten)
+- `docs/status/CANON_RESET_REPORT.md` (rewritten)
+
+**pr19-final-cleanup-pass (this pass):**
+- `docs/ACTIVE_ISSUES.md` (stale ledger-audit pending clause removed)
+- `docs/architecture/ledgers/AI_USAGE_COVERAGE_LEDGER.yaml` (per-operation-family `last_audited_by` corrected)
+- `docs/status/CANON_RESET_REPORT.md` (this file updated)
 
 ---
 
@@ -99,21 +104,23 @@ One unresolved trace remains from codex-pr19-fix-pass:
 
 ## 9.8 Coverage ledger assessment
 
-The AI usage coverage ledger was populated by codex-pr19-fix-pass. The Bucket B entry_count fix does not affect coverage eligibility: coverage is tracked per sub-bucket (B.1 through B.9), not per semantic entry within a sub-bucket. All nine B.* sub-buckets remain eligible in the same operation families as before. No eligibility entries, readiness values, or overlay coverage summary counts in the coverage ledger change as a result of this reconciliation pass.
+The AI usage coverage ledger was populated by `codex-pr19-fix-pass`. The Bucket B entry_count fix does not affect coverage eligibility: coverage is tracked per sub-bucket (B.1 through B.9), not per semantic entry within a sub-bucket. All nine B.* sub-buckets remain eligible in the same operation families as before. No eligibility entries, readiness values, or overlay coverage summary counts in the coverage ledger changed as a result of the pr19-reconciliation-pass.
 
-The coverage ledger's `last_updated_by` and `audit_history` were updated to reflect the reconciliation pass. The substantive content of the coverage ledger (operation family eligibility entries, overlay coverage summaries) is unchanged.
-
-The coverage ledger carries `last_audited_by: canon-reset-second-pass` for individual operation family entries; this reflects that those entries were originally structured by canon-reset-second-pass and were not modified in the reconciliation pass. The `last_updated_by` top-level field is updated to `pr19-reconciliation-pass` to reflect that this pass is the last to touch the file.
+The pr19-final-cleanup-pass corrected the per-operation-family `last_audited_by` fields from `canon-reset-second-pass` to `codex-pr19-fix-pass`. The `canon-reset-second-pass` value was the draft-package authoring pass; actual population and audit of the coverage ledger rows was performed by `codex-pr19-fix-pass`. A field named `last_audited_by` must reflect the pass that actually performed the audit/population, not the earlier drafting pass. The correction makes all seven operation-family `last_audited_by` fields truthful and consistent with the top-level `last_updated_by` provenance chain.
 
 ---
 
 ## 9.9 Stale audit metadata corrected
 
-**Inventory ledger `audit_history`:** The stale phrase "Numeric counts and architecture scores are null pending first evidence-based audit" has been replaced with an accurate two-entry audit history documenting both the codex-pr19-fix-pass population and the pr19-reconciliation-pass Bucket B correction.
+**Inventory ledger `audit_history`:** The stale phrase "Numeric counts and architecture scores are null pending first evidence-based audit" was replaced with an accurate two-entry history documenting the codex-pr19-fix-pass population and the pr19-reconciliation-pass Bucket B correction.
 
-**Coverage ledger `audit_history`:** A second entry added documenting that the reconciliation pass made metadata-only changes and explaining why the coverage ledger content does not require substantive change.
+**Coverage ledger `audit_history`:** A `metadata_only` second entry was added documenting the reconciliation pass. A third entry was not required because the final-cleanup-pass only corrected field values within existing operation-family entries (the `audit_history` block already described the relevant provenance).
 
-**`last_updated_by`:** Updated to `pr19-reconciliation-pass` in both ledger files.
+**Coverage ledger per-operation-family `last_audited_by`:** Updated from `canon-reset-second-pass` to `codex-pr19-fix-pass` for all seven operation families (corrected in pr19-final-cleanup-pass).
+
+**`last_updated_by`:** Updated to `pr19-reconciliation-pass` in both ledger files (done in pr19-reconciliation-pass; unchanged in pr19-final-cleanup-pass).
+
+**`docs/ACTIVE_ISSUES.md` Canon Reset entry:** The clause "Ledger population awaits first Codex audit under the revised two-layer model" was removed (now false) and replaced with language reflecting that the initial ledger audit is complete and future re-audits are deferred.
 
 ---
 

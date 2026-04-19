@@ -223,7 +223,7 @@ operation_families:
   gap_flags: []
   notes: Family 1 does not use primary-substrate (does not produce manuscript text). Substrate role is scaffolding and context. Bucket B eligibility is expressed per fiction_bundle file rather than by family placeholder.
   last_audited: '2026-04-19T00:00:00Z'
-  last_audited_by: canon-reset-second-pass
+  last_audited_by: codex-pr19-fix-pass
 - operation_family_code: 2
   operation_family_name: Chapter Composition
   pack_backed_required: true
@@ -425,7 +425,7 @@ operation_families:
   gap_flags: []
   notes: Chapter Composition's primary-substrate coverage depends on Bucket B per-file audit. Readiness is the dominant gap. Bucket B eligibility is expressed per fiction_bundle file rather than by family placeholder.
   last_audited: '2026-04-19T00:00:00Z'
-  last_audited_by: canon-reset-second-pass
+  last_audited_by: codex-pr19-fix-pass
 - operation_family_code: 3
   operation_family_name: Chapter Refresh (Flow-Through Regeneration)
   pack_backed_required: true
@@ -607,7 +607,7 @@ operation_families:
   gap_flags: []
   notes: Chapter Refresh shares substrate with Chapter Composition. Flow-through usefulness depends on constraint-recovery quality. Bucket B eligibility is expressed per fiction_bundle file rather than by family placeholder.
   last_audited: '2026-04-19T00:00:00Z'
-  last_audited_by: canon-reset-second-pass
+  last_audited_by: codex-pr19-fix-pass
 - operation_family_code: 4
   operation_family_name: Align-and-Rewrite
   pack_backed_required: true
@@ -789,7 +789,7 @@ operation_families:
   gap_flags: []
   notes: Align-and-Rewrite has strong target-profile coverage across Buckets C and D. Primary substrate depends on Bucket B readiness. Bucket B eligibility is expressed per fiction_bundle file rather than by family placeholder.
   last_audited: '2026-04-19T00:00:00Z'
-  last_audited_by: canon-reset-second-pass
+  last_audited_by: codex-pr19-fix-pass
 - operation_family_code: 5
   operation_family_name: Insert-and-Adapt
   pack_backed_required: true
@@ -880,7 +880,7 @@ operation_families:
   gap_flags: []
   notes: Insert-and-Adapt requires rich-direct or semi-direct primary substrate. Abstraction-control alone is freeform rescue. Bucket B is not pre-asserted as an insertion substrate in this package; no current per-file entry is marked eligible as Family 5 primary-substrate.
   last_audited: '2026-04-19T00:00:00Z'
-  last_audited_by: canon-reset-second-pass
+  last_audited_by: codex-pr19-fix-pass
 - operation_family_code: 6
   operation_family_name: Audit-and-Diagnose
   pack_backed_required: true
@@ -1057,7 +1057,7 @@ operation_families:
   gap_flags: []
   notes: Audit-and-Diagnose has the strongest diagnostic-rubric coverage breadth. Limiting factor is readiness, not coverage breadth. Bucket B eligibility is expressed per fiction_bundle file rather than by family placeholder.
   last_audited: '2026-04-19T00:00:00Z'
-  last_audited_by: canon-reset-second-pass
+  last_audited_by: codex-pr19-fix-pass
 - operation_family_code: 7
   operation_family_name: Generate-Next-Options
   pack_backed_required: true
@@ -1239,7 +1239,7 @@ operation_families:
   gap_flags: []
   notes: Generate-Next-Options has strong option-constraint coverage. Primary substrate depends on Bucket B. Bucket B eligibility is expressed per fiction_bundle file rather than by family placeholder.
   last_audited: '2026-04-19T00:00:00Z'
-  last_audited_by: canon-reset-second-pass
+  last_audited_by: codex-pr19-fix-pass
 audit_history:
 - audit_id: audit-2026-04-19-canon-reset-second-pass
   audit_timestamp: '2026-04-19T00:00:00Z'
