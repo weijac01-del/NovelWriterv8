@@ -14759,11 +14759,13 @@ def create_app() -> FastAPI:
         content = b"".join(chunks)
         envelope, validation_result = ingest_file(filename, content, kind)
 
-        # Enforce target identity: envelope document_id must match request
+        # Surface identity mismatch as a warning, not a hard block on import/preview
+        id_mismatch_warning: str | None = None
         if envelope is not None and envelope.target_document.document_id != document_id:
-            raise HTTPException(
-                status_code=422,
-                detail=f"Envelope document_id '{envelope.target_document.document_id}' does not match request document_id '{document_id}'.",
+            id_mismatch_warning = (
+                f"Envelope document_id '{envelope.target_document.document_id}' "
+                f"does not match request document_id '{document_id}'. "
+                "This will block commit unless corrected."
             )
 
         if envelope is None:
@@ -14788,6 +14790,8 @@ def create_app() -> FastAPI:
         preview = mapped_fields.get("planning_notes", mapped_fields.get("notes", ""))
 
         artifact = build_review_artifact(envelope, validation_result, preview)
+        if id_mismatch_warning:
+            artifact.warnings = list(artifact.warnings) + [id_mismatch_warning]
         return {
             "review_artifact": artifact.model_dump(mode="json"),
             "envelope": envelope.model_dump(mode="json"),

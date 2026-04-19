@@ -30,8 +30,8 @@ describe('V2 Classification helpers', () => {
     expect(isCommitAllowed('acceptable')).toBe(true);
   });
 
-  it('allows commit for incomplete', () => {
-    expect(isCommitAllowed('incomplete')).toBe(true);
+  it('blocks commit for incomplete', () => {
+    expect(isCommitAllowed('incomplete')).toBe(false);
   });
 
   it('blocks commit for ambiguous', () => {
