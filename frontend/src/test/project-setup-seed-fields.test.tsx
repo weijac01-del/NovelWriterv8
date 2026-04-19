@@ -61,11 +61,14 @@ describe('ProjectSetupPage seed fields', () => {
     expect(submitBtn).toBeEnabled();
   });
 
-  it('shows short mode descriptions', async () => {
+  it('shows practical mode descriptions for Hybrid and Quick Draft', async () => {
     renderWithProviders(<ProjectSetupPage />);
 
-    expect(screen.getByText(/Plan with guidance, draft with context/i)).toBeInTheDocument();
-    expect(screen.getByText(/jump into chapter drafting with a leaner writing path/i)).toBeInTheDocument();
+    expect(screen.getByText(/Work through each stage with structured guidance/i)).toBeInTheDocument();
+    expect(screen.getByText(/After Blueprint setup, go straight to chapter drafting/i)).toBeInTheDocument();
+    // Detail lines
+    expect(screen.getByText(/Best when you want full structure/i)).toBeInTheDocument();
+    expect(screen.getByText(/Best when you already know your story/i)).toBeInTheDocument();
   });
 
   it('navigates to /blueprint after project creation (not /new-run)', async () => {

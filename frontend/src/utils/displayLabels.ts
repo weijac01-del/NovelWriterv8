@@ -583,6 +583,34 @@ export function formatSearchResultKind(kind: string): string {
   return SEARCH_RESULT_KIND_LABELS[kind] ?? 'Search result';
 }
 
+/**
+ * Maps search result kind → a neutral "untitled" fallback label for results
+ * that have no backend-supplied title. Prevents hollow generic labels like
+ * "Workflow run result" from appearing in the search results list.
+ */
+export function formatSearchResultFallbackTitle(kind: string): string {
+  switch (kind) {
+    case 'run': return 'Untitled workflow run';
+    case 'artifact': return 'Untitled document';
+    default: return 'Untitled item';
+  }
+}
+
+/**
+ * Normalizes a backend-supplied export action scope → a writer-facing CTA label.
+ * Never renders raw backend `action.label` values directly. Falls open to a
+ * neutral truthful label when the scope is unrecognized.
+ */
+export function normalizeExportActionLabel(scope: string): string {
+  switch (scope) {
+    case 'release': return 'Export Manuscript';
+    case 'project': return 'Export Project Package';
+    case 'checkpoint': return 'Export at Checkpoint';
+    case 'artifact': return 'Export Document';
+    default: return 'Export';
+  }
+}
+
 /** Maps surface identifiers to writer-facing surface names. */
 export const SURFACE_LABELS: Record<string, string> = {
   workflow: 'Guided Workflow',
