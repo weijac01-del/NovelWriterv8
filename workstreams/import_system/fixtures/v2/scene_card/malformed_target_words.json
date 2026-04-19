@@ -1,0 +1,25 @@
+{
+  "contract_version": "v2.planning_import.v1",
+  "target_document": {
+    "kind": "scene_card",
+    "label": "Scene: Ambiguous",
+    "template_asset_id": "scene_card",
+    "document_id": "sc-002"
+  },
+  "result_status": "ok",
+  "fields": {
+    "title": "Transition",
+    "pov": "",
+    "structure_role": "",
+    "target_words": "not a number",
+    "scene_identity": "A brief scene",
+    "pressure_conflict": "",
+    "turn_reveal": "",
+    "continuity_handoff": "",
+    "scene_mode_cues": "",
+    "sensory_subtext_cues": ""
+  },
+  "open_questions": ["POV character is unclear from source material"],
+  "warnings": ["target_words could not be determined from source"],
+  "unmapped_source_material": []
+}

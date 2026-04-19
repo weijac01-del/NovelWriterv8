@@ -1,0 +1,14 @@
+{
+  "contract_version": "v2.planning_import.v1",
+  "target_document": {
+    "kind": "chapter_packet",
+    "label": "Chapter 1",
+    "template_asset_id": "chapter_packet",
+    "document_id": "cp-001"
+  },
+  "result_status": "ok",
+  "fields": {},
+  "open_questions": [],
+  "warnings": [],
+  "unmapped_source_material": []
+}

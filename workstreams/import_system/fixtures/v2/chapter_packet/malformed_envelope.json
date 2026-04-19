@@ -1,0 +1,19 @@
+{
+  "contract_version": "v2.planning_import.v1",
+  "target_document": {
+    "kind": "chapter_packet",
+    "label": "Chapter 1",
+    "template_asset_id": "chapter_packet",
+    "document_id": "cp-001"
+  },
+  "result_status": "ok",
+  "fields": {
+    "title": 12345,
+    "chapter_job": null,
+    "opening_state": ["not", "a", "string"],
+    "planned_scenes": "not an array"
+  },
+  "open_questions": [],
+  "warnings": [],
+  "unmapped_source_material": []
+}

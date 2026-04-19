@@ -1,0 +1,30 @@
+{
+  "contract_version": "v2.planning_import.v1",
+  "target_document": {
+    "kind": "chapter_packet",
+    "label": "Chapter 1: The Arrival",
+    "template_asset_id": "chapter_packet",
+    "document_id": "cp-001"
+  },
+  "result_status": "ok",
+  "fields": {
+    "title": "The Arrival",
+    "chapter_job": "Introduce the protagonist and establish the ordinary world before the inciting incident",
+    "opening_state": "Elena arrives at the coastal town of Maraven for the first time",
+    "closing_state": "Elena discovers the locked lighthouse contains her grandmother's hidden laboratory",
+    "planned_scenes": [
+      {
+        "scene_label": "The Bus Ride",
+        "pov": "Elena",
+        "scene_job": "Establish Elena's emotional state and reason for coming to Maraven",
+        "pressure_source": "Elena's unresolved grief and reluctance to be here",
+        "turn_or_reveal": "Elena notices the lighthouse from the bus window and feels an inexplicable pull",
+        "exit_state": "Elena steps off the bus into the town square"
+      }
+    ],
+    "goal_conflict_chain": "Elena wants to settle her grandmother's estate quickly and leave, but the town and the lighthouse keep pulling her in"
+  },
+  "open_questions": [],
+  "warnings": [],
+  "unmapped_source_material": []
+}

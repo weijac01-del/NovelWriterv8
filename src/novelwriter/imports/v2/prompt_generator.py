@@ -7,7 +7,6 @@ document-specific template, Blueprint context, and prompt-law blocks.
 from __future__ import annotations
 
 import json
-from pathlib import Path
 from typing import Any
 
 from novelwriter.imports.v2.context_assembly import (
@@ -93,7 +92,9 @@ def generate_prompt(
         "blueprint_context": blueprint_block,
         "current_doc_context": current_doc_context or "_No current document content._",
         "extra_context": extra_context,
-        "output_contract": f"Return contract version: `v2.planning_import.v1`, kind: `{kind.value}`",
+        "output_contract": (
+            f"Return contract version: `v2.planning_import.v1`, kind: `{kind.value}`"
+        ),
     }
 
     return render_prompt(kind, template_vars)

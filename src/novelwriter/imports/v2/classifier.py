@@ -6,7 +6,8 @@ Acceptable, Incomplete, Ambiguous, or Malformed.
 
 from __future__ import annotations
 
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from novelwriter.imports.v2.types import (
     ClassificationState,
@@ -16,7 +17,6 @@ from novelwriter.imports.v2.types import (
     V2Envelope,
     ValidationResult,
 )
-
 
 # ---------------------------------------------------------------------------
 # Per-kind required field definitions
@@ -75,6 +75,7 @@ def register_semantic_checker(
 # ---------------------------------------------------------------------------
 # Core classifier
 # ---------------------------------------------------------------------------
+
 
 def classify_result(
     envelope: V2Envelope,
@@ -145,8 +146,7 @@ def classify_result(
         # Missing required fields → incomplete; wrong types → malformed
         has_type_errors = any(e.error_code == "field_type_error" for e in errors)
         classification = (
-            ClassificationState.malformed if has_type_errors
-            else ClassificationState.incomplete
+            ClassificationState.malformed if has_type_errors else ClassificationState.incomplete
         )
     elif envelope.result_status == "insufficient_source":
         classification = ClassificationState.incomplete

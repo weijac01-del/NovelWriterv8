@@ -13,11 +13,11 @@ from pydantic import ValidationError
 
 from novelwriter.imports.v2.types import (
     CONTRACT_VERSION,
+    ClassificationState,
     ImportError,
     ImportErrorSeverity,
     V2Envelope,
     ValidationResult,
-    ClassificationState,
 )
 
 # Match a single fenced JSON block: ```json ... ```  (or ``` ... ```)
@@ -117,8 +117,7 @@ def parse_v2_return_file(content: bytes, filename: str) -> V2Envelope:
     version = data.get("contract_version")
     if version != CONTRACT_VERSION:
         raise ValueError(
-            f"Unsupported contract version: {version!r}. "
-            f"Expected {CONTRACT_VERSION!r}."
+            f"Unsupported contract version: {version!r}. " f"Expected {CONTRACT_VERSION!r}."
         )
 
     # Validate against Pydantic model

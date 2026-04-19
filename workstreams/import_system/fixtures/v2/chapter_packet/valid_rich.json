@@ -1,0 +1,62 @@
+{
+  "contract_version": "v2.planning_import.v1",
+  "target_document": {
+    "kind": "chapter_packet",
+    "label": "Chapter 3: The Storm",
+    "template_asset_id": "chapter_packet",
+    "document_id": "cp-003"
+  },
+  "result_status": "ok",
+  "fields": {
+    "title": "The Storm",
+    "chapter_job": "Force the protagonist and antagonist into an unplanned confrontation while the physical storm mirrors their emotional conflict, culminating in a revelation that reframes the central mystery",
+    "opening_state": "Elena has just learned that Marcus was the last person to see her grandmother alive. She is wary but needs information. The weather is deteriorating.",
+    "closing_state": "Elena and Marcus are trapped together in the lighthouse during the storm. Elena has found the coded journal but Marcus knows she has it.",
+    "irreversible_change": "Elena's trust in the town's narrative about her grandmother's death is permanently broken",
+    "chapter_end_pull": "The coded journal contains a page addressed directly to Elena, dated the day her grandmother disappeared",
+    "planned_scenes": [
+      {
+        "scene_label": "The Confrontation at the Dock",
+        "pov": "Elena",
+        "scene_job": "Force Elena to confront Marcus about his relationship with her grandmother",
+        "pressure_source": "Elena's growing suspicion vs her need for Marcus's local knowledge",
+        "turn_or_reveal": "Marcus admits he was her grandmother's research partner, not just a neighbor",
+        "exit_state": "Storm forces them both to seek shelter"
+      },
+      {
+        "scene_label": "Trapped in the Lighthouse",
+        "pov": "Elena",
+        "scene_job": "Create claustrophobic tension while Elena searches for evidence",
+        "pressure_source": "Physical danger of the storm + Marcus's watchful presence",
+        "turn_or_reveal": "Elena finds the coded journal hidden in the lighthouse wall",
+        "exit_state": "Elena conceals the journal but Marcus notices her changed behavior"
+      },
+      {
+        "scene_label": "The Revelation",
+        "pov": "Elena",
+        "scene_job": "Deliver the chapter's central revelation through the journal",
+        "pressure_source": "Time pressure — the storm is ending and Marcus will expect her to share what she found",
+        "turn_or_reveal": "The journal page addressed to Elena, dated the day of the disappearance",
+        "exit_state": "Elena realizes her grandmother anticipated danger and left her a trail"
+      }
+    ],
+    "chapter_pacing_mix": "Tension-ratchet: start with verbal confrontation, escalate through physical danger, peak with revelation",
+    "goal_conflict_chain": "Elena wants truth about her grandmother → Marcus blocks direct answers → Storm forces proximity → Physical danger creates reluctant alliance → Discovery changes everything",
+    "continuity_checks": [
+      "Marcus's knowledge of the lighthouse layout must be consistent with Ch1 description",
+      "Storm timing must align with weather foreshadowing in Ch2",
+      "Journal coding system must be consistent with grandmother's established character"
+    ],
+    "writing_studio_emphasis": "Focus on the claustrophobic atmosphere and the shifting power dynamic between Elena and Marcus. The storm should feel like a third character."
+  },
+  "open_questions": [
+    "Should Marcus's admission about being a research partner come before or after they reach the lighthouse?",
+    "How much of the journal content should be revealed in this chapter vs saved for later?"
+  ],
+  "warnings": [
+    "The source material contained conflicting timelines for the grandmother's disappearance"
+  ],
+  "unmapped_source_material": [
+    "User's notes about a subplot involving the town mayor were not relevant to this chapter"
+  ]
+}

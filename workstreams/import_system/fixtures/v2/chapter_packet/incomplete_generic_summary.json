@@ -1,0 +1,30 @@
+{
+  "contract_version": "v2.planning_import.v1",
+  "target_document": {
+    "kind": "chapter_packet",
+    "label": "Chapter 5",
+    "template_asset_id": "chapter_packet",
+    "document_id": "cp-005"
+  },
+  "result_status": "ok",
+  "fields": {
+    "title": "Chapter Five",
+    "chapter_job": "Continue the story",
+    "opening_state": "Things happen",
+    "closing_state": "More things happen",
+    "planned_scenes": [
+      {
+        "scene_label": "",
+        "pov": "",
+        "scene_job": "",
+        "pressure_source": "",
+        "turn_or_reveal": "",
+        "exit_state": ""
+      }
+    ],
+    "goal_conflict_chain": "Stuff"
+  },
+  "open_questions": [],
+  "warnings": [],
+  "unmapped_source_material": []
+}

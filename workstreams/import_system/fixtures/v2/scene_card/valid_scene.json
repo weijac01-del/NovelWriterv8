@@ -1,0 +1,25 @@
+{
+  "contract_version": "v2.planning_import.v1",
+  "target_document": {
+    "kind": "scene_card",
+    "label": "Scene: The Bus Ride",
+    "template_asset_id": "scene_card",
+    "document_id": "sc-001"
+  },
+  "result_status": "ok",
+  "fields": {
+    "title": "The Bus Ride",
+    "pov": "Elena",
+    "structure_role": "Opening / Establishing",
+    "target_words": 1500,
+    "scene_identity": "Elena's arrival scene — establishes her emotional state and the town atmosphere",
+    "pressure_conflict": "Elena's internal resistance to being in Maraven vs the pull of curiosity",
+    "turn_reveal": "Elena spots the lighthouse and feels an inexplicable connection",
+    "continuity_handoff": "Elena steps off the bus into the town square, ready for the next scene",
+    "scene_mode_cues": "Contemplative, slightly melancholic, building curiosity",
+    "sensory_subtext_cues": "Salt air, bus engine noise, coastal light, worn leather seats"
+  },
+  "open_questions": [],
+  "warnings": [],
+  "unmapped_source_material": []
+}

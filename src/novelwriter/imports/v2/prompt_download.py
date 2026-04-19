@@ -12,9 +12,9 @@ from pathlib import Path
 from novelwriter.imports.v2.types import PlanningDocumentKind
 
 # Resolve the prompt_templates directory relative to the workstreams tree.
-# At runtime we expect the repo root to be discoverable; the caller may
-# also pass an explicit template_path.
-_WORKSTREAM_ROOT = Path(__file__).resolve().parents[3] / "workstreams" / "import_system"
+# The module lives at src/novelwriter/imports/v2/prompt_download.py,
+# so parents[4] reaches the repo root.
+_WORKSTREAM_ROOT = Path(__file__).resolve().parents[4] / "workstreams" / "import_system"
 _PROMPT_TEMPLATES_DIR = _WORKSTREAM_ROOT / "prompt_templates"
 
 _SAFE_FILENAME_RE = re.compile(r"[^a-z0-9_\-]+")
@@ -71,9 +71,7 @@ def render_prompt(
     if template_path is not None:
         doc_template = _load_template(Path(template_path))
     else:
-        doc_template = _load_template(
-            _PROMPT_TEMPLATES_DIR / f"{kind.value}_prompt.md"
-        )
+        doc_template = _load_template(_PROMPT_TEMPLATES_DIR / f"{kind.value}_prompt.md")
 
     # Merge context into skeleton slots
     merged = skeleton

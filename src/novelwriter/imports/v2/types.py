@@ -12,10 +12,10 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-
 # ---------------------------------------------------------------------------
 # Enums
 # ---------------------------------------------------------------------------
+
 
 class PlanningDocumentKind(StrEnum):
     """Supported V2 planning-document families."""
@@ -94,6 +94,7 @@ class V2Envelope(BaseModel):
 # Validation / classification models
 # ---------------------------------------------------------------------------
 
+
 class ImportError(BaseModel):
     """One error or warning produced during import validation."""
 
@@ -131,6 +132,7 @@ class ReviewArtifact(BaseModel):
 # Chapter Packet ERC
 # ---------------------------------------------------------------------------
 
+
 class ChapterPacketERC(BaseModel):
     """External Return Contract for Chapter Packets (spec §13A.2)."""
 
@@ -151,6 +153,7 @@ class ChapterPacketERC(BaseModel):
 # Scene Card ERC
 # ---------------------------------------------------------------------------
 
+
 class SceneCardERC(BaseModel):
     """External Return Contract for Scene Cards (spec §13B.2)."""
 
@@ -169,6 +172,7 @@ class SceneCardERC(BaseModel):
 # ---------------------------------------------------------------------------
 # Sectioned-note ERC (Planning Notes / Sequence Notes)
 # ---------------------------------------------------------------------------
+
 
 class PlanningNotesERC(BaseModel):
     """External Return Contract for Planning Notes (spec §13D.2)."""

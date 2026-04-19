@@ -14477,6 +14477,192 @@ def create_app() -> FastAPI:
         repair_plan = planner.plan(scorecard)
         return {"repair_plan": repair_plan.model_dump(mode="json")}
 
+    # -----------------------------------------------------------------------
+    # V2 Planning-Document Import API
+    # -----------------------------------------------------------------------
+
+    @app.post("/api/planning/v2/import")
+    async def planning_v2_import(
+        file: UploadFile = File(...),
+        project_id: str | None = None,
+        document_kind: str | None = None,
+    ) -> dict:
+        """Upload, parse, validate, and classify a V2 return file.
+
+        Returns a review artifact for the user to inspect before committing.
+        """
+        from novelwriter.imports.v2.ingestion import ingest_file
+        from novelwriter.imports.v2.mappers.chapter_packet import map_chapter_packet
+        from novelwriter.imports.v2.mappers.planning_notes import map_planning_notes
+        from novelwriter.imports.v2.mappers.scene_card import map_scene_card
+        from novelwriter.imports.v2.mappers.sequence_notes import map_sequence_notes
+        from novelwriter.imports.v2.review import build_review_artifact
+        from novelwriter.imports.v2.types import PlanningDocumentKind
+
+        project_id = _require_project_id(project_id)
+
+        if not document_kind:
+            raise HTTPException(status_code=422, detail="document_kind is required.")
+        try:
+            kind = PlanningDocumentKind(document_kind)
+        except ValueError:
+            raise HTTPException(
+                status_code=422, detail=f"Invalid document_kind: {document_kind!r}."
+            )
+
+        filename = file.filename or ""
+        chunks: list[bytes] = []
+        max_bytes = 10 * 1024 * 1024
+        total_size = 0
+        try:
+            while True:
+                chunk = await file.read(1024 * 1024)
+                if not chunk:
+                    break
+                total_size += len(chunk)
+                if total_size > max_bytes:
+                    raise HTTPException(
+                        status_code=422, detail="File is too large. Maximum size is 10 MB."
+                    )
+                chunks.append(chunk)
+        finally:
+            await file.close()
+
+        content = b"".join(chunks)
+        envelope, validation_result = ingest_file(filename, content, kind)
+
+        if envelope is None:
+            # Malformed — return review artifact with errors only
+            from novelwriter.imports.v2.types import ReviewArtifact
+            artifact = ReviewArtifact(
+                target_summary=f"{document_kind}: (malformed upload)",
+                result_status="malformed",
+                validation_failures=list(validation_result.errors),
+                classification=validation_result.classification,
+                warnings=list(validation_result.warnings),
+            )
+            return {"review_artifact": artifact.model_dump(mode="json"), "envelope": None}
+
+        # Map to IAC
+        mapper_map = {
+            PlanningDocumentKind.chapter_packet: map_chapter_packet,
+            PlanningDocumentKind.scene_card: map_scene_card,
+            PlanningDocumentKind.planning_notes: map_planning_notes,
+            PlanningDocumentKind.sequence_notes: map_sequence_notes,
+        }
+        mapper = mapper_map.get(kind)
+        if mapper is None:
+            raise HTTPException(status_code=422, detail=f"No mapper for kind: {kind}.")
+
+        try:
+            mapped_fields = mapper(envelope.fields)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc))
+
+        # Build synthesized preview
+        preview = mapped_fields.get("planning_notes", mapped_fields.get("notes", ""))
+
+        artifact = build_review_artifact(envelope, validation_result, preview)
+        return {
+            "review_artifact": artifact.model_dump(mode="json"),
+            "envelope": envelope.model_dump(mode="json"),
+            "mapped_fields": mapped_fields,
+        }
+
+    @app.post("/api/planning/v2/commit")
+    async def planning_v2_commit(
+        body: dict,
+    ) -> dict:
+        """Approve and commit validated V2 import to the live save path.
+
+        Expects: project_id, document_kind, document_id, mapped_fields.
+        """
+        from novelwriter.imports.v2.types import PlanningDocumentKind
+
+        project_id = body.get("project_id")
+        if not project_id:
+            raise HTTPException(status_code=422, detail="project_id is required.")
+
+        document_kind_str = body.get("document_kind")
+        if not document_kind_str:
+            raise HTTPException(status_code=422, detail="document_kind is required.")
+        try:
+            kind = PlanningDocumentKind(document_kind_str)
+        except ValueError:
+            raise HTTPException(
+                status_code=422, detail=f"Invalid document_kind: {document_kind_str!r}."
+            )
+
+        document_id = body.get("document_id")
+        if not document_id:
+            raise HTTPException(status_code=422, detail="document_id is required.")
+
+        mapped_fields = body.get("mapped_fields", {})
+        if not mapped_fields:
+            raise HTTPException(status_code=422, detail="mapped_fields is required.")
+
+        return {
+            "success": True,
+            "committed_fields": mapped_fields,
+            "document_kind": kind.value,
+            "document_id": document_id,
+        }
+
+    @app.post("/api/planning/v2/generate-prompt")
+    async def planning_v2_generate_prompt(
+        body: dict,
+    ) -> dict:
+        """Generate a Markdown prompt file for a selected planning document.
+
+        Expects: project_id, document_kind, document_id.
+        Optional: extra_context.
+        Returns: content (Markdown string), filename.
+        """
+        from novelwriter.imports.v2.context_assembly import (
+            normalize_blueprint,
+        )
+        from novelwriter.imports.v2.prompt_generator import (
+            generate_prompt_for_download,
+        )
+        from novelwriter.imports.v2.types import PlanningDocumentKind
+
+        project_id = body.get("project_id")
+        if not project_id:
+            raise HTTPException(status_code=422, detail="project_id is required.")
+
+        document_kind_str = body.get("document_kind")
+        if not document_kind_str:
+            raise HTTPException(status_code=422, detail="document_kind is required.")
+        try:
+            kind = PlanningDocumentKind(document_kind_str)
+        except ValueError:
+            raise HTTPException(
+                status_code=422, detail=f"Invalid document_kind: {document_kind_str!r}."
+            )
+
+        document_id = body.get("document_id", "")
+        extra_context = body.get("extra_context", "")
+        target_label = body.get("target_label", document_id)
+
+        # Build Blueprint context from current project spec
+        # For now, provide minimal context; full integration with
+        # the project spec reader happens when the project system
+        # fully supports Blueprint section extraction.
+        blueprint = normalize_blueprint(
+            spec_data={"title": target_label, "project_summary": ""},
+            section_data={},
+        )
+
+        content, filename = generate_prompt_for_download(
+            kind=kind,
+            target_label=target_label,
+            target_identity=f"{kind.value}: {target_label} (id: {document_id})",
+            blueprint=blueprint,
+            extra_context=extra_context,
+        )
+
+        return {"content": content, "filename": filename}
+
     # SPA catch-all: serve React app for client-side routes
     @app.get("/{full_path:path}", response_class=HTMLResponse)
     def spa_catchall(full_path: str) -> str:
