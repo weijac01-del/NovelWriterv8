@@ -158,6 +158,9 @@ export function DashboardPage() {
     hasEditorialIssues,
     isSpecLocked,
     draftAllowed,
+    primarySurface,
+    projectLifecycle,
+    resolvePath,
   } = useProjectHandoffState(currentProjectId);
 
   const runsQuery = useQuery({
@@ -301,15 +304,42 @@ export function DashboardPage() {
   const firstHandoffAction = handoff?.governance_next_actions ? handoff.governance_next_actions[0] : undefined;
   const suggestion = firstHandoffAction ?? firstGovernanceAction;
   const latestRun = runsQuery.data?.runs?.[0] ?? null;
+  const artifacts = artifactsQuery.data?.artifacts ?? [];
+  const hasOnlyUnlockedBlueprintShell = !artifactsQuery.isLoading
+    && artifacts.length === 1
+    && artifacts[0]?.type === 'novel_spec'
+    && artifacts[0]?.lock_status !== 'locked'
+    && !runsQuery.isLoading
+    && (runsQuery.data?.runs.length ?? 0) === 0;
 
   // Fresh project: no artifacts and no runs yet → show a "Get Started" state
-  const isFreshProject = !artifactsQuery.isLoading && artifactTotals.total === 0 && !runsQuery.isLoading && (runsQuery.data?.runs.length ?? 0) === 0;
+  const isFreshProject = !artifactsQuery.isLoading
+    && !runsQuery.isLoading
+    && (runsQuery.data?.runs.length ?? 0) === 0
+    && (artifactTotals.total === 0 || hasOnlyUnlockedBlueprintShell);
 
   const draftingBlocked = !draftAllowed;
+  const canonicalPrimaryAction = primarySurface && (
+    projectLifecycle === 'setup' || projectLifecycle === 'blueprint_in_progress'
+  )
+    ? {
+        label: primarySurface.label,
+        destination: resolvePath(primarySurface),
+        variant: 'btn-primary',
+      }
+    : null;
   // Post-drafting stage flags — shared by both nextStepGuidance and primaryAction
   const qaAlreadyPassed = handoff?.qa_passed ?? false;
   const revisionAlreadyApplied = handoff?.revision_applied ?? false;
   const nextStepGuidance = (() => {
+    if (projectLifecycle === 'setup') {
+      return 'Open Blueprint to create the governing shell for this project before planning or drafting.';
+    }
+    if (projectLifecycle === 'blueprint_in_progress') {
+      return hasOnlyUnlockedBlueprintShell
+        ? 'Your Blueprint shell is ready. Continue in Blueprint to shape the governing story decisions, then lock it when you are ready for Planning and drafting.'
+        : 'Continue in Blueprint to finish the governing story decisions, then lock it when you are ready for Planning and drafting.';
+    }
     if (isExportReady) return 'Your manuscript has cleared readiness checks. Open Export to package the latest approved draft.';
     if (!isSpecLocked) return 'Lock Blueprint to confirm your story direction before drafting and release checks.';
     if (!(handoff?.planning_ready ?? false)) return 'Complete Planning so every chapter packet is ready before you draft.';
@@ -327,25 +357,28 @@ export function DashboardPage() {
     return 'All chapter drafts are in place. Run Editorial Review to assess the manuscript before revision and export.';
   })();
   const primaryAction = (() => {
+    if (canonicalPrimaryAction) {
+      return canonicalPrimaryAction;
+    }
     if (isExportReady) {
-      return { label: 'Open Export', route: '/export', variant: 'btn-primary' };
+      return { label: 'Open Export', destination: buildProjectPath('/export', currentProjectId), variant: 'btn-primary' };
     }
     if (!isSpecLocked) {
-      return { label: 'Lock Blueprint', route: '/blueprint', variant: 'btn-primary' };
+      return { label: 'Open Blueprint', destination: buildProjectPath('/blueprint', currentProjectId), variant: 'btn-primary' };
     }
     if (!(handoff?.planning_ready ?? false)) {
-      return { label: 'Complete Planning', route: '/planning', variant: 'btn-primary' };
+      return { label: 'Complete Planning', destination: buildProjectPath('/planning', currentProjectId), variant: 'btn-primary' };
     }
     if (!allPacketsDrafted) {
-      return { label: 'Continue Writing', route: '/workstation', variant: 'btn-primary' };
+      return { label: 'Continue Writing', destination: buildProjectPath('/workstation', currentProjectId), variant: 'btn-primary' };
     }
     if (qaAlreadyPassed) {
       if (revisionAlreadyApplied) {
-        return { label: 'Open Export', route: '/export', variant: 'btn-primary' };
+        return { label: 'Open Export', destination: buildProjectPath('/export', currentProjectId), variant: 'btn-primary' };
       }
-      return { label: 'Apply Revision', route: '/new-run', variant: 'btn-primary' };
+      return { label: 'Apply Revision', destination: buildProjectPath('/new-run', currentProjectId), variant: 'btn-primary' };
     }
-    return { label: 'Run Editorial Review', route: '/new-run', variant: 'btn-primary' };
+    return { label: 'Run Editorial Review', destination: buildProjectPath('/new-run', currentProjectId), variant: 'btn-primary' };
   })();
 
   if (resolution === 'resolving') {
@@ -388,8 +421,9 @@ export function DashboardPage() {
           </div>
           <div className="card-body">
             <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
-              Your project is ready. Head to Blueprint to define your novel's structure, genre, and premise —
-              then plan your chapters and start writing.
+              {hasOnlyUnlockedBlueprintShell
+                ? "Your Blueprint shell is ready. Open Blueprint to define your novel's structure, genre, and premise before you lock it for Planning and drafting."
+                : "Your project is ready. Head to Blueprint to define your novel's structure, genre, and premise — then plan your chapters and start writing."}
             </p>
             {draftingBlocked && (
               <div className="dashboard-alert dashboard-alert--warning" style={{ marginBottom: '0.75rem' }}>
@@ -410,7 +444,7 @@ export function DashboardPage() {
             {nextStepGuidance}
           </p>
           <div className="flex gap-2 flex-wrap">
-            <button type="button" className={`btn ${primaryAction.variant}`} onClick={() => navigate(buildProjectPath(primaryAction.route, currentProjectId))}>
+            <button type="button" className={`btn ${primaryAction.variant}`} onClick={() => navigate(primaryAction.destination)}>
               {primaryAction.label}
             </button>
             {latestRun && (
@@ -430,11 +464,6 @@ export function DashboardPage() {
             <p className="text-xs text-muted" style={{ marginTop: '0.75rem' }}>
               Helpful next step: {suggestion}
             </p>
-          )}
-          {blockers.length > 0 && (
-            <div className="dashboard-alert dashboard-alert--error" style={{ marginTop: '0.75rem' }}>
-              <strong>Blocked:</strong> {blockers.map((b) => b.message).join('; ')}
-            </div>
           )}
         </div>
       </div>
@@ -566,7 +595,6 @@ export function DashboardPage() {
                 <Badge label={`Drafted chapters ${chapterProgress.draftedPackets}`} variant="neutral" />
               )}
               {artifactTotals.locked > 0 && <Badge label={`Locked documents ${artifactTotals.locked}`} variant="neutral" />}
-              {blockers.length > 0 && <Badge label={`Needs Attention ${blockers.length}`} variant="error" />}
             </div>
             <div className="text-xs text-muted" style={{ marginBottom: '0.75rem' }}>
               <span data-testid="chapters-drafted-count">

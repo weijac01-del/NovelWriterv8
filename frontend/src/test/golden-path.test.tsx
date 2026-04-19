@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Route, Routes } from 'react-router-dom';
 import { DEFAULT_TEST_PROJECT, renderWithProviders } from './utils';
 import { GoldenPathPage } from '../pages/GoldenPathPage';
 
@@ -376,10 +377,34 @@ describe('Golden Path — Blueprint Review Confidence Flow', () => {
     expect(screen.getByRole('link', { name: /Edit in Blueprint/i })).toHaveAttribute('href', '/blueprint?project_id=PROJ-001&focus=SPEC-001');
 
     const lockButton = screen.getByRole('button', { name: /Lock Blueprint and continue/i });
+    expect(screen.getByRole('button', { name: /Return to Blueprint/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save Blueprint and return to Blueprint/i })).not.toBeInTheDocument();
     expect(lockButton).toBeDisabled();
     expect(screen.getByText(/Confirm your review above to lock the Blueprint/i)).toBeInTheDocument();
     await user.click(screen.getByTestId('spec-review-approval-checkbox'));
     expect(lockButton).toBeEnabled();
+  });
+
+  it('allows exiting spec review back to Blueprint without locking', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(
+      <Routes>
+        <Route path="/new-run" element={<GoldenPathPage />} />
+        <Route path="/blueprint" element={<div>Blueprint Surface</div>} />
+      </Routes>,
+      ['/new-run?project_id=PROJ-001'],
+    );
+
+    await user.type(screen.getByLabelText(/Working Title/), 'Exit Test');
+    await user.click(screen.getByRole('button', { name: /Start guided setup/i }));
+    await user.click((await screen.findAllByRole('button', { name: /Choose This Concept/i }))[0]);
+    await waitFor(() => {
+      expect(screen.getByText('Review Novel Blueprint')).toBeInTheDocument();
+    });
+
+    await user.click(screen.getByRole('button', { name: /Return to Blueprint/i }));
+    expect(await screen.findByText('Blueprint Surface')).toBeInTheDocument();
+    expect(mockLockAndContinue).not.toHaveBeenCalled();
   });
 
   it('renders deliberate empty states for missing reader promise and cast data', async () => {

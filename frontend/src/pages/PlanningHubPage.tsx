@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   bootstrapChapterPackets,
@@ -30,6 +31,7 @@ import { useAppStore } from '../store/appStore';
 import type { ChapterPacket, ChapterPacketPlanningSnapshot } from '../types/api';
 import { describeApiError } from '../utils/apiErrors';
 import { formatSpecLockLabel } from '../utils/displayLabels';
+import { buildProjectPath } from '../utils/projectRoutes';
 import { useGovernedContent } from '../hooks/useGovernedContentContext';
 import { coerceStoredRichText, richTextToPlainText } from '../utils/richText';
 import { extractPlanningTemplates, type PlanningTemplate } from '../hooks/useGovernedContent';
@@ -338,6 +340,7 @@ function NotesEditorPanel({
 }
 
 export function PlanningHubPage() {
+  const navigate = useNavigate();
   const {
     currentProjectId,
     currentProjectTitle,
@@ -509,6 +512,13 @@ export function PlanningHubPage() {
             <p className="text-sm text-muted">
               Planning Studio is downstream from Blueprint. Generate or complete Blueprint before editing Planning Documents.
             </p>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => navigate(buildProjectPath('/blueprint', currentProjectId))}
+            >
+              Open Blueprint
+            </button>
           </div>
         </div>
       ) : !planningDocuments.length ? (
@@ -526,9 +536,18 @@ export function PlanningHubPage() {
               {bootstrapMutation.isPending ? 'Creating…' : 'Create planning documents'}
             </button>
             {!isSpecLocked ? (
-              <p className="text-xs text-muted" style={{ marginTop: 8 }}>
-                Lock Blueprint before creating Planning Studio documents. Chapter prose stays in Writing Studio.
-              </p>
+              <div style={{ marginTop: 8 }}>
+                <p className="text-xs text-muted" style={{ marginBottom: 8 }}>
+                  Lock Blueprint before creating Planning Studio documents. Chapter prose stays in Writing Studio.
+                </p>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => navigate(buildProjectPath('/blueprint', currentProjectId))}
+                >
+                  Open Blueprint
+                </button>
+              </div>
             ) : null}
           </div>
         </div>

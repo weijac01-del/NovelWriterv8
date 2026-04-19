@@ -99,6 +99,13 @@ vi.mock('../api/client', () => ({
     word_count: 3,
     warnings: [],
   }),
+  getProjectHandoffState: vi.fn().mockResolvedValue({
+    spec_locked: true,
+    planning_ready: true,
+    project_lifecycle: 'drafting',
+    draft_ready: true,
+    actions: { draft: { allowed: true, reasons: [] } },
+  }),
 }));
 
 vi.mock('../hooks/useResolvedProject', () => ({

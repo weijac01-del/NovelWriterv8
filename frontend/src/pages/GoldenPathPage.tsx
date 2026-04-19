@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { createGoldenPathRun, getGoldenPathRun, greenlightGoldenPathConcept, lockAndContinueGoldenPath } from '../api/client';
 import { useAppStore } from '../store/appStore';
 import { useModeStore } from '../store/modeStore';
@@ -14,7 +14,7 @@ import { ConceptSelectionStep } from '../components/golden-path/ConceptSelection
 import { SpecReviewStep } from '../components/golden-path/SpecReviewStep';
 import type { GoldenPathRunDetail } from '../types/api';
 import { buildSeedIdea, normalizeStructureModelId, sessionToRunDetail } from '../utils/goldenPath';
-import { getProjectIdFromSearch } from '../utils/projectRoutes';
+import { buildProjectPath, getProjectIdFromSearch } from '../utils/projectRoutes';
 import { useGovernedContent } from '../hooks/useGovernedContentContext';
 import { extractStructureModels } from '../hooks/useGovernedContent';
 import type { GoldenPathStep } from '../components/golden-path/StepIndicator';
@@ -46,6 +46,7 @@ function inferStepFromSession(session: GoldenPathRunDetail): GoldenPathStep {
 }
 
 export function GoldenPathPage() {
+  const navigate = useNavigate();
   const addToast = useAppStore((s) => s.addToast);
   const setCurrentProject = useAppStore((s) => s.setCurrentProject);
   const setMode = useModeStore((s) => s.setMode);
@@ -256,6 +257,11 @@ export function GoldenPathPage() {
     lockMutation.mutate();
   }, [lockMutation]);
 
+  const handleReturnToBlueprint = useCallback(() => {
+    const targetProjectId = session?.project_id ?? routeProjectId ?? null;
+    navigate(buildProjectPath('/blueprint', targetProjectId));
+  }, [navigate, routeProjectId, session?.project_id]);
+
   const handleSSEComplete = useCallback(
     (status: 'completed' | 'failed') => {
       if (baseStep !== 'progress') return;
@@ -351,6 +357,7 @@ export function GoldenPathPage() {
             projectId={session.project_id ?? null}
             isSubmitting={lockMutation.isPending}
             onLockAndContinue={handleLockAndContinue}
+            onReturnToBlueprint={handleReturnToBlueprint}
           />
         )}
 

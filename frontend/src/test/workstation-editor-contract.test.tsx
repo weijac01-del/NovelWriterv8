@@ -87,6 +87,13 @@ vi.mock('../api/client', () => ({
     total: 1,
   }),
   updateChapterPacket: vi.fn().mockResolvedValue({ ok: true, packet: {}, release_state: {} }),
+  getProjectHandoffState: vi.fn().mockResolvedValue({
+    spec_locked: true,
+    planning_ready: true,
+    project_lifecycle: 'drafting',
+    draft_ready: true,
+    actions: { draft: { allowed: true, reasons: [] } },
+  }),
 }));
 
 vi.mock('../hooks/useResolvedProject', () => ({

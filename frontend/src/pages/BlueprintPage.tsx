@@ -1,10 +1,11 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   getArtifacts,
   getArtifactDetail,
   listChildDocuments,
+  provisionProjectBlueprint,
   saveArtifact,
   saveChildDocument,
 } from '../api/client';
@@ -341,6 +342,20 @@ export function BlueprintPage() {
   });
 
   const isSaving = saveSpecMutation.isPending || saveChildDocMutation.isPending;
+  const provisionBlueprintMutation = useMutation({
+    mutationFn: () => {
+      if (!currentProjectId) throw new Error('No project selected.');
+      return provisionProjectBlueprint(currentProjectId);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['blueprint-artifacts', currentProjectId] });
+      queryClient.invalidateQueries({ queryKey: ['project-handoff-state', currentProjectId] });
+      addToast('Blueprint created. Start filling sections when you are ready.', 'success');
+    },
+    onError: (error: Error) => {
+      addToast(describeApiError(error, `Failed to create Blueprint: ${error.message}`), 'error');
+    },
+  });
 
   const handleSaveSpecFields = useCallback(
     (mergedPayload: Record<string, unknown>) => {
@@ -489,10 +504,18 @@ export function BlueprintPage() {
             </div>
             <button
               className="btn btn-primary btn-sm"
+              data-testid="blueprint-create-btn"
+              onClick={() => provisionBlueprintMutation.mutate()}
+              disabled={provisionBlueprintMutation.isPending}
+            >
+              {provisionBlueprintMutation.isPending ? 'Creating Blueprint…' : 'Create Blueprint'}
+            </button>
+            <button
+              className="btn btn-secondary btn-sm"
               data-testid="blueprint-generate-btn"
               onClick={() => navigate(buildProjectPath('/new-run', currentProjectId))}
             >
-              Generate Blueprint
+              Generate in Guided Workflow
             </button>
           </div>
         </div>
@@ -528,7 +551,6 @@ export function BlueprintPage() {
                 specArtifact={specArtifact}
                 specDetail={specDetail}
                 childDoc={getChildDocForSection(section, childDocByType)}
-                currentProjectId={currentProjectId}
                 specLocked={isSpecLocked}
                 legacyFallback={legacyBlueprintFallbacks.get(section.key)}
                 sectionFocus={sectionFocus}
@@ -562,7 +584,6 @@ interface SectionCardProps {
   specArtifact: { artifact_id: string } | null;
   specDetail: Record<string, unknown> | undefined;
   childDoc: Record<string, unknown> | undefined;
-  currentProjectId: string | null;
   specLocked: boolean;
   legacyFallback?: { preview: string; state: 'in_progress' | 'complete' };
   sectionFocus: Record<string, string[]>;
@@ -574,7 +595,6 @@ function SectionCard({
   specArtifact,
   specDetail,
   childDoc,
-  currentProjectId,
   specLocked,
   legacyFallback,
   sectionFocus,
@@ -645,12 +665,7 @@ function SectionCard({
 
       <div className="blueprint-section-card-footer">
         {needsBlueprint ? (
-          <Link
-            className="btn btn-secondary btn-sm"
-            to={buildProjectPath('/new-run', currentProjectId)}
-          >
-            Generate Blueprint first
-          </Link>
+          <span className="text-xs text-muted">Create Blueprint first from the Blueprint header card.</span>
         ) : specLocked ? (
           <button
             className="btn btn-secondary btn-sm"

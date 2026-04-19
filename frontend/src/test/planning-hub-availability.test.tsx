@@ -23,7 +23,7 @@ vi.mock('../hooks/useResolvedProject', () => ({
 }));
 
 vi.mock('../hooks/useProjectHandoffState', () => ({
-  useProjectHandoffState: () => ({ isSpecLocked: true }),
+  useProjectHandoffState: vi.fn().mockReturnValue({ isSpecLocked: true }),
 }));
 
 describe('Planning Studio availability states', () => {
@@ -41,5 +41,25 @@ describe('Planning Studio availability states', () => {
     expect(await screen.findByTestId('planning-studio-empty')).toBeInTheDocument();
     expect(screen.getByText(/start chapter planning/i)).toBeInTheDocument();
     expect(screen.queryByText(/operational planning/i)).not.toBeInTheDocument();
+  });
+
+  it('shows direct Blueprint recovery when Blueprint is unlocked and planning creation is gated', async () => {
+    const { getPlanningGrid } = await import('../api/client');
+    const { useProjectHandoffState } = await import('../hooks/useProjectHandoffState');
+    vi.mocked(useProjectHandoffState).mockReturnValue({ isSpecLocked: false } as never);
+    vi.mocked(getPlanningGrid).mockResolvedValueOnce({ project_id: 'PROJ-001', spec_id: 'SPEC-1', rows: [] } as never);
+    renderWithProviders(<PlanningHubPage />);
+    expect(await screen.findByTestId('planning-studio-empty')).toBeInTheDocument();
+    expect(screen.getByText(/Lock Blueprint before creating Planning Studio documents/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Blueprint' })).toBeInTheDocument();
+  });
+
+  it('routes Blueprint-missing planning state directly to Blueprint', async () => {
+    const { getArtifacts, getPlanningGrid } = await import('../api/client');
+    vi.mocked(getArtifacts).mockResolvedValueOnce({ artifacts: [] } as never);
+    vi.mocked(getPlanningGrid).mockResolvedValueOnce({ project_id: 'PROJ-001', spec_id: null, rows: [] } as never);
+    renderWithProviders(<PlanningHubPage />);
+    expect(await screen.findByTestId('planning-studio-empty-blueprint')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Blueprint' })).toBeInTheDocument();
   });
 });

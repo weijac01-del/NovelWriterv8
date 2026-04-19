@@ -218,6 +218,25 @@ export function ExportPage() {
     chapterPacketsQuery.isPending,
   ]);
   const hasMeaningfulChapterProgress = progressState === 'meaningful';
+  const chapterMetrics = useMemo(() => {
+    if (releaseState && (typeof releaseState.total_count === 'number' || typeof releaseState.approved_count === 'number')) {
+      return {
+        approvedCount: releaseState.approved_count ?? 0,
+        totalCount: releaseState.total_count ?? 0,
+      };
+    }
+    const packets = chapterPacketsQuery.data?.packets ?? [];
+    return {
+      approvedCount: packets.filter((packet) => packet.queue_state === 'approved').length,
+      totalCount: packets.length,
+    };
+  }, [chapterPacketsQuery.data?.packets, releaseState]);
+  const hasApprovalMetric = chapterMetrics.totalCount > 0;
+  const approvalReadinessConsistent = !hasApprovalMetric || chapterMetrics.approvedCount > 0;
+  const approvalMetricConsistent =
+    chapterMetrics.approvedCount >= 0
+    && chapterMetrics.totalCount >= 0
+    && chapterMetrics.approvedCount <= chapterMetrics.totalCount;
   const recommendedNextStep = useMemo(() => {
     if (!primarySurface || primarySurface.surface === 'export') return null;
     return {
@@ -270,6 +289,28 @@ export function ExportPage() {
         actionsMode: 'hidden' as const,
       };
     }
+    if (!approvalMetricConsistent) {
+      return {
+        status: 'progress_unavailable' as ExportReadinessStatus,
+        badgeLabel: 'Progress Unavailable',
+        badgeVariant: 'warning' as const,
+        canExport: false,
+        summaryMessage: 'Chapter approval metrics are inconsistent, so export stays paused until chapter readiness is reconciled.',
+        actionsMessage: 'Export actions are paused until chapter approval metrics are consistent.',
+        actionsMode: 'hidden' as const,
+      };
+    }
+    if (!approvalReadinessConsistent) {
+      return {
+        status: 'not_ready' as ExportReadinessStatus,
+        badgeLabel: 'Not Ready Yet',
+        badgeVariant: 'info' as const,
+        canExport: false,
+        summaryMessage: 'Approve at least one drafted chapter before export can run.',
+        actionsMessage: 'Export actions stay paused until chapter approvals are in place.',
+        actionsMode: 'hidden' as const,
+      };
+    }
     if (!exportAllowed) {
       return {
         status: 'awaiting_gate' as ExportReadinessStatus,
@@ -290,7 +331,14 @@ export function ExportPage() {
       actionsMessage: 'Choose the export package you want to create.',
       actionsMode: 'enabled' as const,
     };
-  }, [exportAllowed, hasMeaningfulChapterProgress, hasTrueBlockers, progressState]);
+  }, [
+    approvalMetricConsistent,
+    approvalReadinessConsistent,
+    exportAllowed,
+    hasMeaningfulChapterProgress,
+    hasTrueBlockers,
+    progressState,
+  ]);
   const blockersByCategory = useMemo(() => {
     const grouped = new Map<string, ExportBlockerEntry[]>();
     for (const blocker of structuredBlockers) {
@@ -299,9 +347,18 @@ export function ExportPage() {
     }
     return [...grouped.entries()];
   }, [structuredBlockers]);
-  const approvedCount = releaseState?.approved_count ?? 0;
-  const totalCount = releaseState?.total_count ?? 0;
-  const hasLayeredStatusMismatch = Boolean(releaseState?.ready) && hasTrueBlockers;
+  const topBlockerSummary = useMemo(() => {
+    if (blockersByCategory.length === 0) return 'No blockers are currently recorded.';
+    return blockersByCategory
+      .map(([, group]) => {
+        const leadBlocker = group[0];
+        if (!leadBlocker) return null;
+        return blockerGroupSummary(leadBlocker.category, group.length);
+      })
+      .filter((item): item is string => Boolean(item))
+      .slice(0, 3)
+      .join(' ');
+  }, [blockersByCategory]);
   const showPrimaryExportAction =
     readinessModel.canExport
     && primaryExportAction !== null
@@ -404,18 +461,19 @@ export function ExportPage() {
           <h3 className="card-title">Export status</h3>
         </div>
         <div className="card-body">
-          {totalCount > 0 && (
-            <div className="flex gap-2 flex-wrap" style={{ marginBottom: '0.75rem' }}>
-              <Badge label={`${approvedCount} of ${totalCount} chapters approved`} variant={approvedCount > 0 ? 'info' : 'neutral'} />
-            </div>
-          )}
-          {hasLayeredStatusMismatch ? (
-            <DetailsDisclosure title="Why export may still be blocked">
-              <p className="text-sm text-muted" data-testid="export-layered-status-note" style={{ margin: 0 }}>
-                Some checks may appear complete before all steps are fully resolved. The blocker list above is what you need to clear before export can run.
-              </p>
-            </DetailsDisclosure>
-          ) : null}
+          <div className="flex gap-2 flex-wrap" style={{ marginBottom: '0.75rem' }}>
+            <Badge
+              label={readinessModel.status === 'ready' ? 'Ready to Export' : readinessModel.badgeLabel}
+              variant={readinessModel.badgeVariant}
+            />
+            <Badge label={`Blueprint: ${formatSpecLockLabel(isSpecLocked)}`} variant={isSpecLocked ? 'success' : 'warning'} />
+            {chapterMetrics.totalCount > 0 ? (
+              <Badge
+                label={`Chapters Approved: ${chapterMetrics.approvedCount}/${chapterMetrics.totalCount}`}
+                variant={chapterMetrics.approvedCount > 0 ? 'info' : 'neutral'}
+              />
+            ) : null}
+          </div>
           {readinessModel.status === 'not_ready' && (
             <div className="dashboard-alert dashboard-alert--info" data-testid="export-not-meaningful">
               <p className="text-sm" style={{ marginBottom: '0.5rem' }}>
@@ -566,56 +624,18 @@ export function ExportPage() {
         </div>
       )}
 
-      {/* Release Summary */}
-      {releaseState && (() => {
-        const blockerCount = releaseState.blockers?.length ?? 0;
-        const blockedChapters = Math.max(totalCount - approvedCount, 0);
-        return (
-          <>
-            <DetailsDisclosure title="Chapter progress details">
-              <div className="card mb-4" data-testid="export-release-state">
-            <div className="card-header">
-              <h3 className="card-title">Chapter progress</h3>
-              <Badge
-                label={releaseState.ready ? 'Ready' : `${blockerCount} blocker${blockerCount !== 1 ? 's' : ''}`}
-                variant={releaseState.ready ? 'success' : 'warning'}
-              />
-            </div>
-            <div className="card-body">
-            <div className="grid-stats" style={{ marginBottom: '0.75rem' }}>
-              <div className="card stat-card">
-                <div className="stat-card-label">Approved Chapters</div>
-                <div className="stat-card-value">{releaseState.approved_count}/{releaseState.total_count}</div>
-              </div>
-              <div className="card stat-card">
-                <div className="stat-card-label">Chapters needing attention</div>
-                <div className="stat-card-value">{blockedChapters}</div>
-              </div>
-              <div className="card stat-card">
-                <div className="stat-card-label">Source coverage</div>
-                <div className="stat-card-value">
-                  <Badge label={releaseState.provenance_complete ? 'Complete' : 'Needs review'} variant={releaseState.provenance_complete ? 'success' : 'warning'} />
-                </div>
-              </div>
-            </div>
-
-            {!releaseState.ready && blockerCount > 0 && (
-              <div style={{ marginBottom: 8 }}>
-                <p className="text-sm" style={{ marginBottom: 4 }}>
-                  <strong>What to do next:</strong> {nextStepSummary(releaseNextStepEntry)}
-                </p>
-                <Link to={releaseNextStepEntry?.resolveRoute ?? `/workstation?project_id=${currentProjectId}`} className="btn btn-secondary btn-sm">
-                  {releaseNextStepEntry ? `Open ${releaseNextStepEntry.surfaceLabel}` : 'Open Writing Studio'}
-                </Link>
-              </div>
-            )}
-
-            </div>
-              </div>
-            </DetailsDisclosure>
-          </>
-        );
-      })()}
+      {readinessModel.status === 'blocked' && releaseNextStepEntry ? (
+        <div className="card mb-4" data-testid="export-next-step">
+          <div className="card-body">
+            <p className="text-sm" style={{ marginBottom: '0.5rem' }}>
+              <strong>Next action:</strong> {nextStepSummary(releaseNextStepEntry)}
+            </p>
+            <Link to={releaseNextStepEntry.resolveRoute} className="btn btn-secondary btn-sm">
+              Open {releaseNextStepEntry.surfaceLabel}
+            </Link>
+          </div>
+        </div>
+      ) : null}
 
     </div>
   );

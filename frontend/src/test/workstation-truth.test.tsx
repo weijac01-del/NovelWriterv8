@@ -82,6 +82,13 @@ vi.mock('../api/client', () => ({
     total: 1,
   }),
   updateChapterPacket: vi.fn().mockResolvedValue({ ok: true, packet: {}, release_state: {} }),
+  getProjectHandoffState: vi.fn().mockResolvedValue({
+    spec_locked: true,
+    planning_ready: true,
+    project_lifecycle: 'drafting',
+    draft_ready: true,
+    actions: { draft: { allowed: true, reasons: [] } },
+  }),
 }));
 
 vi.mock('../hooks/useResolvedProject', () => ({
@@ -214,7 +221,7 @@ describe('Writing Studio boundary enforcement', () => {
     } as never);
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     await waitFor(() => expect(screen.getByText('No chapters ready yet')).toBeInTheDocument());
-    expect(screen.getByText(/Planning Studio/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open Planning Studio' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Save Chapter Packet/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Save Planning Material/i })).not.toBeInTheDocument();
   });
