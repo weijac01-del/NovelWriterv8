@@ -23,10 +23,7 @@ function isDeepWorkspacePath(pathname: string): boolean {
 
 function surfaceFromLocation(pathname: string): PrimarySurface | null {
   if (pathname === '/planning' || /^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname)) return 'planning-studio';
-  if (pathname.startsWith('/workstation')
-    || pathname.startsWith('/editor')
-    || pathname.startsWith('/artifacts')
-    || pathname.startsWith('/compare')) return 'writing-studio';
+  if (pathname.startsWith('/workstation')) return 'writing-studio';
   if (pathname.startsWith('/new-run') || pathname.startsWith('/runs')) return 'workflow';
   if (pathname === '/dashboard') return 'dashboard';
   if (pathname === '/blueprint' || pathname.startsWith('/blueprint/')) return 'blueprint';
@@ -45,10 +42,7 @@ function navItemIsActive(to: string, pathname: string): boolean {
         && !/^\/runs\/[^/]+\/planning(?:\/|$)/.test(pathname));
   }
   if (to === '/workstation') {
-    return pathname.startsWith('/workstation')
-      || pathname.startsWith('/editor')
-      || pathname.startsWith('/artifacts')
-      || pathname.startsWith('/compare');
+    return pathname.startsWith('/workstation');
   }
   if (to === '/blueprint') {
     return pathname === '/blueprint' || pathname.startsWith('/blueprint/');

@@ -104,9 +104,9 @@ const GROUP_LABELS: Record<PlanningGroupKey, { title: string; hint: string }> = 
 };
 
 function completionBadge(state: PlanningDocumentItem['completionState']): { label: string; variant: 'neutral' | 'info' | 'success' } {
-  if (state === 'complete') return { label: 'Coverage complete (heuristic)', variant: 'success' };
-  if (state === 'in_progress') return { label: 'Coverage in progress (heuristic)', variant: 'info' };
-  return { label: 'Coverage not started (heuristic)', variant: 'neutral' };
+  if (state === 'complete') return { label: 'Ready for drafting handoff', variant: 'success' };
+  if (state === 'in_progress') return { label: 'In progress', variant: 'info' };
+  return { label: 'Not started', variant: 'neutral' };
 }
 
 function summarizePacketSnapshot(snapshot: ChapterPacketPlanningSnapshot): string[] {
@@ -348,11 +348,16 @@ function ChapterPacketEditorPanel({
             type="button"
             className="btn btn-secondary"
             onClick={() => setV2ImportOpen(true)}
+            disabled
             data-testid="v2-import-chapter-packet"
           >
-            Import from AI
+            Import Chapter Packet (AI phase deferred)
           </button>
         </div>
+        <p className="text-xs text-muted" style={{ marginTop: '0.5rem' }}>
+          AI-driven packet import is intentionally disabled in this pre-AI alignment phase.
+          Continue using Planning Studio edits as the authoritative planning source.
+        </p>
 
         <PromptGenerationAction
           projectId={projectId}

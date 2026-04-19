@@ -104,6 +104,7 @@ function ChapterEditorPanel({
   const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
   const [hasPersistedDraft] = useState(packet.manuscript_html != null);
   const [importModalOpen, setImportModalOpen] = useState(false);
+  const [compareVersionId, setCompareVersionId] = useState<string>('');
   const autosaveTimeoutRef = useRef<number | null>(null);
   const inFlightSaveSourceRef = useRef<'manual' | 'autosave' | null>(null);
   const latestContentRef = useRef(editorContent);
@@ -224,6 +225,8 @@ function ChapterEditorPanel({
 
   const wordCount = useMemo(() => countWordsFromHtml(editorContent), [editorContent]);
   const isSaveInFlight = activeSaveSource !== null;
+  const chapterVersions = packet.chapter_draft_versions ?? [];
+  const selectedCompareVersion = chapterVersions.find((version) => version.version_id === compareVersionId) ?? null;
 
   const saveStateLabel = isSaveInFlight
     ? 'Saving…'
@@ -292,6 +295,57 @@ function ChapterEditorPanel({
         <button className="btn btn-ghost btn-sm writing-studio-exit-action" type="button" onClick={onClose} disabled={activeSaveSource === 'manual'}>
           Back to chapter list
         </button>
+      </div>
+
+      <div className="card" style={{ marginTop: '0.75rem' }}>
+        <div className="card-header">
+          <h4 className="card-title">Chapter Draft Versions</h4>
+          <span className="text-xs text-muted">
+            {chapterVersions.length > 0
+              ? `${chapterVersions.length} versions recorded`
+              : 'No historical versions recorded yet'}
+          </span>
+        </div>
+        <div className="card-body">
+          {chapterVersions.length > 0 ? (
+            <>
+              <div className="text-xs text-muted" style={{ marginBottom: '0.5rem' }}>
+                Compare and revert groundwork is active in Writing Studio. Version selection stays chapter-scoped.
+              </div>
+              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                <select
+                  className="select"
+                  value={compareVersionId}
+                  onChange={(event) => setCompareVersionId(event.target.value)}
+                >
+                  <option value="">Select a version…</option>
+                  {chapterVersions.map((version) => (
+                    <option key={version.version_id} value={version.version_id}>
+                      {version.version_id} · {version.source} · {version.freshness_state}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  className="btn btn-ghost btn-sm"
+                  type="button"
+                  disabled={!selectedCompareVersion || isSaveInFlight}
+                  onClick={() => {
+                    if (!selectedCompareVersion) return;
+                    setEditorContent(selectedCompareVersion.manuscript_html);
+                    latestContentRef.current = selectedCompareVersion.manuscript_html;
+                    setSaveState(selectedCompareVersion.manuscript_html === lastSavedContent ? 'saved' : 'unsaved');
+                  }}
+                >
+                  Revert editor to selected version
+                </button>
+              </div>
+            </>
+          ) : (
+            <div className="text-xs text-muted">
+              New saves will establish chapter draft version history for future compare/revert workflows.
+            </div>
+          )}
+        </div>
       </div>
 
       <ChapterDraftImportModal
@@ -529,6 +583,11 @@ export function WorkstationPage() {
     ? selectedReferenceId
     : defaultReferenceId;
   const selectedReference = referenceItems.find((item) => item.id === activeReferenceId) ?? null;
+  const selectedReferenceOwnerPath = selectedReference?.collection === 'blueprint'
+    ? buildProjectPath('/blueprint', currentProjectId, { reference: selectedReference.id })
+    : selectedReference?.collection === 'planning'
+      ? buildProjectPath('/planning', currentProjectId, { reference: selectedReference.id })
+      : null;
 
   const saveMutation = useMutation({
     mutationFn: ({ content }: { content: string; source: 'manual' | 'autosave' }) => {
@@ -752,6 +811,16 @@ export function WorkstationPage() {
                                 ? 'From Planning Studio. Update it there when needed.'
                                 : 'From governed writing cues. Review it here while chapter prose stays the editable source of truth.'}
                           </div>
+                          {selectedReferenceOwnerPath ? (
+                            <button
+                              type="button"
+                              className="btn btn-ghost btn-sm"
+                              onClick={() => navigate(selectedReferenceOwnerPath)}
+                              style={{ marginBottom: '0.75rem' }}
+                            >
+                              Open in owning surface
+                            </button>
+                          ) : null}
                           <div className="writing-studio-reference-preview-content">
                             {(selectedReference.preview.trim()
                               ? selectedReference.preview.trim().split('\n').map((line, index) => (
