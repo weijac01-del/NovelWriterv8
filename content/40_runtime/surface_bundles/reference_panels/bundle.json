@@ -1,5 +1,7 @@
 {
   "bundle_id": "reference_panels_bundle",
+  "_layer": "static_governed_bundle",
+  "_is_live_state": false,
   "compactness_model": {
     "deep_inspection_only": true,
     "no_raw_pack_dump": true,
