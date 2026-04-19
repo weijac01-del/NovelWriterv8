@@ -23,6 +23,7 @@ Compatibility and detail routes (`/artifacts`, `/artifacts/:artifactId`, `/edito
 Authority resolves top-down. When docs conflict, the higher-ranked source wins.
 
 1. `docs/architecture/README.md` — controlling architecture canon (product model, surface ownership, governance, terminology)
+   - Canon expansion includes docs 13 through 16 covering composition, flow-through, provenance, and source-material taxonomy.
 2. `docs/CURRENT_STATE.md` — authoritative current implementation truth
 3. `docs/ACTIVE_ISSUES.md` — authoritative open issue ledger
 4. `README.md`, `CONTRIBUTING.md`, surface READMEs — contributor-entry docs (this file)

@@ -2,8 +2,8 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical refinement spec  
-**Date:** 2026-04-14  
-**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`, `03_CANONICAL_DOCUMENT_TAXONOMY.md`, `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`, `08_CANONICAL_TERMINOLOGY_POLICY.md`
+**Date:** 2026-04-19  
+**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`, `03_CANONICAL_DOCUMENT_TAXONOMY.md`, `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`, `08_CANONICAL_TERMINOLOGY_POLICY.md`, `13_ADR_0003__STORY_TO_MANUSCRIPT_COMPOSITION_MODEL.md`, `14_DOWNSTREAM_COMPOSITION_AND_FLOW_THROUGH_MODEL.md`
 
 ## 1) Purpose
 
@@ -148,6 +148,9 @@ Blueprint governs downstream usage in:
 - Writing Studio (read-only reference during prose drafting),
 - readiness/reconcile flows (Blueprint-owned issues route back to Blueprint).
 
+Composition operations addition: Blueprint is a composition input source, Blueprint versions are captured in composition snapshots, and Blueprint changes may stale downstream chapter drafts.
+
+
 ## 11) Anti-confusion rules
 
 Blueprint docs and UX must avoid:
@@ -163,3 +166,11 @@ Blueprint docs and UX must avoid:
 - Compatibility routes may expose Blueprint details but should route edits back to Blueprint.
 - New Blueprint-adjacent features should declare which section they reinforce and how they preserve structured field richness.
 - Terminology and UI changes should be evaluated against this refinement spec before merge.
+
+## 13) Blueprint in composition snapshots
+
+Blueprint sections appear in composition snapshots by section identifier and version. Downstream-driving promotion follows doc 14 lifecycle semantics.
+
+## Rewrite Note
+
+Date: 2026-04-19. Added Blueprint composition snapshot and downstream-driving references integrating docs 13 and 14. Source: CANON_RESET_MEMO.

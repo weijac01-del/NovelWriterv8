@@ -1,11 +1,16 @@
-result: no_doc_impact
+result: doc_impact
 current_state_updated: false
-active_issues_updated: false
+active_issues_updated: true
+active_issues_changes:
+  - "Added Canon Reset deferred-mechanics tracking item"
 current_state_sections: []
-active_issues_changes: []
-justification: "This patch resolves merge fallout in backend upload endpoint typing/exception chaining and test import ordering/lint alignment. It does not change documented product behavior, architecture canon, or open issue ledger entries."
-related_code_paths: ["docs/status/DOC_IMPACT.yaml", "src/novelwriter/web/app.py", "tests/test_chapter_import.py", "tests/test_content_pipeline.py"]
+justification: "Canon Reset adds four new architecture canon documents (13, 14, 15, 16), two ledgers under docs/architecture/ledgers/, and rewrite updates to all twelve existing canon documents. Doc 16 establishes a two-layer source-material model (Layer A repo-native, Layer B conceptual overlay) with eight repo-native buckets (A through H). No implementation behavior is introduced."
+related_code_paths:
+  - "docs/architecture/"
+  - "docs/architecture/ledgers/"
+  - "docs/ACTIVE_ISSUES.md"
 verification_summary:
-  - "ruff check src tests"
-  - "black --check src/novelwriter/web/app.py tests/test_chapter_import.py tests/test_content_pipeline.py"
-  - "pytest -q tests/test_mode_policy.py"
+  - "canon cross-references consistent"
+  - "ledgers populated with Layer A repo-native evidence"
+  - "Layer B overlay tags applied without replacing Layer A"
+  - "no writer-facing code or schema changes"

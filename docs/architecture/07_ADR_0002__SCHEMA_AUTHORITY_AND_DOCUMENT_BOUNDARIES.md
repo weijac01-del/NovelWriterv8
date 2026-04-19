@@ -2,7 +2,7 @@
 
 **Project:** NovelWriter
 **Status:** Accepted canonical ADR
-**Date:** 2026-03-31
+**Date:** 2026-04-19
 **Decision Type:** Architecture decision record
 **Depends on:** ADR_0001 Workflow / Writing Studio / Quick Draft, Canonical Document Taxonomy
 
@@ -175,6 +175,12 @@ This ADR rejects:
 - allowing `novel_spec` to remain indefinitely as an over-bundled mega-container
 - treating split-brain document definitions as acceptable technical debt
 
+Canon-reset schema additions:
+- high-value separations include composition snapshot, composition run, operation receipt, and provenance block.
+- Chapter Draft is versioned with source classification and provenance map.
+- AI manuscript operations without receipts and provenance blocks without executable schema are rejected.
+
+
 ## 13. Open Questions
 
 1. Which executable layer will be the long-term single schema/model source of truth?
@@ -192,3 +198,7 @@ This ADR establishes that:
 - descriptive layers must align to it,
 - document decomposition must preserve compatibility,
 - and document boundaries must evolve deliberately rather than drift.
+
+## Rewrite Note
+
+Date: 2026-04-19. Added schema-boundary extensions for composition and provenance artifacts integrating docs 13, 14, and 15. Source: CANON_RESET_MEMO.

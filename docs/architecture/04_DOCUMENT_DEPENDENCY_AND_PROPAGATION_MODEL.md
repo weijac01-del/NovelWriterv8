@@ -2,8 +2,8 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical reference  
-**Date:** 2026-04-14  
-**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`, `02_GOVERNANCE_STATE_MODEL.md`, `03_CANONICAL_DOCUMENT_TAXONOMY.md`
+**Date:** 2026-04-19  
+**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`, `02_GOVERNANCE_STATE_MODEL.md`, `03_CANONICAL_DOCUMENT_TAXONOMY.md`, `13_ADR_0003__STORY_TO_MANUSCRIPT_COMPOSITION_MODEL.md`, `14_DOWNSTREAM_COMPOSITION_AND_FLOW_THROUGH_MODEL.md`, `15_MANUSCRIPT_PROVENANCE_AND_AI_OPERATION_MODEL.md`
 
 ## 1) Purpose
 
@@ -45,6 +45,7 @@ Use these edge types consistently:
 - **snapshots**
 - **supersedes**
 - **conflicts_with**
+- **composes_from**
 
 ### Edge semantics (concise)
 - `governs`: formal baseline authority.
@@ -98,6 +99,11 @@ Quick Draft uses stricter propagation posture:
 
 Even in Quick Draft, silent broad rewrite remains disallowed.
 
+### 7.3 Flow Through for chapter drafts
+
+Downstream-driving promotion triggers chapter staleness computation from composition snapshots. Flow Through regenerates affected chapters through explicit writer action from Planning Studio. First-pass behavior is replace-or-regenerate, not surgical.
+
+
 ## 8) Reconcile model
 
 Reconcile is the controlled response to upstream change impact.
@@ -132,6 +138,9 @@ Dependency relationships do not change editing boundaries:
 
 Dependency edges may trigger routing and reconcile prompts, not ownership transfer.
 
+Canon-reset additions: stale markers persist until Flow Through acceptance or explicit dismissal. Reconcile records for Flow Through runs are composition-run records. Rejected behavior includes surgical patch propagation and automatic manual-edit migration in first-pass.
+
+
 ## 11) Explicitly rejected behavior
 
 This model rejects:
@@ -139,3 +148,7 @@ This model rejects:
 - automatic cross-surface mutation without user-visible governance,
 - dependency graphs treated as untyped loose metadata,
 - using dependency linkage to justify Blueprint/Planning editing inside Writing Studio.
+
+## Rewrite Note
+
+Date: 2026-04-19. Added composition dependency edge and Flow Through propagation additions integrating docs 13, 14, and 15. Source: CANON_RESET_MEMO.

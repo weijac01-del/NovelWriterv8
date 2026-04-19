@@ -2,7 +2,8 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical terminology reference  
-**Date:** 2026-04-14
+**Date:** 2026-04-19
+**Depends on:** `13_ADR_0003__STORY_TO_MANUSCRIPT_COMPOSITION_MODEL.md`, `14_DOWNSTREAM_COMPOSITION_AND_FLOW_THROUGH_MODEL.md`, `15_MANUSCRIPT_PROVENANCE_AND_AI_OPERATION_MODEL.md`, `16_SOURCE_MATERIAL_TAXONOMY_AND_AI_USAGE_MODEL.md`
 
 ## 1) Purpose
 
@@ -30,6 +31,10 @@ The two files must not conflict; they solve different layers of language discipl
 | fillable starter derived from a definition | **Template** | Startable form used to create populated documents |
 | durable populated governed record | **Document** | Stored working/governed item used in product flow |
 | reusable support/config content | **Library Asset** | Reusable non-primary-writer content informing behavior, quality, or generation |
+
+Stack additions:
+- Composition Run, Composition Snapshot, Operation Receipt, and Provenance Block are canonical cross-layer terms with stable internal semantics.
+
 
 ## 4) Core distinction rules
 
@@ -81,3 +86,15 @@ When drafting docs or implementation notes:
 2. use stack terms consistently,
 3. include mapping notes where internal and visible language diverge,
 4. avoid letting legacy terms re-enter active canon language.
+
+## 10) Source material stack terminology
+
+rich-direct, semi-structured, abstraction-control, diagnostic-rule, runtime-wrapper, provenance-only, staged-corpus, hidden-extraction-depth.
+
+## 11) Two-layer source-material model (reference)
+
+Layer A is repo-native taxonomy authority. Layer B is conceptual overlay and secondary annotation. See doc 16.
+
+## Rewrite Note
+
+Date: 2026-04-19. Added depends metadata, composition infrastructure terms, and source-material terminology sections integrating docs 13 through 16. Source: CANON_RESET_MEMO.

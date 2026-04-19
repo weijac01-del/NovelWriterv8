@@ -2,7 +2,7 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical reference  
-**Date:** 2026-04-14  
+**Date:** 2026-04-19  
 **Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`, `03_CANONICAL_DOCUMENT_TAXONOMY.md`, `04_DOCUMENT_DEPENDENCY_AND_PROPAGATION_MODEL.md`, `08_CANONICAL_TERMINOLOGY_POLICY.md`
 
 ## 1) Purpose
@@ -49,6 +49,11 @@ Planning Studio owns editable planning documents:
 
 Planning Studio is planning-focused and operational. It does not own Blueprint editing or chapter prose editing.
 
+#### Composition initiation
+
+Planning Studio surfaces composition-initiation and downstream-refresh actions (candidate labels Compose Chapter and Flow Through), a stale-chapters queue, and routing of outcomes into Writing Studio without changing edit ownership.
+
+
 ### 4.3 Writing Studio
 Writing Studio owns:
 - chapter list navigation,
@@ -56,6 +61,11 @@ Writing Studio owns:
 - chapter drafting flow.
 
 Writing Studio may display Blueprint/Planning context only as read-only reference.
+
+#### Composed chapter landing and provenance
+
+Composed chapters arrive in Writing Studio as normal chapter drafts. Provenance views are available per chapter. Stale, impacted, and conflicting markers appear in chapter lists with compare and revert access.
+
 
 ## 5) Two-level navigation expectations
 
@@ -146,3 +156,11 @@ Contributors should treat this doc as behavioral canon for:
 - surface ownership and UX boundary decisions,
 - compatibility route handling,
 - reference-pane UX and fail-closed behavior decisions.
+
+## 13) Composition UI Affordances
+
+Planning Studio owns composition-initiation entry and refresh review surfaces. Writing Studio provides comparison, provenance inspection, staleness markers, and operation-receipt detail panels. Labels in this section are candidate labels.
+
+## Rewrite Note
+
+Date: 2026-04-19. Added composition-initiation and provenance IA sections integrating docs 13, 14, and 15. Source: CANON_RESET_MEMO.

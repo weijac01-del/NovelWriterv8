@@ -96,6 +96,11 @@ Hybrid should prefer language such as:
 
 rather than “no changes after this point.”
 
+### Flow Through posture
+
+Flow Through remains explicit and writer-gated. It is initiated from Planning Studio in both Hybrid and Quick Draft postures, with stronger lock expectations in Quick Draft.
+
+
 ## 7. Heavy Outliner Mode
 
 ### Purpose
@@ -292,6 +297,12 @@ This workflow-modes document rejects:
 - making mode changes invisible
 - treating modes as entirely separate codebases
 
+Additional rejected framings:
+- chapter composition as a distinct operational mode
+- manual drafting as a distinct operational mode
+- guided workflow as prose-generation mode
+
+
 ## 15. Deferred-mode rule
 
 Heavy Outliner, Discovery, and Series remain valid canonical modes, but contributor-facing docs must describe them as **defined but deferred** until their operational rollout becomes real.
@@ -311,3 +322,7 @@ NovelWriter will be **mode-aware**.
 Its default behavior is **Hybrid**.  
 Its strongest governed fast path is **Quick Draft**.  
 Its other modes adjust document depth, guidance, and lock posture without abandoning the same underlying governed document system.
+
+## Rewrite Note
+
+Date: 2026-04-19. Added action-not-mode principle and Flow Through posture clarifications integrating docs 13 and 14. Source: CANON_RESET_MEMO.
