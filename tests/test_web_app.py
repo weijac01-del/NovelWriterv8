@@ -1408,7 +1408,19 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
         for item in catalog_body["controls"]
     )
     assert any(
-        item["control_path"] == "runtime_controls.selected_packs.voice_pack_id"
+        item["control_path"] == "runtime_controls.selected_packs.scene_lexicon_pack_id"
+        for item in catalog_body["controls"]
+    )
+    assert all(
+        item["control_path"] != "runtime_controls.selected_packs.voice_pack_id"
+        for item in catalog_body["controls"]
+    )
+    assert all(
+        item["control_path"] != "runtime_controls.selected_packs.diction_pack_id"
+        for item in catalog_body["controls"]
+    )
+    assert all(
+        item["control_path"] != "runtime_controls.selected_packs.phrase_pattern_pack_id"
         for item in catalog_body["controls"]
     )
     editorial_controls = [
@@ -1418,10 +1430,7 @@ def test_archive_siege_runtime_controls_require_lock_discipline_and_surface_cata
     ]
     assert editorial_controls
     promoted_control_paths = {
-        "runtime_controls.selected_packs.voice_pack_id",
-        "runtime_controls.selected_packs.diction_pack_id",
         "runtime_controls.selected_packs.scene_lexicon_pack_id",
-        "runtime_controls.selected_packs.phrase_pattern_pack_id",
     }
     assert all(
         str(item.get("source_path", "")).startswith("libraries/editorial_packs/promoted_runtime/")
@@ -2294,7 +2303,10 @@ def test_editor_profile_and_manuscript_revision_flow(tmp_path: Path):
     assert "GB-THRILLER-PSYCHOLOGICAL-V1" in runtime_props["genre_bundle_id"]["enum"]
     assert "SP-SUSPENSE-CLIPPED-V1" in runtime_props["style_preset_id"]["enum"]
     selected_pack_props = runtime_props["selected_packs"]["properties"]
-    assert "VP-CMD-SIEGE-CAPTAIN-V1" in selected_pack_props["voice_pack_id"]["enum"]
+    assert "voice_pack_id" not in selected_pack_props
+    assert "diction_pack_id" not in selected_pack_props
+    assert "phrase_pattern_pack_id" not in selected_pack_props
+    assert "SLX-INDH-URGENT-INSTRUCTION-V1" in selected_pack_props["scene_lexicon_pack_id"]["enum"]
     assert "ERP-SEMANTIC-GATING-V1" in selected_pack_props["editorial_rule_pack_id"]["enum"]
     assert "relationships" in profile["json_schema"]["properties"]
     assert "world_rules" in profile["json_schema"]["properties"]

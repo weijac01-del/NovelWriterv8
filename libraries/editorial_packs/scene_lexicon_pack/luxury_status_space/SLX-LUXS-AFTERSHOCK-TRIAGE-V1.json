@@ -55,13 +55,13 @@
     {
       "family": "phrase_pattern_pack",
       "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-HOSTILE-COMPLIANCE-AFTERMATH-LEDGER-V1",
+      "record_id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
       "relation": "supports_exchange_shape"
     },
     {
       "family": "repair_precedents",
       "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-CONT-CRITICAL-AFTERMATH-V1",
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "repair_route"
     }
   ],

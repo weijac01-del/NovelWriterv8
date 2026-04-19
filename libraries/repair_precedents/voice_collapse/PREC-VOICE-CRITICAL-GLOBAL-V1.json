@@ -35,13 +35,13 @@
     {
       "family": "scene_lexicon_pack",
       "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD_NEWS_WAIT-V1",
+      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
       "relation": "scene_context"
     },
     {
       "family": "phrase_pattern_pack",
       "rationale": "Repair conversations often need a clean re-entry pattern.",
-      "record_id": "PPP-REPAIR-REENTRY-AFTERMATH-LEDGER-V1",
+      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
       "relation": "repair_dialogue_shape"
     }
   ],

@@ -99,12 +99,17 @@ PROJECT_RUNTIME_CONTROL_PATHS = [
     "story_architecture.framework_id",
     "runtime_controls.genre_bundle_id",
     "runtime_controls.style_preset_id",
-    "runtime_controls.selected_packs.voice_pack_id",
-    "runtime_controls.selected_packs.diction_pack_id",
     "runtime_controls.selected_packs.scene_lexicon_pack_id",
-    "runtime_controls.selected_packs.phrase_pattern_pack_id",
     "runtime_controls.selected_packs.editorial_rule_pack_id",
     "runtime_controls.selected_packs.narrative_graph_id",
+]
+SURFACED_RUNTIME_CONTROL_PATHS = [
+    *PROJECT_RUNTIME_CONTROL_PATHS,
+]
+UNSURFACED_RUNTIME_CONTROL_PATHS = [
+    "runtime_controls.selected_packs.voice_pack_id",
+    "runtime_controls.selected_packs.diction_pack_id",
+    "runtime_controls.selected_packs.phrase_pattern_pack_id",
 ]
 WORKFLOW_CHECKPOINT_SEQUENCE = [
     "research",
@@ -123,6 +128,11 @@ RUNTIME_CONTROL_SELECTED_PACK_KEYS = (
     "diction_pack_id",
     "scene_lexicon_pack_id",
     "phrase_pattern_pack_id",
+    "editorial_rule_pack_id",
+    "narrative_graph_id",
+)
+SURFACED_RUNTIME_CONTROL_SELECTED_PACK_KEYS = (
+    "scene_lexicon_pack_id",
     "editorial_rule_pack_id",
     "narrative_graph_id",
 )
@@ -493,24 +503,6 @@ def _archive_siege_runtime_control_definitions_cached() -> tuple[dict[str, Any],
             "options": _runtime_control_markdown_options(("libraries", "style_presets"), "sp"),
         },
         {
-            "control_path": "runtime_controls.selected_packs.voice_pack_id",
-            "group": "Voice Pack",
-            "default_behavior": (
-                "Voice packs remain live control surfaces and feed draft trace, QA"
-                " posture, and editorial context."
-            ),
-            "options": _promoted_runtime_control_options("voice_pack"),
-        },
-        {
-            "control_path": "runtime_controls.selected_packs.diction_pack_id",
-            "group": "Diction Pack",
-            "default_behavior": (
-                "Diction packs steer register and clarity while remaining inspectable as"
-                " governed controls."
-            ),
-            "options": _promoted_runtime_control_options("diction_pack"),
-        },
-        {
             "control_path": "runtime_controls.selected_packs.scene_lexicon_pack_id",
             "group": "Scene Lexicon",
             "default_behavior": (
@@ -518,15 +510,6 @@ def _archive_siege_runtime_control_definitions_cached() -> tuple[dict[str, Any],
                 " before drafting."
             ),
             "options": _promoted_runtime_control_options("scene_lexicon_pack"),
-        },
-        {
-            "control_path": "runtime_controls.selected_packs.phrase_pattern_pack_id",
-            "group": "Phrase Patterns",
-            "default_behavior": (
-                "Phrase-pattern packs remain abstract structural guides and never become"
-                " hidden text donors."
-            ),
-            "options": _promoted_runtime_control_options("phrase_pattern_pack"),
         },
         {
             "control_path": "runtime_controls.selected_packs.editorial_rule_pack_id",
@@ -643,7 +626,7 @@ def _archive_siege_runtime_control_selection_map(
             selected_packs.get("narrative_graph_id") or ""
         ),
     }
-    for control_path in PROJECT_RUNTIME_CONTROL_PATHS:
+    for control_path in SURFACED_RUNTIME_CONTROL_PATHS:
         selected_id = selections.get(control_path, "")
         if not control_path.startswith("runtime_controls.selected_packs."):
             continue
@@ -662,7 +645,7 @@ def _archive_siege_runtime_control_signature(
 ) -> tuple[str, ...]:
     selection_map = _archive_siege_runtime_control_selection_map(runtime_controls, framework_id)
     return tuple(
-        selection_map.get(control_path, "") for control_path in PROJECT_RUNTIME_CONTROL_PATHS
+        selection_map.get(control_path, "") for control_path in SURFACED_RUNTIME_CONTROL_PATHS
     )
 
 
@@ -701,7 +684,7 @@ def _archive_siege_runtime_control_surfaces_cached(
 ) -> tuple[dict[str, Any], ...]:
     selected_by_path = {
         control_path: selected_id
-        for control_path, selected_id in zip(PROJECT_RUNTIME_CONTROL_PATHS, signature, strict=False)
+        for control_path, selected_id in zip(SURFACED_RUNTIME_CONTROL_PATHS, signature, strict=False)
     }
     controls = []
     for definition in _archive_siege_runtime_control_definitions_cached():
@@ -6232,11 +6215,19 @@ def _generic_runtime_controls_payload(project_id: str) -> dict[str, Any]:
             or _runtime_control_default_selection("runtime_controls.style_preset_id")
         ),
         "selected_packs": {
-            key: str(
-                selected.get(key)
-                or _runtime_control_default_selection(f"runtime_controls.selected_packs.{key}")
-            )
-            for key in RUNTIME_CONTROL_SELECTED_PACK_KEYS
+            **{
+                key: str(selected.get(key) or "")
+                for key in RUNTIME_CONTROL_SELECTED_PACK_KEYS
+            },
+            **{
+                key: str(
+                    selected.get(key)
+                    or _runtime_control_default_selection(
+                        f"runtime_controls.selected_packs.{key}"
+                    )
+                )
+                for key in SURFACED_RUNTIME_CONTROL_SELECTED_PACK_KEYS
+            },
         },
         "control_notes": (
             [str(item) for item in control_notes if str(item).strip()]
@@ -7403,17 +7394,8 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
             "runtime_controls.style_preset_id": _archive_siege_runtime_control_options(
                 "runtime_controls.style_preset_id"
             ),
-            "runtime_controls.selected_packs.voice_pack_id": _archive_siege_runtime_control_options(
-                "runtime_controls.selected_packs.voice_pack_id"
-            ),
-            "runtime_controls.selected_packs.diction_pack_id": _archive_siege_runtime_control_options(
-                "runtime_controls.selected_packs.diction_pack_id"
-            ),
             "runtime_controls.selected_packs.scene_lexicon_pack_id": _archive_siege_runtime_control_options(
                 "runtime_controls.selected_packs.scene_lexicon_pack_id"
-            ),
-            "runtime_controls.selected_packs.phrase_pattern_pack_id": _archive_siege_runtime_control_options(
-                "runtime_controls.selected_packs.phrase_pattern_pack_id"
             ),
             "runtime_controls.selected_packs.editorial_rule_pack_id": _archive_siege_runtime_control_options(
                 "runtime_controls.selected_packs.editorial_rule_pack_id"
@@ -7500,36 +7482,8 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
             selected_packs_props = runtime_props.setdefault("selected_packs", {}).setdefault(
                 "properties", {}
             )
-            selected_packs_props["voice_pack_id"] = {
-                "type": ["string", "null"],
-                "enum": [
-                    *(
-                        [
-                            option["id"]
-                            for option in _archive_siege_runtime_control_options(
-                                "runtime_controls.selected_packs.voice_pack_id"
-                            )
-                        ]
-                        or ["VP-CMD-SIEGE-CAPTAIN-V1"]
-                    ),
-                    None,
-                ],
-            }
-            selected_packs_props["diction_pack_id"] = {
-                "type": ["string", "null"],
-                "enum": [
-                    *(
-                        [
-                            option["id"]
-                            for option in _archive_siege_runtime_control_options(
-                                "runtime_controls.selected_packs.diction_pack_id"
-                            )
-                        ]
-                        or ["DP-MILITARY-COMMAND-BRIEF-V1"]
-                    ),
-                    None,
-                ],
-            }
+            selected_packs_props.pop("voice_pack_id", None)
+            selected_packs_props.pop("diction_pack_id", None)
             selected_packs_props["scene_lexicon_pack_id"] = {
                 "type": ["string", "null"],
                 "enum": [
@@ -7545,21 +7499,7 @@ def _artifact_editor_profile(artifact_id: str, artifact: dict) -> dict:
                     None,
                 ],
             }
-            selected_packs_props["phrase_pattern_pack_id"] = {
-                "type": ["string", "null"],
-                "enum": [
-                    *(
-                        [
-                            option["id"]
-                            for option in _archive_siege_runtime_control_options(
-                                "runtime_controls.selected_packs.phrase_pattern_pack_id"
-                            )
-                        ]
-                        or ["PPP-INSTRUCT-CLOCK-PRESSURE-V1"]
-                    ),
-                    None,
-                ],
-            }
+            selected_packs_props.pop("phrase_pattern_pack_id", None)
             selected_packs_props["editorial_rule_pack_id"] = {
                 "type": ["string", "null"],
                 "enum": [
@@ -8036,7 +7976,7 @@ def _predraft_required_artifact_ids() -> list[str]:
 def _predraft_runtime_control_missing_paths() -> list[str]:
     missing: list[str] = []
     selection_map = _archive_siege_runtime_control_selection_map()
-    for control_path in PROJECT_RUNTIME_CONTROL_PATHS:
+    for control_path in SURFACED_RUNTIME_CONTROL_PATHS:
         selected_id = selection_map.get(control_path, "")
         options = _archive_siege_runtime_control_options(control_path)
         option_ids = {option["id"] for option in options}

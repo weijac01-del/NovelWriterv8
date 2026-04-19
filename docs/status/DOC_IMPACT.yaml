@@ -4,7 +4,7 @@ active_issues_updated: false
 active_issues_changes: []
 current_state_sections:
   - "Runtime and validation footprint"
-justification: "Implemented repo-side substantive library contracts, generated target-family record libraries, added richness validation/promotion gating, rewired runtime control selectors to promoted reductions, and replaced aggregate repair precedent loading with record-library loading."
+justification: "Repaired the repo-side substantive library pass by fixing cross-record graph integrity, strengthening promotion/catalog/manifest validation, making scene lexicon runtime consumption substantive, hiding still-unwired promoted selectors, and keeping repair precedent loading record-based."
 related_code_paths:
   - "src/novelwriter/library_content/"
   - "src/novelwriter/content_pipeline/build.py"
@@ -19,4 +19,6 @@ verification_summary:
   - "repo-side target families validate against machine-enforced contracts"
   - "richness and coverage thresholds pass for all five target families"
   - "promotion manifest and promoted runtime catalogs regenerate from validated source libraries"
-  - "runtime-control selectors read promoted reductions instead of raw source records"
+  - "graph integrity now validates real linked-construct targets across all five target families"
+  - "scene lexicon selector/runtime path uses promoted reductions plus validated source fields"
+  - "voice/diction/phrase promoted families are not surfaced as live selectors until a truthful consumer exists"

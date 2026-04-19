@@ -55,7 +55,7 @@
     {
       "family": "phrase_pattern_pack",
       "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-QUESTION-TRAP-PUBLIC-REVEAL-V1",
+      "record_id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
       "relation": "supports_exchange_shape"
     },
     {

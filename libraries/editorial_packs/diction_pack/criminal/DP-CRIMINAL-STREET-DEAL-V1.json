@@ -62,13 +62,13 @@
     {
       "family": "voice_pack",
       "rationale": "Use a matching voice when command authority dominates diction.",
-      "record_id": "VP-COMMANDING-FIELD-LEADER-V1",
+      "record_id": "VP-CMD-FIELD-LEADER-V1",
       "relation": "tone_alignment"
     },
     {
       "family": "repair_precedents",
       "rationale": "Use diction precedent when terminology rings false.",
-      "record_id": "PREC-DICT-HIGH-TERMS-V1",
+      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],

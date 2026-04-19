@@ -32,13 +32,13 @@
     {
       "family": "scene_lexicon_pack",
       "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE_HANDOFF-V1",
+      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
       "relation": "setting_synergy"
     },
     {
       "family": "repair_precedents",
       "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-STALL-V1",
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],

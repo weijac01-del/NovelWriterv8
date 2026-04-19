@@ -55,13 +55,13 @@
     {
       "family": "phrase_pattern_pack",
       "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-REFUSAL-MITIGATION-LAST-CHANCE-V1",
+      "record_id": "PPP-REFUSE-CLOCK-PRESSURE-V1",
       "relation": "supports_exchange_shape"
     },
     {
       "family": "repair_precedents",
       "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-PACE-HIGH-STALL-V1",
+      "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],

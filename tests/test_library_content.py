@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from pydantic import ValidationError
@@ -10,11 +12,21 @@ from novelwriter.library_content import (
     build_repo_library_content,
     load_promotion_manifest,
     load_runtime_options_for_family,
+    load_source_library_record,
+    validate_promoted_library_outputs,
     validate_repo_library_content,
 )
 from novelwriter.library_content.models import SceneLexiconRecord
+from novelwriter.scene_engine import SceneDrafter, load_scene_lexicon
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _copy_library_repo(tmp_path: Path) -> Path:
+    repo_root = tmp_path / "repo"
+    shutil.copytree(REPO_ROOT / "libraries", repo_root / "libraries")
+    (repo_root / "content" / "00_governance").mkdir(parents=True, exist_ok=True)
+    return repo_root
 
 
 def test_scene_lexicon_contract_rejects_thin_records() -> None:
@@ -77,6 +89,53 @@ def test_repo_library_validation_reports_all_target_families() -> None:
     assert all(item["score"]["total"] == 25 for item in families.values())
 
 
+def test_repo_library_graph_links_resolve_across_all_families() -> None:
+    source_roots = [
+        REPO_ROOT / "libraries" / "editorial_packs" / "scene_lexicon_pack",
+        REPO_ROOT / "libraries" / "editorial_packs" / "diction_pack",
+        REPO_ROOT / "libraries" / "editorial_packs" / "voice_pack",
+        REPO_ROOT / "libraries" / "editorial_packs" / "phrase_pattern_pack",
+        REPO_ROOT / "libraries" / "repair_precedents",
+    ]
+    record_index: dict[str, str] = {}
+    source_files: list[Path] = []
+    for root in source_roots:
+        for path in root.glob("**/*.json"):
+            if "promoted_runtime" in path.parts:
+                continue
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            record_index[payload["record_id"]] = payload["family"]
+            source_files.append(path)
+    for path in source_files:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        for link in payload.get("linked_constructs", []):
+            assert link["record_id"] in record_index
+            assert record_index[link["record_id"]] == link["family"]
+
+
+def test_repo_library_validation_fails_on_broken_link(tmp_path: Path) -> None:
+    repo_root = _copy_library_repo(tmp_path)
+    scene_record = (
+        repo_root
+        / "libraries"
+        / "editorial_packs"
+        / "scene_lexicon_pack"
+        / "industrial_hazardous"
+        / "SLX-INDH-URGENT-INSTRUCTION-V1.json"
+    )
+    payload = json.loads(scene_record.read_text(encoding="utf-8"))
+    payload["linked_constructs"][0]["record_id"] = "PPP-MISSING-LINK-V1"
+    scene_record.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    report = validate_repo_library_content(repo_root)
+    families = {item["family"]: item for item in report["families"]}
+    assert families["scene_lexicon_pack"]["passed"] is False
+    assert any(
+        "PPP-MISSING-LINK-V1" in reason
+        for reason in families["scene_lexicon_pack"]["failure_reasons"]
+    )
+
+
 def test_repo_library_build_emits_manifest_and_runtime_catalog() -> None:
     build_repo_library_content(REPO_ROOT)
     manifest = load_promotion_manifest(REPO_ROOT)
@@ -105,3 +164,67 @@ def test_repo_library_build_emits_manifest_and_runtime_catalog() -> None:
     payload = json.loads(scene_payload_path.read_text(encoding="utf-8"))
     assert payload["schema_version"] == "library.runtime-option-record.v1"
     assert payload["record_id"] == "VP-CMD-SIEGE-CAPTAIN-V1"
+
+
+def test_promoted_validation_detects_stale_runtime_outputs_and_catalogs(tmp_path: Path) -> None:
+    repo_root = _copy_library_repo(tmp_path)
+    build_repo_library_content(repo_root, governance_root=repo_root / "content" / "00_governance")
+
+    promoted_scene = (
+        repo_root
+        / "libraries"
+        / "editorial_packs"
+        / "promoted_runtime"
+        / "scene_lexicon_pack"
+        / "SLX-INDH-URGENT-INSTRUCTION-V1.json"
+    )
+    promoted_payload = json.loads(promoted_scene.read_text(encoding="utf-8"))
+    promoted_payload["summary"] = "stale summary"
+    promoted_scene.write_text(
+        json.dumps(promoted_payload, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(RuntimeError, match="stale or incoherent"):
+        validate_promoted_library_outputs(repo_root)
+
+    build_repo_library_content(repo_root, governance_root=repo_root / "content" / "00_governance")
+    catalog_path = (
+        repo_root
+        / "libraries"
+        / "editorial_packs"
+        / "promoted_runtime"
+        / "runtime_option_catalog.json"
+    )
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    catalog["families"]["voice_pack"]["records"].pop()
+    catalog_path.write_text(json.dumps(catalog, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="catalog is stale or inconsistent"):
+        validate_promoted_library_outputs(repo_root)
+
+
+def test_scene_engine_uses_selected_promoted_scene_record() -> None:
+    lexicon = load_scene_lexicon("SLX-INDH-URGENT-INSTRUCTION-V1")
+    source_record = load_source_library_record(
+        "scene_lexicon_pack",
+        "SLX-INDH-URGENT-INSTRUCTION-V1",
+    )
+    assert lexicon["record_id"] == "SLX-INDH-URGENT-INSTRUCTION-V1"
+    assert source_record is not None
+    assert lexicon["record"]["record_id"] == source_record["record_id"]
+
+    scene = SimpleNamespace(
+        word_count_target=900,
+        pov_character="Mara",
+        setting_snapshot="A furnace catwalk above the sorting line.",
+        emotional_state_in="contained",
+        emotional_state_out="decisive",
+        conflict_type="urgent command conflict",
+        scene_objectives=[SimpleNamespace(type="goal", description="stabilize the failing line")],
+        pacing_notes="fast, clipped, escalating",
+        information_revealed=["the backup valves were sabotaged"],
+    )
+    prompt = SceneDrafter._build_prompt(scene, {"chapter": "7"}, lexicon)
+    assert "Scene lexicon control:" in prompt
+    assert "Prioritize sensory channels:" in prompt
+    assert "Use action affordances such as:" in prompt
+    assert "Continuity risks to preserve:" in prompt

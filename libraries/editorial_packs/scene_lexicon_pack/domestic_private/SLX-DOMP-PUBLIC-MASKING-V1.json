@@ -55,13 +55,13 @@
     {
       "family": "phrase_pattern_pack",
       "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-HOSTILE-COMPLIANCE-PUBLIC-FACADE-V1",
+      "record_id": "PPP-HOSTILE-PUBLIC-REVEAL-V1",
       "relation": "supports_exchange_shape"
     },
     {
       "family": "repair_precedents",
       "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-RELN-MEDIUM-WITNESS-V1",
+      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
       "relation": "repair_route"
     }
   ],

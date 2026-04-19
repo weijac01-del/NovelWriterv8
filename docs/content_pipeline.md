@@ -194,8 +194,13 @@ Rules implemented now for that lane:
 - source records stay repo-side under `libraries/`
 - target families are authored as one-record-per-file libraries
 - machine-enforced family contracts validate the source records
+- graph integrity is validated across linked constructs before promotion
 - richness/coverage validation must pass before promotion
-- only reduced runtime-safe outputs under `libraries/*/promoted_runtime/` are surfaced to runtime-control selectors
+- promoted outputs, runtime catalogs, and the manifest must stay coherent with the current source records
+- only reduced runtime-safe outputs under `libraries/*/promoted_runtime/` are eligible for runtime consumption
+- current live runtime use is partial:
+  - `scene_lexicon_pack` is consumed by `scene_engine.py` through one selected/default promoted record plus its validated source record fields
+  - `voice_pack`, `diction_pack`, and `phrase_pattern_pack` are promoted repo-side but are **not** currently surfaced as live runtime-control selectors because they do not yet have honest downstream consumers
 - raw heavy source records are not used directly by the runtime-control UI
 
 `editorial_rule_pack` and `narrative_graph` remain on their existing direct-file loading paths.
@@ -211,9 +216,13 @@ The content build validates:
 - runtime-bundle leakage of provenance-only/source-index/corpus payloads
 - raw payload leakage in runtime surface bundle items
 - repo-side library family contracts for the five target substantive families
+- linked-construct target existence and family/ID consistency across the five target families
 - richness thresholds (count, thickness, variety, machine usability, downstream usefulness)
 - promotion gating for repo-side substantive library families
 - reduced runtime option outputs emitted from validated source libraries only
+- promoted-output/source-record coherence
+- runtime catalog coherence with the current promoted output set
+- stale manifest/runtime artifact drift after source-record edits
 
 ## Commands
 

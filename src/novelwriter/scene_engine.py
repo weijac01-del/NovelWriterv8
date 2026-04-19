@@ -627,16 +627,55 @@ class SceneDrafter:
         for key, value in context.items():
             lines.append(f"{key}: {value}")
         if lexicon:
-            signals = lexicon.get("signals")
-            if isinstance(signals, list) and signals:
-                signal_labels = [
-                    s.get("label") or s.get("name") or str(s)
-                    for s in signals
-                    if isinstance(s, dict) and (s.get("label") or s.get("name"))
-                ]
-                if signal_labels:
-                    signal_str = ", ".join(signal_labels[:10])
-                    lines.append(f"Scene variety signals (apply where relevant): {signal_str}.")
+            record = lexicon.get("record", {}) if isinstance(lexicon.get("record"), dict) else {}
+            label = lexicon.get("label")
+            if isinstance(label, str) and label.strip():
+                lines.append(f"Scene lexicon control: {label}.")
+            summary = lexicon.get("summary")
+            if isinstance(summary, str) and summary.strip():
+                lines.append(f"Scene lexicon summary: {summary}")
+            sensory = record.get("sensory_channels")
+            if isinstance(sensory, list) and sensory:
+                lines.append(
+                    "Prioritize sensory channels: "
+                    + ", ".join(str(item) for item in sensory[:3])
+                    + "."
+                )
+            actions = record.get("action_affordances")
+            if isinstance(actions, list) and actions:
+                lines.append(
+                    "Use action affordances such as: "
+                    + " | ".join(str(item) for item in actions[:2])
+                    + "."
+                )
+            interactions = record.get("interaction_affordances")
+            if isinstance(interactions, list) and interactions:
+                lines.append(
+                    "Interaction pressure should exploit: "
+                    + " | ".join(str(item) for item in interactions[:2])
+                    + "."
+                )
+            pressure = (
+                record.get("emotional_pressure_profile")
+                if isinstance(record.get("emotional_pressure_profile"), dict)
+                else {}
+            )
+            if pressure:
+                baseline = pressure.get("baseline")
+                triggers = pressure.get("escalation_triggers")
+                if isinstance(baseline, str) and baseline.strip():
+                    lines.append(f"Pressure baseline: {baseline}.")
+                if isinstance(triggers, list) and triggers:
+                    lines.append(
+                        "Escalate when: " + ", ".join(str(item) for item in triggers[:2]) + "."
+                    )
+            continuity_risks = record.get("continuity_risks")
+            if isinstance(continuity_risks, list) and continuity_risks:
+                lines.append(
+                    "Continuity risks to preserve: "
+                    + " | ".join(str(item) for item in continuity_risks[:2])
+                    + "."
+                )
         return "\n".join(lines)
 
     @staticmethod
@@ -1267,27 +1306,26 @@ class SetupPayoffTracker:
 _scene_engine_logger = logging.getLogger(__name__)
 
 
-def load_scene_lexicon() -> dict:
-    """Load promoted scene lexicon signals for richer scene variety."""
+def load_scene_lexicon(record_id: str | None = None) -> dict:
+    """Load one validated promoted scene lexicon record plus its source payload."""
     try:
-        from novelwriter.library_content import load_runtime_options_for_family
-
-        options = load_runtime_options_for_family("scene_lexicon_pack")
-    except Exception as exc:  # pragma: no cover - defensive fail-open
-        _scene_engine_logger.warning("Failed to load promoted scene lexicon catalog: %s", exc)
-        return {}
-    if not options:
-        _scene_engine_logger.warning(
-            "Promoted scene lexicon catalog is empty — returning empty dict."
+        from novelwriter.library_content import (
+            load_promoted_runtime_record,
+            load_source_library_record,
         )
+
+        promoted_record = load_promoted_runtime_record("scene_lexicon_pack", record_id)
+        source_record = load_source_library_record("scene_lexicon_pack", record_id)
+    except Exception as exc:  # pragma: no cover - defensive fail-open
+        _scene_engine_logger.warning("Failed to load promoted scene lexicon record: %s", exc)
+        return {}
+    if promoted_record is None or source_record is None:
+        _scene_engine_logger.warning("Promoted scene lexicon record is unavailable.")
         return {}
     return {
-        "signals": [
-            {
-                "id": option.get("id"),
-                "label": option.get("label"),
-                "summary": option.get("summary"),
-            }
-            for option in options
-        ]
+        "record_id": promoted_record.get("record_id"),
+        "label": promoted_record.get("label"),
+        "summary": promoted_record.get("summary"),
+        "selection_cues": list(promoted_record.get("selection_cues", [])),
+        "record": source_record,
     }

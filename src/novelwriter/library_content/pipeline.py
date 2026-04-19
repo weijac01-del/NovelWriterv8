@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import lru_cache
@@ -155,6 +155,52 @@ def _load_family_records(repo_root: Path, family: str) -> list[LoadedRecord]:
         record = model.model_validate(payload)
         records.append(LoadedRecord(family=family, source_path=path, record=record))
     return records
+
+
+def _load_all_family_records(repo_root: Path) -> dict[str, list[LoadedRecord]]:
+    return {family: _load_family_records(repo_root, family) for family in TARGET_FAMILIES}
+
+
+def _build_record_index(
+    family_records: dict[str, list[LoadedRecord]],
+) -> tuple[dict[str, LoadedRecord], dict[str, list[str]]]:
+    index: dict[str, LoadedRecord] = {}
+    failures_by_family: dict[str, list[str]] = defaultdict(list)
+    for family, records in family_records.items():
+        for loaded in records:
+            existing = index.get(loaded.record.record_id)
+            if existing is not None:
+                message = (
+                    f"Duplicate record_id {loaded.record.record_id} appears in both "
+                    f"{existing.family} and {family}."
+                )
+                failures_by_family[existing.family].append(message)
+                failures_by_family[family].append(message)
+                continue
+            index[loaded.record.record_id] = loaded
+    return index, failures_by_family
+
+
+def _validate_graph_integrity(
+    family_records: dict[str, list[LoadedRecord]],
+) -> dict[str, list[str]]:
+    record_index, failures_by_family = _build_record_index(family_records)
+    for family, records in family_records.items():
+        for loaded in records:
+            for link in loaded.record.linked_constructs:
+                target = record_index.get(link.record_id)
+                if target is None:
+                    failures_by_family[family].append(
+                        f"{loaded.record.record_id} links to missing "
+                        f"{link.family}:{link.record_id}."
+                    )
+                    continue
+                if target.family != link.family:
+                    failures_by_family[family].append(
+                        f"{loaded.record.record_id} links to {link.record_id} as {link.family}, "
+                        f"but the real family is {target.family}."
+                    )
+    return failures_by_family
 
 
 def _score_count(record_count: int, required_minimum: int) -> tuple[int, list[str]]:
@@ -376,28 +422,27 @@ def _runtime_record_payload(loaded: LoadedRecord, repo_root: Path) -> RuntimeOpt
     )
 
 
-def _emit_family_runtime_outputs(
+def _expected_family_runtime_state(
     repo_root: Path,
     family: str,
     records: list[LoadedRecord],
-) -> list[str]:
-    promoted_root = _promoted_root(repo_root, family)
-    if promoted_root.exists():
-        for existing in promoted_root.glob("**/*.json"):
-            existing.unlink()
-    promoted_root.mkdir(parents=True, exist_ok=True)
-    output_paths: list[str] = []
-    option_entries: list[RuntimeOptionEntry] = []
+) -> dict[str, Any]:
     default_record_id = _default_record_id(records)
     ordered_records = sorted(
         records,
         key=lambda item: (item.record.record_id != default_record_id, item.record.record_id),
     )
+    runtime_files: dict[str, dict[str, Any]] = {}
+    option_entries: list[dict[str, Any]] = []
     for loaded in ordered_records:
         runtime_record = _runtime_record_payload(loaded, repo_root)
-        runtime_path = promoted_root / f"{loaded.record.record_id}.json"
-        _write_json(runtime_path, runtime_record.model_dump())
-        output_paths.append(str(runtime_path.relative_to(repo_root)))
+        runtime_path = _promoted_root(repo_root, family) / f"{loaded.record.record_id}.json"
+        runtime_payload = runtime_record.model_dump()
+        promoted_relative_path = str(runtime_path.relative_to(repo_root))
+        runtime_files[loaded.record.record_id] = {
+            "path": promoted_relative_path,
+            "payload": runtime_payload,
+        }
         option_entries.append(
             RuntimeOptionEntry(
                 id=runtime_record.record_id,
@@ -409,31 +454,46 @@ def _emit_family_runtime_outputs(
                     "notes": runtime_record.provenance.notes,
                 },
                 gating_status="validated-promoted",
-                source_path=str(runtime_path.relative_to(repo_root)),
-            )
+                source_path=promoted_relative_path,
+            ).model_dump()
         )
-    catalog_path = _runtime_catalog_path(repo_root, family)
-    existing_catalog = _read_json(catalog_path) if catalog_path.exists() else {"families": {}}
-    families = existing_catalog.get("families", {}) if isinstance(existing_catalog, dict) else {}
-    families[family] = RuntimeOptionFamilyRegistry(
-        family=family,
-        promoted=True,
-        default_record_id=default_record_id,
-        records=option_entries,
-    ).model_dump()
-    _write_json(
-        catalog_path,
-        {"schema_version": "library.runtime-option-catalog.v1", "families": families},
-    )
-    output_paths.append(str(catalog_path.relative_to(repo_root)))
-    return output_paths
+    return {
+        "family": family,
+        "default_record_id": default_record_id,
+        "runtime_files": runtime_files,
+        "catalog_entry": RuntimeOptionFamilyRegistry(
+            family=family,
+            promoted=True,
+            default_record_id=default_record_id,
+            records=[RuntimeOptionEntry.model_validate(item) for item in option_entries],
+        ).model_dump(),
+    }
+
+
+def _write_family_runtime_outputs(
+    repo_root: Path,
+    family_state: dict[str, Any],
+) -> list[str]:
+    promoted_root = _promoted_root(repo_root, str(family_state["family"]))
+    if promoted_root.exists():
+        for existing in promoted_root.glob("**/*.json"):
+            existing.unlink()
+    promoted_root.mkdir(parents=True, exist_ok=True)
+    output_paths: list[str] = []
+    for runtime_file in family_state["runtime_files"].values():
+        relative_path = str(runtime_file["path"])
+        _write_json(repo_root / relative_path, runtime_file["payload"])
+        output_paths.append(relative_path)
+    return sorted(output_paths)
 
 
 def validate_repo_library_content(repo_root: Path | None = None) -> dict[str, Any]:
     repo_root = repo_root or REPO_ROOT
+    family_records = _load_all_family_records(repo_root)
+    graph_failures = _validate_graph_integrity(family_records)
     family_reports: list[FamilyValidationReport] = []
     for family in TARGET_FAMILIES:
-        records = _load_family_records(repo_root, family)
+        records = family_records[family]
         required_minimum = FAMILY_MINIMUMS[family]
         count_score, count_failures = _score_count(len(records), required_minimum)
         thickness_score, thickness_failures = _score_thickness(records)
@@ -446,6 +506,7 @@ def validate_repo_library_content(repo_root: Path | None = None) -> dict[str, An
             *variety_failures,
             *machine_failures,
             *impact_failures,
+            *graph_failures.get(family, []),
         ]
         score = RichnessScore(
             record_count=count_score,
@@ -487,20 +548,50 @@ def build_repo_library_content(
         report["family"]: FamilyValidationReport.model_validate(report)
         for report in validation["families"]
     }
+    family_records = _load_all_family_records(repo_root)
+    family_states: dict[str, dict[str, Any]] = {}
     report_models: list[FamilyValidationReport] = []
     promoted_family_ids: dict[str, list[str]] = {}
     for family in TARGET_FAMILIES:
-        records = _load_family_records(repo_root, family)
+        records = family_records[family]
         report = reports_by_family[family]
         if not report.passed:
             raise LibraryContentError(
                 f"Family {family} failed richness validation: {'; '.join(report.failure_reasons)}"
             )
-        output_paths = _emit_family_runtime_outputs(repo_root, family, records)
-        report_models.append(
-            report.model_copy(update={"promoted": True, "output_paths": output_paths})
-        )
+        family_states[family] = _expected_family_runtime_state(repo_root, family, records)
         promoted_family_ids[family] = [record.record.record_id for record in records]
+    editorial_families = [family for family in TARGET_FAMILIES if family != "repair_precedents"]
+    editorial_catalog_payload = {
+        "schema_version": "library.runtime-option-catalog.v1",
+        "families": {
+            family: family_states[family]["catalog_entry"] for family in editorial_families
+        },
+    }
+    repair_catalog_payload = {
+        "schema_version": "library.runtime-option-catalog.v1",
+        "families": {
+            "repair_precedents": family_states["repair_precedents"]["catalog_entry"],
+        },
+    }
+    editorial_catalog_path = str(
+        _runtime_catalog_path(repo_root, "scene_lexicon_pack").relative_to(repo_root)
+    )
+    repair_catalog_path = str(
+        _runtime_catalog_path(repo_root, "repair_precedents").relative_to(repo_root)
+    )
+    for family in TARGET_FAMILIES:
+        output_paths = _write_family_runtime_outputs(repo_root, family_states[family])
+        output_paths.append(
+            repair_catalog_path if family == "repair_precedents" else editorial_catalog_path
+        )
+        report_models.append(
+            reports_by_family[family].model_copy(
+                update={"promoted": True, "output_paths": sorted(output_paths)}
+            )
+        )
+    _write_json(repo_root / editorial_catalog_path, editorial_catalog_payload)
+    _write_json(repo_root / repair_catalog_path, repair_catalog_payload)
     manifest = PromotionManifest(
         version="v2",
         generated_by="library_content_pipeline.v1",
@@ -545,6 +636,16 @@ def build_repo_library_content(
 
 def validate_promoted_library_outputs(repo_root: Path | None = None) -> dict[str, Any]:
     repo_root = repo_root or REPO_ROOT
+    current_validation = validate_repo_library_content(repo_root)
+    current_reports = {
+        item["family"]: FamilyValidationReport.model_validate(item)
+        for item in current_validation["families"]
+    }
+    family_records = _load_all_family_records(repo_root)
+    family_states = {
+        family: _expected_family_runtime_state(repo_root, family, family_records[family])
+        for family in TARGET_FAMILIES
+    }
     manifest = load_promotion_manifest(repo_root)
     reports = {
         item["family"]: FamilyValidationReport.model_validate(item)
@@ -555,27 +656,94 @@ def validate_promoted_library_outputs(repo_root: Path | None = None) -> dict[str
         raise LibraryContentError(
             f"Promotion manifest is missing family reports for: {', '.join(missing_reports)}"
         )
-    for family, report in reports.items():
-        if family not in TARGET_FAMILIES:
-            continue
+    for family in TARGET_FAMILIES:
+        report = reports[family]
+        current_report = current_reports[family]
         if not report.passed or not report.promoted:
             raise LibraryContentError(
                 f"Family {family} is not marked as passed/promoted in the manifest."
             )
-        if not report.output_paths:
-            raise LibraryContentError(f"Family {family} has no promoted output paths.")
-        for output_path in report.output_paths:
-            if not (repo_root / output_path).exists():
+        if current_report.failure_reasons:
+            raise LibraryContentError(
+                f"Family {family} no longer validates cleanly: "
+                f"{'; '.join(current_report.failure_reasons)}"
+            )
+        expected_state = family_states[family]
+        if report.default_record_id != expected_state["default_record_id"]:
+            raise LibraryContentError(
+                f"Manifest default for {family} is stale: {report.default_record_id!r} "
+                f"!= {expected_state['default_record_id']!r}."
+            )
+        if report.record_count != current_report.record_count:
+            raise LibraryContentError(
+                f"Manifest record count for {family} is stale: "
+                f"{report.record_count} != {current_report.record_count}."
+            )
+        if report.coverage != current_report.coverage or report.score != current_report.score:
+            raise LibraryContentError(f"Manifest validation metrics for {family} are stale.")
+        expected_output_paths = sorted(
+            [
+                *(item["path"] for item in expected_state["runtime_files"].values()),
+                str(_runtime_catalog_path(repo_root, family).relative_to(repo_root)),
+            ]
+        )
+        if sorted(report.output_paths) != expected_output_paths:
+            raise LibraryContentError(
+                f"Manifest output paths for {family} do not match current output."
+            )
+        promoted_root = _promoted_root(repo_root, family)
+        actual_files = sorted(
+            str(path.relative_to(repo_root)) for path in promoted_root.glob("*.json")
+        )
+        expected_files = sorted(item["path"] for item in expected_state["runtime_files"].values())
+        if actual_files != expected_files:
+            raise LibraryContentError(
+                f"Promoted file set for {family} is stale: {actual_files!r} != {expected_files!r}."
+            )
+        for record_id, runtime_file in expected_state["runtime_files"].items():
+            actual_path = repo_root / str(runtime_file["path"])
+            if not actual_path.exists():
                 raise LibraryContentError(
-                    f"Promoted output {output_path} for family {family} does not exist."
+                    f"Promoted output for {family}:{record_id} "
+                    f"is missing at {runtime_file['path']}."
                 )
+            actual_payload = _read_json(actual_path)
+            if actual_payload != runtime_file["payload"]:
+                raise LibraryContentError(
+                    f"Promoted output for {family}:{record_id} is stale or incoherent with source."
+                )
+    expected_editorial_catalog = {
+        "schema_version": "library.runtime-option-catalog.v1",
+        "families": {
+            family: family_states[family]["catalog_entry"]
+            for family in TARGET_FAMILIES
+            if family != "repair_precedents"
+        },
+    }
+    expected_repair_catalog = {
+        "schema_version": "library.runtime-option-catalog.v1",
+        "families": {
+            "repair_precedents": family_states["repair_precedents"]["catalog_entry"],
+        },
+    }
     editorial_catalog = load_runtime_option_catalog(repo_root)
     repair_catalog = load_repair_runtime_option_catalog(repo_root)
-    for family in TARGET_FAMILIES:
-        catalog = repair_catalog if family == "repair_precedents" else editorial_catalog
-        families = catalog.get("families", {}) if isinstance(catalog, dict) else {}
-        if family not in families:
-            raise LibraryContentError(f"Runtime option catalog is missing family {family}.")
+    if editorial_catalog != expected_editorial_catalog:
+        raise LibraryContentError("Editorial promoted runtime catalog is stale or inconsistent.")
+    if repair_catalog != expected_repair_catalog:
+        raise LibraryContentError("Repair promoted runtime catalog is stale or inconsistent.")
+    expected_promoted_asset_ids = sorted(
+        record.record.record_id
+        for family, records in family_records.items()
+        if family != "repair_precedents"
+        for record in records
+    )
+    actual_promoted_asset_ids = sorted(
+        str(record_id)
+        for record_id in manifest.get("runtime_option_ingestion", {}).get("promoted_asset_ids", [])
+    )
+    if actual_promoted_asset_ids != expected_promoted_asset_ids:
+        raise LibraryContentError("Promotion manifest promoted_asset_ids are stale or incomplete.")
     return {
         "promoted_family_count": len(TARGET_FAMILIES),
         "manifest_path": str(_promotion_manifest_path(repo_root).relative_to(repo_root)),
@@ -647,6 +815,41 @@ def load_runtime_options_for_family(
     family_entry = families.get(family, {})
     records = family_entry.get("records", []) if isinstance(family_entry, dict) else []
     return records if isinstance(records, list) else []
+
+
+def load_promoted_runtime_record(
+    family: str,
+    record_id: str | None = None,
+    repo_root: Path | None = None,
+) -> dict[str, Any] | None:
+    repo_root = repo_root or REPO_ROOT
+    options = load_runtime_options_for_family(family, repo_root)
+    if not options:
+        return None
+    selected = next((item for item in options if item.get("id") == record_id), None)
+    if selected is None:
+        selected = options[0]
+    source_path = selected.get("source_path")
+    if not isinstance(source_path, str):
+        return None
+    return load_runtime_option_payload(source_path, repo_root)
+
+
+def load_source_library_record(
+    family: str,
+    record_id: str | None = None,
+    repo_root: Path | None = None,
+) -> dict[str, Any] | None:
+    runtime_record = load_promoted_runtime_record(family, record_id, repo_root)
+    if runtime_record is None:
+        return None
+    source_record_path = runtime_record.get("source_record_path")
+    if not isinstance(source_record_path, str):
+        return None
+    absolute_path = (repo_root or REPO_ROOT) / source_record_path
+    if not absolute_path.exists():
+        return None
+    return _read_json(absolute_path)
 
 
 def clear_library_content_caches() -> None:

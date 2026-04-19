@@ -26,7 +26,7 @@
       "failure_reasons": [],
       "family": "scene_lexicon_pack",
       "output_paths": [
-        "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-URGENT-INSTRUCTION-V1.json",
+        "libraries/editorial_packs/promoted_runtime/runtime_option_catalog.json",
         "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-AFTERSHOCK-TRIAGE-V1.json",
         "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-BAD-NEWS-WAIT-V1.json",
         "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-CERM-EVIDENCE-SEARCH-V1.json",
@@ -66,6 +66,7 @@
         "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-PUBLIC-MASKING-V1.json",
         "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-STATUS-NEGOTIATION-V1.json",
         "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-SURVEILLANCE-HANDOFF-V1.json",
+        "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INDH-URGENT-INSTRUCTION-V1.json",
         "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-AFTERSHOCK-TRIAGE-V1.json",
         "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-BAD-NEWS-WAIT-V1.json",
         "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-INST-EVIDENCE-SEARCH-V1.json",
@@ -125,8 +126,7 @@
         "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-PUBLIC-MASKING-V1.json",
         "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-STATUS-NEGOTIATION-V1.json",
         "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-SURVEILLANCE-HANDOFF-V1.json",
-        "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-URGENT-INSTRUCTION-V1.json",
-        "libraries/editorial_packs/promoted_runtime/runtime_option_catalog.json"
+        "libraries/editorial_packs/promoted_runtime/scene_lexicon_pack/SLX-WILD-URGENT-INSTRUCTION-V1.json"
       ],
       "passed": true,
       "promoted": true,
@@ -160,13 +160,13 @@
       "failure_reasons": [],
       "family": "diction_pack",
       "output_paths": [
-        "libraries/editorial_packs/promoted_runtime/diction_pack/DP-MILITARY-COMMAND-BRIEF-V1.json",
         "libraries/editorial_packs/promoted_runtime/diction_pack/DP-ACADEMIC-THEORETICAL-V1.json",
         "libraries/editorial_packs/promoted_runtime/diction_pack/DP-ARISTOCRATIC-COURTLY-V1.json",
         "libraries/editorial_packs/promoted_runtime/diction_pack/DP-BUREAUCRATIC-CASEWORK-V1.json",
         "libraries/editorial_packs/promoted_runtime/diction_pack/DP-CRIMINAL-STREET-DEAL-V1.json",
         "libraries/editorial_packs/promoted_runtime/diction_pack/DP-LEGAL-TRIAL-PREP-V1.json",
         "libraries/editorial_packs/promoted_runtime/diction_pack/DP-MEDICAL-TRIAGE-V1.json",
+        "libraries/editorial_packs/promoted_runtime/diction_pack/DP-MILITARY-COMMAND-BRIEF-V1.json",
         "libraries/editorial_packs/promoted_runtime/diction_pack/DP-OCCULT-RITUAL-INSTRUCTION-V1.json",
         "libraries/editorial_packs/promoted_runtime/diction_pack/DP-RELIGIOUS-DEVOTIONAL-V1.json",
         "libraries/editorial_packs/promoted_runtime/diction_pack/DP-RURAL-MANUAL-LABOR-V1.json",
@@ -206,7 +206,7 @@
       "failure_reasons": [],
       "family": "voice_pack",
       "output_paths": [
-        "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CMD-SIEGE-CAPTAIN-V1.json",
+        "libraries/editorial_packs/promoted_runtime/runtime_option_catalog.json",
         "libraries/editorial_packs/promoted_runtime/voice_pack/VP-BRT-RESEARCH-V1.json",
         "libraries/editorial_packs/promoted_runtime/voice_pack/VP-BRT-SEMINAR-V1.json",
         "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CHR-POLITICIAN-V1.json",
@@ -214,6 +214,7 @@
         "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CLP-DETECTIVE-V1.json",
         "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CLP-DISPATCH-V1.json",
         "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CMD-FIELD-LEADER-V1.json",
+        "libraries/editorial_packs/promoted_runtime/voice_pack/VP-CMD-SIEGE-CAPTAIN-V1.json",
         "libraries/editorial_packs/promoted_runtime/voice_pack/VP-EVS-SURVIVOR-V1.json",
         "libraries/editorial_packs/promoted_runtime/voice_pack/VP-EVS-WITNESS-V1.json",
         "libraries/editorial_packs/promoted_runtime/voice_pack/VP-EXH-HOUSEHOLD-V1.json",
@@ -229,8 +230,7 @@
         "libraries/editorial_packs/promoted_runtime/voice_pack/VP-VOL-GANG-V1.json",
         "libraries/editorial_packs/promoted_runtime/voice_pack/VP-VOL-WARLORD-V1.json",
         "libraries/editorial_packs/promoted_runtime/voice_pack/VP-WRM-CAREGIVER-V1.json",
-        "libraries/editorial_packs/promoted_runtime/voice_pack/VP-WRM-CREW-CHIEF-V1.json",
-        "libraries/editorial_packs/promoted_runtime/runtime_option_catalog.json"
+        "libraries/editorial_packs/promoted_runtime/voice_pack/VP-WRM-CREW-CHIEF-V1.json"
       ],
       "passed": true,
       "promoted": true,
@@ -262,7 +262,6 @@
       "failure_reasons": [],
       "family": "phrase_pattern_pack",
       "output_paths": [
-        "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-CLOCK-PRESSURE-V1.json",
         "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-AFTERMATH-LEDGER-V1.json",
         "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-CHECKBACK-V1.json",
         "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-ALIGN-CLOCK-PRESSURE-V1.json",
@@ -297,6 +296,7 @@
         "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-HOSTILE-STATUS-ASYMMETRY-V1.json",
         "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-AFTERMATH-LEDGER-V1.json",
         "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-CHECKBACK-V1.json",
+        "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-CLOCK-PRESSURE-V1.json",
         "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-HIDDEN-RESISTANCE-V1.json",
         "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-MISREAD-SIGNAL-V1.json",
         "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/PPP-INSTRUCT-PRIVATE-LOCK-V1.json",
@@ -374,8 +374,8 @@
       "failure_reasons": [],
       "family": "repair_precedents",
       "output_paths": [
-        "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-HIGH-PUBLIC-V1.json",
         "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-CRITICAL-GLOBAL-V1.json",
+        "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-HIGH-PUBLIC-V1.json",
         "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-HIGH2-CASCADE-V1.json",
         "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-LOW-LOCAL-V1.json",
         "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-MEDIUM-HOLDING-V1.json",

@@ -43,12 +43,18 @@ def _precedent_view(record: RepairPrecedentRecord) -> dict[str, Any]:
 
 def load_revision_precedents() -> list[dict[str, Any]]:
     precedents: list[dict[str, Any]] = []
+    errors: list[str] = []
     for path in _iter_precedent_files():
         try:
             record = RepairPrecedentRecord.model_validate_json(path.read_text(encoding="utf-8"))
-        except Exception:
+        except Exception as exc:
+            errors.append(f"{path.name}: {exc}")
             continue
         precedents.append(_precedent_view(record))
+    if errors:
+        raise RuntimeError(
+            "Repair precedent library contains invalid records: " + "; ".join(errors)
+        )
     return precedents
 
 

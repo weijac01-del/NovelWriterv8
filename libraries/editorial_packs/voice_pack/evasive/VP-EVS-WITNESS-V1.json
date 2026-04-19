@@ -79,7 +79,7 @@
     {
       "family": "repair_precedents",
       "rationale": "Use the voice precedent when this archetype collapses into generic dialogue.",
-      "record_id": "PREC-VOICE-HIGH-STATUS-V1",
+      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
