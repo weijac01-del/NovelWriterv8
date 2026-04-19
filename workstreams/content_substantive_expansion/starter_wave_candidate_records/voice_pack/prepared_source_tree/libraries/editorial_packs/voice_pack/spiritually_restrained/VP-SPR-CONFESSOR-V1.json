@@ -15,15 +15,15 @@
   "directness_profile": "Confessor restrained voice: guided absolution under doctrinal guardrails.",
   "downstream_uses": [
     {
-      "guidance": "Apply VP-SPR-CONFESSOR-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "guidance": "When generating new lines, enforce the pastoral absolution with doctrine-care balance turn-shape and lexical boundaries so responses stay operationally plausible for VP-SPR-CONFESSOR-V1.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Flag lines that omit VP-SPR-CONFESSOR-V1 stress behavior or replace it with sibling-pair defaults.",
+      "guidance": "During review, flag passages where VP-SPR-CONFESSOR-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Restore pastoral call-and-response rhythm and mercy-doctrine balance.",
+      "guidance": "For revision passes, restore stress-shift progression specific to pastoral absolution with doctrine-care balance, then re-check false-note signals and linked construct alignment.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "literary"
   ],
   "hedging_profile": "low",
-  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "humor_profile": "Humor is gentle and sparing, aimed at humility rather than dominance. In this variant (confessor), humor cadence must remain compatible with pastoral listening where doctrine and mercy must remain in tension.",
   "idiolect": {
     "directness": "low",
     "formality": "high",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "Selected to anchor VP-SPR-CONFESSOR-V1 to domain diction pathways specific to its role context.",
+      "rationale": "VP-SPR-CONFESSOR-V1 needs this diction lane to keep lexical choices consistent with pastoral absolution with doctrine-care balance, preventing cross-family register bleed.",
       "record_id": "DP-RELIGIOUS-DEVOTIONAL-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Selected to anchor VP-SPR-CONFESSOR-V1 to voice repair pathways specific to its role context.",
+      "rationale": "VP-SPR-CONFESSOR-V1 routes to PREC-RELN-LOW-LOCAL-V1 because failures in pastoral absolution with doctrine-care balance scenes present as this precedent's diagnostic signature.",
       "record_id": "PREC-RELN-LOW-LOCAL-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes": "Staging rewrite for VP-SPR-CONFESSOR-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "method": "staging_voice_pack_richness_rewrite_spiritually_restrained",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-SPR-CONFESSOR-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to pastoral absolution with doctrine-care balance.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-SPR-CONFESSOR-V1",
   "repair_implication": {
-    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
-    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
-    "repair_guidance": "Restore pastoral call-and-response rhythm and mercy-doctrine balance."
+    "downstream_use": "Used to recover voice fidelity in pastoral absolution with doctrine-care balance scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in pastoral absolution with doctrine-care balance beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
   },
   "role_context": "pastoral listening where doctrine and mercy must remain in tension",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "silence_behavior": "Silence is devotional discipline and a primary mode of self-governance. In this variant (confessor), silence should track Stress narrows into doctrine recitation and reduced empathic paraphrase.",
   "status_behavior": "Holds status as keeper of moral frame, not as dominator of conversation.",
   "stress_shift": "Stress narrows into doctrine recitation and reduced empathic paraphrase.",
   "support_strength": "high"

@@ -15,15 +15,15 @@
   "directness_profile": "Star charisma voice: persona curation under exposure pressure.",
   "downstream_uses": [
     {
-      "guidance": "Apply VP-CHR-STAR-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "guidance": "When generating new lines, enforce the persona maintenance under celebrity media pressure turn-shape and lexical boundaries so responses stay operationally plausible for VP-CHR-STAR-V1.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Flag lines that omit VP-CHR-STAR-V1 stress behavior or replace it with sibling-pair defaults.",
+      "guidance": "During review, flag passages where VP-CHR-STAR-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Recenter on persona-risk balancing and fan-facing cadence contrast.",
+      "guidance": "For revision passes, restore stress-shift progression specific to persona maintenance under celebrity media pressure, then re-check false-note signals and linked construct alignment.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "drama"
   ],
   "hedging_profile": "low",
-  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "humor_profile": "Humor is performative crowd regulation, toggled between self-deprecation and applause cues. In this variant (celebrity star), humor cadence must remain compatible with press and fan-stage communication where persona maintenance drives survival.",
   "idiolect": {
     "directness": "mid",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "Selected to anchor VP-CHR-STAR-V1 to domain diction pathways specific to its role context.",
+      "rationale": "VP-CHR-STAR-V1 needs this diction lane to keep lexical choices consistent with persona maintenance under celebrity media pressure, preventing cross-family register bleed.",
       "record_id": "DP-STREET-INFORMAL-POWER-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Selected to anchor VP-CHR-STAR-V1 to voice repair pathways specific to its role context.",
+      "rationale": "VP-CHR-STAR-V1 routes to PREC-EXPO-HIGH-PUBLIC-V1 because failures in persona maintenance under celebrity media pressure scenes present as this precedent's diagnostic signature.",
       "record_id": "PREC-EXPO-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "mid",
   "provenance": {
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes": "Staging rewrite for VP-CHR-STAR-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "method": "staging_voice_pack_richness_rewrite_charismatic_performer",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-CHR-STAR-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to persona maintenance under celebrity media pressure.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-CHR-STAR-V1",
   "repair_implication": {
-    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
-    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
-    "repair_guidance": "Recenter on persona-risk balancing and fan-facing cadence contrast."
+    "downstream_use": "Used to recover voice fidelity in persona maintenance under celebrity media pressure scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in persona maintenance under celebrity media pressure beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
   },
   "role_context": "press and fan-stage communication where persona maintenance drives survival",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "silence_behavior": "Silence is staged for effect, often to harvest audience anticipation. In this variant (celebrity star), silence should track Stress causes brand-protective evasions, abrupt candor spikes, then self-myth repair.",
   "status_behavior": "Treats status as spectacle gravity that must be fed yet controlled.",
   "stress_shift": "Stress causes brand-protective evasions, abrupt candor spikes, then self-myth repair.",
   "support_strength": "high"

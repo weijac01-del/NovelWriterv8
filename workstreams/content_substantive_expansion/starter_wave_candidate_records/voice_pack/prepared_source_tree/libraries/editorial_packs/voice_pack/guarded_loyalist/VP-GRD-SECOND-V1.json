@@ -15,15 +15,15 @@
   "directness_profile": "Second loyalist voice: loyalty mediation under faction strain.",
   "downstream_uses": [
     {
-      "guidance": "Apply VP-GRD-SECOND-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "guidance": "When generating new lines, enforce the loyal deputy mediation across faction strain turn-shape and lexical boundaries so responses stay operationally plausible for VP-GRD-SECOND-V1.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Flag lines that omit VP-GRD-SECOND-V1 stress behavior or replace it with sibling-pair defaults.",
+      "guidance": "During review, flag passages where VP-GRD-SECOND-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Restore mediator-deputy framing and divided-loyalty interior calculus.",
+      "guidance": "For revision passes, restore stress-shift progression specific to loyal deputy mediation across faction strain, then re-check false-note signals and linked construct alignment.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "historical"
   ],
   "hedging_profile": "low",
-  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "humor_profile": "Humor is rare, coded, and mostly reserved for loyalty-confirmed insiders. In this variant (embattled second), humor cadence must remain compatible with deputy leadership balancing loyalty to leader with team dissent mediation.",
   "idiolect": {
     "directness": "mid",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "Selected to anchor VP-GRD-SECOND-V1 to domain diction pathways specific to its role context.",
+      "rationale": "VP-GRD-SECOND-V1 needs this diction lane to keep lexical choices consistent with loyal deputy mediation across faction strain, preventing cross-family register bleed.",
       "record_id": "DP-BUREAUCRATIC-CASEWORK-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Selected to anchor VP-GRD-SECOND-V1 to voice repair pathways specific to its role context.",
+      "rationale": "VP-GRD-SECOND-V1 routes to PREC-RELN-HIGH-PUBLIC-V1 because failures in loyal deputy mediation across faction strain scenes present as this precedent's diagnostic signature.",
       "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes": "Staging rewrite for VP-GRD-SECOND-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "method": "staging_voice_pack_richness_rewrite_guarded_loyalist",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-GRD-SECOND-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to loyal deputy mediation across faction strain.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-GRD-SECOND-V1",
   "repair_implication": {
-    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
-    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
-    "repair_guidance": "Restore mediator-deputy framing and divided-loyalty interior calculus."
+    "downstream_use": "Used to recover voice fidelity in loyal deputy mediation across faction strain scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in loyal deputy mediation across faction strain beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
   },
   "role_context": "deputy leadership balancing loyalty to leader with team dissent mediation",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "silence_behavior": "Silence is a boundary tool that withholds intent from uncertain allies. In this variant (embattled second), silence should track Stress creates terse mediation language and loyalty tests for wavering allies.",
   "status_behavior": "Claims status by translating leader intent into survivable team directives.",
   "stress_shift": "Stress creates terse mediation language and loyalty tests for wavering allies.",
   "support_strength": "high"

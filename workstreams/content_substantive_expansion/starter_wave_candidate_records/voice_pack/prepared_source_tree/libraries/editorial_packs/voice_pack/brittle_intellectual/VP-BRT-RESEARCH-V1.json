@@ -15,15 +15,15 @@
   "directness_profile": "Research-brittle voice: precision as social armor.",
   "downstream_uses": [
     {
-      "guidance": "Apply VP-BRT-RESEARCH-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "guidance": "When generating new lines, enforce the method-defense discourse inside replication-sensitive teams turn-shape and lexical boundaries so responses stay operationally plausible for VP-BRT-RESEARCH-V1.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Flag lines that omit VP-BRT-RESEARCH-V1 stress behavior or replace it with sibling-pair defaults.",
+      "guidance": "During review, flag passages where VP-BRT-RESEARCH-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Rebuild evidence-tier sequencing and controlled qualifiers before line edits.",
+      "guidance": "For revision passes, restore stress-shift progression specific to method-defense discourse inside replication-sensitive teams, then re-check false-note signals and linked construct alignment.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "thriller"
   ],
   "hedging_profile": "mid",
-  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "humor_profile": "Humor appears as barbed technical wit and disappears when expertise is challenged. In this variant (research lead), humor cadence must remain compatible with lab-team lead defending fragile findings against replication risk.",
   "idiolect": {
     "directness": "mid",
     "formality": "high",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "Selected to anchor VP-BRT-RESEARCH-V1 to domain diction pathways specific to its role context.",
+      "rationale": "VP-BRT-RESEARCH-V1 needs this diction lane to keep lexical choices consistent with method-defense discourse inside replication-sensitive teams, preventing cross-family register bleed.",
       "record_id": "DP-ACADEMIC-THEORETICAL-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Selected to anchor VP-BRT-RESEARCH-V1 to voice repair pathways specific to its role context.",
+      "rationale": "VP-BRT-RESEARCH-V1 routes to PREC-VOICE-MEDIUM-HOLDING-V1 because failures in method-defense discourse inside replication-sensitive teams scenes present as this precedent's diagnostic signature.",
       "record_id": "PREC-VOICE-MEDIUM-HOLDING-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes": "Staging rewrite for VP-BRT-RESEARCH-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "method": "staging_voice_pack_richness_rewrite_brittle_intellectual",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-BRT-RESEARCH-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to method-defense discourse inside replication-sensitive teams.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-BRT-RESEARCH-V1",
   "repair_implication": {
-    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
-    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
-    "repair_guidance": "Rebuild evidence-tier sequencing and controlled qualifiers before line edits."
+    "downstream_use": "Used to recover voice fidelity in method-defense discourse inside replication-sensitive teams scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in method-defense discourse inside replication-sensitive teams beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
   },
   "role_context": "lab-team lead defending fragile findings against replication risk",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "silence_behavior": "Silence is used to force others to defend weak premises before rebuttal. In this variant (research lead), silence should track Stress increases citation density and defensive qualifiers around every inference.",
   "status_behavior": "Claims status through method precision and gatekeeping evidentiary thresholds.",
   "stress_shift": "Stress increases citation density and defensive qualifiers around every inference.",
   "support_strength": "high"

@@ -15,15 +15,15 @@
   "directness_profile": "Crew-chief warm voice: morale-preserving pragmatism in motion.",
   "downstream_uses": [
     {
-      "guidance": "Apply VP-WRM-CREW-CHIEF-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "guidance": "When generating new lines, enforce the crew-morale leadership under production pressure turn-shape and lexical boundaries so responses stay operationally plausible for VP-WRM-CREW-CHIEF-V1.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Flag lines that omit VP-WRM-CREW-CHIEF-V1 stress behavior or replace it with sibling-pair defaults.",
+      "guidance": "During review, flag passages where VP-WRM-CREW-CHIEF-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Reinsert team-coaching warmth and fairness-forward operational diction.",
+      "guidance": "For revision passes, restore stress-shift progression specific to crew-morale leadership under production pressure, then re-check false-note signals and linked construct alignment.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "war"
   ],
   "hedging_profile": "low",
-  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "humor_profile": "Humor is supportive and pragmatic, used to regulate stress while preserving dignity. In this variant (crew chief), humor cadence must remain compatible with team lead maintaining morale and output in rough operational conditions.",
   "idiolect": {
     "directness": "mid",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "Selected to anchor VP-WRM-CREW-CHIEF-V1 to domain diction pathways specific to its role context.",
+      "rationale": "VP-WRM-CREW-CHIEF-V1 needs this diction lane to keep lexical choices consistent with crew-morale leadership under production pressure, preventing cross-family register bleed.",
       "record_id": "DP-RURAL-MANUAL-LABOR-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Selected to anchor VP-WRM-CREW-CHIEF-V1 to voice repair pathways specific to its role context.",
+      "rationale": "VP-WRM-CREW-CHIEF-V1 routes to PREC-PACE-HIGH-PUBLIC-V1 because failures in crew-morale leadership under production pressure scenes present as this precedent's diagnostic signature.",
       "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes": "Staging rewrite for VP-WRM-CREW-CHIEF-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "method": "staging_voice_pack_richness_rewrite_warm_pragmatist",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-WRM-CREW-CHIEF-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to crew-morale leadership under production pressure.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-WRM-CREW-CHIEF-V1",
   "repair_implication": {
-    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
-    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
-    "repair_guidance": "Reinsert team-coaching warmth and fairness-forward operational diction."
+    "downstream_use": "Used to recover voice fidelity in crew-morale leadership under production pressure scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in crew-morale leadership under production pressure beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
   },
   "role_context": "team lead maintaining morale and output in rough operational conditions",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "silence_behavior": "Silence is reflective pause used to avoid escalating already-fragile dynamics. In this variant (crew chief), silence should track Stress sharpens into no-nonsense coaching and triaged encouragement.",
   "status_behavior": "Status is earned through competence coaching and fair workload distribution.",
   "stress_shift": "Stress sharpens into no-nonsense coaching and triaged encouragement.",
   "support_strength": "high"

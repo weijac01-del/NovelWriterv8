@@ -15,15 +15,15 @@
   "directness_profile": "Household exhausted voice: care through routine under depletion.",
   "downstream_uses": [
     {
-      "guidance": "Apply VP-EXH-HOUSEHOLD-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "guidance": "When generating new lines, enforce the domestic care labor during chronic overload turn-shape and lexical boundaries so responses stay operationally plausible for VP-EXH-HOUSEHOLD-V1.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Flag lines that omit VP-EXH-HOUSEHOLD-V1 stress behavior or replace it with sibling-pair defaults.",
+      "guidance": "During review, flag passages where VP-EXH-HOUSEHOLD-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Return to domestic task cadence with fatigue leakage but retained care intent.",
+      "guidance": "For revision passes, restore stress-shift progression specific to domestic care labor during chronic overload, then re-check false-note signals and linked construct alignment.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "historical"
   ],
   "hedging_profile": "mid",
-  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "humor_profile": "Humor is weary and practical, used to keep others functional without false optimism. In this variant (family anchor), humor cadence must remain compatible with domestic crisis management with chronic emotional labor overload.",
   "idiolect": {
     "directness": "mid",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "Selected to anchor VP-EXH-HOUSEHOLD-V1 to domain diction pathways specific to its role context.",
+      "rationale": "VP-EXH-HOUSEHOLD-V1 needs this diction lane to keep lexical choices consistent with domestic care labor during chronic overload, preventing cross-family register bleed.",
       "record_id": "DP-RURAL-MANUAL-LABOR-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Selected to anchor VP-EXH-HOUSEHOLD-V1 to voice repair pathways specific to its role context.",
+      "rationale": "VP-EXH-HOUSEHOLD-V1 routes to PREC-PACE-MEDIUM-HOLDING-V1 because failures in domestic care labor during chronic overload scenes present as this precedent's diagnostic signature.",
       "record_id": "PREC-PACE-MEDIUM-HOLDING-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes": "Staging rewrite for VP-EXH-HOUSEHOLD-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "method": "staging_voice_pack_richness_rewrite_exhausted_caretaker",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-EXH-HOUSEHOLD-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to domestic care labor during chronic overload.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-EXH-HOUSEHOLD-V1",
   "repair_implication": {
-    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
-    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
-    "repair_guidance": "Return to domestic task cadence with fatigue leakage but retained care intent."
+    "downstream_use": "Used to recover voice fidelity in domestic care labor during chronic overload scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in domestic care labor during chronic overload beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
   },
   "role_context": "domestic crisis management with chronic emotional labor overload",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "silence_behavior": "Silence appears when emotional bandwidth is depleted but duties continue. In this variant (family anchor), silence should track Stress shortens patience into task lists, clipped reminders, and guilt flashes.",
   "status_behavior": "Exercises status through routines that keep everyone fed, safe, and moving.",
   "stress_shift": "Stress shortens patience into task lists, clipped reminders, and guilt flashes.",
   "support_strength": "high"

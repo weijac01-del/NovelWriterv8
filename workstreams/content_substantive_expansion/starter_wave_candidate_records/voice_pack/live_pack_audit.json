@@ -22,7 +22,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-CMD-SIEGE-CAPTAIN-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-CLP-DETECTIVE-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 4.085,
+          "exact_shared_field_count": 4,
+          "record_id": "VP-CLP-DISPATCH-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.085
+        },
+        {
+          "combined_score": 4.085,
+          "exact_shared_field_count": 4,
+          "record_id": "VP-CLP-DETECTIVE-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.085
+        },
+        {
+          "combined_score": 3.125,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-WRM-CREW-CHIEF-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.125
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 4,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.085
+      },
+      "nearest_overlap_record_outside_pair": "VP-CLP-DISPATCH-V1",
       "provenance_duplication": true,
       "record_id": "VP-CMD-FIELD-LEADER-V1",
       "repair_scaffold_duplication": true,
@@ -52,7 +77,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-CMD-FIELD-LEADER-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-CLP-DETECTIVE-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 4.085,
+          "exact_shared_field_count": 4,
+          "record_id": "VP-CLP-DISPATCH-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.085
+        },
+        {
+          "combined_score": 4.085,
+          "exact_shared_field_count": 4,
+          "record_id": "VP-CLP-DETECTIVE-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.085
+        },
+        {
+          "combined_score": 3.125,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-WRM-CREW-CHIEF-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.125
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 4,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.085
+      },
+      "nearest_overlap_record_outside_pair": "VP-CLP-DISPATCH-V1",
       "provenance_duplication": true,
       "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
       "repair_scaffold_duplication": true,
@@ -82,6 +132,31 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-BRT-SEMINAR-V1",
       "link_target_issue": false,
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 4.068,
+          "exact_shared_field_count": 4,
+          "record_id": "VP-IDF-REFORMER-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.068
+        },
+        {
+          "combined_score": 3.105,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-MSC-PATRON-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.105
+        },
+        {
+          "combined_score": 3.105,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-MSC-CULT-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.105
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 4,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.068
+      },
       "nearest_overlap_record_outside_pair": "VP-IDF-REFORMER-V1",
       "provenance_duplication": true,
       "record_id": "VP-BRT-RESEARCH-V1",
@@ -112,6 +187,31 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-BRT-RESEARCH-V1",
       "link_target_issue": false,
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 4.068,
+          "exact_shared_field_count": 4,
+          "record_id": "VP-IDF-REFORMER-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.068
+        },
+        {
+          "combined_score": 3.105,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-MSC-PATRON-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.105
+        },
+        {
+          "combined_score": 3.105,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-MSC-CULT-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.105
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 4,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.068
+      },
       "nearest_overlap_record_outside_pair": "VP-IDF-REFORMER-V1",
       "provenance_duplication": true,
       "record_id": "VP-BRT-SEMINAR-V1",
@@ -142,7 +242,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-CHR-STAR-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.121,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-VOL-WARLORD-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.121
+        },
+        {
+          "combined_score": 3.121,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-VOL-GANG-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.121
+        },
+        {
+          "combined_score": 3.102,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CLP-DISPATCH-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.102
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.121
+      },
+      "nearest_overlap_record_outside_pair": "VP-VOL-WARLORD-V1",
       "provenance_duplication": true,
       "record_id": "VP-CHR-POLITICIAN-V1",
       "repair_scaffold_duplication": true,
@@ -172,7 +297,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-CHR-POLITICIAN-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.121,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-VOL-WARLORD-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.121
+        },
+        {
+          "combined_score": 3.121,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-VOL-GANG-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.121
+        },
+        {
+          "combined_score": 3.102,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CLP-DISPATCH-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.102
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.121
+      },
+      "nearest_overlap_record_outside_pair": "VP-VOL-WARLORD-V1",
       "provenance_duplication": true,
       "record_id": "VP-CHR-STAR-V1",
       "repair_scaffold_duplication": true,
@@ -202,7 +352,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-CLP-DISPATCH-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-CMD-FIELD-LEADER-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 4.085,
+          "exact_shared_field_count": 4,
+          "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.085
+        },
+        {
+          "combined_score": 4.085,
+          "exact_shared_field_count": 4,
+          "record_id": "VP-CMD-FIELD-LEADER-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.085
+        },
+        {
+          "combined_score": 3.138,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-GRD-SECOND-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.138
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 4,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.085
+      },
+      "nearest_overlap_record_outside_pair": "VP-CMD-SIEGE-CAPTAIN-V1",
       "provenance_duplication": true,
       "record_id": "VP-CLP-DETECTIVE-V1",
       "repair_scaffold_duplication": true,
@@ -232,7 +407,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-CLP-DETECTIVE-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-CMD-FIELD-LEADER-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 4.085,
+          "exact_shared_field_count": 4,
+          "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.085
+        },
+        {
+          "combined_score": 4.085,
+          "exact_shared_field_count": 4,
+          "record_id": "VP-CMD-FIELD-LEADER-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.085
+        },
+        {
+          "combined_score": 3.138,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-GRD-SECOND-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.138
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 4,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.085
+      },
+      "nearest_overlap_record_outside_pair": "VP-CMD-SIEGE-CAPTAIN-V1",
       "provenance_duplication": true,
       "record_id": "VP-CLP-DISPATCH-V1",
       "repair_scaffold_duplication": true,
@@ -262,7 +462,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-EVS-WITNESS-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.119,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-GRD-SECOND-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.119
+        },
+        {
+          "combined_score": 3.119,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-GRD-DETAIL-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.119
+        },
+        {
+          "combined_score": 3.119,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CLP-DISPATCH-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.119
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.119
+      },
+      "nearest_overlap_record_outside_pair": "VP-GRD-SECOND-V1",
       "provenance_duplication": true,
       "record_id": "VP-EVS-SURVIVOR-V1",
       "repair_scaffold_duplication": true,
@@ -292,7 +517,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-EVS-SURVIVOR-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.119,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-GRD-SECOND-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.119
+        },
+        {
+          "combined_score": 3.119,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-GRD-DETAIL-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.119
+        },
+        {
+          "combined_score": 3.119,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CLP-DISPATCH-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.119
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.119
+      },
+      "nearest_overlap_record_outside_pair": "VP-GRD-SECOND-V1",
       "provenance_duplication": true,
       "record_id": "VP-EVS-WITNESS-V1",
       "repair_scaffold_duplication": true,
@@ -322,7 +572,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-EXH-MEDIC-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.109,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-WRM-CREW-CHIEF-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.109
+        },
+        {
+          "combined_score": 3.109,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-WRM-CAREGIVER-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.109
+        },
+        {
+          "combined_score": 3.094,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.094
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.109
+      },
+      "nearest_overlap_record_outside_pair": "VP-WRM-CREW-CHIEF-V1",
       "provenance_duplication": true,
       "record_id": "VP-EXH-HOUSEHOLD-V1",
       "repair_scaffold_duplication": true,
@@ -352,7 +627,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-EXH-HOUSEHOLD-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.109,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-WRM-CREW-CHIEF-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.109
+        },
+        {
+          "combined_score": 3.109,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-WRM-CAREGIVER-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.109
+        },
+        {
+          "combined_score": 3.094,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.094
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.109
+      },
+      "nearest_overlap_record_outside_pair": "VP-WRM-CREW-CHIEF-V1",
       "provenance_duplication": true,
       "record_id": "VP-EXH-MEDIC-V1",
       "repair_scaffold_duplication": true,
@@ -382,7 +682,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-GRD-SECOND-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.14,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-WRM-CREW-CHIEF-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.14
+        },
+        {
+          "combined_score": 3.14,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-WRM-CAREGIVER-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.14
+        },
+        {
+          "combined_score": 3.138,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CLP-DISPATCH-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.138
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.14
+      },
+      "nearest_overlap_record_outside_pair": "VP-WRM-CREW-CHIEF-V1",
       "provenance_duplication": true,
       "record_id": "VP-GRD-DETAIL-V1",
       "repair_scaffold_duplication": true,
@@ -412,7 +737,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-GRD-DETAIL-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.14,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-WRM-CREW-CHIEF-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.14
+        },
+        {
+          "combined_score": 3.14,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-WRM-CAREGIVER-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.14
+        },
+        {
+          "combined_score": 3.138,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CLP-DISPATCH-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.138
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.14
+      },
+      "nearest_overlap_record_outside_pair": "VP-WRM-CREW-CHIEF-V1",
       "provenance_duplication": true,
       "record_id": "VP-GRD-SECOND-V1",
       "repair_scaffold_duplication": true,
@@ -441,7 +791,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-IDF-REFORMER-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.068,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-BRT-SEMINAR-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.068
+        },
+        {
+          "combined_score": 3.068,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-BRT-RESEARCH-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.068
+        },
+        {
+          "combined_score": 2.173,
+          "exact_shared_field_count": 2,
+          "record_id": "VP-SPR-VOWED-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.173
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.068
+      },
+      "nearest_overlap_record_outside_pair": "VP-BRT-SEMINAR-V1",
       "provenance_duplication": true,
       "record_id": "VP-IDF-JUDGE-V1",
       "repair_scaffold_duplication": true,
@@ -470,7 +845,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-IDF-JUDGE-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 4.068,
+          "exact_shared_field_count": 4,
+          "record_id": "VP-BRT-SEMINAR-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.068
+        },
+        {
+          "combined_score": 4.068,
+          "exact_shared_field_count": 4,
+          "record_id": "VP-BRT-RESEARCH-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.068
+        },
+        {
+          "combined_score": 3.173,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-SPR-VOWED-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.173
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 4,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.068
+      },
+      "nearest_overlap_record_outside_pair": "VP-BRT-SEMINAR-V1",
       "provenance_duplication": true,
       "record_id": "VP-IDF-REFORMER-V1",
       "repair_scaffold_duplication": true,
@@ -500,7 +900,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-MSC-PATRON-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.105,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-BRT-SEMINAR-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.105
+        },
+        {
+          "combined_score": 3.105,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-BRT-RESEARCH-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.105
+        },
+        {
+          "combined_score": 3.1,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CHR-STAR-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.1
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.105
+      },
+      "nearest_overlap_record_outside_pair": "VP-BRT-SEMINAR-V1",
       "provenance_duplication": true,
       "record_id": "VP-MSC-CULT-V1",
       "repair_scaffold_duplication": true,
@@ -530,7 +955,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-MSC-CULT-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.105,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-BRT-SEMINAR-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.105
+        },
+        {
+          "combined_score": 3.105,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-BRT-RESEARCH-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.105
+        },
+        {
+          "combined_score": 3.1,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CHR-STAR-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.1
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.105
+      },
+      "nearest_overlap_record_outside_pair": "VP-BRT-SEMINAR-V1",
       "provenance_duplication": true,
       "record_id": "VP-MSC-PATRON-V1",
       "repair_scaffold_duplication": true,
@@ -560,7 +1010,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-SPR-VOWED-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.229,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-WRM-CREW-CHIEF-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.229
+        },
+        {
+          "combined_score": 3.229,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-WRM-CAREGIVER-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.229
+        },
+        {
+          "combined_score": 3.173,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-IDF-REFORMER-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.173
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.229
+      },
+      "nearest_overlap_record_outside_pair": "VP-WRM-CREW-CHIEF-V1",
       "provenance_duplication": true,
       "record_id": "VP-SPR-CONFESSOR-V1",
       "repair_scaffold_duplication": true,
@@ -590,7 +1065,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-SPR-CONFESSOR-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.229,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-WRM-CREW-CHIEF-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.229
+        },
+        {
+          "combined_score": 3.229,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-WRM-CAREGIVER-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.229
+        },
+        {
+          "combined_score": 3.173,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-IDF-REFORMER-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.173
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.229
+      },
+      "nearest_overlap_record_outside_pair": "VP-WRM-CREW-CHIEF-V1",
       "provenance_duplication": true,
       "record_id": "VP-SPR-VOWED-V1",
       "repair_scaffold_duplication": true,
@@ -620,7 +1120,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-VOL-WARLORD-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.121,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CHR-STAR-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.121
+        },
+        {
+          "combined_score": 3.121,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CHR-POLITICIAN-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.121
+        },
+        {
+          "combined_score": 3.119,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CLP-DISPATCH-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.119
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.121
+      },
+      "nearest_overlap_record_outside_pair": "VP-CHR-STAR-V1",
       "provenance_duplication": true,
       "record_id": "VP-VOL-GANG-V1",
       "repair_scaffold_duplication": true,
@@ -650,7 +1175,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-VOL-GANG-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.121,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CHR-STAR-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.121
+        },
+        {
+          "combined_score": 3.121,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CHR-POLITICIAN-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.121
+        },
+        {
+          "combined_score": 3.119,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-CLP-DISPATCH-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.119
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.121
+      },
+      "nearest_overlap_record_outside_pair": "VP-CHR-STAR-V1",
       "provenance_duplication": true,
       "record_id": "VP-VOL-WARLORD-V1",
       "repair_scaffold_duplication": true,
@@ -680,7 +1230,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-WRM-CREW-CHIEF-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.229,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-SPR-VOWED-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.229
+        },
+        {
+          "combined_score": 3.229,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-SPR-CONFESSOR-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.229
+        },
+        {
+          "combined_score": 3.14,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-GRD-SECOND-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.14
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.229
+      },
+      "nearest_overlap_record_outside_pair": "VP-SPR-VOWED-V1",
       "provenance_duplication": true,
       "record_id": "VP-WRM-CAREGIVER-V1",
       "repair_scaffold_duplication": true,
@@ -710,7 +1285,32 @@
       "keep_rewrite_replace_verdict": "rewrite",
       "likely_duplicated_pairmate": "VP-WRM-CAREGIVER-V1",
       "link_target_issue": false,
-      "nearest_overlap_record_outside_pair": "VP-BRT-RESEARCH-V1",
+      "nearest_overlap_candidates_outside_pair": [
+        {
+          "combined_score": 3.229,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-SPR-VOWED-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.229
+        },
+        {
+          "combined_score": 3.229,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-SPR-CONFESSOR-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.229
+        },
+        {
+          "combined_score": 3.14,
+          "exact_shared_field_count": 3,
+          "record_id": "VP-GRD-SECOND-V1",
+          "token_jaccard_on_role_status_intimacy_stress": 0.14
+        }
+      ],
+      "nearest_overlap_explanation": {
+        "exact_shared_field_count": 3,
+        "reason": "highest combined exact+semantic overlap score among non-pair records",
+        "token_jaccard_on_role_status_intimacy_stress": 0.229
+      },
+      "nearest_overlap_record_outside_pair": "VP-SPR-VOWED-V1",
       "provenance_duplication": true,
       "record_id": "VP-WRM-CREW-CHIEF-V1",
       "repair_scaffold_duplication": true,

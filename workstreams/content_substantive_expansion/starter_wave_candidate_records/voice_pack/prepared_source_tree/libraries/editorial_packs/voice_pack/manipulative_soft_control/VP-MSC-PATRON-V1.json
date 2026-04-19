@@ -15,15 +15,15 @@
   "directness_profile": "Patron soft-control voice: transactional warmth with hidden invoices.",
   "downstream_uses": [
     {
-      "guidance": "Apply VP-MSC-PATRON-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "guidance": "When generating new lines, enforce the status-gated patronage and favor economics turn-shape and lexical boundaries so responses stay operationally plausible for VP-MSC-PATRON-V1.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Flag lines that omit VP-MSC-PATRON-V1 stress behavior or replace it with sibling-pair defaults.",
+      "guidance": "During review, flag passages where VP-MSC-PATRON-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Recenter on patronage ledger language and access-gate pressure.",
+      "guidance": "For revision passes, restore stress-shift progression specific to status-gated patronage and favor economics, then re-check false-note signals and linked construct alignment.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "historical"
   ],
   "hedging_profile": "mid",
-  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "humor_profile": "Humor is strategically flattering and designed to lower resistance before leverage. In this variant (elite patron), humor cadence must remain compatible with resource-gatekeeping relationships framed as mentorship or sponsorship.",
   "idiolect": {
     "directness": "low",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "Selected to anchor VP-MSC-PATRON-V1 to domain diction pathways specific to its role context.",
+      "rationale": "VP-MSC-PATRON-V1 needs this diction lane to keep lexical choices consistent with status-gated patronage and favor economics, preventing cross-family register bleed.",
       "record_id": "DP-ARISTOCRATIC-COURTLY-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Selected to anchor VP-MSC-PATRON-V1 to voice repair pathways specific to its role context.",
+      "rationale": "VP-MSC-PATRON-V1 routes to PREC-VOICE-HIGH2-CASCADE-V1 because failures in status-gated patronage and favor economics scenes present as this precedent's diagnostic signature.",
       "record_id": "PREC-VOICE-HIGH2-CASCADE-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes": "Staging rewrite for VP-MSC-PATRON-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "method": "staging_voice_pack_richness_rewrite_manipulative_soft_control",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-MSC-PATRON-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to status-gated patronage and favor economics.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-MSC-PATRON-V1",
   "repair_implication": {
-    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
-    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
-    "repair_guidance": "Recenter on patronage ledger language and access-gate pressure."
+    "downstream_use": "Used to recover voice fidelity in status-gated patronage and favor economics scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in status-gated patronage and favor economics beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
   },
   "role_context": "resource-gatekeeping relationships framed as mentorship or sponsorship",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "silence_behavior": "Silence is used as social pressure, forcing targets to fill relational debt. In this variant (elite patron), silence should track Stress reveals transactional scorekeeping and threat of withdrawal.",
   "status_behavior": "Exerts status by controlling access, introductions, and career oxygen.",
   "stress_shift": "Stress reveals transactional scorekeeping and threat of withdrawal.",
   "support_strength": "high"

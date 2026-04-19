@@ -15,15 +15,15 @@
   "directness_profile": "Warlord volatile voice: paranoid supremacy under faction decay.",
   "downstream_uses": [
     {
-      "guidance": "Apply VP-VOL-WARLORD-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "guidance": "When generating new lines, enforce the militia supremacy claims amid coup paranoia turn-shape and lexical boundaries so responses stay operationally plausible for VP-VOL-WARLORD-V1.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Flag lines that omit VP-VOL-WARLORD-V1 stress behavior or replace it with sibling-pair defaults.",
+      "guidance": "During review, flag passages where VP-VOL-WARLORD-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Restore purge-threat cadence and coalition-fracture paranoia markers.",
+      "guidance": "For revision passes, restore stress-shift progression specific to militia supremacy claims amid coup paranoia, then re-check false-note signals and linked construct alignment.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "war"
   ],
   "hedging_profile": "low",
-  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "humor_profile": "Humor is aggressive mockery that can turn to threat without transition. In this variant (fracturing warlord), humor cadence must remain compatible with militia command with unstable coalition loyalty and looming coup risk.",
   "idiolect": {
     "directness": "high",
     "formality": "low",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "Selected to anchor VP-VOL-WARLORD-V1 to domain diction pathways specific to its role context.",
+      "rationale": "VP-VOL-WARLORD-V1 needs this diction lane to keep lexical choices consistent with militia supremacy claims amid coup paranoia, preventing cross-family register bleed.",
       "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Selected to anchor VP-VOL-WARLORD-V1 to voice repair pathways specific to its role context.",
+      "rationale": "VP-VOL-WARLORD-V1 routes to PREC-WORLD-HIGH2-CASCADE-V1 because failures in militia supremacy claims amid coup paranoia scenes present as this precedent's diagnostic signature.",
       "record_id": "PREC-WORLD-HIGH2-CASCADE-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "mid",
   "provenance": {
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes": "Staging rewrite for VP-VOL-WARLORD-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "method": "staging_voice_pack_richness_rewrite_volatile_dominance_seeker",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-VOL-WARLORD-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to militia supremacy claims amid coup paranoia.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-VOL-WARLORD-V1",
   "repair_implication": {
-    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
-    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
-    "repair_guidance": "Restore purge-threat cadence and coalition-fracture paranoia markers."
+    "downstream_use": "Used to recover voice fidelity in militia supremacy claims amid coup paranoia scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in militia supremacy claims amid coup paranoia beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
   },
   "role_context": "militia command with unstable coalition loyalty and looming coup risk",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "silence_behavior": "Silence is destabilizing theater that precedes impulsive dominance displays. In this variant (fracturing warlord), silence should track Stress toggles between paranoid purges and grand strategic proclamations.",
   "status_behavior": "Asserts status through fear architecture and selective reward violence.",
   "stress_shift": "Stress toggles between paranoid purges and grand strategic proclamations.",
   "support_strength": "high"

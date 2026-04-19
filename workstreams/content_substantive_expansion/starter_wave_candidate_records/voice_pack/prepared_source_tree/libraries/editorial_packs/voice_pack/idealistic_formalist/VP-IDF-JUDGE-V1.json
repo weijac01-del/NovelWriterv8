@@ -15,15 +15,15 @@
   "directness_profile": "Judicial formalist voice: principle through procedural rigor.",
   "downstream_uses": [
     {
-      "guidance": "Apply VP-IDF-JUDGE-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "guidance": "When generating new lines, enforce the doctrine-bound adjudication with legitimacy pressure turn-shape and lexical boundaries so responses stay operationally plausible for VP-IDF-JUDGE-V1.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Flag lines that omit VP-IDF-JUDGE-V1 stress behavior or replace it with sibling-pair defaults.",
+      "guidance": "During review, flag passages where VP-IDF-JUDGE-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Rebuild rule-application scaffolding and procedural legitimacy markers.",
+      "guidance": "For revision passes, restore stress-shift progression specific to doctrine-bound adjudication with legitimacy pressure, then re-check false-note signals and linked construct alignment.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "historical"
   ],
   "hedging_profile": "low",
-  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "humor_profile": "Humor is formal and restrained; satire appears only to expose procedural contradictions. In this variant (appellate judge), humor cadence must remain compatible with formal adjudication where legitimacy depends on principled procedural clarity.",
   "idiolect": {
     "directness": "mid",
     "formality": "high",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "Selected to anchor VP-IDF-JUDGE-V1 to domain diction pathways specific to its role context.",
+      "rationale": "VP-IDF-JUDGE-V1 needs this diction lane to keep lexical choices consistent with doctrine-bound adjudication with legitimacy pressure, preventing cross-family register bleed.",
       "record_id": "DP-LEGAL-TRIAL-PREP-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Selected to anchor VP-IDF-JUDGE-V1 to voice repair pathways specific to its role context.",
+      "rationale": "VP-IDF-JUDGE-V1 routes to PREC-CONTR-CRITICAL-GLOBAL-V1 because failures in doctrine-bound adjudication with legitimacy pressure scenes present as this precedent's diagnostic signature.",
       "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes": "Staging rewrite for VP-IDF-JUDGE-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "method": "staging_voice_pack_richness_rewrite_idealistic_formalist",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-IDF-JUDGE-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to doctrine-bound adjudication with legitimacy pressure.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-IDF-JUDGE-V1",
   "repair_implication": {
-    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
-    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
-    "repair_guidance": "Rebuild rule-application scaffolding and procedural legitimacy markers."
+    "downstream_use": "Used to recover voice fidelity in doctrine-bound adjudication with legitimacy pressure scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in doctrine-bound adjudication with legitimacy pressure beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
   },
   "role_context": "formal adjudication where legitimacy depends on principled procedural clarity",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "silence_behavior": "Silence is deliberative, signaling principle-checking before commitment. In this variant (appellate judge), silence should track Stress tightens language into doctrine-first holdings with reduced narrative latitude.",
   "status_behavior": "Embodies status through process legitimacy and explicit reasoning hierarchy.",
   "stress_shift": "Stress tightens language into doctrine-first holdings with reduced narrative latitude.",
   "support_strength": "high"

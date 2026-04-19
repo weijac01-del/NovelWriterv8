@@ -15,15 +15,15 @@
   "directness_profile": "Survivor evasive voice: trauma-gated disclosure.",
   "downstream_uses": [
     {
-      "guidance": "Apply VP-EVS-SURVIVOR-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "guidance": "When generating new lines, enforce the trauma-limited recollection after destabilizing events turn-shape and lexical boundaries so responses stay operationally plausible for VP-EVS-SURVIVOR-V1.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Flag lines that omit VP-EVS-SURVIVOR-V1 stress behavior or replace it with sibling-pair defaults.",
+      "guidance": "During review, flag passages where VP-EVS-SURVIVOR-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Reintroduce trigger-sensitive fragmentation and guarded consent language.",
+      "guidance": "For revision passes, restore stress-shift progression specific to trauma-limited recollection after destabilizing events, then re-check false-note signals and linked construct alignment.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "psychological"
   ],
   "hedging_profile": "high",
-  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "humor_profile": "Humor is defensive deflection and often signals discomfort with direct disclosure. In this variant (traumatized survivor), humor cadence must remain compatible with post-incident recounting while avoiding sensory trigger collapse.",
   "idiolect": {
     "directness": "low",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "Selected to anchor VP-EVS-SURVIVOR-V1 to domain diction pathways specific to its role context.",
+      "rationale": "VP-EVS-SURVIVOR-V1 needs this diction lane to keep lexical choices consistent with trauma-limited recollection after destabilizing events, preventing cross-family register bleed.",
       "record_id": "DP-MEDICAL-TRIAGE-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Selected to anchor VP-EVS-SURVIVOR-V1 to voice repair pathways specific to its role context.",
+      "rationale": "VP-EVS-SURVIVOR-V1 routes to PREC-RELN-MEDIUM-HOLDING-V1 because failures in trauma-limited recollection after destabilizing events scenes present as this precedent's diagnostic signature.",
       "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes": "Staging rewrite for VP-EVS-SURVIVOR-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "method": "staging_voice_pack_richness_rewrite_evasive",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-EVS-SURVIVOR-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to trauma-limited recollection after destabilizing events.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-EVS-SURVIVOR-V1",
   "repair_implication": {
-    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
-    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
-    "repair_guidance": "Reintroduce trigger-sensitive fragmentation and guarded consent language."
+    "downstream_use": "Used to recover voice fidelity in trauma-limited recollection after destabilizing events scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in trauma-limited recollection after destabilizing events beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
   },
   "role_context": "post-incident recounting while avoiding sensory trigger collapse",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "silence_behavior": "Silence indicates withdrawal when topics approach threat or liability triggers. In this variant (traumatized survivor), silence should track Stress fragments chronology, swaps pronouns, and retreats into sensory shards.",
   "status_behavior": "Minimizes status claims and seeks permission before disclosing critical details.",
   "stress_shift": "Stress fragments chronology, swaps pronouns, and retreats into sensory shards.",
   "support_strength": "high"

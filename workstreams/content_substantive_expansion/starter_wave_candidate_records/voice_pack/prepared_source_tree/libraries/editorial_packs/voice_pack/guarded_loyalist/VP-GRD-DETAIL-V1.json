@@ -15,15 +15,15 @@
   "directness_profile": "Detail loyalist voice: vigilant protection with guarded access.",
   "downstream_uses": [
     {
-      "guidance": "Apply VP-GRD-DETAIL-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "guidance": "When generating new lines, enforce the protective perimeter enforcement around high-value principals turn-shape and lexical boundaries so responses stay operationally plausible for VP-GRD-DETAIL-V1.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Flag lines that omit VP-GRD-DETAIL-V1 stress behavior or replace it with sibling-pair defaults.",
+      "guidance": "During review, flag passages where VP-GRD-DETAIL-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Reassert perimeter lexicon and trust-gated loyalty posture.",
+      "guidance": "For revision passes, restore stress-shift progression specific to protective perimeter enforcement around high-value principals, then re-check false-note signals and linked construct alignment.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "crime"
   ],
   "hedging_profile": "low",
-  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "humor_profile": "Humor is rare, coded, and mostly reserved for loyalty-confirmed insiders. In this variant (protective detail), humor cadence must remain compatible with close-protection operations requiring threat scanning and discretion.",
   "idiolect": {
     "directness": "mid",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "Selected to anchor VP-GRD-DETAIL-V1 to domain diction pathways specific to its role context.",
+      "rationale": "VP-GRD-DETAIL-V1 needs this diction lane to keep lexical choices consistent with protective perimeter enforcement around high-value principals, preventing cross-family register bleed.",
       "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Selected to anchor VP-GRD-DETAIL-V1 to voice repair pathways specific to its role context.",
+      "rationale": "VP-GRD-DETAIL-V1 routes to PREC-SCENE-HIGH-PUBLIC-V1 because failures in protective perimeter enforcement around high-value principals scenes present as this precedent's diagnostic signature.",
       "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes": "Staging rewrite for VP-GRD-DETAIL-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "method": "staging_voice_pack_richness_rewrite_guarded_loyalist",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-GRD-DETAIL-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to protective perimeter enforcement around high-value principals.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-GRD-DETAIL-V1",
   "repair_implication": {
-    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
-    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
-    "repair_guidance": "Reassert perimeter lexicon and trust-gated loyalty posture."
+    "downstream_use": "Used to recover voice fidelity in protective perimeter enforcement around high-value principals scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in protective perimeter enforcement around high-value principals beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
   },
   "role_context": "close-protection operations requiring threat scanning and discretion",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "silence_behavior": "Silence is a boundary tool that withholds intent from uncertain allies. In this variant (protective detail), silence should track Stress hardens into territorial directives and preemptive boundary setting.",
   "status_behavior": "Uses status defensively to enforce perimeter without inviting rapport.",
   "stress_shift": "Stress hardens into territorial directives and preemptive boundary setting.",
   "support_strength": "high"

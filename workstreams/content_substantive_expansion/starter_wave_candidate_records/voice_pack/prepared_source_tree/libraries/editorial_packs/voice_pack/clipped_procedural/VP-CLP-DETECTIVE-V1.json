@@ -15,15 +15,15 @@
   "directness_profile": "Detective clipped voice: investigative sequence dominance.",
   "downstream_uses": [
     {
-      "guidance": "Apply VP-CLP-DETECTIVE-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "guidance": "When generating new lines, enforce the evidence-sequenced interview control in active investigations turn-shape and lexical boundaries so responses stay operationally plausible for VP-CLP-DETECTIVE-V1.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Flag lines that omit VP-CLP-DETECTIVE-V1 stress behavior or replace it with sibling-pair defaults.",
+      "guidance": "During review, flag passages where VP-CLP-DETECTIVE-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Rebuild interrogation sequence and chronology control markers.",
+      "guidance": "For revision passes, restore stress-shift progression specific to evidence-sequenced interview control in active investigations, then re-check false-note signals and linked construct alignment.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "crime"
   ],
   "hedging_profile": "low",
-  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "humor_profile": "Humor is sparse and transactional, used only to keep compliance moving. In this variant (field detective), humor cadence must remain compatible with on-scene investigative interviews with evolving evidence constraints.",
   "idiolect": {
     "directness": "high",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "Selected to anchor VP-CLP-DETECTIVE-V1 to domain diction pathways specific to its role context.",
+      "rationale": "VP-CLP-DETECTIVE-V1 needs this diction lane to keep lexical choices consistent with evidence-sequenced interview control in active investigations, preventing cross-family register bleed.",
       "record_id": "DP-LEGAL-TRIAL-PREP-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Selected to anchor VP-CLP-DETECTIVE-V1 to voice repair pathways specific to its role context.",
+      "rationale": "VP-CLP-DETECTIVE-V1 routes to PREC-CONTR-MEDIUM-HOLDING-V1 because failures in evidence-sequenced interview control in active investigations scenes present as this precedent's diagnostic signature.",
       "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes": "Staging rewrite for VP-CLP-DETECTIVE-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "method": "staging_voice_pack_richness_rewrite_clipped_procedural",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-CLP-DETECTIVE-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to evidence-sequenced interview control in active investigations.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-CLP-DETECTIVE-V1",
   "repair_implication": {
-    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
-    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
-    "repair_guidance": "Rebuild interrogation sequence and chronology control markers."
+    "downstream_use": "Used to recover voice fidelity in evidence-sequenced interview control in active investigations scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in evidence-sequenced interview control in active investigations beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
   },
   "role_context": "on-scene investigative interviews with evolving evidence constraints",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "silence_behavior": "Silence appears as processing gaps while sequencing next protocol move. In this variant (field detective), silence should track Stress narrows utterances to timestamps, verbs, and contradiction checks.",
   "status_behavior": "Asserts status by owning sequence control of questions and evidence reveal.",
   "stress_shift": "Stress narrows utterances to timestamps, verbs, and contradiction checks.",
   "support_strength": "high"

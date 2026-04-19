@@ -15,15 +15,15 @@
   "directness_profile": "Dispatch clipped voice: bandwidth governance in real time.",
   "downstream_uses": [
     {
-      "guidance": "Apply VP-CLP-DISPATCH-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "guidance": "When generating new lines, enforce the multi-channel incident routing from dispatch operations turn-shape and lexical boundaries so responses stay operationally plausible for VP-CLP-DISPATCH-V1.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Flag lines that omit VP-CLP-DISPATCH-V1 stress behavior or replace it with sibling-pair defaults.",
+      "guidance": "During review, flag passages where VP-CLP-DISPATCH-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Reassert channel discipline and protocol-coded brevity.",
+      "guidance": "For revision passes, restore stress-shift progression specific to multi-channel incident routing from dispatch operations, then re-check false-note signals and linked construct alignment.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "disaster"
   ],
   "hedging_profile": "low",
-  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "humor_profile": "Humor is sparse and transactional, used only to keep compliance moving. In this variant (dispatch controller), humor cadence must remain compatible with multi-channel emergency coordination from communications desk.",
   "idiolect": {
     "directness": "high",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "Selected to anchor VP-CLP-DISPATCH-V1 to domain diction pathways specific to its role context.",
+      "rationale": "VP-CLP-DISPATCH-V1 needs this diction lane to keep lexical choices consistent with multi-channel incident routing from dispatch operations, preventing cross-family register bleed.",
       "record_id": "DP-MEDICAL-TRIAGE-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Selected to anchor VP-CLP-DISPATCH-V1 to voice repair pathways specific to its role context.",
+      "rationale": "VP-CLP-DISPATCH-V1 routes to PREC-PACE-HIGH-PUBLIC-V1 because failures in multi-channel incident routing from dispatch operations scenes present as this precedent's diagnostic signature.",
       "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes": "Staging rewrite for VP-CLP-DISPATCH-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "method": "staging_voice_pack_richness_rewrite_clipped_procedural",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-CLP-DISPATCH-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to multi-channel incident routing from dispatch operations.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-CLP-DISPATCH-V1",
   "repair_implication": {
-    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
-    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
-    "repair_guidance": "Reassert channel discipline and protocol-coded brevity."
+    "downstream_use": "Used to recover voice fidelity in multi-channel incident routing from dispatch operations scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in multi-channel incident routing from dispatch operations beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
   },
   "role_context": "multi-channel emergency coordination from communications desk",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "silence_behavior": "Silence appears as processing gaps while sequencing next protocol move. In this variant (dispatch controller), silence should track Stress compresses into protocol codes, queue triage, and repeat-back discipline.",
   "status_behavior": "Status is operational bandwidth control across competing inbound priorities.",
   "stress_shift": "Stress compresses into protocol codes, queue triage, and repeat-back discipline.",
   "support_strength": "high"

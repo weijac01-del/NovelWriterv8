@@ -1,7 +1,7 @@
 {
   "family": "voice_pack",
   "final_staged_record_count": 24,
-  "notes": "No live runtime outputs/manifests touched in staging-only pass.",
+  "notes": "Staging-only package now corrected for pairwise and pack-wide boilerplate seams; live runtime/manifests remain untouched.",
   "pack_wide_boilerplate_seams_found": [
     "pairwise identical runtime summaries",
     "pairwise identical repair_implication scaffolds",
@@ -234,16 +234,19 @@
     ]
   },
   "required_validator_rules_for_integration": [
-    "rule_1",
-    "rule_2",
-    "rule_3",
-    "rule_4",
-    "rule_5",
-    "rule_6",
-    "rule_7",
-    "rule_8",
-    "rule_9",
-    "rule_10"
+    "pairwise_runtime_summary_duplication",
+    "pairwise_stress_shift_duplication",
+    "pairwise_repair_implication_duplication",
+    "pairwise_dialogue_marker_duplication",
+    "pairwise_interiority_marker_duplication",
+    "pairwise_linked_construct_rationale_duplication",
+    "archetype_same_skeleton_fingerprint",
+    "pack_wide_repair_implication_boilerplate_reuse",
+    "pack_wide_downstream_use_guidance_boilerplate_reuse",
+    "pack_wide_provenance_note_template_reuse",
+    "pack_wide_linked_construct_rationale_shell_reuse",
+    "optional_field_invariance_scaffold_check",
+    "generic_role_context_and_behavior_text_check"
   ],
   "staging_path": "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack",
   "unresolved_link_target_limitations": []

@@ -15,15 +15,15 @@
   "directness_profile": "Seminar-brittle voice: status contest through conceptual combat.",
   "downstream_uses": [
     {
-      "guidance": "Apply VP-BRT-SEMINAR-V1 cadence/marker profile as hard constraints for dialogue drafting.",
+      "guidance": "When generating new lines, enforce the public argument duels where conceptual dominance is contested turn-shape and lexical boundaries so responses stay operationally plausible for VP-BRT-SEMINAR-V1.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Flag lines that omit VP-BRT-SEMINAR-V1 stress behavior or replace it with sibling-pair defaults.",
+      "guidance": "During review, flag passages where VP-BRT-SEMINAR-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Reinsert adversarial framing moves and live redefinition tactics.",
+      "guidance": "For revision passes, restore stress-shift progression specific to public argument duels where conceptual dominance is contested, then re-check false-note signals and linked construct alignment.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "campus_drama"
   ],
   "hedging_profile": "mid",
-  "humor_profile": "Rare and role-bound; humor cannot override control objective.",
+  "humor_profile": "Humor appears as barbed technical wit and disappears when expertise is challenged. In this variant (seminar duelist), humor cadence must remain compatible with public seminar combat where status is won through live conceptual reframing.",
   "idiolect": {
     "directness": "mid",
     "formality": "high",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "Selected to anchor VP-BRT-SEMINAR-V1 to domain diction pathways specific to its role context.",
+      "rationale": "VP-BRT-SEMINAR-V1 needs this diction lane to keep lexical choices consistent with public argument duels where conceptual dominance is contested, preventing cross-family register bleed.",
       "record_id": "DP-ACADEMIC-THEORETICAL-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Selected to anchor VP-BRT-SEMINAR-V1 to voice repair pathways specific to its role context.",
+      "rationale": "VP-BRT-SEMINAR-V1 routes to PREC-DICT-HIGH-PUBLIC-V1 because failures in public argument duels where conceptual dominance is contested scenes present as this precedent's diagnostic signature.",
       "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes": "Staging rewrite for VP-BRT-SEMINAR-V1 to remove pair-template duplication and enforce record-level behavioral distinctness.",
+    "method": "staging_voice_pack_richness_rewrite_brittle_intellectual",
+    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-BRT-SEMINAR-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to public argument duels where conceptual dominance is contested.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-BRT-SEMINAR-V1",
   "repair_implication": {
-    "downstream_use": "Used for runtime option selection, controlled dialogue generation, and voice-collapse diagnostics.",
-    "failure_if_ignored": "If ignored, this variant collapses into nearby archetype templates and loses record-level distinctness.",
-    "repair_guidance": "Reinsert adversarial framing moves and live redefinition tactics."
+    "downstream_use": "Used to recover voice fidelity in public argument duels where conceptual dominance is contested scenes where dialogue drift flattens role-specific control patterns.",
+    "failure_if_ignored": "If ignored in public argument duels where conceptual dominance is contested beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
+    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
   },
   "role_context": "public seminar combat where status is won through live conceptual reframing",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is an active tactical choice specific to this role context.",
+  "silence_behavior": "Silence is used to force others to defend weak premises before rebuttal. In this variant (seminar duelist), silence should track Stress sharpens into rhetorical traps, clipped concessions, and pointed irony.",
   "status_behavior": "Uses intellectual status competitively, reframing opponents before answering.",
   "stress_shift": "Stress sharpens into rhetorical traps, clipped concessions, and pointed irony.",
   "support_strength": "high"
