@@ -1,7 +1,5 @@
 {
   "bundle_id": "fiction_editorial_pack_bundle_v2",
-  "_layer": "static_governed_provenance",
-  "_is_live_state": false,
   "bundle_version": "0.2.0",
   "created_files": [
     "README.md",

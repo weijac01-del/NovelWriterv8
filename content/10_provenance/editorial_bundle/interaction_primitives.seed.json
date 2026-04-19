@@ -49,9 +49,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Core source for adjacency pairs and sequence expansion logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "interaction_primitives",
@@ -112,9 +110,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Core source for adjacency pairs and sequence expansion logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "interaction_primitives",
@@ -173,9 +169,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "mirror_access",
       "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "interaction_primitives",
@@ -234,9 +228,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "mirror_access",
       "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "interaction_primitives",
@@ -296,9 +288,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "mirror_access",
       "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "interaction_primitives",
@@ -357,9 +347,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "mirror_access",
       "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "interaction_primitives",
@@ -420,9 +408,7 @@
       "pack_usefulness_score": 4,
       "provenance_flag": "none",
       "notes": "Strong source for preference structure, dispreferred responses, repair, and uptake projection."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "interaction_primitives",
@@ -481,9 +467,7 @@
       "pack_usefulness_score": 4,
       "provenance_flag": "none",
       "notes": "Strong source for preference structure, dispreferred responses, repair, and uptake projection."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "interaction_primitives",
@@ -541,9 +525,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "none",
       "notes": "Core source for adjacency pairs and sequence expansion logic."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "interaction_primitives",
@@ -603,9 +585,7 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "mirror_access",
       "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "interaction_primitives",
@@ -663,9 +643,7 @@
       "pack_usefulness_score": 4,
       "provenance_flag": "none",
       "notes": "Strong source for preference structure, dispreferred responses, repair, and uptake projection."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   },
   {
     "pack_id": "interaction_primitives",
@@ -723,8 +701,6 @@
       "pack_usefulness_score": 5,
       "provenance_flag": "mirror_access",
       "notes": "Fiction-facing speech move framework accessed through platform-hosted preview/snippet rather than publisher PDF."
-    },
-    "_layer": "static_governed_provenance_seed",
-    "_is_live_state": false
+    }
   }
 ]
