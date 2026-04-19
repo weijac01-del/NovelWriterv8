@@ -192,11 +192,11 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
     return '🔵';
   };
   const prioritizedNextActions: string[] = [];
-  if (hasEditorialIssues) prioritizedNextActions.push('Review editorial findings and route fixes to owner surfaces.');
-  if (qaStatus === 'pending') prioritizedNextActions.push('Confirm Editorial Review status before export.');
-  if (!specLocked) prioritizedNextActions.push('Lock your Blueprint before final export decisions.');
-  if (revisionArtifacts.length > 0 || handoff?.revision_applied) prioritizedNextActions.push('Review and apply the prepared revision plan.');
-  if (!exportReady) prioritizedNextActions.push('Clear export blockers before downloading the final package.');
+  if (hasEditorialIssues) prioritizedNextActions.push('Review editorial findings in Writing Studio and Blueprint owner surfaces.');
+  if (qaStatus === 'pending') prioritizedNextActions.push('Confirm Editorial Review status in Writing Studio before export.');
+  if (!specLocked) prioritizedNextActions.push('Lock your Blueprint in the Blueprint surface before final export decisions.');
+  if (revisionArtifacts.length > 0 || handoff?.revision_applied) prioritizedNextActions.push('Review and apply revision guidance in Blueprint, Planning Studio, and Writing Studio.');
+  if (!exportReady) prioritizedNextActions.push('Clear export blockers in the owner surfaces before downloading the final package.');
   if (prioritizedNextActions.length === 0) {
     prioritizedNextActions.push('Proceed to final export package and archive project outputs.');
   }
@@ -413,7 +413,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
             <h3 className="gp-result-card-title">Chapter Draft Records</h3>
           </div>
           <p className="gp-result-card-description">
-            Chapter draft records generated during guided progression. Continue prose editing in Writing Studio.
+            Chapter draft checkpoints from guided setup. Writing Studio is the home for all chapter prose.
           </p>
           {draftArtifacts.length > 0 ? (
             <ul className="gp-result-artifact-list">
@@ -529,7 +529,7 @@ export function ResultsStep({ runId, runDetail }: ResultsStepProps) {
               <h3 className="gp-result-card-title">Revision Plan</h3>
             </div>
             <p className="gp-result-card-description">
-              A revision plan was prepared to address editorial findings.
+              A revision plan was prepared to address editorial findings. Review and apply revision guidance in the owner surfaces.
             </p>
             <ul className="gp-result-artifact-list">
               {revisionArtifacts.map((id, index) => (

@@ -29,10 +29,10 @@ function inferStepFromSession(session: GoldenPathRunDetail): GoldenPathStep {
   if (session.status === 'completed' || session.status === 'failed') {
     return 'results';
   }
-  // If drafting/QA/export stages are in progress/complete → show progress view
-  const draftingStages = ['planning', 'drafting', 'continuity_update', 'qa_evaluation', 'revision', 'export'];
+  // If downstream checkpoint stages are in progress/complete → show progress view
+  const checkpointStages = ['planning', 'drafting', 'continuity_update', 'qa_evaluation', 'revision', 'export'];
   const hasStartedDrafting = session.stages.some(
-    (s) => draftingStages.includes(s.stage) && (s.status === 'success' || s.status === 'running'),
+    (s) => checkpointStages.includes(s.stage) && (s.status === 'success' || s.status === 'running'),
   );
   if (hasStartedDrafting) return 'progress';
 
@@ -215,7 +215,7 @@ export function GoldenPathPage() {
     onSuccess: (data) => {
       setSessionState(data);
       setStepOverride('progress');
-      addToast('Blueprint locked. Guided progression checkpoints are now updating downstream surfaces.', 'success');
+      addToast('Blueprint locked. Guided setup updated downstream documents.', 'success');
     },
     onError: (error: Error) => {
       setStepOverride('spec-review');

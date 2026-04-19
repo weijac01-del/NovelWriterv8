@@ -9042,20 +9042,42 @@ def _persist_packet_revision(
     payload["updated_at"] = datetime.now(tz=UTC).isoformat()
     if note:
         payload["revision_note"] = note
+    max_chapter_draft_versions = 50
     chapter_draft_versions = list(payload.get("chapter_draft_versions") or [])
-    if payload.get("manuscript_html"):
-        version_id = f"CDV-{packet['packet_id']}-{len(chapter_draft_versions) + 1:03d}"
+    manuscript_html = payload.get("manuscript_html", "")
+    active_version_id = payload.get("active_chapter_draft_version_id")
+    active_version = next(
+        (
+            version
+            for version in chapter_draft_versions
+            if version.get("version_id") == active_version_id
+        ),
+        None,
+    )
+    active_manuscript_html = ""
+    if isinstance(active_version, dict):
+        active_manuscript_html = active_version.get("manuscript_html", "")
+    if manuscript_html and manuscript_html != active_manuscript_html:
+        version_sequence = 0
+        version_id_pattern = re.compile(rf"CDV-{re.escape(packet['packet_id'])}-(\d+)")
+        for version in chapter_draft_versions:
+            match = version_id_pattern.fullmatch(str(version.get("version_id", "")))
+            if match:
+                version_sequence = max(version_sequence, int(match.group(1)))
+        version_id = f"CDV-{packet['packet_id']}-{version_sequence + 1:03d}"
         chapter_draft_versions.append(
             {
                 "version_id": version_id,
-                "parent_version_id": payload.get("active_chapter_draft_version_id"),
+                "parent_version_id": active_version_id,
                 "created_at": payload["updated_at"],
                 "source": "manual_authoring",
                 "freshness_state": payload.get("chapter_freshness_state", "fresh"),
                 "note": note or "Chapter draft revision captured from Writing Studio.",
-                "manuscript_html": payload.get("manuscript_html", ""),
+                "manuscript_html": manuscript_html,
             }
         )
+        if len(chapter_draft_versions) > max_chapter_draft_versions:
+            chapter_draft_versions = chapter_draft_versions[-max_chapter_draft_versions:]
         payload["chapter_draft_versions"] = chapter_draft_versions
         payload["active_chapter_draft_version_id"] = version_id
     _build_chapter_packet(payload)

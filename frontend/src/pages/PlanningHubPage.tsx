@@ -91,10 +91,10 @@ type PlanningDocGroup = {
 const GROUP_ORDER: PlanningGroupKey[] = ['chapter_packet', 'scene_card', 'sequence_notes', 'planning_notes'];
 
 const GROUP_LABELS: Record<PlanningGroupKey, { title: string; hint: string }> = {
-  chapter_packet: { title: 'Chapter Packets', hint: 'Chapter drafting guidance' },
+  chapter_packet: { title: 'Chapter Packets', hint: 'Operational brief for chapter composition' },
   scene_card: { title: 'Scene Cards', hint: 'Scene intent and beat targets' },
-  sequence_notes: { title: 'Sequence Notes', hint: 'Cross-chapter flow and reveal timing' },
-  planning_notes: { title: 'Planning Notes', hint: 'Project drafting reminders' },
+  sequence_notes: { title: 'Sequence Notes', hint: 'Sequence coherence and transition logic' },
+  planning_notes: { title: 'Planning Notes', hint: 'Bounded planning support — not a general note sink' },
 };
 
 function completionBadge(state: PlanningDocumentItem['completionState']): { label: string; variant: 'neutral' | 'info' | 'success' } {
@@ -284,6 +284,28 @@ function ChapterPacketEditorPanel({
         <p className="text-xs text-muted" style={{ marginTop: '0.5rem' }}>
           Pre-AI mode: Planning Studio editing is fully manual. Composition and Flow Through initiation affordances are intentionally deferred until AI-phase rollout.
         </p>
+
+        <div className="planning-composition-section" style={{ marginTop: '1.5rem', borderTop: '1px solid var(--color-border, #e5e7eb)', paddingTop: '1rem' }} data-testid="planning-composition-initiation">
+          <h5 style={{ marginBottom: '0.5rem' }}>Chapter Composition</h5>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <div>
+              <button type="button" className="btn btn-secondary btn-sm" disabled data-testid="compose-chapter-btn">
+                Compose Chapter
+              </button>
+              <p className="text-xs text-muted" style={{ marginTop: '0.25rem' }}>
+                Chapter composition is available when Blueprint is locked and this Chapter Packet is ready. (Pre-AI mode: composition will be enabled in a future release.)
+              </p>
+            </div>
+            <div>
+              <button type="button" className="btn btn-secondary btn-sm" disabled data-testid="flow-through-btn">
+                Flow Through
+              </button>
+              <p className="text-xs text-muted" style={{ marginTop: '0.25rem' }}>
+                Flow Through refreshes chapter prose when upstream planning changes. (Pre-AI mode: not yet available.)
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <aside className="planning-packet-sidebar" aria-label="Chapter Packet context">

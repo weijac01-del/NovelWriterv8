@@ -58,16 +58,14 @@ export type PlanningDocumentItem =
 function completionFromSceneCard(row: PlanningRow): PlanningDocumentCompletionState {
   const sceneNotes = richTextToPlainText(row.notes);
   const notesWordCount = sceneNotes.trim().split(/\s+/).filter(Boolean).length;
-  const writableValuesPresent = [
-    hasText(row.title),
-    hasText(row.pov),
-    hasText(row.structure_role),
-    hasPositiveNumber(row.target_words),
-    hasMeaningfulText(sceneNotes, 20) && notesWordCount <= 350,
-  ];
-  const presentCount = writableValuesPresent.filter(Boolean).length;
-  if (presentCount === 0) return 'not_started';
-  if (presentCount === writableValuesPresent.length) return 'complete';
+  const hasTitle = hasText(row.title);
+  const hasPov = hasText(row.pov);
+  const hasRole = hasText(row.structure_role);
+  const hasWords = hasPositiveNumber(row.target_words);
+  // Scene intent / purpose needs at least POV or structure_role plus some notes to be "ready"
+  const hasSceneIntent = (hasPov || hasRole) && hasMeaningfulText(sceneNotes, 10);
+  if (!hasTitle && !hasPov && !hasRole && !hasWords && notesWordCount === 0) return 'not_started';
+  if (hasTitle && hasSceneIntent && hasWords && notesWordCount <= 350) return 'complete';
   return 'in_progress';
 }
 
@@ -81,12 +79,14 @@ function completionFromChapterPacket(
   const riskWatch = richTextToPlainText(planningSnapshot.risk_watch);
   const planningWordCount = planningNotes.trim().split(/\s+/).filter(Boolean).length;
   const hasWritableTitle = hasText(packet.title);
-  const hasWritablePlanningNotes = hasMeaningfulText(planningNotes, 40) && planningWordCount <= 550;
+  // "ready" requires non-trivial title AND >50 words of notes content
+  const hasSubstantialNotes = planningWordCount > 50 && planningWordCount <= 550;
   const hasOperationalSnapshot = hasMeaningfulText(summary, 20)
     && hasMeaningfulText(continuity, 8)
     && hasMeaningfulText(riskWatch, 6);
-  if (!hasWritableTitle && !hasWritablePlanningNotes && !hasOperationalSnapshot) return 'not_started';
-  if (hasWritableTitle && hasWritablePlanningNotes && hasOperationalSnapshot) return 'complete';
+  if (!hasWritableTitle && planningWordCount === 0 && !hasOperationalSnapshot) return 'not_started';
+  // title-only or very minimal notes is "in_progress" not "not_started"
+  if (hasWritableTitle && hasSubstantialNotes && hasOperationalSnapshot) return 'complete';
   return 'in_progress';
 }
 
@@ -94,6 +94,7 @@ function completionFromSequenceNotes(value: string): PlanningDocumentCompletionS
   const trimmed = value.trim();
   if (!trimmed) return 'not_started';
   const wordCount = trimmed.split(/\s+/).filter(Boolean).length;
+  // Needs actual sequence flow content — short fragments are in_progress
   if (wordCount < 30) return 'in_progress';
   if (wordCount > 450) return 'in_progress';
   return 'complete';
@@ -104,6 +105,7 @@ function completionFromPlanningNotes(value: string): PlanningDocumentCompletionS
   if (!trimmed) return 'not_started';
   const wordCount = trimmed.split(/\s+/).filter(Boolean).length;
   if (wordCount < 20) return 'in_progress';
+  // Bounded — very long content is flagged as in_progress to surface the scope note
   if (wordCount > 300) return 'in_progress';
   return 'complete';
 }
@@ -156,6 +158,9 @@ export function buildPlanningDocumentItems(
   const sequenceIdentity = buildPlanningDocumentIdentity('sequence_notes');
   const planningIdentity = buildPlanningDocumentIdentity('planning_notes');
 
+  const planningNotesWordCount = planningNotes.trim().split(/\s+/).filter(Boolean).length;
+  const planningNotesBounded = planningNotesWordCount > 2000;
+
   return [
     ...chapterPackets,
     ...sceneCards,
@@ -175,7 +180,9 @@ export function buildPlanningDocumentItems(
       kind: 'planning_notes',
       title: 'Planning Notes',
       subtitle: 'Planning Document · Planning Studio',
-      description: planningNotes.trim() || 'Bounded singleton for planning-side drafting utility; not Blueprint authoring or prose storage.',
+      description: planningNotesBounded
+        ? 'Bounded planning scope note: content is very long — consider splitting into Chapter Packets or Scene Cards.'
+        : planningNotes.trim() || 'Bounded singleton for planning-side drafting utility; not Blueprint authoring or prose storage.',
       completionState: completionFromPlanningNotes(planningNotes),
       identity: planningIdentity,
       authority: getPlanningDocumentAuthority('planning_notes'),

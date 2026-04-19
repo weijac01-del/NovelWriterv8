@@ -102,7 +102,7 @@ function ChapterEditorPanel({
   const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
   const [hasPersistedDraft] = useState(chapter.prose != null);
   const [importModalOpen, setImportModalOpen] = useState(false);
-  const [compareVersionId, setCompareVersionId] = useState<string>('');
+  const [compareVersionId, setCompareVersionId] = useState<string | null>(null);
   const autosaveTimeoutRef = useRef<number | null>(null);
   const inFlightSaveSourceRef = useRef<'manual' | 'autosave' | null>(null);
   const latestContentRef = useRef(editorContent);
@@ -224,6 +224,33 @@ function ChapterEditorPanel({
   const wordCount = useMemo(() => countWordsFromHtml(editorContent), [editorContent]);
   const isSaveInFlight = activeSaveSource !== null;
   const chapterVersions = chapter.versions ?? [];
+  const previousPacketIdRef = useRef(chapter.packet_id);
+
+  useEffect(() => {
+    const packetChanged = previousPacketIdRef.current !== chapter.packet_id;
+    previousPacketIdRef.current = chapter.packet_id;
+
+    const fallbackCompareVersionId =
+      chapter.active_version_id ?? chapterVersions[0]?.version_id ?? null;
+
+    if (packetChanged) {
+      setCompareVersionId(fallbackCompareVersionId);
+      return;
+    }
+
+    if (
+      compareVersionId != null
+      && !chapterVersions.some((version) => version.version_id === compareVersionId)
+    ) {
+      setCompareVersionId(fallbackCompareVersionId);
+    }
+  }, [
+    chapterVersions,
+    compareVersionId,
+    chapter.active_version_id,
+    chapter.packet_id,
+  ]);
+
   const selectedCompareVersion = chapterVersions.find((version) => version.version_id === compareVersionId) ?? null;
 
   const saveStateLabel = isSaveInFlight
@@ -313,8 +340,8 @@ function ChapterEditorPanel({
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                 <select
                   className="select"
-                  value={compareVersionId}
-                  onChange={(event) => setCompareVersionId(event.target.value)}
+                  value={compareVersionId ?? ''}
+                  onChange={(event) => setCompareVersionId(event.target.value || null)}
                 >
                   <option value="">Select a version…</option>
                   {chapterVersions.map((version) => (
@@ -329,6 +356,9 @@ function ChapterEditorPanel({
                   disabled={!selectedCompareVersion || isSaveInFlight}
                   onClick={async () => {
                     if (!selectedCompareVersion) return;
+                    if (!window.confirm('Revert to selected version? Any unsaved changes to the current editor content will be replaced.')) {
+                      return;
+                    }
                     await onRevert(selectedCompareVersion.version_id);
                   }}
                 >
