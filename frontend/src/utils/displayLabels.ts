@@ -24,12 +24,12 @@ export const STAGE_LABELS: Record<string, string> = {
   spec_generation: 'Novel Blueprint',
   spec_validation: 'Blueprint Readiness Check',
   spec_lock: 'Blueprint Lock',
-  planning: 'Planning Studio',
-  drafting: 'Manuscript Draft',
-  continuity_update: 'Continuity Check',
-  qa_evaluation: 'Editorial Assessment',
-  revision: 'Revision Plan',
-  export: 'Export Package',
+  planning: 'Planning Checkpoint',
+  drafting: 'Draft Checkpoint',
+  continuity_update: 'Continuity Checkpoint',
+  qa_evaluation: 'Editorial Checkpoint',
+  revision: 'Revision Checkpoint',
+  export: 'Export Checkpoint',
 };
 
 /**

@@ -29,12 +29,12 @@ function inferStepFromSession(session: GoldenPathRunDetail): GoldenPathStep {
   if (session.status === 'completed' || session.status === 'failed') {
     return 'results';
   }
-  // If downstream checkpoint stages are in progress/complete → show progress view
+  // If downstream checkpoint reads have started → show progress view
   const checkpointStages = ['planning', 'drafting', 'continuity_update', 'qa_evaluation', 'revision', 'export'];
-  const hasStartedDrafting = session.stages.some(
+  const hasStartedCheckpointPass = session.stages.some(
     (s) => checkpointStages.includes(s.stage) && (s.status === 'success' || s.status === 'running'),
   );
-  if (hasStartedDrafting) return 'progress';
+  if (hasStartedCheckpointPass) return 'progress';
 
   // Spec was generated and possibly greenlit
   if (session.spec_id && session.spec_summary) return 'spec-review';
