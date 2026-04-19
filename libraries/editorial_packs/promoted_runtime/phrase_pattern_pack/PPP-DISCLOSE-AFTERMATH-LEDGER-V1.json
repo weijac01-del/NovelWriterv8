@@ -8,8 +8,8 @@
   "family": "phrase_pattern_pack",
   "label": "Disclosure Resistance \u2014 aftermath ledgering",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family disclosure_resistance variant AFTERMATH-LEDGER.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family disclosure_resistance variant AFTERMATH-LEDGER.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,17 +17,17 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-DISCLOSE-AFTERMATH-LEDGER-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one party needs disclosure while the other protects a secret",
-    "trust and leverage grind against concealment",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "one party needs specifics while the other protects self, ally, institution, or future leverage by controlling what becomes sayable",
+    "disclosure resistance pressure intensifies because every omission now looks like an attempt to escape responsibility",
+    "Move the accounting from money to reputation, access, labor, or safety debt while preserving the disclosure resistance spine."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/disclosure_resistance/PPP-DISCLOSE-AFTERMATH-LEDGER-V1.json",
-  "summary": "setup -> trust and leverage grind against concealment -> response turn -> repair talk either rebuilds terms or hardens blame",
+  "summary": "a request for detail meets a guarded opening -> damage has already landed and both parties must account for cost before moving on -> pressure rises around the missing specifics -> every omission now looks like an attempt to escape responsibility -> the exchange ends with partial truth, delayed access, or visible trust erosion",
   "support_strength": "high"
 }

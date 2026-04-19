@@ -1,65 +1,72 @@
 {
-  "abstract_shape": "setup -> clock pressure punishes ambiguity -> response turn -> one party leaves with forced leverage",
+  "abstract_shape": "a necessary instruction enters an unstable field -> the lack of witnesses strips both parties down to leverage, dependency, and consequence -> ambiguity becomes materially dangerous -> no outside observer can interrupt the logic of the exchange -> the turn resolves in execution, override, or costly delay",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "Move the lock-in from literal privacy to encrypted channels, sealed transport, or intimate ritual space while preserving the instruction under urgency spine.",
+    "Shift which speaker first tests the boundary as long as ambiguity becomes materially dangerous stays legible.",
+    "Let nonverbal behavior carry one beat if the scene ends with coercive clarity, costly concessions, or a new private burden still changes the usable terms of the scene."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for instruction under urgency scenes where orders must be understood before the situation degrades.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "high",
+  "definition": "An abstraction-safe interaction pattern for scenes where exact action must be transmitted before time, danger, or system failure outruns speech. In private lock-in variants, the pattern concentrates on the lack of witnesses strips both parties down to leverage, dependency, and consequence so the record stays operationally useful without drifting into quotable lines.",
+  "disclosure_bias": "compressed and task-oriented",
+  "dominance_bias": "issuer-led with sharp accountability for comprehension",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting private lock-in scenes that need the instruction under urgency move-shape without borrowing wording.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the scene actually preserves the scene ends with coercive clarity, costly concessions, or a new private burden instead of flattening into repetitive talk.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Use the negative indicators to repair scenes where the conversation could happen in public with no meaningful difference",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "quote-template intimacy beats",
-    "verbatim borrowed phrasing from any source text"
+    "Pretending the private enclosure changes nothing about risk or honesty.",
+    "Reducing instruction under urgency to generic arguing with no differentiated move-shape."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "This scene lexicon supplies environmental pressure and staging cues for private lock-in variants of the pattern.",
+      "record_id": "SLX-URBN-PREVIOLENCE-HUSH-V1",
       "relation": "setting_synergy"
     },
     {
+      "family": "voice_pack",
+      "rationale": "The commanding field-leader voice helps keep instruction tied to consequence rather than abstraction.",
+      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "relation": "voice_alignment"
+    },
+    {
       "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "rationale": "Use this repair precedent when the conversation could happen in public with no meaningful difference and the instruction under urgency pattern stops steering scene pressure.",
+      "record_id": "PREC-SCENE-HIGH2-CASCADE-V1",
       "relation": "repair_route"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The conversation could happen in public with no meaningful difference.",
+    "The exchange never shows how issuer-led with sharp accountability for comprehension affects permission, timing, or tone.",
+    "The ending does not leave the scene ends with coercive clarity, costly concessions, or a new private burden, so the pattern reads like metadata instead of a usable structure."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "pointed gesture toward task",
+    "rapid check of environment",
+    "cutoff motion when time disappears"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the record at the level of move-shape and pressure logic; never turn instruction under urgency into reusable phrasing.",
+    "Vary setting, social role, and tactical goal, but preserve how no outside observer can interrupt the logic of the exchange determines the usable response options."
   ],
   "pattern_family": "instruction_under_urgency",
-  "pressure_vector": "clock pressure punishes ambiguity",
+  "pressure_vector": "instruction under urgency pressure intensifies because no outside observer can interrupt the logic of the exchange",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family instruction_under_urgency variant PRIVATE-LOCK.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family instruction_under_urgency variant PRIVATE-LOCK.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -67,25 +74,25 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-INSTRUCT-PRIVATE-LOCK-V1",
-  "relational_dynamic": "orders must be understood before the situation degrades",
+  "relational_dynamic": "one speaker carries procedural authority or decisive knowledge while the other must grasp and execute under narrowing margin",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use the record for prompt shaping, diagnosis, and revision when a scene needs instruction under urgency behavior under private lock-in pressure.",
+    "failure_if_ignored": "Ignoring the pattern usually means the conversation could happen in public with no meaningful difference, which leaves the exchange thin or structurally generic.",
+    "repair_guidance": "Rebuild the scene by restoring the lack of witnesses strips both parties down to leverage, dependency, and consequence, then track how no outside observer can interrupt the logic of the exchange changes what each speaker can safely do next."
   },
-  "resolution_or_nonresolution_shape": "ends in execution, confusion, or a forced repeat",
+  "resolution_or_nonresolution_shape": "The receiver either translates the order into action or drifts from it and the room itself becomes part of the pressure architecture.",
   "scene_use_case": "private lock-in",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "fast",
+  "tempo_bias": "compressed",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "no external witness can diffuse the exchange",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish private lock-in and the active pressure line."
+    "follow_through_move": "Close on the scene ends with coercive clarity, costly concessions, or a new private burden, leaving a concrete shift in permission, obligation, or leverage.",
+    "pressure_move": "Let the pressure tighten because no outside observer can interrupt the logic of the exchange, forcing priorities into the language of the exchange.",
+    "response_move": "Have the answer reveal whether every move risks binding the weaker party more tightly, rather than resolving tension through generic back-and-forth.",
+    "setup_move": "Open with the lack of witnesses strips both parties down to leverage, dependency, and consequence so both speakers know what will be counted or lost if the turn drifts."
   }
 }

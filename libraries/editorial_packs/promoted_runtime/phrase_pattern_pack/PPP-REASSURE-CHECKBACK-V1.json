@@ -8,8 +8,8 @@
   "family": "phrase_pattern_pack",
   "label": "Reassurance Under Fracture \u2014 checkback and repeat",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family reassurance_under_fracture variant CHECKBACK.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family reassurance_under_fracture variant CHECKBACK.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,17 +17,17 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-REASSURE-CHECKBACK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "soothing language tries to contain an unstable truth",
-    "comfort language delays an unavoidable decision",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "a steadier speaker tries to contain fear or grief while both parties know the ground under the promise is unstable",
+    "reassurance under fracture pressure intensifies because small wording shifts expose whether the exchange is landing or sliding away",
+    "Use summary-back, paraphrase, or procedural restatement instead of exact repetition while preserving the reassurance under fracture spine."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/reassurance_under_fracture/PPP-REASSURE-CHECKBACK-V1.json",
-  "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> the pattern resolves when the instruction or refusal is received accurately",
+  "summary": "distress forces a need for reassurance -> one party repeats a claim or instruction to verify what the other actually heard -> new evidence shows the reassurance cannot stay clean -> small wording shifts expose whether the exchange is landing or sliding away -> the bond either holds under strain or records a new crack",
   "support_strength": "high"
 }

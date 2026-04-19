@@ -1,24 +1,17 @@
-result: doc_impact
-current_state_updated: true
+result: no_doc_impact
+current_state_updated: false
 active_issues_updated: false
 active_issues_changes: []
-current_state_sections:
-  - "Runtime and validation footprint"
-justification: "Repaired the repo-side substantive library pass by fixing cross-record graph integrity, strengthening promotion/catalog/manifest validation, making scene lexicon runtime consumption substantive, hiding still-unwired promoted selectors, and keeping repair precedent loading record-based."
+justification: "This pass rewrites repo-side `phrase_pattern_pack` records, promoted reductions, validator integration, and tests, but it does not change the existing contributor-facing truth: the family is still an internal validated library lane and still not a live user-facing runtime selector."
 related_code_paths:
-  - "src/novelwriter/library_content/"
-  - "src/novelwriter/content_pipeline/build.py"
-  - "src/novelwriter/web/app.py"
-  - "src/novelwriter/repair/precedents.py"
-  - "src/novelwriter/scene_engine.py"
-  - "libraries/editorial_packs/"
-  - "libraries/repair_precedents/"
-  - "docs/CURRENT_STATE.md"
-  - "docs/content_pipeline.md"
+  - "src/novelwriter/library_content/models.py"
+  - "src/novelwriter/library_content/pipeline.py"
+  - "libraries/editorial_packs/phrase_pattern_pack/"
+  - "libraries/editorial_packs/promoted_runtime/phrase_pattern_pack/"
+  - "libraries/editorial_packs/promoted_runtime/runtime_option_catalog.json"
+  - "tests/test_phrase_pattern_pack.py"
+  - "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/seed_triage.json"
 verification_summary:
-  - "repo-side target families validate against machine-enforced contracts"
-  - "richness and coverage thresholds pass for all five target families"
-  - "promotion manifest and promoted runtime catalogs regenerate from validated source libraries"
-  - "graph integrity now validates real linked-construct targets across all five target families"
-  - "scene lexicon selector/runtime path uses promoted reductions plus validated source fields"
-  - "voice/diction/phrase promoted families are not surfaced as live selectors until a truthful consumer exists"
+  - "phrase_pattern_pack now validates with family-specific thickness, duplicate, coverage, and abstraction-safety checks"
+  - "starter-wave seed triage is recorded with decisions and final record mappings"
+  - "phrase_pattern_pack remains repo-side promoted content, not a live runtime-control selector"

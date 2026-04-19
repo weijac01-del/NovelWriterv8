@@ -8,8 +8,8 @@
   "family": "phrase_pattern_pack",
   "label": "Refusal With Mitigation \u2014 hidden resistance",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family refusal_with_mitigation variant HIDDEN-RESISTANCE.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family refusal_with_mitigation variant HIDDEN-RESISTANCE.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,17 +17,17 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-REFUSE-HIDDEN-RESISTANCE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "a no must land without triggering immediate rupture",
-    "mitigation language tries to control fallout",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "the refusing speaker protects a boundary, duty, or truth while still trying to leave a survivable path for the other party",
+    "refusal with mitigation pressure intensifies because the visible tone stays calm while the actual intention turns away from compliance",
+    "Shift the hidden resistance into procedural delay, soothing language, or selective omission while preserving the refusal with mitigation spine."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/refusal_with_mitigation/PPP-REFUSE-HIDDEN-RESISTANCE-V1.json",
-  "summary": "setup -> mitigation language tries to control fallout -> response turn -> nonresolution is visible before it is spoken",
+  "summary": "a request creates immediate pressure for assent -> surface cooperation conceals a plan to slow-roll, redirect, or quietly refuse -> relational fallout arrives as quickly as the no -> the visible tone stays calm while the actual intention turns away from compliance -> the exchange ends in reluctant acceptance, resentment, or deferred bargaining",
   "support_strength": "high"
 }

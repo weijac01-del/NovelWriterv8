@@ -1,65 +1,72 @@
 {
-  "abstract_shape": "setup -> comfort language delays an unavoidable decision -> response turn -> the pattern breaks when action overtakes speech",
+  "abstract_shape": "distress forces a need for reassurance -> time loss makes every turn materially expensive -> new evidence shows the reassurance cannot stay clean -> the next beat must land before danger, exposure, or failure closes the window -> the bond either holds under strain or records a new crack",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "Swap the ticking force between surveillance, bodily risk, deadline, or operational collapse while preserving the reassurance under fracture spine.",
+    "Shift which speaker first tests the boundary as long as new evidence shows the reassurance cannot stay clean stays legible.",
+    "Let nonverbal behavior carry one beat if the exchange ends in action, rupture, or a damaging delay still changes the usable terms of the scene."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for reassurance under fracture scenes where soothing language tries to contain an unstable truth.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "An abstraction-safe interaction pattern for scenes where comfort is offered while the underlying fracture keeps pushing through the wording. In clock pressure variants, the pattern concentrates on time loss makes every turn materially expensive so the record stays operationally useful without drifting into quotable lines.",
+  "disclosure_bias": "protective but still reality-checked",
+  "dominance_bias": "shared, with temporary authority shifting toward the steadier speaker",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting clock pressure scenes that need the reassurance under fracture move-shape without borrowing wording.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the scene actually preserves the exchange ends in action, rupture, or a damaging delay instead of flattening into repetitive talk.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Use the negative indicators to repair scenes where no line costs time, so urgency is only decorative",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "generic countdown dialogue",
-    "verbatim borrowed phrasing from any source text"
+    "Letting urgent talk sprawl into reflective monologue.",
+    "Reducing reassurance under fracture to generic arguing with no differentiated move-shape."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "This scene lexicon supplies environmental pressure and staging cues for clock pressure variants of the pattern.",
+      "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
       "relation": "setting_synergy"
     },
     {
+      "family": "voice_pack",
+      "rationale": "The warm-pragmatist voice supports comfort that still has practical ballast.",
+      "record_id": "VP-WRM-CAREGIVER-V1",
+      "relation": "voice_alignment"
+    },
+    {
       "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "rationale": "Use this repair precedent when no line costs time, so urgency is only decorative and the reassurance under fracture pattern stops steering scene pressure.",
+      "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "No line costs time, so urgency is only decorative.",
+    "The exchange never shows how shared, with temporary authority shifting toward the steadier speaker affects permission, timing, or tone.",
+    "The ending does not leave the exchange ends in action, rupture, or a damaging delay, so the pattern reads like metadata instead of a usable structure."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "steadying touch withheld or offered",
+    "breath-slowing pause",
+    "reoriented body position"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the record at the level of move-shape and pressure logic; never turn reassurance under fracture into reusable phrasing.",
+    "Vary setting, social role, and tactical goal, but preserve how the next beat must land before danger, exposure, or failure closes the window determines the usable response options."
   ],
   "pattern_family": "reassurance_under_fracture",
-  "pressure_vector": "comfort language delays an unavoidable decision",
+  "pressure_vector": "reassurance under fracture pressure intensifies because the next beat must land before danger, exposure, or failure closes the window",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family reassurance_under_fracture variant CLOCK-PRESSURE.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family reassurance_under_fracture variant CLOCK-PRESSURE.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -67,25 +74,25 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-REASSURE-CLOCK-PRESSURE-V1",
-  "relational_dynamic": "soothing language tries to contain an unstable truth",
+  "relational_dynamic": "a steadier speaker tries to contain fear or grief while both parties know the ground under the promise is unstable",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use the record for prompt shaping, diagnosis, and revision when a scene needs reassurance under fracture behavior under clock pressure pressure.",
+    "failure_if_ignored": "Ignoring the pattern usually means no line costs time, so urgency is only decorative, which leaves the exchange thin or structurally generic.",
+    "repair_guidance": "Rebuild the scene by restoring time loss makes every turn materially expensive, then track how the next beat must land before danger, exposure, or failure closes the window changes what each speaker can safely do next."
   },
-  "resolution_or_nonresolution_shape": "ends in punctured reassurance or uneasy compliance",
+  "resolution_or_nonresolution_shape": "The promise is revised, resisted, or accepted provisionally and timing pressure becomes the deciding force, not verbal elegance.",
   "scene_use_case": "clock pressure",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
   "tempo_bias": "fast",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "a deadline makes every extra sentence costly",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish clock pressure and the active pressure line."
+    "follow_through_move": "Close on the exchange ends in action, rupture, or a damaging delay, leaving a concrete shift in permission, obligation, or leverage.",
+    "pressure_move": "Let the pressure tighten because the next beat must land before danger, exposure, or failure closes the window, forcing priorities into the language of the exchange.",
+    "response_move": "Have the answer reveal whether both speakers compress meaning and reveal priorities through what they skip, rather than resolving tension through generic back-and-forth.",
+    "setup_move": "Open with time loss makes every turn materially expensive so both speakers know what will be counted or lost if the turn drifts."
   }
 }

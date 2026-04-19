@@ -8,8 +8,8 @@
   "family": "phrase_pattern_pack",
   "label": "Interruption Seizure \u2014 status asymmetry",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family interruption_seizure variant STATUS-ASYMMETRY.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family interruption_seizure variant STATUS-ASYMMETRY.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,17 +17,17 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-INTERRUPT-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one speaker hijacks the turn to stop a revelation or claim space",
-    "turn control becomes the actual conflict",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "one speaker treats the current line of speech as dangerous and cuts in to reset agenda, timing, or allowable topic",
+    "interruption seizure pressure intensifies because every move exposes whether the lower-status speaker can speak plainly without punishment",
+    "Swap the asymmetry between command rank, expertise, money, age, gatekeeping, or social capital while preserving the interruption seizure spine."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/interruption_seizure/PPP-INTERRUPT-STATUS-ASYMMETRY-V1.json",
-  "summary": "setup -> turn control becomes the actual conflict -> response turn -> resolution depends on whether status holds",
+  "summary": "a line is building toward disclosure, accusation, or instruction -> rank, expertise, wealth, or institutional privilege changes who can ask, refuse, or define terms -> control of the floor becomes the real conflict -> every move exposes whether the lower-status speaker can speak plainly without punishment -> the scene ends with rerouted agenda, exposed desperation, or hardened hierarchy",
   "support_strength": "high"
 }

@@ -8,8 +8,8 @@
   "family": "phrase_pattern_pack",
   "label": "Reassurance Under Fracture \u2014 public witness present",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family reassurance_under_fracture variant PUBLIC-REVEAL.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family reassurance_under_fracture variant PUBLIC-REVEAL.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,17 +17,17 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-REASSURE-PUBLIC-REVEAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "soothing language tries to contain an unstable truth",
-    "comfort language delays an unavoidable decision",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "a steadier speaker tries to contain fear or grief while both parties know the ground under the promise is unstable",
+    "reassurance under fracture pressure intensifies because the real target may be the crowd as much as the person across from them",
+    "Change the witness body between family, crew, court, workplace, or online public while preserving the reassurance under fracture spine."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/reassurance_under_fracture/PPP-REASSURE-PUBLIC-REVEAL-V1.json",
-  "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> agreement must survive public face",
+  "summary": "distress forces a need for reassurance -> an audience forces each speaker to manage face, coalition, and fallout while speaking -> new evidence shows the reassurance cannot stay clean -> the real target may be the crowd as much as the person across from them -> the bond either holds under strain or records a new crack",
   "support_strength": "high"
 }

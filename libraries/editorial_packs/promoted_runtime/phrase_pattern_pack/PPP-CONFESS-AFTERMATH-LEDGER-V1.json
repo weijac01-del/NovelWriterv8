@@ -8,8 +8,8 @@
   "family": "phrase_pattern_pack",
   "label": "Confession Derailment \u2014 aftermath ledgering",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family confession_derailment variant AFTERMATH-LEDGER.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family confession_derailment variant AFTERMATH-LEDGER.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,17 +17,17 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "an admission is underway but procedural or emotional forces derail it",
-    "the window for honesty is unstable",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "a confessing speaker tries to get the truth out while the listener or the situation keeps pulling the exchange toward another survival priority",
+    "confession derailment pressure intensifies because every omission now looks like an attempt to escape responsibility",
+    "Move the accounting from money to reputation, access, labor, or safety debt while preserving the confession derailment spine."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/confession_derailment/PPP-CONFESS-AFTERMATH-LEDGER-V1.json",
-  "summary": "setup -> the window for honesty is unstable -> response turn -> repair talk either rebuilds terms or hardens blame",
+  "summary": "an admission lane opens under strain -> damage has already landed and both parties must account for cost before moving on -> a derailing force interrupts or reroutes the honesty -> every omission now looks like an attempt to escape responsibility -> the confession lands partially, gets deferred, or leaves destabilizing residue",
   "support_strength": "high"
 }

@@ -1,65 +1,72 @@
 {
-  "abstract_shape": "setup -> trust and leverage grind against concealment -> response turn -> repair talk either rebuilds terms or hardens blame",
+  "abstract_shape": "a request for detail meets a guarded opening -> damage has already landed and both parties must account for cost before moving on -> pressure rises around the missing specifics -> every omission now looks like an attempt to escape responsibility -> the exchange ends with partial truth, delayed access, or visible trust erosion",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "Move the accounting from money to reputation, access, labor, or safety debt while preserving the disclosure resistance spine.",
+    "Shift which speaker first tests the boundary as long as pressure rises around the missing specifics stays legible.",
+    "Let nonverbal behavior carry one beat if what gets named becomes the baseline for future trust still changes the usable terms of the scene."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for disclosure resistance scenes where one party needs disclosure while the other protects a secret.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "definition": "An abstraction-safe interaction pattern for scenes where needed information is rationed, redirected, or withheld without collapsing into inert secrecy. In aftermath ledgering variants, the pattern concentrates on damage has already landed and both parties must account for cost before moving on so the record stays operationally useful without drifting into quotable lines.",
+  "disclosure_bias": "partial and defensive",
+  "dominance_bias": "withholder-led until proof, urgency, or coalition pressure breaks control",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting aftermath ledgering scenes that need the disclosure resistance move-shape without borrowing wording.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the scene actually preserves what gets named becomes the baseline for future trust instead of flattening into repetitive talk.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Use the negative indicators to repair scenes where the scene does not name what was lost, owed, or newly fragile",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "vague healing language",
-    "verbatim borrowed phrasing from any source text"
+    "Treating the aftermath as clean enough to skip practical consequences.",
+    "Reducing disclosure resistance to generic arguing with no differentiated move-shape."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "This scene lexicon supplies environmental pressure and staging cues for aftermath ledgering variants of the pattern.",
+      "record_id": "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
       "relation": "setting_synergy"
     },
     {
+      "family": "voice_pack",
+      "rationale": "The evasive witness voice captures how detail is rationed without making the pattern flatly mute.",
+      "record_id": "VP-EVS-WITNESS-V1",
+      "relation": "voice_alignment"
+    },
+    {
       "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "rationale": "Use this repair precedent when the scene does not name what was lost, owed, or newly fragile and the disclosure resistance pattern stops steering scene pressure.",
+      "record_id": "PREC-EXPO-MEDIUM-HOLDING-V1",
       "relation": "repair_route"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The scene does not name what was lost, owed, or newly fragile.",
+    "The exchange never shows how withholder-led until proof, urgency, or coalition pressure breaks control affects permission, timing, or tone.",
+    "The ending does not leave what gets named becomes the baseline for future trust, so the pattern reads like metadata instead of a usable structure."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "averted glance",
+    "selective document handoff",
+    "delayed answer rhythm"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the record at the level of move-shape and pressure logic; never turn disclosure resistance into reusable phrasing.",
+    "Vary setting, social role, and tactical goal, but preserve how every omission now looks like an attempt to escape responsibility determines the usable response options."
   ],
   "pattern_family": "disclosure_resistance",
-  "pressure_vector": "trust and leverage grind against concealment",
+  "pressure_vector": "disclosure resistance pressure intensifies because every omission now looks like an attempt to escape responsibility",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family disclosure_resistance variant AFTERMATH-LEDGER.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family disclosure_resistance variant AFTERMATH-LEDGER.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -67,25 +74,25 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-DISCLOSE-AFTERMATH-LEDGER-V1",
-  "relational_dynamic": "one party needs disclosure while the other protects a secret",
+  "relational_dynamic": "one party needs specifics while the other protects self, ally, institution, or future leverage by controlling what becomes sayable",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use the record for prompt shaping, diagnosis, and revision when a scene needs disclosure resistance behavior under aftermath ledgering pressure.",
+    "failure_if_ignored": "Ignoring the pattern usually means the scene does not name what was lost, owed, or newly fragile, which leaves the exchange thin or structurally generic.",
+    "repair_guidance": "Rebuild the scene by restoring damage has already landed and both parties must account for cost before moving on, then track how every omission now looks like an attempt to escape responsibility changes what each speaker can safely do next."
   },
-  "resolution_or_nonresolution_shape": "ends in partial disclosure or costly refusal",
+  "resolution_or_nonresolution_shape": "The guard shifts tactics to keep ownership of disclosure and the scene settles into a repair ledger instead of emotional closure.",
   "scene_use_case": "aftermath ledgering",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "measured",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "people speak after damage while tracking what must now be repaired",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish aftermath ledgering and the active pressure line."
+    "follow_through_move": "Close on what gets named becomes the baseline for future trust, leaving a concrete shift in permission, obligation, or leverage.",
+    "pressure_move": "Let the pressure tighten because every omission now looks like an attempt to escape responsibility, forcing priorities into the language of the exchange.",
+    "response_move": "Have the answer reveal whether the answer has to balance repair with self-protection, rather than resolving tension through generic back-and-forth.",
+    "setup_move": "Open with damage has already landed and both parties must account for cost before moving on so both speakers know what will be counted or lost if the turn drifts."
   }
 }

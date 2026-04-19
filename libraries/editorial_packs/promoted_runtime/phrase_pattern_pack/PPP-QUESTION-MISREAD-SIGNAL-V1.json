@@ -8,8 +8,8 @@
   "family": "phrase_pattern_pack",
   "label": "Question Trap \u2014 misread signal",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family question_trap variant MISREAD-SIGNAL.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family question_trap variant MISREAD-SIGNAL.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,17 +17,17 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-QUESTION-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "one party corners another through narrowing questions",
-    "each answer removes a safe route",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "an extractor keeps tightening the lane while the respondent protects a story, a secret, or a usable self-image",
+    "question trap pressure intensifies because the mistake compounds because each speaker thinks the other just confirmed something",
+    "Change the misread from emotional reassurance to tactical readiness, permission, or fear while preserving the question trap spine."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/question_trap/PPP-QUESTION-MISREAD-SIGNAL-V1.json",
-  "summary": "setup -> each answer removes a safe route -> response turn -> rupture arrives from interpretation rather than volume",
+  "summary": "a targeted probe opens with apparent neutrality -> a silence, glance, concession, or procedural cue is interpreted the wrong way -> follow-up pressure removes a safer route -> the mistake compounds because each speaker thinks the other just confirmed something -> the turn closes on admission, tactical retreat, or exposed evasion",
   "support_strength": "high"
 }

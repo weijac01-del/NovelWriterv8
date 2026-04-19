@@ -217,6 +217,55 @@ class PhrasePatternRecord(BaseLibraryRecord):
     conflict_intensity_band: str | None = None
     nonverbal_pairings: list[str] = Field(default_factory=list)
 
+    @model_validator(mode="after")
+    def _validate_phrase_pattern_contract(self) -> PhrasePatternRecord:
+        if len([segment for segment in self.abstract_shape.split("->") if segment.strip()]) < 4:
+            raise ValueError("abstract_shape must contain at least four move stages.")
+        if len(self.pressure_vector.split()) < 5:
+            raise ValueError("pressure_vector must be specific enough for operational use.")
+        if len(self.resolution_or_nonresolution_shape.split()) < 6:
+            raise ValueError(
+                "resolution_or_nonresolution_shape must describe a usable outcome or nonresolution."
+            )
+        if len(self.scene_use_case.split()) < 2:
+            raise ValueError("scene_use_case must name a real scenario bucket.")
+        if len(self.relational_dynamic.split()) < 5:
+            raise ValueError("relational_dynamic is too thin for phrase_pattern_pack.")
+        for field_name, value in (
+            ("turn_structure.setup_move", self.turn_structure.setup_move),
+            ("turn_structure.pressure_move", self.turn_structure.pressure_move),
+            ("turn_structure.response_move", self.turn_structure.response_move),
+            ("turn_structure.follow_through_move", self.turn_structure.follow_through_move),
+        ):
+            if len(value.split()) < 5:
+                raise ValueError(f"{field_name} is too thin for phrase_pattern_pack.")
+        for field_name, values, min_words in (
+            ("allowed_variations", self.allowed_variations, 4),
+            ("forbidden_forms", self.forbidden_forms, 3),
+            ("negative_indicators", self.negative_indicators, 4),
+            ("originality_rules", self.originality_rules, 5),
+        ):
+            for value in values:
+                if len(value.split()) < min_words:
+                    raise ValueError(f"{field_name} entries must be operationally specific.")
+        if self.nonverbal_pairings and any(
+            len(item.split()) < 2 for item in self.nonverbal_pairings
+        ):
+            raise ValueError(
+                "nonverbal_pairings entries must be meaningful pairings, not single labels."
+            )
+        forbidden_quote_chars = {'"', "“", "”"}
+        for field_name, value in (
+            ("abstract_shape", self.abstract_shape),
+            ("pressure_vector", self.pressure_vector),
+            ("resolution_or_nonresolution_shape", self.resolution_or_nonresolution_shape),
+        ):
+            if any(char in value for char in forbidden_quote_chars):
+                raise ValueError(
+                    f"{field_name} must remain abstraction-safe and cannot contain quotations."
+                )
+        return self
+
 
 class RepairPrecedentRecord(BaseLibraryRecord):
     family: Literal["repair_precedents"]

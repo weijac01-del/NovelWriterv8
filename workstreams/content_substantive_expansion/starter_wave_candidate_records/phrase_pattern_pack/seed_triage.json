@@ -1,0 +1,140 @@
+{
+  "entries": [
+    {
+      "decision": "rewrite",
+      "final_record_ids": [
+        "PPP-REPAIR-AFTERMATH-LEDGER-V1",
+        "PPP-REPAIR-CHECKBACK-V1",
+        "PPP-REPAIR-CLOCK-PRESSURE-V1",
+        "PPP-REPAIR-HIDDEN-RESISTANCE-V1",
+        "PPP-REPAIR-MISREAD-SIGNAL-V1",
+        "PPP-REPAIR-PRIVATE-LOCK-V1",
+        "PPP-REPAIR-PUBLIC-REVEAL-V1",
+        "PPP-REPAIR-STATUS-ASYMMETRY-V1"
+      ],
+      "original_seed_id": "ppp_comic_collision_accusation_banter_relent_v1",
+      "reason": "The seed carried real harm-accounting and material-amends logic, but it was too romance-specific and narrow for the governed first-wave matrix, so it was normalized into repair_and_reentry records."
+    },
+    {
+      "decision": "rewrite",
+      "final_record_ids": [
+        "PPP-INSTRUCT-AFTERMATH-LEDGER-V1",
+        "PPP-INSTRUCT-CHECKBACK-V1",
+        "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
+        "PPP-INSTRUCT-HIDDEN-RESISTANCE-V1",
+        "PPP-INSTRUCT-MISREAD-SIGNAL-V1",
+        "PPP-INSTRUCT-PRIVATE-LOCK-V1",
+        "PPP-INSTRUCT-PUBLIC-REVEAL-V1",
+        "PPP-INSTRUCT-STATUS-ASYMMETRY-V1"
+      ],
+      "original_seed_id": "ppp_ritual_reception_of_dead_soul_v1",
+      "reason": "The seed had procedural sequencing under threat, but not a usable dialogue contract. It was rewritten into instruction_under_urgency records that keep sequence pressure while remaining interaction-focused."
+    },
+    {
+      "decision": "rewrite",
+      "final_record_ids": [
+        "PPP-CONFESS-AFTERMATH-LEDGER-V1",
+        "PPP-CONFESS-CHECKBACK-V1",
+        "PPP-CONFESS-CLOCK-PRESSURE-V1",
+        "PPP-CONFESS-HIDDEN-RESISTANCE-V1",
+        "PPP-CONFESS-MISREAD-SIGNAL-V1",
+        "PPP-CONFESS-PRIVATE-LOCK-V1",
+        "PPP-CONFESS-PUBLIC-REVEAL-V1",
+        "PPP-CONFESS-STATUS-ASYMMETRY-V1"
+      ],
+      "original_seed_id": "ppp_secondperson_self_interrogation_spiral_v1",
+      "reason": "The seed was monologic rather than dialogic, but its self-indicting exposure pressure translated into confession_derailment after normalization into speaker-to-speaker interaction patterns."
+    },
+    {
+      "decision": "split",
+      "final_record_ids": [
+        "PPP-ALIGN-AFTERMATH-LEDGER-V1",
+        "PPP-ALIGN-CHECKBACK-V1",
+        "PPP-ALIGN-CLOCK-PRESSURE-V1",
+        "PPP-ALIGN-HIDDEN-RESISTANCE-V1",
+        "PPP-ALIGN-MISREAD-SIGNAL-V1",
+        "PPP-ALIGN-PRIVATE-LOCK-V1",
+        "PPP-ALIGN-PUBLIC-REVEAL-V1",
+        "PPP-ALIGN-STATUS-ASYMMETRY-V1",
+        "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
+        "PPP-HOSTILE-CHECKBACK-V1",
+        "PPP-HOSTILE-CLOCK-PRESSURE-V1",
+        "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
+        "PPP-HOSTILE-MISREAD-SIGNAL-V1",
+        "PPP-HOSTILE-PRIVATE-LOCK-V1",
+        "PPP-HOSTILE-PUBLIC-REVEAL-V1",
+        "PPP-HOSTILE-STATUS-ASYMMETRY-V1"
+      ],
+      "original_seed_id": "ppp_faux_generosity_obligation_trap_v1",
+      "reason": "The seed mixed manipulative soft assent with coerced obedience, so it was split across false_alignment_before_rupture and hostile_compliance families."
+    },
+    {
+      "decision": "split",
+      "final_record_ids": [
+        "PPP-REFUSE-AFTERMATH-LEDGER-V1",
+        "PPP-REFUSE-CHECKBACK-V1",
+        "PPP-REFUSE-CLOCK-PRESSURE-V1",
+        "PPP-REFUSE-HIDDEN-RESISTANCE-V1",
+        "PPP-REFUSE-MISREAD-SIGNAL-V1",
+        "PPP-REFUSE-PRIVATE-LOCK-V1",
+        "PPP-REFUSE-PUBLIC-REVEAL-V1",
+        "PPP-REFUSE-STATUS-ASYMMETRY-V1",
+        "PPP-REASSURE-AFTERMATH-LEDGER-V1",
+        "PPP-REASSURE-CHECKBACK-V1",
+        "PPP-REASSURE-CLOCK-PRESSURE-V1",
+        "PPP-REASSURE-HIDDEN-RESISTANCE-V1",
+        "PPP-REASSURE-MISREAD-SIGNAL-V1",
+        "PPP-REASSURE-PRIVATE-LOCK-V1",
+        "PPP-REASSURE-PUBLIC-REVEAL-V1",
+        "PPP-REASSURE-STATUS-ASYMMETRY-V1"
+      ],
+      "original_seed_id": "ppp_plea_refusal_sacrificial_compliance_v1",
+      "reason": "The seed combined boundary-setting with care-taking pressure, so it was split into refusal_with_mitigation and reassurance_under_fracture coverage."
+    },
+    {
+      "decision": "rewrite",
+      "final_record_ids": [
+        "PPP-QUESTION-AFTERMATH-LEDGER-V1",
+        "PPP-QUESTION-CHECKBACK-V1",
+        "PPP-QUESTION-CLOCK-PRESSURE-V1",
+        "PPP-QUESTION-HIDDEN-RESISTANCE-V1",
+        "PPP-QUESTION-MISREAD-SIGNAL-V1",
+        "PPP-QUESTION-PRIVATE-LOCK-V1",
+        "PPP-QUESTION-PUBLIC-REVEAL-V1",
+        "PPP-QUESTION-STATUS-ASYMMETRY-V1",
+        "PPP-DISCLOSE-AFTERMATH-LEDGER-V1",
+        "PPP-DISCLOSE-CHECKBACK-V1",
+        "PPP-DISCLOSE-CLOCK-PRESSURE-V1",
+        "PPP-DISCLOSE-HIDDEN-RESISTANCE-V1",
+        "PPP-DISCLOSE-MISREAD-SIGNAL-V1",
+        "PPP-DISCLOSE-PRIVATE-LOCK-V1",
+        "PPP-DISCLOSE-PUBLIC-REVEAL-V1",
+        "PPP-DISCLOSE-STATUS-ASYMMETRY-V1"
+      ],
+      "original_seed_id": "ppp_communal_speculative_chain_dialogue_v1",
+      "reason": "The seed had useful turn-handoff pressure, but it needed a governed interaction target. It was rewritten into question_trap and disclosure_resistance coverage where withheld information and turn-control matter operationally."
+    },
+    {
+      "decision": "drop",
+      "final_record_ids": [],
+      "original_seed_id": "ppp_ornate_desire_observation_accumulation_v1",
+      "reason": "The seed was interior accumulation rather than an interaction pattern and did not fit the first-wave dialogue-pattern matrix without distorting the family definition."
+    },
+    {
+      "decision": "drop",
+      "final_record_ids": [],
+      "original_seed_id": "ppp_aphoristic_inversion_moral_seal_v1",
+      "reason": "The seed was aphoristic reflection rather than speaker-to-speaker move-shape, so it was excluded from the first-wave phrase pattern pack."
+    }
+  ],
+  "schema_version": "phrase_pattern_pack.seed-triage.v1",
+  "source_seed_path": "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json",
+  "summary": {
+    "drop": 2,
+    "keep": 0,
+    "merge": 0,
+    "rewrite": 4,
+    "seed_count": 8,
+    "split": 2
+  }
+}

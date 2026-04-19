@@ -1,65 +1,72 @@
 {
-  "abstract_shape": "setup -> repair language must not erase the original damage -> response turn -> rupture arrives from interpretation rather than volume",
+  "abstract_shape": "a breach or gap is already on the table -> a silence, glance, concession, or procedural cue is interpreted the wrong way -> the harmed party tests whether repair is cosmetic or durable -> the mistake compounds because each speaker thinks the other just confirmed something -> the scene ends with conditional re-entry, delayed trust, or refusal of return",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "Change the misread from emotional reassurance to tactical readiness, permission, or fear while preserving the repair and reentry spine.",
+    "Shift which speaker first tests the boundary as long as the harmed party tests whether repair is cosmetic or durable stays legible.",
+    "Let nonverbal behavior carry one beat if the scene pivots on interpretation rather than overt escalation still changes the usable terms of the scene."
   ],
-  "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for repair and reentry scenes where after a conversational break, one or both parties try to re-enter without repeating the crash.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "conflict_intensity_band": "medium",
+  "definition": "An abstraction-safe interaction pattern for scenes where someone tries to come back after breach, misstep, or absence and must earn terms rather than assume them. In misread signal variants, the pattern concentrates on a silence, glance, concession, or procedural cue is interpreted the wrong way so the record stays operationally useful without drifting into quotable lines.",
+  "disclosure_bias": "evidence-seeking and consequence-aware",
+  "dominance_bias": "harmed party-led unless the returner has irreplaceable leverage",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting misread signal scenes that need the repair and reentry move-shape without borrowing wording.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the scene actually preserves the scene pivots on interpretation rather than overt escalation instead of flattening into repetitive talk.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Use the negative indicators to repair scenes where no one acts on the wrong signal, so the misread never matters",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "soap-opera miscommunication padding",
-    "verbatim borrowed phrasing from any source text"
+    "Explaining the misunderstanding so early that it never shapes behavior.",
+    "Reducing repair and reentry to generic arguing with no differentiated move-shape."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
+      "rationale": "This scene lexicon supplies environmental pressure and staging cues for misread signal variants of the pattern.",
       "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
       "relation": "setting_synergy"
     },
     {
+      "family": "voice_pack",
+      "rationale": "The warm-pragmatist crew-chief voice keeps repair grounded in labor, proof, and consequences.",
+      "record_id": "VP-WRM-CREW-CHIEF-V1",
+      "relation": "voice_alignment"
+    },
+    {
       "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "rationale": "Use this repair precedent when no one acts on the wrong signal, so the misread never matters and the repair and reentry pattern stops steering scene pressure.",
+      "record_id": "PREC-SCENE-LOW-LOCAL-V1",
       "relation": "repair_route"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "No one acts on the wrong signal, so the misread never matters.",
+    "The exchange never shows how harmed party-led unless the returner has irreplaceable leverage affects permission, timing, or tone.",
+    "The ending does not leave the scene pivots on interpretation rather than overt escalation, so the pattern reads like metadata instead of a usable structure."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "offered tool or object of repair",
+    "held threshold rather than immediate embrace",
+    "tested shared task"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the record at the level of move-shape and pressure logic; never turn repair and reentry into reusable phrasing.",
+    "Vary setting, social role, and tactical goal, but preserve how the mistake compounds because each speaker thinks the other just confirmed something determines the usable response options."
   ],
   "pattern_family": "repair_and_reentry",
-  "pressure_vector": "repair language must not erase the original damage",
+  "pressure_vector": "repair and reentry pressure intensifies because the mistake compounds because each speaker thinks the other just confirmed something",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family repair_and_reentry variant MISREAD-SIGNAL.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family repair_and_reentry variant MISREAD-SIGNAL.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -67,25 +74,25 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-REPAIR-MISREAD-SIGNAL-V1",
-  "relational_dynamic": "after a conversational break, one or both parties try to re-enter without repeating the crash",
+  "relational_dynamic": "the returning speaker seeks renewed access while the harmed speaker insists that repair be concrete, bounded, and testable",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use the record for prompt shaping, diagnosis, and revision when a scene needs repair and reentry behavior under misread signal pressure.",
+    "failure_if_ignored": "Ignoring the pattern usually means no one acts on the wrong signal, so the misread never matters, which leaves the exchange thin or structurally generic.",
+    "repair_guidance": "Rebuild the scene by restoring a silence, glance, concession, or procedural cue is interpreted the wrong way, then track how the mistake compounds because each speaker thinks the other just confirmed something changes what each speaker can safely do next."
   },
-  "resolution_or_nonresolution_shape": "ends in provisional reconnection or renewed rupture",
+  "resolution_or_nonresolution_shape": "New conditions for access are proposed, resisted, or accepted provisionally and the exchange ends with exposed misunderstanding or with damage caused by acting on it.",
   "scene_use_case": "misread signal",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "uneasy",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "someone mistakes reassurance or silence for agreement",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish misread signal and the active pressure line."
+    "follow_through_move": "Close on the scene pivots on interpretation rather than overt escalation, leaving a concrete shift in permission, obligation, or leverage.",
+    "pressure_move": "Let the pressure tighten because the mistake compounds because each speaker thinks the other just confirmed something, forcing priorities into the language of the exchange.",
+    "response_move": "Have the answer reveal whether course correction has to overcome the momentum of the misread, rather than resolving tension through generic back-and-forth.",
+    "setup_move": "Open with a silence, glance, concession, or procedural cue is interpreted the wrong way so both speakers know what will be counted or lost if the turn drifts."
   }
 }

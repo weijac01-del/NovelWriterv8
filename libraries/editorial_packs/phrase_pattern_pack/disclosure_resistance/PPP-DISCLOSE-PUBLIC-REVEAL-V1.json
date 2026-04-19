@@ -1,65 +1,72 @@
 {
-  "abstract_shape": "setup -> trust and leverage grind against concealment -> response turn -> agreement must survive public face",
+  "abstract_shape": "a request for detail meets a guarded opening -> an audience forces each speaker to manage face, coalition, and fallout while speaking -> pressure rises around the missing specifics -> the real target may be the crowd as much as the person across from them -> the exchange ends with partial truth, delayed access, or visible trust erosion",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "Change the witness body between family, crew, court, workplace, or online public while preserving the disclosure resistance spine.",
+    "Shift which speaker first tests the boundary as long as pressure rises around the missing specifics stays legible.",
+    "Let nonverbal behavior carry one beat if the scene lands in public narrative change, exposed status loss, or strategic masking still changes the usable terms of the scene."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for disclosure resistance scenes where one party needs disclosure while the other protects a secret.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "definition": "An abstraction-safe interaction pattern for scenes where needed information is rationed, redirected, or withheld without collapsing into inert secrecy. In public witness present variants, the pattern concentrates on an audience forces each speaker to manage face, coalition, and fallout while speaking so the record stays operationally useful without drifting into quotable lines.",
+  "disclosure_bias": "partial and defensive",
+  "dominance_bias": "withholder-led until proof, urgency, or coalition pressure breaks control",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting public witness present scenes that need the disclosure resistance move-shape without borrowing wording.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the scene actually preserves the scene lands in public narrative change, exposed status loss, or strategic masking instead of flattening into repetitive talk.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Use the negative indicators to repair scenes where the audience might as well not exist because no one adjusts for visibility",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "openly borrowed famous lines",
-    "verbatim borrowed phrasing from any source text"
+    "Writing a crowd that has no effect on language, risk, or posture.",
+    "Reducing disclosure resistance to generic arguing with no differentiated move-shape."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "This scene lexicon supplies environmental pressure and staging cues for public witness present variants of the pattern.",
+      "record_id": "SLX-TRNS-PUBLIC-MASKING-V1",
       "relation": "setting_synergy"
     },
     {
+      "family": "voice_pack",
+      "rationale": "The evasive witness voice captures how detail is rationed without making the pattern flatly mute.",
+      "record_id": "VP-EVS-WITNESS-V1",
+      "relation": "voice_alignment"
+    },
+    {
       "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "rationale": "Use this repair precedent when the audience might as well not exist because no one adjusts for visibility and the disclosure resistance pattern stops steering scene pressure.",
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "repair_route"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "The audience might as well not exist because no one adjusts for visibility.",
+    "The exchange never shows how withholder-led until proof, urgency, or coalition pressure breaks control affects permission, timing, or tone.",
+    "The ending does not leave the scene lands in public narrative change, exposed status loss, or strategic masking, so the pattern reads like metadata instead of a usable structure."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "averted glance",
+    "selective document handoff",
+    "delayed answer rhythm"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the record at the level of move-shape and pressure logic; never turn disclosure resistance into reusable phrasing.",
+    "Vary setting, social role, and tactical goal, but preserve how the real target may be the crowd as much as the person across from them determines the usable response options."
   ],
   "pattern_family": "disclosure_resistance",
-  "pressure_vector": "trust and leverage grind against concealment",
+  "pressure_vector": "disclosure resistance pressure intensifies because the real target may be the crowd as much as the person across from them",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family disclosure_resistance variant PUBLIC-REVEAL.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family disclosure_resistance variant PUBLIC-REVEAL.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -67,25 +74,25 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-DISCLOSE-PUBLIC-REVEAL-V1",
-  "relational_dynamic": "one party needs disclosure while the other protects a secret",
+  "relational_dynamic": "one party needs specifics while the other protects self, ally, institution, or future leverage by controlling what becomes sayable",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use the record for prompt shaping, diagnosis, and revision when a scene needs disclosure resistance behavior under public witness present pressure.",
+    "failure_if_ignored": "Ignoring the pattern usually means the audience might as well not exist because no one adjusts for visibility, which leaves the exchange thin or structurally generic.",
+    "repair_guidance": "Rebuild the scene by restoring an audience forces each speaker to manage face, coalition, and fallout while speaking, then track how the real target may be the crowd as much as the person across from them changes what each speaker can safely do next."
   },
-  "resolution_or_nonresolution_shape": "ends in partial disclosure or costly refusal",
+  "resolution_or_nonresolution_shape": "The guard shifts tactics to keep ownership of disclosure and reputation management shapes the end state even when the private issue remains unresolved.",
   "scene_use_case": "public witness present",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "performative",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "a third party changes what can be admitted",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish public witness present and the active pressure line."
+    "follow_through_move": "Close on the scene lands in public narrative change, exposed status loss, or strategic masking, leaving a concrete shift in permission, obligation, or leverage.",
+    "pressure_move": "Let the pressure tighten because the real target may be the crowd as much as the person across from them, forcing priorities into the language of the exchange.",
+    "response_move": "Have the answer reveal whether self-protection and signaling compete with direct honesty, rather than resolving tension through generic back-and-forth.",
+    "setup_move": "Open with an audience forces each speaker to manage face, coalition, and fallout while speaking so both speakers know what will be counted or lost if the turn drifts."
   }
 }

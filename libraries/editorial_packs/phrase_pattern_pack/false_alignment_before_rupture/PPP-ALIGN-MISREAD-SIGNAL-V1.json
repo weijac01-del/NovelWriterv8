@@ -1,65 +1,72 @@
 {
-  "abstract_shape": "setup -> surface harmony is weaponized -> response turn -> rupture arrives from interpretation rather than volume",
+  "abstract_shape": "alignment is signaled as the safest available surface -> a silence, glance, concession, or procedural cue is interpreted the wrong way -> an operational test starts revealing the mismatch -> the mistake compounds because each speaker thinks the other just confirmed something -> the scene resolves in rupture, exposed leverage, or a postponed but now visible split",
   "allowed_variations": [
-    "swap who controls the opening turn without changing the underlying pressure logic",
-    "shift the scene from spoken line to interrupted action at the pressure peak",
-    "use silence or gesture as one response beat while preserving the abstract move-shape"
+    "Change the misread from emotional reassurance to tactical readiness, permission, or fear while preserving the false alignment before rupture spine.",
+    "Shift which speaker first tests the boundary as long as an operational test starts revealing the mismatch stays legible.",
+    "Let nonverbal behavior carry one beat if the scene pivots on interpretation rather than overt escalation still changes the usable terms of the scene."
   ],
   "conflict_intensity_band": "medium_to_high",
-  "definition": "An originality-safe interaction pattern for false alignment before rupture scenes where the scene performs agreement before revealing incompatible intent.",
-  "disclosure_bias": "prefers partial revelation over full exposition",
-  "dominance_bias": "variable with clear turn-control consequences",
+  "definition": "An abstraction-safe interaction pattern for scenes where apparent agreement covers incompatible aims until a later test makes the hidden conflict unmistakable. In misread signal variants, the pattern concentrates on a silence, glance, concession, or procedural cue is interpreted the wrong way so the record stays operationally useful without drifting into quotable lines.",
+  "disclosure_bias": "performatively cooperative",
+  "dominance_bias": "whoever controls the mask controls the moment until rupture",
   "downstream_uses": [
     {
-      "guidance": "Use the pattern as an abstract scaffold for new dialogue.",
+      "guidance": "Use when drafting misread signal scenes that need the false alignment before rupture move-shape without borrowing wording.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check whether the scene actually escalates or merely repeats itself.",
+      "guidance": "Check whether the scene actually preserves the scene pivots on interpretation rather than overt escalation instead of flattening into repetitive talk.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use negative indicators when dialogue scenes feel shapeless.",
+      "guidance": "Use the negative indicators to repair scenes where no one acts on the wrong signal, so the misread never matters",
       "use_case": "repair"
     }
   ],
   "family": "phrase_pattern_pack",
   "forbidden_forms": [
-    "soap-opera miscommunication padding",
-    "verbatim borrowed phrasing from any source text"
+    "Explaining the misunderstanding so early that it never shapes behavior.",
+    "Reducing false alignment before rupture to generic arguing with no differentiated move-shape."
   ],
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "A scene lexicon can intensify or redirect the abstract pattern.",
-      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "This scene lexicon supplies environmental pressure and staging cues for misread signal variants of the pattern.",
+      "record_id": "SLX-INDH-SURVEILLANCE-HANDOFF-V1",
       "relation": "setting_synergy"
     },
     {
+      "family": "voice_pack",
+      "rationale": "The manipulative-soft-control voice helps model alignment that is tactical rather than sincere.",
+      "record_id": "VP-MSC-PATRON-V1",
+      "relation": "voice_alignment"
+    },
+    {
       "family": "repair_precedents",
-      "rationale": "Use the precedent when the pattern fails to generate scene pressure.",
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "rationale": "Use this repair precedent when no one acts on the wrong signal, so the misread never matters and the false alignment before rupture pattern stops steering scene pressure.",
+      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
       "relation": "repair_route"
     }
   ],
   "negative_indicators": [
-    "the pattern collapses into generic argument filler with no pressure delta",
-    "all turns say the same thing at the same intensity"
+    "No one acts on the wrong signal, so the misread never matters.",
+    "The exchange never shows how whoever controls the mask controls the moment until rupture affects permission, timing, or tone.",
+    "The ending does not leave the scene pivots on interpretation rather than overt escalation, so the pattern reads like metadata instead of a usable structure."
   ],
   "nonverbal_pairings": [
-    "silence",
-    "glance or gesture reframe",
-    "physical interruption or reset"
+    "overwarm agreement signal",
+    "too-quick nod",
+    "shared motion that hides divergent intent"
   ],
   "originality_rules": [
-    "Store only abstract move-shapes and scene logic, never memorable wording.",
-    "Use for structure and pressure sequencing, not quote imitation."
+    "Keep the record at the level of move-shape and pressure logic; never turn false alignment before rupture into reusable phrasing.",
+    "Vary setting, social role, and tactical goal, but preserve how the mistake compounds because each speaker thinks the other just confirmed something determines the usable response options."
   ],
   "pattern_family": "false_alignment_before_rupture",
-  "pressure_vector": "surface harmony is weaponized",
+  "pressure_vector": "false alignment before rupture pressure intensifies because the mistake compounds because each speaker thinks the other just confirmed something",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family false_alignment_before_rupture variant MISREAD-SIGNAL.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family false_alignment_before_rupture variant MISREAD-SIGNAL.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -67,25 +74,25 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-ALIGN-MISREAD-SIGNAL-V1",
-  "relational_dynamic": "the scene performs agreement before revealing incompatible intent",
+  "relational_dynamic": "both speakers act aligned long enough to gain time, cover, or access even though their intended end states cannot coexist",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, dialogue planning, and scene-pressure repair.",
-    "failure_if_ignored": "If ignored, dialogue defaults to generic back-and-forth with no structural escalation.",
-    "repair_guidance": "Rebuild the exchange around setup, pressure, response, and follow-through rather than rewriting lines in isolation."
+    "downstream_use": "Use the record for prompt shaping, diagnosis, and revision when a scene needs false alignment before rupture behavior under misread signal pressure.",
+    "failure_if_ignored": "Ignoring the pattern usually means no one acts on the wrong signal, so the misread never matters, which leaves the exchange thin or structurally generic.",
+    "repair_guidance": "Rebuild the scene by restoring a silence, glance, concession, or procedural cue is interpreted the wrong way, then track how the mistake compounds because each speaker thinks the other just confirmed something changes what each speaker can safely do next."
   },
-  "resolution_or_nonresolution_shape": "ends in sudden split once the true agenda appears",
+  "resolution_or_nonresolution_shape": "The mask either gets reinforced, slips, or is punctured by the other party and the exchange ends with exposed misunderstanding or with damage caused by acting on it.",
   "scene_use_case": "misread signal",
   "schema_version": "library.phrase-pattern-record.v1",
   "support_strength": "high",
-  "tempo_bias": "moderate",
+  "tempo_bias": "uneasy",
   "turn_structure": {
-    "follow_through_move": "The exchange leaves a usable shift in trust, leverage, or obligation.",
-    "pressure_move": "someone mistakes reassurance or silence for agreement",
-    "response_move": "The responding speaker either narrows, stalls, or reframes under pressure.",
-    "setup_move": "Establish misread signal and the active pressure line."
+    "follow_through_move": "Close on the scene pivots on interpretation rather than overt escalation, leaving a concrete shift in permission, obligation, or leverage.",
+    "pressure_move": "Let the pressure tighten because the mistake compounds because each speaker thinks the other just confirmed something, forcing priorities into the language of the exchange.",
+    "response_move": "Have the answer reveal whether course correction has to overcome the momentum of the misread, rather than resolving tension through generic back-and-forth.",
+    "setup_move": "Open with a silence, glance, concession, or procedural cue is interpreted the wrong way so both speakers know what will be counted or lost if the turn drifts."
   }
 }

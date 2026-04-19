@@ -22,6 +22,7 @@ from .models import (
     SceneLexiconRecord,
     VoiceArchetypeRecord,
 )
+from .phrase_pattern_validator import validate_phrase_pattern_pack
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 CONTENT_ROOT = REPO_ROOT / "content"
@@ -211,12 +212,19 @@ def _score_count(record_count: int, required_minimum: int) -> tuple[int, list[st
 
 def _score_thickness(records: list[LoadedRecord]) -> tuple[int, list[str]]:
     failures: list[str] = []
+    family = records[0].family if records else None
     for loaded in records:
         record = loaded.record
         if len(record.linked_constructs) < 2:
             failures.append(f"{record.record_id} lacks required linked constructs.")
         if len(record.downstream_uses) < 2:
             failures.append(f"{record.record_id} lacks downstream uses.")
+    if family == "phrase_pattern_pack":
+        phrase_report = validate_phrase_pattern_pack(
+            [loaded.record for loaded in records],
+            required_minimum=FAMILY_MINIMUMS["phrase_pattern_pack"],
+        )
+        failures.extend(phrase_report["failures"])
     return (5, []) if not failures else (0, failures)
 
 

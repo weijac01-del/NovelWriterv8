@@ -8,8 +8,8 @@
   "family": "phrase_pattern_pack",
   "label": "Hostile Compliance \u2014 private lock-in",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family hostile_compliance variant PRIVATE-LOCK.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family hostile_compliance variant PRIVATE-LOCK.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,17 +17,17 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-HOSTILE-PRIVATE-LOCK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "surface compliance hides a brewing counter-move",
-    "obedience and resentment occupy the same turn",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "a stronger demand meets outward compliance from someone who intends the performance of obedience to carry a counterclaim",
+    "hostile compliance pressure intensifies because no outside observer can interrupt the logic of the exchange",
+    "Move the lock-in from literal privacy to encrypted channels, sealed transport, or intimate ritual space while preserving the hostile compliance spine."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/hostile_compliance/PPP-HOSTILE-PRIVATE-LOCK-V1.json",
-  "summary": "setup -> obedience and resentment occupy the same turn -> response turn -> one party leaves with forced leverage",
+  "summary": "an order or expectation lands with little room for open refusal -> the lack of witnesses strips both parties down to leverage, dependency, and consequence -> the manner of obedience starts carrying its own threat -> no outside observer can interrupt the logic of the exchange -> the scene closes on obedience with residue, delayed sabotage, or a newly legible feud",
   "support_strength": "high"
 }

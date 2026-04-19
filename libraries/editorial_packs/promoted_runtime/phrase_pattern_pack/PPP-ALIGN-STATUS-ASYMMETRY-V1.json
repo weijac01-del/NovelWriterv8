@@ -8,8 +8,8 @@
   "family": "phrase_pattern_pack",
   "label": "False Alignment Before Rupture \u2014 status asymmetry",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family false_alignment_before_rupture variant STATUS-ASYMMETRY.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family false_alignment_before_rupture variant STATUS-ASYMMETRY.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,17 +17,17 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-ALIGN-STATUS-ASYMMETRY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "the scene performs agreement before revealing incompatible intent",
-    "surface harmony is weaponized",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "both speakers act aligned long enough to gain time, cover, or access even though their intended end states cannot coexist",
+    "false alignment before rupture pressure intensifies because every move exposes whether the lower-status speaker can speak plainly without punishment",
+    "Swap the asymmetry between command rank, expertise, money, age, gatekeeping, or social capital while preserving the false alignment before rupture spine."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/false_alignment_before_rupture/PPP-ALIGN-STATUS-ASYMMETRY-V1.json",
-  "summary": "setup -> surface harmony is weaponized -> response turn -> resolution depends on whether status holds",
+  "summary": "alignment is signaled as the safest available surface -> rank, expertise, wealth, or institutional privilege changes who can ask, refuse, or define terms -> an operational test starts revealing the mismatch -> every move exposes whether the lower-status speaker can speak plainly without punishment -> the scene resolves in rupture, exposed leverage, or a postponed but now visible split",
   "support_strength": "high"
 }

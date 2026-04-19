@@ -8,8 +8,8 @@
   "family": "phrase_pattern_pack",
   "label": "Repair And Reentry \u2014 private lock-in",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family repair_and_reentry variant PRIVATE-LOCK.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family repair_and_reentry variant PRIVATE-LOCK.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,17 +17,17 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-REPAIR-PRIVATE-LOCK-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "after a conversational break, one or both parties try to re-enter without repeating the crash",
-    "repair language must not erase the original damage",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "the returning speaker seeks renewed access while the harmed speaker insists that repair be concrete, bounded, and testable",
+    "repair and reentry pressure intensifies because no outside observer can interrupt the logic of the exchange",
+    "Move the lock-in from literal privacy to encrypted channels, sealed transport, or intimate ritual space while preserving the repair and reentry spine."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/repair_and_reentry/PPP-REPAIR-PRIVATE-LOCK-V1.json",
-  "summary": "setup -> repair language must not erase the original damage -> response turn -> one party leaves with forced leverage",
+  "summary": "a breach or gap is already on the table -> the lack of witnesses strips both parties down to leverage, dependency, and consequence -> the harmed party tests whether repair is cosmetic or durable -> no outside observer can interrupt the logic of the exchange -> the scene ends with conditional re-entry, delayed trust, or refusal of return",
   "support_strength": "high"
 }

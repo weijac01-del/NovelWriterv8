@@ -8,8 +8,8 @@
   "family": "phrase_pattern_pack",
   "label": "Reassurance Under Fracture \u2014 misread signal",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for phrase pattern family reassurance_under_fracture variant MISREAD-SIGNAL.",
+    "method": "starter_wave_triage_and_matrix_authoring",
+    "notes": "Starter-wave triage plus matrix-driven authoring for phrase pattern family reassurance_under_fracture variant MISREAD-SIGNAL.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,17 +17,17 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/phrase_pattern_pack/candidate_records.json"
     ]
   },
   "record_id": "PPP-REASSURE-MISREAD-SIGNAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "soothing language tries to contain an unstable truth",
-    "comfort language delays an unavoidable decision",
-    "swap who controls the opening turn without changing the underlying pressure logic"
+    "a steadier speaker tries to contain fear or grief while both parties know the ground under the promise is unstable",
+    "reassurance under fracture pressure intensifies because the mistake compounds because each speaker thinks the other just confirmed something",
+    "Change the misread from emotional reassurance to tactical readiness, permission, or fear while preserving the reassurance under fracture spine."
   ],
   "source_record_path": "libraries/editorial_packs/phrase_pattern_pack/reassurance_under_fracture/PPP-REASSURE-MISREAD-SIGNAL-V1.json",
-  "summary": "setup -> comfort language delays an unavoidable decision -> response turn -> rupture arrives from interpretation rather than volume",
+  "summary": "distress forces a need for reassurance -> a silence, glance, concession, or procedural cue is interpreted the wrong way -> new evidence shows the reassurance cannot stay clean -> the mistake compounds because each speaker thinks the other just confirmed something -> the bond either holds under strain or records a new crack",
   "support_strength": "high"
 }
