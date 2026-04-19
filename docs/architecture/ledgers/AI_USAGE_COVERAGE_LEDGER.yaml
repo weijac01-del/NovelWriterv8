@@ -1,0 +1,1317 @@
+schema_version: '2.0'
+ledger_type: ai_usage_coverage
+layer_model: layer_a_repo_native_with_layer_b_overlay
+last_updated: '2026-04-19T00:00:00Z'
+last_updated_by: manual-correction-pass
+operation_families:
+- operation_family_code: 1
+  operation_family_name: Planning Acceleration
+  pack_backed_required: true
+  writer_gated: true
+  produces_manuscript_text: false
+  eligible_sub_buckets:
+  - primary_bucket: A
+    primary_subbucket: A.1
+    role: prompt-shaping-context
+    readiness: live
+    overlay_tags_carried:
+    - composition-controls
+    - structural-and-planning-support
+    substrate_contribution: Blueprint templates scaffold planning-doc prompts via section structure and field semantics.
+    blocking: false
+  - primary_bucket: A
+    primary_subbucket: A.2
+    role: prompt-shaping-context
+    readiness: live
+    overlay_tags_carried:
+    - composition-controls
+    - structural-and-planning-support
+    substrate_contribution: Planning templates scaffold prompts for planning-document construction directly.
+    blocking: false
+  - primary_bucket: A
+    primary_subbucket: A.3
+    role: prompt-shaping-context
+    readiness: live
+    overlay_tags_carried:
+    - structural-and-planning-support
+    - composition-controls
+    substrate_contribution: Structure models inform planning decomposition and beat alignment.
+    blocking: false
+  - primary_bucket: A
+    primary_subbucket: A.4
+    role: prompt-shaping-context
+    readiness: live
+    overlay_tags_carried:
+    - composition-controls
+    - editorial-diagnostics
+    substrate_contribution: Writing heuristics inform planning-doc readiness and quality.
+    blocking: false
+  - primary_bucket: A
+    primary_subbucket: A.5
+    role: prompt-shaping-context
+    readiness: live
+    overlay_tags_carried:
+    - composition-controls
+    - structural-and-planning-support
+    substrate_contribution: Craft ontology anchors planning vocabulary.
+    blocking: false
+  - primary_bucket: D
+    primary_subbucket: D.1.genre_bundles
+    role: option-constraint
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    - editorial-diagnostics
+    - structural-and-planning-support
+    substrate_contribution: Genre bundles constrain planning posture per project genre.
+    blocking: false
+  - primary_bucket: D
+    primary_subbucket: D.2.style_presets
+    role: option-constraint
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    - dialogue-and-voice-craft
+    - pacing-and-rhythm-support
+    substrate_contribution: Style presets constrain planning tonal posture.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.2.interaction_primitives
+    role: prompt-shaping-context
+    readiness: ready-not-wired
+    overlay_tags_carried: &id001
+    - dialogue-and-voice-craft
+    - scene-craft
+    substrate_contribution: Dialogue move and interaction-grammar constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.3.role_linked_speech_signatures
+    role: prompt-shaping-context
+    readiness: ready-not-wired
+    overlay_tags_carried: &id002
+    - dialogue-and-voice-craft
+    - character-craft
+    substrate_contribution: Role-linked speech and voice signatures.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.4.concealment_secret_burden
+    role: prompt-shaping-context
+    readiness: ready-not-wired
+    overlay_tags_carried: &id003
+    - character-craft
+    - structural-and-planning-support
+    - scene-craft
+    substrate_contribution: Secrecy, burden, and disclosure-pressure constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.5.pressure_refusal_confrontation
+    role: prompt-shaping-context
+    readiness: ready-not-wired
+    overlay_tags_carried: &id004
+    - scene-craft
+    - dialogue-and-voice-craft
+    - revision-and-repair-support
+    substrate_contribution: Pressure, refusal, and confrontation patterns.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.6.scene_structure_cycle
+    role: prompt-shaping-context
+    readiness: ready-not-wired
+    overlay_tags_carried: &id005
+    - scene-craft
+    - structural-and-planning-support
+    - pacing-and-rhythm-support
+    substrate_contribution: Scene-cycle and scene-structure constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.7.scene_qc_rules
+    role: validation-constraint
+    readiness: ready-not-wired
+    overlay_tags_carried: &id008
+    - scene-craft
+    - editorial-diagnostics
+    - revision-and-repair-support
+    substrate_contribution: Scene-level QC and revision rules.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.8.confession_disclosure_patterns
+    role: prompt-shaping-context
+    readiness: ready-not-wired
+    overlay_tags_carried: &id006
+    - character-craft
+    - dialogue-and-voice-craft
+    - scene-craft
+    substrate_contribution: Disclosure-pattern constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.9.characterisation_relational_signals
+    role: prompt-shaping-context
+    readiness: ready-not-wired
+    overlay_tags_carried: &id007
+    - character-craft
+    - dialogue-and-voice-craft
+    substrate_contribution: Characterisation and relational-signal constructs.
+    blocking: false
+  coverage_summary:
+    primary_substrate_count: 0
+    prompt_shaping_count: 12
+    target_profile_count: 0
+    diagnostic_rubric_count: 0
+    validation_constraint_count: 1
+    option_constraint_count: 2
+    source_of_depth_for_count: 0
+    total_eligible_sub_buckets: 15
+    primary_substrate_live: 0
+    primary_substrate_ready: 0
+    primary_substrate_blocked: 0
+  overlay_coverage_summary:
+  - eligible_sub_bucket_count: 6
+    live_count: 0
+    ready_count: 6
+    blocked_count: 0
+    notes: null
+    overlay_tag: scene-craft
+  - eligible_sub_bucket_count: 4
+    live_count: 0
+    ready_count: 4
+    blocked_count: 0
+    notes: null
+    overlay_tag: character-craft
+  - eligible_sub_bucket_count: 6
+    live_count: 0
+    ready_count: 5
+    blocked_count: 1
+    notes: null
+    overlay_tag: dialogue-and-voice-craft
+  - eligible_sub_bucket_count: 0
+    live_count: 0
+    ready_count: 0
+    blocked_count: 0
+    notes: null
+    overlay_tag: description-and-setting-support
+  - eligible_sub_bucket_count: 2
+    live_count: 0
+    ready_count: 1
+    blocked_count: 1
+    notes: null
+    overlay_tag: pacing-and-rhythm-support
+  - eligible_sub_bucket_count: 3
+    live_count: 1
+    ready_count: 1
+    blocked_count: 1
+    notes: null
+    overlay_tag: editorial-diagnostics
+  - eligible_sub_bucket_count: 2
+    live_count: 0
+    ready_count: 2
+    blocked_count: 0
+    notes: null
+    overlay_tag: revision-and-repair-support
+  - eligible_sub_bucket_count: 7
+    live_count: 5
+    ready_count: 0
+    blocked_count: 2
+    notes: null
+    overlay_tag: composition-controls
+  - eligible_sub_bucket_count: 7
+    live_count: 4
+    ready_count: 2
+    blocked_count: 1
+    notes: null
+    overlay_tag: structural-and-planning-support
+  gap_flags: []
+  notes: Family 1 does not use primary-substrate (does not produce manuscript text). Substrate role is scaffolding and context. Bucket B eligibility is expressed per fiction_bundle file rather than by family placeholder.
+  last_audited: '2026-04-19T00:00:00Z'
+  last_audited_by: canon-reset-second-pass
+- operation_family_code: 2
+  operation_family_name: Chapter Composition
+  pack_backed_required: true
+  writer_gated: true
+  produces_manuscript_text: true
+  eligible_sub_buckets:
+  - primary_bucket: A
+    primary_subbucket: A.1
+    role: validation-constraint
+    readiness: live
+    overlay_tags_carried:
+    - composition-controls
+    - structural-and-planning-support
+    substrate_contribution: Blueprint templates validate alignment of composed prose.
+    blocking: false
+  - primary_bucket: A
+    primary_subbucket: A.3
+    role: validation-constraint
+    readiness: live
+    overlay_tags_carried:
+    - structural-and-planning-support
+    - composition-controls
+    substrate_contribution: Structure models validate chapter beat alignment.
+    blocking: false
+  - primary_bucket: A
+    primary_subbucket: A.4
+    role: prompt-shaping-context
+    readiness: live
+    overlay_tags_carried:
+    - composition-controls
+    - editorial-diagnostics
+    substrate_contribution: Writing heuristics shape composition posture.
+    blocking: false
+  - primary_bucket: A
+    primary_subbucket: A.5
+    role: prompt-shaping-context
+    readiness: live
+    overlay_tags_carried:
+    - composition-controls
+    - structural-and-planning-support
+    substrate_contribution: Craft ontology anchors craft vocabulary.
+    blocking: false
+  - primary_bucket: C
+    primary_subbucket: C.2.scene_lexicon_pack
+    role: prompt-shaping-context
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - editorial-diagnostics
+    - scene-craft
+    substrate_contribution: Scene lexicon signals inform prompt construction.
+    blocking: false
+  - primary_bucket: C
+    primary_subbucket: C.6.narrative_graph
+    role: prompt-shaping-context
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - editorial-diagnostics
+    - character-craft
+    substrate_contribution: Narrative graph motifs inform interaction dynamics.
+    blocking: false
+  - primary_bucket: D
+    primary_subbucket: D.1.genre_bundles
+    role: option-constraint
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    - editorial-diagnostics
+    - structural-and-planning-support
+    substrate_contribution: Genre bundles constrain composition posture.
+    blocking: false
+  - primary_bucket: D
+    primary_subbucket: D.2.style_presets
+    role: option-constraint
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    - dialogue-and-voice-craft
+    - pacing-and-rhythm-support
+    substrate_contribution: Style presets constrain composition tonal and rhythm posture.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.1.discourse_presentation_ontology
+    role: prompt-shaping-context
+    readiness: ready-not-wired
+    overlay_tags_carried: &id009
+    - dialogue-and-voice-craft
+    - scene-craft
+    substrate_contribution: Structured discourse-presentation constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.2.interaction_primitives
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id001
+    substrate_contribution: Dialogue move and interaction-grammar constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.3.role_linked_speech_signatures
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id002
+    substrate_contribution: Role-linked speech and voice signatures.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.4.concealment_secret_burden
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id003
+    substrate_contribution: Secrecy, burden, and disclosure-pressure constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.5.pressure_refusal_confrontation
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id004
+    substrate_contribution: Pressure, refusal, and confrontation patterns.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.6.scene_structure_cycle
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id005
+    substrate_contribution: Scene-cycle and scene-structure constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.8.confession_disclosure_patterns
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id006
+    substrate_contribution: Disclosure-pattern constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.9.characterisation_relational_signals
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id007
+    substrate_contribution: Characterisation and relational-signal constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.7.scene_qc_rules
+    role: validation-constraint
+    readiness: ready-not-wired
+    overlay_tags_carried: *id008
+    substrate_contribution: Scene-level QC and revision rules.
+    blocking: false
+  coverage_summary:
+    primary_substrate_count: 7
+    prompt_shaping_count: 5
+    target_profile_count: 0
+    diagnostic_rubric_count: 0
+    validation_constraint_count: 3
+    option_constraint_count: 2
+    source_of_depth_for_count: 0
+    total_eligible_sub_buckets: 17
+    primary_substrate_live: 0
+    primary_substrate_ready: 7
+    primary_substrate_blocked: 0
+  overlay_coverage_summary:
+  - eligible_sub_bucket_count: 8
+    live_count: 0
+    ready_count: 7
+    blocked_count: 1
+    notes: null
+    overlay_tag: scene-craft
+  - eligible_sub_bucket_count: 5
+    live_count: 0
+    ready_count: 4
+    blocked_count: 1
+    notes: null
+    overlay_tag: character-craft
+  - eligible_sub_bucket_count: 7
+    live_count: 0
+    ready_count: 6
+    blocked_count: 1
+    notes: null
+    overlay_tag: dialogue-and-voice-craft
+  - eligible_sub_bucket_count: 0
+    live_count: 0
+    ready_count: 0
+    blocked_count: 0
+    notes: null
+    overlay_tag: description-and-setting-support
+  - eligible_sub_bucket_count: 2
+    live_count: 0
+    ready_count: 1
+    blocked_count: 1
+    notes: null
+    overlay_tag: pacing-and-rhythm-support
+  - eligible_sub_bucket_count: 5
+    live_count: 1
+    ready_count: 1
+    blocked_count: 3
+    notes: null
+    overlay_tag: editorial-diagnostics
+  - eligible_sub_bucket_count: 2
+    live_count: 0
+    ready_count: 2
+    blocked_count: 0
+    notes: null
+    overlay_tag: revision-and-repair-support
+  - eligible_sub_bucket_count: 6
+    live_count: 4
+    ready_count: 0
+    blocked_count: 2
+    notes: null
+    overlay_tag: composition-controls
+  - eligible_sub_bucket_count: 6
+    live_count: 3
+    ready_count: 2
+    blocked_count: 1
+    notes: null
+    overlay_tag: structural-and-planning-support
+  gap_flags: []
+  notes: Chapter Composition's primary-substrate coverage depends on Bucket B per-file audit. Readiness is the dominant gap. Bucket B eligibility is expressed per fiction_bundle file rather than by family placeholder.
+  last_audited: '2026-04-19T00:00:00Z'
+  last_audited_by: canon-reset-second-pass
+- operation_family_code: 3
+  operation_family_name: Chapter Refresh (Flow-Through Regeneration)
+  pack_backed_required: true
+  writer_gated: true
+  produces_manuscript_text: true
+  eligible_sub_buckets:
+  - primary_bucket: A
+    primary_subbucket: A.1
+    role: validation-constraint
+    readiness: live
+    overlay_tags_carried:
+    - composition-controls
+    - structural-and-planning-support
+    substrate_contribution: Blueprint template validation against refreshed prose.
+    blocking: false
+  - primary_bucket: A
+    primary_subbucket: A.3
+    role: validation-constraint
+    readiness: live
+    overlay_tags_carried:
+    - structural-and-planning-support
+    - composition-controls
+    substrate_contribution: Structure model beat validation.
+    blocking: false
+  - primary_bucket: A
+    primary_subbucket: A.4
+    role: prompt-shaping-context
+    readiness: live
+    overlay_tags_carried:
+    - composition-controls
+    - editorial-diagnostics
+    substrate_contribution: Writing heuristics.
+    blocking: false
+  - primary_bucket: A
+    primary_subbucket: A.5
+    role: prompt-shaping-context
+    readiness: live
+    overlay_tags_carried:
+    - composition-controls
+    - structural-and-planning-support
+    substrate_contribution: Craft ontology.
+    blocking: false
+  - primary_bucket: D
+    primary_subbucket: D.1.genre_bundles
+    role: option-constraint
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    - editorial-diagnostics
+    - structural-and-planning-support
+    substrate_contribution: Genre posture preservation across refresh.
+    blocking: false
+  - primary_bucket: D
+    primary_subbucket: D.2.style_presets
+    role: option-constraint
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    - dialogue-and-voice-craft
+    - pacing-and-rhythm-support
+    substrate_contribution: Style posture preservation.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.1.discourse_presentation_ontology
+    role: prompt-shaping-context
+    readiness: ready-not-wired
+    overlay_tags_carried: *id009
+    substrate_contribution: Structured discourse-presentation constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.2.interaction_primitives
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id001
+    substrate_contribution: Dialogue move and interaction-grammar constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.3.role_linked_speech_signatures
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id002
+    substrate_contribution: Role-linked speech and voice signatures.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.4.concealment_secret_burden
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id003
+    substrate_contribution: Secrecy, burden, and disclosure-pressure constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.5.pressure_refusal_confrontation
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id004
+    substrate_contribution: Pressure, refusal, and confrontation patterns.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.6.scene_structure_cycle
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id005
+    substrate_contribution: Scene-cycle and scene-structure constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.8.confession_disclosure_patterns
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id006
+    substrate_contribution: Disclosure-pattern constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.9.characterisation_relational_signals
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id007
+    substrate_contribution: Characterisation and relational-signal constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.7.scene_qc_rules
+    role: validation-constraint
+    readiness: ready-not-wired
+    overlay_tags_carried: *id008
+    substrate_contribution: Scene-level QC and revision rules.
+    blocking: false
+  coverage_summary:
+    primary_substrate_count: 7
+    prompt_shaping_count: 3
+    target_profile_count: 0
+    diagnostic_rubric_count: 0
+    validation_constraint_count: 3
+    option_constraint_count: 2
+    source_of_depth_for_count: 0
+    total_eligible_sub_buckets: 15
+    primary_substrate_live: 0
+    primary_substrate_ready: 7
+    primary_substrate_blocked: 0
+  overlay_coverage_summary:
+  - eligible_sub_bucket_count: 7
+    live_count: 0
+    ready_count: 7
+    blocked_count: 0
+    notes: null
+    overlay_tag: scene-craft
+  - eligible_sub_bucket_count: 4
+    live_count: 0
+    ready_count: 4
+    blocked_count: 0
+    notes: null
+    overlay_tag: character-craft
+  - eligible_sub_bucket_count: 7
+    live_count: 0
+    ready_count: 6
+    blocked_count: 1
+    notes: null
+    overlay_tag: dialogue-and-voice-craft
+  - eligible_sub_bucket_count: 0
+    live_count: 0
+    ready_count: 0
+    blocked_count: 0
+    notes: null
+    overlay_tag: description-and-setting-support
+  - eligible_sub_bucket_count: 2
+    live_count: 0
+    ready_count: 1
+    blocked_count: 1
+    notes: null
+    overlay_tag: pacing-and-rhythm-support
+  - eligible_sub_bucket_count: 3
+    live_count: 1
+    ready_count: 1
+    blocked_count: 1
+    notes: null
+    overlay_tag: editorial-diagnostics
+  - eligible_sub_bucket_count: 2
+    live_count: 0
+    ready_count: 2
+    blocked_count: 0
+    notes: null
+    overlay_tag: revision-and-repair-support
+  - eligible_sub_bucket_count: 6
+    live_count: 4
+    ready_count: 0
+    blocked_count: 2
+    notes: null
+    overlay_tag: composition-controls
+  - eligible_sub_bucket_count: 6
+    live_count: 3
+    ready_count: 2
+    blocked_count: 1
+    notes: null
+    overlay_tag: structural-and-planning-support
+  gap_flags: []
+  notes: Chapter Refresh shares substrate with Chapter Composition. Flow-through usefulness depends on constraint-recovery quality. Bucket B eligibility is expressed per fiction_bundle file rather than by family placeholder.
+  last_audited: '2026-04-19T00:00:00Z'
+  last_audited_by: canon-reset-second-pass
+- operation_family_code: 4
+  operation_family_name: Align-and-Rewrite
+  pack_backed_required: true
+  writer_gated: true
+  produces_manuscript_text: true
+  eligible_sub_buckets:
+  - primary_bucket: C
+    primary_subbucket: C.1.diction_pack
+    role: target-profile
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    substrate_contribution: Diction target profile.
+    blocking: false
+  - primary_bucket: C
+    primary_subbucket: C.3.voice_pack
+    role: target-profile
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    - dialogue-and-voice-craft
+    substrate_contribution: Voice target profile.
+    blocking: false
+  - primary_bucket: D
+    primary_subbucket: D.2.style_presets
+    role: target-profile
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    - dialogue-and-voice-craft
+    - pacing-and-rhythm-support
+    substrate_contribution: Style target profile.
+    blocking: false
+  - primary_bucket: D
+    primary_subbucket: D.1.genre_bundles
+    role: target-profile
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    - editorial-diagnostics
+    - structural-and-planning-support
+    substrate_contribution: Genre target profile.
+    blocking: false
+  - primary_bucket: C
+    primary_subbucket: C.4.phrase_pattern_pack
+    role: diagnostic-rubric
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - editorial-diagnostics
+    - revision-and-repair-support
+    substrate_contribution: Post-rewrite phrase-pattern validation.
+    blocking: false
+  - primary_bucket: D
+    primary_subbucket: D.3.repair_precedents
+    role: diagnostic-rubric
+    readiness: not-ready
+    overlay_tags_carried:
+    - revision-and-repair-support
+    - editorial-diagnostics
+    substrate_contribution: Repair-pattern diagnostic for post-rewrite.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.1.discourse_presentation_ontology
+    role: target-profile
+    readiness: ready-not-wired
+    overlay_tags_carried: *id009
+    substrate_contribution: Structured discourse-presentation constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.2.interaction_primitives
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id001
+    substrate_contribution: Dialogue move and interaction-grammar constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.3.role_linked_speech_signatures
+    role: target-profile
+    readiness: ready-not-wired
+    overlay_tags_carried: *id002
+    substrate_contribution: Role-linked speech and voice signatures.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.5.pressure_refusal_confrontation
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id004
+    substrate_contribution: Pressure, refusal, and confrontation patterns.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.6.scene_structure_cycle
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id005
+    substrate_contribution: Scene-cycle and scene-structure constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.7.scene_qc_rules
+    role: diagnostic-rubric
+    readiness: ready-not-wired
+    overlay_tags_carried: *id008
+    substrate_contribution: Scene-level QC and revision rules.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.8.confession_disclosure_patterns
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id006
+    substrate_contribution: Disclosure-pattern constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.9.characterisation_relational_signals
+    role: target-profile
+    readiness: ready-not-wired
+    overlay_tags_carried: *id007
+    substrate_contribution: Characterisation and relational-signal constructs.
+    blocking: false
+  coverage_summary:
+    primary_substrate_count: 4
+    prompt_shaping_count: 0
+    target_profile_count: 7
+    diagnostic_rubric_count: 3
+    validation_constraint_count: 0
+    option_constraint_count: 0
+    source_of_depth_for_count: 0
+    total_eligible_sub_buckets: 14
+    primary_substrate_live: 0
+    primary_substrate_ready: 4
+    primary_substrate_blocked: 0
+  overlay_coverage_summary:
+  - eligible_sub_bucket_count: 6
+    live_count: 0
+    ready_count: 6
+    blocked_count: 0
+    notes: null
+    overlay_tag: scene-craft
+  - eligible_sub_bucket_count: 3
+    live_count: 0
+    ready_count: 3
+    blocked_count: 0
+    notes: null
+    overlay_tag: character-craft
+  - eligible_sub_bucket_count: 8
+    live_count: 0
+    ready_count: 6
+    blocked_count: 2
+    notes: null
+    overlay_tag: dialogue-and-voice-craft
+  - eligible_sub_bucket_count: 0
+    live_count: 0
+    ready_count: 0
+    blocked_count: 0
+    notes: null
+    overlay_tag: description-and-setting-support
+  - eligible_sub_bucket_count: 2
+    live_count: 0
+    ready_count: 1
+    blocked_count: 1
+    notes: null
+    overlay_tag: pacing-and-rhythm-support
+  - eligible_sub_bucket_count: 4
+    live_count: 0
+    ready_count: 1
+    blocked_count: 3
+    notes: null
+    overlay_tag: editorial-diagnostics
+  - eligible_sub_bucket_count: 4
+    live_count: 0
+    ready_count: 2
+    blocked_count: 2
+    notes: null
+    overlay_tag: revision-and-repair-support
+  - eligible_sub_bucket_count: 4
+    live_count: 0
+    ready_count: 0
+    blocked_count: 4
+    notes: null
+    overlay_tag: composition-controls
+  - eligible_sub_bucket_count: 2
+    live_count: 0
+    ready_count: 1
+    blocked_count: 1
+    notes: null
+    overlay_tag: structural-and-planning-support
+  gap_flags: []
+  notes: Align-and-Rewrite has strong target-profile coverage across Buckets C and D. Primary substrate depends on Bucket B readiness. Bucket B eligibility is expressed per fiction_bundle file rather than by family placeholder.
+  last_audited: '2026-04-19T00:00:00Z'
+  last_audited_by: canon-reset-second-pass
+- operation_family_code: 5
+  operation_family_name: Insert-and-Adapt
+  pack_backed_required: true
+  writer_gated: true
+  produces_manuscript_text: true
+  eligible_sub_buckets:
+  - primary_bucket: A
+    primary_subbucket: A.5
+    role: prompt-shaping-context
+    readiness: live
+    overlay_tags_carried:
+    - composition-controls
+    - structural-and-planning-support
+    substrate_contribution: Craft ontology anchors insertion vocabulary.
+    blocking: false
+  - primary_bucket: C
+    primary_subbucket: C.3.voice_pack
+    role: target-profile
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    - dialogue-and-voice-craft
+    substrate_contribution: Voice profile for insertion tuning.
+    blocking: false
+  coverage_summary:
+    primary_substrate_count: 0
+    prompt_shaping_count: 1
+    target_profile_count: 1
+    diagnostic_rubric_count: 0
+    validation_constraint_count: 0
+    option_constraint_count: 0
+    source_of_depth_for_count: 0
+    total_eligible_sub_buckets: 2
+    primary_substrate_live: 0
+    primary_substrate_ready: 0
+    primary_substrate_blocked: 0
+  overlay_coverage_summary:
+  - eligible_sub_bucket_count: 0
+    live_count: 0
+    ready_count: 0
+    blocked_count: 0
+    notes: null
+    overlay_tag: scene-craft
+  - eligible_sub_bucket_count: 0
+    live_count: 0
+    ready_count: 0
+    blocked_count: 0
+    notes: null
+    overlay_tag: character-craft
+  - eligible_sub_bucket_count: 1
+    live_count: 0
+    ready_count: 0
+    blocked_count: 1
+    notes: null
+    overlay_tag: dialogue-and-voice-craft
+  - eligible_sub_bucket_count: 0
+    live_count: 0
+    ready_count: 0
+    blocked_count: 0
+    notes: null
+    overlay_tag: description-and-setting-support
+  - eligible_sub_bucket_count: 0
+    live_count: 0
+    ready_count: 0
+    blocked_count: 0
+    notes: null
+    overlay_tag: pacing-and-rhythm-support
+  - eligible_sub_bucket_count: 0
+    live_count: 0
+    ready_count: 0
+    blocked_count: 0
+    notes: null
+    overlay_tag: editorial-diagnostics
+  - eligible_sub_bucket_count: 0
+    live_count: 0
+    ready_count: 0
+    blocked_count: 0
+    notes: null
+    overlay_tag: revision-and-repair-support
+  - eligible_sub_bucket_count: 2
+    live_count: 1
+    ready_count: 0
+    blocked_count: 1
+    notes: null
+    overlay_tag: composition-controls
+  - eligible_sub_bucket_count: 1
+    live_count: 1
+    ready_count: 0
+    blocked_count: 0
+    notes: null
+    overlay_tag: structural-and-planning-support
+  gap_flags: []
+  notes: Insert-and-Adapt requires rich-direct or semi-direct primary substrate. Abstraction-control alone is freeform rescue. Bucket B is not pre-asserted as an insertion substrate in this package; no current per-file entry is marked eligible as Family 5 primary-substrate.
+  last_audited: '2026-04-19T00:00:00Z'
+  last_audited_by: canon-reset-second-pass
+- operation_family_code: 6
+  operation_family_name: Audit-and-Diagnose
+  pack_backed_required: true
+  writer_gated: true
+  produces_manuscript_text: false
+  eligible_sub_buckets:
+  - primary_bucket: C
+    primary_subbucket: C.4.phrase_pattern_pack
+    role: diagnostic-rubric
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - editorial-diagnostics
+    - revision-and-repair-support
+    substrate_contribution: Phrase-level diagnostic.
+    blocking: false
+  - primary_bucket: C
+    primary_subbucket: C.5.editorial_rule_pack
+    role: diagnostic-rubric
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - editorial-diagnostics
+    - revision-and-repair-support
+    substrate_contribution: Semantic gating rubric.
+    blocking: false
+  - primary_bucket: C
+    primary_subbucket: C.6.narrative_graph
+    role: diagnostic-rubric
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - editorial-diagnostics
+    - character-craft
+    substrate_contribution: Interaction-motif diagnostic.
+    blocking: false
+  - primary_bucket: C
+    primary_subbucket: C.2.scene_lexicon_pack
+    role: diagnostic-rubric
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - editorial-diagnostics
+    - scene-craft
+    substrate_contribution: Scene-signal diagnostic.
+    blocking: false
+  - primary_bucket: D
+    primary_subbucket: D.1.genre_bundles
+    role: diagnostic-rubric
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    - editorial-diagnostics
+    - structural-and-planning-support
+    substrate_contribution: Genre-alignment diagnostic.
+    blocking: false
+  - primary_bucket: D
+    primary_subbucket: D.2.style_presets
+    role: diagnostic-rubric
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    - dialogue-and-voice-craft
+    - pacing-and-rhythm-support
+    substrate_contribution: Style-alignment diagnostic.
+    blocking: false
+  - primary_bucket: D
+    primary_subbucket: D.3.repair_precedents
+    role: diagnostic-rubric
+    readiness: not-ready
+    overlay_tags_carried:
+    - revision-and-repair-support
+    - editorial-diagnostics
+    substrate_contribution: Repair-pattern diagnostic. Thin; seed-only.
+    blocking: false
+  - primary_bucket: A
+    primary_subbucket: A.3
+    role: prompt-shaping-context
+    readiness: live
+    overlay_tags_carried:
+    - structural-and-planning-support
+    - composition-controls
+    substrate_contribution: Structure models for beat-alignment audit reference.
+    blocking: false
+  - primary_bucket: A
+    primary_subbucket: A.4
+    role: prompt-shaping-context
+    readiness: live
+    overlay_tags_carried:
+    - composition-controls
+    - editorial-diagnostics
+    substrate_contribution: Writing heuristics audit reference.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.1.discourse_presentation_ontology
+    role: prompt-shaping-context
+    readiness: ready-not-wired
+    overlay_tags_carried: *id009
+    substrate_contribution: Structured discourse-presentation constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.2.interaction_primitives
+    role: prompt-shaping-context
+    readiness: ready-not-wired
+    overlay_tags_carried: *id001
+    substrate_contribution: Dialogue move and interaction-grammar constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.7.scene_qc_rules
+    role: diagnostic-rubric
+    readiness: ready-not-wired
+    overlay_tags_carried: *id008
+    substrate_contribution: Scene-level QC and revision rules.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.9.characterisation_relational_signals
+    role: prompt-shaping-context
+    readiness: ready-not-wired
+    overlay_tags_carried: *id007
+    substrate_contribution: Characterisation and relational-signal constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.3.role_linked_speech_signatures
+    role: prompt-shaping-context
+    readiness: ready-not-wired
+    overlay_tags_carried: *id002
+    substrate_contribution: Role-linked speech and voice signatures.
+    blocking: false
+  coverage_summary:
+    primary_substrate_count: 0
+    prompt_shaping_count: 6
+    target_profile_count: 0
+    diagnostic_rubric_count: 8
+    validation_constraint_count: 0
+    option_constraint_count: 0
+    source_of_depth_for_count: 0
+    total_eligible_sub_buckets: 14
+    primary_substrate_live: 0
+    primary_substrate_ready: 0
+    primary_substrate_blocked: 0
+  overlay_coverage_summary:
+  - eligible_sub_bucket_count: 4
+    live_count: 0
+    ready_count: 3
+    blocked_count: 1
+    notes: null
+    overlay_tag: scene-craft
+  - eligible_sub_bucket_count: 3
+    live_count: 0
+    ready_count: 2
+    blocked_count: 1
+    notes: null
+    overlay_tag: character-craft
+  - eligible_sub_bucket_count: 5
+    live_count: 0
+    ready_count: 4
+    blocked_count: 1
+    notes: null
+    overlay_tag: dialogue-and-voice-craft
+  - eligible_sub_bucket_count: 0
+    live_count: 0
+    ready_count: 0
+    blocked_count: 0
+    notes: null
+    overlay_tag: description-and-setting-support
+  - eligible_sub_bucket_count: 1
+    live_count: 0
+    ready_count: 0
+    blocked_count: 1
+    notes: null
+    overlay_tag: pacing-and-rhythm-support
+  - eligible_sub_bucket_count: 8
+    live_count: 1
+    ready_count: 1
+    blocked_count: 6
+    notes: null
+    overlay_tag: editorial-diagnostics
+  - eligible_sub_bucket_count: 4
+    live_count: 0
+    ready_count: 1
+    blocked_count: 3
+    notes: null
+    overlay_tag: revision-and-repair-support
+  - eligible_sub_bucket_count: 4
+    live_count: 2
+    ready_count: 0
+    blocked_count: 2
+    notes: null
+    overlay_tag: composition-controls
+  - eligible_sub_bucket_count: 2
+    live_count: 1
+    ready_count: 0
+    blocked_count: 1
+    notes: null
+    overlay_tag: structural-and-planning-support
+  gap_flags: []
+  notes: Audit-and-Diagnose has the strongest diagnostic-rubric coverage breadth. Limiting factor is readiness, not coverage breadth. Bucket B eligibility is expressed per fiction_bundle file rather than by family placeholder.
+  last_audited: '2026-04-19T00:00:00Z'
+  last_audited_by: canon-reset-second-pass
+- operation_family_code: 7
+  operation_family_name: Generate-Next-Options
+  pack_backed_required: true
+  writer_gated: true
+  produces_manuscript_text: true
+  eligible_sub_buckets:
+  - primary_bucket: A
+    primary_subbucket: A.3
+    role: option-constraint
+    readiness: live
+    overlay_tags_carried:
+    - structural-and-planning-support
+    - composition-controls
+    substrate_contribution: Structure models constrain option beat alignment.
+    blocking: false
+  - primary_bucket: A
+    primary_subbucket: A.4
+    role: option-constraint
+    readiness: live
+    overlay_tags_carried:
+    - composition-controls
+    - editorial-diagnostics
+    substrate_contribution: Writing heuristics constrain option posture.
+    blocking: false
+  - primary_bucket: D
+    primary_subbucket: D.1.genre_bundles
+    role: option-constraint
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    - editorial-diagnostics
+    - structural-and-planning-support
+    substrate_contribution: Genre bundles constrain option space.
+    blocking: false
+  - primary_bucket: D
+    primary_subbucket: D.2.style_presets
+    role: option-constraint
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - composition-controls
+    - dialogue-and-voice-craft
+    - pacing-and-rhythm-support
+    substrate_contribution: Style presets constrain option tonal posture.
+    blocking: false
+  - primary_bucket: C
+    primary_subbucket: C.6.narrative_graph
+    role: option-constraint
+    readiness: partial-readiness
+    overlay_tags_carried:
+    - editorial-diagnostics
+    - character-craft
+    substrate_contribution: Narrative graph motifs constrain interaction options.
+    blocking: false
+  - primary_bucket: A
+    primary_subbucket: A.5
+    role: prompt-shaping-context
+    readiness: live
+    overlay_tags_carried:
+    - composition-controls
+    - structural-and-planning-support
+    substrate_contribution: Craft ontology anchors option vocabulary.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.1.discourse_presentation_ontology
+    role: option-constraint
+    readiness: ready-not-wired
+    overlay_tags_carried: *id009
+    substrate_contribution: Structured discourse-presentation constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.2.interaction_primitives
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id001
+    substrate_contribution: Dialogue move and interaction-grammar constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.3.role_linked_speech_signatures
+    role: option-constraint
+    readiness: ready-not-wired
+    overlay_tags_carried: *id002
+    substrate_contribution: Role-linked speech and voice signatures.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.4.concealment_secret_burden
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id003
+    substrate_contribution: Secrecy, burden, and disclosure-pressure constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.5.pressure_refusal_confrontation
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id004
+    substrate_contribution: Pressure, refusal, and confrontation patterns.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.6.scene_structure_cycle
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id005
+    substrate_contribution: Scene-cycle and scene-structure constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.8.confession_disclosure_patterns
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id006
+    substrate_contribution: Disclosure-pattern constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.9.characterisation_relational_signals
+    role: primary-substrate
+    readiness: ready-not-wired
+    overlay_tags_carried: *id007
+    substrate_contribution: Characterisation and relational-signal constructs.
+    blocking: false
+  - primary_bucket: B
+    primary_subbucket: B.7.scene_qc_rules
+    role: option-constraint
+    readiness: ready-not-wired
+    overlay_tags_carried: *id008
+    substrate_contribution: Scene-level QC and revision rules.
+    blocking: false
+  coverage_summary:
+    primary_substrate_count: 6
+    prompt_shaping_count: 1
+    target_profile_count: 0
+    diagnostic_rubric_count: 0
+    validation_constraint_count: 0
+    option_constraint_count: 8
+    source_of_depth_for_count: 0
+    total_eligible_sub_buckets: 15
+    primary_substrate_live: 0
+    primary_substrate_ready: 6
+    primary_substrate_blocked: 0
+  overlay_coverage_summary:
+  - eligible_sub_bucket_count: 7
+    live_count: 0
+    ready_count: 7
+    blocked_count: 0
+    notes: null
+    overlay_tag: scene-craft
+  - eligible_sub_bucket_count: 5
+    live_count: 0
+    ready_count: 4
+    blocked_count: 1
+    notes: null
+    overlay_tag: character-craft
+  - eligible_sub_bucket_count: 7
+    live_count: 0
+    ready_count: 6
+    blocked_count: 1
+    notes: null
+    overlay_tag: dialogue-and-voice-craft
+  - eligible_sub_bucket_count: 0
+    live_count: 0
+    ready_count: 0
+    blocked_count: 0
+    notes: null
+    overlay_tag: description-and-setting-support
+  - eligible_sub_bucket_count: 2
+    live_count: 0
+    ready_count: 1
+    blocked_count: 1
+    notes: null
+    overlay_tag: pacing-and-rhythm-support
+  - eligible_sub_bucket_count: 4
+    live_count: 1
+    ready_count: 1
+    blocked_count: 2
+    notes: null
+    overlay_tag: editorial-diagnostics
+  - eligible_sub_bucket_count: 2
+    live_count: 0
+    ready_count: 2
+    blocked_count: 0
+    notes: null
+    overlay_tag: revision-and-repair-support
+  - eligible_sub_bucket_count: 5
+    live_count: 2
+    ready_count: 2
+    blocked_count: 1
+    notes: null
+    overlay_tag: structural-and-planning-support
+  - eligible_sub_bucket_count: 5
+    live_count: 3
+    ready_count: 0
+    blocked_count: 2
+    notes: null
+    overlay_tag: composition-controls
+  gap_flags: []
+  notes: Generate-Next-Options has strong option-constraint coverage. Primary substrate depends on Bucket B. Bucket B eligibility is expressed per fiction_bundle file rather than by family placeholder.
+  last_audited: '2026-04-19T00:00:00Z'
+  last_audited_by: canon-reset-second-pass
+audit_history:
+- audit_id: audit-2026-04-19-canon-reset-second-pass
+  audit_timestamp: '2026-04-19T00:00:00Z'
+  audit_by: canon-reset-second-pass
+  audit_scope: full
+  changes_summary: Initial ledger structure under revised two-layer model. Seven operation families populated with eligibility entries referencing Layer A repo-native sub-buckets from the Source Material Inventory Ledger. Overlay coverage summaries added per craft-category overlay tag (Layer B). Bucket B entries are expressed per fiction_bundle file rather than by family placeholder. Overlay coverage is computed from currently populated eligibility entries. Gap flags remain empty until raised by a later evidence-based audit.

@@ -2,8 +2,8 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical refinement spec  
-**Date:** 2026-04-14  
-**Depends on:** `03_CANONICAL_DOCUMENT_TAXONOMY.md`, `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`, `10_BLUEPRINT_REFINEMENT_SPEC.md`, `11_PLANNING_STUDIO_REFINEMENT_SPEC.md`
+**Date:** 2026-04-19  
+**Depends on:** `03_CANONICAL_DOCUMENT_TAXONOMY.md`, `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`, `10_BLUEPRINT_REFINEMENT_SPEC.md`, `11_PLANNING_STUDIO_REFINEMENT_SPEC.md`, `13_ADR_0003__STORY_TO_MANUSCRIPT_COMPOSITION_MODEL.md`, `14_DOWNSTREAM_COMPOSITION_AND_FLOW_THROUGH_MODEL.md`, `15_MANUSCRIPT_PROVENANCE_AND_AI_OPERATION_MODEL.md`, `16_SOURCE_MATERIAL_TAXONOMY_AND_AI_USAGE_MODEL.md`
 
 ## 1) Purpose
 
@@ -20,6 +20,9 @@ It does not own editing for:
 - Planning Documents.
 
 Blueprint and Planning materials are reference context here, not editable content.
+
+Writing Studio is the home of all chapter drafts regardless of source. AI-composed and AI-refreshed drafts land here and are edited like manual drafts. The difference is provenance.
+
 
 ## 3) Two-panel workspace model
 
@@ -39,6 +42,9 @@ Expected flow:
 
 Chapter switching should preserve stable context and avoid reference-pane confusion.
 
+Chapter list entries show staleness markers and provenance summary indicators.
+
+
 ## 5) Reference-pane behavior
 
 Reference pane should support:
@@ -49,6 +55,9 @@ Reference pane should support:
 - optional resizing without breaking prose focus.
 
 Reference pane must not expose hidden mutation controls for Blueprint or planning materials.
+
+Reference pane may surface governed pack references for Families 4, 5, and 7 operations initiated in Writing Studio.
+
 
 ## 6) Local navigation expectations
 
@@ -92,3 +101,19 @@ Dependency/reconcile prompts may appear, but edit authority remains with owning 
 - Compatibility/document-detail routes may deep-link into Writing Studio for chapter prose.
 - Blueprint/planning compatibility detail pages should redirect editing actions to owning surfaces.
 - Future Writing Studio enhancements should protect chapter-focus and read-only reference boundaries.
+
+## 11) AI operations available in Writing Studio
+
+Families 4, 5, 6, and 7 are available in writer-gated flows with explicit acceptance and rejection. Provenance and operation receipts are recorded per doc 15.
+
+## 12) Provenance visibility
+
+Default posture is unobtrusive with per-chapter summary, selectable provenance view, and operation-receipt detail panel.
+
+## 13) Compare and revert
+
+Version history supports compare and revert for composition and refresh outputs per doc 14.
+
+## Rewrite Note
+
+Date: 2026-04-19. Added chapter-source unification, staleness and provenance visibility, and AI operation sections integrating docs 13 through 16. Source: CANON_RESET_MEMO.

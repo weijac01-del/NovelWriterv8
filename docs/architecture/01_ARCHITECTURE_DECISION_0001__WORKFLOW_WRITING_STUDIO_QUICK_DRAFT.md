@@ -2,9 +2,9 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical decision  
-**Date:** 2026-03-31  
+**Date:** 2026-04-19  
 **Decision Type:** Product operating model / architecture decision  
-**Primary follow-on docs:** Governance State Model, Canonical Document Taxonomy, Document Dependency and Propagation Model, Workflow Modes Spec, UI Behavior and Information Architecture, ADR_0002 Schema Authority and Document Boundaries
+**Primary follow-on docs:** Governance State Model, Canonical Document Taxonomy, Document Dependency and Propagation Model, Workflow Modes Spec, UI Behavior and Information Architecture, ADR_0002 Schema Authority and Document Boundaries, 13_ADR_0003, 14_DOWNSTREAM_COMPOSITION_AND_FLOW_THROUGH_MODEL, 15_MANUSCRIPT_PROVENANCE_AND_AI_OPERATION_MODEL
 
 ## 1. Purpose
 
@@ -108,6 +108,14 @@ The writer-facing governing design document for the book as a whole. The technic
 ### Planning Studio
 The dedicated planning surface for editable Planning Documents downstream from Blueprint and upstream from prose.
 
+### 5.5 Chapter composition and refresh are actions, not surfaces
+
+Chapter composition and chapter refresh are actions initiated from Planning Studio. They are not new product surfaces and they do not alter surface ownership law.
+
+Resulting chapter drafts land in Writing Studio as normal chapter drafts, where downstream editing, revision, and review behaviors remain the same.
+
+Workflow remains a guided progression surface and not a composition surface. See ADR 0003 Section 4 for action boundaries. Candidate labels such as Compose Chapter and Flow Through are behavior anchors and are not fixed writer-facing copy.
+
 ## 6. Product Surface Model
 
 NovelWriter has **four primary surfaces in the writer-facing model**:
@@ -185,6 +193,9 @@ It should be treated as:
 - one strongly governed operating path,
 - a useful basis for Quick Draft and other constrained flows,
 - but **not** as the eternal universal product ontology.
+
+Section 8 clarification: the guided MVP workflow is not a prose-generation surface.
+
 
 ### Compatibility Preservation Rule
 The current MVP guided workflow remains the protected compatibility baseline during migration.
@@ -315,6 +326,10 @@ This architecture decision rejects the following as universal repo-wide truths:
 5. **The current MVP guided workflow should remain the unqualified default explanation of the full product forever.**
 6. **The correct response to flexibility is to discard governance.**
 
+- A separate chapter-generator surface distinct from Blueprint, Planning Studio, and Writing Studio.
+- A guided-workflow mode whose purpose is to generate chapter prose.
+
+
 ## 15. Companion Canon Documents
 
 This decision is elaborated by the following active companion docs:
@@ -357,3 +372,7 @@ And the execution law is:
 - **Blueprint Sections and Planning Documents may appear in Writing Studio only as read-only reference.**
 
 NovelWriter is therefore not one universal lock-first stage pipeline, and it is also not one generic document-editing shell where every surface edits every document.
+
+## Rewrite Note
+
+Date: 2026-04-19. Updated metadata and added canon-reset additions for composition and refresh action ownership. Integrated docs 13, 14, and 15. Source: CANON_RESET_MEMO.

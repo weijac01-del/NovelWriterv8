@@ -2,8 +2,8 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical reference  
-**Date:** 2026-04-14  
-**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`, `07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`, `10_BLUEPRINT_REFINEMENT_SPEC.md`, `11_PLANNING_STUDIO_REFINEMENT_SPEC.md`, `12_WRITING_STUDIO_SPEC.md`
+**Date:** 2026-04-19  
+**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`, `07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`, `10_BLUEPRINT_REFINEMENT_SPEC.md`, `11_PLANNING_STUDIO_REFINEMENT_SPEC.md`, `12_WRITING_STUDIO_SPEC.md`, `13_ADR_0003__STORY_TO_MANUSCRIPT_COMPOSITION_MODEL.md`, `14_DOWNSTREAM_COMPOSITION_AND_FLOW_THROUGH_MODEL.md`, `15_MANUSCRIPT_PROVENANCE_AND_AI_OPERATION_MODEL.md`, `16_SOURCE_MATERIAL_TAXONOMY_AND_AI_USAGE_MODEL.md`
 
 ## 1) Purpose
 
@@ -110,6 +110,11 @@ Examples:
 
 This family is real but cannot be presented as primary writer-facing ownership truth.
 
+### 5.6 Composition Infrastructure Family (internal)
+
+Composition snapshots, composition runs, operation receipts, provenance blocks, and chapter draft versions are internal infrastructure artifacts and are not writer-facing documents.
+
+
 ## 6) `novel_spec` role and interpretation
 
 `novel_spec` remains a technical persistence object and orchestration shell.
@@ -161,9 +166,19 @@ Taxonomy canon explicitly forbids active framing that implies:
 - Planning documents are editable in Writing Studio
 - compatibility/internal persistence nouns are the default writer-facing product ontology
 
+Taxonomy canon-reset additions:
+- Chapter Draft is versioned and includes source classification (ai_composition, ai_refresh, manual_authoring).
+- Chapter drafts carry authorship provenance while remaining one document class.
+- Source-material buckets A through H (doc 16) are separate from family taxonomy and do not conflict.
+
+
 ## 11) Practical implementation implications
 
 - Schema and docs must remain aligned for promoted document classes.
 - New document classes should declare family, owner surface, and dependency role.
 - Migration work must preserve old-read compatibility while moving toward cleaner ownership behavior.
 - Taxonomy additions should not bypass terminology policy or UI boundary canon.
+
+## Rewrite Note
+
+Date: 2026-04-19. Added composition infrastructure family, chapter draft version semantics, and source-material taxonomy cross-reference for docs 13 through 16. Source: CANON_RESET_MEMO.

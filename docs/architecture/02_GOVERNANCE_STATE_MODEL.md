@@ -2,8 +2,8 @@
 
 **Project:** NovelWriter
 **Status:** Active canonical reference
-**Date:** 2026-03-31
-**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`
+**Date:** 2026-04-19
+**Depends on:** `01_ARCHITECTURE_DECISION_0001__WORKFLOW_WRITING_STUDIO_QUICK_DRAFT.md`, `13_ADR_0003__STORY_TO_MANUSCRIPT_COMPOSITION_MODEL.md`, `14_DOWNSTREAM_COMPOSITION_AND_FLOW_THROUGH_MODEL.md`, `15_MANUSCRIPT_PROVENANCE_AND_AI_OPERATION_MODEL.md`
 
 ## 1. Purpose
 
@@ -106,6 +106,11 @@ Canonical values:
 - **ready_with_warnings**
 - **ready**
 - **blocked**
+
+### 4.6 Composition Mechanics State (Reference)
+
+Composition snapshots, composition runs, and chapter draft versions add mechanics state tracked in doc 14. This layer is additive to the five core state families.
+
 
 ## 5. Canonical Meanings of Key Terms
 
@@ -310,6 +315,13 @@ The shared type layer should eventually distinguish at minimum:
 
 The system should avoid collapsing all of these into a single overloaded `status` field.
 
+Additional canon-reset governance clarifications:
+- downstream-driving is a specialized subtype of governing.
+- chapter staleness maps impacted, stale, and conflicting from composition snapshot lineage.
+- downstream-driving promotion triggers impact analysis.
+- silent staleness computation without writer visibility is explicitly rejected.
+
+
 ## 15. Explicitly Rejected
 
 This model rejects:
@@ -338,3 +350,7 @@ Lock survives, but as one state concept within a broader system of:
 - freshness,
 - review-gate/readiness,
 - and export clearance.
+
+## Rewrite Note
+
+Date: 2026-04-19. Added canon-reset governance and freshness semantics integrating docs 13, 14, and 15. Source: CANON_RESET_MEMO.

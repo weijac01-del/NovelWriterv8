@@ -2,8 +2,8 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical policy  
-**Date:** 2026-04-14  
-**Depends on:** `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`, `07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
+**Date:** 2026-04-19  
+**Depends on:** `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`, `13_ADR_0003__STORY_TO_MANUSCRIPT_COMPOSITION_MODEL.md`, `14_DOWNSTREAM_COMPOSITION_AND_FLOW_THROUGH_MODEL.md`, `15_MANUSCRIPT_PROVENANCE_AND_AI_OPERATION_MODEL.md`, `16_SOURCE_MATERIAL_TAXONOMY_AND_AI_USAGE_MODEL.md`, `07_ADR_0002__SCHEMA_AUTHORITY_AND_DOCUMENT_BOUNDARIES.md`
 
 ## 1) Purpose
 
@@ -37,6 +37,9 @@ Use these as default anchors in writer-visible copy:
 - Progress & Quality
 - Advanced Source
 
+Canon-reset approved terminology additions include: Compose Chapter, Refresh Chapter, Flow Through (candidate labels), downstream-driving version, composition snapshot, composition run, operation receipt, provenance block, authorship type, stale chapter, refreshed draft, regenerated draft, AI operation family, pack-backed, freeform rescue, rich-direct substrate, semi-structured substrate, abstraction-control content, diagnostic-rule content, runtime-wrapper content, provenance-only content, staged-corpus content, hidden-extraction-depth content, conceptual overlay tag, Layer A, Layer B.
+
+
 ## 4) Explicit stale-term prohibitions
 
 Do not present these as active writer-facing truth:
@@ -45,6 +48,9 @@ Do not present these as active writer-facing truth:
 - Planning Workspace / Planning Hub
 - Workstation / Workspace hub
 - Spec/Artifact-first framing as default writer language
+
+Additional prohibited stale terms: chapter generator surface, prose generation mode, guided workflow prose mode, auto-refresh (background rewrite framing), and silent rewrite except explicitly rejected references.
+
 
 ## 5) Ownership-language rules
 
@@ -55,6 +61,9 @@ Writer-facing language must reinforce ownership:
 - Blueprint and Planning content appears in Writing Studio as read-only reference.
 
 Terminology that obscures these boundaries is policy-violating even if technically familiar.
+
+Ownership-language additions: composition-initiation and downstream-refresh are initiated in Planning Studio; composed chapter drafts live in Writing Studio.
+
 
 ## 6) Internal-vs-visible language discipline
 
@@ -91,3 +100,11 @@ A term change is complete only when it is:
 - canon-compliant,
 - context-appropriate (visible vs internal), and
 - ownership-consistent.
+
+## 10) Candidate Labels
+
+Compose Chapter, Refresh Chapter, and Flow Through are candidate labels. Behavior and ownership are locked. Writer-facing copy may vary without canon amendment when behavior remains unchanged.
+
+## Rewrite Note
+
+Date: 2026-04-19. Added approved/prohibited term expansions and candidate-label section integrating docs 13 through 16. Source: CANON_RESET_MEMO.

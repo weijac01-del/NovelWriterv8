@@ -2,8 +2,8 @@
 
 **Project:** NovelWriter  
 **Status:** Active canonical refinement spec  
-**Date:** 2026-04-14  
-**Depends on:** `03_CANONICAL_DOCUMENT_TAXONOMY.md`, `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`, `10_BLUEPRINT_REFINEMENT_SPEC.md`
+**Date:** 2026-04-19  
+**Depends on:** `03_CANONICAL_DOCUMENT_TAXONOMY.md`, `06_UI_BEHAVIOR_AND_INFORMATION_ARCHITECTURE.md`, `10_BLUEPRINT_REFINEMENT_SPEC.md`, `13_ADR_0003__STORY_TO_MANUSCRIPT_COMPOSITION_MODEL.md`, `14_DOWNSTREAM_COMPOSITION_AND_FLOW_THROUGH_MODEL.md`, `15_MANUSCRIPT_PROVENANCE_AND_AI_OPERATION_MODEL.md`
 
 ## 1) Purpose
 
@@ -23,6 +23,12 @@ Planning Studio is not:
 - chapter prose editing,
 - a generic dashboard,
 - a catch-all artifact browser.
+
+Planning Studio canon-reset ownership additions:
+- initiates chapter composition and chapter refresh actions (candidate labels Compose Chapter and Flow Through)
+- reviews downstream-driving version promotions
+- surfaces a stale-chapters queue
+
 
 ## 3) Canonical planning document inventory
 
@@ -108,6 +114,9 @@ Planning Studio should:
 
 No planning-edit leakage into Writing Studio editing controls.
 
+Composed and refreshed chapter drafts land in Writing Studio as normal chapter drafts. Planning Studio never edits chapter prose.
+
+
 ## 9) Anti-confusion rules
 
 Planning Studio docs/UX must avoid:
@@ -121,3 +130,14 @@ Planning Studio docs/UX must avoid:
 - Planning document APIs and UI should preserve type-specific semantics.
 - Compatibility routes may preview planning artifacts but should defer edits to Planning Studio.
 - Planning completeness indicators should remain type-aware and operational, not cosmetic.
+
+## 11) Composition initiation in Planning Studio
+
+11.1 Composition-initiation action covers readiness checks and handoff to Writing Studio.
+11.2 Downstream-refresh action follows downstream-driving promotion and creates snapshots and runs.
+11.3 Stale chapters queue persists impacted, stale, and conflicting chapter states.
+11.4 Ownership boundary preservation keeps prose editing in Writing Studio.
+
+## Rewrite Note
+
+Date: 2026-04-19. Added composition-initiation and stale-queue planning-surface responsibilities integrating docs 13, 14, and 15. Source: CANON_RESET_MEMO.
