@@ -96,7 +96,7 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <GovernedContentProvider>
         <BrowserRouter>
-          <Toaster position="top-right" richColors closeButton />
+          <Toaster position="bottom-right" richColors closeButton />
           <Routes>
             <Route element={<AppLayout />}>
               <Route path="/" element={<ReentryRedirect />} />

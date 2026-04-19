@@ -16,14 +16,13 @@ import { ProjectContextGate } from '../components/shared/ProjectContextGate';
 import { useResolvedProject } from '../hooks/useResolvedProject';
 import { useProjectHandoffState } from '../hooks/useProjectHandoffState';
 import { useAppStore } from '../store/appStore';
-import {
-  formatSpecLockLabel,
-} from '../utils/displayLabels';
+
 import {
   buildExportBlockerList,
   resolveExportCheckpointId,
 } from '../utils/exportBlockerModel';
 import type { ExportBlockerEntry } from '../utils/exportBlockerModel';
+import { normalizeExportActionLabel } from '../utils/displayLabels';
 
 type ProgressState = 'meaningful' | 'not_ready' | 'loading' | 'unavailable';
 type ExportReadinessStatus =
@@ -37,7 +36,7 @@ type ExportReadinessStatus =
 function blockerGroupTitle(category: ExportBlockerEntry['category']) {
   switch (category) {
     case 'blueprint':
-      return 'Blueprint readiness';
+      return 'Story setup';
     case 'chapter_approval':
       return 'Chapter progress';
     case 'editorial':
@@ -47,7 +46,7 @@ function blockerGroupTitle(category: ExportBlockerEntry['category']) {
     case 'revision':
       return 'Revisions';
     case 'governance':
-      return 'Blueprint checks';
+      return 'Readiness checks';
     default:
       return 'Other blockers';
   }
@@ -56,7 +55,7 @@ function blockerGroupTitle(category: ExportBlockerEntry['category']) {
 function blockerGroupSummary(category: ExportBlockerEntry['category'], count: number) {
   switch (category) {
     case 'blueprint':
-      return `${count} Blueprint decision${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} attention.`;
+      return `${count} setup item${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} attention before you can export.`;
     case 'chapter_approval':
       return `${count} chapter${count === 1 ? '' : 's'} still need${count === 1 ? 's' : ''} drafting or approval.`;
     case 'editorial':
@@ -66,7 +65,7 @@ function blockerGroupSummary(category: ExportBlockerEntry['category'], count: nu
     case 'revision':
       return `${count} revision task${count === 1 ? '' : 's'} remain${count === 1 ? 's' : ''} open.`;
     case 'governance':
-      return `${count} Blueprint governance check${count === 1 ? ' is' : 's are'} still blocking export.`;
+      return `${count} readiness check${count === 1 ? ' is' : 's are'} still blocking export.`;
     default:
       return `${count} item${count === 1 ? '' : 's'} need${count === 1 ? 's' : ''} review before export.`;
   }
@@ -106,7 +105,6 @@ export function ExportPage() {
     handoff,
     blockers,
     hasEditorialIssues,
-    isSpecLocked,
     exportAllowed,
     primarySurface,
     resolvePath,
@@ -423,9 +421,6 @@ export function ExportPage() {
             <Badge label={`${structuredBlockers.length} blocker${structuredBlockers.length === 1 ? '' : 's'}`} variant="error" />
           </div>
           <div className="card-body">
-            <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
-              {topBlockerSummary}
-            </p>
             <div className="flex flex-col gap-2">
               {blockersByCategory.map(([category, group]) => {
                 const leadBlocker = group[0];
@@ -463,7 +458,7 @@ export function ExportPage() {
       {/* Readiness Summary */}
       <div className="card mb-4" data-testid="export-readiness-summary">
         <div className="card-header">
-          <h3 className="card-title">Export verdict</h3>
+          <h3 className="card-title">Export status</h3>
         </div>
         <div className="card-body">
           <div className="flex gap-2 flex-wrap" style={{ marginBottom: '0.75rem' }}>
@@ -534,7 +529,7 @@ export function ExportPage() {
                     });
                   }}
                 >
-                  {exportMutation.isPending ? 'Exporting…' : 'Export Project'}
+                  {exportMutation.isPending ? 'Exporting…' : normalizeExportActionLabel(primaryExportAction.scope)}
                 </button>
               </div>
             </div>
@@ -561,109 +556,73 @@ export function ExportPage() {
         </div>
       )}
 
-      {/* Export Actions */}
-      <div className="card mb-4" data-testid="export-actions">
-        <div className="card-header">
-          <h3 className="card-title">Export Actions</h3>
+      {/* Export Actions — only rendered when export is enabled; disabled/blocked states
+          are explained by the blockers and readiness sections above, not by theater buttons */}
+      {readinessModel.actionsMode !== 'disabled' && (
+        <div className="card mb-4" data-testid="export-actions">
+          <div className="card-header">
+            <h3 className="card-title">Export options</h3>
+          </div>
+          <div className="card-body">
+            {readinessModel.actionsMode === 'hidden' && readinessModel.status === 'not_ready' ? (
+              <EmptyState
+                message={readinessModel.actionsMessage}
+              />
+            ) : readinessModel.actionsMode === 'hidden' && readinessModel.status === 'progress_loading' ? (
+              <EmptyState
+                variant="partial"
+                title="Checking chapter readiness"
+                message={readinessModel.actionsMessage}
+              />
+            ) : readinessModel.actionsMode === 'hidden' && readinessModel.status === 'progress_unavailable' ? (
+              <EmptyState
+                variant="error"
+                title="Chapter readiness data is unavailable"
+                message={readinessModel.actionsMessage}
+                detail="Retry after chapter packet data is restored. Export stays paused until readiness can be confirmed."
+                action={{ label: 'Retry chapter readiness', onClick: () => chapterPacketsQuery.refetch() }}
+              />
+            ) : exportActions.length > 0 ? (
+              <div className="flex flex-col gap-2">
+                {exportActions.map((action) => {
+                  const resolvedCheckpoint = resolveExportCheckpointId(
+                    action.checkpoint_id,
+                    activeCheckpointId,
+                  );
+                  return (
+                    <button
+                      key={action.scope}
+                      className={`btn ${action.scope === 'release' || action.scope === 'project' ? 'btn-primary' : 'btn-secondary'}`}
+                      onClick={() => exportMutation.mutate({
+                        scope: action.scope,
+                        artifactIdOverride: action.artifact_id ?? null,
+                        checkpointIdOverride: resolvedCheckpoint,
+                      })}
+                      disabled={
+                        !readinessModel.canExport
+                        || exportMutation.isPending
+                        || action.available === false
+                        || (action.scope === 'artifact' && !action.artifact_id)
+                        || (
+                          (action.scope === 'checkpoint' || action.scope === 'release')
+                          && !resolvedCheckpoint
+                        )
+                      }
+                      title={action.blocked_reason ?? action.description}
+                    >
+                      {normalizeExportActionLabel(action.scope)}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <EmptyState
+                message="No export options are available yet. Complete more workflow steps to unlock export."
+              />
+            )}
+          </div>
         </div>
-        <div className="card-body">
-          {readinessModel.actionsMode === 'hidden' && readinessModel.status === 'not_ready' ? (
-            <EmptyState
-              message={readinessModel.actionsMessage}
-            />
-          ) : readinessModel.actionsMode === 'hidden' && readinessModel.status === 'progress_loading' ? (
-            <EmptyState
-              variant="partial"
-              title="Checking chapter readiness"
-              message={readinessModel.actionsMessage}
-            />
-          ) : readinessModel.actionsMode === 'hidden' && readinessModel.status === 'progress_unavailable' ? (
-            <EmptyState
-              variant="error"
-              title="Chapter readiness data is unavailable"
-              message={readinessModel.actionsMessage}
-              detail="Retry after chapter packet data is restored. Export stays paused until readiness can be confirmed."
-              action={{ label: 'Retry chapter readiness', onClick: () => chapterPacketsQuery.refetch() }}
-            />
-          ) : (
-            <>
-          {readinessModel.actionsMode === 'disabled' ? (
-            <DetailsDisclosure title={readinessModel.status === 'blocked' ? 'Show blocked export actions' : 'Show paused export actions'}>
-              <p className="text-sm text-muted" style={{ marginBottom: '0.75rem' }}>
-                {readinessModel.actionsMessage}
-              </p>
-              {exportActions.length > 0 ? (
-                <div className="flex flex-col gap-2">
-                  {exportActions.map((action) => {
-                    const resolvedCheckpoint = resolveExportCheckpointId(
-                      action.checkpoint_id,
-                      activeCheckpointId,
-                    );
-                    return (
-                      <button
-                        key={action.scope}
-                        className={`btn ${action.scope === 'release' || action.scope === 'project' ? 'btn-primary' : 'btn-secondary'}`}
-                        onClick={() => exportMutation.mutate({
-                          scope: action.scope,
-                          artifactIdOverride: action.artifact_id ?? null,
-                          checkpointIdOverride: resolvedCheckpoint,
-                        })}
-                        disabled
-                        title={action.blocked_reason ?? action.description}
-                      >
-                        {action.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              ) : (
-                <EmptyState
-                  message="No export actions are available yet. Complete more workflow steps to enable export options."
-                />
-              )}
-            </DetailsDisclosure>
-          ) : exportActions.length > 0 ? (
-             <div className="flex flex-col gap-2">
-               {exportActions.map((action) => {
-                 const resolvedCheckpoint = resolveExportCheckpointId(
-                  action.checkpoint_id,
-                  activeCheckpointId,
-                );
-                return (
-                <button
-                  key={action.scope}
-                  className={`btn ${action.scope === 'release' || action.scope === 'project' ? 'btn-primary' : 'btn-secondary'}`}
-                  onClick={() => exportMutation.mutate({
-                    scope: action.scope,
-                    artifactIdOverride: action.artifact_id ?? null,
-                    checkpointIdOverride: resolvedCheckpoint,
-                   })}
-                   disabled={
-                     !readinessModel.canExport
-                     || exportMutation.isPending
-                     || action.available === false
-                     || (action.scope === 'artifact' && !action.artifact_id)
-                     || (
-                       (action.scope === 'checkpoint' || action.scope === 'release')
-                       && !resolvedCheckpoint
-                     )
-                   }
-                  title={action.blocked_reason ?? action.description}
-                >
-                   {action.label}
-                 </button>
-                 );
-               })}
-             </div>
-          ) : (
-               <EmptyState
-               message="No export actions are available yet. Complete more workflow steps to enable export options."
-             />
-          )}
-            </>
-          )}
-        </div>
-      </div>
+      )}
 
       {readinessModel.status === 'blocked' && releaseNextStepEntry ? (
         <div className="card mb-4" data-testid="export-next-step">

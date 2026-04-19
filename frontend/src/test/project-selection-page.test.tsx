@@ -65,7 +65,7 @@ describe('project selection page', () => {
     expect(screen.queryByRole('button', { name: /create your first project/i })).not.toBeInTheDocument();
   });
 
-  it('does not render in-page new project CTAs when no projects exist', async () => {
+  it('renders a direct in-page New Project CTA when no projects exist', async () => {
     vi.mocked(getProjects).mockResolvedValue({ projects: [] } as never);
     useAppStore.setState({
       currentProjectId: null,
@@ -77,12 +77,45 @@ describe('project selection page', () => {
     renderWithRoute(<ProjectSelectionPage />, '/projects', '/projects');
 
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: /Your next novel starts here/ })).toBeInTheDocument(),
+      expect(screen.getByRole('heading', { name: /Start your first novel/ })).toBeInTheDocument(),
     );
-    expect(screen.getByText(/create a new project to get started/i)).toBeInTheDocument();
-    expect(screen.getByText(/use the New Project action in the rail/i)).toBeInTheDocument();
+    expect(screen.getByText(/create a project to begin planning/i)).toBeInTheDocument();
+    // In-content CTA must be present as a direct link — not rail-only
+    expect(screen.getByRole('link', { name: /new project/i })).toBeInTheDocument();
+    // Rail hint should also remain visible as secondary guidance
+    const railHint = screen.getByText(/You can also use/i);
+    expect(railHint).toBeInTheDocument();
+    // Must not surface old button-only CTAs
     expect(screen.queryByRole('button', { name: /new project/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /create your first project/i })).not.toBeInTheDocument();
+  });
+
+  it('renders project cards in a grid container for multi-project density', async () => {
+    useAppStore.setState({
+      currentProjectId: null,
+      currentProjectTitle: null,
+      currentProjectRecord: null,
+      lastProjectId: null,
+    });
+
+    renderWithRoute(<ProjectSelectionPage />, '/projects', '/projects');
+
+    // Wait for projects to load
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { name: /Your Projects/ })).toBeInTheDocument(),
+    );
+
+    // Project cards must be rendered inside .project-cards-grid for CSS grid layout
+    const grid = document.querySelector('.project-cards-grid');
+    expect(grid).not.toBeNull();
+
+    // Both projects render as article elements inside the grid
+    const cards = grid?.querySelectorAll('article.project-card');
+    expect(cards?.length).toBeGreaterThanOrEqual(2);
+
+    // Each card shows a project title
+    expect(screen.getByText('Test Project')).toBeInTheDocument();
+    expect(screen.getByText('Second Project')).toBeInTheDocument();
   });
 
   it('selecting an existing project still navigates to that project dashboard', async () => {
