@@ -61,9 +61,9 @@ function getOwningSurfaceAction(options: {
   }
 
   const documentClass = classifyWriterDocumentType(artifactType);
-  if (documentClass === 'blueprint_section') return { label: '✏️ Open Blueprint', path: '/blueprint' };
-  if (documentClass === 'planning_document') return { label: '✏️ Open Planning Studio', path: '/planning' };
-  if (documentClass === 'chapter_text') return { label: '✏️ Open Writing Studio', path: '/workstation' };
+  if (documentClass === 'blueprint_section') return { label: '✏️ Open Blueprint', path: `/blueprint?artifact_id=${encodeURIComponent(artifactId)}` };
+  if (documentClass === 'planning_document') return { label: '✏️ Open Planning Studio', path: `/planning?artifact_id=${encodeURIComponent(artifactId)}` };
+  if (documentClass === 'chapter_text') return { label: '✏️ Open Writing Studio', path: `/workstation?artifact_id=${encodeURIComponent(artifactId)}` };
   return { label: '✏️ Edit', path: `/editor/${encodeURIComponent(artifactId)}` };
 }
 

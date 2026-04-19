@@ -9,6 +9,7 @@ import {
   getChapterPackets,
   getPlanningGrid,
   listChildDocuments,
+  revertChapterPacketDraftVersion,
   updateChapterPacket,
 } from '../api/client';
 import { REFERENCE_COLLECTION_LABELS } from '../config/surfaceModel';
@@ -91,11 +92,13 @@ function ChapterEditorPanel({
   projectId,
   onClose,
   onSave,
+  onRevert,
 }: {
   packet: ChapterPacket;
   projectId: string;
   onClose: () => void;
   onSave: (content: string, source: 'manual' | 'autosave') => Promise<unknown>;
+  onRevert: (versionId: string) => Promise<unknown>;
 }) {
   const [editorContent, setEditorContent] = useState(packet.manuscript_html ?? '');
   const [lastSavedContent, setLastSavedContent] = useState(packet.manuscript_html ?? '');
@@ -329,14 +332,12 @@ function ChapterEditorPanel({
                   className="btn btn-ghost btn-sm"
                   type="button"
                   disabled={!selectedCompareVersion || isSaveInFlight}
-                  onClick={() => {
+                  onClick={async () => {
                     if (!selectedCompareVersion) return;
-                    setEditorContent(selectedCompareVersion.manuscript_html);
-                    latestContentRef.current = selectedCompareVersion.manuscript_html;
-                    setSaveState(selectedCompareVersion.manuscript_html === lastSavedContent ? 'saved' : 'unsaved');
+                    await onRevert(selectedCompareVersion.version_id);
                   }}
                 >
-                  Revert editor to selected version
+                  Revert to selected version
                 </button>
               </div>
             </>
@@ -606,6 +607,21 @@ export function WorkstationPage() {
       if (variables.source === 'manual') addToast(describeApiError(error, error.message), 'error');
     },
   });
+  const revertMutation = useMutation({
+    mutationFn: ({ packetId, versionId }: { packetId: string; versionId: string }) => {
+      if (!currentProjectId) throw new Error('Project is not selected.');
+      return revertChapterPacketDraftVersion(
+        packetId,
+        { version_id: versionId, note: `Reverted to ${versionId} in Writing Studio.` },
+        currentProjectId,
+      );
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['writing-studio-packets', currentProjectId] });
+      addToast('Chapter reverted to selected version.', 'success');
+    },
+    onError: (error: Error) => addToast(describeApiError(error, error.message), 'error'),
+  });
 
   if (
     resolution === 'resolving'
@@ -756,6 +772,8 @@ export function WorkstationPage() {
                         setSelectedReferenceId(null);
                       }}
                       onSave={(content, source) => saveMutation.mutateAsync({ content, source })}
+                      onRevert={(versionId) =>
+                        revertMutation.mutateAsync({ packetId: selectedPacket.packet_id, versionId })}
                     />
                 )}
               </div>

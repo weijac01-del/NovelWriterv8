@@ -325,11 +325,11 @@ export function EditorPage() {
   const artifactProjectId = artifactQuery.data?.project_id ?? null;
   const documentClass = classifyWriterDocumentType(artifact.metadata.type);
   const compatibilityOwnerPath = documentClass === 'blueprint_section'
-    ? '/blueprint'
+    ? buildProjectPath('/blueprint', artifactProjectId, { artifact_id: artifact.metadata.id })
     : documentClass === 'planning_document'
-      ? '/planning'
+      ? buildProjectPath('/planning', artifactProjectId, { artifact_id: artifact.metadata.id })
       : documentClass === 'chapter_text'
-        ? '/workstation'
+        ? buildProjectPath('/workstation', artifactProjectId, { artifact_id: artifact.metadata.id })
         : null;
   const compatibilityOwnerLabel = documentClass === 'blueprint_section'
     ? WRITER_SURFACE_LABELS.blueprint
@@ -492,7 +492,7 @@ export function EditorPage() {
         detail="Use this route for deep links only. Editing is intentionally deferred to the owning surface."
         action={{
           label: `Open ${compatibilityOwnerLabel}`,
-          onClick: () => navigate(buildProjectPath(compatibilityOwnerPath, artifactProjectId)),
+          onClick: () => navigate(compatibilityOwnerPath),
         }}
       />
     );

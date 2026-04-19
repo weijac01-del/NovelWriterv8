@@ -215,7 +215,7 @@ export function GoldenPathPage() {
     onSuccess: (data) => {
       setSessionState(data);
       setStepOverride('progress');
-      addToast('Blueprint locked. NovelWriter is moving into planning, drafting, and review.', 'success');
+      addToast('Blueprint locked. Guided progression checkpoints are now updating downstream surfaces.', 'success');
     },
     onError: (error: Error) => {
       setStepOverride('spec-review');
@@ -233,7 +233,7 @@ export function GoldenPathPage() {
     if (terminalStatusToastRef.current === terminalStatus) return;
     terminalStatusToastRef.current = terminalStatus;
     if (terminalStatus === 'completed') {
-      addToast('Guided draft ready. Review the project outputs when you’re ready.', 'success');
+      addToast('Guided progression complete. Continue in the owning surfaces.', 'success');
     } else {
       addToast('Guided progress stopped early. Review what was created and continue in the owner surfaces.', 'warning');
     }
@@ -269,7 +269,7 @@ export function GoldenPathPage() {
       terminalStatusToastRef.current = status;
       addToast(
         status === 'completed'
-          ? 'Guided draft ready. Review results and continue in the owner surfaces.'
+          ? 'Guided progression complete. Review results and continue in the owner surfaces.'
           : 'Guided progress stopped early. Review available results for next steps.',
         status === 'completed' ? 'success' : 'warning',
       );

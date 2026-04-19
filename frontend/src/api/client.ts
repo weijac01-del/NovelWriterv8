@@ -35,6 +35,7 @@ import type {
   PlanningBoardState,
   WorkstationExportResponse,
   WorkstationGraphResponse,
+  WritingStudioChapterListResponse,
   WorkflowState,
   GovernanceProjectSummary,
   GovernanceImpactReport,
@@ -471,7 +472,52 @@ export const updateChapterPacket = (
         note: payload.note ?? null,
       }),
     },
+);
+
+export const getWritingStudioChapters = (params?: { projectId?: string | null }) => {
+  const projectId = requireProjectId(params?.projectId, '/api/writing-studio/chapters');
+  return request<WritingStudioChapterListResponse>(
+    `/api/writing-studio/chapters?project_id=${encodeURIComponent(projectId)}`,
   );
+};
+
+export const saveWritingStudioChapter = (
+  chapterId: string,
+  payload: { prose: string; note?: string },
+  projectId?: string | null,
+) => {
+  const resolvedProjectId = requireProjectId(
+    projectId,
+    `/api/writing-studio/chapters/${encodeURIComponent(chapterId)}`,
+    'PATCH',
+  );
+  return request<{ ok: boolean }>(
+    `/api/writing-studio/chapters/${encodeURIComponent(chapterId)}?project_id=${encodeURIComponent(resolvedProjectId)}`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    },
+  );
+};
+
+export const revertWritingStudioChapter = (
+  chapterId: string,
+  payload: { version_id: string; note?: string },
+  projectId?: string | null,
+) => {
+  const resolvedProjectId = requireProjectId(
+    projectId,
+    `/api/writing-studio/chapters/${encodeURIComponent(chapterId)}/revert`,
+    'POST',
+  );
+  return request<{ ok: boolean }>(
+    `/api/writing-studio/chapters/${encodeURIComponent(chapterId)}/revert?project_id=${encodeURIComponent(resolvedProjectId)}`,
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    },
+  );
+};
 
 export interface ChapterDraftImportPreviewResponse {
   ok: boolean;
@@ -576,6 +622,25 @@ export const approveChapterPacket = (
       }),
     },
   );
+
+export const revertChapterPacketDraftVersion = (
+  packetRef: string,
+  payload: { version_id: string; note?: string },
+  projectId?: string | null,
+) => {
+  const resolvedProjectId = requireProjectId(
+    projectId,
+    `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}/revert`,
+    'POST',
+  );
+  return request<ChapterPacketActionResponse>(
+    `/api/workstation/chapter-packets/${encodeURIComponent(packetRef)}/revert?project_id=${encodeURIComponent(resolvedProjectId)}`,
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    },
+  );
+};
 
 export const getPlanningGrid = (params?: { projectId?: string; specId?: string; sortBy?: string; filterStatus?: string }) => {
   const projectId = requireProjectId(params?.projectId, '/api/workstation/planning-grid');

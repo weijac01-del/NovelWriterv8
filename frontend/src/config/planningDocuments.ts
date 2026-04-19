@@ -57,12 +57,13 @@ export type PlanningDocumentItem =
 
 function completionFromSceneCard(row: PlanningRow): PlanningDocumentCompletionState {
   const sceneNotes = richTextToPlainText(row.notes);
+  const notesWordCount = sceneNotes.trim().split(/\s+/).filter(Boolean).length;
   const writableValuesPresent = [
     hasText(row.title),
     hasText(row.pov),
     hasText(row.structure_role),
     hasPositiveNumber(row.target_words),
-    hasMeaningfulText(sceneNotes),
+    hasMeaningfulText(sceneNotes, 20) && notesWordCount <= 350,
   ];
   const presentCount = writableValuesPresent.filter(Boolean).length;
   if (presentCount === 0) return 'not_started';
@@ -75,23 +76,36 @@ function completionFromChapterPacket(
   planningSnapshot: ChapterPacketPlanningSnapshot,
 ): PlanningDocumentCompletionState {
   const planningNotes = richTextToPlainText(planningSnapshot.planning_notes);
+  const summary = richTextToPlainText(planningSnapshot.summary);
+  const continuity = richTextToPlainText(planningSnapshot.continuity_focus);
+  const riskWatch = richTextToPlainText(planningSnapshot.risk_watch);
+  const planningWordCount = planningNotes.trim().split(/\s+/).filter(Boolean).length;
   const hasWritableTitle = hasText(packet.title);
-  const hasWritablePlanningNotes = hasMeaningfulText(planningNotes);
-  if (!hasWritableTitle && !hasWritablePlanningNotes) return 'not_started';
-  if (hasWritableTitle && hasWritablePlanningNotes) return 'complete';
+  const hasWritablePlanningNotes = hasMeaningfulText(planningNotes, 40) && planningWordCount <= 550;
+  const hasOperationalSnapshot = hasMeaningfulText(summary, 20)
+    && hasMeaningfulText(continuity, 8)
+    && hasMeaningfulText(riskWatch, 6);
+  if (!hasWritableTitle && !hasWritablePlanningNotes && !hasOperationalSnapshot) return 'not_started';
+  if (hasWritableTitle && hasWritablePlanningNotes && hasOperationalSnapshot) return 'complete';
   return 'in_progress';
 }
 
 function completionFromSequenceNotes(value: string): PlanningDocumentCompletionState {
   const trimmed = value.trim();
   if (!trimmed) return 'not_started';
-  return hasMeaningfulText(trimmed) ? 'complete' : 'in_progress';
+  const wordCount = trimmed.split(/\s+/).filter(Boolean).length;
+  if (wordCount < 30) return 'in_progress';
+  if (wordCount > 450) return 'in_progress';
+  return 'complete';
 }
 
 function completionFromPlanningNotes(value: string): PlanningDocumentCompletionState {
   const trimmed = value.trim();
   if (!trimmed) return 'not_started';
-  return hasMeaningfulText(trimmed) ? 'complete' : 'in_progress';
+  const wordCount = trimmed.split(/\s+/).filter(Boolean).length;
+  if (wordCount < 20) return 'in_progress';
+  if (wordCount > 300) return 'in_progress';
+  return 'complete';
 }
 
 export function buildPlanningDocumentItems(

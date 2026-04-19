@@ -221,15 +221,15 @@ export function ProgressStep({ runId, runDetail, isLoading, isError, onRetry, on
     <div className="gp-progress">
         <div className="gp-progress-header">
           <h2 className="gp-progress-title">
-            {isCompleted ? '✅ Guided draft ready' : isFailed ? '⚠️ Guided pass needs attention' : '🔄 Building your project…'}
+            {isCompleted ? '✅ Guided progression complete' : isFailed ? '⚠️ Guided progression needs attention' : '🔄 Running guided progression…'}
           </h2>
           <ModeIndicator compact />
           <p className="gp-progress-subtitle">
             {isCompleted
-              ? 'The guided pass finished. Review what was created and continue in the main writing surfaces.'
+              ? 'The guided pass finished. Use this status summary to route into Blueprint, Planning Studio, and Writing Studio.'
               : isFailed
                 ? 'The guided pass stopped early. Review completed work below, then continue in Blueprint, Planning Studio, or Writing Studio.'
-                : 'NovelWriter is moving through the guided steps for this project. This page updates automatically.'}
+                : 'NovelWriter is evaluating guided checkpoints for this project. This page updates automatically.'}
           </p>
           <ModeAwareGuidance />
         </div>

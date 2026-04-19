@@ -33,7 +33,7 @@ export function reentryPathForSurface(surface: PrimarySurface): string {
   switch (surface) {
     case 'writing-studio': return '/workstation';
     case 'planning-studio': return '/planning';
-    case 'workflow': return '/runs';
+    case 'workflow': return '/new-run';
     case 'blueprint': return '/blueprint';
     case 'export': return '/export';
     case 'dashboard':
