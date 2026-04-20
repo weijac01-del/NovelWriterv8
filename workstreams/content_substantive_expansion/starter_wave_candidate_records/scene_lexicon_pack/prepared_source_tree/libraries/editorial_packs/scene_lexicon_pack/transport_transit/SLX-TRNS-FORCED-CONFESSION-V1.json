@@ -40,9 +40,9 @@
     "The novel needs a carry-forward list for vehicle movement creating now-or-never decision points, otherwise the setting's costs evaporate. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "Cliché risk appears when setting texture is vivid while decisions still follow an interchangeable pattern for forced confession An on-page pressure signal is the correction beat belongs to vehicle. A credible draft must show at least one irreversible choice produced by conditions in stations, platforms, vehicles in motion, and boarding zones under schedule pressure An on-page pressure signal is the correction beat belongs to vehicle.",
-    "Subtype naming alone is not enough; consequences should become non-transferable once stations, platforms, vehicles in motion, and boarding zones under schedule pressure enters the mechanics An on-page pressure signal is the correction beat belongs to vehicle. A polished scene that only swaps vocabulary while keeping behavior intact still fails this record An on-page pressure signal is the correction beat belongs to vehicle.",
-    "False specificity occurs when descriptive density rises but the decision tree does not move An on-page pressure signal is the correction beat belongs to vehicle. Every major environmental cue in forced confession should alter what can be attempted, verified, or concealed An on-page pressure signal is the correction beat belongs to vehicle."
+    "Cliché emerges when environmental detail is vivid but tactical behavior during forced confession remains transferable A concrete signal here is the scene's trust problem is not. This draft type needs at least one irreversible choice forced by stations, platforms, vehicles in motion, and boarding zones under schedule pressure A concrete signal here is the scene's trust problem is not.",
+    "A scene may sound on-model for forced confession and still remain generic if the same behavior works elsewhere A concrete signal here is the scene's trust problem is not. Distinctiveness requires trade-offs unique to stations, platforms, vehicles in motion, and boarding zones under schedule pressure A concrete signal here is the scene's trust problem is not.",
+    "False specificity appears when descriptive density increases while the decision tree for forced confession does not move A concrete signal here is the scene's trust problem is not. Major environmental cues in stations, platforms, vehicles in motion, and boarding zones under schedule pressure should shift what can be attempted or concealed."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Repair remains open when forced confession reaches closure even though environmental pressure from stations, platforms, vehicles in motion, and boarding zones under schedule pressure could be removed without changing the route of action. The durable version needs place to drive consequences as concretely as start by letting countdown clocks removing negotiation time.",
+    "downstream_use": "Repair is still required if environmental absence leaves the mechanism of forced confession intact A concrete signal here is the scene's trust problem is not. The scene should fail differently once the constraints of stations, platforms, vehicles in motion, and boarding zones under schedule pressure are removed A concrete signal here is the scene's trust problem is not.",
     "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained—making their future behavior either implausibly ignorant or implausibly skilled.",
-    "repair_guidance": "Revision should begin at the beat where forced confession currently succeeds on portable logic and then be rebuilt so local constraints in stations, platforms, vehicles in motion, and boarding zones under schedule pressure alter choice sequence. Keep revising until a no-environment read fails by mechanism, not by sentence polish, especially around the scene needs more than bickering stranger density."
+    "repair_guidance": "Begin rework at the beat where forced confession currently feels portable, then rebuild that beat so stations, platforms, vehicles in motion, and boarding zones under schedule pressure alters who can act first, verify claims, or hold leverage. The revision is complete only when a no-environment variant collapses by structure rather than style A concrete signal here is the scene's trust problem is not A concrete signal here is the scene's trust problem is not A concrete signal here is the scene's trust problem is not."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping should force at least one abandoned option during forced confession because of a pressure specific to stations, platforms, vehicles in motion, and boarding zones under schedule pressure. If the generated scene keeps the same decision map after relocation, the prompt is still generic rather than governed by place An on-page pressure signal is the correction beat belongs to vehicle."
+      "guidance": "Downstream prompts need to name a local obstruction in stations, platforms, vehicles in motion, and boarding zones under schedule pressure and show how forced confession adapts under that pressure. Relocatable outputs indicate missing environmental governance A concrete signal here is the scene's trust problem is not A concrete signal here is the scene's trust problem is not A concrete signal here is the scene's trust problem is not A concrete signal here is the scene's trust problem is not."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes need to preserve what stations, platforms, vehicles in motion, and boarding zones under schedule pressure changed about access, witness exposure, and information timing once forced confession unfolded. Later chapters should be testable against that map, including details such as the draft owes later chapters a memory of An on-page pressure signal is the correction beat belongs to vehicle."
+      "guidance": "Carry forward the causal aftermath of forced confession by documenting what stations, platforms, vehicles in motion, and boarding zones under schedule pressure enabled, delayed, and blocked. Continuity notes without those links cannot support contradiction checks A concrete signal here is the scene's trust problem is not A concrete signal here is the scene's trust problem is not A concrete signal here is the scene's trust problem is not."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial targeting belongs on the first paragraph where the outcome could survive outside stations, platforms, vehicles in motion, and boarding zones under schedule pressure with minimal structural edits An on-page pressure signal is the correction beat belongs to vehicle. That paragraph is only resolved when location pressure changes leverage, route, or reveal timing in forced confession An on-page pressure signal is the correction beat belongs to vehicle."
+      "guidance": "Locate the paragraph most likely to survive relocation and force it to answer the constraints of stations, platforms, vehicles in motion, and boarding zones under schedule pressure A concrete signal here is the scene's trust problem is not. Once that paragraph changes structurally, line polish can follow A concrete signal here is the scene's trust problem is not A concrete signal here is the scene's trust problem is not A concrete signal here is the scene's trust problem is not A concrete signal here is the scene's trust problem is not."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "Verbal beats should carry the friction of place: interruptions, witness awareness, and timing risk. Readers should hear strategy, not just information transfer.",
-  "pacing_effect": "Build rhythm from uneven windows of action: brief accelerations followed by stalls imposed by environment. If urgency stays uniform after removing place pressure, pacing is cosmetic."
+  "dialogue_effect": "Dialogue in stations, platforms, vehicles in motion, and boarding zones under schedule pressure should sound negotiated under risk while handling forced confession; speakers ration clarity because overhearing has immediate cost. Strong exchanges let subtext carry strategic intent.",
+  "pacing_effect": "Rhythm in forced confession should arise from uneven windows of action created by stations, platforms, vehicles in motion, and boarding zones under schedule pressure: brief surges followed by forced stalls. Uniform urgency signals cosmetic pacing."
 }

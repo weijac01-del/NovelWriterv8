@@ -40,9 +40,9 @@
     "Do not let the chapter close over the evidence trail attached to evidence degrading alongside the building. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "Cliché risk appears when setting texture is vivid while decisions still follow an interchangeable pattern for status negotiation A concrete pressure marker is once the scene is moving have. A credible draft must show at least one irreversible choice produced by conditions in abandoned structures, condemned buildings, and neglect-degraded interiors A concrete pressure marker is once the scene is moving have.",
-    "Subtype naming alone is not enough; consequences should become non-transferable once abandoned structures, condemned buildings, and neglect-degraded interiors enters the mechanics A concrete pressure marker is once the scene is moving have. A polished scene that only swaps vocabulary while keeping behavior intact still fails this record A concrete pressure marker is once the scene is moving have.",
-    "False specificity occurs when descriptive density rises but the decision tree does not move A concrete pressure marker is once the scene is moving have. Every major environmental cue in status negotiation should alter what can be attempted, verified, or concealed A concrete pressure marker is once the scene is moving have."
+    "Cliché emerges when environmental detail is vivid but tactical behavior during status negotiation remains transferable A concrete signal here is write trust as something the environment. This draft type needs at least one irreversible choice forced by abandoned structures, condemned buildings, and neglect-degraded interiors A concrete signal here is write trust as something the environment.",
+    "A scene may sound on-model for status negotiation and still remain generic if the same behavior works elsewhere. Distinctiveness requires trade-offs unique to abandoned structures, condemned buildings, and neglect-degraded interiors.",
+    "A scene can sound textured yet stay mechanical if setting facts never alter strategy during status negotiation. Each key detail from abandoned structures, condemned buildings, and neglect-degraded interiors should trigger a branch change, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Repair remains open when status negotiation reaches closure even though environmental pressure from abandoned structures, condemned buildings, and neglect-degraded interiors could be removed without changing the route of action. The durable version needs place to drive consequences as concretely as treat bargaining for position access or authority through.",
+    "downstream_use": "Repair is still required if environmental absence leaves the mechanism of status negotiation intact A concrete signal here is write trust as something the environment. The scene should fail differently once the constraints of abandoned structures, condemned buildings, and neglect-degraded interiors are removed A concrete signal here is write trust as something the environment.",
     "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained—making their future behavior either implausibly ignorant or implausibly skilled.",
-    "repair_guidance": "Revision should begin at the beat where status negotiation currently succeeds on portable logic and then be rebuilt so local constraints in abandoned structures, condemned buildings, and neglect-degraded interiors alter choice sequence. Keep revising until a no-environment read fails by mechanism, not by sentence polish, especially around when priorities split well the reader can see A concrete pressure marker is once the scene is moving have."
+    "repair_guidance": "Find the paragraph where status negotiation appears inevitable and recut it around hard limits from abandoned structures, condemned buildings, and neglect-degraded interiors. Keep iterating until consequence timing changes in ways consistent with future scenes need to remember the education delivered A concrete signal here is write trust as something the environment."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping should force at least one abandoned option during status negotiation because of a pressure specific to abandoned structures, condemned buildings, and neglect-degraded interiors. If the generated scene keeps the same decision map after relocation, the prompt is still generic rather than governed by place A concrete pressure marker is once the scene is moving have."
+      "guidance": "Prompt instructions should require one explicit concession during status negotiation that exists only because of abandoned structures, condemned buildings, and neglect-degraded interiors. Any generated scene that preserves its decision map after relocation should be rejected A concrete signal here is write trust as something the environment A concrete signal here is write trust as something the environment."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes need to preserve what abandoned structures, condemned buildings, and neglect-degraded interiors changed about access, witness exposure, and information timing once status negotiation unfolded. Later chapters should be testable against that map, including details such as future scenes need to remember the education delivered A concrete pressure marker is once the scene is moving have."
+      "guidance": "Carry forward the causal aftermath of status negotiation by documenting what abandoned structures, condemned buildings, and neglect-degraded interiors enabled, delayed, and blocked. Continuity notes without those links cannot support contradiction checks A concrete signal here is write trust as something the environment."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial targeting belongs on the first paragraph where the outcome could survive outside abandoned structures, condemned buildings, and neglect-degraded interiors with minimal structural edits A concrete pressure marker is once the scene is moving have. That paragraph is only resolved when location pressure changes leverage, route, or reveal timing in status negotiation A concrete pressure marker is once the scene is moving have."
+      "guidance": "Editorial attention should start at the earliest paragraph where status negotiation might still function outside abandoned structures, condemned buildings, and neglect-degraded interiors. Rewrite until the decisive turn depends on local constraints rather than generic momentum A concrete signal here is write trust as something the environment A concrete signal here is write trust as something the environment."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "Conversation in this setting benefits from constrained candor—characters reveal information in increments calibrated to risk. Lines should imply what cannot be safely said in full.",
-  "pacing_effect": "Pacing should alternate between surge and drag as local constraints open and close options. Tempo changes must originate in scene mechanics, not narrator emphasis."
+  "dialogue_effect": "Verbal beats should track shifting leverage created by abandoned structures, condemned buildings, and neglect-degraded interiors in status negotiation. If the same cadence works anywhere, location pressure is underwritten.",
+  "pacing_effect": "Set the clock of status negotiation through logistical and social limits imposed by abandoned structures, condemned buildings, and neglect-degraded interiors. A smooth uninterrupted rush usually means environmental constraints were only described."
 }

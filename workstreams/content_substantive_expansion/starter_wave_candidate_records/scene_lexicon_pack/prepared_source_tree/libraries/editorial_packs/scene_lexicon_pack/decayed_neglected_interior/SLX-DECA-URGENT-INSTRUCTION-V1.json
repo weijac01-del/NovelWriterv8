@@ -40,9 +40,9 @@
     "Write continuity as follow-through on sound carrying unpredictably through damaged walls: what cannot be undone, unseen, unsaid, or unspent now? This is the anti-reset check for the chapter sequence that follows."
   ],
   "cliche_or_taboo_signals": [
-    "Cliché risk appears when setting texture is vivid while decisions still follow an interchangeable pattern for urgent instruction A recurring pressure marker is let sound carrying unpredictably through damaged. A credible draft must show at least one irreversible choice produced by conditions in abandoned structures, condemned buildings, and neglect-degraded interiors A recurring pressure marker is let sound carrying unpredictably through damaged.",
-    "Subtype naming alone is not enough; consequences should become non-transferable once abandoned structures, condemned buildings, and neglect-degraded interiors enters the mechanics A recurring pressure marker is let sound carrying unpredictably through damaged. A polished scene that only swaps vocabulary while keeping behavior intact still fails this record A recurring pressure marker is let sound carrying unpredictably through damaged.",
-    "False specificity occurs when descriptive density rises but the decision tree does not move A recurring pressure marker is let sound carrying unpredictably through damaged. Every major environmental cue in urgent instruction should alter what can be attempted, verified, or concealed A recurring pressure marker is let sound carrying unpredictably through damaged."
+    "Cliché emerges when environmental detail is vivid but tactical behavior during urgent instruction remains transferable A concrete signal here is use evidence degrading alongside the building. This draft type needs at least one irreversible choice forced by abandoned structures, condemned buildings, and neglect-degraded interiors A concrete signal here is use evidence degrading alongside the building.",
+    "Do not accept versions where only diction changes around urgent instruction. Constraint-specific outcomes must arise from abandoned structures, condemned buildings, and neglect-degraded interiors, not from surface vocabulary A concrete signal here is use evidence degrading alongside the building.",
+    "A scene can sound textured yet stay mechanical if setting facts never alter strategy during urgent instruction A concrete signal here is use evidence degrading alongside the building. Each key detail from abandoned structures, condemned buildings, and neglect-degraded interiors should trigger a branch change, delay, or exposure shift A concrete signal here is use evidence degrading alongside the building."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Repair remains open when urgent instruction reaches closure even though environmental pressure from abandoned structures, condemned buildings, and neglect-degraded interiors could be removed without changing the route of action. The durable version needs place to drive consequences as concretely as the useful move is not to overpower occupants.",
+    "downstream_use": "Repair is still required if environmental absence leaves the mechanism of urgent instruction intact A concrete signal here is use evidence degrading alongside the building. The scene should fail differently once the constraints of abandoned structures, condemned buildings, and neglect-degraded interiors are removed A concrete signal here is use evidence degrading alongside the building.",
     "failure_if_ignored": "If ignored, future scenes cannot reliably build on this one because the environmental state was never honestly established—creating gaps that only grow as the manuscript develops.",
-    "repair_guidance": "Revision should begin at the beat where urgent instruction currently succeeds on portable logic and then be rebuilt so local constraints in abandoned structures, condemned buildings, and neglect-degraded interiors alter choice sequence. Keep revising until a no-environment read fails by mechanism, not by sentence polish, especially around give each speaker a defensible reading of safe."
+    "repair_guidance": "Begin rework at the beat where urgent instruction currently feels portable, then rebuild that beat so abandoned structures, condemned buildings, and neglect-degraded interiors alters who can act first, verify claims, or hold leverage. The revision is complete only when a no-environment variant collapses by structure rather than style A concrete signal here is use evidence degrading alongside the building."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping should force at least one abandoned option during urgent instruction because of a pressure specific to abandoned structures, condemned buildings, and neglect-degraded interiors. If the generated scene keeps the same decision map after relocation, the prompt is still generic rather than governed by place A recurring pressure marker is let sound carrying unpredictably through damaged."
+      "guidance": "Downstream prompts need to name a local obstruction in abandoned structures, condemned buildings, and neglect-degraded interiors and show how urgent instruction adapts under that pressure. Relocatable outputs indicate missing environmental governance A concrete signal here is use evidence degrading alongside the building."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes need to preserve what abandoned structures, condemned buildings, and neglect-degraded interiors changed about access, witness exposure, and information timing once urgent instruction unfolded. Later chapters should be testable against that map, including details such as future scenes need to remember the education delivered A recurring pressure marker is let sound carrying unpredictably through damaged."
+      "guidance": "Continuity records should map how abandoned structures, condemned buildings, and neglect-degraded interiors changed access, witness exposure, and information timing during urgent instruction. Later chapters need those mechanics as testable constraints, not as summary prose A concrete signal here is use evidence degrading alongside the building."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial targeting belongs on the first paragraph where the outcome could survive outside abandoned structures, condemned buildings, and neglect-degraded interiors with minimal structural edits A recurring pressure marker is let sound carrying unpredictably through damaged. That paragraph is only resolved when location pressure changes leverage, route, or reveal timing in urgent instruction A recurring pressure marker is let sound carrying unpredictably through damaged."
+      "guidance": "Editorial attention should start at the earliest paragraph where urgent instruction might still function outside abandoned structures, condemned buildings, and neglect-degraded interiors. Rewrite until the decisive turn depends on local constraints rather than generic momentum A concrete signal here is use evidence degrading alongside the building."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "Dialogue should sound negotiated under pressure from abandoned structures, condemned buildings, and neglect-degraded interiors: speakers hedge, withhold, or redirect because being overheard has immediate cost. The strongest exchanges make subtext do real tactical work.",
-  "pacing_effect": "Let the clock of the scene be set by logistical and social limits in the setting. A continuous rush usually means environmental constraints were described but not integrated."
+  "dialogue_effect": "Conversation during urgent instruction benefits from constrained candor inside abandoned structures, condemned buildings, and neglect-degraded interiors. Lines should reveal how characters price disclosure against surveillance and retaliation.",
+  "pacing_effect": "Pacing for urgent instruction should alternate acceleration and drag as constraints from abandoned structures, condemned buildings, and neglect-degraded interiors open and close options. Tempo changes must come from mechanics, not narration volume."
 }

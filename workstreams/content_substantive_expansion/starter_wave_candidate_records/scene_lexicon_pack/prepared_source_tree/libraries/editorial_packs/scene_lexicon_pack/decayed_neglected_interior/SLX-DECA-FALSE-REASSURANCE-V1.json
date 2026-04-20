@@ -40,9 +40,9 @@
     "The scene should leave material residue behind, and evidence degrading alongside the building tells you which residue matters most. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "Cliché risk appears when setting texture is vivid while decisions still follow an interchangeable pattern for false reassurance A narrative pressure marker is a believable draft lets evidence degrading. A credible draft must show at least one irreversible choice produced by conditions in abandoned structures, condemned buildings, and neglect-degraded interiors A narrative pressure marker is a believable draft lets evidence degrading.",
-    "Subtype naming alone is not enough; consequences should become non-transferable once abandoned structures, condemned buildings, and neglect-degraded interiors enters the mechanics A narrative pressure marker is a believable draft lets evidence degrading. A polished scene that only swaps vocabulary while keeping behavior intact still fails this record A narrative pressure marker is a believable draft lets evidence degrading.",
-    "False specificity occurs when descriptive density rises but the decision tree does not move A narrative pressure marker is a believable draft lets evidence degrading. Every major environmental cue in false reassurance should alter what can be attempted, verified, or concealed A narrative pressure marker is a believable draft lets evidence degrading."
+    "Cliché emerges when environmental detail is vivid but tactical behavior during false reassurance remains transferable. This draft type needs at least one irreversible choice forced by abandoned structures, condemned buildings, and neglect-degraded interiors A concrete signal here is make sound carrying unpredictably through damaged.",
+    "Quality here depends on non-portable consequences: false reassurance should create risks that would not exist outside abandoned structures, condemned buildings, and neglect-degraded interiors. Anything less reads like a reused frame A concrete signal here is make sound carrying unpredictably through damaged.",
+    "Sensory precision can imitate depth, but false reassurance requires causal movement tied to abandoned structures, condemned buildings, and neglect-degraded interiors. If outcome logic is unchanged, revision remains open A concrete signal here is make sound carrying unpredictably through damaged."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Repair remains open when false reassurance reaches closure even though environmental pressure from abandoned structures, condemned buildings, and neglect-degraded interiors could be removed without changing the route of action. The durable version needs place to drive consequences as concretely as start by letting safe paths changing without warning.",
+    "downstream_use": "A scene remains repair-bound if false reassurance resolves on momentum that could survive outside abandoned structures, condemned buildings, and neglect-degraded interiors. The governing standard is causal dependency on place, with outcome logic bending the way treat evidence degrading alongside the building as the already implies.",
     "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it—exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
-    "repair_guidance": "Revision should begin at the beat where false reassurance currently succeeds on portable logic and then be rebuilt so local constraints in abandoned structures, condemned buildings, and neglect-degraded interiors alter choice sequence. Keep revising until a no-environment read fails by mechanism, not by sentence polish, especially around build the conflict so occupants defending territory through."
+    "repair_guidance": "Find the paragraph where false reassurance appears inevitable and recut it around hard limits from abandoned structures, condemned buildings, and neglect-degraded interiors. Keep iterating until consequence timing changes in ways consistent with future scenes need to remember the education delivered."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping should force at least one abandoned option during false reassurance because of a pressure specific to abandoned structures, condemned buildings, and neglect-degraded interiors. If the generated scene keeps the same decision map after relocation, the prompt is still generic rather than governed by place A narrative pressure marker is a believable draft lets evidence degrading."
+      "guidance": "Generation guidance for false reassurance should bind outcome logic to setting mechanics in abandoned structures, condemned buildings, and neglect-degraded interiors, not to portable urgency alone. If noun substitution keeps the same structure, the prompt has failed A concrete signal here is make sound carrying unpredictably through damaged."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes need to preserve what abandoned structures, condemned buildings, and neglect-degraded interiors changed about access, witness exposure, and information timing once false reassurance unfolded. Later chapters should be testable against that map, including details such as future scenes need to remember the education delivered A narrative pressure marker is a believable draft lets evidence degrading."
+      "guidance": "Document the mechanical inheritance from false reassurance: who can move, who can know, and who can safely speak after events shaped by abandoned structures, condemned buildings, and neglect-degraded interiors. These notes must remain audit-ready across chapters A concrete signal here is make sound carrying unpredictably through damaged."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial targeting belongs on the first paragraph where the outcome could survive outside abandoned structures, condemned buildings, and neglect-degraded interiors with minimal structural edits A narrative pressure marker is a believable draft lets evidence degrading. That paragraph is only resolved when location pressure changes leverage, route, or reveal timing in false reassurance A narrative pressure marker is a believable draft lets evidence degrading."
+      "guidance": "Target revisions at beats that read transferable across settings despite false reassurance. The fix is complete when removing abandoned structures, condemned buildings, and neglect-degraded interiors breaks outcome logic A concrete signal here is make sound carrying unpredictably through damaged."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "Conversation in this setting benefits from constrained candor—characters reveal information in increments calibrated to risk. Lines should imply what cannot be safely said in full.",
-  "pacing_effect": "Pacing should alternate between surge and drag as local constraints open and close options. Tempo changes must originate in scene mechanics, not narrator emphasis."
+  "dialogue_effect": "Conversation during false reassurance benefits from constrained candor inside abandoned structures, condemned buildings, and neglect-degraded interiors. Lines should reveal how characters price disclosure against surveillance and retaliation.",
+  "pacing_effect": "Set the clock of false reassurance through logistical and social limits imposed by abandoned structures, condemned buildings, and neglect-degraded interiors. A smooth uninterrupted rush usually means environmental constraints were only described."
 }

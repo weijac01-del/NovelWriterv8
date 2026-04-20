@@ -40,9 +40,9 @@
     "Hold onto the broken things, the observers, and the narrowed options that sound carrying unpredictably through damaged walls puts into circulation. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "Cliché risk appears when setting texture is vivid while decisions still follow an interchangeable pattern for previolence hush A concrete pressure marker is the correction beat belongs to sound. A credible draft must show at least one irreversible choice produced by conditions in abandoned structures, condemned buildings, and neglect-degraded interiors A concrete pressure marker is the correction beat belongs to sound.",
-    "Subtype naming alone is not enough; consequences should become non-transferable once abandoned structures, condemned buildings, and neglect-degraded interiors enters the mechanics A concrete pressure marker is the correction beat belongs to sound. A polished scene that only swaps vocabulary while keeping behavior intact still fails this record A concrete pressure marker is the correction beat belongs to sound.",
-    "False specificity occurs when descriptive density rises but the decision tree does not move A concrete pressure marker is the correction beat belongs to sound. Every major environmental cue in previolence hush should alter what can be attempted, verified, or concealed A concrete pressure marker is the correction beat belongs to sound."
+    "Watch for polished description that leaves the same behavioral skeleton intact in previolence hush. If the scene can move away from abandoned structures, condemned buildings, and neglect-degraded interiors unchanged, it has not earned specificity.",
+    "Do not accept versions where only diction changes around previolence hush. Constraint-specific outcomes must arise from abandoned structures, condemned buildings, and neglect-degraded interiors, not from surface vocabulary A concrete signal here is let evidence degrading alongside the building.",
+    "Treat the passage as incomplete when environment references in previolence hush can be deleted without consequence A concrete signal here is let evidence degrading alongside the building. Operational behavior must respond directly to abandoned structures, condemned buildings, and neglect-degraded interiors A concrete signal here is let evidence degrading alongside the building."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Repair remains open when previolence hush reaches closure even though environmental pressure from abandoned structures, condemned buildings, and neglect-degraded interiors could be removed without changing the route of action. The durable version needs place to drive consequences as concretely as give the loaded stillness before physical aggression begins.",
+    "downstream_use": "Repair is still required if environmental absence leaves the mechanism of previolence hush intact. The scene should fail differently once the constraints of abandoned structures, condemned buildings, and neglect-degraded interiors are removed A concrete signal here is let evidence degrading alongside the building.",
     "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility—characters act as though condemned buildings have no physics, no memory, no logic.",
-    "repair_guidance": "Revision should begin at the beat where previolence hush currently succeeds on portable logic and then be rebuilt so local constraints in abandoned structures, condemned buildings, and neglect-degraded interiors alter choice sequence. Keep revising until a no-environment read fails by mechanism, not by sentence polish, especially around competing priorities read best when safe paths changing."
+    "repair_guidance": "Find the paragraph where previolence hush appears inevitable and recut it around hard limits from abandoned structures, condemned buildings, and neglect-degraded interiors. Keep iterating until consequence timing changes in ways consistent with future scenes need to remember the education delivered A concrete signal here is let evidence degrading alongside the building."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping should force at least one abandoned option during previolence hush because of a pressure specific to abandoned structures, condemned buildings, and neglect-degraded interiors. If the generated scene keeps the same decision map after relocation, the prompt is still generic rather than governed by place A concrete pressure marker is the correction beat belongs to sound."
+      "guidance": "Prompt shaping must force the model to abandon at least one attractive option due to abandoned structures, condemned buildings, and neglect-degraded interiors while handling previolence hush. Cross-family portability is a fail condition A concrete signal here is let evidence degrading alongside the building."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes need to preserve what abandoned structures, condemned buildings, and neglect-degraded interiors changed about access, witness exposure, and information timing once previolence hush unfolded. Later chapters should be testable against that map, including details such as future scenes need to remember the education delivered A concrete pressure marker is the correction beat belongs to sound."
+      "guidance": "A usable continuity entry preserves downstream obligations created by abandoned structures, condemned buildings, and neglect-degraded interiors once previolence hush concludes. Emotional residue alone is insufficient for sequence integrity A concrete signal here is let evidence degrading alongside the building."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial targeting belongs on the first paragraph where the outcome could survive outside abandoned structures, condemned buildings, and neglect-degraded interiors with minimal structural edits A concrete pressure marker is the correction beat belongs to sound. That paragraph is only resolved when location pressure changes leverage, route, or reveal timing in previolence hush A concrete pressure marker is the correction beat belongs to sound."
+      "guidance": "The highest-value edit sits where consequence appears before environmental cost is paid in previolence hush. Rebuild that segment until abandoned structures, condemned buildings, and neglect-degraded interiors controls route, leverage, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "Conversation in this setting benefits from constrained candor—characters reveal information in increments calibrated to risk. Lines should imply what cannot be safely said in full.",
-  "pacing_effect": "Pacing should alternate between surge and drag as local constraints open and close options. Tempo changes must originate in scene mechanics, not narrator emphasis."
+  "dialogue_effect": "Speech here should feel tactical rather than neutral: interruptions, witness awareness, and timing risk from abandoned structures, condemned buildings, and neglect-degraded interiors shape how previolence hush is voiced.",
+  "pacing_effect": "Rhythm in previolence hush should arise from uneven windows of action created by abandoned structures, condemned buildings, and neglect-degraded interiors: brief surges followed by forced stalls. Uniform urgency signals cosmetic pacing."
 }

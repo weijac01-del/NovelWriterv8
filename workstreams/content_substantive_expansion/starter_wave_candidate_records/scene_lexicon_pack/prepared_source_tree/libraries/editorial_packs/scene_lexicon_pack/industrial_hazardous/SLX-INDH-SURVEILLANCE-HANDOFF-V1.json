@@ -40,9 +40,9 @@
     "Preserve the concrete leftovers tied to contamination zones creating hard boundaries: witnesses, damage, spent cover, altered access, or changed timing. The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "Cliché risk appears when setting texture is vivid while decisions still follow an interchangeable pattern for surveillance handoff A recurring pressure marker is mid scene adaptation should come from. A credible draft must show at least one irreversible choice produced by conditions in active or decommissioned industrial sites with operational hazards A recurring pressure marker is mid scene adaptation should come from.",
-    "Subtype naming alone is not enough; consequences should become non-transferable once active or decommissioned industrial sites with operational hazards enters the mechanics A recurring pressure marker is mid scene adaptation should come from. A polished scene that only swaps vocabulary while keeping behavior intact still fails this record A recurring pressure marker is mid scene adaptation should come from A recurring pressure marker is mid scene adaptation should come from A recurring pressure marker is mid scene adaptation should come from A recurring pressure marker is mid scene adaptation should come from.",
-    "False specificity occurs when descriptive density rises but the decision tree does not move A recurring pressure marker is mid scene adaptation should come from A recurring pressure marker is mid scene adaptation should come from A recurring pressure marker is mid scene adaptation should come from A recurring pressure marker is mid scene adaptation should come from. Every major environmental cue in surveillance handoff should alter what can be attempted, verified, or concealed A recurring pressure marker is mid scene adaptation should come from."
+    "Watch for polished description that leaves the same behavioral skeleton intact in surveillance handoff. If the scene can move away from active or decommissioned industrial sites with operational hazards unchanged, it has not earned specificity A concrete signal here is a convincing version lets lockout procedures.",
+    "A scene may sound on-model for surveillance handoff and still remain generic if the same behavior works elsewhere A concrete signal here is a convincing version lets lockout procedures. Distinctiveness requires trade-offs unique to active or decommissioned industrial sites with operational hazards A concrete signal here is a convincing version lets lockout procedures.",
+    "False specificity appears when descriptive density increases while the decision tree for surveillance handoff does not move. Major environmental cues in active or decommissioned industrial sites with operational hazards should shift what can be attempted or concealed A concrete signal here is a convincing version lets lockout procedures."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Repair remains open when surveillance handoff reaches closure even though environmental pressure from active or decommissioned industrial sites with operational hazards could be removed without changing the route of action. The durable version needs place to drive consequences as concretely as in industrial sites transferring observation responsibility without alerting.",
+    "downstream_use": "A scene remains repair-bound if surveillance handoff resolves on momentum that could survive outside active or decommissioned industrial sites with operational hazards. The governing standard is causal dependency on place, with outcome logic bending the way let contamination zones creating hard boundaries redraw rank already implies.",
     "failure_if_ignored": "If ignored, the draft conflates emotional conviction with physical possibility—characters achieve transferring observation responsibility without alerting the subject through determination rather than through actually solving the environmental problem.",
-    "repair_guidance": "Revision should begin at the beat where surveillance handoff currently succeeds on portable logic and then be rebuilt so local constraints in active or decommissioned industrial sites with operational hazards alter choice sequence. Keep revising until a no-environment read fails by mechanism, not by sentence polish, especially around use shift logs recording everything that happens on."
+    "repair_guidance": "Take the smoothest beat in surveillance handoff and stress it against environmental subtraction A concrete signal here is a convincing version lets lockout procedures. Accept the rewrite only when scene logic cannot be preserved without active or decommissioned industrial sites with operational hazards A concrete signal here is a convincing version lets lockout procedures."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping should force at least one abandoned option during surveillance handoff because of a pressure specific to active or decommissioned industrial sites with operational hazards. If the generated scene keeps the same decision map after relocation, the prompt is still generic rather than governed by place A recurring pressure marker is mid scene adaptation should come from A recurring pressure marker is mid scene adaptation should come from A recurring pressure marker is mid scene adaptation should come from A recurring pressure marker is mid scene adaptation should come from."
+      "guidance": "Generation guidance for surveillance handoff should bind outcome logic to setting mechanics in active or decommissioned industrial sites with operational hazards, not to portable urgency alone. If noun substitution keeps the same structure, the prompt has failed A concrete signal here is a convincing version lets lockout procedures."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes need to preserve what active or decommissioned industrial sites with operational hazards changed about access, witness exposure, and information timing once surveillance handoff unfolded. Later chapters should be testable against that map, including details such as make later chapters answer a simple question who A recurring pressure marker is mid scene adaptation should come from."
+      "guidance": "Document the mechanical inheritance from surveillance handoff: who can move, who can know, and who can safely speak after events shaped by active or decommissioned industrial sites with operational hazards. These notes must remain audit-ready across chapters A concrete signal here is a convincing version lets lockout procedures."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial targeting belongs on the first paragraph where the outcome could survive outside active or decommissioned industrial sites with operational hazards with minimal structural edits A recurring pressure marker is mid scene adaptation should come from. That paragraph is only resolved when location pressure changes leverage, route, or reveal timing in surveillance handoff A recurring pressure marker is mid scene adaptation should come from."
+      "guidance": "Locate the paragraph most likely to survive relocation and force it to answer the constraints of active or decommissioned industrial sites with operational hazards A concrete signal here is a convincing version lets lockout procedures. Once that paragraph changes structurally, line polish can follow A concrete signal here is a convincing version lets lockout procedures."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "Conversation in this setting benefits from constrained candor—characters reveal information in increments calibrated to risk. Lines should imply what cannot be safely said in full.",
-  "pacing_effect": "Pacing should alternate between surge and drag as local constraints open and close options. Tempo changes must originate in scene mechanics, not narrator emphasis."
+  "dialogue_effect": "Conversation during surveillance handoff benefits from constrained candor inside active or decommissioned industrial sites with operational hazards. Lines should reveal how characters price disclosure against surveillance and retaliation.",
+  "pacing_effect": "Rhythm in surveillance handoff should arise from uneven windows of action created by active or decommissioned industrial sites with operational hazards: brief surges followed by forced stalls. Uniform urgency signals cosmetic pacing."
 }

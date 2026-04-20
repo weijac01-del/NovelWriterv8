@@ -40,9 +40,9 @@
     "Preserve the concrete leftovers tied to terrain dictating pace regardless of urgency: witnesses, damage, spent cover, altered access, or changed timing. Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "Cliché risk appears when setting texture is vivid while decisions still follow an interchangeable pattern for forced confession The practical pressure point is use terrain dictating pace regardless of. A credible draft must show at least one irreversible choice produced by conditions in open terrain, forests, mountains, and locations where weather and distance dominate The practical pressure point is use terrain dictating pace regardless of.",
-    "Subtype naming alone is not enough; consequences should become non-transferable once open terrain, forests, mountains, and locations where weather and distance dominate enters the mechanics The practical pressure point is use terrain dictating pace regardless of. A polished scene that only swaps vocabulary while keeping behavior intact still fails this record The practical pressure point is use terrain dictating pace regardless of.",
-    "False specificity occurs when descriptive density rises but the decision tree does not move The practical pressure point is use terrain dictating pace regardless of. Every major environmental cue in forced confession should alter what can be attempted, verified, or concealed The practical pressure point is use terrain dictating pace regardless of."
+    "Watch for polished description that leaves the same behavioral skeleton intact in forced confession A concrete signal here is a convincing version lets supply limits. If the scene can move away from open terrain, forests, mountains, and locations where weather and distance dominate unchanged, it has not earned specificity A concrete signal here is a convincing version lets supply limits.",
+    "Do not accept versions where only diction changes around forced confession A concrete signal here is a convincing version lets supply limits. Constraint-specific outcomes must arise from open terrain, forests, mountains, and locations where weather and distance dominate, not from surface vocabulary A concrete signal here is a convincing version lets supply limits.",
+    "Treat the passage as incomplete when environment references in forced confession can be deleted without consequence A concrete signal here is a convincing version lets supply limits. Operational behavior must respond directly to open terrain, forests, mountains, and locations where weather and distance dominate."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Repair remains open when forced confession reaches closure even though environmental pressure from open terrain, forests, mountains, and locations where weather and distance dominate could be removed without changing the route of action. The durable version needs place to drive consequences as concretely as make the first attempt at extracting or yielding.",
+    "downstream_use": "Read this as unresolved whenever forced confession can keep its endpoint after stripping out open terrain, forests, mountains, and locations where weather and distance dominate. Successful versions let local conditions redirect tactics instead of merely enriching description A concrete signal here is a convincing version lets supply limits.",
     "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility—readers eventually notice that open terrain never actually constrain anything.",
-    "repair_guidance": "Revision should begin at the beat where forced confession currently succeeds on portable logic and then be rebuilt so local constraints in open terrain, forests, mountains, and locations where weather and distance dominate alter choice sequence. Keep revising until a no-environment read fails by mechanism, not by sentence polish, especially around use weather foreclosure eliminating options mid scene to."
+    "repair_guidance": "Take the smoothest beat in forced confession and stress it against environmental subtraction A concrete signal here is a convincing version lets supply limits. Accept the rewrite only when scene logic cannot be preserved without open terrain, forests, mountains, and locations where weather and distance dominate."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping should force at least one abandoned option during forced confession because of a pressure specific to open terrain, forests, mountains, and locations where weather and distance dominate. If the generated scene keeps the same decision map after relocation, the prompt is still generic rather than governed by place The practical pressure point is use terrain dictating pace regardless of."
+      "guidance": "Downstream prompts need to name a local obstruction in open terrain, forests, mountains, and locations where weather and distance dominate and show how forced confession adapts under that pressure. Relocatable outputs indicate missing environmental governance A concrete signal here is a convincing version lets supply limits."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes need to preserve what open terrain, forests, mountains, and locations where weather and distance dominate changed about access, witness exposure, and information timing once forced confession unfolded. Later chapters should be testable against that map, including details such as continuity breaks the moment a character behaves as The practical pressure point is use terrain dictating pace regardless of."
+      "guidance": "Continuity records should map how open terrain, forests, mountains, and locations where weather and distance dominate changed access, witness exposure, and information timing during forced confession. Later chapters need those mechanics as testable constraints, not as summary prose A concrete signal here is a convincing version lets supply limits."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial targeting belongs on the first paragraph where the outcome could survive outside open terrain, forests, mountains, and locations where weather and distance dominate with minimal structural edits The practical pressure point is use terrain dictating pace regardless of. That paragraph is only resolved when location pressure changes leverage, route, or reveal timing in forced confession The practical pressure point is use terrain dictating pace regardless of."
+      "guidance": "Target revisions at beats that read transferable across settings despite forced confession A concrete signal here is a convincing version lets supply limits. The fix is complete when removing open terrain, forests, mountains, and locations where weather and distance dominate breaks outcome logic."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "Dialogue should sound negotiated under pressure from open terrain, forests, mountains, and locations where weather and distance dominate: speakers hedge, withhold, or redirect because being overheard has immediate cost. The strongest exchanges make subtext do real tactical work.",
-  "pacing_effect": "Build rhythm from uneven windows of action: brief accelerations followed by stalls imposed by environment. If urgency stays uniform after removing place pressure, pacing is cosmetic."
+  "dialogue_effect": "Verbal beats should track shifting leverage created by open terrain, forests, mountains, and locations where weather and distance dominate in forced confession. If the same cadence works anywhere, location pressure is underwritten.",
+  "pacing_effect": "Set the clock of forced confession through logistical and social limits imposed by open terrain, forests, mountains, and locations where weather and distance dominate. A smooth uninterrupted rush usually means environmental constraints were only described."
 }
