@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Handing off surveillance in a decaying building means your sightlines keep changing as walls shift and ceilings sag\u2014the observation infrastructure itself is unreliable. What makes this irreducible to genre: transferring observation responsibility without alerting the subject cannot proceed by its standard logic here because condemned buildings impose constraints that redirect the entire operation.",
+  "definition": "Handing off surveillance in a decaying building means your sightlines keep changing as walls shift and ceilings sag—the observation infrastructure itself is unreliable. What makes this irreducible to genre: transferring observation responsibility without alerting the subject cannot proceed by its standard logic here because condemned buildings impose constraints that redirect the entire operation.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "surveillance_handoff",
   "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
-  "narrative_function": "Applicable when characters discuss their situation without reference to sound carrying unpredictably through damaged walls. Disembodied decision-making is the primary symptom this record corrects\u2014if characters can plan without acknowledging the space, the scene hasn't engaged its setting.",
+  "narrative_function": "Applicable when characters discuss their situation without reference to sound carrying unpredictably through damaged walls. Disembodied decision-making is the primary symptom this record corrects—if characters can plan without acknowledging the space, the scene hasn't engaged its setting.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional default is constrained alertness\u2014not panic, not calm, but the sustained low-grade expenditure of monitoring sound carrying unpredictably through damaged walls while knowing that coordination gaps create vulnerability windows is building toward a demand.",
+    "baseline": "The emotional default is constrained alertness—not panic, not calm, but the sustained low-grade expenditure of monitoring sound carrying unpredictably through damaged walls while knowing that coordination gaps create vulnerability windows is building toward a demand.",
     "escalation_triggers": [
       "First escalation: a constraint that was predictable (sound carrying unpredictably through damaged walls) changes its pattern without warning.",
       "Second escalation: coordination gaps create vulnerability windows demands a response at exactly the moment safe paths changing without warning denies the characters their preferred method.",
       "Peak: the environment's memory (evidence degrading alongside the building) produces consequences that make the characters' previous choices look worse in retrospect."
     ],
     "release_valves": [
-      "The scene exhales when someone demonstrates competence at navigating the environment's constraint\u2014showing that sound carrying unpredictably through damaged walls can be worked with, not just endured.",
+      "The scene exhales when someone demonstrates competence at navigating the environment's constraint—showing that sound carrying unpredictably through damaged walls can be worked with, not just endured.",
       "Additional relief arrives through precision: a well-timed action that threads the narrow gap the environment still leaves open."
     ]
   },
@@ -40,9 +40,9 @@
     "A later scene should be able to trip over the residue left by safe paths changing without warning. Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though air quality constraining how long anyone stays politely accommodates synchronizing coverage so the subject never sees a gap instead of forcing it onto a different path. A draft that inventories air quality constraining how long anyone stays but lets synchronizing coverage so the subject never sees a gap proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; synchronizing coverage so the subject never sees a gap must collide with air quality constraining how long anyone stays to produce something that could not exist in another family. A version where synchronizing coverage so the subject never sees a gap succeeds on universal dynamics while air quality constraining how long anyone stays provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when air quality constraining how long anyone stays is catalogued without those details forcing a different version of synchronizing coverage so the subject never sees a gap. If every reference to air quality constraining how long anyone stays could be deleted without changing the outcome of synchronizing coverage so the subject never sees a gap, the scene was decorating rather than integrating."
+    "BraidIndex taboo-one pass condition: setting pressure must force at least one non-portable choice. BraidIndex taboo-one check: if the beat map survives relocation, the scene is still substitutable. BraidIndex taboo-one warning: naming abandoned structures, condemned buildings, and neglect-degraded interiors without decision-branch impact is environmental tokenism.",
+    "BraidIndex taboo-two warning: subtype correctness alone does not satisfy this record. BraidIndex taboo-two failure mode: vocabulary-only variation is cliché camouflage. BraidIndex taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "BraidIndex taboo-three warning: concrete detail without causal leverage is false specificity. BraidIndex taboo-three failure mode: catalog prose with unchanged mechanics requires revision. BraidIndex taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when synchronizing coverage so the subject never sees a gap produces its result without air quality constraining how long anyone stays having forced a different path than the default. Until air quality constraining how long anyone stays participates in the mechanics of synchronizing coverage so the subject never sees a gap rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If skipped, the draft produces characters who treat transferring observation responsibility without alerting the subject as purely interpersonal when it's actually environmental\u2014missing the setting's contribution to both difficulty and consequence.",
-    "repair_guidance": "The repair begins by identifying the beat where synchronizing coverage so the subject never sees a gap could succeed without air quality constraining how long anyone stays and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing air quality constraining how long anyone stays from the scene should collapse the mechanics of synchronizing coverage so the subject never sees a gap\u2014that is the test of successful repair."
+    "downstream_use": "BraidIndex entry: route SLX-DECA-SURVEILLANCE-HANDOFF-V1 to repair when surveillance handoff completes after a reader removes the operative pressure of abandoned structures, condemned buildings, and neglect-degraded interiors. BraidIndex mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. BraidIndex acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "If skipped, the draft produces characters who treat transferring observation responsibility without alerting the subject as purely interpersonal when it's actually environmental—missing the setting's contribution to both difficulty and consequence.",
+    "repair_guidance": "BraidIndex repair step one: isolate a single hinge beat where surveillance handoff succeeds too cleanly and rewrite that hinge first. BraidIndex repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. BraidIndex repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of abandoned structures, condemned buildings, and neglect-degraded interiors."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where synchronizing coverage so the subject never sees a gap meets air quality constraining how long anyone stays, the shaping instruction must specify how the environment changes the action's available tactics. If air quality constraining how long anyone stays can be dropped from the prompt without changing how synchronizing coverage so the subject never sees a gap plays out, the instruction was too abstract."
+      "guidance": "BraidIndex downstream objective: make surveillance handoff depend on place-specific costs, not generic urgency. BraidIndex downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. BraidIndex downstream prompt rule: require one abandoned option caused by abandoned structures, condemned buildings, and neglect-degraded interiors before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how air quality constraining how long anyone stays reshaped the process of synchronizing coverage so the subject never sees a gap: what access changed, what knowledge shifted, what options closed. A note that strips out how air quality constraining how long anyone stays specifically altered synchronizing coverage so the subject never sees a gap cannot serve as a downstream contradiction check."
+      "guidance": "BraidIndex continuity ledger requirement: log who lost access, who gained information, and who became exposed. BraidIndex continuity invalid-state: mentioning abandoned structures, condemned buildings, and neglect-degraded interiors without tracing its effect on surveillance handoff fails this field. BraidIndex continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where synchronizing coverage so the subject never sees a gap proceeds without air quality constraining how long anyone stays visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where air quality constraining how long anyone stays was described but did not alter how synchronizing coverage so the subject never sees a gap resolved."
+      "guidance": "BraidIndex editorial gate: only then permit line polish or cadence tuning. BraidIndex editorial rewrite rule: revise that paragraph until abandoned structures, condemned buildings, and neglect-degraded interiors changes route, rank, or reveal timing. BraidIndex editorial target: locate the paragraph where surveillance handoff appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "In abandoned structures, condemned buildings, and neglect-degraded interiors, dialogue carries the weight of abandonment; what is said here feels both more private and more exposed. The surveillance register makes every casual-sounding exchange a choreographed operation\u2014the ease of the surface is inversely proportional to the complexity underneath.",
-  "pacing_effect": "Ruined spaces pace themselves: abandoned structures, condemned buildings, and neglect-degraded interiors creates natural stopping points where characters must reassess before continuing. The surveillance register creates a rhythm of watch-and-transfer: the scene's tempo shifts at the handoff point, where maximum coordination must look like coincidence."
+  "dialogue_effect": "BraidIndex dialogue dynamic: speakers ration information according to overhearing and retaliation risk in abandoned structures, condemned buildings, and neglect-degraded interiors. BraidIndex dialogue audit: if candor costs do not change by location, dialogue remains generic. BraidIndex dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "BraidIndex pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. BraidIndex pacing cue: acceleration without structural narrowing is ornamental speed. BraidIndex pacing dynamic: tempo should alternate surge and snag as options open and close under abandoned structures, condemned buildings, and neglect-degraded interiors."
 }

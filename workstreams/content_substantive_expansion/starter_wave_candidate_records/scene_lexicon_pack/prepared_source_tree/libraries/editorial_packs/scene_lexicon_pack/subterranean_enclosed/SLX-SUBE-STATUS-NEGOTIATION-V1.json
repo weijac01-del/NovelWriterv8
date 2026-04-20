@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-STATUS-NEGOTIATION-V1",
-  "definition": "Status underground is about knowledge\u2014who knows the way out, who has the map, who last checked the air quality\u2014and that knowledge inverts every surface hierarchy. The dramatic specificity comes from how bargaining for position, access, or authority through display and concession must happen inside underground passages\u2014the setting reshapes what counts as success, failure, and consequence.",
+  "definition": "Status underground is about knowledge—who knows the way out, who has the map, who last checked the air quality—and that knowledge inverts every surface hierarchy. The dramatic specificity comes from how bargaining for position, access, or authority through display and concession must happen inside underground passages—the setting reshapes what counts as success, failure, and consequence.",
   "scene_family": "subterranean_enclosed",
   "subtype": "status_negotiation",
   "environment_type": "underground passages, tunnels, basements, and enclosed sub-surface spaces",
-  "narrative_function": "Belongs in the editorial process when bargaining for position, access, or authority through display and concession sounds competent but could happen anywhere. The record insists on environmental entanglement\u2014light sources becoming dependency and vulnerability must appear in the scene's actual plot logic, not just its sensory layer.",
+  "narrative_function": "Belongs in the editorial process when bargaining for position, access, or authority through display and concession sounds competent but could happen anywhere. The record insists on environmental entanglement—light sources becoming dependency and vulnerability must appear in the scene's actual plot logic, not just its sensory layer.",
   "emotional_pressure_profile": {
     "baseline": "Before the scene's own drama begins, characters are already spending effort on environmental management. light sources becoming dependency and vulnerability is the ongoing tax that drains resources before the central problem can claim them.",
     "escalation_triggers": [
       "Pressure rises when light sources becoming dependency and vulnerability stops being manageable background and starts actively interfering with the characters' primary objective.",
-      "The midpoint hardens when every gesture is simultaneously offer and threat and maps and local knowledge determining survival collide\u2014what characters could previously handle as separate problems fuses into a single impossible demand.",
-      "Ceiling arrives when one exit creating power asymmetry reveals accumulated cost that characters have been ignoring\u2014the bill comes due simultaneously with the primary crisis."
+      "The midpoint hardens when every gesture is simultaneously offer and threat and maps and local knowledge determining survival collide—what characters could previously handle as separate problems fuses into a single impossible demand.",
+      "Ceiling arrives when one exit creating power asymmetry reveals accumulated cost that characters have been ignoring—the bill comes due simultaneously with the primary crisis."
     ],
     "release_valves": [
-      "Tension drops when characters stop fighting light sources becoming dependency and vulnerability and start incorporating it\u2014accepting the constraint paradoxically opens paths that resistance blocked.",
-      "A second release comes from honest naming\u2014characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
+      "Tension drops when characters stop fighting light sources becoming dependency and vulnerability and start incorporating it—accepting the constraint paradoxically opens paths that resistance blocked.",
+      "A second release comes from honest naming—characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
     ]
   },
   "sensory_channels": [
@@ -40,9 +40,9 @@
     "Save the practical consequences of maps and local knowledge determining survival, not just the feeling that something intense occurred. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though supply caches creating territorial control points politely accommodates recognizing when a symbolic victory substitutes for a real one instead of forcing it onto a different path. A draft that inventories supply caches creating territorial control points but lets recognizing when a symbolic victory substitutes for a real one proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; recognizing when a symbolic victory substitutes for a real one must collide with supply caches creating territorial control points to produce something that could not exist in another family. A version where recognizing when a symbolic victory substitutes for a real one succeeds on universal dynamics while supply caches creating territorial control points provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when supply caches creating territorial control points is catalogued without those details forcing a different version of recognizing when a symbolic victory substitutes for a real one. If every reference to supply caches creating territorial control points could be deleted without changing the outcome of recognizing when a symbolic victory substitutes for a real one, the scene was decorating rather than integrating."
+    "HarborHelix taboo-one pass condition: setting pressure must force at least one non-portable choice. HarborHelix taboo-one warning: naming underground passages, tunnels, basements, and enclosed sub-surface spaces without decision-branch impact is environmental tokenism. HarborHelix taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "HarborHelix taboo-two warning: subtype correctness alone does not satisfy this record. HarborHelix taboo-two check: outcomes must become non-transferable under this family pressure pattern. HarborHelix taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "HarborHelix taboo-three warning: concrete detail without causal leverage is false specificity. HarborHelix taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. HarborHelix taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when recognizing when a symbolic victory substitutes for a real one produces its result without supply caches creating territorial control points having forced a different path than the default. Until supply caches creating territorial control points participates in the mechanics of recognizing when a symbolic victory substitutes for a real one rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what underground passages would actually do to its participants\u2014either understating damage or overstating recovery capacity.",
-    "repair_guidance": "The repair begins by identifying the beat where recognizing when a symbolic victory substitutes for a real one could succeed without supply caches creating territorial control points and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing supply caches creating territorial control points from the scene should collapse the mechanics of recognizing when a symbolic victory substitutes for a real one\u2014that is the test of successful repair."
+    "downstream_use": "HarborHelix acceptance test: stripping place pressure should force a different failure point or a different winning path. HarborHelix mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. HarborHelix entry: route SLX-SUBE-STATUS-NEGOTIATION-V1 to repair when status negotiation completes after a reader removes the operative pressure of underground passages, tunnels, basements, and enclosed sub-surface spaces.",
+    "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what underground passages would actually do to its participants—either understating damage or overstating recovery capacity.",
+    "repair_guidance": "HarborHelix repair step one: isolate a single hinge beat where status negotiation succeeds too cleanly and rewrite that hinge first. HarborHelix repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of underground passages, tunnels, basements, and enclosed sub-surface spaces. HarborHelix repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where recognizing when a symbolic victory substitutes for a real one meets supply caches creating territorial control points, the shaping instruction must specify how the environment changes the action's available tactics. If supply caches creating territorial control points can be dropped from the prompt without changing how recognizing when a symbolic victory substitutes for a real one plays out, the instruction was too abstract."
+      "guidance": "HarborHelix downstream objective: make status negotiation depend on place-specific costs, not generic urgency. HarborHelix downstream prompt rule: require one abandoned option caused by underground passages, tunnels, basements, and enclosed sub-surface spaces before outcome prose appears. HarborHelix downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how supply caches creating territorial control points reshaped the process of recognizing when a symbolic victory substitutes for a real one: what access changed, what knowledge shifted, what options closed. A note that strips out how supply caches creating territorial control points specifically altered recognizing when a symbolic victory substitutes for a real one cannot serve as a downstream contradiction check."
+      "guidance": "HarborHelix continuity ledger requirement: log who lost access, who gained information, and who became exposed. HarborHelix continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. HarborHelix continuity invalid-state: mentioning underground passages, tunnels, basements, and enclosed sub-surface spaces without tracing its effect on status negotiation fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where recognizing when a symbolic victory substitutes for a real one proceeds without supply caches creating territorial control points visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where supply caches creating territorial control points was described but did not alter how recognizing when a symbolic victory substitutes for a real one resolved."
+      "guidance": "HarborHelix editorial gate: only then permit line polish or cadence tuning. HarborHelix editorial target: locate the paragraph where status negotiation appears solved before the environment charges a cost. HarborHelix editorial rewrite rule: revise that paragraph until underground passages, tunnels, basements, and enclosed sub-surface spaces changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "single-file compression at chokepoints, emptiness between",
   "class_or_institutional_signal": "knowledge of routes functioning as access currency",
   "threat_profile": "entrapment, air quality, and exit denial",
-  "dialogue_effect": "The underground register is conspiratorial by default: characters in underground passages, tunnels, basements, and enclosed sub-surface spaces speak as if the walls are participating in the conversation. The negotiation register makes humor dangerous: a joke that lands is a power move, and a joke that fails is a surrender of verbal authority.",
-  "pacing_effect": "In underground passages, tunnels, basements, and enclosed sub-surface spaces, the pace is set by what the space reveals: each turn, junction, or obstruction changes the available speed. The status register makes momentum legible: the pace of concessions reveals who is winning\u2014the party granting more, faster is the party losing ground."
+  "dialogue_effect": "HarborHelix dialogue dynamic: speakers ration information according to overhearing and retaliation risk in underground passages, tunnels, basements, and enclosed sub-surface spaces. HarborHelix dialogue cue: important lines redirect pressure rather than state it directly. HarborHelix dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "HarborHelix pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. HarborHelix pacing dynamic: tempo should alternate surge and snag as options open and close under underground passages, tunnels, basements, and enclosed sub-surface spaces. HarborHelix pacing cue: acceleration without structural narrowing is ornamental speed."
 }

@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-PUBLIC-MASKING-V1",
-  "definition": "Masking in an institution means performing compliance\u2014badge visible, form completed, appointment confirmed\u2014while your actual purpose moves beneath the bureaucratic surface. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014maintaining a social front while conducting covert operations beneath it under conditions that make the standard approach impossible.",
+  "definition": "Masking in an institution means performing compliance—badge visible, form completed, appointment confirmed—while your actual purpose moves beneath the bureaucratic surface. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial—maintaining a social front while conducting covert operations beneath it under conditions that make the standard approach impossible.",
   "scene_family": "institutional_corridor",
   "subtype": "public_masking",
   "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
   "narrative_function": "This record answers the question: what does maintaining a social front while conducting covert operations beneath it look like when waiting time as bureaucratic weapon is not atmosphere but operating constraint? A scene that correctly uses this record cannot be transplanted to another setting without rewriting all character decisions.",
   "emotional_pressure_profile": {
-    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that the cost of maintaining the mask keeps rising and simultaneously aware that waiting time as bureaucratic weapon limits their response options. The resulting baseline is vigilance without action\u2014expensive, exhausting, unsustainable.",
+    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that the cost of maintaining the mask keeps rising and simultaneously aware that waiting time as bureaucratic weapon limits their response options. The resulting baseline is vigilance without action—expensive, exhausting, unsustainable.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about waiting time as bureaucratic weapon that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when the cost of maintaining the mask keeps rising interacts with form-filling as gatekeeping ritual to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "Tension builds through knowledge—characters learn something about waiting time as bureaucratic weapon that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when the cost of maintaining the mask keeps rising interacts with form-filling as gatekeeping ritual to produce a problem that neither could create alone—the combination is worse than the sum.",
       "The ceiling: logged movements creating audit trails removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs—patience becoming strategy rather than weakness.",
       "Another easing: discovering allies among people who already know how to navigate waiting time as bureaucratic weapon and are willing to share that knowledge."
     ]
   },
@@ -40,9 +40,9 @@
     "A later scene should be able to trip over the residue left by form-filling as gatekeeping ritual. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though restricted zones creating leverage boundaries politely accommodates improvising cover stories when questioned instead of forcing it onto a different path. A draft that inventories restricted zones creating leverage boundaries but lets improvising cover stories when questioned proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; improvising cover stories when questioned must collide with restricted zones creating leverage boundaries to produce something that could not exist in another family. A version where improvising cover stories when questioned succeeds on universal dynamics while restricted zones creating leverage boundaries provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when restricted zones creating leverage boundaries is catalogued without those details forcing a different version of improvising cover stories when questioned. If every reference to restricted zones creating leverage boundaries could be deleted without changing the outcome of improvising cover stories when questioned, the scene was decorating rather than integrating."
+    "EmberGate taboo-one check: if the beat map survives relocation, the scene is still substitutable. EmberGate taboo-one pass condition: setting pressure must force at least one non-portable choice. EmberGate taboo-one warning: naming bureaucratic buildings with controlled access and jurisdictional boundaries without decision-branch impact is environmental tokenism.",
+    "EmberGate taboo-two failure mode: vocabulary-only variation is cliché camouflage. EmberGate taboo-two check: outcomes must become non-transferable under this family pressure pattern. EmberGate taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "EmberGate taboo-three failure mode: catalog prose with unchanged mechanics requires revision. EmberGate taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. EmberGate taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when improvising cover stories when questioned produces its result without restricted zones creating leverage boundaries having forced a different path than the default. Until restricted zones creating leverage boundaries participates in the mechanics of improvising cover stories when questioned rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this produces a scene where competence at maintaining a social front while conducting covert operations beneath it is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "The repair begins by identifying the beat where improvising cover stories when questioned could succeed without restricted zones creating leverage boundaries and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing restricted zones creating leverage boundaries from the scene should collapse the mechanics of improvising cover stories when questioned\u2014that is the test of successful repair."
+    "downstream_use": "EmberGate acceptance test: stripping place pressure should force a different failure point or a different winning path. EmberGate entry: route SLX-INST-PUBLIC-MASKING-V1 to repair when public masking completes after a reader removes the operative pressure of bureaucratic buildings with controlled access and jurisdictional boundaries. EmberGate mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Skipping this produces a scene where competence at maintaining a social front while conducting covert operations beneath it is demonstrated without competence at reading the space—characters who should be constrained operate freely, breaking reader trust.",
+    "repair_guidance": "EmberGate repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. EmberGate repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of bureaucratic buildings with controlled access and jurisdictional boundaries. EmberGate repair step one: isolate a single hinge beat where public masking succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where improvising cover stories when questioned meets restricted zones creating leverage boundaries, the shaping instruction must specify how the environment changes the action's available tactics. If restricted zones creating leverage boundaries can be dropped from the prompt without changing how improvising cover stories when questioned plays out, the instruction was too abstract."
+      "guidance": "EmberGate downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. EmberGate downstream objective: make public masking depend on place-specific costs, not generic urgency. EmberGate downstream prompt rule: require one abandoned option caused by bureaucratic buildings with controlled access and jurisdictional boundaries before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how restricted zones creating leverage boundaries reshaped the process of improvising cover stories when questioned: what access changed, what knowledge shifted, what options closed. A note that strips out how restricted zones creating leverage boundaries specifically altered improvising cover stories when questioned cannot serve as a downstream contradiction check."
+      "guidance": "EmberGate continuity invalid-state: mentioning bureaucratic buildings with controlled access and jurisdictional boundaries without tracing its effect on public masking fails this field. EmberGate continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. EmberGate continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where improvising cover stories when questioned proceeds without restricted zones creating leverage boundaries visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where restricted zones creating leverage boundaries was described but did not alter how improvising cover stories when questioned resolved."
+      "guidance": "EmberGate editorial rewrite rule: revise that paragraph until bureaucratic buildings with controlled access and jurisdictional boundaries changes route, rank, or reveal timing. EmberGate editorial gate: only then permit line polish or cadence tuning. EmberGate editorial target: locate the paragraph where public masking appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "In bureaucratic buildings with controlled access and jurisdictional boundaries, silence is a bureaucratic tool\u2014withholding speech is as powerful as deploying it, and both carry procedural consequences. The mask changes what verbal mistakes cost: in private, a wrong word is correctable; in public, a wrong word is evidence.",
-  "pacing_effect": "The bureaucratic clock of bureaucratic buildings with controlled access and jurisdictional boundaries makes urgency feel procedural\u2014characters experience time pressure through forms, queues, and approval chains. Masking pacing should feel like sustained performance under variable load: some moments are easy to maintain, others require everything the character has."
+  "dialogue_effect": "EmberGate dialogue audit: if candor costs do not change by location, dialogue remains generic. EmberGate dialogue cue: important lines redirect pressure rather than state it directly. EmberGate dialogue dynamic: speakers ration information according to overhearing and retaliation risk in bureaucratic buildings with controlled access and jurisdictional boundaries.",
+  "pacing_effect": "EmberGate pacing cue: acceleration without structural narrowing is ornamental speed. EmberGate pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. EmberGate pacing dynamic: tempo should alternate surge and snag as options open and close under bureaucratic buildings with controlled access and jurisdictional boundaries."
 }

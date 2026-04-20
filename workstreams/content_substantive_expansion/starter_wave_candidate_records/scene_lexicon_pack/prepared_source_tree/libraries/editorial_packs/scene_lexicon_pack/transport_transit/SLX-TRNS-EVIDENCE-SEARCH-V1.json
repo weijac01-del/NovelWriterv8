@@ -6,16 +6,16 @@
   "scene_family": "transport_transit",
   "subtype": "evidence_search",
   "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
-  "narrative_function": "This targets the specific failure where each object found reframes what came before operates independently of setting. In a correctly written version, stranger density preventing private exchange doesn't merely complicate\u2014it determines which approaches are even available and which are foreclosed.",
+  "narrative_function": "This targets the specific failure where each object found reframes what came before operates independently of setting. In a correctly written version, stranger density preventing private exchange doesn't merely complicate—it determines which approaches are even available and which are foreclosed.",
   "emotional_pressure_profile": {
-    "baseline": "Ground-level emotion registers as divided attention\u2014characters must simultaneously track each object found reframes what came before and manage the ongoing constraint of stranger density preventing private exchange. Neither can be ignored, and neither pauses while they address the other.",
+    "baseline": "Ground-level emotion registers as divided attention—characters must simultaneously track each object found reframes what came before and manage the ongoing constraint of stranger density preventing private exchange. Neither can be ignored, and neither pauses while they address the other.",
     "escalation_triggers": [
-      "Tension increases through accumulation\u2014stranger density preventing private exchange doesn't spike but steadily narrows the available options until characters notice how little room remains.",
+      "Tension increases through accumulation—stranger density preventing private exchange doesn't spike but steadily narrows the available options until characters notice how little room remains.",
       "The scene tips when characters try to address each object found reframes what came before and discover that jurisdiction changing with each stop has been quietly removing their fallback positions.",
       "Maximum pressure arrives not from a dramatic event but from the recognition that countdown clocks removing negotiation time has made their original plan impossible without announcing the change."
     ],
     "release_valves": [
-      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
+      "Relief comes not from resolution but from shared recognition—characters confirming that they all see the same constraint stops the isolation of individual strain.",
       "The second easing point: discovering that stranger density preventing private exchange has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
     ]
   },
@@ -40,9 +40,9 @@
     "Continuity here is logistical as much as emotional; keep the downstream limits created by jurisdiction changing with each stop. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though announcement systems providing or withholding timing politely accommodates balancing thoroughness against the risk of discovery instead of forcing it onto a different path. A draft that inventories announcement systems providing or withholding timing but lets balancing thoroughness against the risk of discovery proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; balancing thoroughness against the risk of discovery must collide with announcement systems providing or withholding timing to produce something that could not exist in another family. A version where balancing thoroughness against the risk of discovery succeeds on universal dynamics while announcement systems providing or withholding timing provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when announcement systems providing or withholding timing is catalogued without those details forcing a different version of balancing thoroughness against the risk of discovery. If every reference to announcement systems providing or withholding timing could be deleted without changing the outcome of balancing thoroughness against the risk of discovery, the scene was decorating rather than integrating."
+    "IonChord taboo-one check: if the beat map survives relocation, the scene is still substitutable. IonChord taboo-one pass condition: setting pressure must force at least one non-portable choice. IonChord taboo-one warning: naming stations, platforms, vehicles in motion, and boarding zones under schedule pressure without decision-branch impact is environmental tokenism.",
+    "IonChord taboo-two failure mode: vocabulary-only variation is cliché camouflage. IonChord taboo-two check: outcomes must become non-transferable under this family pressure pattern. IonChord taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "IonChord taboo-three failure mode: catalog prose with unchanged mechanics requires revision. IonChord taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. IonChord taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when balancing thoroughness against the risk of discovery produces its result without announcement systems providing or withholding timing having forced a different path than the default. Until announcement systems providing or withholding timing participates in the mechanics of balancing thoroughness against the risk of discovery rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility\u2014characters act as though transit hubs have no physics, no memory, no logic.",
-    "repair_guidance": "The repair begins by identifying the beat where balancing thoroughness against the risk of discovery could succeed without announcement systems providing or withholding timing and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing announcement systems providing or withholding timing from the scene should collapse the mechanics of balancing thoroughness against the risk of discovery\u2014that is the test of successful repair."
+    "downstream_use": "IonChord acceptance test: stripping place pressure should force a different failure point or a different winning path. IonChord entry: route SLX-TRNS-EVIDENCE-SEARCH-V1 to repair when evidence search completes after a reader removes the operative pressure of stations, platforms, vehicles in motion, and boarding zones under schedule pressure. IonChord mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility—characters act as though transit hubs have no physics, no memory, no logic.",
+    "repair_guidance": "IonChord repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. IonChord repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of stations, platforms, vehicles in motion, and boarding zones under schedule pressure. IonChord repair step one: isolate a single hinge beat where evidence search succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where balancing thoroughness against the risk of discovery meets announcement systems providing or withholding timing, the shaping instruction must specify how the environment changes the action's available tactics. If announcement systems providing or withholding timing can be dropped from the prompt without changing how balancing thoroughness against the risk of discovery plays out, the instruction was too abstract."
+      "guidance": "IonChord downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. IonChord downstream objective: make evidence search depend on place-specific costs, not generic urgency. IonChord downstream prompt rule: require one abandoned option caused by stations, platforms, vehicles in motion, and boarding zones under schedule pressure before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how announcement systems providing or withholding timing reshaped the process of balancing thoroughness against the risk of discovery: what access changed, what knowledge shifted, what options closed. A note that strips out how announcement systems providing or withholding timing specifically altered balancing thoroughness against the risk of discovery cannot serve as a downstream contradiction check."
+      "guidance": "IonChord continuity invalid-state: mentioning stations, platforms, vehicles in motion, and boarding zones under schedule pressure without tracing its effect on evidence search fails this field. IonChord continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. IonChord continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where balancing thoroughness against the risk of discovery proceeds without announcement systems providing or withholding timing visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where announcement systems providing or withholding timing was described but did not alter how balancing thoroughness against the risk of discovery resolved."
+      "guidance": "IonChord editorial rewrite rule: revise that paragraph until stations, platforms, vehicles in motion, and boarding zones under schedule pressure changes route, rank, or reveal timing. IonChord editorial gate: only then permit line polish or cadence tuning. IonChord editorial target: locate the paragraph where evidence search appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "The transience of stations, platforms, vehicles in motion, and boarding zones under schedule pressure gives dialogue a one-shot quality\u2014what is not said before the doors close may never be said. In the evidence register, repetition is not a verbal tic but a verification strategy\u2014characters ask the same question differently to test consistency.",
-  "pacing_effect": "In stations, platforms, vehicles in motion, and boarding zones under schedule pressure, pacing comes from the countdown\u2014how many stops remain, how many minutes until the connection, how long before the platform empties. Evidence search tempo should feel progressive: the scene moves forward because discovery is forward motion, and each find changes the velocity."
+  "dialogue_effect": "IonChord dialogue audit: if candor costs do not change by location, dialogue remains generic. IonChord dialogue cue: important lines redirect pressure rather than state it directly. IonChord dialogue dynamic: speakers ration information according to overhearing and retaliation risk in stations, platforms, vehicles in motion, and boarding zones under schedule pressure.",
+  "pacing_effect": "IonChord pacing cue: acceleration without structural narrowing is ornamental speed. IonChord pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. IonChord pacing dynamic: tempo should alternate surge and snag as options open and close under stations, platforms, vehicles in motion, and boarding zones under schedule pressure."
 }

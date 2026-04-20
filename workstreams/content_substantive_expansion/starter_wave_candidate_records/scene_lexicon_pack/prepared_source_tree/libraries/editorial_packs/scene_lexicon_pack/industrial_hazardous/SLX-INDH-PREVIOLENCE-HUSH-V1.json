@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-PREVIOLENCE-HUSH-V1",
-  "definition": "Pre-violence stillness on a factory floor is masked by ambient machine noise\u2014the quiet is relative, internal, a decision being made under the cover of industrial racket. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014the loaded stillness before physical aggression begins under conditions that make the standard approach impossible.",
+  "definition": "Pre-violence stillness on a factory floor is masked by ambient machine noise—the quiet is relative, internal, a decision being made under the cover of industrial racket. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial—the loaded stillness before physical aggression begins under conditions that make the standard approach impossible.",
   "scene_family": "industrial_hazardous",
   "subtype": "previolence_hush",
   "environment_type": "active or decommissioned industrial sites with operational hazards",
@@ -10,12 +10,12 @@
   "emotional_pressure_profile": {
     "baseline": "The starting state is contained impatience. Characters want tension builds in what is not said or moved resolved, but lockout procedures constraining movement dictates a pace that ignores their preferences. The resulting baseline is the friction of wanting to move faster than the environment allows.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about lockout procedures constraining movement that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when tension builds in what is not said or moved interacts with noise levels forcing physical proximity for communication to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "Tension builds through knowledge—characters learn something about lockout procedures constraining movement that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when tension builds in what is not said or moved interacts with noise levels forcing physical proximity for communication to produce a problem that neither could create alone—the combination is worse than the sum.",
       "The ceiling: contamination zones creating hard boundaries removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs—patience becoming strategy rather than weakness.",
       "Another easing: discovering allies among people who already know how to navigate lockout procedures constraining movement and are willing to share that knowledge."
     ]
   },
@@ -40,9 +40,9 @@
     "The scene should leave material residue behind, and noise levels forcing physical proximity for communication tells you which residue matters most. Readers do not need a spreadsheet, but they do need evidence that the world kept score."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though protective gear limiting peripheral vision politely accommodates calibrating whether intervention prevents or triggers violence instead of forcing it onto a different path. A draft that inventories protective gear limiting peripheral vision but lets calibrating whether intervention prevents or triggers violence proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; calibrating whether intervention prevents or triggers violence must collide with protective gear limiting peripheral vision to produce something that could not exist in another family. A version where calibrating whether intervention prevents or triggers violence succeeds on universal dynamics while protective gear limiting peripheral vision provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when protective gear limiting peripheral vision is catalogued without those details forcing a different version of calibrating whether intervention prevents or triggers violence. If every reference to protective gear limiting peripheral vision could be deleted without changing the outcome of calibrating whether intervention prevents or triggers violence, the scene was decorating rather than integrating."
+    "DriftFrame taboo-one pass condition: setting pressure must force at least one non-portable choice. DriftFrame taboo-one warning: naming active or decommissioned industrial sites with operational hazards without decision-branch impact is environmental tokenism. DriftFrame taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "DriftFrame taboo-two warning: subtype correctness alone does not satisfy this record. DriftFrame taboo-two check: outcomes must become non-transferable under this family pressure pattern. DriftFrame taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "DriftFrame taboo-three warning: concrete detail without causal leverage is false specificity. DriftFrame taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. DriftFrame taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when calibrating whether intervention prevents or triggers violence produces its result without protective gear limiting peripheral vision having forced a different path than the default. Until protective gear limiting peripheral vision participates in the mechanics of calibrating whether intervention prevents or triggers violence rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
-    "repair_guidance": "The repair begins by identifying the beat where calibrating whether intervention prevents or triggers violence could succeed without protective gear limiting peripheral vision and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing protective gear limiting peripheral vision from the scene should collapse the mechanics of calibrating whether intervention prevents or triggers violence\u2014that is the test of successful repair."
+    "downstream_use": "DriftFrame acceptance test: stripping place pressure should force a different failure point or a different winning path. DriftFrame mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. DriftFrame entry: route SLX-INDH-PREVIOLENCE-HUSH-V1 to repair when previolence hush completes after a reader removes the operative pressure of active or decommissioned industrial sites with operational hazards.",
+    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it—exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
+    "repair_guidance": "DriftFrame repair step one: isolate a single hinge beat where previolence hush succeeds too cleanly and rewrite that hinge first. DriftFrame repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of active or decommissioned industrial sites with operational hazards. DriftFrame repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where calibrating whether intervention prevents or triggers violence meets protective gear limiting peripheral vision, the shaping instruction must specify how the environment changes the action's available tactics. If protective gear limiting peripheral vision can be dropped from the prompt without changing how calibrating whether intervention prevents or triggers violence plays out, the instruction was too abstract."
+      "guidance": "DriftFrame downstream objective: make previolence hush depend on place-specific costs, not generic urgency. DriftFrame downstream prompt rule: require one abandoned option caused by active or decommissioned industrial sites with operational hazards before outcome prose appears. DriftFrame downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how protective gear limiting peripheral vision reshaped the process of calibrating whether intervention prevents or triggers violence: what access changed, what knowledge shifted, what options closed. A note that strips out how protective gear limiting peripheral vision specifically altered calibrating whether intervention prevents or triggers violence cannot serve as a downstream contradiction check."
+      "guidance": "DriftFrame continuity ledger requirement: log who lost access, who gained information, and who became exposed. DriftFrame continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. DriftFrame continuity invalid-state: mentioning active or decommissioned industrial sites with operational hazards without tracing its effect on previolence hush fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where calibrating whether intervention prevents or triggers violence proceeds without protective gear limiting peripheral vision visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where protective gear limiting peripheral vision was described but did not alter how calibrating whether intervention prevents or triggers violence resolved."
+      "guidance": "DriftFrame editorial gate: only then permit line polish or cadence tuning. DriftFrame editorial target: locate the paragraph where previolence hush appears solved before the environment charges a cost. DriftFrame editorial rewrite rule: revise that paragraph until active or decommissioned industrial sites with operational hazards changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "What active or decommissioned industrial sites with operational hazards does to dialogue is strip it to its operational skeleton; no one decorates their speech when the floor might give way. The pre-violence register separates characters who are trying to prevent what is coming from those who are preparing for it\u2014and the dialogue should make that distinction audible.",
-  "pacing_effect": "Pacing in active or decommissioned industrial sites with operational hazards is shaped by the equipment: machine rhythms, ventilation cycles, and warning intervals create the beat structure of the scene. The hush register creates a tempo of escalating stillness: the less movement there is, the more charged each movement becomes."
+  "dialogue_effect": "DriftFrame dialogue dynamic: speakers ration information according to overhearing and retaliation risk in active or decommissioned industrial sites with operational hazards. DriftFrame dialogue cue: important lines redirect pressure rather than state it directly. DriftFrame dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "DriftFrame pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. DriftFrame pacing dynamic: tempo should alternate surge and snag as options open and close under active or decommissioned industrial sites with operational hazards. DriftFrame pacing cue: acceleration without structural narrowing is ornamental speed."
 }

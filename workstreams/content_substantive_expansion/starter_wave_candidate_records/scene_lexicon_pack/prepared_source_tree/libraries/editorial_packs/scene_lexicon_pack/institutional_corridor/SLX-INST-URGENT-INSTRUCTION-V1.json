@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
-  "definition": "Issuing urgent commands in a corridor means fighting the institution's own tempo\u2014everything here is designed for measured process, and urgency reads as impropriety. Consequence here is environmental, not merely interpersonal\u2014what breaks, what's witnessed, and what the space remembers all outlast the characters' intentions.",
+  "definition": "Issuing urgent commands in a corridor means fighting the institution's own tempo—everything here is designed for measured process, and urgency reads as impropriety. Consequence here is environmental, not merely interpersonal—what breaks, what's witnessed, and what the space remembers all outlast the characters' intentions.",
   "scene_family": "institutional_corridor",
   "subtype": "urgent_instruction",
   "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
   "narrative_function": "The editorial test this record enables: can the scene's key decision be explained without reference to form-filling as gatekeeping ritual? If yes, the scene is underwritten. The record provides the correction vector toward environmental integration.",
   "emotional_pressure_profile": {
-    "baseline": "Emotional baseline registers as over-awareness of surroundings. Characters in institutional buildings facing clarity degrades as urgency increases cannot afford to forget that form-filling as gatekeeping ritual is active\u2014that forgetting would create the exact vulnerability the scene is built to explore.",
+    "baseline": "Emotional baseline registers as over-awareness of surroundings. Characters in institutional buildings facing clarity degrades as urgency increases cannot afford to forget that form-filling as gatekeeping ritual is active—that forgetting would create the exact vulnerability the scene is built to explore.",
     "escalation_triggers": [
-      "The first ratchet tightens when form-filling as gatekeeping ritual produces an outcome nobody anticipated\u2014the environment surprises the characters with its own logic.",
-      "Mid-scene pressure comes from other people's responses to logged movements creating audit trails\u2014the characters aren't the only ones adapting, and competing adaptations create new friction.",
+      "The first ratchet tightens when form-filling as gatekeeping ritual produces an outcome nobody anticipated—the environment surprises the characters with its own logic.",
+      "Mid-scene pressure comes from other people's responses to logged movements creating audit trails—the characters aren't the only ones adapting, and competing adaptations create new friction.",
       "Maximum tension: the convergence of clarity degrades as urgency increases and jurisdictional boundaries splitting authority mid-conversation creates a moment where inaction and action both carry permanent consequences."
     ],
     "release_valves": [
-      "Tension eases through information\u2014learning something specific about form-filling as gatekeeping ritual that transforms it from unpredictable threat to manageable constraint.",
+      "Tension eases through information—learning something specific about form-filling as gatekeeping ritual that transforms it from unpredictable threat to manageable constraint.",
       "The second release point: a moment of unexpected cooperation from the environment, however brief, that proves the situation isn't purely adversarial."
     ]
   },
@@ -40,9 +40,9 @@
     "Save the practical consequences of logged movements creating audit trails, not just the feeling that something intense occurred. Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though reception desks functioning as confession booths politely accommodates managing the noise floor that threatens to swallow the message instead of forcing it onto a different path. A draft that inventories reception desks functioning as confession booths but lets managing the noise floor that threatens to swallow the message proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; managing the noise floor that threatens to swallow the message must collide with reception desks functioning as confession booths to produce something that could not exist in another family. A version where managing the noise floor that threatens to swallow the message succeeds on universal dynamics while reception desks functioning as confession booths provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when reception desks functioning as confession booths is catalogued without those details forcing a different version of managing the noise floor that threatens to swallow the message. If every reference to reception desks functioning as confession booths could be deleted without changing the outcome of managing the noise floor that threatens to swallow the message, the scene was decorating rather than integrating."
+    "EmberKnot taboo-one warning: naming bureaucratic buildings with controlled access and jurisdictional boundaries without decision-branch impact is environmental tokenism. EmberKnot taboo-one check: if the beat map survives relocation, the scene is still substitutable. EmberKnot taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "EmberKnot taboo-two check: outcomes must become non-transferable under this family pressure pattern. EmberKnot taboo-two warning: subtype correctness alone does not satisfy this record. EmberKnot taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "EmberKnot taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. EmberKnot taboo-three warning: concrete detail without causal leverage is false specificity. EmberKnot taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when managing the noise floor that threatens to swallow the message produces its result without reception desks functioning as confession booths having forced a different path than the default. Until reception desks functioning as confession booths participates in the mechanics of managing the noise floor that threatens to swallow the message rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that institutional buildings never actually constrain anything.",
-    "repair_guidance": "The repair begins by identifying the beat where managing the noise floor that threatens to swallow the message could succeed without reception desks functioning as confession booths and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing reception desks functioning as confession booths from the scene should collapse the mechanics of managing the noise floor that threatens to swallow the message\u2014that is the test of successful repair."
+    "downstream_use": "EmberKnot entry: route SLX-INST-URGENT-INSTRUCTION-V1 to repair when urgent instruction completes after a reader removes the operative pressure of bureaucratic buildings with controlled access and jurisdictional boundaries. EmberKnot acceptance test: stripping place pressure should force a different failure point or a different winning path. EmberKnot mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility—readers eventually notice that institutional buildings never actually constrain anything.",
+    "repair_guidance": "EmberKnot repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of bureaucratic buildings with controlled access and jurisdictional boundaries. EmberKnot repair step one: isolate a single hinge beat where urgent instruction succeeds too cleanly and rewrite that hinge first. EmberKnot repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where managing the noise floor that threatens to swallow the message meets reception desks functioning as confession booths, the shaping instruction must specify how the environment changes the action's available tactics. If reception desks functioning as confession booths can be dropped from the prompt without changing how managing the noise floor that threatens to swallow the message plays out, the instruction was too abstract."
+      "guidance": "EmberKnot downstream prompt rule: require one abandoned option caused by bureaucratic buildings with controlled access and jurisdictional boundaries before outcome prose appears. EmberKnot downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. EmberKnot downstream objective: make urgent instruction depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how reception desks functioning as confession booths reshaped the process of managing the noise floor that threatens to swallow the message: what access changed, what knowledge shifted, what options closed. A note that strips out how reception desks functioning as confession booths specifically altered managing the noise floor that threatens to swallow the message cannot serve as a downstream contradiction check."
+      "guidance": "EmberKnot continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. EmberKnot continuity ledger requirement: log who lost access, who gained information, and who became exposed. EmberKnot continuity invalid-state: mentioning bureaucratic buildings with controlled access and jurisdictional boundaries without tracing its effect on urgent instruction fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where managing the noise floor that threatens to swallow the message proceeds without reception desks functioning as confession booths visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where reception desks functioning as confession booths was described but did not alter how managing the noise floor that threatens to swallow the message resolved."
+      "guidance": "EmberKnot editorial target: locate the paragraph where urgent instruction appears solved before the environment charges a cost. EmberKnot editorial rewrite rule: revise that paragraph until bureaucratic buildings with controlled access and jurisdictional boundaries changes route, rank, or reveal timing. EmberKnot editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "The verbal economy of bureaucratic buildings with controlled access and jurisdictional boundaries is defensive: characters speak to protect position, limit liability, and control what enters the record. The instruction register makes repetition functional rather than rhetorical: characters repeat because being misheard has immediate physical consequences.",
-  "pacing_effect": "The rhythm of bureaucratic buildings with controlled access and jurisdictional boundaries should feel administered\u2014characters operate inside a timing structure that was designed for control, not for their convenience. Urgent-instruction pacing should feel like a sequence of committed actions: once started, each step must be completed before the next can begin."
+  "dialogue_effect": "EmberKnot dialogue cue: important lines redirect pressure rather than state it directly. EmberKnot dialogue dynamic: speakers ration information according to overhearing and retaliation risk in bureaucratic buildings with controlled access and jurisdictional boundaries. EmberKnot dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "EmberKnot pacing dynamic: tempo should alternate surge and snag as options open and close under bureaucratic buildings with controlled access and jurisdictional boundaries. EmberKnot pacing cue: acceleration without structural narrowing is ornamental speed. EmberKnot pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
-  "definition": "Triage in a decaying building means the structure itself is a casualty\u2014every rescue attempt risks creating new collapses. Without this specific environmental pressure, sorting what can still be saved after the worst has already happened would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
+  "definition": "Triage in a decaying building means the structure itself is a casualty—every rescue attempt risks creating new collapses. Without this specific environmental pressure, sorting what can still be saved after the worst has already happened would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "aftershock_triage",
   "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
   "narrative_function": "Identifies drafts where triage forces visible ranking of losses proceeds according to its generic logic regardless of location. The fix requires showing how sound carrying unpredictably through damaged walls interrupts, redirects, or transforms that logic into something setting-specific.",
   "emotional_pressure_profile": {
-    "baseline": "Emotional ground zero is strategic patience\u2014characters waiting for the right moment while sound carrying unpredictably through damaged walls keeps rearranging what 'the right moment' means. The environment doesn't cooperate with their timing.",
+    "baseline": "Emotional ground zero is strategic patience—characters waiting for the right moment while sound carrying unpredictably through damaged walls keeps rearranging what 'the right moment' means. The environment doesn't cooperate with their timing.",
     "escalation_triggers": [
-      "Pressure starts interpersonally\u2014disagreement about how to navigate sound carrying unpredictably through damaged walls reveals deeper conflicts about priority and method.",
+      "Pressure starts interpersonally—disagreement about how to navigate sound carrying unpredictably through damaged walls reveals deeper conflicts about priority and method.",
       "The scene's midpoint arrives when safe paths changing without warning vindicates one character's assessment and punishes another's, creating operational hierarchy from proven competence.",
       "Peak escalation: triage forces visible ranking of losses forces a decision that evidence degrading alongside the building ensures will be remembered and judged, making the stakes simultaneously immediate and permanent."
     ],
     "release_valves": [
       "The scene breathes when characters acknowledge what they cannot control about sound carrying unpredictably through damaged walls and redirect all remaining energy toward what they can. Acceptance is the release.",
-      "Secondary relief: a physical shift\u2014moving to a different position relative to the constraint\u2014that reveals options invisible from the previous vantage."
+      "Secondary relief: a physical shift—moving to a different position relative to the constraint—that reveals options invisible from the previous vantage."
     ]
   },
   "sensory_channels": [
@@ -40,9 +40,9 @@
     "Continuity here is logistical as much as emotional; keep the downstream limits created by safe paths changing without warning. If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though floor integrity limiting movement paths politely accommodates dividing finite resources among competing casualties instead of forcing it onto a different path. A draft that inventories floor integrity limiting movement paths but lets dividing finite resources among competing casualties proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; dividing finite resources among competing casualties must collide with floor integrity limiting movement paths to produce something that could not exist in another family. A version where dividing finite resources among competing casualties succeeds on universal dynamics while floor integrity limiting movement paths provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when floor integrity limiting movement paths is catalogued without those details forcing a different version of dividing finite resources among competing casualties. If every reference to floor integrity limiting movement paths could be deleted without changing the outcome of dividing finite resources among competing casualties, the scene was decorating rather than integrating."
+    "BraidArc taboo-one check: if the beat map survives relocation, the scene is still substitutable. BraidArc taboo-one pass condition: setting pressure must force at least one non-portable choice. BraidArc taboo-one warning: naming abandoned structures, condemned buildings, and neglect-degraded interiors without decision-branch impact is environmental tokenism.",
+    "BraidArc taboo-two failure mode: vocabulary-only variation is cliché camouflage. BraidArc taboo-two check: outcomes must become non-transferable under this family pressure pattern. BraidArc taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "BraidArc taboo-three failure mode: catalog prose with unchanged mechanics requires revision. BraidArc taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. BraidArc taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when dividing finite resources among competing casualties produces its result without floor integrity limiting movement paths having forced a different path than the default. Until floor integrity limiting movement paths participates in the mechanics of dividing finite resources among competing casualties rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without this repair, the scene teaches the reader that condemned buildings are decoration\u2014undermining every future scene that needs the reader to take environmental constraint seriously.",
-    "repair_guidance": "The repair begins by identifying the beat where dividing finite resources among competing casualties could succeed without floor integrity limiting movement paths and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing floor integrity limiting movement paths from the scene should collapse the mechanics of dividing finite resources among competing casualties\u2014that is the test of successful repair."
+    "downstream_use": "BraidArc acceptance test: stripping place pressure should force a different failure point or a different winning path. BraidArc entry: route SLX-DECA-AFTERSHOCK-TRIAGE-V1 to repair when aftershock triage completes after a reader removes the operative pressure of abandoned structures, condemned buildings, and neglect-degraded interiors. BraidArc mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Without this repair, the scene teaches the reader that condemned buildings are decoration—undermining every future scene that needs the reader to take environmental constraint seriously.",
+    "repair_guidance": "BraidArc repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. BraidArc repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of abandoned structures, condemned buildings, and neglect-degraded interiors. BraidArc repair step one: isolate a single hinge beat where aftershock triage succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where dividing finite resources among competing casualties meets floor integrity limiting movement paths, the shaping instruction must specify how the environment changes the action's available tactics. If floor integrity limiting movement paths can be dropped from the prompt without changing how dividing finite resources among competing casualties plays out, the instruction was too abstract."
+      "guidance": "BraidArc downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. BraidArc downstream objective: make aftershock triage depend on place-specific costs, not generic urgency. BraidArc downstream prompt rule: require one abandoned option caused by abandoned structures, condemned buildings, and neglect-degraded interiors before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how floor integrity limiting movement paths reshaped the process of dividing finite resources among competing casualties: what access changed, what knowledge shifted, what options closed. A note that strips out how floor integrity limiting movement paths specifically altered dividing finite resources among competing casualties cannot serve as a downstream contradiction check."
+      "guidance": "BraidArc continuity invalid-state: mentioning abandoned structures, condemned buildings, and neglect-degraded interiors without tracing its effect on aftershock triage fails this field. BraidArc continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. BraidArc continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where dividing finite resources among competing casualties proceeds without floor integrity limiting movement paths visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where floor integrity limiting movement paths was described but did not alter how dividing finite resources among competing casualties resolved."
+      "guidance": "BraidArc editorial rewrite rule: revise that paragraph until abandoned structures, condemned buildings, and neglect-degraded interiors changes route, rank, or reveal timing. BraidArc editorial gate: only then permit line polish or cadence tuning. BraidArc editorial target: locate the paragraph where aftershock triage appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "Decay strips pretense from dialogue\u2014characters in abandoned structures, condemned buildings, and neglect-degraded interiors speak with the bluntness that ruined spaces permit. Triage dialogue separates what characters say to coordinate from what they say to grieve, and the scene should make that boundary audible.",
-  "pacing_effect": "Decay creates its own pacing through structural uncertainty\u2014in abandoned structures, condemned buildings, and neglect-degraded interiors, every step forward requires a risk assessment that slows movement. Triage creates a tempo of prioritization: the most urgent problems compress time, and the least urgent expand it, and that differential is the scene's rhythm."
+  "dialogue_effect": "BraidArc dialogue audit: if candor costs do not change by location, dialogue remains generic. BraidArc dialogue cue: important lines redirect pressure rather than state it directly. BraidArc dialogue dynamic: speakers ration information according to overhearing and retaliation risk in abandoned structures, condemned buildings, and neglect-degraded interiors.",
+  "pacing_effect": "BraidArc pacing cue: acceleration without structural narrowing is ornamental speed. BraidArc pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. BraidArc pacing dynamic: tempo should alternate surge and snag as options open and close under abandoned structures, condemned buildings, and neglect-degraded interiors."
 }

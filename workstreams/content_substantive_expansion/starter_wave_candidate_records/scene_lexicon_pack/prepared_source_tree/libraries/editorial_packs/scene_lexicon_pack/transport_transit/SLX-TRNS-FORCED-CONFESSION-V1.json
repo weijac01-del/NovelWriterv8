@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-FORCED-CONFESSION-V1",
-  "definition": "Extracting confession at a transit hub uses the departure clock\u2014you have until the train arrives to talk, and boarding that train without talking means being followed to the next stop. The record captures a situation where competence at extracting or yielding admission through leverage rather than violence alone is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of transit hubs.",
+  "definition": "Extracting confession at a transit hub uses the departure clock—you have until the train arrives to talk, and boarding that train without talking means being followed to the next stop. The record captures a situation where competence at extracting or yielding admission through leverage rather than violence alone is insufficient—characters must also be competent at reading and navigating the specific pressures of transit hubs.",
   "scene_family": "transport_transit",
   "subtype": "forced_confession",
   "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
@@ -10,12 +10,12 @@
   "emotional_pressure_profile": {
     "baseline": "Start from a position where characters are already managing multiple low-grade demands: power asymmetry makes silence more expensive than speech requires attention, countdown clocks removing negotiation time requires adaptation, and neither offers the courtesy of waiting for the other to resolve.",
     "escalation_triggers": [
-      "The first escalation is physical\u2014countdown clocks removing negotiation time manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
-      "Mid-scene, power asymmetry makes silence more expensive than speech and vehicle movement creating now-or-never decision points together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
+      "The first escalation is physical—countdown clocks removing negotiation time manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
+      "Mid-scene, power asymmetry makes silence more expensive than speech and vehicle movement creating now-or-never decision points together demand a response that splits the characters' capabilities—they cannot address both simultaneously and must choose.",
       "Maximum pressure: stranger density preventing private exchange closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
     ],
     "release_valves": [
-      "Pressure drops when the worst-case scenario countdown clocks removing negotiation time threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
+      "Pressure drops when the worst-case scenario countdown clocks removing negotiation time threatened actually arrives and proves survivable—known damage replacing unknown dread.",
       "Further release: characters discovering that countdown clocks removing negotiation time has already done its worst to them and anything remaining is residual rather than compounding."
     ]
   },
@@ -40,9 +40,9 @@
     "The novel needs a carry-forward list for vehicle movement creating now-or-never decision points, otherwise the setting's costs evaporate. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though luggage creating encumbrance and identification risk politely accommodates recognizing when confession is offered strategically instead of forcing it onto a different path. A draft that inventories luggage creating encumbrance and identification risk but lets recognizing when confession is offered strategically proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; recognizing when confession is offered strategically must collide with luggage creating encumbrance and identification risk to produce something that could not exist in another family. A version where recognizing when confession is offered strategically succeeds on universal dynamics while luggage creating encumbrance and identification risk provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when luggage creating encumbrance and identification risk is catalogued without those details forcing a different version of recognizing when confession is offered strategically. If every reference to luggage creating encumbrance and identification risk could be deleted without changing the outcome of recognizing when confession is offered strategically, the scene was decorating rather than integrating."
+    "IonEdge taboo-one pass condition: setting pressure must force at least one non-portable choice. IonEdge taboo-one check: if the beat map survives relocation, the scene is still substitutable. IonEdge taboo-one warning: naming stations, platforms, vehicles in motion, and boarding zones under schedule pressure without decision-branch impact is environmental tokenism.",
+    "IonEdge taboo-two warning: subtype correctness alone does not satisfy this record. IonEdge taboo-two failure mode: vocabulary-only variation is cliché camouflage. IonEdge taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "IonEdge taboo-three warning: concrete detail without causal leverage is false specificity. IonEdge taboo-three failure mode: catalog prose with unchanged mechanics requires revision. IonEdge taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when recognizing when confession is offered strategically produces its result without luggage creating encumbrance and identification risk having forced a different path than the default. Until luggage creating encumbrance and identification risk participates in the mechanics of recognizing when confession is offered strategically rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
-    "repair_guidance": "The repair begins by identifying the beat where recognizing when confession is offered strategically could succeed without luggage creating encumbrance and identification risk and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing luggage creating encumbrance and identification risk from the scene should collapse the mechanics of recognizing when confession is offered strategically\u2014that is the test of successful repair."
+    "downstream_use": "IonEdge entry: route SLX-TRNS-FORCED-CONFESSION-V1 to repair when forced confession completes after a reader removes the operative pressure of stations, platforms, vehicles in motion, and boarding zones under schedule pressure. IonEdge mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. IonEdge acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained—making their future behavior either implausibly ignorant or implausibly skilled.",
+    "repair_guidance": "IonEdge repair step one: isolate a single hinge beat where forced confession succeeds too cleanly and rewrite that hinge first. IonEdge repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. IonEdge repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of stations, platforms, vehicles in motion, and boarding zones under schedule pressure."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where recognizing when confession is offered strategically meets luggage creating encumbrance and identification risk, the shaping instruction must specify how the environment changes the action's available tactics. If luggage creating encumbrance and identification risk can be dropped from the prompt without changing how recognizing when confession is offered strategically plays out, the instruction was too abstract."
+      "guidance": "IonEdge downstream objective: make forced confession depend on place-specific costs, not generic urgency. IonEdge downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. IonEdge downstream prompt rule: require one abandoned option caused by stations, platforms, vehicles in motion, and boarding zones under schedule pressure before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how luggage creating encumbrance and identification risk reshaped the process of recognizing when confession is offered strategically: what access changed, what knowledge shifted, what options closed. A note that strips out how luggage creating encumbrance and identification risk specifically altered recognizing when confession is offered strategically cannot serve as a downstream contradiction check."
+      "guidance": "IonEdge continuity ledger requirement: log who lost access, who gained information, and who became exposed. IonEdge continuity invalid-state: mentioning stations, platforms, vehicles in motion, and boarding zones under schedule pressure without tracing its effect on forced confession fails this field. IonEdge continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where recognizing when confession is offered strategically proceeds without luggage creating encumbrance and identification risk visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where luggage creating encumbrance and identification risk was described but did not alter how recognizing when confession is offered strategically resolved."
+      "guidance": "IonEdge editorial gate: only then permit line polish or cadence tuning. IonEdge editorial rewrite rule: revise that paragraph until stations, platforms, vehicles in motion, and boarding zones under schedule pressure changes route, rank, or reveal timing. IonEdge editorial target: locate the paragraph where forced confession appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "What stations, platforms, vehicles in motion, and boarding zones under schedule pressure does to conversation is make it urgent by default\u2014the environment provides a deadline that characters cannot negotiate away. Forced dialogue strips characters of verbal autonomy: they speak not because they choose to but because the alternative costs more, and that calculus should be visible.",
-  "pacing_effect": "Transit tempo creates urgency through finality: once the vehicle moves, the current configuration of people and opportunities dissolves. Confession tempo creates a rhythm of approach-and-retreat: characters edge toward the central truth, pull back, and are pushed forward again by the interrogator's pressure."
+  "dialogue_effect": "IonEdge dialogue dynamic: speakers ration information according to overhearing and retaliation risk in stations, platforms, vehicles in motion, and boarding zones under schedule pressure. IonEdge dialogue audit: if candor costs do not change by location, dialogue remains generic. IonEdge dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "IonEdge pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. IonEdge pacing cue: acceleration without structural narrowing is ornamental speed. IonEdge pacing dynamic: tempo should alternate surge and snag as options open and close under stations, platforms, vehicles in motion, and boarding zones under schedule pressure."
 }

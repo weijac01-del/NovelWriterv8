@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-AFTERSHOCK-TRIAGE-V1",
-  "definition": "Triage in wilderness means no ambulance is coming\u2014the group must carry its own wounded, and every triage decision is also a logistics calculation about weight, distance, and weather window. Strip the environment away and the remaining action is unrecognizable\u2014proof that open terrain aren't decoration but the scene's actual dramatic engine.",
+  "definition": "Triage in wilderness means no ambulance is coming—the group must carry its own wounded, and every triage decision is also a logistics calculation about weight, distance, and weather window. Strip the environment away and the remaining action is unrecognizable—proof that open terrain aren't decoration but the scene's actual dramatic engine.",
   "scene_family": "wilderness_exposure",
   "subtype": "aftershock_triage",
   "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
-  "narrative_function": "The record is diagnostic: it identifies scenes where removing open terrain from the text would change nothing about the characters' decisions. If that test passes\u2014if the setting is removable\u2014the scene needs this record's correction.",
+  "narrative_function": "The record is diagnostic: it identifies scenes where removing open terrain from the text would change nothing about the characters' decisions. If that test passes—if the setting is removable—the scene needs this record's correction.",
   "emotional_pressure_profile": {
-    "baseline": "Before escalation, the scene's emotional character is watchful compression. isolation removing witness and rescue simultaneously creates a baseline where every available action has been pre-filtered by the environment\u2014characters don't face open choices but constrained ones, and they know it.",
+    "baseline": "Before escalation, the scene's emotional character is watchful compression. isolation removing witness and rescue simultaneously creates a baseline where every available action has been pre-filtered by the environment—characters don't face open choices but constrained ones, and they know it.",
     "escalation_triggers": [
-      "Early pressure comes from time\u2014isolation removing witness and rescue simultaneously creates a deadline that characters didn't expect to matter this much.",
+      "Early pressure comes from time—isolation removing witness and rescue simultaneously creates a deadline that characters didn't expect to matter this much.",
       "Mid-scene, triage forces visible ranking of losses transforms from background condition to active antagonist when terrain dictating pace regardless of urgency removes the buffer the characters were relying on.",
       "The top of the escalation arc: characters realize that weather foreclosure eliminating options mid-scene means their window for action has been closing since the scene began."
     ],
     "release_valves": [
-      "Pressure releases when characters find the specific move the environment hasn't blocked\u2014the one path through isolation removing witness and rescue simultaneously that the constraint's logic actually permits.",
+      "Pressure releases when characters find the specific move the environment hasn't blocked—the one path through isolation removing witness and rescue simultaneously that the constraint's logic actually permits.",
       "Another release: delegation that matches capability to constraint, putting the right person in front of the right environmental challenge."
     ]
   },
@@ -40,9 +40,9 @@
     "The novel needs a carry-forward list for terrain dictating pace regardless of urgency, otherwise the setting's costs evaporate. The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though weather eliminating options mid-action politely accommodates deciding who gets informed first and how much truth they get instead of forcing it onto a different path. A draft that inventories weather eliminating options mid-action but lets deciding who gets informed first and how much truth they get proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; deciding who gets informed first and how much truth they get must collide with weather eliminating options mid-action to produce something that could not exist in another family. A version where deciding who gets informed first and how much truth they get succeeds on universal dynamics while weather eliminating options mid-action provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when weather eliminating options mid-action is catalogued without those details forcing a different version of deciding who gets informed first and how much truth they get. If every reference to weather eliminating options mid-action could be deleted without changing the outcome of deciding who gets informed first and how much truth they get, the scene was decorating rather than integrating."
+    "JunctionArc taboo-one pass condition: setting pressure must force at least one non-portable choice. JunctionArc taboo-one check: if the beat map survives relocation, the scene is still substitutable. JunctionArc taboo-one warning: naming open terrain, forests, mountains, and locations where weather and distance dominate without decision-branch impact is environmental tokenism.",
+    "JunctionArc taboo-two warning: subtype correctness alone does not satisfy this record. JunctionArc taboo-two failure mode: vocabulary-only variation is cliché camouflage. JunctionArc taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "JunctionArc taboo-three warning: concrete detail without causal leverage is false specificity. JunctionArc taboo-three failure mode: catalog prose with unchanged mechanics requires revision. JunctionArc taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when deciding who gets informed first and how much truth they get produces its result without weather eliminating options mid-action having forced a different path than the default. Until weather eliminating options mid-action participates in the mechanics of deciding who gets informed first and how much truth they get rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
-    "repair_guidance": "The repair begins by identifying the beat where deciding who gets informed first and how much truth they get could succeed without weather eliminating options mid-action and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing weather eliminating options mid-action from the scene should collapse the mechanics of deciding who gets informed first and how much truth they get\u2014that is the test of successful repair."
+    "downstream_use": "JunctionArc entry: route SLX-WILD-AFTERSHOCK-TRIAGE-V1 to repair when aftershock triage completes after a reader removes the operative pressure of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionArc mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. JunctionArc acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream—future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
+    "repair_guidance": "JunctionArc repair step one: isolate a single hinge beat where aftershock triage succeeds too cleanly and rewrite that hinge first. JunctionArc repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. JunctionArc repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of open terrain, forests, mountains, and locations where weather and distance dominate."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where deciding who gets informed first and how much truth they get meets weather eliminating options mid-action, the shaping instruction must specify how the environment changes the action's available tactics. If weather eliminating options mid-action can be dropped from the prompt without changing how deciding who gets informed first and how much truth they get plays out, the instruction was too abstract."
+      "guidance": "JunctionArc downstream objective: make aftershock triage depend on place-specific costs, not generic urgency. JunctionArc downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. JunctionArc downstream prompt rule: require one abandoned option caused by open terrain, forests, mountains, and locations where weather and distance dominate before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how weather eliminating options mid-action reshaped the process of deciding who gets informed first and how much truth they get: what access changed, what knowledge shifted, what options closed. A note that strips out how weather eliminating options mid-action specifically altered deciding who gets informed first and how much truth they get cannot serve as a downstream contradiction check."
+      "guidance": "JunctionArc continuity ledger requirement: log who lost access, who gained information, and who became exposed. JunctionArc continuity invalid-state: mentioning open terrain, forests, mountains, and locations where weather and distance dominate without tracing its effect on aftershock triage fails this field. JunctionArc continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where deciding who gets informed first and how much truth they get proceeds without weather eliminating options mid-action visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where weather eliminating options mid-action was described but did not alter how deciding who gets informed first and how much truth they get resolved."
+      "guidance": "JunctionArc editorial gate: only then permit line polish or cadence tuning. JunctionArc editorial rewrite rule: revise that paragraph until open terrain, forests, mountains, and locations where weather and distance dominate changes route, rank, or reveal timing. JunctionArc editorial target: locate the paragraph where aftershock triage appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "Exposure strips dialogue to its survival register\u2014in open terrain, forests, mountains, and locations where weather and distance dominate, characters say what the situation requires and nothing else. In the aftershock window, characters who can still form coherent requests hold disproportionate verbal power over those who cannot.",
-  "pacing_effect": "Wilderness pacing is set by the body\u2014in open terrain, forests, mountains, and locations where weather and distance dominate, the speed of the scene is limited by what characters can physically sustain. Post-crisis pacing should feel physically governed: characters move at the speed their bodies and their environment permit, not at the speed the drama wants."
+  "dialogue_effect": "JunctionArc dialogue dynamic: speakers ration information according to overhearing and retaliation risk in open terrain, forests, mountains, and locations where weather and distance dominate. JunctionArc dialogue audit: if candor costs do not change by location, dialogue remains generic. JunctionArc dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "JunctionArc pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. JunctionArc pacing cue: acceleration without structural narrowing is ornamental speed. JunctionArc pacing dynamic: tempo should alternate surge and snag as options open and close under open terrain, forests, mountains, and locations where weather and distance dominate."
 }

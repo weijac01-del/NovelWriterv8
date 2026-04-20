@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-LUXS-FALSE-REASSURANCE-V1",
-  "definition": "False reassurance in a luxury setting is indistinguishable from good service\u2014the same voice that says your table is ready says everything will be fine, and both carry the same trained warmth. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
+  "definition": "False reassurance in a luxury setting is indistinguishable from good service—the same voice that says your table is ready says everything will be fine, and both carry the same trained warmth. The combination creates a problem that neither the subtype alone nor the setting alone could produce—it requires both to be legible as a scene.",
   "scene_family": "luxury_status_space",
   "subtype": "false_reassurance",
   "environment_type": "high-end venues where wealth signals and invitation control shape access",
@@ -10,12 +10,12 @@
   "emotional_pressure_profile": {
     "baseline": "The emotional starting point is not calm but managed strain. Characters in luxury venues under conditions where the gap between stated safety and actual risk widens visibly apply are already spending cognitive resource on environmental navigation before the scene's own problem arrives.",
     "escalation_triggers": [
-      "Escalation begins with a small failure\u2014an attempt to work around courtesy masking aggression that reveals the constraint is harder than estimated.",
+      "Escalation begins with a small failure—an attempt to work around courtesy masking aggression that reveals the constraint is harder than estimated.",
       "Pressure compounds when staff as intelligence network turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
       "Peak: the gap between stated safety and actual risk widens visibly demands immediate action under conditions where reputation damage outweighing physical harm has made every available action carry unacceptable side effects."
     ],
     "release_valves": [
-      "The scene opens when someone converts courtesy masking aggression from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
+      "The scene opens when someone converts courtesy masking aggression from obstacle to tool—using the constraint itself as leverage rather than treating it as pure resistance.",
       "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
     ]
   },
@@ -26,7 +26,7 @@
   ],
   "action_affordances": [
     "Put the blockage onstage early: courtesy masking aggression should get a vote before offering comfort that conceals genuine danger from the recipient looks possible. What matters is not difficulty in the abstract but difficulty created by this exact environment.",
-    "The correction beat belongs to staff as intelligence network; show what characters drop, salvage, or repurpose because of it. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "The correction beat belongs to staff as intelligence network; show what characters drop, salvage, or repurpose because of it. Let the adjustment leave residue—lost time, exposed intent, spent goodwill, or visible strain.",
     "Anchor the later beats in reputation damage outweighing physical harm so escalation feels cumulative rather than random. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
@@ -40,9 +40,9 @@
     "Write continuity as follow-through on staff as intelligence network: what cannot be undone, unseen, unsaid, or unspent now? That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though reservation systems controlling who occupies which space politely accommodates timing reassurance to preempt doubt rather than respond to it instead of forcing it onto a different path. A draft that inventories reservation systems controlling who occupies which space but lets timing reassurance to preempt doubt rather than respond to it proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; timing reassurance to preempt doubt rather than respond to it must collide with reservation systems controlling who occupies which space to produce something that could not exist in another family. A version where timing reassurance to preempt doubt rather than respond to it succeeds on universal dynamics while reservation systems controlling who occupies which space provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when reservation systems controlling who occupies which space is catalogued without those details forcing a different version of timing reassurance to preempt doubt rather than respond to it. If every reference to reservation systems controlling who occupies which space could be deleted without changing the outcome of timing reassurance to preempt doubt rather than respond to it, the scene was decorating rather than integrating."
+    "FathomDelta taboo-one pass condition: setting pressure must force at least one non-portable choice. FathomDelta taboo-one warning: naming high-end venues where wealth signals and invitation control shape access without decision-branch impact is environmental tokenism. FathomDelta taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "FathomDelta taboo-two warning: subtype correctness alone does not satisfy this record. FathomDelta taboo-two check: outcomes must become non-transferable under this family pressure pattern. FathomDelta taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "FathomDelta taboo-three warning: concrete detail without causal leverage is false specificity. FathomDelta taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. FathomDelta taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when timing reassurance to preempt doubt rather than respond to it produces its result without reservation systems controlling who occupies which space having forced a different path than the default. Until reservation systems controlling who occupies which space participates in the mechanics of timing reassurance to preempt doubt rather than respond to it rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
-    "repair_guidance": "The repair begins by identifying the beat where timing reassurance to preempt doubt rather than respond to it could succeed without reservation systems controlling who occupies which space and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing reservation systems controlling who occupies which space from the scene should collapse the mechanics of timing reassurance to preempt doubt rather than respond to it\u2014that is the test of successful repair."
+    "downstream_use": "FathomDelta acceptance test: stripping place pressure should force a different failure point or a different winning path. FathomDelta mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. FathomDelta entry: route SLX-LUXS-FALSE-REASSURANCE-V1 to repair when false reassurance completes after a reader removes the operative pressure of high-end venues where wealth signals and invitation control shape access.",
+    "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting—weakening environmental engagement across the entire work.",
+    "repair_guidance": "FathomDelta repair step one: isolate a single hinge beat where false reassurance succeeds too cleanly and rewrite that hinge first. FathomDelta repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of high-end venues where wealth signals and invitation control shape access. FathomDelta repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where timing reassurance to preempt doubt rather than respond to it meets reservation systems controlling who occupies which space, the shaping instruction must specify how the environment changes the action's available tactics. If reservation systems controlling who occupies which space can be dropped from the prompt without changing how timing reassurance to preempt doubt rather than respond to it plays out, the instruction was too abstract."
+      "guidance": "FathomDelta downstream objective: make false reassurance depend on place-specific costs, not generic urgency. FathomDelta downstream prompt rule: require one abandoned option caused by high-end venues where wealth signals and invitation control shape access before outcome prose appears. FathomDelta downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how reservation systems controlling who occupies which space reshaped the process of timing reassurance to preempt doubt rather than respond to it: what access changed, what knowledge shifted, what options closed. A note that strips out how reservation systems controlling who occupies which space specifically altered timing reassurance to preempt doubt rather than respond to it cannot serve as a downstream contradiction check."
+      "guidance": "FathomDelta continuity ledger requirement: log who lost access, who gained information, and who became exposed. FathomDelta continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. FathomDelta continuity invalid-state: mentioning high-end venues where wealth signals and invitation control shape access without tracing its effect on false reassurance fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where timing reassurance to preempt doubt rather than respond to it proceeds without reservation systems controlling who occupies which space visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where reservation systems controlling who occupies which space was described but did not alter how timing reassurance to preempt doubt rather than respond to it resolved."
+      "guidance": "FathomDelta editorial gate: only then permit line polish or cadence tuning. FathomDelta editorial target: locate the paragraph where false reassurance appears solved before the environment charges a cost. FathomDelta editorial rewrite rule: revise that paragraph until high-end venues where wealth signals and invitation control shape access changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "curated density with deliberate spacing signaling status tiers",
   "class_or_institutional_signal": "invitation hierarchy, dress enforcement, and discretion expectations",
   "threat_profile": "social exposure destroying access permanently and retroactively",
-  "dialogue_effect": "Dialogue in high-end venues where wealth signals and invitation control shape access runs on courtesy fuel: the surface is polished, but the maneuvers underneath are as calculated as any negotiation. Reassurance dialogue runs on a timer: the fiction holds as long as circumstances do not force a direct acknowledgment of what everyone already suspects.",
-  "pacing_effect": "The curated tempo of service and display sets the scene's underlying beat\u2014in high-end venues where wealth signals and invitation control shape access, the social calendar determines when characters can move without attracting attention. The comfort tempo makes routine gestures feel loaded: offering tea, adjusting a blanket, checking a clock\u2014each is both genuine care and deliberate distraction."
+  "dialogue_effect": "FathomDelta dialogue dynamic: speakers ration information according to overhearing and retaliation risk in high-end venues where wealth signals and invitation control shape access. FathomDelta dialogue cue: important lines redirect pressure rather than state it directly. FathomDelta dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "FathomDelta pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. FathomDelta pacing dynamic: tempo should alternate surge and snag as options open and close under high-end venues where wealth signals and invitation control shape access. FathomDelta pacing cue: acceleration without structural narrowing is ornamental speed."
 }

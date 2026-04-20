@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-PREVIOLENCE-HUSH-V1",
-  "definition": "Pre-violence silence in wilderness is the absence of human sound\u2014only wind, water, insects\u2014making the moment before aggression feel primordial and stripped of social rules. The record captures a situation where competence at the loaded stillness before physical aggression begins is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of open terrain.",
+  "definition": "Pre-violence silence in wilderness is the absence of human sound—only wind, water, insects—making the moment before aggression feel primordial and stripped of social rules. The record captures a situation where competence at the loaded stillness before physical aggression begins is insufficient—characters must also be competent at reading and navigating the specific pressures of open terrain.",
   "scene_family": "wilderness_exposure",
   "subtype": "previolence_hush",
   "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
   "narrative_function": "Relevant when a draft achieves the right subtype mechanics (tension builds in what is not said or moved) but those mechanics float free of their setting. The fix roots every dramatic escalation in a specific environmental cause.",
   "emotional_pressure_profile": {
-    "baseline": "Resting emotion here is the specific discomfort of expertise being insufficient. Characters may know how to handle tension builds in what is not said or moved, but supply limits creating zero-sum resource conflicts means their knowledge applies imperfectly\u2014the environment keeps introducing conditions they weren't trained for.",
+    "baseline": "Resting emotion here is the specific discomfort of expertise being insufficient. Characters may know how to handle tension builds in what is not said or moved, but supply limits creating zero-sum resource conflicts means their knowledge applies imperfectly—the environment keeps introducing conditions they weren't trained for.",
     "escalation_triggers": [
-      "The first escalation is physical\u2014supply limits creating zero-sum resource conflicts manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
-      "Mid-scene, tension builds in what is not said or moved and isolation removing witness and rescue simultaneously together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
+      "The first escalation is physical—supply limits creating zero-sum resource conflicts manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
+      "Mid-scene, tension builds in what is not said or moved and isolation removing witness and rescue simultaneously together demand a response that splits the characters' capabilities—they cannot address both simultaneously and must choose.",
       "Maximum pressure: terrain dictating pace regardless of urgency closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
     ],
     "release_valves": [
-      "Pressure drops when the worst-case scenario supply limits creating zero-sum resource conflicts threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
+      "Pressure drops when the worst-case scenario supply limits creating zero-sum resource conflicts threatened actually arrives and proves survivable—known damage replacing unknown dread.",
       "Further release: characters discovering that supply limits creating zero-sum resource conflicts has already done its worst to them and anything remaining is residual rather than compounding."
     ]
   },
@@ -40,9 +40,9 @@
     "Do not let the chapter close over the evidence trail attached to isolation removing witness and rescue simultaneously. This is the anti-reset check for the chapter sequence that follows."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though animal sounds masking or revealing human presence politely accommodates allocating attention between visible and peripheral threats instead of forcing it onto a different path. A draft that inventories animal sounds masking or revealing human presence but lets allocating attention between visible and peripheral threats proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; allocating attention between visible and peripheral threats must collide with animal sounds masking or revealing human presence to produce something that could not exist in another family. A version where allocating attention between visible and peripheral threats succeeds on universal dynamics while animal sounds masking or revealing human presence provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when animal sounds masking or revealing human presence is catalogued without those details forcing a different version of allocating attention between visible and peripheral threats. If every reference to animal sounds masking or revealing human presence could be deleted without changing the outcome of allocating attention between visible and peripheral threats, the scene was decorating rather than integrating."
+    "JunctionFrame taboo-one pass condition: setting pressure must force at least one non-portable choice. JunctionFrame taboo-one warning: naming open terrain, forests, mountains, and locations where weather and distance dominate without decision-branch impact is environmental tokenism. JunctionFrame taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "JunctionFrame taboo-two warning: subtype correctness alone does not satisfy this record. JunctionFrame taboo-two check: outcomes must become non-transferable under this family pressure pattern. JunctionFrame taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "JunctionFrame taboo-three warning: concrete detail without causal leverage is false specificity. JunctionFrame taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. JunctionFrame taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when allocating attention between visible and peripheral threats produces its result without animal sounds masking or revealing human presence having forced a different path than the default. Until animal sounds masking or revealing human presence participates in the mechanics of allocating attention between visible and peripheral threats rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Ignoring this lets the draft treat the loaded stillness before physical aggression begins as a solved problem when open terrain ensure it's perpetually unsolvable\u2014creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
-    "repair_guidance": "The repair begins by identifying the beat where allocating attention between visible and peripheral threats could succeed without animal sounds masking or revealing human presence and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing animal sounds masking or revealing human presence from the scene should collapse the mechanics of allocating attention between visible and peripheral threats\u2014that is the test of successful repair."
+    "downstream_use": "JunctionFrame acceptance test: stripping place pressure should force a different failure point or a different winning path. JunctionFrame mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. JunctionFrame entry: route SLX-WILD-PREVIOLENCE-HUSH-V1 to repair when previolence hush completes after a reader removes the operative pressure of open terrain, forests, mountains, and locations where weather and distance dominate.",
+    "failure_if_ignored": "Ignoring this lets the draft treat the loaded stillness before physical aggression begins as a solved problem when open terrain ensure it's perpetually unsolvable—creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
+    "repair_guidance": "JunctionFrame repair step one: isolate a single hinge beat where previolence hush succeeds too cleanly and rewrite that hinge first. JunctionFrame repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionFrame repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where allocating attention between visible and peripheral threats meets animal sounds masking or revealing human presence, the shaping instruction must specify how the environment changes the action's available tactics. If animal sounds masking or revealing human presence can be dropped from the prompt without changing how allocating attention between visible and peripheral threats plays out, the instruction was too abstract."
+      "guidance": "JunctionFrame downstream objective: make previolence hush depend on place-specific costs, not generic urgency. JunctionFrame downstream prompt rule: require one abandoned option caused by open terrain, forests, mountains, and locations where weather and distance dominate before outcome prose appears. JunctionFrame downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how animal sounds masking or revealing human presence reshaped the process of allocating attention between visible and peripheral threats: what access changed, what knowledge shifted, what options closed. A note that strips out how animal sounds masking or revealing human presence specifically altered allocating attention between visible and peripheral threats cannot serve as a downstream contradiction check."
+      "guidance": "JunctionFrame continuity ledger requirement: log who lost access, who gained information, and who became exposed. JunctionFrame continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. JunctionFrame continuity invalid-state: mentioning open terrain, forests, mountains, and locations where weather and distance dominate without tracing its effect on previolence hush fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where allocating attention between visible and peripheral threats proceeds without animal sounds masking or revealing human presence visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where animal sounds masking or revealing human presence was described but did not alter how allocating attention between visible and peripheral threats resolved."
+      "guidance": "JunctionFrame editorial gate: only then permit line polish or cadence tuning. JunctionFrame editorial target: locate the paragraph where previolence hush appears solved before the environment charges a cost. JunctionFrame editorial rewrite rule: revise that paragraph until open terrain, forests, mountains, and locations where weather and distance dominate changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "Characters in open terrain, forests, mountains, and locations where weather and distance dominate speak across distances that the terrain sets, not distances they choose\u2014and that gap shapes what communication is possible. Characters in the pre-violence window reveal their training through speech: some go quiet, some go operational, some try negotiation, and the mix is diagnostic.",
-  "pacing_effect": "Pacing in open terrain, forests, mountains, and locations where weather and distance dominate is shaped by terrain: uphill slows everything, downhill accelerates risk, and flat ground is the only space where deliberation is affordable. The pre-violence scene should pace itself as a single extended inhale\u2014the exhale is the violence, and everything before it is the scene's real temporal architecture."
+  "dialogue_effect": "JunctionFrame dialogue dynamic: speakers ration information according to overhearing and retaliation risk in open terrain, forests, mountains, and locations where weather and distance dominate. JunctionFrame dialogue cue: important lines redirect pressure rather than state it directly. JunctionFrame dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "JunctionFrame pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. JunctionFrame pacing dynamic: tempo should alternate surge and snag as options open and close under open terrain, forests, mountains, and locations where weather and distance dominate. JunctionFrame pacing cue: acceleration without structural narrowing is ornamental speed."
 }

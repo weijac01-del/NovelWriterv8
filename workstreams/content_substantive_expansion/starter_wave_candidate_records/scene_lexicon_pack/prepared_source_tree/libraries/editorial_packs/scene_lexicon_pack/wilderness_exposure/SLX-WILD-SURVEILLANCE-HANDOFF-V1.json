@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Transferring surveillance in wilderness means managing vast distances with limited visibility\u2014terrain folds, tree cover, and weather can lose a subject in seconds despite open space. Without this specific environmental pressure, transferring observation responsibility without alerting the subject would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
+  "definition": "Transferring surveillance in wilderness means managing vast distances with limited visibility—terrain folds, tree cover, and weather can lose a subject in seconds despite open space. Without this specific environmental pressure, transferring observation responsibility without alerting the subject would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
   "scene_family": "wilderness_exposure",
   "subtype": "surveillance_handoff",
   "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
   "narrative_function": "Identifies drafts where coordination gaps create vulnerability windows proceeds according to its generic logic regardless of location. The fix requires showing how isolation removing witness and rescue simultaneously interrupts, redirects, or transforms that logic into something setting-specific.",
   "emotional_pressure_profile": {
-    "baseline": "Emotional ground zero is strategic patience\u2014characters waiting for the right moment while isolation removing witness and rescue simultaneously keeps rearranging what 'the right moment' means. The environment doesn't cooperate with their timing.",
+    "baseline": "Emotional ground zero is strategic patience—characters waiting for the right moment while isolation removing witness and rescue simultaneously keeps rearranging what 'the right moment' means. The environment doesn't cooperate with their timing.",
     "escalation_triggers": [
-      "Pressure starts interpersonally\u2014disagreement about how to navigate isolation removing witness and rescue simultaneously reveals deeper conflicts about priority and method.",
+      "Pressure starts interpersonally—disagreement about how to navigate isolation removing witness and rescue simultaneously reveals deeper conflicts about priority and method.",
       "The scene's midpoint arrives when terrain dictating pace regardless of urgency vindicates one character's assessment and punishes another's, creating operational hierarchy from proven competence.",
       "Peak escalation: coordination gaps create vulnerability windows forces a decision that weather foreclosure eliminating options mid-scene ensures will be remembered and judged, making the stakes simultaneously immediate and permanent."
     ],
     "release_valves": [
       "The scene breathes when characters acknowledge what they cannot control about isolation removing witness and rescue simultaneously and redirect all remaining energy toward what they can. Acceptance is the release.",
-      "Secondary relief: a physical shift\u2014moving to a different position relative to the constraint\u2014that reveals options invisible from the previous vantage."
+      "Secondary relief: a physical shift—moving to a different position relative to the constraint—that reveals options invisible from the previous vantage."
     ]
   },
   "sensory_channels": [
@@ -40,9 +40,9 @@
     "Continuity here is logistical as much as emotional; keep the downstream limits created by terrain dictating pace regardless of urgency. This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though trail conditions dictating movement formation politely accommodates debriefing outgoing observer while maintaining coverage instead of forcing it onto a different path. A draft that inventories trail conditions dictating movement formation but lets debriefing outgoing observer while maintaining coverage proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; debriefing outgoing observer while maintaining coverage must collide with trail conditions dictating movement formation to produce something that could not exist in another family. A version where debriefing outgoing observer while maintaining coverage succeeds on universal dynamics while trail conditions dictating movement formation provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when trail conditions dictating movement formation is catalogued without those details forcing a different version of debriefing outgoing observer while maintaining coverage. If every reference to trail conditions dictating movement formation could be deleted without changing the outcome of debriefing outgoing observer while maintaining coverage, the scene was decorating rather than integrating."
+    "JunctionIndex taboo-one warning: naming open terrain, forests, mountains, and locations where weather and distance dominate without decision-branch impact is environmental tokenism. JunctionIndex taboo-one pass condition: setting pressure must force at least one non-portable choice. JunctionIndex taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "JunctionIndex taboo-two check: outcomes must become non-transferable under this family pressure pattern. JunctionIndex taboo-two failure mode: vocabulary-only variation is cliché camouflage. JunctionIndex taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "JunctionIndex taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. JunctionIndex taboo-three failure mode: catalog prose with unchanged mechanics requires revision. JunctionIndex taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when debriefing outgoing observer while maintaining coverage produces its result without trail conditions dictating movement formation having forced a different path than the default. Until trail conditions dictating movement formation participates in the mechanics of debriefing outgoing observer while maintaining coverage rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without this repair, the scene teaches the reader that open terrain are decoration\u2014undermining every future scene that needs the reader to take environmental constraint seriously.",
-    "repair_guidance": "The repair begins by identifying the beat where debriefing outgoing observer while maintaining coverage could succeed without trail conditions dictating movement formation and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing trail conditions dictating movement formation from the scene should collapse the mechanics of debriefing outgoing observer while maintaining coverage\u2014that is the test of successful repair."
+    "downstream_use": "JunctionIndex mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. JunctionIndex entry: route SLX-WILD-SURVEILLANCE-HANDOFF-V1 to repair when surveillance handoff completes after a reader removes the operative pressure of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionIndex acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "Without this repair, the scene teaches the reader that open terrain are decoration—undermining every future scene that needs the reader to take environmental constraint seriously.",
+    "repair_guidance": "JunctionIndex repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionIndex repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. JunctionIndex repair step one: isolate a single hinge beat where surveillance handoff succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where debriefing outgoing observer while maintaining coverage meets trail conditions dictating movement formation, the shaping instruction must specify how the environment changes the action's available tactics. If trail conditions dictating movement formation can be dropped from the prompt without changing how debriefing outgoing observer while maintaining coverage plays out, the instruction was too abstract."
+      "guidance": "JunctionIndex downstream prompt rule: require one abandoned option caused by open terrain, forests, mountains, and locations where weather and distance dominate before outcome prose appears. JunctionIndex downstream objective: make surveillance handoff depend on place-specific costs, not generic urgency. JunctionIndex downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how trail conditions dictating movement formation reshaped the process of debriefing outgoing observer while maintaining coverage: what access changed, what knowledge shifted, what options closed. A note that strips out how trail conditions dictating movement formation specifically altered debriefing outgoing observer while maintaining coverage cannot serve as a downstream contradiction check."
+      "guidance": "JunctionIndex continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. JunctionIndex continuity invalid-state: mentioning open terrain, forests, mountains, and locations where weather and distance dominate without tracing its effect on surveillance handoff fails this field. JunctionIndex continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where debriefing outgoing observer while maintaining coverage proceeds without trail conditions dictating movement formation visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where trail conditions dictating movement formation was described but did not alter how debriefing outgoing observer while maintaining coverage resolved."
+      "guidance": "JunctionIndex editorial target: locate the paragraph where surveillance handoff appears solved before the environment charges a cost. JunctionIndex editorial gate: only then permit line polish or cadence tuning. JunctionIndex editorial rewrite rule: revise that paragraph until open terrain, forests, mountains, and locations where weather and distance dominate changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "The open register of open terrain, forests, mountains, and locations where weather and distance dominate makes every word audible to anything within range\u2014including threats the characters have not yet identified. Surveillance dialogue should feel like normal conversation performing under load: the structure is deliberate, but the surface must be effortless.",
-  "pacing_effect": "Exposure-driven tempo makes endurance visible: characters in open terrain, forests, mountains, and locations where weather and distance dominate who cannot maintain the pace the terrain demands reveal their limits. The handoff scene should pace itself as a relay: each segment has its own tempo, and the transition between segments is where the scene's tension concentrates."
+  "dialogue_effect": "JunctionIndex dialogue cue: important lines redirect pressure rather than state it directly. JunctionIndex dialogue audit: if candor costs do not change by location, dialogue remains generic. JunctionIndex dialogue dynamic: speakers ration information according to overhearing and retaliation risk in open terrain, forests, mountains, and locations where weather and distance dominate.",
+  "pacing_effect": "JunctionIndex pacing dynamic: tempo should alternate surge and snag as options open and close under open terrain, forests, mountains, and locations where weather and distance dominate. JunctionIndex pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. JunctionIndex pacing cue: acceleration without structural narrowing is ornamental speed."
 }

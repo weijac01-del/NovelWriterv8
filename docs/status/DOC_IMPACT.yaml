@@ -3,7 +3,7 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Eighth corrective scene_lexicon_pack pass remained isolated to staging artifacts under workstreams/ and docs/status/DOC_IMPACT.yaml. It reauthored 8 editorial/downstream/cliche fields across all 100 staged records to eliminate sentence-level macro reuse (190 distinct recycled sentences found in the seventh pass), extended the audit to detect sentence-level macro reuse, and updated staging-only support documents. No live runtime, promoted outputs, tests, or contributor-truth docs were modified."
+justification: "Ninth corrective scene_lexicon_pack pass remained strictly staging-only. Changes were limited to staged scene lexicon records and staging support artifacts (audit/manifest/maps/validator design/regression cases) plus this receipt. No promoted runtime content, live validators/tests, or contributor-truth docs were modified."
 related_code_paths:
   - docs/status/DOC_IMPACT.yaml
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json

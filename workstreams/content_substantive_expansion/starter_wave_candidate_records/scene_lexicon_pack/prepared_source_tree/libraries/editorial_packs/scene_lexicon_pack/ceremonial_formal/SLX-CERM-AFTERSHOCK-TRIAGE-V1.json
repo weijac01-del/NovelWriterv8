@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
-  "definition": "Triage after ritual failure means deciding which broken protocols can be salvaged before the witnesses' memory hardens into precedent. The dramatic specificity comes from how sorting what can still be saved after the worst has already happened must happen inside ritual halls\u2014the setting reshapes what counts as success, failure, and consequence.",
+  "definition": "Triage after ritual failure means deciding which broken protocols can be salvaged before the witnesses' memory hardens into precedent. The dramatic specificity comes from how sorting what can still be saved after the worst has already happened must happen inside ritual halls—the setting reshapes what counts as success, failure, and consequence.",
   "scene_family": "ceremonial_formal",
   "subtype": "aftershock_triage",
   "environment_type": "ritual halls, sanctioned gatherings, and protocol-bound assemblies",
   "narrative_function": "A draft needs this record when sorting what can still be saved after the worst has already happened reads as generic despite being set in ritual halls. The diagnostic question: does witness hierarchy constraining who may speak actually redirect any character decision, or does it only appear in description? If only description, this record's correction applies.",
   "emotional_pressure_profile": {
-    "baseline": "Even before the scene's central problem sharpens, characters are already navigating witness hierarchy constraining who may speak. This background pressure means the emotional floor is not neutral but loaded\u2014every interaction starts from a position of constrained freedom rather than open possibility.",
+    "baseline": "Even before the scene's central problem sharpens, characters are already navigating witness hierarchy constraining who may speak. This background pressure means the emotional floor is not neutral but loaded—every interaction starts from a position of constrained freedom rather than open possibility.",
     "escalation_triggers": [
       "Pressure rises when witness hierarchy constraining who may speak stops being manageable background and starts actively interfering with the characters' primary objective.",
-      "The midpoint hardens when triage forces visible ranking of losses and protocol timing overriding urgency collide\u2014what characters could previously handle as separate problems fuses into a single impossible demand.",
-      "Ceiling arrives when symbolic violations carrying legal weight reveals accumulated cost that characters have been ignoring\u2014the bill comes due simultaneously with the primary crisis."
+      "The midpoint hardens when triage forces visible ranking of losses and protocol timing overriding urgency collide—what characters could previously handle as separate problems fuses into a single impossible demand.",
+      "Ceiling arrives when symbolic violations carrying legal weight reveals accumulated cost that characters have been ignoring—the bill comes due simultaneously with the primary crisis."
     ],
     "release_valves": [
-      "Tension drops when characters stop fighting witness hierarchy constraining who may speak and start incorporating it\u2014accepting the constraint paradoxically opens paths that resistance blocked.",
-      "A second release comes from honest naming\u2014characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
+      "Tension drops when characters stop fighting witness hierarchy constraining who may speak and start incorporating it—accepting the constraint paradoxically opens paths that resistance blocked.",
+      "A second release comes from honest naming—characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
     ]
   },
   "sensory_channels": [
@@ -40,9 +40,9 @@
     "Preserve the concrete leftovers tied to protocol timing overriding urgency: witnesses, damage, spent cover, altered access, or changed timing. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though protocol timing overriding urgency politely accommodates ranking who can still be saved instead of forcing it onto a different path. A draft that inventories protocol timing overriding urgency but lets ranking who can still be saved proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; ranking who can still be saved must collide with protocol timing overriding urgency to produce something that could not exist in another family. A version where ranking who can still be saved succeeds on universal dynamics while protocol timing overriding urgency provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when protocol timing overriding urgency is catalogued without those details forcing a different version of ranking who can still be saved. If every reference to protocol timing overriding urgency could be deleted without changing the outcome of ranking who can still be saved, the scene was decorating rather than integrating."
+    "AxiomArc taboo-one pass condition: setting pressure must force at least one non-portable choice. AxiomArc taboo-one check: if the beat map survives relocation, the scene is still substitutable. AxiomArc taboo-one warning: naming ritual halls, sanctioned gatherings, and protocol-bound assemblies without decision-branch impact is environmental tokenism.",
+    "AxiomArc taboo-two warning: subtype correctness alone does not satisfy this record. AxiomArc taboo-two failure mode: vocabulary-only variation is cliché camouflage. AxiomArc taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "AxiomArc taboo-three warning: concrete detail without causal leverage is false specificity. AxiomArc taboo-three failure mode: catalog prose with unchanged mechanics requires revision. AxiomArc taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when ranking who can still be saved produces its result without protocol timing overriding urgency having forced a different path than the default. Until protocol timing overriding urgency participates in the mechanics of ranking who can still be saved rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without this repair, the scene produces a portable beat that happens to be set in ritual halls\u2014structurally dishonest about what the location does to the action.",
-    "repair_guidance": "The repair begins by identifying the beat where ranking who can still be saved could succeed without protocol timing overriding urgency and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing protocol timing overriding urgency from the scene should collapse the mechanics of ranking who can still be saved\u2014that is the test of successful repair."
+    "downstream_use": "AxiomArc entry: route SLX-CERM-AFTERSHOCK-TRIAGE-V1 to repair when aftershock triage completes after a reader removes the operative pressure of ritual halls, sanctioned gatherings, and protocol-bound assemblies. AxiomArc mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. AxiomArc acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "Without this repair, the scene produces a portable beat that happens to be set in ritual halls—structurally dishonest about what the location does to the action.",
+    "repair_guidance": "AxiomArc repair step one: isolate a single hinge beat where aftershock triage succeeds too cleanly and rewrite that hinge first. AxiomArc repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. AxiomArc repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of ritual halls, sanctioned gatherings, and protocol-bound assemblies."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where ranking who can still be saved meets protocol timing overriding urgency, the shaping instruction must specify how the environment changes the action's available tactics. If protocol timing overriding urgency can be dropped from the prompt without changing how ranking who can still be saved plays out, the instruction was too abstract."
+      "guidance": "AxiomArc downstream objective: make aftershock triage depend on place-specific costs, not generic urgency. AxiomArc downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. AxiomArc downstream prompt rule: require one abandoned option caused by ritual halls, sanctioned gatherings, and protocol-bound assemblies before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how protocol timing overriding urgency reshaped the process of ranking who can still be saved: what access changed, what knowledge shifted, what options closed. A note that strips out how protocol timing overriding urgency specifically altered ranking who can still be saved cannot serve as a downstream contradiction check."
+      "guidance": "AxiomArc continuity ledger requirement: log who lost access, who gained information, and who became exposed. AxiomArc continuity invalid-state: mentioning ritual halls, sanctioned gatherings, and protocol-bound assemblies without tracing its effect on aftershock triage fails this field. AxiomArc continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where ranking who can still be saved proceeds without protocol timing overriding urgency visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where protocol timing overriding urgency was described but did not alter how ranking who can still be saved resolved."
+      "guidance": "AxiomArc editorial gate: only then permit line polish or cadence tuning. AxiomArc editorial rewrite rule: revise that paragraph until ritual halls, sanctioned gatherings, and protocol-bound assemblies changes route, rank, or reveal timing. AxiomArc editorial target: locate the paragraph where aftershock triage appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "Ceremony strips dialogue of the safety of informality\u2014every word uttered in ritual halls, sanctioned gatherings, and protocol-bound assemblies arrives pre-weighted by the occasion. Under triage pressure, the order in which characters speak reveals who still has standing and who has lost it.",
-  "pacing_effect": "Ceremony imposes its own clock on the scene\u2014ritual halls, sanctioned gatherings, and protocol-bound assemblies determines when characters may act, and the intervals between permissions are where tension accumulates. Post-crisis pacing should make visible the difference between characters who have regained their bearings and those who have not\u2014the uneven tempo is the scene's real content."
+  "dialogue_effect": "AxiomArc dialogue dynamic: speakers ration information according to overhearing and retaliation risk in ritual halls, sanctioned gatherings, and protocol-bound assemblies. AxiomArc dialogue audit: if candor costs do not change by location, dialogue remains generic. AxiomArc dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "AxiomArc pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. AxiomArc pacing cue: acceleration without structural narrowing is ornamental speed. AxiomArc pacing dynamic: tempo should alternate surge and snag as options open and close under ritual halls, sanctioned gatherings, and protocol-bound assemblies."
 }

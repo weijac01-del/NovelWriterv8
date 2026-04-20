@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-URGENT-INSTRUCTION-V1",
-  "definition": "Issuing urgent commands in a home means fighting past the domestic register\u2014people in their kitchens resist military-style orders because the space itself contradicts emergency. What makes this irreducible to genre: issuing time-critical commands that must survive misinterpretation cannot proceed by its standard logic here because homes impose constraints that redirect the entire operation.",
+  "definition": "Issuing urgent commands in a home means fighting past the domestic register—people in their kitchens resist military-style orders because the space itself contradicts emergency. What makes this irreducible to genre: issuing time-critical commands that must survive misinterpretation cannot proceed by its standard logic here because homes impose constraints that redirect the entire operation.",
   "scene_family": "domestic_private",
   "subtype": "urgent_instruction",
   "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
-  "narrative_function": "Apply during revision when characters accomplish issuing time-critical commands that must survive misinterpretation without visible environmental resistance. The scene should feel like homes have opinions about what's happening\u2014caregiving duties interrupting at critical moments should function as an active participant, not a passive container.",
+  "narrative_function": "Apply during revision when characters accomplish issuing time-critical commands that must survive misinterpretation without visible environmental resistance. The scene should feel like homes have opinions about what's happening—caregiving duties interrupting at critical moments should function as an active participant, not a passive container.",
   "emotional_pressure_profile": {
     "baseline": "The resting state here is productive discomfort. Characters enter knowing that clarity degrades as urgency increases will eventually demand action, but the environment's own rhythm (caregiving duties interrupting at critical moments) determines when and how that demand arrives. Patience itself costs something.",
     "escalation_triggers": [
@@ -15,7 +15,7 @@
       "Peak: the environment's memory (tomorrow-morning consequence hanging over tonight's choices) produces consequences that make the characters' previous choices look worse in retrospect."
     ],
     "release_valves": [
-      "The scene exhales when someone demonstrates competence at navigating the environment's constraint\u2014showing that caregiving duties interrupting at critical moments can be worked with, not just endured.",
+      "The scene exhales when someone demonstrates competence at navigating the environment's constraint—showing that caregiving duties interrupting at critical moments can be worked with, not just endured.",
       "Additional relief arrives through precision: a well-timed action that threads the narrow gap the environment still leaves open."
     ]
   },
@@ -40,9 +40,9 @@
     "The scene should leave material residue behind, and objects carrying emotional debt tells you which residue matters most. This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though house keys encoding trust hierarchies politely accommodates ensuring compliance when the recipient cannot understand why instead of forcing it onto a different path. A draft that inventories house keys encoding trust hierarchies but lets ensuring compliance when the recipient cannot understand why proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; ensuring compliance when the recipient cannot understand why must collide with house keys encoding trust hierarchies to produce something that could not exist in another family. A version where ensuring compliance when the recipient cannot understand why succeeds on universal dynamics while house keys encoding trust hierarchies provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when house keys encoding trust hierarchies is catalogued without those details forcing a different version of ensuring compliance when the recipient cannot understand why. If every reference to house keys encoding trust hierarchies could be deleted without changing the outcome of ensuring compliance when the recipient cannot understand why, the scene was decorating rather than integrating."
+    "CipherKnot taboo-one pass condition: setting pressure must force at least one non-portable choice. CipherKnot taboo-one warning: naming homes and private dwellings where routine and intimacy are logistical forces without decision-branch impact is environmental tokenism. CipherKnot taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "CipherKnot taboo-two warning: subtype correctness alone does not satisfy this record. CipherKnot taboo-two check: outcomes must become non-transferable under this family pressure pattern. CipherKnot taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "CipherKnot taboo-three warning: concrete detail without causal leverage is false specificity. CipherKnot taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. CipherKnot taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when ensuring compliance when the recipient cannot understand why produces its result without house keys encoding trust hierarchies having forced a different path than the default. Until house keys encoding trust hierarchies participates in the mechanics of ensuring compliance when the recipient cannot understand why rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
-    "repair_guidance": "The repair begins by identifying the beat where ensuring compliance when the recipient cannot understand why could succeed without house keys encoding trust hierarchies and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing house keys encoding trust hierarchies from the scene should collapse the mechanics of ensuring compliance when the recipient cannot understand why\u2014that is the test of successful repair."
+    "downstream_use": "CipherKnot acceptance test: stripping place pressure should force a different failure point or a different winning path. CipherKnot mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. CipherKnot entry: route SLX-DOMP-URGENT-INSTRUCTION-V1 to repair when urgent instruction completes after a reader removes the operative pressure of homes and private dwellings where routine and intimacy are logistical forces.",
+    "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt—consequences the setting should have imposed were never registered or paid.",
+    "repair_guidance": "CipherKnot repair step one: isolate a single hinge beat where urgent instruction succeeds too cleanly and rewrite that hinge first. CipherKnot repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of homes and private dwellings where routine and intimacy are logistical forces. CipherKnot repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where ensuring compliance when the recipient cannot understand why meets house keys encoding trust hierarchies, the shaping instruction must specify how the environment changes the action's available tactics. If house keys encoding trust hierarchies can be dropped from the prompt without changing how ensuring compliance when the recipient cannot understand why plays out, the instruction was too abstract."
+      "guidance": "CipherKnot downstream objective: make urgent instruction depend on place-specific costs, not generic urgency. CipherKnot downstream prompt rule: require one abandoned option caused by homes and private dwellings where routine and intimacy are logistical forces before outcome prose appears. CipherKnot downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how house keys encoding trust hierarchies reshaped the process of ensuring compliance when the recipient cannot understand why: what access changed, what knowledge shifted, what options closed. A note that strips out how house keys encoding trust hierarchies specifically altered ensuring compliance when the recipient cannot understand why cannot serve as a downstream contradiction check."
+      "guidance": "CipherKnot continuity ledger requirement: log who lost access, who gained information, and who became exposed. CipherKnot continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. CipherKnot continuity invalid-state: mentioning homes and private dwellings where routine and intimacy are logistical forces without tracing its effect on urgent instruction fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where ensuring compliance when the recipient cannot understand why proceeds without house keys encoding trust hierarchies visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where house keys encoding trust hierarchies was described but did not alter how ensuring compliance when the recipient cannot understand why resolved."
+      "guidance": "CipherKnot editorial gate: only then permit line polish or cadence tuning. CipherKnot editorial target: locate the paragraph where urgent instruction appears solved before the environment charges a cost. CipherKnot editorial rewrite rule: revise that paragraph until homes and private dwellings where routine and intimacy are logistical forces changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "The private register of homes and private dwellings where routine and intimacy are logistical forces makes silence louder than shouting; what is left unsaid in a shared space radiates through every subsequent interaction. Characters issuing urgent instructions reveal their training through verbal structure: some default to military brevity, some to parental authority, and the difference matters.",
-  "pacing_effect": "The tempo of homes and private dwellings where routine and intimacy are logistical forces should feel intimate and relentless\u2014domestic time does not stop, does not negotiate, and does not care about the characters' dramatic needs. Urgent pacing is shaped by the survival window: how much time remains before the situation becomes unrecoverable sets the scene's overall tempo."
+  "dialogue_effect": "CipherKnot dialogue dynamic: speakers ration information according to overhearing and retaliation risk in homes and private dwellings where routine and intimacy are logistical forces. CipherKnot dialogue cue: important lines redirect pressure rather than state it directly. CipherKnot dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "CipherKnot pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. CipherKnot pacing dynamic: tempo should alternate surge and snag as options open and close under homes and private dwellings where routine and intimacy are logistical forces. CipherKnot pacing cue: acceleration without structural narrowing is ornamental speed."
 }

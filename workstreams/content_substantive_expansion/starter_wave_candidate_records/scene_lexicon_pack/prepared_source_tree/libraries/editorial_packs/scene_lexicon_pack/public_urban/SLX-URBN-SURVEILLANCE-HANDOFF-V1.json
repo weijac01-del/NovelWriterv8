@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Transferring surveillance on a busy street means using crowd flow as cover for position changes\u2014the subject disappearing into a mass of pedestrians at a crossing is the nightmare scenario. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014transferring observation responsibility without alerting the subject under conditions that make the standard approach impossible.",
+  "definition": "Transferring surveillance on a busy street means using crowd flow as cover for position changes—the subject disappearing into a mass of pedestrians at a crossing is the nightmare scenario. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial—transferring observation responsibility without alerting the subject under conditions that make the standard approach impossible.",
   "scene_family": "public_urban",
   "subtype": "surveillance_handoff",
   "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
   "narrative_function": "This record answers the question: what does transferring observation responsibility without alerting the subject look like when noise requiring physical closeness for private exchange is not atmosphere but operating constraint? A scene that correctly uses this record cannot be transplanted to another setting without rewriting all character decisions.",
   "emotional_pressure_profile": {
-    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that coordination gaps create vulnerability windows and simultaneously aware that noise requiring physical closeness for private exchange limits their response options. The resulting baseline is vigilance without action\u2014expensive, exhausting, unsustainable.",
+    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that coordination gaps create vulnerability windows and simultaneously aware that noise requiring physical closeness for private exchange limits their response options. The resulting baseline is vigilance without action—expensive, exhausting, unsustainable.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about noise requiring physical closeness for private exchange that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when coordination gaps create vulnerability windows interacts with exit routes depending on traffic and pedestrian flow to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "Tension builds through knowledge—characters learn something about noise requiring physical closeness for private exchange that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when coordination gaps create vulnerability windows interacts with exit routes depending on traffic and pedestrian flow to produce a problem that neither could create alone—the combination is worse than the sum.",
       "The ceiling: bystander phones recording without consent removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs—patience becoming strategy rather than weakness.",
       "Another easing: discovering allies among people who already know how to navigate noise requiring physical closeness for private exchange and are willing to share that knowledge."
     ]
   },
@@ -40,9 +40,9 @@
     "A later scene should be able to trip over the residue left by exit routes depending on traffic and pedestrian flow. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though storefront awnings creating semi-private niches politely accommodates balancing proximity against detection risk instead of forcing it onto a different path. A draft that inventories storefront awnings creating semi-private niches but lets balancing proximity against detection risk proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; balancing proximity against detection risk must collide with storefront awnings creating semi-private niches to produce something that could not exist in another family. A version where balancing proximity against detection risk succeeds on universal dynamics while storefront awnings creating semi-private niches provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when storefront awnings creating semi-private niches is catalogued without those details forcing a different version of balancing proximity against detection risk. If every reference to storefront awnings creating semi-private niches could be deleted without changing the outcome of balancing proximity against detection risk, the scene was decorating rather than integrating."
+    "GasketIndex taboo-one warning: naming streets, markets, plazas, and mixed-use blocks with constant witness churn without decision-branch impact is environmental tokenism. GasketIndex taboo-one pass condition: setting pressure must force at least one non-portable choice. GasketIndex taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "GasketIndex taboo-two check: outcomes must become non-transferable under this family pressure pattern. GasketIndex taboo-two failure mode: vocabulary-only variation is cliché camouflage. GasketIndex taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "GasketIndex taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. GasketIndex taboo-three failure mode: catalog prose with unchanged mechanics requires revision. GasketIndex taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when balancing proximity against detection risk produces its result without storefront awnings creating semi-private niches having forced a different path than the default. Until storefront awnings creating semi-private niches participates in the mechanics of balancing proximity against detection risk rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this produces a scene where competence at transferring observation responsibility without alerting the subject is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "The repair begins by identifying the beat where balancing proximity against detection risk could succeed without storefront awnings creating semi-private niches and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing storefront awnings creating semi-private niches from the scene should collapse the mechanics of balancing proximity against detection risk\u2014that is the test of successful repair."
+    "downstream_use": "GasketIndex mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. GasketIndex entry: route SLX-URBN-SURVEILLANCE-HANDOFF-V1 to repair when surveillance handoff completes after a reader removes the operative pressure of streets, markets, plazas, and mixed-use blocks with constant witness churn. GasketIndex acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "Skipping this produces a scene where competence at transferring observation responsibility without alerting the subject is demonstrated without competence at reading the space—characters who should be constrained operate freely, breaking reader trust.",
+    "repair_guidance": "GasketIndex repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of streets, markets, plazas, and mixed-use blocks with constant witness churn. GasketIndex repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. GasketIndex repair step one: isolate a single hinge beat where surveillance handoff succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where balancing proximity against detection risk meets storefront awnings creating semi-private niches, the shaping instruction must specify how the environment changes the action's available tactics. If storefront awnings creating semi-private niches can be dropped from the prompt without changing how balancing proximity against detection risk plays out, the instruction was too abstract."
+      "guidance": "GasketIndex downstream prompt rule: require one abandoned option caused by streets, markets, plazas, and mixed-use blocks with constant witness churn before outcome prose appears. GasketIndex downstream objective: make surveillance handoff depend on place-specific costs, not generic urgency. GasketIndex downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how storefront awnings creating semi-private niches reshaped the process of balancing proximity against detection risk: what access changed, what knowledge shifted, what options closed. A note that strips out how storefront awnings creating semi-private niches specifically altered balancing proximity against detection risk cannot serve as a downstream contradiction check."
+      "guidance": "GasketIndex continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. GasketIndex continuity invalid-state: mentioning streets, markets, plazas, and mixed-use blocks with constant witness churn without tracing its effect on surveillance handoff fails this field. GasketIndex continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where balancing proximity against detection risk proceeds without storefront awnings creating semi-private niches visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where storefront awnings creating semi-private niches was described but did not alter how balancing proximity against detection risk resolved."
+      "guidance": "GasketIndex editorial target: locate the paragraph where surveillance handoff appears solved before the environment charges a cost. GasketIndex editorial gate: only then permit line polish or cadence tuning. GasketIndex editorial rewrite rule: revise that paragraph until streets, markets, plazas, and mixed-use blocks with constant witness churn changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "The street imposes a honesty filter\u2014in streets, markets, plazas, and mixed-use blocks with constant witness churn, elaborate deception is harder because the environment keeps interrupting the performance. Handoff dialogue runs on timing: the information must be transferred in the window the situation provides, and that window is set by the target's behavior, not the operatives' preference.",
-  "pacing_effect": "Public tempo forces commitment: characters in streets, markets, plazas, and mixed-use blocks with constant witness churn who hesitate visibly lose the window the crowd briefly offered. Handoff pacing is governed by the target's pattern: the scene moves when the subject moves, stalls when the subject stalls, and the operatives must absorb that externally imposed rhythm."
+  "dialogue_effect": "GasketIndex dialogue cue: important lines redirect pressure rather than state it directly. GasketIndex dialogue audit: if candor costs do not change by location, dialogue remains generic. GasketIndex dialogue dynamic: speakers ration information according to overhearing and retaliation risk in streets, markets, plazas, and mixed-use blocks with constant witness churn.",
+  "pacing_effect": "GasketIndex pacing dynamic: tempo should alternate surge and snag as options open and close under streets, markets, plazas, and mixed-use blocks with constant witness churn. GasketIndex pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. GasketIndex pacing cue: acceleration without structural narrowing is ornamental speed."
 }

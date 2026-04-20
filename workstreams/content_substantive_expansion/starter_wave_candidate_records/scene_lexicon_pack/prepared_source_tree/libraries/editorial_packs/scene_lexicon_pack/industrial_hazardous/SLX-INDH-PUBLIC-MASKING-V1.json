@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-PUBLIC-MASKING-V1",
-  "definition": "Maintaining a front on an industrial site means working the shift normally while conducting covert activity\u2014the uniform and routine provide cover but also create witnesses at every checkpoint. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what industrial sites will remember and enforce afterward.",
+  "definition": "Maintaining a front on an industrial site means working the shift normally while conducting covert activity—the uniform and routine provide cover but also create witnesses at every checkpoint. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what industrial sites will remember and enforce afterward.",
   "scene_family": "industrial_hazardous",
   "subtype": "public_masking",
   "environment_type": "active or decommissioned industrial sites with operational hazards",
   "narrative_function": "This record exists for the revision moment when a reader could swap the setting and the scene would still work. That portability is the defect. The record's correction makes the scene depend on shift logs recording everything that happens on the floor for its internal logic.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional floor is alert resignation\u2014characters accept that shift logs recording everything that happens on the floor constrains them but haven't stopped looking for the moment when the cost of maintaining the mask keeps rising creates an opening. The baseline is patience under pressure, not comfort.",
+    "baseline": "The emotional floor is alert resignation—characters accept that shift logs recording everything that happens on the floor constrains them but haven't stopped looking for the moment when the cost of maintaining the mask keeps rising creates an opening. The baseline is patience under pressure, not comfort.",
     "escalation_triggers": [
-      "Tension rises through visibility\u2014what characters are doing becomes harder to conceal as shift logs recording everything that happens on the floor keeps exposing their activity to unwanted observation.",
-      "Pressure increases when lockout procedures constraining movement means their exposure carries real-time consequences rather than deferred ones\u2014witnesses are acting on what they see.",
-      "The ceiling arrives when the cost of maintaining the mask keeps rising requires openly acknowledging what noise levels forcing physical proximity for communication has already made obvious\u2014the gap between pretense and reality becomes unsustainable."
+      "Tension rises through visibility—what characters are doing becomes harder to conceal as shift logs recording everything that happens on the floor keeps exposing their activity to unwanted observation.",
+      "Pressure increases when lockout procedures constraining movement means their exposure carries real-time consequences rather than deferred ones—witnesses are acting on what they see.",
+      "The ceiling arrives when the cost of maintaining the mask keeps rising requires openly acknowledging what noise levels forcing physical proximity for communication has already made obvious—the gap between pretense and reality becomes unsustainable."
     ],
     "release_valves": [
-      "The exhale comes from completing one piece of the problem well\u2014a small success that proves the constraint of shift logs recording everything that happens on the floor doesn't make all success impossible, just harder.",
+      "The exhale comes from completing one piece of the problem well—a small success that proves the constraint of shift logs recording everything that happens on the floor doesn't make all success impossible, just harder.",
       "Additional relief: a moment where the environment briefly cooperates, as if the constraint pauses, giving characters space to consolidate before it reasserts."
     ]
   },
@@ -26,7 +26,7 @@
   ],
   "action_affordances": [
     "Make the first attempt at maintaining a social front while conducting covert operations beneath it bounce off shift logs recording everything that happens on the floor. Let the eventual solution carry fingerprints from the obstacle rather than erase it.",
-    "Treat lockout procedures constraining movement as the moment the room rewrites the instructions for maintaining a social front while conducting covert operations beneath it. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "Treat lockout procedures constraining movement as the moment the room rewrites the instructions for maintaining a social front while conducting covert operations beneath it. Let the adjustment leave residue—lost time, exposed intent, spent goodwill, or visible strain.",
     "Coherence comes from showing how noise levels forcing physical proximity for communication keeps reordering priorities while maintaining a social front while conducting covert operations beneath it is still unfinished. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
@@ -40,9 +40,9 @@
     "Ask what the world now remembers because of lockout procedures constraining movement, then make later scenes live with that answer. This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though loading schedules determining who is where politely accommodates coordinating the performance across co-maskers in real time instead of forcing it onto a different path. A draft that inventories loading schedules determining who is where but lets coordinating the performance across co-maskers in real time proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; coordinating the performance across co-maskers in real time must collide with loading schedules determining who is where to produce something that could not exist in another family. A version where coordinating the performance across co-maskers in real time succeeds on universal dynamics while loading schedules determining who is where provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when loading schedules determining who is where is catalogued without those details forcing a different version of coordinating the performance across co-maskers in real time. If every reference to loading schedules determining who is where could be deleted without changing the outcome of coordinating the performance across co-maskers in real time, the scene was decorating rather than integrating."
+    "DriftGate taboo-one pass condition: setting pressure must force at least one non-portable choice. DriftGate taboo-one check: if the beat map survives relocation, the scene is still substitutable. DriftGate taboo-one warning: naming active or decommissioned industrial sites with operational hazards without decision-branch impact is environmental tokenism.",
+    "DriftGate taboo-two warning: subtype correctness alone does not satisfy this record. DriftGate taboo-two failure mode: vocabulary-only variation is cliché camouflage. DriftGate taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "DriftGate taboo-three warning: concrete detail without causal leverage is false specificity. DriftGate taboo-three failure mode: catalog prose with unchanged mechanics requires revision. DriftGate taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when coordinating the performance across co-maskers in real time produces its result without loading schedules determining who is where having forced a different path than the default. Until loading schedules determining who is where participates in the mechanics of coordinating the performance across co-maskers in real time rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, this scene trains future drafting to underestimate industrial sites\u2014each time the environment fails to constrain, the next scene has less reason to try environmental integration.",
-    "repair_guidance": "The repair begins by identifying the beat where coordinating the performance across co-maskers in real time could succeed without loading schedules determining who is where and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing loading schedules determining who is where from the scene should collapse the mechanics of coordinating the performance across co-maskers in real time\u2014that is the test of successful repair."
+    "downstream_use": "DriftGate entry: route SLX-INDH-PUBLIC-MASKING-V1 to repair when public masking completes after a reader removes the operative pressure of active or decommissioned industrial sites with operational hazards. DriftGate mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. DriftGate acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "Without correction, this scene trains future drafting to underestimate industrial sites—each time the environment fails to constrain, the next scene has less reason to try environmental integration.",
+    "repair_guidance": "DriftGate repair step one: isolate a single hinge beat where public masking succeeds too cleanly and rewrite that hinge first. DriftGate repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. DriftGate repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of active or decommissioned industrial sites with operational hazards."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where coordinating the performance across co-maskers in real time meets loading schedules determining who is where, the shaping instruction must specify how the environment changes the action's available tactics. If loading schedules determining who is where can be dropped from the prompt without changing how coordinating the performance across co-maskers in real time plays out, the instruction was too abstract."
+      "guidance": "DriftGate downstream objective: make public masking depend on place-specific costs, not generic urgency. DriftGate downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. DriftGate downstream prompt rule: require one abandoned option caused by active or decommissioned industrial sites with operational hazards before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how loading schedules determining who is where reshaped the process of coordinating the performance across co-maskers in real time: what access changed, what knowledge shifted, what options closed. A note that strips out how loading schedules determining who is where specifically altered coordinating the performance across co-maskers in real time cannot serve as a downstream contradiction check."
+      "guidance": "DriftGate continuity ledger requirement: log who lost access, who gained information, and who became exposed. DriftGate continuity invalid-state: mentioning active or decommissioned industrial sites with operational hazards without tracing its effect on public masking fails this field. DriftGate continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where coordinating the performance across co-maskers in real time proceeds without loading schedules determining who is where visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where loading schedules determining who is where was described but did not alter how coordinating the performance across co-maskers in real time resolved."
+      "guidance": "DriftGate editorial gate: only then permit line polish or cadence tuning. DriftGate editorial rewrite rule: revise that paragraph until active or decommissioned industrial sites with operational hazards changes route, rank, or reveal timing. DriftGate editorial target: locate the paragraph where public masking appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "Characters in active or decommissioned industrial sites with operational hazards speak in the gaps between machine cycles, shift changes, and alarm intervals\u2014timing is a physical constraint on exchange. Public-masking speech is a performance under observation: characters are simultaneously acting their cover and managing the real exchange underneath it.",
-  "pacing_effect": "The hazard clock of active or decommissioned industrial sites with operational hazards makes every hesitation visible\u2014characters who pause in the wrong moment reveal either courage or incompetence. The masking tempo makes every transition risky: moving between the public performance and the private operation requires a beat that belongs convincingly to both."
+  "dialogue_effect": "DriftGate dialogue dynamic: speakers ration information according to overhearing and retaliation risk in active or decommissioned industrial sites with operational hazards. DriftGate dialogue audit: if candor costs do not change by location, dialogue remains generic. DriftGate dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "DriftGate pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. DriftGate pacing cue: acceleration without structural narrowing is ornamental speed. DriftGate pacing dynamic: tempo should alternate surge and snag as options open and close under active or decommissioned industrial sites with operational hazards."
 }

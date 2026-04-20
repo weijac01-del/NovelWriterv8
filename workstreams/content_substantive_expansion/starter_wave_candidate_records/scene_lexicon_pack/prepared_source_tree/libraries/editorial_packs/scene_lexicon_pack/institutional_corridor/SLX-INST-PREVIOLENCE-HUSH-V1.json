@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-PREVIOLENCE-HUSH-V1",
-  "definition": "Pre-violence quiet in an institutional corridor means the cameras are watching but the space between checkpoints is unsupervised\u2014violence here happens in dead zones. Strip the environment away and the remaining action is unrecognizable\u2014proof that institutional buildings aren't decoration but the scene's actual dramatic engine.",
+  "definition": "Pre-violence quiet in an institutional corridor means the cameras are watching but the space between checkpoints is unsupervised—violence here happens in dead zones. Strip the environment away and the remaining action is unrecognizable—proof that institutional buildings aren't decoration but the scene's actual dramatic engine.",
   "scene_family": "institutional_corridor",
   "subtype": "previolence_hush",
   "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
-  "narrative_function": "The record is diagnostic: it identifies scenes where removing institutional buildings from the text would change nothing about the characters' decisions. If that test passes\u2014if the setting is removable\u2014the scene needs this record's correction.",
+  "narrative_function": "The record is diagnostic: it identifies scenes where removing institutional buildings from the text would change nothing about the characters' decisions. If that test passes—if the setting is removable—the scene needs this record's correction.",
   "emotional_pressure_profile": {
-    "baseline": "Before escalation, the scene's emotional character is watchful compression. form-filling as gatekeeping ritual creates a baseline where every available action has been pre-filtered by the environment\u2014characters don't face open choices but constrained ones, and they know it.",
+    "baseline": "Before escalation, the scene's emotional character is watchful compression. form-filling as gatekeeping ritual creates a baseline where every available action has been pre-filtered by the environment—characters don't face open choices but constrained ones, and they know it.",
     "escalation_triggers": [
-      "Early pressure comes from time\u2014form-filling as gatekeeping ritual creates a deadline that characters didn't expect to matter this much.",
+      "Early pressure comes from time—form-filling as gatekeeping ritual creates a deadline that characters didn't expect to matter this much.",
       "Mid-scene, tension builds in what is not said or moved transforms from background condition to active antagonist when logged movements creating audit trails removes the buffer the characters were relying on.",
       "The top of the escalation arc: characters realize that jurisdictional boundaries splitting authority mid-conversation means their window for action has been closing since the scene began."
     ],
     "release_valves": [
-      "Pressure releases when characters find the specific move the environment hasn't blocked\u2014the one path through form-filling as gatekeeping ritual that the constraint's logic actually permits.",
+      "Pressure releases when characters find the specific move the environment hasn't blocked—the one path through form-filling as gatekeeping ritual that the constraint's logic actually permits.",
       "Another release: delegation that matches capability to constraint, putting the right person in front of the right environmental challenge."
     ]
   },
@@ -40,9 +40,9 @@
     "Do not let the chapter close over the evidence trail attached to logged movements creating audit trails. The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though shift handovers creating information gaps politely accommodates interpreting micro-gestures for aggression signals instead of forcing it onto a different path. A draft that inventories shift handovers creating information gaps but lets interpreting micro-gestures for aggression signals proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; interpreting micro-gestures for aggression signals must collide with shift handovers creating information gaps to produce something that could not exist in another family. A version where interpreting micro-gestures for aggression signals succeeds on universal dynamics while shift handovers creating information gaps provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when shift handovers creating information gaps is catalogued without those details forcing a different version of interpreting micro-gestures for aggression signals. If every reference to shift handovers creating information gaps could be deleted without changing the outcome of interpreting micro-gestures for aggression signals, the scene was decorating rather than integrating."
+    "EmberFrame taboo-one check: if the beat map survives relocation, the scene is still substitutable. EmberFrame taboo-one warning: naming bureaucratic buildings with controlled access and jurisdictional boundaries without decision-branch impact is environmental tokenism. EmberFrame taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "EmberFrame taboo-two failure mode: vocabulary-only variation is cliché camouflage. EmberFrame taboo-two warning: subtype correctness alone does not satisfy this record. EmberFrame taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "EmberFrame taboo-three failure mode: catalog prose with unchanged mechanics requires revision. EmberFrame taboo-three warning: concrete detail without causal leverage is false specificity. EmberFrame taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when interpreting micro-gestures for aggression signals produces its result without shift handovers creating information gaps having forced a different path than the default. Until shift handovers creating information gaps participates in the mechanics of interpreting micro-gestures for aggression signals rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
-    "repair_guidance": "The repair begins by identifying the beat where interpreting micro-gestures for aggression signals could succeed without shift handovers creating information gaps and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing shift handovers creating information gaps from the scene should collapse the mechanics of interpreting micro-gestures for aggression signals\u2014that is the test of successful repair."
+    "downstream_use": "EmberFrame mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. EmberFrame acceptance test: stripping place pressure should force a different failure point or a different winning path. EmberFrame entry: route SLX-INST-PREVIOLENCE-HUSH-V1 to repair when previolence hush completes after a reader removes the operative pressure of bureaucratic buildings with controlled access and jurisdictional boundaries.",
+    "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream—future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
+    "repair_guidance": "EmberFrame repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. EmberFrame repair step one: isolate a single hinge beat where previolence hush succeeds too cleanly and rewrite that hinge first. EmberFrame repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of bureaucratic buildings with controlled access and jurisdictional boundaries."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where interpreting micro-gestures for aggression signals meets shift handovers creating information gaps, the shaping instruction must specify how the environment changes the action's available tactics. If shift handovers creating information gaps can be dropped from the prompt without changing how interpreting micro-gestures for aggression signals plays out, the instruction was too abstract."
+      "guidance": "EmberFrame downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. EmberFrame downstream prompt rule: require one abandoned option caused by bureaucratic buildings with controlled access and jurisdictional boundaries before outcome prose appears. EmberFrame downstream objective: make previolence hush depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how shift handovers creating information gaps reshaped the process of interpreting micro-gestures for aggression signals: what access changed, what knowledge shifted, what options closed. A note that strips out how shift handovers creating information gaps specifically altered interpreting micro-gestures for aggression signals cannot serve as a downstream contradiction check."
+      "guidance": "EmberFrame continuity invalid-state: mentioning bureaucratic buildings with controlled access and jurisdictional boundaries without tracing its effect on previolence hush fails this field. EmberFrame continuity ledger requirement: log who lost access, who gained information, and who became exposed. EmberFrame continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where interpreting micro-gestures for aggression signals proceeds without shift handovers creating information gaps visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where shift handovers creating information gaps was described but did not alter how interpreting micro-gestures for aggression signals resolved."
+      "guidance": "EmberFrame editorial rewrite rule: revise that paragraph until bureaucratic buildings with controlled access and jurisdictional boundaries changes route, rank, or reveal timing. EmberFrame editorial target: locate the paragraph where previolence hush appears solved before the environment charges a cost. EmberFrame editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "Characters in bureaucratic buildings with controlled access and jurisdictional boundaries manage two conversations at once: the exchange with the person in front of them and the exchange with the institution listening behind the wall. Quiet-before-violence dialogue is compressed: characters say in one sentence what would normally require a conversation, because the window for speech is closing.",
-  "pacing_effect": "Pacing in bureaucratic buildings with controlled access and jurisdictional boundaries is shaped by surveillance cycles: the building watches at regular intervals, and the gaps between those intervals are where action lives. Pre-violence pacing should feel like a countdown that does not announce its numbers\u2014characters sense the approach but cannot calibrate when it arrives."
+  "dialogue_effect": "EmberFrame dialogue audit: if candor costs do not change by location, dialogue remains generic. EmberFrame dialogue dynamic: speakers ration information according to overhearing and retaliation risk in bureaucratic buildings with controlled access and jurisdictional boundaries. EmberFrame dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "EmberFrame pacing cue: acceleration without structural narrowing is ornamental speed. EmberFrame pacing dynamic: tempo should alternate surge and snag as options open and close under bureaucratic buildings with controlled access and jurisdictional boundaries. EmberFrame pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

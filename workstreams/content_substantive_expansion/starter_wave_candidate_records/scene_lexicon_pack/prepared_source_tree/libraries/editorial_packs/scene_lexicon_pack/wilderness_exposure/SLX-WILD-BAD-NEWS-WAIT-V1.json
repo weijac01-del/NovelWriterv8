@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-BAD-NEWS-WAIT-V1",
-  "definition": "Waiting for bad news in wilderness means you cannot be reached\u2014no signal, no messenger, no way to know until you return to range\u2014and the walk back becomes its own ordeal of imagination. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014enduring the interval before confirmation of feared information under conditions that make the standard approach impossible.",
+  "definition": "Waiting for bad news in wilderness means you cannot be reached—no signal, no messenger, no way to know until you return to range—and the walk back becomes its own ordeal of imagination. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial—enduring the interval before confirmation of feared information under conditions that make the standard approach impossible.",
   "scene_family": "wilderness_exposure",
   "subtype": "bad_news_wait",
   "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
   "narrative_function": "This record answers the question: what does enduring the interval before confirmation of feared information look like when supply limits creating zero-sum resource conflicts is not atmosphere but operating constraint? A scene that correctly uses this record cannot be transplanted to another setting without rewriting all character decisions.",
   "emotional_pressure_profile": {
-    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that anticipatory dread distorts all other activity and simultaneously aware that supply limits creating zero-sum resource conflicts limits their response options. The resulting baseline is vigilance without action\u2014expensive, exhausting, unsustainable.",
+    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that anticipatory dread distorts all other activity and simultaneously aware that supply limits creating zero-sum resource conflicts limits their response options. The resulting baseline is vigilance without action—expensive, exhausting, unsustainable.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about supply limits creating zero-sum resource conflicts that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when anticipatory dread distorts all other activity interacts with isolation removing witness and rescue simultaneously to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "Tension builds through knowledge—characters learn something about supply limits creating zero-sum resource conflicts that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when anticipatory dread distorts all other activity interacts with isolation removing witness and rescue simultaneously to produce a problem that neither could create alone—the combination is worse than the sum.",
       "The ceiling: terrain dictating pace regardless of urgency removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs—patience becoming strategy rather than weakness.",
       "Another easing: discovering allies among people who already know how to navigate supply limits creating zero-sum resource conflicts and are willing to share that knowledge."
     ]
   },
@@ -40,9 +40,9 @@
     "The scene should leave material residue behind, and isolation removing witness and rescue simultaneously tells you which residue matters most. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though distance from help making every injury consequential politely accommodates deciding what to confess or arrange during the interval instead of forcing it onto a different path. A draft that inventories distance from help making every injury consequential but lets deciding what to confess or arrange during the interval proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; deciding what to confess or arrange during the interval must collide with distance from help making every injury consequential to produce something that could not exist in another family. A version where deciding what to confess or arrange during the interval succeeds on universal dynamics while distance from help making every injury consequential provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when distance from help making every injury consequential is catalogued without those details forcing a different version of deciding what to confess or arrange during the interval. If every reference to distance from help making every injury consequential could be deleted without changing the outcome of deciding what to confess or arrange during the interval, the scene was decorating rather than integrating."
+    "JunctionBridge taboo-one warning: naming open terrain, forests, mountains, and locations where weather and distance dominate without decision-branch impact is environmental tokenism. JunctionBridge taboo-one check: if the beat map survives relocation, the scene is still substitutable. JunctionBridge taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "JunctionBridge taboo-two check: outcomes must become non-transferable under this family pressure pattern. JunctionBridge taboo-two warning: subtype correctness alone does not satisfy this record. JunctionBridge taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "JunctionBridge taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. JunctionBridge taboo-three warning: concrete detail without causal leverage is false specificity. JunctionBridge taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when deciding what to confess or arrange during the interval produces its result without distance from help making every injury consequential having forced a different path than the default. Until distance from help making every injury consequential participates in the mechanics of deciding what to confess or arrange during the interval rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this produces a scene where competence at enduring the interval before confirmation of feared information is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "The repair begins by identifying the beat where deciding what to confess or arrange during the interval could succeed without distance from help making every injury consequential and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing distance from help making every injury consequential from the scene should collapse the mechanics of deciding what to confess or arrange during the interval\u2014that is the test of successful repair."
+    "downstream_use": "JunctionBridge entry: route SLX-WILD-BAD-NEWS-WAIT-V1 to repair when bad news wait completes after a reader removes the operative pressure of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionBridge acceptance test: stripping place pressure should force a different failure point or a different winning path. JunctionBridge mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Skipping this produces a scene where competence at enduring the interval before confirmation of feared information is demonstrated without competence at reading the space—characters who should be constrained operate freely, breaking reader trust.",
+    "repair_guidance": "JunctionBridge repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionBridge repair step one: isolate a single hinge beat where bad news wait succeeds too cleanly and rewrite that hinge first. JunctionBridge repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where deciding what to confess or arrange during the interval meets distance from help making every injury consequential, the shaping instruction must specify how the environment changes the action's available tactics. If distance from help making every injury consequential can be dropped from the prompt without changing how deciding what to confess or arrange during the interval plays out, the instruction was too abstract."
+      "guidance": "JunctionBridge downstream prompt rule: require one abandoned option caused by open terrain, forests, mountains, and locations where weather and distance dominate before outcome prose appears. JunctionBridge downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. JunctionBridge downstream objective: make bad news wait depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how distance from help making every injury consequential reshaped the process of deciding what to confess or arrange during the interval: what access changed, what knowledge shifted, what options closed. A note that strips out how distance from help making every injury consequential specifically altered deciding what to confess or arrange during the interval cannot serve as a downstream contradiction check."
+      "guidance": "JunctionBridge continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. JunctionBridge continuity ledger requirement: log who lost access, who gained information, and who became exposed. JunctionBridge continuity invalid-state: mentioning open terrain, forests, mountains, and locations where weather and distance dominate without tracing its effect on bad news wait fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where deciding what to confess or arrange during the interval proceeds without distance from help making every injury consequential visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where distance from help making every injury consequential was described but did not alter how deciding what to confess or arrange during the interval resolved."
+      "guidance": "JunctionBridge editorial target: locate the paragraph where bad news wait appears solved before the environment charges a cost. JunctionBridge editorial rewrite rule: revise that paragraph until open terrain, forests, mountains, and locations where weather and distance dominate changes route, rank, or reveal timing. JunctionBridge editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "In open terrain, forests, mountains, and locations where weather and distance dominate, speech competes with weather, distance, and physical effort; the environment actively works against extended conversation. In this register, the kindest thing a character can say is often the least honest, and the scene should let that tension sit unresolved.",
-  "pacing_effect": "The rhythm of open terrain, forests, mountains, and locations where weather and distance dominate is weather-driven: conditions change the tempo of everything, and characters must pace themselves to what the sky permits. The wait should feel like a resource that is running out\u2014each minute that passes without the news brings the scene closer to a threshold where the waiting itself becomes the crisis."
+  "dialogue_effect": "JunctionBridge dialogue cue: important lines redirect pressure rather than state it directly. JunctionBridge dialogue dynamic: speakers ration information according to overhearing and retaliation risk in open terrain, forests, mountains, and locations where weather and distance dominate. JunctionBridge dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "JunctionBridge pacing dynamic: tempo should alternate surge and snag as options open and close under open terrain, forests, mountains, and locations where weather and distance dominate. JunctionBridge pacing cue: acceleration without structural narrowing is ornamental speed. JunctionBridge pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-FALSE-REASSURANCE-V1",
-  "definition": "False reassurance on a factory floor exploits the gap between visible safety theater (signs, equipment, procedures) and actual risk levels known only to specialists. The dramatic specificity comes from how offering comfort that conceals genuine danger from the recipient must happen inside industrial sites\u2014the setting reshapes what counts as success, failure, and consequence.",
+  "definition": "False reassurance on a factory floor exploits the gap between visible safety theater (signs, equipment, procedures) and actual risk levels known only to specialists. The dramatic specificity comes from how offering comfort that conceals genuine danger from the recipient must happen inside industrial sites—the setting reshapes what counts as success, failure, and consequence.",
   "scene_family": "industrial_hazardous",
   "subtype": "false_reassurance",
   "environment_type": "active or decommissioned industrial sites with operational hazards",
-  "narrative_function": "Belongs in the editorial process when offering comfort that conceals genuine danger from the recipient sounds competent but could happen anywhere. The record insists on environmental entanglement\u2014contamination zones creating hard boundaries must appear in the scene's actual plot logic, not just its sensory layer.",
+  "narrative_function": "Belongs in the editorial process when offering comfort that conceals genuine danger from the recipient sounds competent but could happen anywhere. The record insists on environmental entanglement—contamination zones creating hard boundaries must appear in the scene's actual plot logic, not just its sensory layer.",
   "emotional_pressure_profile": {
     "baseline": "Before the scene's own drama begins, characters are already spending effort on environmental management. contamination zones creating hard boundaries is the ongoing tax that drains resources before the central problem can claim them.",
     "escalation_triggers": [
       "Pressure rises when contamination zones creating hard boundaries stops being manageable background and starts actively interfering with the characters' primary objective.",
-      "The midpoint hardens when the gap between stated safety and actual risk widens visibly and shift logs recording everything that happens on the floor collide\u2014what characters could previously handle as separate problems fuses into a single impossible demand.",
-      "Ceiling arrives when lockout procedures constraining movement reveals accumulated cost that characters have been ignoring\u2014the bill comes due simultaneously with the primary crisis."
+      "The midpoint hardens when the gap between stated safety and actual risk widens visibly and shift logs recording everything that happens on the floor collide—what characters could previously handle as separate problems fuses into a single impossible demand.",
+      "Ceiling arrives when lockout procedures constraining movement reveals accumulated cost that characters have been ignoring—the bill comes due simultaneously with the primary crisis."
     ],
     "release_valves": [
-      "Tension drops when characters stop fighting contamination zones creating hard boundaries and start incorporating it\u2014accepting the constraint paradoxically opens paths that resistance blocked.",
-      "A second release comes from honest naming\u2014characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
+      "Tension drops when characters stop fighting contamination zones creating hard boundaries and start incorporating it—accepting the constraint paradoxically opens paths that resistance blocked.",
+      "A second release comes from honest naming—characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
     ]
   },
   "sensory_channels": [
@@ -40,9 +40,9 @@
     "Save the practical consequences of shift logs recording everything that happens on the floor, not just the feeling that something intense occurred. This is the anti-reset check for the chapter sequence that follows."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though shift-change timing creating witness windows politely accommodates sustaining the performance while internal evidence contradicts it instead of forcing it onto a different path. A draft that inventories shift-change timing creating witness windows but lets sustaining the performance while internal evidence contradicts it proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; sustaining the performance while internal evidence contradicts it must collide with shift-change timing creating witness windows to produce something that could not exist in another family. A version where sustaining the performance while internal evidence contradicts it succeeds on universal dynamics while shift-change timing creating witness windows provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when shift-change timing creating witness windows is catalogued without those details forcing a different version of sustaining the performance while internal evidence contradicts it. If every reference to shift-change timing creating witness windows could be deleted without changing the outcome of sustaining the performance while internal evidence contradicts it, the scene was decorating rather than integrating."
+    "DriftDelta taboo-one check: if the beat map survives relocation, the scene is still substitutable. DriftDelta taboo-one warning: naming active or decommissioned industrial sites with operational hazards without decision-branch impact is environmental tokenism. DriftDelta taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "DriftDelta taboo-two failure mode: vocabulary-only variation is cliché camouflage. DriftDelta taboo-two warning: subtype correctness alone does not satisfy this record. DriftDelta taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "DriftDelta taboo-three failure mode: catalog prose with unchanged mechanics requires revision. DriftDelta taboo-three warning: concrete detail without causal leverage is false specificity. DriftDelta taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when sustaining the performance while internal evidence contradicts it produces its result without shift-change timing creating witness windows having forced a different path than the default. Until shift-change timing creating witness windows participates in the mechanics of sustaining the performance while internal evidence contradicts it rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what industrial sites would actually do to its participants\u2014either understating damage or overstating recovery capacity.",
-    "repair_guidance": "The repair begins by identifying the beat where sustaining the performance while internal evidence contradicts it could succeed without shift-change timing creating witness windows and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing shift-change timing creating witness windows from the scene should collapse the mechanics of sustaining the performance while internal evidence contradicts it\u2014that is the test of successful repair."
+    "downstream_use": "DriftDelta mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. DriftDelta acceptance test: stripping place pressure should force a different failure point or a different winning path. DriftDelta entry: route SLX-INDH-FALSE-REASSURANCE-V1 to repair when false reassurance completes after a reader removes the operative pressure of active or decommissioned industrial sites with operational hazards.",
+    "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what industrial sites would actually do to its participants—either understating damage or overstating recovery capacity.",
+    "repair_guidance": "DriftDelta repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. DriftDelta repair step one: isolate a single hinge beat where false reassurance succeeds too cleanly and rewrite that hinge first. DriftDelta repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of active or decommissioned industrial sites with operational hazards."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where sustaining the performance while internal evidence contradicts it meets shift-change timing creating witness windows, the shaping instruction must specify how the environment changes the action's available tactics. If shift-change timing creating witness windows can be dropped from the prompt without changing how sustaining the performance while internal evidence contradicts it plays out, the instruction was too abstract."
+      "guidance": "DriftDelta downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. DriftDelta downstream prompt rule: require one abandoned option caused by active or decommissioned industrial sites with operational hazards before outcome prose appears. DriftDelta downstream objective: make false reassurance depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how shift-change timing creating witness windows reshaped the process of sustaining the performance while internal evidence contradicts it: what access changed, what knowledge shifted, what options closed. A note that strips out how shift-change timing creating witness windows specifically altered sustaining the performance while internal evidence contradicts it cannot serve as a downstream contradiction check."
+      "guidance": "DriftDelta continuity invalid-state: mentioning active or decommissioned industrial sites with operational hazards without tracing its effect on false reassurance fails this field. DriftDelta continuity ledger requirement: log who lost access, who gained information, and who became exposed. DriftDelta continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where sustaining the performance while internal evidence contradicts it proceeds without shift-change timing creating witness windows visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where shift-change timing creating witness windows was described but did not alter how sustaining the performance while internal evidence contradicts it resolved."
+      "guidance": "DriftDelta editorial rewrite rule: revise that paragraph until active or decommissioned industrial sites with operational hazards changes route, rank, or reveal timing. DriftDelta editorial target: locate the paragraph where false reassurance appears solved before the environment charges a cost. DriftDelta editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "The hazard profile of active or decommissioned industrial sites with operational hazards makes verbal miscommunication lethal; every instruction carries the weight of potential injury. False comfort in dialogue should create a shared fiction that both parties maintain\u2014the scene's tension comes from who breaks the fiction first and why.",
-  "pacing_effect": "Equipment cycles dictate the available windows\u2014in active or decommissioned industrial sites with operational hazards, characters can only act during safe intervals, and the hazard profile compresses the timeline between those windows. The reassurance register creates a tempo of maintenance: characters must keep the fiction running, and the effort of that maintenance accumulates as the scene progresses."
+  "dialogue_effect": "DriftDelta dialogue audit: if candor costs do not change by location, dialogue remains generic. DriftDelta dialogue dynamic: speakers ration information according to overhearing and retaliation risk in active or decommissioned industrial sites with operational hazards. DriftDelta dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "DriftDelta pacing cue: acceleration without structural narrowing is ornamental speed. DriftDelta pacing dynamic: tempo should alternate surge and snag as options open and close under active or decommissioned industrial sites with operational hazards. DriftDelta pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

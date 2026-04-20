@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-STATUS-NEGOTIATION-V1",
-  "definition": "Status bargaining on a factory floor means the currency is technical competence\u2014who can shut down the line, who understands the chemistry, who the insurance company will believe. The scene exists to demonstrate that bargaining for position, access, or authority through display and concession takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
+  "definition": "Status bargaining on a factory floor means the currency is technical competence—who can shut down the line, who understands the chemistry, who the insurance company will believe. The scene exists to demonstrate that bargaining for position, access, or authority through display and concession takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
   "scene_family": "industrial_hazardous",
   "subtype": "status_negotiation",
   "environment_type": "active or decommissioned industrial sites with operational hazards",
-  "narrative_function": "This targets the specific failure where every gesture is simultaneously offer and threat operates independently of setting. In a correctly written version, contamination zones creating hard boundaries doesn't merely complicate\u2014it determines which approaches are even available and which are foreclosed.",
+  "narrative_function": "This targets the specific failure where every gesture is simultaneously offer and threat operates independently of setting. In a correctly written version, contamination zones creating hard boundaries doesn't merely complicate—it determines which approaches are even available and which are foreclosed.",
   "emotional_pressure_profile": {
-    "baseline": "Ground-level emotion registers as divided attention\u2014characters must simultaneously track every gesture is simultaneously offer and threat and manage the ongoing constraint of contamination zones creating hard boundaries. Neither can be ignored, and neither pauses while they address the other.",
+    "baseline": "Ground-level emotion registers as divided attention—characters must simultaneously track every gesture is simultaneously offer and threat and manage the ongoing constraint of contamination zones creating hard boundaries. Neither can be ignored, and neither pauses while they address the other.",
     "escalation_triggers": [
-      "Tension increases through accumulation\u2014contamination zones creating hard boundaries doesn't spike but steadily narrows the available options until characters notice how little room remains.",
+      "Tension increases through accumulation—contamination zones creating hard boundaries doesn't spike but steadily narrows the available options until characters notice how little room remains.",
       "The scene tips when characters try to address every gesture is simultaneously offer and threat and discover that shift logs recording everything that happens on the floor has been quietly removing their fallback positions.",
       "Maximum pressure arrives not from a dramatic event but from the recognition that lockout procedures constraining movement has made their original plan impossible without announcing the change."
     ],
     "release_valves": [
-      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
+      "Relief comes not from resolution but from shared recognition—characters confirming that they all see the same constraint stops the isolation of individual strain.",
       "The second easing point: discovering that contamination zones creating hard boundaries has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
     ]
   },
@@ -40,9 +40,9 @@
     "Hold onto the broken things, the observers, and the narrowed options that shift logs recording everything that happens on the floor puts into circulation. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though temperature extremes shortening decision time politely accommodates managing the gap between claimed and actual authority instead of forcing it onto a different path. A draft that inventories temperature extremes shortening decision time but lets managing the gap between claimed and actual authority proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; managing the gap between claimed and actual authority must collide with temperature extremes shortening decision time to produce something that could not exist in another family. A version where managing the gap between claimed and actual authority succeeds on universal dynamics while temperature extremes shortening decision time provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when temperature extremes shortening decision time is catalogued without those details forcing a different version of managing the gap between claimed and actual authority. If every reference to temperature extremes shortening decision time could be deleted without changing the outcome of managing the gap between claimed and actual authority, the scene was decorating rather than integrating."
+    "DriftHelix taboo-one warning: naming active or decommissioned industrial sites with operational hazards without decision-branch impact is environmental tokenism. DriftHelix taboo-one check: if the beat map survives relocation, the scene is still substitutable. DriftHelix taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "DriftHelix taboo-two check: outcomes must become non-transferable under this family pressure pattern. DriftHelix taboo-two warning: subtype correctness alone does not satisfy this record. DriftHelix taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "DriftHelix taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. DriftHelix taboo-three warning: concrete detail without causal leverage is false specificity. DriftHelix taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when managing the gap between claimed and actual authority produces its result without temperature extremes shortening decision time having forced a different path than the default. Until temperature extremes shortening decision time participates in the mechanics of managing the gap between claimed and actual authority rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility\u2014characters act as though industrial sites have no physics, no memory, no logic.",
-    "repair_guidance": "The repair begins by identifying the beat where managing the gap between claimed and actual authority could succeed without temperature extremes shortening decision time and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing temperature extremes shortening decision time from the scene should collapse the mechanics of managing the gap between claimed and actual authority\u2014that is the test of successful repair."
+    "downstream_use": "DriftHelix entry: route SLX-INDH-STATUS-NEGOTIATION-V1 to repair when status negotiation completes after a reader removes the operative pressure of active or decommissioned industrial sites with operational hazards. DriftHelix acceptance test: stripping place pressure should force a different failure point or a different winning path. DriftHelix mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility—characters act as though industrial sites have no physics, no memory, no logic.",
+    "repair_guidance": "DriftHelix repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of active or decommissioned industrial sites with operational hazards. DriftHelix repair step one: isolate a single hinge beat where status negotiation succeeds too cleanly and rewrite that hinge first. DriftHelix repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where managing the gap between claimed and actual authority meets temperature extremes shortening decision time, the shaping instruction must specify how the environment changes the action's available tactics. If temperature extremes shortening decision time can be dropped from the prompt without changing how managing the gap between claimed and actual authority plays out, the instruction was too abstract."
+      "guidance": "DriftHelix downstream prompt rule: require one abandoned option caused by active or decommissioned industrial sites with operational hazards before outcome prose appears. DriftHelix downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. DriftHelix downstream objective: make status negotiation depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how temperature extremes shortening decision time reshaped the process of managing the gap between claimed and actual authority: what access changed, what knowledge shifted, what options closed. A note that strips out how temperature extremes shortening decision time specifically altered managing the gap between claimed and actual authority cannot serve as a downstream contradiction check."
+      "guidance": "DriftHelix continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. DriftHelix continuity ledger requirement: log who lost access, who gained information, and who became exposed. DriftHelix continuity invalid-state: mentioning active or decommissioned industrial sites with operational hazards without tracing its effect on status negotiation fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where managing the gap between claimed and actual authority proceeds without temperature extremes shortening decision time visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where temperature extremes shortening decision time was described but did not alter how managing the gap between claimed and actual authority resolved."
+      "guidance": "DriftHelix editorial target: locate the paragraph where status negotiation appears solved before the environment charges a cost. DriftHelix editorial rewrite rule: revise that paragraph until active or decommissioned industrial sites with operational hazards changes route, rank, or reveal timing. DriftHelix editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "In active or decommissioned industrial sites with operational hazards, the gap between what characters mean and what gets heard is widened by noise, distance, and protective equipment. Status speech reveals its stakes through rhythm: the person controlling the pace of the conversation is usually controlling the negotiation.",
-  "pacing_effect": "In active or decommissioned industrial sites with operational hazards, the gap between thinking and acting is measured in physical risk; the pacing should make that translation cost visible. The status register creates a tempo of assessment: characters pause to evaluate, advance to test, and retreat to regroup, and those cycles are the scene's rhythm."
+  "dialogue_effect": "DriftHelix dialogue cue: important lines redirect pressure rather than state it directly. DriftHelix dialogue dynamic: speakers ration information according to overhearing and retaliation risk in active or decommissioned industrial sites with operational hazards. DriftHelix dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "DriftHelix pacing dynamic: tempo should alternate surge and snag as options open and close under active or decommissioned industrial sites with operational hazards. DriftHelix pacing cue: acceleration without structural narrowing is ornamental speed. DriftHelix pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-AFTERSHOCK-TRIAGE-V1",
-  "definition": "Triage on a factory floor after disaster means hazmat protocols compete with rescue urgency\u2014you cannot reach the wounded without protective equipment that takes minutes to don. What makes this irreducible to genre: sorting what can still be saved after the worst has already happened cannot proceed by its standard logic here because industrial sites impose constraints that redirect the entire operation.",
+  "definition": "Triage on a factory floor after disaster means hazmat protocols compete with rescue urgency—you cannot reach the wounded without protective equipment that takes minutes to don. What makes this irreducible to genre: sorting what can still be saved after the worst has already happened cannot proceed by its standard logic here because industrial sites impose constraints that redirect the entire operation.",
   "scene_family": "industrial_hazardous",
   "subtype": "aftershock_triage",
   "environment_type": "active or decommissioned industrial sites with operational hazards",
-  "narrative_function": "Apply during revision when characters accomplish sorting what can still be saved after the worst has already happened without visible environmental resistance. The scene should feel like industrial sites have opinions about what's happening\u2014noise levels forcing physical proximity for communication should function as an active participant, not a passive container.",
+  "narrative_function": "Apply during revision when characters accomplish sorting what can still be saved after the worst has already happened without visible environmental resistance. The scene should feel like industrial sites have opinions about what's happening—noise levels forcing physical proximity for communication should function as an active participant, not a passive container.",
   "emotional_pressure_profile": {
     "baseline": "The resting state here is productive discomfort. Characters enter knowing that triage forces visible ranking of losses will eventually demand action, but the environment's own rhythm (noise levels forcing physical proximity for communication) determines when and how that demand arrives. Patience itself costs something.",
     "escalation_triggers": [
@@ -15,7 +15,7 @@
       "Peak: the environment's memory (shift logs recording everything that happens on the floor) produces consequences that make the characters' previous choices look worse in retrospect."
     ],
     "release_valves": [
-      "The scene exhales when someone demonstrates competence at navigating the environment's constraint\u2014showing that noise levels forcing physical proximity for communication can be worked with, not just endured.",
+      "The scene exhales when someone demonstrates competence at navigating the environment's constraint—showing that noise levels forcing physical proximity for communication can be worked with, not just endured.",
       "Additional relief arrives through precision: a well-timed action that threads the narrow gap the environment still leaves open."
     ]
   },
@@ -40,9 +40,9 @@
     "A later scene should be able to trip over the residue left by contamination zones creating hard boundaries. When the carry-forward list is missing, everything after the scene becomes suspiciously convenient."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though machinery noise covering conversation politely accommodates establishing a triage perimeter before panic spreads instead of forcing it onto a different path. A draft that inventories machinery noise covering conversation but lets establishing a triage perimeter before panic spreads proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; establishing a triage perimeter before panic spreads must collide with machinery noise covering conversation to produce something that could not exist in another family. A version where establishing a triage perimeter before panic spreads succeeds on universal dynamics while machinery noise covering conversation provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when machinery noise covering conversation is catalogued without those details forcing a different version of establishing a triage perimeter before panic spreads. If every reference to machinery noise covering conversation could be deleted without changing the outcome of establishing a triage perimeter before panic spreads, the scene was decorating rather than integrating."
+    "DriftArc taboo-one pass condition: setting pressure must force at least one non-portable choice. DriftArc taboo-one check: if the beat map survives relocation, the scene is still substitutable. DriftArc taboo-one warning: naming active or decommissioned industrial sites with operational hazards without decision-branch impact is environmental tokenism.",
+    "DriftArc taboo-two warning: subtype correctness alone does not satisfy this record. DriftArc taboo-two failure mode: vocabulary-only variation is cliché camouflage. DriftArc taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "DriftArc taboo-three warning: concrete detail without causal leverage is false specificity. DriftArc taboo-three failure mode: catalog prose with unchanged mechanics requires revision. DriftArc taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when establishing a triage perimeter before panic spreads produces its result without machinery noise covering conversation having forced a different path than the default. Until machinery noise covering conversation participates in the mechanics of establishing a triage perimeter before panic spreads rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
-    "repair_guidance": "The repair begins by identifying the beat where establishing a triage perimeter before panic spreads could succeed without machinery noise covering conversation and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing machinery noise covering conversation from the scene should collapse the mechanics of establishing a triage perimeter before panic spreads\u2014that is the test of successful repair."
+    "downstream_use": "DriftArc entry: route SLX-INDH-AFTERSHOCK-TRIAGE-V1 to repair when aftershock triage completes after a reader removes the operative pressure of active or decommissioned industrial sites with operational hazards. DriftArc mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. DriftArc acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt—consequences the setting should have imposed were never registered or paid.",
+    "repair_guidance": "DriftArc repair step one: isolate a single hinge beat where aftershock triage succeeds too cleanly and rewrite that hinge first. DriftArc repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. DriftArc repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of active or decommissioned industrial sites with operational hazards."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where establishing a triage perimeter before panic spreads meets machinery noise covering conversation, the shaping instruction must specify how the environment changes the action's available tactics. If machinery noise covering conversation can be dropped from the prompt without changing how establishing a triage perimeter before panic spreads plays out, the instruction was too abstract."
+      "guidance": "DriftArc downstream objective: make aftershock triage depend on place-specific costs, not generic urgency. DriftArc downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. DriftArc downstream prompt rule: require one abandoned option caused by active or decommissioned industrial sites with operational hazards before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how machinery noise covering conversation reshaped the process of establishing a triage perimeter before panic spreads: what access changed, what knowledge shifted, what options closed. A note that strips out how machinery noise covering conversation specifically altered establishing a triage perimeter before panic spreads cannot serve as a downstream contradiction check."
+      "guidance": "DriftArc continuity ledger requirement: log who lost access, who gained information, and who became exposed. DriftArc continuity invalid-state: mentioning active or decommissioned industrial sites with operational hazards without tracing its effect on aftershock triage fails this field. DriftArc continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where establishing a triage perimeter before panic spreads proceeds without machinery noise covering conversation visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where machinery noise covering conversation was described but did not alter how establishing a triage perimeter before panic spreads resolved."
+      "guidance": "DriftArc editorial gate: only then permit line polish or cadence tuning. DriftArc editorial rewrite rule: revise that paragraph until active or decommissioned industrial sites with operational hazards changes route, rank, or reveal timing. DriftArc editorial target: locate the paragraph where aftershock triage appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "Industrial noise reshapes dialogue\u2014characters in active or decommissioned industrial sites with operational hazards must shout essentials and abandon nuance to the machinery. The triage register forces characters to prioritize communication the same way they prioritize casualties\u2014what matters most gets said first.",
-  "pacing_effect": "Industrial pacing is machine-set\u2014active or decommissioned industrial sites with operational hazards provides a tempo of shift changes, equipment cycles, and safety windows that characters must work inside. Post-crisis tempo separates the immediate response from the longer reckoning; the scene should feel the transition from emergency speed to assessment speed."
+  "dialogue_effect": "DriftArc dialogue dynamic: speakers ration information according to overhearing and retaliation risk in active or decommissioned industrial sites with operational hazards. DriftArc dialogue audit: if candor costs do not change by location, dialogue remains generic. DriftArc dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "DriftArc pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. DriftArc pacing cue: acceleration without structural narrowing is ornamental speed. DriftArc pacing dynamic: tempo should alternate surge and snag as options open and close under active or decommissioned industrial sites with operational hazards."
 }

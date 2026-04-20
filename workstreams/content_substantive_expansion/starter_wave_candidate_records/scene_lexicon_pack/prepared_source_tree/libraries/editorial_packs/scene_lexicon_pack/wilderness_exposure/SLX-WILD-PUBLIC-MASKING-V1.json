@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-PUBLIC-MASKING-V1",
-  "definition": "Masking in wilderness means faking competence\u2014pretending you know the route, can read the weather, aren't lost\u2014because admitting weakness here invites abandonment or exploitation. What makes this irreducible to genre: maintaining a social front while conducting covert operations beneath it cannot proceed by its standard logic here because open terrain impose constraints that redirect the entire operation.",
+  "definition": "Masking in wilderness means faking competence—pretending you know the route, can read the weather, aren't lost—because admitting weakness here invites abandonment or exploitation. What makes this irreducible to genre: maintaining a social front while conducting covert operations beneath it cannot proceed by its standard logic here because open terrain impose constraints that redirect the entire operation.",
   "scene_family": "wilderness_exposure",
   "subtype": "public_masking",
   "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
-  "narrative_function": "Apply during revision when characters accomplish maintaining a social front while conducting covert operations beneath it without visible environmental resistance. The scene should feel like open terrain have opinions about what's happening\u2014weather foreclosure eliminating options mid-scene should function as an active participant, not a passive container.",
+  "narrative_function": "Apply during revision when characters accomplish maintaining a social front while conducting covert operations beneath it without visible environmental resistance. The scene should feel like open terrain have opinions about what's happening—weather foreclosure eliminating options mid-scene should function as an active participant, not a passive container.",
   "emotional_pressure_profile": {
     "baseline": "The resting state here is productive discomfort. Characters enter knowing that the cost of maintaining the mask keeps rising will eventually demand action, but the environment's own rhythm (weather foreclosure eliminating options mid-scene) determines when and how that demand arrives. Patience itself costs something.",
     "escalation_triggers": [
@@ -15,7 +15,7 @@
       "Peak: the environment's memory (isolation removing witness and rescue simultaneously) produces consequences that make the characters' previous choices look worse in retrospect."
     ],
     "release_valves": [
-      "The scene exhales when someone demonstrates competence at navigating the environment's constraint\u2014showing that weather foreclosure eliminating options mid-scene can be worked with, not just endured.",
+      "The scene exhales when someone demonstrates competence at navigating the environment's constraint—showing that weather foreclosure eliminating options mid-scene can be worked with, not just endured.",
       "Additional relief arrives through precision: a well-timed action that threads the narrow gap the environment still leaves open."
     ]
   },
@@ -40,9 +40,9 @@
     "A later scene should be able to trip over the residue left by supply limits creating zero-sum resource conflicts. If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though maps and local knowledge determining survival politely accommodates identifying which observer threatens the front most instead of forcing it onto a different path. A draft that inventories maps and local knowledge determining survival but lets identifying which observer threatens the front most proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; identifying which observer threatens the front most must collide with maps and local knowledge determining survival to produce something that could not exist in another family. A version where identifying which observer threatens the front most succeeds on universal dynamics while maps and local knowledge determining survival provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when maps and local knowledge determining survival is catalogued without those details forcing a different version of identifying which observer threatens the front most. If every reference to maps and local knowledge determining survival could be deleted without changing the outcome of identifying which observer threatens the front most, the scene was decorating rather than integrating."
+    "JunctionGate taboo-one pass condition: setting pressure must force at least one non-portable choice. JunctionGate taboo-one check: if the beat map survives relocation, the scene is still substitutable. JunctionGate taboo-one warning: naming open terrain, forests, mountains, and locations where weather and distance dominate without decision-branch impact is environmental tokenism.",
+    "JunctionGate taboo-two warning: subtype correctness alone does not satisfy this record. JunctionGate taboo-two failure mode: vocabulary-only variation is cliché camouflage. JunctionGate taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "JunctionGate taboo-three warning: concrete detail without causal leverage is false specificity. JunctionGate taboo-three failure mode: catalog prose with unchanged mechanics requires revision. JunctionGate taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when identifying which observer threatens the front most produces its result without maps and local knowledge determining survival having forced a different path than the default. Until maps and local knowledge determining survival participates in the mechanics of identifying which observer threatens the front most rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
-    "repair_guidance": "The repair begins by identifying the beat where identifying which observer threatens the front most could succeed without maps and local knowledge determining survival and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing maps and local knowledge determining survival from the scene should collapse the mechanics of identifying which observer threatens the front most\u2014that is the test of successful repair."
+    "downstream_use": "JunctionGate entry: route SLX-WILD-PUBLIC-MASKING-V1 to repair when public masking completes after a reader removes the operative pressure of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionGate mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. JunctionGate acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt—consequences the setting should have imposed were never registered or paid.",
+    "repair_guidance": "JunctionGate repair step one: isolate a single hinge beat where public masking succeeds too cleanly and rewrite that hinge first. JunctionGate repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. JunctionGate repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of open terrain, forests, mountains, and locations where weather and distance dominate."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where identifying which observer threatens the front most meets maps and local knowledge determining survival, the shaping instruction must specify how the environment changes the action's available tactics. If maps and local knowledge determining survival can be dropped from the prompt without changing how identifying which observer threatens the front most plays out, the instruction was too abstract."
+      "guidance": "JunctionGate downstream objective: make public masking depend on place-specific costs, not generic urgency. JunctionGate downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. JunctionGate downstream prompt rule: require one abandoned option caused by open terrain, forests, mountains, and locations where weather and distance dominate before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how maps and local knowledge determining survival reshaped the process of identifying which observer threatens the front most: what access changed, what knowledge shifted, what options closed. A note that strips out how maps and local knowledge determining survival specifically altered identifying which observer threatens the front most cannot serve as a downstream contradiction check."
+      "guidance": "JunctionGate continuity ledger requirement: log who lost access, who gained information, and who became exposed. JunctionGate continuity invalid-state: mentioning open terrain, forests, mountains, and locations where weather and distance dominate without tracing its effect on public masking fails this field. JunctionGate continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where identifying which observer threatens the front most proceeds without maps and local knowledge determining survival visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where maps and local knowledge determining survival was described but did not alter how identifying which observer threatens the front most resolved."
+      "guidance": "JunctionGate editorial gate: only then permit line polish or cadence tuning. JunctionGate editorial rewrite rule: revise that paragraph until open terrain, forests, mountains, and locations where weather and distance dominate changes route, rank, or reveal timing. JunctionGate editorial target: locate the paragraph where public masking appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "In open terrain, forests, mountains, and locations where weather and distance dominate, verbal exchange carries the weight of shared vulnerability; what is said between people who depend on each other for survival has different stakes. Public-facing dialogue should feel edited in real time: characters audibly adjusting, redirecting, and recovering as the social context shifts around them.",
-  "pacing_effect": "The natural clock of open terrain, forests, mountains, and locations where weather and distance dominate is indifferent to narrative convenience\u2014night falls when it falls, storms arrive when they arrive, and the scene's pacing must accommodate both. The masking scene should pace itself as a race between two clocks: the social event's natural duration and the covert operation's required time."
+  "dialogue_effect": "JunctionGate dialogue dynamic: speakers ration information according to overhearing and retaliation risk in open terrain, forests, mountains, and locations where weather and distance dominate. JunctionGate dialogue audit: if candor costs do not change by location, dialogue remains generic. JunctionGate dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "JunctionGate pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. JunctionGate pacing cue: acceleration without structural narrowing is ornamental speed. JunctionGate pacing dynamic: tempo should alternate surge and snag as options open and close under open terrain, forests, mountains, and locations where weather and distance dominate."
 }

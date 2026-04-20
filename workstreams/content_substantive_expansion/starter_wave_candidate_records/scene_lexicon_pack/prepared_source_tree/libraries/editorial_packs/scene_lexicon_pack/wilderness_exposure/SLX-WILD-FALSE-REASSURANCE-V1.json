@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-FALSE-REASSURANCE-V1",
-  "definition": "False reassurance in wilderness is potentially lethal\u2014telling someone the weather will hold, the trail is safe, or help is close when none of those are true can kill through misdirected confidence. The scene exists to demonstrate that offering comfort that conceals genuine danger from the recipient takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
+  "definition": "False reassurance in wilderness is potentially lethal—telling someone the weather will hold, the trail is safe, or help is close when none of those are true can kill through misdirected confidence. The scene exists to demonstrate that offering comfort that conceals genuine danger from the recipient takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
   "scene_family": "wilderness_exposure",
   "subtype": "false_reassurance",
   "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
-  "narrative_function": "Useful for scenes where the gap between stated safety and actual risk widens visibly generates sufficient dramatic tension but the tension is portable. This record's job is to anchor that tension to the specific mechanics of open terrain\u2014to make the drama non-transferable.",
+  "narrative_function": "Useful for scenes where the gap between stated safety and actual risk widens visibly generates sufficient dramatic tension but the tension is portable. This record's job is to anchor that tension to the specific mechanics of open terrain—to make the drama non-transferable.",
   "emotional_pressure_profile": {
     "baseline": "Baseline here is the cost of appearing normal while managing abnormal strain. Characters face both the gap between stated safety and actual risk widens visibly and terrain dictating pace regardless of urgency, and the combination creates a resting state where composure itself requires effort.",
     "escalation_triggers": [
-      "Tension increases through accumulation\u2014terrain dictating pace regardless of urgency doesn't spike but steadily narrows the available options until characters notice how little room remains.",
+      "Tension increases through accumulation—terrain dictating pace regardless of urgency doesn't spike but steadily narrows the available options until characters notice how little room remains.",
       "The scene tips when characters try to address the gap between stated safety and actual risk widens visibly and discover that weather foreclosure eliminating options mid-scene has been quietly removing their fallback positions.",
       "Maximum pressure arrives not from a dramatic event but from the recognition that supply limits creating zero-sum resource conflicts has made their original plan impossible without announcing the change."
     ],
     "release_valves": [
-      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
+      "Relief comes not from resolution but from shared recognition—characters confirming that they all see the same constraint stops the isolation of individual strain.",
       "The second easing point: discovering that terrain dictating pace regardless of urgency has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
     ]
   },
@@ -40,9 +40,9 @@
     "Hold onto the broken things, the observers, and the narrowed options that weather foreclosure eliminating options mid-scene puts into circulation. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though water sources creating forced congregation points politely accommodates performing confidence through voice control and selective disclosure instead of forcing it onto a different path. A draft that inventories water sources creating forced congregation points but lets performing confidence through voice control and selective disclosure proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; performing confidence through voice control and selective disclosure must collide with water sources creating forced congregation points to produce something that could not exist in another family. A version where performing confidence through voice control and selective disclosure succeeds on universal dynamics while water sources creating forced congregation points provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when water sources creating forced congregation points is catalogued without those details forcing a different version of performing confidence through voice control and selective disclosure. If every reference to water sources creating forced congregation points could be deleted without changing the outcome of performing confidence through voice control and selective disclosure, the scene was decorating rather than integrating."
+    "JunctionDelta taboo-one check: if the beat map survives relocation, the scene is still substitutable. JunctionDelta taboo-one warning: naming open terrain, forests, mountains, and locations where weather and distance dominate without decision-branch impact is environmental tokenism. JunctionDelta taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "JunctionDelta taboo-two failure mode: vocabulary-only variation is cliché camouflage. JunctionDelta taboo-two warning: subtype correctness alone does not satisfy this record. JunctionDelta taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "JunctionDelta taboo-three failure mode: catalog prose with unchanged mechanics requires revision. JunctionDelta taboo-three warning: concrete detail without causal leverage is false specificity. JunctionDelta taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when performing confidence through voice control and selective disclosure produces its result without water sources creating forced congregation points having forced a different path than the default. Until water sources creating forced congregation points participates in the mechanics of performing confidence through voice control and selective disclosure rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Bypassing this allows the scene to achieve closure without environmental accounting\u2014wrapping up the character drama while leaving the spatial drama unresolved and unacknowledged.",
-    "repair_guidance": "The repair begins by identifying the beat where performing confidence through voice control and selective disclosure could succeed without water sources creating forced congregation points and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing water sources creating forced congregation points from the scene should collapse the mechanics of performing confidence through voice control and selective disclosure\u2014that is the test of successful repair."
+    "downstream_use": "JunctionDelta mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. JunctionDelta acceptance test: stripping place pressure should force a different failure point or a different winning path. JunctionDelta entry: route SLX-WILD-FALSE-REASSURANCE-V1 to repair when false reassurance completes after a reader removes the operative pressure of open terrain, forests, mountains, and locations where weather and distance dominate.",
+    "failure_if_ignored": "Bypassing this allows the scene to achieve closure without environmental accounting—wrapping up the character drama while leaving the spatial drama unresolved and unacknowledged.",
+    "repair_guidance": "JunctionDelta repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. JunctionDelta repair step one: isolate a single hinge beat where false reassurance succeeds too cleanly and rewrite that hinge first. JunctionDelta repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of open terrain, forests, mountains, and locations where weather and distance dominate."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where performing confidence through voice control and selective disclosure meets water sources creating forced congregation points, the shaping instruction must specify how the environment changes the action's available tactics. If water sources creating forced congregation points can be dropped from the prompt without changing how performing confidence through voice control and selective disclosure plays out, the instruction was too abstract."
+      "guidance": "JunctionDelta downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. JunctionDelta downstream prompt rule: require one abandoned option caused by open terrain, forests, mountains, and locations where weather and distance dominate before outcome prose appears. JunctionDelta downstream objective: make false reassurance depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how water sources creating forced congregation points reshaped the process of performing confidence through voice control and selective disclosure: what access changed, what knowledge shifted, what options closed. A note that strips out how water sources creating forced congregation points specifically altered performing confidence through voice control and selective disclosure cannot serve as a downstream contradiction check."
+      "guidance": "JunctionDelta continuity invalid-state: mentioning open terrain, forests, mountains, and locations where weather and distance dominate without tracing its effect on false reassurance fails this field. JunctionDelta continuity ledger requirement: log who lost access, who gained information, and who became exposed. JunctionDelta continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where performing confidence through voice control and selective disclosure proceeds without water sources creating forced congregation points visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where water sources creating forced congregation points was described but did not alter how performing confidence through voice control and selective disclosure resolved."
+      "guidance": "JunctionDelta editorial rewrite rule: revise that paragraph until open terrain, forests, mountains, and locations where weather and distance dominate changes route, rank, or reveal timing. JunctionDelta editorial target: locate the paragraph where false reassurance appears solved before the environment charges a cost. JunctionDelta editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "Dialogue in open terrain, forests, mountains, and locations where weather and distance dominate is shaped by energy economy: talking costs calories, breath, and time that might be needed for staying alive. False reassurance dialogue should feel fragile: one wrong word, one honest pause, one unguarded expression can collapse the verbal surface the characters have constructed.",
-  "pacing_effect": "Weather and daylight create the tempo the scene must obey\u2014in open terrain, forests, mountains, and locations where weather and distance dominate, natural conditions determine when action is possible and when exposure forces characters to stop. The reassurance scene should pace itself against the erosion of the fiction\u2014the truth is arriving at its own speed, and the characters can slow it but cannot stop it."
+  "dialogue_effect": "JunctionDelta dialogue audit: if candor costs do not change by location, dialogue remains generic. JunctionDelta dialogue dynamic: speakers ration information according to overhearing and retaliation risk in open terrain, forests, mountains, and locations where weather and distance dominate. JunctionDelta dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "JunctionDelta pacing cue: acceleration without structural narrowing is ornamental speed. JunctionDelta pacing dynamic: tempo should alternate surge and snag as options open and close under open terrain, forests, mountains, and locations where weather and distance dominate. JunctionDelta pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

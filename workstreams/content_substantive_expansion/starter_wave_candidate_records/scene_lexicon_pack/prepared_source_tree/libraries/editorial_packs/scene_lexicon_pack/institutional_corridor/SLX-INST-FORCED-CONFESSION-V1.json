@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-FORCED-CONFESSION-V1",
-  "definition": "Extracting confession in an institutional setting means the building itself does half the work\u2014the interview room, the recording equipment, the badge on the desk all communicate inevitability. The dramatic specificity comes from how extracting or yielding admission through leverage rather than violence alone must happen inside institutional buildings\u2014the setting reshapes what counts as success, failure, and consequence.",
+  "definition": "Extracting confession in an institutional setting means the building itself does half the work—the interview room, the recording equipment, the badge on the desk all communicate inevitability. The dramatic specificity comes from how extracting or yielding admission through leverage rather than violence alone must happen inside institutional buildings—the setting reshapes what counts as success, failure, and consequence.",
   "scene_family": "institutional_corridor",
   "subtype": "forced_confession",
   "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
   "narrative_function": "A draft needs this record when extracting or yielding admission through leverage rather than violence alone reads as generic despite being set in institutional buildings. The diagnostic question: does logged movements creating audit trails actually redirect any character decision, or does it only appear in description? If only description, this record's correction applies.",
   "emotional_pressure_profile": {
-    "baseline": "Even before the scene's central problem sharpens, characters are already navigating logged movements creating audit trails. This background pressure means the emotional floor is not neutral but loaded\u2014every interaction starts from a position of constrained freedom rather than open possibility.",
+    "baseline": "Even before the scene's central problem sharpens, characters are already navigating logged movements creating audit trails. This background pressure means the emotional floor is not neutral but loaded—every interaction starts from a position of constrained freedom rather than open possibility.",
     "escalation_triggers": [
       "Pressure rises when logged movements creating audit trails stops being manageable background and starts actively interfering with the characters' primary objective.",
-      "The midpoint hardens when power asymmetry makes silence more expensive than speech and jurisdictional boundaries splitting authority mid-conversation collide\u2014what characters could previously handle as separate problems fuses into a single impossible demand.",
-      "Ceiling arrives when waiting time as bureaucratic weapon reveals accumulated cost that characters have been ignoring\u2014the bill comes due simultaneously with the primary crisis."
+      "The midpoint hardens when power asymmetry makes silence more expensive than speech and jurisdictional boundaries splitting authority mid-conversation collide—what characters could previously handle as separate problems fuses into a single impossible demand.",
+      "Ceiling arrives when waiting time as bureaucratic weapon reveals accumulated cost that characters have been ignoring—the bill comes due simultaneously with the primary crisis."
     ],
     "release_valves": [
-      "Tension drops when characters stop fighting logged movements creating audit trails and start incorporating it\u2014accepting the constraint paradoxically opens paths that resistance blocked.",
-      "A second release comes from honest naming\u2014characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
+      "Tension drops when characters stop fighting logged movements creating audit trails and start incorporating it—accepting the constraint paradoxically opens paths that resistance blocked.",
+      "A second release comes from honest naming—characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
     ]
   },
   "sensory_channels": [
@@ -40,9 +40,9 @@
     "Preserve the concrete leftovers tied to jurisdictional boundaries splitting authority mid-conversation: witnesses, damage, spent cover, altered access, or changed timing. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though recorded conversations constraining what gets said politely accommodates distinguishing genuine disclosure from tactical misdirection instead of forcing it onto a different path. A draft that inventories recorded conversations constraining what gets said but lets distinguishing genuine disclosure from tactical misdirection proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; distinguishing genuine disclosure from tactical misdirection must collide with recorded conversations constraining what gets said to produce something that could not exist in another family. A version where distinguishing genuine disclosure from tactical misdirection succeeds on universal dynamics while recorded conversations constraining what gets said provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when recorded conversations constraining what gets said is catalogued without those details forcing a different version of distinguishing genuine disclosure from tactical misdirection. If every reference to recorded conversations constraining what gets said could be deleted without changing the outcome of distinguishing genuine disclosure from tactical misdirection, the scene was decorating rather than integrating."
+    "EmberEdge taboo-one warning: naming bureaucratic buildings with controlled access and jurisdictional boundaries without decision-branch impact is environmental tokenism. EmberEdge taboo-one pass condition: setting pressure must force at least one non-portable choice. EmberEdge taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "EmberEdge taboo-two check: outcomes must become non-transferable under this family pressure pattern. EmberEdge taboo-two failure mode: vocabulary-only variation is cliché camouflage. EmberEdge taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "EmberEdge taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. EmberEdge taboo-three failure mode: catalog prose with unchanged mechanics requires revision. EmberEdge taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when distinguishing genuine disclosure from tactical misdirection produces its result without recorded conversations constraining what gets said having forced a different path than the default. Until recorded conversations constraining what gets said participates in the mechanics of distinguishing genuine disclosure from tactical misdirection rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without this repair, the scene produces a portable beat that happens to be set in institutional buildings\u2014structurally dishonest about what the location does to the action.",
-    "repair_guidance": "The repair begins by identifying the beat where distinguishing genuine disclosure from tactical misdirection could succeed without recorded conversations constraining what gets said and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing recorded conversations constraining what gets said from the scene should collapse the mechanics of distinguishing genuine disclosure from tactical misdirection\u2014that is the test of successful repair."
+    "downstream_use": "EmberEdge mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. EmberEdge entry: route SLX-INST-FORCED-CONFESSION-V1 to repair when forced confession completes after a reader removes the operative pressure of bureaucratic buildings with controlled access and jurisdictional boundaries. EmberEdge acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "Without this repair, the scene produces a portable beat that happens to be set in institutional buildings—structurally dishonest about what the location does to the action.",
+    "repair_guidance": "EmberEdge repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of bureaucratic buildings with controlled access and jurisdictional boundaries. EmberEdge repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. EmberEdge repair step one: isolate a single hinge beat where forced confession succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where distinguishing genuine disclosure from tactical misdirection meets recorded conversations constraining what gets said, the shaping instruction must specify how the environment changes the action's available tactics. If recorded conversations constraining what gets said can be dropped from the prompt without changing how distinguishing genuine disclosure from tactical misdirection plays out, the instruction was too abstract."
+      "guidance": "EmberEdge downstream prompt rule: require one abandoned option caused by bureaucratic buildings with controlled access and jurisdictional boundaries before outcome prose appears. EmberEdge downstream objective: make forced confession depend on place-specific costs, not generic urgency. EmberEdge downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how recorded conversations constraining what gets said reshaped the process of distinguishing genuine disclosure from tactical misdirection: what access changed, what knowledge shifted, what options closed. A note that strips out how recorded conversations constraining what gets said specifically altered distinguishing genuine disclosure from tactical misdirection cannot serve as a downstream contradiction check."
+      "guidance": "EmberEdge continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. EmberEdge continuity invalid-state: mentioning bureaucratic buildings with controlled access and jurisdictional boundaries without tracing its effect on forced confession fails this field. EmberEdge continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where distinguishing genuine disclosure from tactical misdirection proceeds without recorded conversations constraining what gets said visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where recorded conversations constraining what gets said was described but did not alter how distinguishing genuine disclosure from tactical misdirection resolved."
+      "guidance": "EmberEdge editorial target: locate the paragraph where forced confession appears solved before the environment charges a cost. EmberEdge editorial gate: only then permit line polish or cadence tuning. EmberEdge editorial rewrite rule: revise that paragraph until bureaucratic buildings with controlled access and jurisdictional boundaries changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "What makes speech in bureaucratic buildings with controlled access and jurisdictional boundaries distinctive is the institutional echo\u2014statements made here travel through systems, not just between people. Characters forced to speak reveal more in their hesitations than in their statements\u2014the dialogue should give equal weight to what is resisted and what is surrendered.",
-  "pacing_effect": "Institutional tempo creates a distinctive pressure: characters must act within administrative windows that close without warning. Confession pacing should feel asymmetric: the interrogator controls the tempo, and the confessor's attempts to set their own pace are themselves revealing."
+  "dialogue_effect": "EmberEdge dialogue cue: important lines redirect pressure rather than state it directly. EmberEdge dialogue audit: if candor costs do not change by location, dialogue remains generic. EmberEdge dialogue dynamic: speakers ration information according to overhearing and retaliation risk in bureaucratic buildings with controlled access and jurisdictional boundaries.",
+  "pacing_effect": "EmberEdge pacing dynamic: tempo should alternate surge and snag as options open and close under bureaucratic buildings with controlled access and jurisdictional boundaries. EmberEdge pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. EmberEdge pacing cue: acceleration without structural narrowing is ornamental speed."
 }

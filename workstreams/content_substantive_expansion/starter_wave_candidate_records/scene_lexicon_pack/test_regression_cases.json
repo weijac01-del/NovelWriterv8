@@ -1,411 +1,48 @@
 {
-  "test_version": "8.0",
-  "purpose": "staging regression cases for the eighth corrective pass that target body-field chassis reuse including dialogue_effect, pacing_effect, and sentence-level macro reuse in editorial/downstream/cliche fields",
+  "regression_suite_version": "9.0",
+  "purpose": "Prevent reintroduction of global sentence-program reuse that can evade exact-sentence and same-family/same-subtype checks.",
   "cases": [
     {
-      "id": "REGR-001",
-      "name": "legacy_action_triad_family_absent",
-      "method": "prefix_family_scan",
-      "field": "action_affordances",
-      "forbidden_prefixes": [
-        "Accomplish ",
-        "Adapt operations when ",
-        "Maintain coherence while "
-      ],
-      "expected_matches": 0
+      "id": "PROGRAM_FAMILY_A",
+      "title": "Repair downstream lane uses until-participates-in-mechanics mold",
+      "previous_false_pass_mode": "Exact sentences differed by noun substitution and same-family checks were zero, so prior audit could pass.",
+      "must_fail_when_detected_in": "repair_implication.downstream_use",
+      "trigger_example": "Until [constraint] participates in the mechanics of [process], the scene stays in repair."
     },
     {
-      "id": "REGR-002",
-      "name": "legacy_interaction_triad_family_absent",
-      "method": "prefix_family_scan",
-      "field": "interaction_affordances",
-      "forbidden_prefixes": [
-        "Navigate authority when ",
-        "Manage competing priorities among people who ",
-        "Sustain trust when "
-      ],
-      "expected_matches": 0
+      "id": "PROGRAM_FAMILY_B",
+      "title": "Repair guidance identify-the-beat mold",
+      "previous_false_pass_mode": "Sentence text was non-identical across records but rhetorical program remained identical.",
+      "must_fail_when_detected_in": "repair_implication.repair_guidance",
+      "trigger_example": "The repair begins by identifying the beat where [process] could succeed without [constraint]."
     },
     {
-      "id": "REGR-003",
-      "name": "legacy_continuity_triad_family_absent",
-      "method": "prefix_family_scan",
-      "field": "continuity_risks",
-      "forbidden_prefixes": [
-        "Track what characters learn about ",
-        "Record which relationships shifted because of ",
-        "Preserve the consequences: "
-      ],
-      "expected_matches": 0
+      "id": "PROGRAM_FAMILY_C",
+      "title": "Continuity reshaped-process diagnostics mold",
+      "previous_false_pass_mode": "Same-subtype and exact-sentence checks passed while continuity guidance reused the same clause program.",
+      "must_fail_when_detected_in": "downstream_uses[1].guidance",
+      "trigger_example": "Continuity notes must capture how [constraint] reshaped the process of [process]."
     },
     {
-      "id": "REGR-004",
-      "name": "normalized_body_skeleton_peak_below_or_equal_3",
-      "method": "normalized_skeleton_peak",
-      "tracked_fields": [
-        "action_affordances[0]",
-        "action_affordances[1]",
-        "action_affordances[2]",
-        "interaction_affordances[0]",
-        "interaction_affordances[1]",
-        "interaction_affordances[2]",
-        "continuity_risks[0]",
-        "continuity_risks[1]",
-        "continuity_risks[2]",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "dialogue_effect",
-        "pacing_effect"
-      ],
-      "threshold": 3
+      "id": "PROGRAM_FAMILY_D",
+      "title": "Editorial paragraph-targeting mold",
+      "previous_false_pass_mode": "Normalized full-string differences masked structural equivalence.",
+      "must_fail_when_detected_in": "downstream_uses[2].guidance",
+      "trigger_example": "Editorial attention should focus on the paragraph where [process] proceeds without [constraint]."
     },
     {
-      "id": "REGR-005",
-      "name": "same_family_body_scaffold_reuse_absent",
-      "method": "pairwise_normalized_skeleton_comparison",
-      "grouping": "scene_family",
-      "tracked_fields": [
-        "action_affordances[0]",
-        "action_affordances[1]",
-        "action_affordances[2]",
-        "interaction_affordances[0]",
-        "interaction_affordances[1]",
-        "interaction_affordances[2]",
-        "continuity_risks[0]",
-        "continuity_risks[1]",
-        "continuity_risks[2]",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "dialogue_effect",
-        "pacing_effect"
-      ],
-      "max_shared_fields": 0
+      "id": "PROGRAM_FAMILY_E",
+      "title": "Three-step clich\u00e9/taboo mold",
+      "previous_false_pass_mode": "Three taboo statements were sentence-unique but preserved the same three-step logic program.",
+      "must_fail_when_detected_in": "cliche_or_taboo_signals[0..2]",
+      "trigger_example": "Environment politely accommodates process; subtype alone is enough; catalog detail without causal effect."
     },
     {
-      "id": "REGR-006",
-      "name": "same_subtype_body_scaffold_reuse_absent",
-      "method": "pairwise_normalized_skeleton_comparison",
-      "grouping": "subtype",
-      "tracked_fields": [
-        "action_affordances[0]",
-        "action_affordances[1]",
-        "action_affordances[2]",
-        "interaction_affordances[0]",
-        "interaction_affordances[1]",
-        "interaction_affordances[2]",
-        "continuity_risks[0]",
-        "continuity_risks[1]",
-        "continuity_risks[2]",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "dialogue_effect",
-        "pacing_effect"
-      ],
-      "max_shared_fields": 0
-    },
-    {
-      "id": "REGR-007",
-      "name": "legacy_repair_macro_prefixes_absent",
-      "method": "prefix_family_scan",
-      "tracked_fields": [
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance"
-      ],
-      "forbidden_prefixes": [
-        "Route here when the draft",
-        "A draft belongs here when",
-        "This record applies when later",
-        "Write one version where characters",
-        "The repair targets moments of environmental amnesia",
-        "Find the longest passage without environmental reference",
-        "Build the prompt to require consequence",
-        "Structure the prompt to prevent generic resolution"
-      ],
-      "expected_matches": 0
-    },
-    {
-      "id": "REGR-008",
-      "name": "repair_and_downstream_skeleton_peak_at_or_below_2",
-      "method": "normalized_skeleton_peak",
-      "tracked_fields": [
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance"
-      ],
-      "threshold": 2
-    },
-    {
-      "id": "REGR-009",
-      "name": "domp_urgent_vs_urbn_urgent_no_shared_body_skeletons",
-      "method": "exemplar_pair_normalized_skeleton_comparison",
-      "records": [
-        "SLX-DOMP-URGENT-INSTRUCTION-V1",
-        "SLX-URBN-URGENT-INSTRUCTION-V1"
-      ],
-      "tracked_fields": [
-        "action_affordances[0]",
-        "action_affordances[1]",
-        "action_affordances[2]",
-        "interaction_affordances[0]",
-        "interaction_affordances[1]",
-        "interaction_affordances[2]",
-        "continuity_risks[0]",
-        "continuity_risks[1]",
-        "continuity_risks[2]",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "dialogue_effect",
-        "pacing_effect"
-      ],
-      "max_shared_fields": 0
-    },
-    {
-      "id": "REGR-010",
-      "name": "domp_urgent_vs_domp_masking_no_shared_body_skeletons",
-      "method": "exemplar_pair_normalized_skeleton_comparison",
-      "records": [
-        "SLX-DOMP-URGENT-INSTRUCTION-V1",
-        "SLX-DOMP-PUBLIC-MASKING-V1"
-      ],
-      "tracked_fields": [
-        "action_affordances[0]",
-        "action_affordances[1]",
-        "action_affordances[2]",
-        "interaction_affordances[0]",
-        "interaction_affordances[1]",
-        "interaction_affordances[2]",
-        "continuity_risks[0]",
-        "continuity_risks[1]",
-        "continuity_risks[2]",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "dialogue_effect",
-        "pacing_effect"
-      ],
-      "max_shared_fields": 0
-    },
-    {
-      "id": "REGR-011",
-      "name": "dialogue_effect_formula_family_absent",
-      "method": "substring_scan",
-      "field": "dialogue_effect",
-      "forbidden_substrings": [
-        "measuring words by weight",
-        "Every unnecessary syllable costs something specific",
-        "should feel like characters are measuring",
-        "the reader should feel that economy"
-      ],
-      "expected_matches": 0
-    },
-    {
-      "id": "REGR-012",
-      "name": "pacing_effect_formula_family_absent",
-      "method": "substring_scan",
-      "field": "pacing_effect",
-      "forbidden_substrings": [
-        "Time dilates at decision points and compresses during execution",
-        "makes every choice feel slower than the action it produces",
-        "The reader should experience the weight of each decision"
-      ],
-      "expected_matches": 0
-    },
-    {
-      "id": "REGR-013",
-      "name": "dialogue_effect_skeleton_peak_equal_1",
-      "method": "normalized_skeleton_peak",
-      "tracked_fields": [
-        "dialogue_effect"
-      ],
-      "threshold": 1
-    },
-    {
-      "id": "REGR-014",
-      "name": "pacing_effect_skeleton_peak_equal_1",
-      "method": "normalized_skeleton_peak",
-      "tracked_fields": [
-        "pacing_effect"
-      ],
-      "threshold": 1
-    },
-    {
-      "id": "REGR-015",
-      "name": "dialogue_effect_final_sentence_peak_equal_1",
-      "method": "final_sentence_peak",
-      "field": "dialogue_effect",
-      "threshold": 1
-    },
-    {
-      "id": "REGR-016",
-      "name": "pacing_effect_final_sentence_peak_equal_1",
-      "method": "final_sentence_peak",
-      "field": "pacing_effect",
-      "threshold": 1
-    },
-    {
-      "id": "REGR-017",
-      "name": "domp_masking_vs_cerm_confession_no_shared_body_skeletons",
-      "method": "exemplar_pair_normalized_skeleton_comparison",
-      "records": [
-        "SLX-DOMP-PUBLIC-MASKING-V1",
-        "SLX-CERM-FORCED-CONFESSION-V1"
-      ],
-      "tracked_fields": [
-        "action_affordances[0]",
-        "action_affordances[1]",
-        "action_affordances[2]",
-        "interaction_affordances[0]",
-        "interaction_affordances[1]",
-        "interaction_affordances[2]",
-        "continuity_risks[0]",
-        "continuity_risks[1]",
-        "continuity_risks[2]",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "dialogue_effect",
-        "pacing_effect"
-      ],
-      "max_shared_fields": 0
-    },
-    {
-      "id": "REGR-018",
-      "name": "sentence_level_macro_reuse_absent",
-      "method": "sentence_level_reuse_scan",
-      "tracked_fields": [
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]"
-      ],
-      "min_sentence_length": 30,
-      "max_sentence_reuse": 1,
-      "description": "Split each field into individual sentences. No sentence >30 characters should appear in 2+ records."
-    },
-    {
-      "id": "REGR-019",
-      "name": "downstream_uses_0_full_field_uniqueness",
-      "method": "full_field_uniqueness",
-      "field": "downstream_uses[0].guidance",
-      "expected_unique": 100
-    },
-    {
-      "id": "REGR-020",
-      "name": "downstream_uses_1_full_field_uniqueness",
-      "method": "full_field_uniqueness",
-      "field": "downstream_uses[1].guidance",
-      "expected_unique": 100
-    },
-    {
-      "id": "REGR-021",
-      "name": "downstream_uses_2_full_field_uniqueness",
-      "method": "full_field_uniqueness",
-      "field": "downstream_uses[2].guidance",
-      "expected_unique": 100
-    },
-    {
-      "id": "REGR-022",
-      "name": "cliche_signals_full_field_uniqueness",
-      "method": "full_field_uniqueness",
-      "fields": [
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]"
-      ],
-      "expected_unique_per_field": 100
-    },
-    {
-      "id": "REGR-023",
-      "name": "repair_implication_full_field_uniqueness",
-      "method": "full_field_uniqueness",
-      "fields": [
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance"
-      ],
-      "expected_unique_per_field": 100
-    },
-    {
-      "id": "REGR-024",
-      "name": "domp_masking_vs_urbn_urgent_no_shared_sentences",
-      "method": "exemplar_pair_sentence_level_comparison",
-      "records": [
-        "SLX-DOMP-PUBLIC-MASKING-V1",
-        "SLX-URBN-URGENT-INSTRUCTION-V1"
-      ],
-      "tracked_fields": [
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]"
-      ],
-      "max_shared_sentences": 0
-    },
-    {
-      "id": "REGR-025",
-      "name": "domp_masking_vs_cerm_confession_no_shared_sentences",
-      "method": "exemplar_pair_sentence_level_comparison",
-      "records": [
-        "SLX-DOMP-PUBLIC-MASKING-V1",
-        "SLX-CERM-FORCED-CONFESSION-V1"
-      ],
-      "tracked_fields": [
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]"
-      ],
-      "max_shared_sentences": 0
+      "id": "GLOBAL_PROGRAM_SIGNATURE",
+      "title": "Cross-family noun-swapped structural reuse",
+      "previous_false_pass_mode": "Old audit only compared exact strings or pair-limited collisions.",
+      "must_fail_when_detected_in": "all ten targeted fields",
+      "trigger_example": "Repeated clause-role signature `(lead, pivot, tail, length_bucket)` across unrelated records."
     }
   ]
 }

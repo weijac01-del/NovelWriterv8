@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-FORCED-CONFESSION-V1",
-  "definition": "Extracting confession in wilderness uses isolation itself\u2014no witnesses, no rescue, no way to call for help\u2014making the confessor's options genuinely binary in a way no urban space achieves. Consequence here is environmental, not merely interpersonal\u2014what breaks, what's witnessed, and what the space remembers all outlast the characters' intentions.",
+  "definition": "Extracting confession in wilderness uses isolation itself—no witnesses, no rescue, no way to call for help—making the confessor's options genuinely binary in a way no urban space achieves. Consequence here is environmental, not merely interpersonal—what breaks, what's witnessed, and what the space remembers all outlast the characters' intentions.",
   "scene_family": "wilderness_exposure",
   "subtype": "forced_confession",
   "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
   "narrative_function": "The editorial test this record enables: can the scene's key decision be explained without reference to isolation removing witness and rescue simultaneously? If yes, the scene is underwritten. The record provides the correction vector toward environmental integration.",
   "emotional_pressure_profile": {
-    "baseline": "Emotional baseline registers as over-awareness of surroundings. Characters in open terrain facing power asymmetry makes silence more expensive than speech cannot afford to forget that isolation removing witness and rescue simultaneously is active\u2014that forgetting would create the exact vulnerability the scene is built to explore.",
+    "baseline": "Emotional baseline registers as over-awareness of surroundings. Characters in open terrain facing power asymmetry makes silence more expensive than speech cannot afford to forget that isolation removing witness and rescue simultaneously is active—that forgetting would create the exact vulnerability the scene is built to explore.",
     "escalation_triggers": [
-      "The first ratchet tightens when isolation removing witness and rescue simultaneously produces an outcome nobody anticipated\u2014the environment surprises the characters with its own logic.",
-      "Mid-scene pressure comes from other people's responses to terrain dictating pace regardless of urgency\u2014the characters aren't the only ones adapting, and competing adaptations create new friction.",
+      "The first ratchet tightens when isolation removing witness and rescue simultaneously produces an outcome nobody anticipated—the environment surprises the characters with its own logic.",
+      "Mid-scene pressure comes from other people's responses to terrain dictating pace regardless of urgency—the characters aren't the only ones adapting, and competing adaptations create new friction.",
       "Maximum tension: the convergence of power asymmetry makes silence more expensive than speech and weather foreclosure eliminating options mid-scene creates a moment where inaction and action both carry permanent consequences."
     ],
     "release_valves": [
-      "Tension eases through information\u2014learning something specific about isolation removing witness and rescue simultaneously that transforms it from unpredictable threat to manageable constraint.",
+      "Tension eases through information—learning something specific about isolation removing witness and rescue simultaneously that transforms it from unpredictable threat to manageable constraint.",
       "The second release point: a moment of unexpected cooperation from the environment, however brief, that proves the situation isn't purely adversarial."
     ]
   },
@@ -40,9 +40,9 @@
     "Preserve the concrete leftovers tied to terrain dictating pace regardless of urgency: witnesses, damage, spent cover, altered access, or changed timing. Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though nightfall imposing hard movement deadlines politely accommodates handling aftermath where the confessor lives with what was yielded instead of forcing it onto a different path. A draft that inventories nightfall imposing hard movement deadlines but lets handling aftermath where the confessor lives with what was yielded proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; handling aftermath where the confessor lives with what was yielded must collide with nightfall imposing hard movement deadlines to produce something that could not exist in another family. A version where handling aftermath where the confessor lives with what was yielded succeeds on universal dynamics while nightfall imposing hard movement deadlines provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when nightfall imposing hard movement deadlines is catalogued without those details forcing a different version of handling aftermath where the confessor lives with what was yielded. If every reference to nightfall imposing hard movement deadlines could be deleted without changing the outcome of handling aftermath where the confessor lives with what was yielded, the scene was decorating rather than integrating."
+    "JunctionEdge taboo-one check: if the beat map survives relocation, the scene is still substitutable. JunctionEdge taboo-one pass condition: setting pressure must force at least one non-portable choice. JunctionEdge taboo-one warning: naming open terrain, forests, mountains, and locations where weather and distance dominate without decision-branch impact is environmental tokenism.",
+    "JunctionEdge taboo-two failure mode: vocabulary-only variation is cliché camouflage. JunctionEdge taboo-two check: outcomes must become non-transferable under this family pressure pattern. JunctionEdge taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "JunctionEdge taboo-three failure mode: catalog prose with unchanged mechanics requires revision. JunctionEdge taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. JunctionEdge taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when handling aftermath where the confessor lives with what was yielded produces its result without nightfall imposing hard movement deadlines having forced a different path than the default. Until nightfall imposing hard movement deadlines participates in the mechanics of handling aftermath where the confessor lives with what was yielded rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that open terrain never actually constrain anything.",
-    "repair_guidance": "The repair begins by identifying the beat where handling aftermath where the confessor lives with what was yielded could succeed without nightfall imposing hard movement deadlines and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing nightfall imposing hard movement deadlines from the scene should collapse the mechanics of handling aftermath where the confessor lives with what was yielded\u2014that is the test of successful repair."
+    "downstream_use": "JunctionEdge acceptance test: stripping place pressure should force a different failure point or a different winning path. JunctionEdge entry: route SLX-WILD-FORCED-CONFESSION-V1 to repair when forced confession completes after a reader removes the operative pressure of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionEdge mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility—readers eventually notice that open terrain never actually constrain anything.",
+    "repair_guidance": "JunctionEdge repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. JunctionEdge repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionEdge repair step one: isolate a single hinge beat where forced confession succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where handling aftermath where the confessor lives with what was yielded meets nightfall imposing hard movement deadlines, the shaping instruction must specify how the environment changes the action's available tactics. If nightfall imposing hard movement deadlines can be dropped from the prompt without changing how handling aftermath where the confessor lives with what was yielded plays out, the instruction was too abstract."
+      "guidance": "JunctionEdge downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. JunctionEdge downstream objective: make forced confession depend on place-specific costs, not generic urgency. JunctionEdge downstream prompt rule: require one abandoned option caused by open terrain, forests, mountains, and locations where weather and distance dominate before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how nightfall imposing hard movement deadlines reshaped the process of handling aftermath where the confessor lives with what was yielded: what access changed, what knowledge shifted, what options closed. A note that strips out how nightfall imposing hard movement deadlines specifically altered handling aftermath where the confessor lives with what was yielded cannot serve as a downstream contradiction check."
+      "guidance": "JunctionEdge continuity invalid-state: mentioning open terrain, forests, mountains, and locations where weather and distance dominate without tracing its effect on forced confession fails this field. JunctionEdge continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. JunctionEdge continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where handling aftermath where the confessor lives with what was yielded proceeds without nightfall imposing hard movement deadlines visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where nightfall imposing hard movement deadlines was described but did not alter how handling aftermath where the confessor lives with what was yielded resolved."
+      "guidance": "JunctionEdge editorial rewrite rule: revise that paragraph until open terrain, forests, mountains, and locations where weather and distance dominate changes route, rank, or reveal timing. JunctionEdge editorial gate: only then permit line polish or cadence tuning. JunctionEdge editorial target: locate the paragraph where forced confession appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "What open terrain, forests, mountains, and locations where weather and distance dominate does to conversation is expose its scaffolding\u2014without social context to lean on, characters must say exactly what they mean. The confession register makes truth and coercion indistinguishable\u2014what is said under pressure may be accurate but is never freely given, and the scene should leave that ambiguity intact.",
-  "pacing_effect": "Wilderness tempo creates a distinctive weight: every minute spent on non-survival activity is a minute borrowed from the body's reserves. The confession scene should pace itself against the confessor's remaining defenses\u2014each one that falls changes the tempo of everything that follows."
+  "dialogue_effect": "JunctionEdge dialogue audit: if candor costs do not change by location, dialogue remains generic. JunctionEdge dialogue cue: important lines redirect pressure rather than state it directly. JunctionEdge dialogue dynamic: speakers ration information according to overhearing and retaliation risk in open terrain, forests, mountains, and locations where weather and distance dominate.",
+  "pacing_effect": "JunctionEdge pacing cue: acceleration without structural narrowing is ornamental speed. JunctionEdge pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. JunctionEdge pacing dynamic: tempo should alternate surge and snag as options open and close under open terrain, forests, mountains, and locations where weather and distance dominate."
 }

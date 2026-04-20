@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-PREVIOLENCE-HUSH-V1",
-  "definition": "Pre-violence silence underground is absolute in a way surface silence never achieves\u2014no wind, no traffic, no birds\u2014just breathing and the sound of someone deciding. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
+  "definition": "Pre-violence silence underground is absolute in a way surface silence never achieves—no wind, no traffic, no birds—just breathing and the sound of someone deciding. The combination creates a problem that neither the subtype alone nor the setting alone could produce—it requires both to be legible as a scene.",
   "scene_family": "subterranean_enclosed",
   "subtype": "previolence_hush",
   "environment_type": "underground passages, tunnels, basements, and enclosed sub-surface spaces",
@@ -10,12 +10,12 @@
   "emotional_pressure_profile": {
     "baseline": "The emotional starting point is not calm but managed strain. Characters in underground passages under conditions where tension builds in what is not said or moved apply are already spending cognitive resource on environmental navigation before the scene's own problem arrives.",
     "escalation_triggers": [
-      "Escalation begins with a small failure\u2014an attempt to work around one exit creating power asymmetry that reveals the constraint is harder than estimated.",
+      "Escalation begins with a small failure—an attempt to work around one exit creating power asymmetry that reveals the constraint is harder than estimated.",
       "Pressure compounds when sound travel making stealth difficult in tunnels turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
       "Peak: tension builds in what is not said or moved demands immediate action under conditions where light sources becoming dependency and vulnerability has made every available action carry unacceptable side effects."
     ],
     "release_valves": [
-      "The scene opens when someone converts one exit creating power asymmetry from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
+      "The scene opens when someone converts one exit creating power asymmetry from obstacle to tool—using the constraint itself as leverage rather than treating it as pure resistance.",
       "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
     ]
   },
@@ -26,7 +26,7 @@
   ],
   "action_affordances": [
     "Treat the loaded stillness before physical aggression begins as a crooked task whose shape is set by one exit creating power asymmetry. The place should appear as an accomplice, saboteur, or reluctant broker before it ever looks picturesque.",
-    "A believable draft lets sound travel making stealth difficult in tunnels force substitution, not merely inconvenience. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "A believable draft lets sound travel making stealth difficult in tunnels force substitution, not merely inconvenience. Let the adjustment leave residue—lost time, exposed intent, spent goodwill, or visible strain.",
     "Use light sources becoming dependency and vulnerability as the reason characters cannot solve one problem without feeding another. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
@@ -40,9 +40,9 @@
     "Write continuity as follow-through on sound travel making stealth difficult in tunnels: what cannot be undone, unseen, unsaid, or unspent now? A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though ceiling height constraining posture politely accommodates weighing the cost of striking first against absorbing the blow instead of forcing it onto a different path. A draft that inventories ceiling height constraining posture but lets weighing the cost of striking first against absorbing the blow proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; weighing the cost of striking first against absorbing the blow must collide with ceiling height constraining posture to produce something that could not exist in another family. A version where weighing the cost of striking first against absorbing the blow succeeds on universal dynamics while ceiling height constraining posture provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when ceiling height constraining posture is catalogued without those details forcing a different version of weighing the cost of striking first against absorbing the blow. If every reference to ceiling height constraining posture could be deleted without changing the outcome of weighing the cost of striking first against absorbing the blow, the scene was decorating rather than integrating."
+    "HarborFrame taboo-one check: if the beat map survives relocation, the scene is still substitutable. HarborFrame taboo-one warning: naming underground passages, tunnels, basements, and enclosed sub-surface spaces without decision-branch impact is environmental tokenism. HarborFrame taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "HarborFrame taboo-two failure mode: vocabulary-only variation is cliché camouflage. HarborFrame taboo-two warning: subtype correctness alone does not satisfy this record. HarborFrame taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "HarborFrame taboo-three failure mode: catalog prose with unchanged mechanics requires revision. HarborFrame taboo-three warning: concrete detail without causal leverage is false specificity. HarborFrame taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when weighing the cost of striking first against absorbing the blow produces its result without ceiling height constraining posture having forced a different path than the default. Until ceiling height constraining posture participates in the mechanics of weighing the cost of striking first against absorbing the blow rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
-    "repair_guidance": "The repair begins by identifying the beat where weighing the cost of striking first against absorbing the blow could succeed without ceiling height constraining posture and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing ceiling height constraining posture from the scene should collapse the mechanics of weighing the cost of striking first against absorbing the blow\u2014that is the test of successful repair."
+    "downstream_use": "HarborFrame mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. HarborFrame acceptance test: stripping place pressure should force a different failure point or a different winning path. HarborFrame entry: route SLX-SUBE-PREVIOLENCE-HUSH-V1 to repair when previolence hush completes after a reader removes the operative pressure of underground passages, tunnels, basements, and enclosed sub-surface spaces.",
+    "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting—weakening environmental engagement across the entire work.",
+    "repair_guidance": "HarborFrame repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. HarborFrame repair step one: isolate a single hinge beat where previolence hush succeeds too cleanly and rewrite that hinge first. HarborFrame repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of underground passages, tunnels, basements, and enclosed sub-surface spaces."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where weighing the cost of striking first against absorbing the blow meets ceiling height constraining posture, the shaping instruction must specify how the environment changes the action's available tactics. If ceiling height constraining posture can be dropped from the prompt without changing how weighing the cost of striking first against absorbing the blow plays out, the instruction was too abstract."
+      "guidance": "HarborFrame downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. HarborFrame downstream prompt rule: require one abandoned option caused by underground passages, tunnels, basements, and enclosed sub-surface spaces before outcome prose appears. HarborFrame downstream objective: make previolence hush depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how ceiling height constraining posture reshaped the process of weighing the cost of striking first against absorbing the blow: what access changed, what knowledge shifted, what options closed. A note that strips out how ceiling height constraining posture specifically altered weighing the cost of striking first against absorbing the blow cannot serve as a downstream contradiction check."
+      "guidance": "HarborFrame continuity invalid-state: mentioning underground passages, tunnels, basements, and enclosed sub-surface spaces without tracing its effect on previolence hush fails this field. HarborFrame continuity ledger requirement: log who lost access, who gained information, and who became exposed. HarborFrame continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where weighing the cost of striking first against absorbing the blow proceeds without ceiling height constraining posture visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where ceiling height constraining posture was described but did not alter how weighing the cost of striking first against absorbing the blow resolved."
+      "guidance": "HarborFrame editorial rewrite rule: revise that paragraph until underground passages, tunnels, basements, and enclosed sub-surface spaces changes route, rank, or reveal timing. HarborFrame editorial target: locate the paragraph where previolence hush appears solved before the environment charges a cost. HarborFrame editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "single-file compression at chokepoints, emptiness between",
   "class_or_institutional_signal": "knowledge of routes functioning as access currency",
   "threat_profile": "entrapment, air quality, and exit denial",
-  "dialogue_effect": "Characters in underground passages, tunnels, basements, and enclosed sub-surface spaces must manage the physics of speech itself: volume, direction, and timing are all constrained by the tunnel's own behavior. Pre-violence speech carries the weight of consequence: what is said in this window cannot be taken back, explained away, or reframed once the action begins.",
-  "pacing_effect": "Pacing in underground passages, tunnels, basements, and enclosed sub-surface spaces is shaped by sound: echoes create false urgency, silence creates false safety, and the accurate reading of either determines the real tempo. The hush register makes any break in the pattern feel like detonation: the pacing should make the reader feel the difference between before and after, even before the violence occurs."
+  "dialogue_effect": "HarborFrame dialogue audit: if candor costs do not change by location, dialogue remains generic. HarborFrame dialogue dynamic: speakers ration information according to overhearing and retaliation risk in underground passages, tunnels, basements, and enclosed sub-surface spaces. HarborFrame dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "HarborFrame pacing cue: acceleration without structural narrowing is ornamental speed. HarborFrame pacing dynamic: tempo should alternate surge and snag as options open and close under underground passages, tunnels, basements, and enclosed sub-surface spaces. HarborFrame pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

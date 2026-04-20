@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-PUBLIC-MASKING-V1",
-  "definition": "Maintaining a social front during ceremony means performing two scripts simultaneously\u2014the ritual's requirements and your covert operation beneath them. The record captures a situation where competence at maintaining a social front while conducting covert operations beneath it is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of ritual halls.",
+  "definition": "Maintaining a social front during ceremony means performing two scripts simultaneously—the ritual's requirements and your covert operation beneath them. The record captures a situation where competence at maintaining a social front while conducting covert operations beneath it is insufficient—characters must also be competent at reading and navigating the specific pressures of ritual halls.",
   "scene_family": "ceremonial_formal",
   "subtype": "public_masking",
   "environment_type": "ritual halls, sanctioned gatherings, and protocol-bound assemblies",
   "narrative_function": "Relevant when a draft achieves the right subtype mechanics (the cost of maintaining the mask keeps rising) but those mechanics float free of their setting. The fix roots every dramatic escalation in a specific environmental cause.",
   "emotional_pressure_profile": {
-    "baseline": "Resting emotion here is the specific discomfort of expertise being insufficient. Characters may know how to handle the cost of maintaining the mask keeps rising, but symbolic violations carrying legal weight means their knowledge applies imperfectly\u2014the environment keeps introducing conditions they weren't trained for.",
+    "baseline": "Resting emotion here is the specific discomfort of expertise being insufficient. Characters may know how to handle the cost of maintaining the mask keeps rising, but symbolic violations carrying legal weight means their knowledge applies imperfectly—the environment keeps introducing conditions they weren't trained for.",
     "escalation_triggers": [
-      "The first escalation is physical\u2014symbolic violations carrying legal weight manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
-      "Mid-scene, the cost of maintaining the mask keeps rising and audience memory functioning as court record together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
+      "The first escalation is physical—symbolic violations carrying legal weight manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
+      "Mid-scene, the cost of maintaining the mask keeps rising and audience memory functioning as court record together demand a response that splits the characters' capabilities—they cannot address both simultaneously and must choose.",
       "Maximum pressure: witness hierarchy constraining who may speak closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
     ],
     "release_valves": [
-      "Pressure drops when the worst-case scenario symbolic violations carrying legal weight threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
+      "Pressure drops when the worst-case scenario symbolic violations carrying legal weight threatened actually arrives and proves survivable—known damage replacing unknown dread.",
       "Further release: characters discovering that symbolic violations carrying legal weight has already done its worst to them and anything remaining is residual rather than compounding."
     ]
   },
@@ -40,9 +40,9 @@
     "The novel needs a carry-forward list for audience memory functioning as court record, otherwise the setting's costs evaporate. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though formal address masking actual power relations politely accommodates sustaining a front that contradicts private knowledge instead of forcing it onto a different path. A draft that inventories formal address masking actual power relations but lets sustaining a front that contradicts private knowledge proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; sustaining a front that contradicts private knowledge must collide with formal address masking actual power relations to produce something that could not exist in another family. A version where sustaining a front that contradicts private knowledge succeeds on universal dynamics while formal address masking actual power relations provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when formal address masking actual power relations is catalogued without those details forcing a different version of sustaining a front that contradicts private knowledge. If every reference to formal address masking actual power relations could be deleted without changing the outcome of sustaining a front that contradicts private knowledge, the scene was decorating rather than integrating."
+    "AxiomGate taboo-one pass condition: setting pressure must force at least one non-portable choice. AxiomGate taboo-one check: if the beat map survives relocation, the scene is still substitutable. AxiomGate taboo-one warning: naming ritual halls, sanctioned gatherings, and protocol-bound assemblies without decision-branch impact is environmental tokenism.",
+    "AxiomGate taboo-two warning: subtype correctness alone does not satisfy this record. AxiomGate taboo-two failure mode: vocabulary-only variation is cliché camouflage. AxiomGate taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "AxiomGate taboo-three warning: concrete detail without causal leverage is false specificity. AxiomGate taboo-three failure mode: catalog prose with unchanged mechanics requires revision. AxiomGate taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when sustaining a front that contradicts private knowledge produces its result without formal address masking actual power relations having forced a different path than the default. Until formal address masking actual power relations participates in the mechanics of sustaining a front that contradicts private knowledge rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Ignoring this lets the draft treat maintaining a social front while conducting covert operations beneath it as a solved problem when ritual halls ensure it's perpetually unsolvable\u2014creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
-    "repair_guidance": "The repair begins by identifying the beat where sustaining a front that contradicts private knowledge could succeed without formal address masking actual power relations and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing formal address masking actual power relations from the scene should collapse the mechanics of sustaining a front that contradicts private knowledge\u2014that is the test of successful repair."
+    "downstream_use": "AxiomGate entry: route SLX-CERM-PUBLIC-MASKING-V1 to repair when public masking completes after a reader removes the operative pressure of ritual halls, sanctioned gatherings, and protocol-bound assemblies. AxiomGate mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. AxiomGate acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "Ignoring this lets the draft treat maintaining a social front while conducting covert operations beneath it as a solved problem when ritual halls ensure it's perpetually unsolvable—creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
+    "repair_guidance": "AxiomGate repair step one: isolate a single hinge beat where public masking succeeds too cleanly and rewrite that hinge first. AxiomGate repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. AxiomGate repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of ritual halls, sanctioned gatherings, and protocol-bound assemblies."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where sustaining a front that contradicts private knowledge meets formal address masking actual power relations, the shaping instruction must specify how the environment changes the action's available tactics. If formal address masking actual power relations can be dropped from the prompt without changing how sustaining a front that contradicts private knowledge plays out, the instruction was too abstract."
+      "guidance": "AxiomGate downstream objective: make public masking depend on place-specific costs, not generic urgency. AxiomGate downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. AxiomGate downstream prompt rule: require one abandoned option caused by ritual halls, sanctioned gatherings, and protocol-bound assemblies before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how formal address masking actual power relations reshaped the process of sustaining a front that contradicts private knowledge: what access changed, what knowledge shifted, what options closed. A note that strips out how formal address masking actual power relations specifically altered sustaining a front that contradicts private knowledge cannot serve as a downstream contradiction check."
+      "guidance": "AxiomGate continuity ledger requirement: log who lost access, who gained information, and who became exposed. AxiomGate continuity invalid-state: mentioning ritual halls, sanctioned gatherings, and protocol-bound assemblies without tracing its effect on public masking fails this field. AxiomGate continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where sustaining a front that contradicts private knowledge proceeds without formal address masking actual power relations visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where formal address masking actual power relations was described but did not alter how sustaining a front that contradicts private knowledge resolved."
+      "guidance": "AxiomGate editorial gate: only then permit line polish or cadence tuning. AxiomGate editorial rewrite rule: revise that paragraph until ritual halls, sanctioned gatherings, and protocol-bound assemblies changes route, rank, or reveal timing. AxiomGate editorial target: locate the paragraph where public masking appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "ritual halls, sanctioned gatherings, and protocol-bound assemblies imposes a performative layer on every exchange; characters speak to the room as much as to each other. Masking dialogue operates on two frequencies: the version the audience hears and the version the participants understand\u2014the scene must sustain both.",
-  "pacing_effect": "The formal clock of ritual halls, sanctioned gatherings, and protocol-bound assemblies creates a specific kind of tension: the gap between how fast characters need to move and how fast the setting allows. Masking pacing should feel like a juggling act\u2014the scene maintains multiple tempos simultaneously: the social surface, the covert operation, and the threat of exposure."
+  "dialogue_effect": "AxiomGate dialogue dynamic: speakers ration information according to overhearing and retaliation risk in ritual halls, sanctioned gatherings, and protocol-bound assemblies. AxiomGate dialogue audit: if candor costs do not change by location, dialogue remains generic. AxiomGate dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "AxiomGate pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. AxiomGate pacing cue: acceleration without structural narrowing is ornamental speed. AxiomGate pacing dynamic: tempo should alternate surge and snag as options open and close under ritual halls, sanctioned gatherings, and protocol-bound assemblies."
 }

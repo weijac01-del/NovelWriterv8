@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-FORCED-CONFESSION-V1",
-  "definition": "Extracting admission inside a shared home means leveraging everything from the shared mortgage to the children sleeping upstairs\u2014domestic knowledge becomes interrogation material. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014extracting or yielding admission through leverage rather than violence alone under conditions that make the standard approach impossible.",
+  "definition": "Extracting admission inside a shared home means leveraging everything from the shared mortgage to the children sleeping upstairs—domestic knowledge becomes interrogation material. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial—extracting or yielding admission through leverage rather than violence alone under conditions that make the standard approach impossible.",
   "scene_family": "domestic_private",
   "subtype": "forced_confession",
   "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
   "narrative_function": "This record answers the question: what does extracting or yielding admission through leverage rather than violence alone look like when objects carrying emotional debt is not atmosphere but operating constraint? A scene that correctly uses this record cannot be transplanted to another setting without rewriting all character decisions.",
   "emotional_pressure_profile": {
-    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that power asymmetry makes silence more expensive than speech and simultaneously aware that objects carrying emotional debt limits their response options. The resulting baseline is vigilance without action\u2014expensive, exhausting, unsustainable.",
+    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that power asymmetry makes silence more expensive than speech and simultaneously aware that objects carrying emotional debt limits their response options. The resulting baseline is vigilance without action—expensive, exhausting, unsustainable.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about objects carrying emotional debt that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when power asymmetry makes silence more expensive than speech interacts with tomorrow-morning consequence hanging over tonight's choices to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "Tension builds through knowledge—characters learn something about objects carrying emotional debt that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when power asymmetry makes silence more expensive than speech interacts with tomorrow-morning consequence hanging over tonight's choices to produce a problem that neither could create alone—the combination is worse than the sum.",
       "The ceiling: room ownership determining who gets privacy removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs—patience becoming strategy rather than weakness.",
       "Another easing: discovering allies among people who already know how to navigate objects carrying emotional debt and are willing to share that knowledge."
     ]
   },
@@ -40,9 +40,9 @@
     "A later scene should be able to trip over the residue left by tomorrow-morning consequence hanging over tonight's choices. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though bedroom thresholds marking intimacy jurisdiction politely accommodates identifying which known truth forces the rest out instead of forcing it onto a different path. A draft that inventories bedroom thresholds marking intimacy jurisdiction but lets identifying which known truth forces the rest out proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; identifying which known truth forces the rest out must collide with bedroom thresholds marking intimacy jurisdiction to produce something that could not exist in another family. A version where identifying which known truth forces the rest out succeeds on universal dynamics while bedroom thresholds marking intimacy jurisdiction provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when bedroom thresholds marking intimacy jurisdiction is catalogued without those details forcing a different version of identifying which known truth forces the rest out. If every reference to bedroom thresholds marking intimacy jurisdiction could be deleted without changing the outcome of identifying which known truth forces the rest out, the scene was decorating rather than integrating."
+    "CipherEdge taboo-one pass condition: setting pressure must force at least one non-portable choice. CipherEdge taboo-one check: if the beat map survives relocation, the scene is still substitutable. CipherEdge taboo-one warning: naming homes and private dwellings where routine and intimacy are logistical forces without decision-branch impact is environmental tokenism.",
+    "CipherEdge taboo-two warning: subtype correctness alone does not satisfy this record. CipherEdge taboo-two failure mode: vocabulary-only variation is cliché camouflage. CipherEdge taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "CipherEdge taboo-three warning: concrete detail without causal leverage is false specificity. CipherEdge taboo-three failure mode: catalog prose with unchanged mechanics requires revision. CipherEdge taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when identifying which known truth forces the rest out produces its result without bedroom thresholds marking intimacy jurisdiction having forced a different path than the default. Until bedroom thresholds marking intimacy jurisdiction participates in the mechanics of identifying which known truth forces the rest out rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this produces a scene where competence at extracting or yielding admission through leverage rather than violence alone is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "The repair begins by identifying the beat where identifying which known truth forces the rest out could succeed without bedroom thresholds marking intimacy jurisdiction and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing bedroom thresholds marking intimacy jurisdiction from the scene should collapse the mechanics of identifying which known truth forces the rest out\u2014that is the test of successful repair."
+    "downstream_use": "CipherEdge entry: route SLX-DOMP-FORCED-CONFESSION-V1 to repair when forced confession completes after a reader removes the operative pressure of homes and private dwellings where routine and intimacy are logistical forces. CipherEdge mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. CipherEdge acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "Skipping this produces a scene where competence at extracting or yielding admission through leverage rather than violence alone is demonstrated without competence at reading the space—characters who should be constrained operate freely, breaking reader trust.",
+    "repair_guidance": "CipherEdge repair step one: isolate a single hinge beat where forced confession succeeds too cleanly and rewrite that hinge first. CipherEdge repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. CipherEdge repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of homes and private dwellings where routine and intimacy are logistical forces."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where identifying which known truth forces the rest out meets bedroom thresholds marking intimacy jurisdiction, the shaping instruction must specify how the environment changes the action's available tactics. If bedroom thresholds marking intimacy jurisdiction can be dropped from the prompt without changing how identifying which known truth forces the rest out plays out, the instruction was too abstract."
+      "guidance": "CipherEdge downstream objective: make forced confession depend on place-specific costs, not generic urgency. CipherEdge downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. CipherEdge downstream prompt rule: require one abandoned option caused by homes and private dwellings where routine and intimacy are logistical forces before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how bedroom thresholds marking intimacy jurisdiction reshaped the process of identifying which known truth forces the rest out: what access changed, what knowledge shifted, what options closed. A note that strips out how bedroom thresholds marking intimacy jurisdiction specifically altered identifying which known truth forces the rest out cannot serve as a downstream contradiction check."
+      "guidance": "CipherEdge continuity ledger requirement: log who lost access, who gained information, and who became exposed. CipherEdge continuity invalid-state: mentioning homes and private dwellings where routine and intimacy are logistical forces without tracing its effect on forced confession fails this field. CipherEdge continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where identifying which known truth forces the rest out proceeds without bedroom thresholds marking intimacy jurisdiction visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where bedroom thresholds marking intimacy jurisdiction was described but did not alter how identifying which known truth forces the rest out resolved."
+      "guidance": "CipherEdge editorial gate: only then permit line polish or cadence tuning. CipherEdge editorial rewrite rule: revise that paragraph until homes and private dwellings where routine and intimacy are logistical forces changes route, rank, or reveal timing. CipherEdge editorial target: locate the paragraph where forced confession appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "What distinguishes dialogue in homes and private dwellings where routine and intimacy are logistical forces is the gap between what can be said when others are listening and what can be said when they are not. Forced speech carries the sound of resistance\u2014even when characters confess, the reluctance is audible in pacing, word choice, and what they still refuse to say.",
-  "pacing_effect": "Domestic tempo creates a specific friction: the speed of the emotional crisis versus the speed of the household routine that cannot be abandoned. Forced-confession pacing is shaped by the interrogator's patience: the tempo shifts depending on whether pressure is applied through speed or through deliberate, excruciating patience."
+  "dialogue_effect": "CipherEdge dialogue dynamic: speakers ration information according to overhearing and retaliation risk in homes and private dwellings where routine and intimacy are logistical forces. CipherEdge dialogue audit: if candor costs do not change by location, dialogue remains generic. CipherEdge dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "CipherEdge pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. CipherEdge pacing cue: acceleration without structural narrowing is ornamental speed. CipherEdge pacing dynamic: tempo should alternate surge and snag as options open and close under homes and private dwellings where routine and intimacy are logistical forces."
 }

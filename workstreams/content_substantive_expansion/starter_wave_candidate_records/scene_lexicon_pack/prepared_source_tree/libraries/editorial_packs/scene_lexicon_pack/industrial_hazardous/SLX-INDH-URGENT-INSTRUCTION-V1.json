@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
-  "definition": "Issuing urgent commands on a factory floor means competing with machine noise, requiring hard-hat-to-hard-hat proximity, and knowing that a misheard instruction could trigger a cascade failure. The record captures a situation where competence at issuing time-critical commands that must survive misinterpretation is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of industrial sites.",
+  "definition": "Issuing urgent commands on a factory floor means competing with machine noise, requiring hard-hat-to-hard-hat proximity, and knowing that a misheard instruction could trigger a cascade failure. The record captures a situation where competence at issuing time-critical commands that must survive misinterpretation is insufficient—characters must also be competent at reading and navigating the specific pressures of industrial sites.",
   "scene_family": "industrial_hazardous",
   "subtype": "urgent_instruction",
   "environment_type": "active or decommissioned industrial sites with operational hazards",
@@ -10,12 +10,12 @@
   "emotional_pressure_profile": {
     "baseline": "Start from a position where characters are already managing multiple low-grade demands: clarity degrades as urgency increases requires attention, lockout procedures constraining movement requires adaptation, and neither offers the courtesy of waiting for the other to resolve.",
     "escalation_triggers": [
-      "The first escalation is physical\u2014lockout procedures constraining movement manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
-      "Mid-scene, clarity degrades as urgency increases and noise levels forcing physical proximity for communication together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
+      "The first escalation is physical—lockout procedures constraining movement manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
+      "Mid-scene, clarity degrades as urgency increases and noise levels forcing physical proximity for communication together demand a response that splits the characters' capabilities—they cannot address both simultaneously and must choose.",
       "Maximum pressure: contamination zones creating hard boundaries closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
     ],
     "release_valves": [
-      "Pressure drops when the worst-case scenario lockout procedures constraining movement threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
+      "Pressure drops when the worst-case scenario lockout procedures constraining movement threatened actually arrives and proves survivable—known damage replacing unknown dread.",
       "Further release: characters discovering that lockout procedures constraining movement has already done its worst to them and anything remaining is residual rather than compounding."
     ]
   },
@@ -40,9 +40,9 @@
     "Do not let the chapter close over the evidence trail attached to noise levels forcing physical proximity for communication. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though chemical exposure making rooms uninhabitable politely accommodates delivering orders that override current understanding instead of forcing it onto a different path. A draft that inventories chemical exposure making rooms uninhabitable but lets delivering orders that override current understanding proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; delivering orders that override current understanding must collide with chemical exposure making rooms uninhabitable to produce something that could not exist in another family. A version where delivering orders that override current understanding succeeds on universal dynamics while chemical exposure making rooms uninhabitable provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when chemical exposure making rooms uninhabitable is catalogued without those details forcing a different version of delivering orders that override current understanding. If every reference to chemical exposure making rooms uninhabitable could be deleted without changing the outcome of delivering orders that override current understanding, the scene was decorating rather than integrating."
+    "DriftKnot taboo-one check: if the beat map survives relocation, the scene is still substitutable. DriftKnot taboo-one warning: naming active or decommissioned industrial sites with operational hazards without decision-branch impact is environmental tokenism. DriftKnot taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "DriftKnot taboo-two failure mode: vocabulary-only variation is cliché camouflage. DriftKnot taboo-two warning: subtype correctness alone does not satisfy this record. DriftKnot taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "DriftKnot taboo-three failure mode: catalog prose with unchanged mechanics requires revision. DriftKnot taboo-three warning: concrete detail without causal leverage is false specificity. DriftKnot taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when delivering orders that override current understanding produces its result without chemical exposure making rooms uninhabitable having forced a different path than the default. Until chemical exposure making rooms uninhabitable participates in the mechanics of delivering orders that override current understanding rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
-    "repair_guidance": "The repair begins by identifying the beat where delivering orders that override current understanding could succeed without chemical exposure making rooms uninhabitable and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing chemical exposure making rooms uninhabitable from the scene should collapse the mechanics of delivering orders that override current understanding\u2014that is the test of successful repair."
+    "downstream_use": "DriftKnot mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. DriftKnot acceptance test: stripping place pressure should force a different failure point or a different winning path. DriftKnot entry: route SLX-INDH-URGENT-INSTRUCTION-V1 to repair when urgent instruction completes after a reader removes the operative pressure of active or decommissioned industrial sites with operational hazards.",
+    "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained—making their future behavior either implausibly ignorant or implausibly skilled.",
+    "repair_guidance": "DriftKnot repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. DriftKnot repair step one: isolate a single hinge beat where urgent instruction succeeds too cleanly and rewrite that hinge first. DriftKnot repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of active or decommissioned industrial sites with operational hazards."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where delivering orders that override current understanding meets chemical exposure making rooms uninhabitable, the shaping instruction must specify how the environment changes the action's available tactics. If chemical exposure making rooms uninhabitable can be dropped from the prompt without changing how delivering orders that override current understanding plays out, the instruction was too abstract."
+      "guidance": "DriftKnot downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. DriftKnot downstream prompt rule: require one abandoned option caused by active or decommissioned industrial sites with operational hazards before outcome prose appears. DriftKnot downstream objective: make urgent instruction depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how chemical exposure making rooms uninhabitable reshaped the process of delivering orders that override current understanding: what access changed, what knowledge shifted, what options closed. A note that strips out how chemical exposure making rooms uninhabitable specifically altered delivering orders that override current understanding cannot serve as a downstream contradiction check."
+      "guidance": "DriftKnot continuity invalid-state: mentioning active or decommissioned industrial sites with operational hazards without tracing its effect on urgent instruction fails this field. DriftKnot continuity ledger requirement: log who lost access, who gained information, and who became exposed. DriftKnot continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where delivering orders that override current understanding proceeds without chemical exposure making rooms uninhabitable visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where chemical exposure making rooms uninhabitable was described but did not alter how delivering orders that override current understanding resolved."
+      "guidance": "DriftKnot editorial rewrite rule: revise that paragraph until active or decommissioned industrial sites with operational hazards changes route, rank, or reveal timing. DriftKnot editorial target: locate the paragraph where urgent instruction appears solved before the environment charges a cost. DriftKnot editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "The industrial register forces verbal economy\u2014characters who waste words in active or decommissioned industrial sites with operational hazards reveal themselves as incompetent at reading the space. Urgent speech is diagnostic: how characters give instructions under pressure reveals whether they understand the environment or are merely reacting to the crisis.",
-  "pacing_effect": "The rhythm of active or decommissioned industrial sites with operational hazards should feel externally imposed and physically real\u2014the setting's dangers create a tempo that characters' emotions cannot override. The instruction tempo makes hesitation visible: any gap between command and action is a beat the reader registers as resistance, confusion, or defiance."
+  "dialogue_effect": "DriftKnot dialogue audit: if candor costs do not change by location, dialogue remains generic. DriftKnot dialogue dynamic: speakers ration information according to overhearing and retaliation risk in active or decommissioned industrial sites with operational hazards. DriftKnot dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "DriftKnot pacing cue: acceleration without structural narrowing is ornamental speed. DriftKnot pacing dynamic: tempo should alternate surge and snag as options open and close under active or decommissioned industrial sites with operational hazards. DriftKnot pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

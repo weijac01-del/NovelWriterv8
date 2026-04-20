@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-LUXS-URGENT-INSTRUCTION-V1",
-  "definition": "Issuing urgent commands in a luxury space violates every social norm the environment enforces\u2014volume, directness, and visible urgency all mark you as someone who doesn't belong. The scene exists to demonstrate that issuing time-critical commands that must survive misinterpretation takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
+  "definition": "Issuing urgent commands in a luxury space violates every social norm the environment enforces—volume, directness, and visible urgency all mark you as someone who doesn't belong. The scene exists to demonstrate that issuing time-critical commands that must survive misinterpretation takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
   "scene_family": "luxury_status_space",
   "subtype": "urgent_instruction",
   "environment_type": "high-end venues where wealth signals and invitation control shape access",
-  "narrative_function": "This targets the specific failure where clarity degrades as urgency increases operates independently of setting. In a correctly written version, reputation damage outweighing physical harm doesn't merely complicate\u2014it determines which approaches are even available and which are foreclosed.",
+  "narrative_function": "This targets the specific failure where clarity degrades as urgency increases operates independently of setting. In a correctly written version, reputation damage outweighing physical harm doesn't merely complicate—it determines which approaches are even available and which are foreclosed.",
   "emotional_pressure_profile": {
-    "baseline": "Ground-level emotion registers as divided attention\u2014characters must simultaneously track clarity degrades as urgency increases and manage the ongoing constraint of reputation damage outweighing physical harm. Neither can be ignored, and neither pauses while they address the other.",
+    "baseline": "Ground-level emotion registers as divided attention—characters must simultaneously track clarity degrades as urgency increases and manage the ongoing constraint of reputation damage outweighing physical harm. Neither can be ignored, and neither pauses while they address the other.",
     "escalation_triggers": [
-      "Tension increases through accumulation\u2014reputation damage outweighing physical harm doesn't spike but steadily narrows the available options until characters notice how little room remains.",
+      "Tension increases through accumulation—reputation damage outweighing physical harm doesn't spike but steadily narrows the available options until characters notice how little room remains.",
       "The scene tips when characters try to address clarity degrades as urgency increases and discover that exit requiring permission rather than ability has been quietly removing their fallback positions.",
       "Maximum pressure arrives not from a dramatic event but from the recognition that courtesy masking aggression has made their original plan impossible without announcing the change."
     ],
     "release_valves": [
-      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
+      "Relief comes not from resolution but from shared recognition—characters confirming that they all see the same constraint stops the isolation of individual strain.",
       "The second easing point: discovering that reputation damage outweighing physical harm has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
     ]
   },
@@ -40,9 +40,9 @@
     "Hold onto the broken things, the observers, and the narrowed options that exit requiring permission rather than ability puts into circulation. Readers do not need a spreadsheet, but they do need evidence that the world kept score."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though gift-economy gestures concealing transactional demands politely accommodates sequencing instructions so failure defaults to safety instead of forcing it onto a different path. A draft that inventories gift-economy gestures concealing transactional demands but lets sequencing instructions so failure defaults to safety proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; sequencing instructions so failure defaults to safety must collide with gift-economy gestures concealing transactional demands to produce something that could not exist in another family. A version where sequencing instructions so failure defaults to safety succeeds on universal dynamics while gift-economy gestures concealing transactional demands provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when gift-economy gestures concealing transactional demands is catalogued without those details forcing a different version of sequencing instructions so failure defaults to safety. If every reference to gift-economy gestures concealing transactional demands could be deleted without changing the outcome of sequencing instructions so failure defaults to safety, the scene was decorating rather than integrating."
+    "FathomKnot taboo-one pass condition: setting pressure must force at least one non-portable choice. FathomKnot taboo-one warning: naming high-end venues where wealth signals and invitation control shape access without decision-branch impact is environmental tokenism. FathomKnot taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "FathomKnot taboo-two warning: subtype correctness alone does not satisfy this record. FathomKnot taboo-two check: outcomes must become non-transferable under this family pressure pattern. FathomKnot taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "FathomKnot taboo-three warning: concrete detail without causal leverage is false specificity. FathomKnot taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. FathomKnot taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when sequencing instructions so failure defaults to safety produces its result without gift-economy gestures concealing transactional demands having forced a different path than the default. Until gift-economy gestures concealing transactional demands participates in the mechanics of sequencing instructions so failure defaults to safety rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility\u2014characters act as though luxury venues have no physics, no memory, no logic.",
-    "repair_guidance": "The repair begins by identifying the beat where sequencing instructions so failure defaults to safety could succeed without gift-economy gestures concealing transactional demands and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing gift-economy gestures concealing transactional demands from the scene should collapse the mechanics of sequencing instructions so failure defaults to safety\u2014that is the test of successful repair."
+    "downstream_use": "FathomKnot acceptance test: stripping place pressure should force a different failure point or a different winning path. FathomKnot mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. FathomKnot entry: route SLX-LUXS-URGENT-INSTRUCTION-V1 to repair when urgent instruction completes after a reader removes the operative pressure of high-end venues where wealth signals and invitation control shape access.",
+    "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility—characters act as though luxury venues have no physics, no memory, no logic.",
+    "repair_guidance": "FathomKnot repair step one: isolate a single hinge beat where urgent instruction succeeds too cleanly and rewrite that hinge first. FathomKnot repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of high-end venues where wealth signals and invitation control shape access. FathomKnot repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where sequencing instructions so failure defaults to safety meets gift-economy gestures concealing transactional demands, the shaping instruction must specify how the environment changes the action's available tactics. If gift-economy gestures concealing transactional demands can be dropped from the prompt without changing how sequencing instructions so failure defaults to safety plays out, the instruction was too abstract."
+      "guidance": "FathomKnot downstream objective: make urgent instruction depend on place-specific costs, not generic urgency. FathomKnot downstream prompt rule: require one abandoned option caused by high-end venues where wealth signals and invitation control shape access before outcome prose appears. FathomKnot downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how gift-economy gestures concealing transactional demands reshaped the process of sequencing instructions so failure defaults to safety: what access changed, what knowledge shifted, what options closed. A note that strips out how gift-economy gestures concealing transactional demands specifically altered sequencing instructions so failure defaults to safety cannot serve as a downstream contradiction check."
+      "guidance": "FathomKnot continuity ledger requirement: log who lost access, who gained information, and who became exposed. FathomKnot continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. FathomKnot continuity invalid-state: mentioning high-end venues where wealth signals and invitation control shape access without tracing its effect on urgent instruction fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where sequencing instructions so failure defaults to safety proceeds without gift-economy gestures concealing transactional demands visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where gift-economy gestures concealing transactional demands was described but did not alter how sequencing instructions so failure defaults to safety resolved."
+      "guidance": "FathomKnot editorial gate: only then permit line polish or cadence tuning. FathomKnot editorial target: locate the paragraph where urgent instruction appears solved before the environment charges a cost. FathomKnot editorial rewrite rule: revise that paragraph until high-end venues where wealth signals and invitation control shape access changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "curated density with deliberate spacing signaling status tiers",
   "class_or_institutional_signal": "invitation hierarchy, dress enforcement, and discretion expectations",
   "threat_profile": "social exposure destroying access permanently and retroactively",
-  "dialogue_effect": "Conversation in high-end venues where wealth signals and invitation control shape access should feel like competitive generosity: every kind word is also a positioning move, and recipients know it. Characters receiving urgent instructions reveal their own competence through how they respond: compliance, clarification, or resistance each signals a different relationship to the situation.",
-  "pacing_effect": "The rhythm of high-end venues where wealth signals and invitation control shape access should feel performative\u2014characters pace themselves to the room's expectations, and the gap between that performance and their actual urgency is where the scene's tension lives. The crisis register creates a rhythm of escalation: each instruction carries more weight than the last because the remaining margin for error is shrinking."
+  "dialogue_effect": "FathomKnot dialogue dynamic: speakers ration information according to overhearing and retaliation risk in high-end venues where wealth signals and invitation control shape access. FathomKnot dialogue cue: important lines redirect pressure rather than state it directly. FathomKnot dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "FathomKnot pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. FathomKnot pacing dynamic: tempo should alternate surge and snag as options open and close under high-end venues where wealth signals and invitation control shape access. FathomKnot pacing cue: acceleration without structural narrowing is ornamental speed."
 }

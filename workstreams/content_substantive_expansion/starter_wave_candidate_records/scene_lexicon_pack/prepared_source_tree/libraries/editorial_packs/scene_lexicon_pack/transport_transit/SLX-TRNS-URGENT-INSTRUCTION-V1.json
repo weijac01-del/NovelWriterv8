@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-URGENT-INSTRUCTION-V1",
-  "definition": "Issuing urgent commands at a station means shouting over PA systems, dodging moving vehicles, and knowing that the person you're instructing might be carried away by the next departure. Strip the environment away and the remaining action is unrecognizable\u2014proof that transit hubs aren't decoration but the scene's actual dramatic engine.",
+  "definition": "Issuing urgent commands at a station means shouting over PA systems, dodging moving vehicles, and knowing that the person you're instructing might be carried away by the next departure. Strip the environment away and the remaining action is unrecognizable—proof that transit hubs aren't decoration but the scene's actual dramatic engine.",
   "scene_family": "transport_transit",
   "subtype": "urgent_instruction",
   "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
-  "narrative_function": "The record is diagnostic: it identifies scenes where removing transit hubs from the text would change nothing about the characters' decisions. If that test passes\u2014if the setting is removable\u2014the scene needs this record's correction.",
+  "narrative_function": "The record is diagnostic: it identifies scenes where removing transit hubs from the text would change nothing about the characters' decisions. If that test passes—if the setting is removable—the scene needs this record's correction.",
   "emotional_pressure_profile": {
-    "baseline": "Before escalation, the scene's emotional character is watchful compression. jurisdiction changing with each stop creates a baseline where every available action has been pre-filtered by the environment\u2014characters don't face open choices but constrained ones, and they know it.",
+    "baseline": "Before escalation, the scene's emotional character is watchful compression. jurisdiction changing with each stop creates a baseline where every available action has been pre-filtered by the environment—characters don't face open choices but constrained ones, and they know it.",
     "escalation_triggers": [
-      "Early pressure comes from time\u2014jurisdiction changing with each stop creates a deadline that characters didn't expect to matter this much.",
+      "Early pressure comes from time—jurisdiction changing with each stop creates a deadline that characters didn't expect to matter this much.",
       "Mid-scene, clarity degrades as urgency increases transforms from background condition to active antagonist when countdown clocks removing negotiation time removes the buffer the characters were relying on.",
       "The top of the escalation arc: characters realize that vehicle movement creating now-or-never decision points means their window for action has been closing since the scene began."
     ],
     "release_valves": [
-      "Pressure releases when characters find the specific move the environment hasn't blocked\u2014the one path through jurisdiction changing with each stop that the constraint's logic actually permits.",
+      "Pressure releases when characters find the specific move the environment hasn't blocked—the one path through jurisdiction changing with each stop that the constraint's logic actually permits.",
       "Another release: delegation that matches capability to constraint, putting the right person in front of the right environmental challenge."
     ]
   },
@@ -40,9 +40,9 @@
     "Do not let the chapter close over the evidence trail attached to countdown clocks removing negotiation time. If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though sleeping passengers creating witness gaps politely accommodates choosing which context to include and which to sacrifice instead of forcing it onto a different path. A draft that inventories sleeping passengers creating witness gaps but lets choosing which context to include and which to sacrifice proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; choosing which context to include and which to sacrifice must collide with sleeping passengers creating witness gaps to produce something that could not exist in another family. A version where choosing which context to include and which to sacrifice succeeds on universal dynamics while sleeping passengers creating witness gaps provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when sleeping passengers creating witness gaps is catalogued without those details forcing a different version of choosing which context to include and which to sacrifice. If every reference to sleeping passengers creating witness gaps could be deleted without changing the outcome of choosing which context to include and which to sacrifice, the scene was decorating rather than integrating."
+    "IonKnot taboo-one pass condition: setting pressure must force at least one non-portable choice. IonKnot taboo-one warning: naming stations, platforms, vehicles in motion, and boarding zones under schedule pressure without decision-branch impact is environmental tokenism. IonKnot taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "IonKnot taboo-two warning: subtype correctness alone does not satisfy this record. IonKnot taboo-two check: outcomes must become non-transferable under this family pressure pattern. IonKnot taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "IonKnot taboo-three warning: concrete detail without causal leverage is false specificity. IonKnot taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. IonKnot taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when choosing which context to include and which to sacrifice produces its result without sleeping passengers creating witness gaps having forced a different path than the default. Until sleeping passengers creating witness gaps participates in the mechanics of choosing which context to include and which to sacrifice rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
-    "repair_guidance": "The repair begins by identifying the beat where choosing which context to include and which to sacrifice could succeed without sleeping passengers creating witness gaps and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing sleeping passengers creating witness gaps from the scene should collapse the mechanics of choosing which context to include and which to sacrifice\u2014that is the test of successful repair."
+    "downstream_use": "IonKnot acceptance test: stripping place pressure should force a different failure point or a different winning path. IonKnot mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. IonKnot entry: route SLX-TRNS-URGENT-INSTRUCTION-V1 to repair when urgent instruction completes after a reader removes the operative pressure of stations, platforms, vehicles in motion, and boarding zones under schedule pressure.",
+    "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream—future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
+    "repair_guidance": "IonKnot repair step one: isolate a single hinge beat where urgent instruction succeeds too cleanly and rewrite that hinge first. IonKnot repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of stations, platforms, vehicles in motion, and boarding zones under schedule pressure. IonKnot repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where choosing which context to include and which to sacrifice meets sleeping passengers creating witness gaps, the shaping instruction must specify how the environment changes the action's available tactics. If sleeping passengers creating witness gaps can be dropped from the prompt without changing how choosing which context to include and which to sacrifice plays out, the instruction was too abstract."
+      "guidance": "IonKnot downstream objective: make urgent instruction depend on place-specific costs, not generic urgency. IonKnot downstream prompt rule: require one abandoned option caused by stations, platforms, vehicles in motion, and boarding zones under schedule pressure before outcome prose appears. IonKnot downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how sleeping passengers creating witness gaps reshaped the process of choosing which context to include and which to sacrifice: what access changed, what knowledge shifted, what options closed. A note that strips out how sleeping passengers creating witness gaps specifically altered choosing which context to include and which to sacrifice cannot serve as a downstream contradiction check."
+      "guidance": "IonKnot continuity ledger requirement: log who lost access, who gained information, and who became exposed. IonKnot continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. IonKnot continuity invalid-state: mentioning stations, platforms, vehicles in motion, and boarding zones under schedule pressure without tracing its effect on urgent instruction fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where choosing which context to include and which to sacrifice proceeds without sleeping passengers creating witness gaps visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where sleeping passengers creating witness gaps was described but did not alter how choosing which context to include and which to sacrifice resolved."
+      "guidance": "IonKnot editorial gate: only then permit line polish or cadence tuning. IonKnot editorial target: locate the paragraph where urgent instruction appears solved before the environment charges a cost. IonKnot editorial rewrite rule: revise that paragraph until stations, platforms, vehicles in motion, and boarding zones under schedule pressure changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "Conversation in stations, platforms, vehicles in motion, and boarding zones under schedule pressure should feel like it is being edited by the schedule\u2014cut short, resumed, interrupted, and timed to the setting's own pulse. In urgent scenes, the most telling dialogue is the instruction that is questioned\u2014it reveals where trust, expertise, or authority has broken down.",
-  "pacing_effect": "The rhythm of stations, platforms, vehicles in motion, and boarding zones under schedule pressure should feel externally driven and countdown-shaped\u2014the scene accelerates toward a departure that will happen whether or not the characters are ready. Urgent-instruction pacing creates a rhythm of diminishing options: each executed command closes alternatives, and that narrowing is the scene's forward momentum."
+  "dialogue_effect": "IonKnot dialogue dynamic: speakers ration information according to overhearing and retaliation risk in stations, platforms, vehicles in motion, and boarding zones under schedule pressure. IonKnot dialogue cue: important lines redirect pressure rather than state it directly. IonKnot dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "IonKnot pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. IonKnot pacing dynamic: tempo should alternate surge and snag as options open and close under stations, platforms, vehicles in motion, and boarding zones under schedule pressure. IonKnot pacing cue: acceleration without structural narrowing is ornamental speed."
 }

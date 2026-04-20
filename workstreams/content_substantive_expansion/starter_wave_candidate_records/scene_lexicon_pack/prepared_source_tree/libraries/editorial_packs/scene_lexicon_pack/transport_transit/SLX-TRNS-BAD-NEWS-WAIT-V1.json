@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-BAD-NEWS-WAIT-V1",
-  "definition": "Waiting for bad news at a station means departure boards keep offering escape you cannot take\u2014every train leaving is a life you're not living while you wait for the call. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what transit hubs will remember and enforce afterward.",
+  "definition": "Waiting for bad news at a station means departure boards keep offering escape you cannot take—every train leaving is a life you're not living while you wait for the call. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what transit hubs will remember and enforce afterward.",
   "scene_family": "transport_transit",
   "subtype": "bad_news_wait",
   "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
   "narrative_function": "This record exists for the revision moment when a reader could swap the setting and the scene would still work. That portability is the defect. The record's correction makes the scene depend on jurisdiction changing with each stop for its internal logic.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional floor is alert resignation\u2014characters accept that jurisdiction changing with each stop constrains them but haven't stopped looking for the moment when anticipatory dread distorts all other activity creates an opening. The baseline is patience under pressure, not comfort.",
+    "baseline": "The emotional floor is alert resignation—characters accept that jurisdiction changing with each stop constrains them but haven't stopped looking for the moment when anticipatory dread distorts all other activity creates an opening. The baseline is patience under pressure, not comfort.",
     "escalation_triggers": [
-      "Tension rises through visibility\u2014what characters are doing becomes harder to conceal as jurisdiction changing with each stop keeps exposing their activity to unwanted observation.",
-      "Pressure increases when countdown clocks removing negotiation time means their exposure carries real-time consequences rather than deferred ones\u2014witnesses are acting on what they see.",
-      "The ceiling arrives when anticipatory dread distorts all other activity requires openly acknowledging what vehicle movement creating now-or-never decision points has already made obvious\u2014the gap between pretense and reality becomes unsustainable."
+      "Tension rises through visibility—what characters are doing becomes harder to conceal as jurisdiction changing with each stop keeps exposing their activity to unwanted observation.",
+      "Pressure increases when countdown clocks removing negotiation time means their exposure carries real-time consequences rather than deferred ones—witnesses are acting on what they see.",
+      "The ceiling arrives when anticipatory dread distorts all other activity requires openly acknowledging what vehicle movement creating now-or-never decision points has already made obvious—the gap between pretense and reality becomes unsustainable."
     ],
     "release_valves": [
-      "The exhale comes from completing one piece of the problem well\u2014a small success that proves the constraint of jurisdiction changing with each stop doesn't make all success impossible, just harder.",
+      "The exhale comes from completing one piece of the problem well—a small success that proves the constraint of jurisdiction changing with each stop doesn't make all success impossible, just harder.",
       "Additional relief: a moment where the environment briefly cooperates, as if the constraint pauses, giving characters space to consolidate before it reasserts."
     ]
   },
@@ -40,9 +40,9 @@
     "Write continuity as follow-through on countdown clocks removing negotiation time: what cannot be undone, unseen, unsaid, or unspent now? This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though platform geometry constraining crowd flow politely accommodates translating anxiety symptoms into social performance instead of forcing it onto a different path. A draft that inventories platform geometry constraining crowd flow but lets translating anxiety symptoms into social performance proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; translating anxiety symptoms into social performance must collide with platform geometry constraining crowd flow to produce something that could not exist in another family. A version where translating anxiety symptoms into social performance succeeds on universal dynamics while platform geometry constraining crowd flow provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when platform geometry constraining crowd flow is catalogued without those details forcing a different version of translating anxiety symptoms into social performance. If every reference to platform geometry constraining crowd flow could be deleted without changing the outcome of translating anxiety symptoms into social performance, the scene was decorating rather than integrating."
+    "IonBridge taboo-one check: if the beat map survives relocation, the scene is still substitutable. IonBridge taboo-one warning: naming stations, platforms, vehicles in motion, and boarding zones under schedule pressure without decision-branch impact is environmental tokenism. IonBridge taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "IonBridge taboo-two failure mode: vocabulary-only variation is cliché camouflage. IonBridge taboo-two warning: subtype correctness alone does not satisfy this record. IonBridge taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "IonBridge taboo-three failure mode: catalog prose with unchanged mechanics requires revision. IonBridge taboo-three warning: concrete detail without causal leverage is false specificity. IonBridge taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when translating anxiety symptoms into social performance produces its result without platform geometry constraining crowd flow having forced a different path than the default. Until platform geometry constraining crowd flow participates in the mechanics of translating anxiety symptoms into social performance rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, this scene trains future drafting to underestimate transit hubs\u2014each time the environment fails to constrain, the next scene has less reason to try environmental integration.",
-    "repair_guidance": "The repair begins by identifying the beat where translating anxiety symptoms into social performance could succeed without platform geometry constraining crowd flow and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing platform geometry constraining crowd flow from the scene should collapse the mechanics of translating anxiety symptoms into social performance\u2014that is the test of successful repair."
+    "downstream_use": "IonBridge mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. IonBridge acceptance test: stripping place pressure should force a different failure point or a different winning path. IonBridge entry: route SLX-TRNS-BAD-NEWS-WAIT-V1 to repair when bad news wait completes after a reader removes the operative pressure of stations, platforms, vehicles in motion, and boarding zones under schedule pressure.",
+    "failure_if_ignored": "Without correction, this scene trains future drafting to underestimate transit hubs—each time the environment fails to constrain, the next scene has less reason to try environmental integration.",
+    "repair_guidance": "IonBridge repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. IonBridge repair step one: isolate a single hinge beat where bad news wait succeeds too cleanly and rewrite that hinge first. IonBridge repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of stations, platforms, vehicles in motion, and boarding zones under schedule pressure."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where translating anxiety symptoms into social performance meets platform geometry constraining crowd flow, the shaping instruction must specify how the environment changes the action's available tactics. If platform geometry constraining crowd flow can be dropped from the prompt without changing how translating anxiety symptoms into social performance plays out, the instruction was too abstract."
+      "guidance": "IonBridge downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. IonBridge downstream prompt rule: require one abandoned option caused by stations, platforms, vehicles in motion, and boarding zones under schedule pressure before outcome prose appears. IonBridge downstream objective: make bad news wait depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how platform geometry constraining crowd flow reshaped the process of translating anxiety symptoms into social performance: what access changed, what knowledge shifted, what options closed. A note that strips out how platform geometry constraining crowd flow specifically altered translating anxiety symptoms into social performance cannot serve as a downstream contradiction check."
+      "guidance": "IonBridge continuity invalid-state: mentioning stations, platforms, vehicles in motion, and boarding zones under schedule pressure without tracing its effect on bad news wait fails this field. IonBridge continuity ledger requirement: log who lost access, who gained information, and who became exposed. IonBridge continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where translating anxiety symptoms into social performance proceeds without platform geometry constraining crowd flow visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where platform geometry constraining crowd flow was described but did not alter how translating anxiety symptoms into social performance resolved."
+      "guidance": "IonBridge editorial rewrite rule: revise that paragraph until stations, platforms, vehicles in motion, and boarding zones under schedule pressure changes route, rank, or reveal timing. IonBridge editorial target: locate the paragraph where bad news wait appears solved before the environment charges a cost. IonBridge editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "In stations, platforms, vehicles in motion, and boarding zones under schedule pressure, speech is compressed by schedule: the window for exchange is set by arrival and departure, not by the speakers' needs. The wait strips dialogue of its usual forward motion\u2014characters circle, repeat, and stall because arriving at the point means arriving at the news.",
-  "pacing_effect": "The rhythm of stations, platforms, vehicles in motion, and boarding zones under schedule pressure is governed by arrival and departure: the scene has a hard endpoint that characters cannot negotiate. Bad-news pacing creates a rhythm of checking: characters repeatedly assess whether the moment has arrived, and each false alarm resets their composure."
+  "dialogue_effect": "IonBridge dialogue audit: if candor costs do not change by location, dialogue remains generic. IonBridge dialogue dynamic: speakers ration information according to overhearing and retaliation risk in stations, platforms, vehicles in motion, and boarding zones under schedule pressure. IonBridge dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "IonBridge pacing cue: acceleration without structural narrowing is ornamental speed. IonBridge pacing dynamic: tempo should alternate surge and snag as options open and close under stations, platforms, vehicles in motion, and boarding zones under schedule pressure. IonBridge pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

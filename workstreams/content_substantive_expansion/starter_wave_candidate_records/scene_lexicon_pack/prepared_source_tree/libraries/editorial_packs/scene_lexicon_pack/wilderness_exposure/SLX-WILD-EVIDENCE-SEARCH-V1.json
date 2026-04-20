@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-EVIDENCE-SEARCH-V1",
-  "definition": "Searching for evidence in wilderness means fighting weather, animal disturbance, vegetation growth, and the fact that landmarks shift with season\u2014what was visible yesterday may be buried today. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what open terrain will remember and enforce afterward.",
+  "definition": "Searching for evidence in wilderness means fighting weather, animal disturbance, vegetation growth, and the fact that landmarks shift with season—what was visible yesterday may be buried today. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what open terrain will remember and enforce afterward.",
   "scene_family": "wilderness_exposure",
   "subtype": "evidence_search",
   "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
   "narrative_function": "Targets scenes where the setting enters through sense detail but exits before decision-making begins. A scene governed by this record lets weather foreclosure eliminating options mid-scene shape not just what characters notice but what they decide and what options they lose.",
   "emotional_pressure_profile": {
-    "baseline": "The resting pressure comes from awareness\u2014characters in open terrain know that weather foreclosure eliminating options mid-scene means consequences arrive faster and depart slower than they would elsewhere. Every decision carries amplified weight before it's even made.",
+    "baseline": "The resting pressure comes from awareness—characters in open terrain know that weather foreclosure eliminating options mid-scene means consequences arrive faster and depart slower than they would elsewhere. Every decision carries amplified weight before it's even made.",
     "escalation_triggers": [
-      "Tension rises through visibility\u2014what characters are doing becomes harder to conceal as weather foreclosure eliminating options mid-scene keeps exposing their activity to unwanted observation.",
-      "Pressure increases when supply limits creating zero-sum resource conflicts means their exposure carries real-time consequences rather than deferred ones\u2014witnesses are acting on what they see.",
-      "The ceiling arrives when each object found reframes what came before requires openly acknowledging what isolation removing witness and rescue simultaneously has already made obvious\u2014the gap between pretense and reality becomes unsustainable."
+      "Tension rises through visibility—what characters are doing becomes harder to conceal as weather foreclosure eliminating options mid-scene keeps exposing their activity to unwanted observation.",
+      "Pressure increases when supply limits creating zero-sum resource conflicts means their exposure carries real-time consequences rather than deferred ones—witnesses are acting on what they see.",
+      "The ceiling arrives when each object found reframes what came before requires openly acknowledging what isolation removing witness and rescue simultaneously has already made obvious—the gap between pretense and reality becomes unsustainable."
     ],
     "release_valves": [
-      "The exhale comes from completing one piece of the problem well\u2014a small success that proves the constraint of weather foreclosure eliminating options mid-scene doesn't make all success impossible, just harder.",
+      "The exhale comes from completing one piece of the problem well—a small success that proves the constraint of weather foreclosure eliminating options mid-scene doesn't make all success impossible, just harder.",
       "Additional relief: a moment where the environment briefly cooperates, as if the constraint pauses, giving characters space to consolidate before it reasserts."
     ]
   },
@@ -26,7 +26,7 @@
   ],
   "action_affordances": [
     "Write the scene so locating, securing, or interpreting physical proof under time pressure has to borrow leverage from weather foreclosure eliminating options mid-scene instead of defeating it cleanly. That is how the scene stops reading like a portable dramatic module.",
-    "Use supply limits creating zero-sum resource conflicts as a test of competence: who notices the shift fastest, and who keeps acting as though the first plan still exists? Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "Use supply limits creating zero-sum resource conflicts as a test of competence: who notices the shift fastest, and who keeps acting as though the first plan still exists? Let the adjustment leave residue—lost time, exposed intent, spent goodwill, or visible strain.",
     "The scene gains shape when isolation removing witness and rescue simultaneously keeps turning partial fixes into fresh trouble. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
@@ -40,9 +40,9 @@
     "Ask what the world now remembers because of supply limits creating zero-sum resource conflicts, then make later scenes live with that answer. When the carry-forward list is missing, everything after the scene becomes suspiciously convenient."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though terrain gradient controlling pursuit speed politely accommodates interpreting absence as evidence of concealment instead of forcing it onto a different path. A draft that inventories terrain gradient controlling pursuit speed but lets interpreting absence as evidence of concealment proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; interpreting absence as evidence of concealment must collide with terrain gradient controlling pursuit speed to produce something that could not exist in another family. A version where interpreting absence as evidence of concealment succeeds on universal dynamics while terrain gradient controlling pursuit speed provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when terrain gradient controlling pursuit speed is catalogued without those details forcing a different version of interpreting absence as evidence of concealment. If every reference to terrain gradient controlling pursuit speed could be deleted without changing the outcome of interpreting absence as evidence of concealment, the scene was decorating rather than integrating."
+    "JunctionChord taboo-one warning: naming open terrain, forests, mountains, and locations where weather and distance dominate without decision-branch impact is environmental tokenism. JunctionChord taboo-one pass condition: setting pressure must force at least one non-portable choice. JunctionChord taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "JunctionChord taboo-two check: outcomes must become non-transferable under this family pressure pattern. JunctionChord taboo-two failure mode: vocabulary-only variation is cliché camouflage. JunctionChord taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "JunctionChord taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. JunctionChord taboo-three failure mode: catalog prose with unchanged mechanics requires revision. JunctionChord taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when interpreting absence as evidence of concealment produces its result without terrain gradient controlling pursuit speed having forced a different path than the default. Until terrain gradient controlling pursuit speed participates in the mechanics of interpreting absence as evidence of concealment rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
-    "repair_guidance": "The repair begins by identifying the beat where interpreting absence as evidence of concealment could succeed without terrain gradient controlling pursuit speed and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing terrain gradient controlling pursuit speed from the scene should collapse the mechanics of interpreting absence as evidence of concealment\u2014that is the test of successful repair."
+    "downstream_use": "JunctionChord mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. JunctionChord entry: route SLX-WILD-EVIDENCE-SEARCH-V1 to repair when evidence search completes after a reader removes the operative pressure of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionChord acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality—a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
+    "repair_guidance": "JunctionChord repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionChord repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. JunctionChord repair step one: isolate a single hinge beat where evidence search succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where interpreting absence as evidence of concealment meets terrain gradient controlling pursuit speed, the shaping instruction must specify how the environment changes the action's available tactics. If terrain gradient controlling pursuit speed can be dropped from the prompt without changing how interpreting absence as evidence of concealment plays out, the instruction was too abstract."
+      "guidance": "JunctionChord downstream prompt rule: require one abandoned option caused by open terrain, forests, mountains, and locations where weather and distance dominate before outcome prose appears. JunctionChord downstream objective: make evidence search depend on place-specific costs, not generic urgency. JunctionChord downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how terrain gradient controlling pursuit speed reshaped the process of interpreting absence as evidence of concealment: what access changed, what knowledge shifted, what options closed. A note that strips out how terrain gradient controlling pursuit speed specifically altered interpreting absence as evidence of concealment cannot serve as a downstream contradiction check."
+      "guidance": "JunctionChord continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. JunctionChord continuity invalid-state: mentioning open terrain, forests, mountains, and locations where weather and distance dominate without tracing its effect on evidence search fails this field. JunctionChord continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where interpreting absence as evidence of concealment proceeds without terrain gradient controlling pursuit speed visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where terrain gradient controlling pursuit speed was described but did not alter how interpreting absence as evidence of concealment resolved."
+      "guidance": "JunctionChord editorial target: locate the paragraph where evidence search appears solved before the environment charges a cost. JunctionChord editorial gate: only then permit line polish or cadence tuning. JunctionChord editorial rewrite rule: revise that paragraph until open terrain, forests, mountains, and locations where weather and distance dominate changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "The isolation of open terrain, forests, mountains, and locations where weather and distance dominate changes what honesty means\u2014with no institution to appeal to and no audience to perform for, characters speak raw. Characters gathering evidence speak with double awareness: what the answer means for the search and what the answer means for the person giving it.",
-  "pacing_effect": "In open terrain, forests, mountains, and locations where weather and distance dominate, pacing comes from survival math\u2014how much daylight remains, how much water, how much warmth, and what that arithmetic allows. The search creates a rhythm of hypothesis and test: characters move at the speed of their questions, and the environment answers at its own pace."
+  "dialogue_effect": "JunctionChord dialogue cue: important lines redirect pressure rather than state it directly. JunctionChord dialogue audit: if candor costs do not change by location, dialogue remains generic. JunctionChord dialogue dynamic: speakers ration information according to overhearing and retaliation risk in open terrain, forests, mountains, and locations where weather and distance dominate.",
+  "pacing_effect": "JunctionChord pacing dynamic: tempo should alternate surge and snag as options open and close under open terrain, forests, mountains, and locations where weather and distance dominate. JunctionChord pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. JunctionChord pacing cue: acceleration without structural narrowing is ornamental speed."
 }

@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-BAD-NEWS-WAIT-V1",
-  "definition": "Waiting for dreaded news at home means every domestic sound\u2014phone, doorbell, kettle\u2014becomes a potential messenger, and normal routine turns into unbearable performance. Without this specific environmental pressure, enduring the interval before confirmation of feared information would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
+  "definition": "Waiting for dreaded news at home means every domestic sound—phone, doorbell, kettle—becomes a potential messenger, and normal routine turns into unbearable performance. Without this specific environmental pressure, enduring the interval before confirmation of feared information would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
   "scene_family": "domestic_private",
   "subtype": "bad_news_wait",
   "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
-  "narrative_function": "Applies when enduring the interval before confirmation of feared information resolves too cleanly\u2014when characters achieve their goal without the environment imposing visible costs. The correction forces at least one moment where caregiving duties interrupting at critical moments denies the straightforward path.",
+  "narrative_function": "Applies when enduring the interval before confirmation of feared information resolves too cleanly—when characters achieve their goal without the environment imposing visible costs. The correction forces at least one moment where caregiving duties interrupting at critical moments denies the straightforward path.",
   "emotional_pressure_profile": {
     "baseline": "Before anything dramatic happens, characters already occupy an environment that requires constant small adjustments. caregiving duties interrupting at critical moments is the underlying rhythm they must match before they can address anticipatory dread distorts all other activity on their own terms.",
     "escalation_triggers": [
-      "Pressure starts interpersonally\u2014disagreement about how to navigate caregiving duties interrupting at critical moments reveals deeper conflicts about priority and method.",
+      "Pressure starts interpersonally—disagreement about how to navigate caregiving duties interrupting at critical moments reveals deeper conflicts about priority and method.",
       "The scene's midpoint arrives when objects carrying emotional debt vindicates one character's assessment and punishes another's, creating operational hierarchy from proven competence.",
       "Peak escalation: anticipatory dread distorts all other activity forces a decision that tomorrow-morning consequence hanging over tonight's choices ensures will be remembered and judged, making the stakes simultaneously immediate and permanent."
     ],
     "release_valves": [
       "The scene breathes when characters acknowledge what they cannot control about caregiving duties interrupting at critical moments and redirect all remaining energy toward what they can. Acceptance is the release.",
-      "Secondary relief: a physical shift\u2014moving to a different position relative to the constraint\u2014that reveals options invisible from the previous vantage."
+      "Secondary relief: a physical shift—moving to a different position relative to the constraint—that reveals options invisible from the previous vantage."
     ]
   },
   "sensory_channels": [
@@ -40,9 +40,9 @@
     "Hold onto the broken things, the observers, and the narrowed options that objects carrying emotional debt puts into circulation. The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though kitchen geography controlling confrontation distance politely accommodates calibrating how much to prepare others for what may arrive instead of forcing it onto a different path. A draft that inventories kitchen geography controlling confrontation distance but lets calibrating how much to prepare others for what may arrive proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; calibrating how much to prepare others for what may arrive must collide with kitchen geography controlling confrontation distance to produce something that could not exist in another family. A version where calibrating how much to prepare others for what may arrive succeeds on universal dynamics while kitchen geography controlling confrontation distance provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when kitchen geography controlling confrontation distance is catalogued without those details forcing a different version of calibrating how much to prepare others for what may arrive. If every reference to kitchen geography controlling confrontation distance could be deleted without changing the outcome of calibrating how much to prepare others for what may arrive, the scene was decorating rather than integrating."
+    "CipherBridge taboo-one check: if the beat map survives relocation, the scene is still substitutable. CipherBridge taboo-one warning: naming homes and private dwellings where routine and intimacy are logistical forces without decision-branch impact is environmental tokenism. CipherBridge taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "CipherBridge taboo-two failure mode: vocabulary-only variation is cliché camouflage. CipherBridge taboo-two warning: subtype correctness alone does not satisfy this record. CipherBridge taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "CipherBridge taboo-three failure mode: catalog prose with unchanged mechanics requires revision. CipherBridge taboo-three warning: concrete detail without causal leverage is false specificity. CipherBridge taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when calibrating how much to prepare others for what may arrive produces its result without kitchen geography controlling confrontation distance having forced a different path than the default. Until kitchen geography controlling confrontation distance participates in the mechanics of calibrating how much to prepare others for what may arrive rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If bypassed, the scene joins a pattern of environmental decoration that eventually makes the entire manuscript feel staged rather than inhabited\u2014surfaces without structural depth.",
-    "repair_guidance": "The repair begins by identifying the beat where calibrating how much to prepare others for what may arrive could succeed without kitchen geography controlling confrontation distance and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing kitchen geography controlling confrontation distance from the scene should collapse the mechanics of calibrating how much to prepare others for what may arrive\u2014that is the test of successful repair."
+    "downstream_use": "CipherBridge mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. CipherBridge acceptance test: stripping place pressure should force a different failure point or a different winning path. CipherBridge entry: route SLX-DOMP-BAD-NEWS-WAIT-V1 to repair when bad news wait completes after a reader removes the operative pressure of homes and private dwellings where routine and intimacy are logistical forces.",
+    "failure_if_ignored": "If bypassed, the scene joins a pattern of environmental decoration that eventually makes the entire manuscript feel staged rather than inhabited—surfaces without structural depth.",
+    "repair_guidance": "CipherBridge repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. CipherBridge repair step one: isolate a single hinge beat where bad news wait succeeds too cleanly and rewrite that hinge first. CipherBridge repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of homes and private dwellings where routine and intimacy are logistical forces."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where calibrating how much to prepare others for what may arrive meets kitchen geography controlling confrontation distance, the shaping instruction must specify how the environment changes the action's available tactics. If kitchen geography controlling confrontation distance can be dropped from the prompt without changing how calibrating how much to prepare others for what may arrive plays out, the instruction was too abstract."
+      "guidance": "CipherBridge downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. CipherBridge downstream prompt rule: require one abandoned option caused by homes and private dwellings where routine and intimacy are logistical forces before outcome prose appears. CipherBridge downstream objective: make bad news wait depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how kitchen geography controlling confrontation distance reshaped the process of calibrating how much to prepare others for what may arrive: what access changed, what knowledge shifted, what options closed. A note that strips out how kitchen geography controlling confrontation distance specifically altered calibrating how much to prepare others for what may arrive cannot serve as a downstream contradiction check."
+      "guidance": "CipherBridge continuity invalid-state: mentioning homes and private dwellings where routine and intimacy are logistical forces without tracing its effect on bad news wait fails this field. CipherBridge continuity ledger requirement: log who lost access, who gained information, and who became exposed. CipherBridge continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where calibrating how much to prepare others for what may arrive proceeds without kitchen geography controlling confrontation distance visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where kitchen geography controlling confrontation distance was described but did not alter how calibrating how much to prepare others for what may arrive resolved."
+      "guidance": "CipherBridge editorial rewrite rule: revise that paragraph until homes and private dwellings where routine and intimacy are logistical forces changes route, rank, or reveal timing. CipherBridge editorial target: locate the paragraph where bad news wait appears solved before the environment charges a cost. CipherBridge editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "Domestic speech operates under compression: homes and private dwellings where routine and intimacy are logistical forces limits volume, timing, and audience in ways that force subtext to carry the operational load. The wait changes the weight of small talk; in this register, casual speech is either a mercy or a cowardice, and the scene should let the reader judge which.",
-  "pacing_effect": "The pace of homes and private dwellings where routine and intimacy are logistical forces is deceptively calm: small domestic intervals contain compressed decision-making that outside observers would never see. Bad-news pacing is shaped by anticipatory compression\u2014the scene should feel like it is being pulled toward a point that keeps not arriving."
+  "dialogue_effect": "CipherBridge dialogue audit: if candor costs do not change by location, dialogue remains generic. CipherBridge dialogue dynamic: speakers ration information according to overhearing and retaliation risk in homes and private dwellings where routine and intimacy are logistical forces. CipherBridge dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "CipherBridge pacing cue: acceleration without structural narrowing is ornamental speed. CipherBridge pacing dynamic: tempo should alternate surge and snag as options open and close under homes and private dwellings where routine and intimacy are logistical forces. CipherBridge pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

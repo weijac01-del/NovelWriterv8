@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-STATUS-NEGOTIATION-V1",
-  "definition": "Negotiating status in wilderness means all surface credentials evaporate\u2014what matters is who can navigate, who can build shelter, who can ration\u2014and traditional hierarchies crumble or invert. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
+  "definition": "Negotiating status in wilderness means all surface credentials evaporate—what matters is who can navigate, who can build shelter, who can ration—and traditional hierarchies crumble or invert. The combination creates a problem that neither the subtype alone nor the setting alone could produce—it requires both to be legible as a scene.",
   "scene_family": "wilderness_exposure",
   "subtype": "status_negotiation",
   "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
@@ -10,12 +10,12 @@
   "emotional_pressure_profile": {
     "baseline": "The emotional starting point is not calm but managed strain. Characters in open terrain under conditions where every gesture is simultaneously offer and threat apply are already spending cognitive resource on environmental navigation before the scene's own problem arrives.",
     "escalation_triggers": [
-      "Escalation begins with a small failure\u2014an attempt to work around terrain dictating pace regardless of urgency that reveals the constraint is harder than estimated.",
+      "Escalation begins with a small failure—an attempt to work around terrain dictating pace regardless of urgency that reveals the constraint is harder than estimated.",
       "Pressure compounds when weather foreclosure eliminating options mid-scene turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
       "Peak: every gesture is simultaneously offer and threat demands immediate action under conditions where supply limits creating zero-sum resource conflicts has made every available action carry unacceptable side effects."
     ],
     "release_valves": [
-      "The scene opens when someone converts terrain dictating pace regardless of urgency from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
+      "The scene opens when someone converts terrain dictating pace regardless of urgency from obstacle to tool—using the constraint itself as leverage rather than treating it as pure resistance.",
       "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
     ]
   },
@@ -26,7 +26,7 @@
   ],
   "action_affordances": [
     "Start by letting terrain dictating pace regardless of urgency spoil the obvious route to bargaining for position, access, or authority through display and concession. When the workaround finally appears, it should feel specific to this place's habits and limits.",
-    "Build a hinge where weather foreclosure eliminating options mid-scene strips away the tactic characters thought would carry them through. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "Build a hinge where weather foreclosure eliminating options mid-scene strips away the tactic characters thought would carry them through. Let the adjustment leave residue—lost time, exposed intent, spent goodwill, or visible strain.",
     "Build the final stretch around what supply limits creating zero-sum resource conflicts refuses to let characters postpone. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
@@ -40,9 +40,9 @@
     "Write continuity as follow-through on weather foreclosure eliminating options mid-scene: what cannot be undone, unseen, unsaid, or unspent now? Readers do not need a spreadsheet, but they do need evidence that the world kept score."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though signal coverage dropping at critical moments politely accommodates navigating the transition when power visibly shifts mid-exchange instead of forcing it onto a different path. A draft that inventories signal coverage dropping at critical moments but lets navigating the transition when power visibly shifts mid-exchange proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; navigating the transition when power visibly shifts mid-exchange must collide with signal coverage dropping at critical moments to produce something that could not exist in another family. A version where navigating the transition when power visibly shifts mid-exchange succeeds on universal dynamics while signal coverage dropping at critical moments provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when signal coverage dropping at critical moments is catalogued without those details forcing a different version of navigating the transition when power visibly shifts mid-exchange. If every reference to signal coverage dropping at critical moments could be deleted without changing the outcome of navigating the transition when power visibly shifts mid-exchange, the scene was decorating rather than integrating."
+    "JunctionHelix taboo-one warning: naming open terrain, forests, mountains, and locations where weather and distance dominate without decision-branch impact is environmental tokenism. JunctionHelix taboo-one check: if the beat map survives relocation, the scene is still substitutable. JunctionHelix taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "JunctionHelix taboo-two check: outcomes must become non-transferable under this family pressure pattern. JunctionHelix taboo-two warning: subtype correctness alone does not satisfy this record. JunctionHelix taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "JunctionHelix taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. JunctionHelix taboo-three warning: concrete detail without causal leverage is false specificity. JunctionHelix taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when navigating the transition when power visibly shifts mid-exchange produces its result without signal coverage dropping at critical moments having forced a different path than the default. Until signal coverage dropping at critical moments participates in the mechanics of navigating the transition when power visibly shifts mid-exchange rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
-    "repair_guidance": "The repair begins by identifying the beat where navigating the transition when power visibly shifts mid-exchange could succeed without signal coverage dropping at critical moments and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing signal coverage dropping at critical moments from the scene should collapse the mechanics of navigating the transition when power visibly shifts mid-exchange\u2014that is the test of successful repair."
+    "downstream_use": "JunctionHelix entry: route SLX-WILD-STATUS-NEGOTIATION-V1 to repair when status negotiation completes after a reader removes the operative pressure of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionHelix acceptance test: stripping place pressure should force a different failure point or a different winning path. JunctionHelix mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting—weakening environmental engagement across the entire work.",
+    "repair_guidance": "JunctionHelix repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionHelix repair step one: isolate a single hinge beat where status negotiation succeeds too cleanly and rewrite that hinge first. JunctionHelix repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where navigating the transition when power visibly shifts mid-exchange meets signal coverage dropping at critical moments, the shaping instruction must specify how the environment changes the action's available tactics. If signal coverage dropping at critical moments can be dropped from the prompt without changing how navigating the transition when power visibly shifts mid-exchange plays out, the instruction was too abstract."
+      "guidance": "JunctionHelix downstream prompt rule: require one abandoned option caused by open terrain, forests, mountains, and locations where weather and distance dominate before outcome prose appears. JunctionHelix downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. JunctionHelix downstream objective: make status negotiation depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how signal coverage dropping at critical moments reshaped the process of navigating the transition when power visibly shifts mid-exchange: what access changed, what knowledge shifted, what options closed. A note that strips out how signal coverage dropping at critical moments specifically altered navigating the transition when power visibly shifts mid-exchange cannot serve as a downstream contradiction check."
+      "guidance": "JunctionHelix continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. JunctionHelix continuity ledger requirement: log who lost access, who gained information, and who became exposed. JunctionHelix continuity invalid-state: mentioning open terrain, forests, mountains, and locations where weather and distance dominate without tracing its effect on status negotiation fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where navigating the transition when power visibly shifts mid-exchange proceeds without signal coverage dropping at critical moments visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where signal coverage dropping at critical moments was described but did not alter how navigating the transition when power visibly shifts mid-exchange resolved."
+      "guidance": "JunctionHelix editorial target: locate the paragraph where status negotiation appears solved before the environment charges a cost. JunctionHelix editorial rewrite rule: revise that paragraph until open terrain, forests, mountains, and locations where weather and distance dominate changes route, rank, or reveal timing. JunctionHelix editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "Wilderness dialogue should sound earned: characters who waste breath on inessential speech in open terrain, forests, mountains, and locations where weather and distance dominate are revealing a failure to read the situation. Status speech should feel like competitive calibration: both parties are adjusting their verbal position in real time based on what the other reveals.",
-  "pacing_effect": "In open terrain, forests, mountains, and locations where weather and distance dominate, the gap between resting and moving is a resource decision; every pause costs momentum, and every push costs energy. The negotiation scene should pace itself as a series of rounds, each with its own internal tempo and its own shift in the balance of power."
+  "dialogue_effect": "JunctionHelix dialogue cue: important lines redirect pressure rather than state it directly. JunctionHelix dialogue dynamic: speakers ration information according to overhearing and retaliation risk in open terrain, forests, mountains, and locations where weather and distance dominate. JunctionHelix dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "JunctionHelix pacing dynamic: tempo should alternate surge and snag as options open and close under open terrain, forests, mountains, and locations where weather and distance dominate. JunctionHelix pacing cue: acceleration without structural narrowing is ornamental speed. JunctionHelix pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

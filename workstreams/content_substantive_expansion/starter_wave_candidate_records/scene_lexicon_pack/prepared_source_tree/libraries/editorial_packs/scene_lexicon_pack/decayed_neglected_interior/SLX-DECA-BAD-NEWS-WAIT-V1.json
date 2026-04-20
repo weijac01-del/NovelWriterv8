@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-BAD-NEWS-WAIT-V1",
-  "definition": "Waiting for bad news in a condemned space means the building's deterioration mirrors and amplifies the dread\u2014every creak sounds like confirmation. The dramatic specificity comes from how enduring the interval before confirmation of feared information must happen inside condemned buildings\u2014the setting reshapes what counts as success, failure, and consequence.",
+  "definition": "Waiting for bad news in a condemned space means the building's deterioration mirrors and amplifies the dread—every creak sounds like confirmation. The dramatic specificity comes from how enduring the interval before confirmation of feared information must happen inside condemned buildings—the setting reshapes what counts as success, failure, and consequence.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "bad_news_wait",
   "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
-  "narrative_function": "Belongs in the editorial process when enduring the interval before confirmation of feared information sounds competent but could happen anywhere. The record insists on environmental entanglement\u2014occupants defending territory through knowledge of collapse zones must appear in the scene's actual plot logic, not just its sensory layer.",
+  "narrative_function": "Belongs in the editorial process when enduring the interval before confirmation of feared information sounds competent but could happen anywhere. The record insists on environmental entanglement—occupants defending territory through knowledge of collapse zones must appear in the scene's actual plot logic, not just its sensory layer.",
   "emotional_pressure_profile": {
     "baseline": "Before the scene's own drama begins, characters are already spending effort on environmental management. occupants defending territory through knowledge of collapse zones is the ongoing tax that drains resources before the central problem can claim them.",
     "escalation_triggers": [
       "Pressure rises when occupants defending territory through knowledge of collapse zones stops being manageable background and starts actively interfering with the characters' primary objective.",
-      "The midpoint hardens when anticipatory dread distorts all other activity and sound carrying unpredictably through damaged walls collide\u2014what characters could previously handle as separate problems fuses into a single impossible demand.",
-      "Ceiling arrives when safe paths changing without warning reveals accumulated cost that characters have been ignoring\u2014the bill comes due simultaneously with the primary crisis."
+      "The midpoint hardens when anticipatory dread distorts all other activity and sound carrying unpredictably through damaged walls collide—what characters could previously handle as separate problems fuses into a single impossible demand.",
+      "Ceiling arrives when safe paths changing without warning reveals accumulated cost that characters have been ignoring—the bill comes due simultaneously with the primary crisis."
     ],
     "release_valves": [
-      "Tension drops when characters stop fighting occupants defending territory through knowledge of collapse zones and start incorporating it\u2014accepting the constraint paradoxically opens paths that resistance blocked.",
-      "A second release comes from honest naming\u2014characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
+      "Tension drops when characters stop fighting occupants defending territory through knowledge of collapse zones and start incorporating it—accepting the constraint paradoxically opens paths that resistance blocked.",
+      "A second release comes from honest naming—characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
     ]
   },
   "sensory_channels": [
@@ -40,9 +40,9 @@
     "Save the practical consequences of sound carrying unpredictably through damaged walls, not just the feeling that something intense occurred. Readers do not need a spreadsheet, but they do need evidence that the world kept score."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though darkness creating information asymmetry politely accommodates managing visible composure when certainty would be relief instead of forcing it onto a different path. A draft that inventories darkness creating information asymmetry but lets managing visible composure when certainty would be relief proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; managing visible composure when certainty would be relief must collide with darkness creating information asymmetry to produce something that could not exist in another family. A version where managing visible composure when certainty would be relief succeeds on universal dynamics while darkness creating information asymmetry provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when darkness creating information asymmetry is catalogued without those details forcing a different version of managing visible composure when certainty would be relief. If every reference to darkness creating information asymmetry could be deleted without changing the outcome of managing visible composure when certainty would be relief, the scene was decorating rather than integrating."
+    "BraidBridge taboo-one pass condition: setting pressure must force at least one non-portable choice. BraidBridge taboo-one warning: naming abandoned structures, condemned buildings, and neglect-degraded interiors without decision-branch impact is environmental tokenism. BraidBridge taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "BraidBridge taboo-two warning: subtype correctness alone does not satisfy this record. BraidBridge taboo-two check: outcomes must become non-transferable under this family pressure pattern. BraidBridge taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "BraidBridge taboo-three warning: concrete detail without causal leverage is false specificity. BraidBridge taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. BraidBridge taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when managing visible composure when certainty would be relief produces its result without darkness creating information asymmetry having forced a different path than the default. Until darkness creating information asymmetry participates in the mechanics of managing visible composure when certainty would be relief rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what condemned buildings would actually do to its participants\u2014either understating damage or overstating recovery capacity.",
-    "repair_guidance": "The repair begins by identifying the beat where managing visible composure when certainty would be relief could succeed without darkness creating information asymmetry and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing darkness creating information asymmetry from the scene should collapse the mechanics of managing visible composure when certainty would be relief\u2014that is the test of successful repair."
+    "downstream_use": "BraidBridge acceptance test: stripping place pressure should force a different failure point or a different winning path. BraidBridge mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. BraidBridge entry: route SLX-DECA-BAD-NEWS-WAIT-V1 to repair when bad news wait completes after a reader removes the operative pressure of abandoned structures, condemned buildings, and neglect-degraded interiors.",
+    "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what condemned buildings would actually do to its participants—either understating damage or overstating recovery capacity.",
+    "repair_guidance": "BraidBridge repair step one: isolate a single hinge beat where bad news wait succeeds too cleanly and rewrite that hinge first. BraidBridge repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of abandoned structures, condemned buildings, and neglect-degraded interiors. BraidBridge repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where managing visible composure when certainty would be relief meets darkness creating information asymmetry, the shaping instruction must specify how the environment changes the action's available tactics. If darkness creating information asymmetry can be dropped from the prompt without changing how managing visible composure when certainty would be relief plays out, the instruction was too abstract."
+      "guidance": "BraidBridge downstream objective: make bad news wait depend on place-specific costs, not generic urgency. BraidBridge downstream prompt rule: require one abandoned option caused by abandoned structures, condemned buildings, and neglect-degraded interiors before outcome prose appears. BraidBridge downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how darkness creating information asymmetry reshaped the process of managing visible composure when certainty would be relief: what access changed, what knowledge shifted, what options closed. A note that strips out how darkness creating information asymmetry specifically altered managing visible composure when certainty would be relief cannot serve as a downstream contradiction check."
+      "guidance": "BraidBridge continuity ledger requirement: log who lost access, who gained information, and who became exposed. BraidBridge continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. BraidBridge continuity invalid-state: mentioning abandoned structures, condemned buildings, and neglect-degraded interiors without tracing its effect on bad news wait fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where managing visible composure when certainty would be relief proceeds without darkness creating information asymmetry visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where darkness creating information asymmetry was described but did not alter how managing visible composure when certainty would be relief resolved."
+      "guidance": "BraidBridge editorial gate: only then permit line polish or cadence tuning. BraidBridge editorial target: locate the paragraph where bad news wait appears solved before the environment charges a cost. BraidBridge editorial rewrite rule: revise that paragraph until abandoned structures, condemned buildings, and neglect-degraded interiors changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "In abandoned structures, condemned buildings, and neglect-degraded interiors, the absence of institutional oversight loosens speech; what could not be said in maintained spaces gets said here. Characters waiting for feared confirmation speak in the conditional and the provisional\u2014their dialogue should sound like it is hedging against a future that may already have arrived.",
-  "pacing_effect": "The tempo of abandoned structures, condemned buildings, and neglect-degraded interiors is interrupted: floors that might not hold, doors that might not open, systems that might not function all create involuntary pauses. The wait creates a tempo of false starts: characters repeatedly prepare for the news, then return to waiting when it does not arrive."
+  "dialogue_effect": "BraidBridge dialogue dynamic: speakers ration information according to overhearing and retaliation risk in abandoned structures, condemned buildings, and neglect-degraded interiors. BraidBridge dialogue cue: important lines redirect pressure rather than state it directly. BraidBridge dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "BraidBridge pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. BraidBridge pacing dynamic: tempo should alternate surge and snag as options open and close under abandoned structures, condemned buildings, and neglect-degraded interiors. BraidBridge pacing cue: acceleration without structural narrowing is ornamental speed."
 }

@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-URGENT-INSTRUCTION-V1",
-  "definition": "Issuing urgent commands inside ceremony means fighting the ritual's own tempo\u2014protocol says wait, urgency says now, and the witnesses will judge whichever choice you make. Without this specific environmental pressure, issuing time-critical commands that must survive misinterpretation would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
+  "definition": "Issuing urgent commands inside ceremony means fighting the ritual's own tempo—protocol says wait, urgency says now, and the witnesses will judge whichever choice you make. Without this specific environmental pressure, issuing time-critical commands that must survive misinterpretation would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
   "scene_family": "ceremonial_formal",
   "subtype": "urgent_instruction",
   "environment_type": "ritual halls, sanctioned gatherings, and protocol-bound assemblies",
   "narrative_function": "Identifies drafts where clarity degrades as urgency increases proceeds according to its generic logic regardless of location. The fix requires showing how audience memory functioning as court record interrupts, redirects, or transforms that logic into something setting-specific.",
   "emotional_pressure_profile": {
-    "baseline": "Emotional ground zero is strategic patience\u2014characters waiting for the right moment while audience memory functioning as court record keeps rearranging what 'the right moment' means. The environment doesn't cooperate with their timing.",
+    "baseline": "Emotional ground zero is strategic patience—characters waiting for the right moment while audience memory functioning as court record keeps rearranging what 'the right moment' means. The environment doesn't cooperate with their timing.",
     "escalation_triggers": [
-      "Pressure starts interpersonally\u2014disagreement about how to navigate audience memory functioning as court record reveals deeper conflicts about priority and method.",
+      "Pressure starts interpersonally—disagreement about how to navigate audience memory functioning as court record reveals deeper conflicts about priority and method.",
       "The scene's midpoint arrives when witness hierarchy constraining who may speak vindicates one character's assessment and punishes another's, creating operational hierarchy from proven competence.",
       "Peak escalation: clarity degrades as urgency increases forces a decision that protocol timing overriding urgency ensures will be remembered and judged, making the stakes simultaneously immediate and permanent."
     ],
     "release_valves": [
       "The scene breathes when characters acknowledge what they cannot control about audience memory functioning as court record and redirect all remaining energy toward what they can. Acceptance is the release.",
-      "Secondary relief: a physical shift\u2014moving to a different position relative to the constraint\u2014that reveals options invisible from the previous vantage."
+      "Secondary relief: a physical shift—moving to a different position relative to the constraint—that reveals options invisible from the previous vantage."
     ]
   },
   "sensory_channels": [
@@ -40,9 +40,9 @@
     "Hold onto the broken things, the observers, and the narrowed options that witness hierarchy constraining who may speak puts into circulation. When the carry-forward list is missing, everything after the scene becomes suspiciously convenient."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though sacred space rules forbidding direct confrontation politely accommodates compressing directives into minimum viable transmission instead of forcing it onto a different path. A draft that inventories sacred space rules forbidding direct confrontation but lets compressing directives into minimum viable transmission proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; compressing directives into minimum viable transmission must collide with sacred space rules forbidding direct confrontation to produce something that could not exist in another family. A version where compressing directives into minimum viable transmission succeeds on universal dynamics while sacred space rules forbidding direct confrontation provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when sacred space rules forbidding direct confrontation is catalogued without those details forcing a different version of compressing directives into minimum viable transmission. If every reference to sacred space rules forbidding direct confrontation could be deleted without changing the outcome of compressing directives into minimum viable transmission, the scene was decorating rather than integrating."
+    "AxiomKnot taboo-one check: if the beat map survives relocation, the scene is still substitutable. AxiomKnot taboo-one warning: naming ritual halls, sanctioned gatherings, and protocol-bound assemblies without decision-branch impact is environmental tokenism. AxiomKnot taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "AxiomKnot taboo-two failure mode: vocabulary-only variation is cliché camouflage. AxiomKnot taboo-two warning: subtype correctness alone does not satisfy this record. AxiomKnot taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "AxiomKnot taboo-three failure mode: catalog prose with unchanged mechanics requires revision. AxiomKnot taboo-three warning: concrete detail without causal leverage is false specificity. AxiomKnot taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when compressing directives into minimum viable transmission produces its result without sacred space rules forbidding direct confrontation having forced a different path than the default. Until sacred space rules forbidding direct confrontation participates in the mechanics of compressing directives into minimum viable transmission rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without this repair, the scene teaches the reader that ritual halls are decoration\u2014undermining every future scene that needs the reader to take environmental constraint seriously.",
-    "repair_guidance": "The repair begins by identifying the beat where compressing directives into minimum viable transmission could succeed without sacred space rules forbidding direct confrontation and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing sacred space rules forbidding direct confrontation from the scene should collapse the mechanics of compressing directives into minimum viable transmission\u2014that is the test of successful repair."
+    "downstream_use": "AxiomKnot mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. AxiomKnot acceptance test: stripping place pressure should force a different failure point or a different winning path. AxiomKnot entry: route SLX-CERM-URGENT-INSTRUCTION-V1 to repair when urgent instruction completes after a reader removes the operative pressure of ritual halls, sanctioned gatherings, and protocol-bound assemblies.",
+    "failure_if_ignored": "Without this repair, the scene teaches the reader that ritual halls are decoration—undermining every future scene that needs the reader to take environmental constraint seriously.",
+    "repair_guidance": "AxiomKnot repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. AxiomKnot repair step one: isolate a single hinge beat where urgent instruction succeeds too cleanly and rewrite that hinge first. AxiomKnot repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of ritual halls, sanctioned gatherings, and protocol-bound assemblies."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where compressing directives into minimum viable transmission meets sacred space rules forbidding direct confrontation, the shaping instruction must specify how the environment changes the action's available tactics. If sacred space rules forbidding direct confrontation can be dropped from the prompt without changing how compressing directives into minimum viable transmission plays out, the instruction was too abstract."
+      "guidance": "AxiomKnot downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. AxiomKnot downstream prompt rule: require one abandoned option caused by ritual halls, sanctioned gatherings, and protocol-bound assemblies before outcome prose appears. AxiomKnot downstream objective: make urgent instruction depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how sacred space rules forbidding direct confrontation reshaped the process of compressing directives into minimum viable transmission: what access changed, what knowledge shifted, what options closed. A note that strips out how sacred space rules forbidding direct confrontation specifically altered compressing directives into minimum viable transmission cannot serve as a downstream contradiction check."
+      "guidance": "AxiomKnot continuity invalid-state: mentioning ritual halls, sanctioned gatherings, and protocol-bound assemblies without tracing its effect on urgent instruction fails this field. AxiomKnot continuity ledger requirement: log who lost access, who gained information, and who became exposed. AxiomKnot continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where compressing directives into minimum viable transmission proceeds without sacred space rules forbidding direct confrontation visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where sacred space rules forbidding direct confrontation was described but did not alter how compressing directives into minimum viable transmission resolved."
+      "guidance": "AxiomKnot editorial rewrite rule: revise that paragraph until ritual halls, sanctioned gatherings, and protocol-bound assemblies changes route, rank, or reveal timing. AxiomKnot editorial target: locate the paragraph where urgent instruction appears solved before the environment charges a cost. AxiomKnot editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "Every exchange in ritual halls, sanctioned gatherings, and protocol-bound assemblies has an audience the speakers cannot dismiss, and that audience shapes what can be risked in speech. Urgent instruction dialogue is shaped by the survival cost of misunderstanding\u2014characters speak to be heard correctly on the first pass.",
-  "pacing_effect": "The rhythm of ritual halls, sanctioned gatherings, and protocol-bound assemblies is inherited, not chosen\u2014characters operate inside a timing structure that predates their problem and will outlast it. Urgent-instruction pacing should feel compressed: the gap between command and execution is the scene's primary tempo, and that gap narrows as stakes rise."
+  "dialogue_effect": "AxiomKnot dialogue audit: if candor costs do not change by location, dialogue remains generic. AxiomKnot dialogue dynamic: speakers ration information according to overhearing and retaliation risk in ritual halls, sanctioned gatherings, and protocol-bound assemblies. AxiomKnot dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "AxiomKnot pacing cue: acceleration without structural narrowing is ornamental speed. AxiomKnot pacing dynamic: tempo should alternate surge and snag as options open and close under ritual halls, sanctioned gatherings, and protocol-bound assemblies. AxiomKnot pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-FORCED-CONFESSION-V1",
-  "definition": "Extracting confession in a condemned building uses the environment as pressure\u2014the space itself feels like it's closing in, and staying longer is its own threat. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what condemned buildings will remember and enforce afterward.",
+  "definition": "Extracting confession in a condemned building uses the environment as pressure—the space itself feels like it's closing in, and staying longer is its own threat. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what condemned buildings will remember and enforce afterward.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "forced_confession",
   "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
   "narrative_function": "This record exists for the revision moment when a reader could swap the setting and the scene would still work. That portability is the defect. The record's correction makes the scene depend on sound carrying unpredictably through damaged walls for its internal logic.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional floor is alert resignation\u2014characters accept that sound carrying unpredictably through damaged walls constrains them but haven't stopped looking for the moment when power asymmetry makes silence more expensive than speech creates an opening. The baseline is patience under pressure, not comfort.",
+    "baseline": "The emotional floor is alert resignation—characters accept that sound carrying unpredictably through damaged walls constrains them but haven't stopped looking for the moment when power asymmetry makes silence more expensive than speech creates an opening. The baseline is patience under pressure, not comfort.",
     "escalation_triggers": [
-      "Tension rises through visibility\u2014what characters are doing becomes harder to conceal as sound carrying unpredictably through damaged walls keeps exposing their activity to unwanted observation.",
-      "Pressure increases when safe paths changing without warning means their exposure carries real-time consequences rather than deferred ones\u2014witnesses are acting on what they see.",
-      "The ceiling arrives when power asymmetry makes silence more expensive than speech requires openly acknowledging what evidence degrading alongside the building has already made obvious\u2014the gap between pretense and reality becomes unsustainable."
+      "Tension rises through visibility—what characters are doing becomes harder to conceal as sound carrying unpredictably through damaged walls keeps exposing their activity to unwanted observation.",
+      "Pressure increases when safe paths changing without warning means their exposure carries real-time consequences rather than deferred ones—witnesses are acting on what they see.",
+      "The ceiling arrives when power asymmetry makes silence more expensive than speech requires openly acknowledging what evidence degrading alongside the building has already made obvious—the gap between pretense and reality becomes unsustainable."
     ],
     "release_valves": [
-      "The exhale comes from completing one piece of the problem well\u2014a small success that proves the constraint of sound carrying unpredictably through damaged walls doesn't make all success impossible, just harder.",
+      "The exhale comes from completing one piece of the problem well—a small success that proves the constraint of sound carrying unpredictably through damaged walls doesn't make all success impossible, just harder.",
       "Additional relief: a moment where the environment briefly cooperates, as if the constraint pauses, giving characters space to consolidate before it reasserts."
     ]
   },
@@ -26,7 +26,7 @@
   ],
   "action_affordances": [
     "The honest version of extracting or yielding admission through leverage rather than violence alone begins with characters discovering what sound carrying unpredictably through damaged walls forbids. Success ought to look negotiated with the space, not imported from a neutral room.",
-    "Mid-scene adaptation should come from safe paths changing without warning, not from arbitrary extra chaos. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "Mid-scene adaptation should come from safe paths changing without warning, not from arbitrary extra chaos. Let the adjustment leave residue—lost time, exposed intent, spent goodwill, or visible strain.",
     "To keep the action from fragmenting, make every attempted shortcut answer to evidence degrading alongside the building. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
@@ -40,9 +40,9 @@
     "Ask what the world now remembers because of safe paths changing without warning, then make later scenes live with that answer. The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though structural collapse foreclosing escape routes politely accommodates converting environmental pressure into psychological leverage instead of forcing it onto a different path. A draft that inventories structural collapse foreclosing escape routes but lets converting environmental pressure into psychological leverage proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; converting environmental pressure into psychological leverage must collide with structural collapse foreclosing escape routes to produce something that could not exist in another family. A version where converting environmental pressure into psychological leverage succeeds on universal dynamics while structural collapse foreclosing escape routes provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when structural collapse foreclosing escape routes is catalogued without those details forcing a different version of converting environmental pressure into psychological leverage. If every reference to structural collapse foreclosing escape routes could be deleted without changing the outcome of converting environmental pressure into psychological leverage, the scene was decorating rather than integrating."
+    "BraidEdge taboo-one warning: naming abandoned structures, condemned buildings, and neglect-degraded interiors without decision-branch impact is environmental tokenism. BraidEdge taboo-one pass condition: setting pressure must force at least one non-portable choice. BraidEdge taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "BraidEdge taboo-two check: outcomes must become non-transferable under this family pressure pattern. BraidEdge taboo-two failure mode: vocabulary-only variation is cliché camouflage. BraidEdge taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "BraidEdge taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. BraidEdge taboo-three failure mode: catalog prose with unchanged mechanics requires revision. BraidEdge taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when converting environmental pressure into psychological leverage produces its result without structural collapse foreclosing escape routes having forced a different path than the default. Until structural collapse foreclosing escape routes participates in the mechanics of converting environmental pressure into psychological leverage rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, this scene trains future drafting to underestimate condemned buildings\u2014each time the environment fails to constrain, the next scene has less reason to try environmental integration.",
-    "repair_guidance": "The repair begins by identifying the beat where converting environmental pressure into psychological leverage could succeed without structural collapse foreclosing escape routes and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing structural collapse foreclosing escape routes from the scene should collapse the mechanics of converting environmental pressure into psychological leverage\u2014that is the test of successful repair."
+    "downstream_use": "BraidEdge mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. BraidEdge entry: route SLX-DECA-FORCED-CONFESSION-V1 to repair when forced confession completes after a reader removes the operative pressure of abandoned structures, condemned buildings, and neglect-degraded interiors. BraidEdge acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "Without correction, this scene trains future drafting to underestimate condemned buildings—each time the environment fails to constrain, the next scene has less reason to try environmental integration.",
+    "repair_guidance": "BraidEdge repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of abandoned structures, condemned buildings, and neglect-degraded interiors. BraidEdge repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. BraidEdge repair step one: isolate a single hinge beat where forced confession succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where converting environmental pressure into psychological leverage meets structural collapse foreclosing escape routes, the shaping instruction must specify how the environment changes the action's available tactics. If structural collapse foreclosing escape routes can be dropped from the prompt without changing how converting environmental pressure into psychological leverage plays out, the instruction was too abstract."
+      "guidance": "BraidEdge downstream prompt rule: require one abandoned option caused by abandoned structures, condemned buildings, and neglect-degraded interiors before outcome prose appears. BraidEdge downstream objective: make forced confession depend on place-specific costs, not generic urgency. BraidEdge downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how structural collapse foreclosing escape routes reshaped the process of converting environmental pressure into psychological leverage: what access changed, what knowledge shifted, what options closed. A note that strips out how structural collapse foreclosing escape routes specifically altered converting environmental pressure into psychological leverage cannot serve as a downstream contradiction check."
+      "guidance": "BraidEdge continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. BraidEdge continuity invalid-state: mentioning abandoned structures, condemned buildings, and neglect-degraded interiors without tracing its effect on forced confession fails this field. BraidEdge continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where converting environmental pressure into psychological leverage proceeds without structural collapse foreclosing escape routes visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where structural collapse foreclosing escape routes was described but did not alter how converting environmental pressure into psychological leverage resolved."
+      "guidance": "BraidEdge editorial target: locate the paragraph where forced confession appears solved before the environment charges a cost. BraidEdge editorial gate: only then permit line polish or cadence tuning. BraidEdge editorial rewrite rule: revise that paragraph until abandoned structures, condemned buildings, and neglect-degraded interiors changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "Conversation in abandoned structures, condemned buildings, and neglect-degraded interiors runs without the guardrails of maintained order\u2014speakers reveal more because the space demands less performance. The confession register reverses normal verbal power: the person speaking has the information, but the person listening has the leverage.",
-  "pacing_effect": "The scene's rhythm should feel cautious: abandoned structures, condemned buildings, and neglect-degraded interiors has already taught characters that moving too fast costs more than moving too slow. The confession creates a tempo of extraction\u2014slow at first, accelerating as resistance breaks down and the cost of withholding exceeds the cost of speaking."
+  "dialogue_effect": "BraidEdge dialogue cue: important lines redirect pressure rather than state it directly. BraidEdge dialogue audit: if candor costs do not change by location, dialogue remains generic. BraidEdge dialogue dynamic: speakers ration information according to overhearing and retaliation risk in abandoned structures, condemned buildings, and neglect-degraded interiors.",
+  "pacing_effect": "BraidEdge pacing dynamic: tempo should alternate surge and snag as options open and close under abandoned structures, condemned buildings, and neglect-degraded interiors. BraidEdge pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. BraidEdge pacing cue: acceleration without structural narrowing is ornamental speed."
 }

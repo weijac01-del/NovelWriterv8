@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Handing off surveillance in an institutional building means using the institution's own access controls as cover\u2014visitor badges, appointment reasons, and floor permissions create legitimate presence. The scene exists to demonstrate that transferring observation responsibility without alerting the subject takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
+  "definition": "Handing off surveillance in an institutional building means using the institution's own access controls as cover—visitor badges, appointment reasons, and floor permissions create legitimate presence. The scene exists to demonstrate that transferring observation responsibility without alerting the subject takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
   "scene_family": "institutional_corridor",
   "subtype": "surveillance_handoff",
   "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
-  "narrative_function": "Useful for scenes where coordination gaps create vulnerability windows generates sufficient dramatic tension but the tension is portable. This record's job is to anchor that tension to the specific mechanics of institutional buildings\u2014to make the drama non-transferable.",
+  "narrative_function": "Useful for scenes where coordination gaps create vulnerability windows generates sufficient dramatic tension but the tension is portable. This record's job is to anchor that tension to the specific mechanics of institutional buildings—to make the drama non-transferable.",
   "emotional_pressure_profile": {
     "baseline": "Baseline here is the cost of appearing normal while managing abnormal strain. Characters face both coordination gaps create vulnerability windows and logged movements creating audit trails, and the combination creates a resting state where composure itself requires effort.",
     "escalation_triggers": [
-      "Tension increases through accumulation\u2014logged movements creating audit trails doesn't spike but steadily narrows the available options until characters notice how little room remains.",
+      "Tension increases through accumulation—logged movements creating audit trails doesn't spike but steadily narrows the available options until characters notice how little room remains.",
       "The scene tips when characters try to address coordination gaps create vulnerability windows and discover that jurisdictional boundaries splitting authority mid-conversation has been quietly removing their fallback positions.",
       "Maximum pressure arrives not from a dramatic event but from the recognition that waiting time as bureaucratic weapon has made their original plan impossible without announcing the change."
     ],
     "release_valves": [
-      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
+      "Relief comes not from resolution but from shared recognition—characters confirming that they all see the same constraint stops the isolation of individual strain.",
       "The second easing point: discovering that logged movements creating audit trails has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
     ]
   },
@@ -40,9 +40,9 @@
     "Continuity here is logistical as much as emotional; keep the downstream limits created by jurisdictional boundaries splitting authority mid-conversation. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though fire exits offering unauthorized movement corridors politely accommodates managing the risk window when neither observer has sightline instead of forcing it onto a different path. A draft that inventories fire exits offering unauthorized movement corridors but lets managing the risk window when neither observer has sightline proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; managing the risk window when neither observer has sightline must collide with fire exits offering unauthorized movement corridors to produce something that could not exist in another family. A version where managing the risk window when neither observer has sightline succeeds on universal dynamics while fire exits offering unauthorized movement corridors provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when fire exits offering unauthorized movement corridors is catalogued without those details forcing a different version of managing the risk window when neither observer has sightline. If every reference to fire exits offering unauthorized movement corridors could be deleted without changing the outcome of managing the risk window when neither observer has sightline, the scene was decorating rather than integrating."
+    "EmberIndex taboo-one pass condition: setting pressure must force at least one non-portable choice. EmberIndex taboo-one check: if the beat map survives relocation, the scene is still substitutable. EmberIndex taboo-one warning: naming bureaucratic buildings with controlled access and jurisdictional boundaries without decision-branch impact is environmental tokenism.",
+    "EmberIndex taboo-two warning: subtype correctness alone does not satisfy this record. EmberIndex taboo-two failure mode: vocabulary-only variation is cliché camouflage. EmberIndex taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "EmberIndex taboo-three warning: concrete detail without causal leverage is false specificity. EmberIndex taboo-three failure mode: catalog prose with unchanged mechanics requires revision. EmberIndex taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when managing the risk window when neither observer has sightline produces its result without fire exits offering unauthorized movement corridors having forced a different path than the default. Until fire exits offering unauthorized movement corridors participates in the mechanics of managing the risk window when neither observer has sightline rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Bypassing this allows the scene to achieve closure without environmental accounting\u2014wrapping up the character drama while leaving the spatial drama unresolved and unacknowledged.",
-    "repair_guidance": "The repair begins by identifying the beat where managing the risk window when neither observer has sightline could succeed without fire exits offering unauthorized movement corridors and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing fire exits offering unauthorized movement corridors from the scene should collapse the mechanics of managing the risk window when neither observer has sightline\u2014that is the test of successful repair."
+    "downstream_use": "EmberIndex entry: route SLX-INST-SURVEILLANCE-HANDOFF-V1 to repair when surveillance handoff completes after a reader removes the operative pressure of bureaucratic buildings with controlled access and jurisdictional boundaries. EmberIndex mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. EmberIndex acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "Bypassing this allows the scene to achieve closure without environmental accounting—wrapping up the character drama while leaving the spatial drama unresolved and unacknowledged.",
+    "repair_guidance": "EmberIndex repair step one: isolate a single hinge beat where surveillance handoff succeeds too cleanly and rewrite that hinge first. EmberIndex repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. EmberIndex repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of bureaucratic buildings with controlled access and jurisdictional boundaries."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where managing the risk window when neither observer has sightline meets fire exits offering unauthorized movement corridors, the shaping instruction must specify how the environment changes the action's available tactics. If fire exits offering unauthorized movement corridors can be dropped from the prompt without changing how managing the risk window when neither observer has sightline plays out, the instruction was too abstract."
+      "guidance": "EmberIndex downstream objective: make surveillance handoff depend on place-specific costs, not generic urgency. EmberIndex downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. EmberIndex downstream prompt rule: require one abandoned option caused by bureaucratic buildings with controlled access and jurisdictional boundaries before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how fire exits offering unauthorized movement corridors reshaped the process of managing the risk window when neither observer has sightline: what access changed, what knowledge shifted, what options closed. A note that strips out how fire exits offering unauthorized movement corridors specifically altered managing the risk window when neither observer has sightline cannot serve as a downstream contradiction check."
+      "guidance": "EmberIndex continuity ledger requirement: log who lost access, who gained information, and who became exposed. EmberIndex continuity invalid-state: mentioning bureaucratic buildings with controlled access and jurisdictional boundaries without tracing its effect on surveillance handoff fails this field. EmberIndex continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where managing the risk window when neither observer has sightline proceeds without fire exits offering unauthorized movement corridors visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where fire exits offering unauthorized movement corridors was described but did not alter how managing the risk window when neither observer has sightline resolved."
+      "guidance": "EmberIndex editorial gate: only then permit line polish or cadence tuning. EmberIndex editorial rewrite rule: revise that paragraph until bureaucratic buildings with controlled access and jurisdictional boundaries changes route, rank, or reveal timing. EmberIndex editorial target: locate the paragraph where surveillance handoff appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "Conversation in bureaucratic buildings with controlled access and jurisdictional boundaries should feel edited by invisible policy\u2014characters instinctively avoid certain phrasings because the setting punishes them. The surveillance register turns small talk into code\u2014characters who seem to be saying nothing are actually executing a communication protocol under observation.",
-  "pacing_effect": "Corridor time measures distance in clearance: how many doors between here and the goal, and how long each authorization takes to obtain. Surveillance pacing should feel like carefully managed boredom punctuated by moments of compressed operational intensity."
+  "dialogue_effect": "EmberIndex dialogue dynamic: speakers ration information according to overhearing and retaliation risk in bureaucratic buildings with controlled access and jurisdictional boundaries. EmberIndex dialogue audit: if candor costs do not change by location, dialogue remains generic. EmberIndex dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "EmberIndex pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. EmberIndex pacing cue: acceleration without structural narrowing is ornamental speed. EmberIndex pacing dynamic: tempo should alternate surge and snag as options open and close under bureaucratic buildings with controlled access and jurisdictional boundaries."
 }

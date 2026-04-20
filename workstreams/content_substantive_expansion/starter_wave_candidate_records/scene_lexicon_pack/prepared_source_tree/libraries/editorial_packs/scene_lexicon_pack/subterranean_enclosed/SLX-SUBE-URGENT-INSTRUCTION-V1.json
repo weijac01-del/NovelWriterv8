@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-URGENT-INSTRUCTION-V1",
-  "definition": "Issuing commands underground means sound behaves unpredictably\u2014echoes, dead spots, and the distortion of enclosed spaces can turn a clear order into dangerous ambiguity. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014issuing time-critical commands that must survive misinterpretation under conditions that make the standard approach impossible.",
+  "definition": "Issuing commands underground means sound behaves unpredictably—echoes, dead spots, and the distortion of enclosed spaces can turn a clear order into dangerous ambiguity. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial—issuing time-critical commands that must survive misinterpretation under conditions that make the standard approach impossible.",
   "scene_family": "subterranean_enclosed",
   "subtype": "urgent_instruction",
   "environment_type": "underground passages, tunnels, basements, and enclosed sub-surface spaces",
@@ -10,12 +10,12 @@
   "emotional_pressure_profile": {
     "baseline": "The starting state is contained impatience. Characters want clarity degrades as urgency increases resolved, but one exit creating power asymmetry dictates a pace that ignores their preferences. The resulting baseline is the friction of wanting to move faster than the environment allows.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about one exit creating power asymmetry that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when clarity degrades as urgency increases interacts with sound travel making stealth difficult in tunnels to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "Tension builds through knowledge—characters learn something about one exit creating power asymmetry that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when clarity degrades as urgency increases interacts with sound travel making stealth difficult in tunnels to produce a problem that neither could create alone—the combination is worse than the sum.",
       "The ceiling: light sources becoming dependency and vulnerability removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs—patience becoming strategy rather than weakness.",
       "Another easing: discovering allies among people who already know how to navigate one exit creating power asymmetry and are willing to share that knowledge."
     ]
   },
@@ -40,9 +40,9 @@
     "The scene should leave material residue behind, and sound travel making stealth difficult in tunnels tells you which residue matters most. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though structural supports doubling as ambush positions politely accommodates verifying receipt without slowing transmission instead of forcing it onto a different path. A draft that inventories structural supports doubling as ambush positions but lets verifying receipt without slowing transmission proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; verifying receipt without slowing transmission must collide with structural supports doubling as ambush positions to produce something that could not exist in another family. A version where verifying receipt without slowing transmission succeeds on universal dynamics while structural supports doubling as ambush positions provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when structural supports doubling as ambush positions is catalogued without those details forcing a different version of verifying receipt without slowing transmission. If every reference to structural supports doubling as ambush positions could be deleted without changing the outcome of verifying receipt without slowing transmission, the scene was decorating rather than integrating."
+    "HarborKnot taboo-one warning: naming underground passages, tunnels, basements, and enclosed sub-surface spaces without decision-branch impact is environmental tokenism. HarborKnot taboo-one check: if the beat map survives relocation, the scene is still substitutable. HarborKnot taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "HarborKnot taboo-two check: outcomes must become non-transferable under this family pressure pattern. HarborKnot taboo-two warning: subtype correctness alone does not satisfy this record. HarborKnot taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "HarborKnot taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. HarborKnot taboo-three warning: concrete detail without causal leverage is false specificity. HarborKnot taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when verifying receipt without slowing transmission produces its result without structural supports doubling as ambush positions having forced a different path than the default. Until structural supports doubling as ambush positions participates in the mechanics of verifying receipt without slowing transmission rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
-    "repair_guidance": "The repair begins by identifying the beat where verifying receipt without slowing transmission could succeed without structural supports doubling as ambush positions and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing structural supports doubling as ambush positions from the scene should collapse the mechanics of verifying receipt without slowing transmission\u2014that is the test of successful repair."
+    "downstream_use": "HarborKnot entry: route SLX-SUBE-URGENT-INSTRUCTION-V1 to repair when urgent instruction completes after a reader removes the operative pressure of underground passages, tunnels, basements, and enclosed sub-surface spaces. HarborKnot acceptance test: stripping place pressure should force a different failure point or a different winning path. HarborKnot mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it—exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
+    "repair_guidance": "HarborKnot repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of underground passages, tunnels, basements, and enclosed sub-surface spaces. HarborKnot repair step one: isolate a single hinge beat where urgent instruction succeeds too cleanly and rewrite that hinge first. HarborKnot repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where verifying receipt without slowing transmission meets structural supports doubling as ambush positions, the shaping instruction must specify how the environment changes the action's available tactics. If structural supports doubling as ambush positions can be dropped from the prompt without changing how verifying receipt without slowing transmission plays out, the instruction was too abstract."
+      "guidance": "HarborKnot downstream prompt rule: require one abandoned option caused by underground passages, tunnels, basements, and enclosed sub-surface spaces before outcome prose appears. HarborKnot downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. HarborKnot downstream objective: make urgent instruction depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how structural supports doubling as ambush positions reshaped the process of verifying receipt without slowing transmission: what access changed, what knowledge shifted, what options closed. A note that strips out how structural supports doubling as ambush positions specifically altered verifying receipt without slowing transmission cannot serve as a downstream contradiction check."
+      "guidance": "HarborKnot continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. HarborKnot continuity ledger requirement: log who lost access, who gained information, and who became exposed. HarborKnot continuity invalid-state: mentioning underground passages, tunnels, basements, and enclosed sub-surface spaces without tracing its effect on urgent instruction fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where verifying receipt without slowing transmission proceeds without structural supports doubling as ambush positions visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where structural supports doubling as ambush positions was described but did not alter how verifying receipt without slowing transmission resolved."
+      "guidance": "HarborKnot editorial target: locate the paragraph where urgent instruction appears solved before the environment charges a cost. HarborKnot editorial rewrite rule: revise that paragraph until underground passages, tunnels, basements, and enclosed sub-surface spaces changes route, rank, or reveal timing. HarborKnot editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "single-file compression at chokepoints, emptiness between",
   "class_or_institutional_signal": "knowledge of routes functioning as access currency",
   "threat_profile": "entrapment, air quality, and exit denial",
-  "dialogue_effect": "Conversation in underground passages, tunnels, basements, and enclosed sub-surface spaces should feel physically constrained: the ceiling height, the passage width, and the air quality all shape how much speaking is possible. The instruction register makes volume and tone carry information: how something is said communicates urgency level, threat proximity, and time remaining.",
-  "pacing_effect": "The rhythm of underground passages, tunnels, basements, and enclosed sub-surface spaces should feel physically dictated\u2014ceiling height, air quality, and passage width all contribute to the tempo characters can sustain. The instruction tempo makes competence audible: characters who execute smoothly compress the tempo, and characters who fumble expand it."
+  "dialogue_effect": "HarborKnot dialogue cue: important lines redirect pressure rather than state it directly. HarborKnot dialogue dynamic: speakers ration information according to overhearing and retaliation risk in underground passages, tunnels, basements, and enclosed sub-surface spaces. HarborKnot dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "HarborKnot pacing dynamic: tempo should alternate surge and snag as options open and close under underground passages, tunnels, basements, and enclosed sub-surface spaces. HarborKnot pacing cue: acceleration without structural narrowing is ornamental speed. HarborKnot pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

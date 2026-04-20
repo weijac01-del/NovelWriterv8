@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Transferring observation in a luxury venue means blending with the clientele\u2014the wrong watch, shoes, or drink order marks you as staff or interloper instantly. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what luxury venues will remember and enforce afterward.",
+  "definition": "Transferring observation in a luxury venue means blending with the clientele—the wrong watch, shoes, or drink order marks you as staff or interloper instantly. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what luxury venues will remember and enforce afterward.",
   "scene_family": "luxury_status_space",
   "subtype": "surveillance_handoff",
   "environment_type": "high-end venues where wealth signals and invitation control shape access",
   "narrative_function": "This record exists for the revision moment when a reader could swap the setting and the scene would still work. That portability is the defect. The record's correction makes the scene depend on exit requiring permission rather than ability for its internal logic.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional floor is alert resignation\u2014characters accept that exit requiring permission rather than ability constrains them but haven't stopped looking for the moment when coordination gaps create vulnerability windows creates an opening. The baseline is patience under pressure, not comfort.",
+    "baseline": "The emotional floor is alert resignation—characters accept that exit requiring permission rather than ability constrains them but haven't stopped looking for the moment when coordination gaps create vulnerability windows creates an opening. The baseline is patience under pressure, not comfort.",
     "escalation_triggers": [
-      "Tension rises through visibility\u2014what characters are doing becomes harder to conceal as exit requiring permission rather than ability keeps exposing their activity to unwanted observation.",
-      "Pressure increases when courtesy masking aggression means their exposure carries real-time consequences rather than deferred ones\u2014witnesses are acting on what they see.",
-      "The ceiling arrives when coordination gaps create vulnerability windows requires openly acknowledging what staff as intelligence network has already made obvious\u2014the gap between pretense and reality becomes unsustainable."
+      "Tension rises through visibility—what characters are doing becomes harder to conceal as exit requiring permission rather than ability keeps exposing their activity to unwanted observation.",
+      "Pressure increases when courtesy masking aggression means their exposure carries real-time consequences rather than deferred ones—witnesses are acting on what they see.",
+      "The ceiling arrives when coordination gaps create vulnerability windows requires openly acknowledging what staff as intelligence network has already made obvious—the gap between pretense and reality becomes unsustainable."
     ],
     "release_valves": [
-      "The exhale comes from completing one piece of the problem well\u2014a small success that proves the constraint of exit requiring permission rather than ability doesn't make all success impossible, just harder.",
+      "The exhale comes from completing one piece of the problem well—a small success that proves the constraint of exit requiring permission rather than ability doesn't make all success impossible, just harder.",
       "Additional relief: a moment where the environment briefly cooperates, as if the constraint pauses, giving characters space to consolidate before it reasserts."
     ]
   },
@@ -26,7 +26,7 @@
   ],
   "action_affordances": [
     "If transferring observation responsibility without alerting the subject lands cleanly on first pass, the scene is being written too generously; exit requiring permission rather than ability should complicate the opening move. A reader should feel the environment doing work, not posing for description.",
-    "The second action beat should turn on courtesy masking aggression: momentum is no good if the method no longer fits the space. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "The second action beat should turn on courtesy masking aggression: momentum is no good if the method no longer fits the space. Let the adjustment leave residue—lost time, exposed intent, spent goodwill, or visible strain.",
     "When pressure starts to scatter attention, make staff as intelligence network the thread that keeps the scene from dissolving. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
@@ -40,9 +40,9 @@
     "Ask what the world now remembers because of courtesy masking aggression, then make later scenes live with that answer. If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though reputation damage outweighing physical harm politely accommodates adapting the pattern when the subject changes behavior instead of forcing it onto a different path. A draft that inventories reputation damage outweighing physical harm but lets adapting the pattern when the subject changes behavior proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; adapting the pattern when the subject changes behavior must collide with reputation damage outweighing physical harm to produce something that could not exist in another family. A version where adapting the pattern when the subject changes behavior succeeds on universal dynamics while reputation damage outweighing physical harm provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when reputation damage outweighing physical harm is catalogued without those details forcing a different version of adapting the pattern when the subject changes behavior. If every reference to reputation damage outweighing physical harm could be deleted without changing the outcome of adapting the pattern when the subject changes behavior, the scene was decorating rather than integrating."
+    "FathomIndex taboo-one check: if the beat map survives relocation, the scene is still substitutable. FathomIndex taboo-one pass condition: setting pressure must force at least one non-portable choice. FathomIndex taboo-one warning: naming high-end venues where wealth signals and invitation control shape access without decision-branch impact is environmental tokenism.",
+    "FathomIndex taboo-two failure mode: vocabulary-only variation is cliché camouflage. FathomIndex taboo-two check: outcomes must become non-transferable under this family pressure pattern. FathomIndex taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "FathomIndex taboo-three failure mode: catalog prose with unchanged mechanics requires revision. FathomIndex taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. FathomIndex taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when adapting the pattern when the subject changes behavior produces its result without reputation damage outweighing physical harm having forced a different path than the default. Until reputation damage outweighing physical harm participates in the mechanics of adapting the pattern when the subject changes behavior rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, this scene trains future drafting to underestimate luxury venues\u2014each time the environment fails to constrain, the next scene has less reason to try environmental integration.",
-    "repair_guidance": "The repair begins by identifying the beat where adapting the pattern when the subject changes behavior could succeed without reputation damage outweighing physical harm and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing reputation damage outweighing physical harm from the scene should collapse the mechanics of adapting the pattern when the subject changes behavior\u2014that is the test of successful repair."
+    "downstream_use": "FathomIndex acceptance test: stripping place pressure should force a different failure point or a different winning path. FathomIndex entry: route SLX-LUXS-SURVEILLANCE-HANDOFF-V1 to repair when surveillance handoff completes after a reader removes the operative pressure of high-end venues where wealth signals and invitation control shape access. FathomIndex mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Without correction, this scene trains future drafting to underestimate luxury venues—each time the environment fails to constrain, the next scene has less reason to try environmental integration.",
+    "repair_guidance": "FathomIndex repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. FathomIndex repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of high-end venues where wealth signals and invitation control shape access. FathomIndex repair step one: isolate a single hinge beat where surveillance handoff succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where adapting the pattern when the subject changes behavior meets reputation damage outweighing physical harm, the shaping instruction must specify how the environment changes the action's available tactics. If reputation damage outweighing physical harm can be dropped from the prompt without changing how adapting the pattern when the subject changes behavior plays out, the instruction was too abstract."
+      "guidance": "FathomIndex downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. FathomIndex downstream objective: make surveillance handoff depend on place-specific costs, not generic urgency. FathomIndex downstream prompt rule: require one abandoned option caused by high-end venues where wealth signals and invitation control shape access before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how reputation damage outweighing physical harm reshaped the process of adapting the pattern when the subject changes behavior: what access changed, what knowledge shifted, what options closed. A note that strips out how reputation damage outweighing physical harm specifically altered adapting the pattern when the subject changes behavior cannot serve as a downstream contradiction check."
+      "guidance": "FathomIndex continuity invalid-state: mentioning high-end venues where wealth signals and invitation control shape access without tracing its effect on surveillance handoff fails this field. FathomIndex continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. FathomIndex continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where adapting the pattern when the subject changes behavior proceeds without reputation damage outweighing physical harm visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where reputation damage outweighing physical harm was described but did not alter how adapting the pattern when the subject changes behavior resolved."
+      "guidance": "FathomIndex editorial rewrite rule: revise that paragraph until high-end venues where wealth signals and invitation control shape access changes route, rank, or reveal timing. FathomIndex editorial gate: only then permit line polish or cadence tuning. FathomIndex editorial target: locate the paragraph where surveillance handoff appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "curated density with deliberate spacing signaling status tiers",
   "class_or_institutional_signal": "invitation hierarchy, dress enforcement, and discretion expectations",
   "threat_profile": "social exposure destroying access permanently and retroactively",
-  "dialogue_effect": "The register of high-end venues where wealth signals and invitation control shape access is controlled display\u2014characters who break the surface tension of courtesy do so at measurable cost. Characters in surveillance mode speak with split awareness: half the dialogue faces the operational partner, half faces the subject who must not notice.",
-  "pacing_effect": "The curated tempo of high-end venues where wealth signals and invitation control shape access makes ordinary urgency look like panic, and genuine composure look like power. The observation register creates a rhythm of sustained attention: the scene's tempo is the tempo of watching, and the challenge is maintaining the pace without the audience losing the thread."
+  "dialogue_effect": "FathomIndex dialogue audit: if candor costs do not change by location, dialogue remains generic. FathomIndex dialogue cue: important lines redirect pressure rather than state it directly. FathomIndex dialogue dynamic: speakers ration information according to overhearing and retaliation risk in high-end venues where wealth signals and invitation control shape access.",
+  "pacing_effect": "FathomIndex pacing cue: acceleration without structural narrowing is ornamental speed. FathomIndex pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. FathomIndex pacing dynamic: tempo should alternate surge and snag as options open and close under high-end venues where wealth signals and invitation control shape access."
 }

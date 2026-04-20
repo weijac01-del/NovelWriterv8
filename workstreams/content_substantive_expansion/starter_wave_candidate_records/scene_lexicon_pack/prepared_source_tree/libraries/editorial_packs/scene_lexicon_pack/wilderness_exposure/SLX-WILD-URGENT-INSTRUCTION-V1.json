@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-URGENT-INSTRUCTION-V1",
-  "definition": "Issuing commands in wilderness means wind eats words, distance stretches response time, and a misunderstood direction can send someone off a cliff or into a river. The dramatic specificity comes from how issuing time-critical commands that must survive misinterpretation must happen inside open terrain\u2014the setting reshapes what counts as success, failure, and consequence.",
+  "definition": "Issuing commands in wilderness means wind eats words, distance stretches response time, and a misunderstood direction can send someone off a cliff or into a river. The dramatic specificity comes from how issuing time-critical commands that must survive misinterpretation must happen inside open terrain—the setting reshapes what counts as success, failure, and consequence.",
   "scene_family": "wilderness_exposure",
   "subtype": "urgent_instruction",
   "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
-  "narrative_function": "Belongs in the editorial process when issuing time-critical commands that must survive misinterpretation sounds competent but could happen anywhere. The record insists on environmental entanglement\u2014supply limits creating zero-sum resource conflicts must appear in the scene's actual plot logic, not just its sensory layer.",
+  "narrative_function": "Belongs in the editorial process when issuing time-critical commands that must survive misinterpretation sounds competent but could happen anywhere. The record insists on environmental entanglement—supply limits creating zero-sum resource conflicts must appear in the scene's actual plot logic, not just its sensory layer.",
   "emotional_pressure_profile": {
     "baseline": "Before the scene's own drama begins, characters are already spending effort on environmental management. supply limits creating zero-sum resource conflicts is the ongoing tax that drains resources before the central problem can claim them.",
     "escalation_triggers": [
       "Pressure rises when supply limits creating zero-sum resource conflicts stops being manageable background and starts actively interfering with the characters' primary objective.",
-      "The midpoint hardens when clarity degrades as urgency increases and isolation removing witness and rescue simultaneously collide\u2014what characters could previously handle as separate problems fuses into a single impossible demand.",
-      "Ceiling arrives when terrain dictating pace regardless of urgency reveals accumulated cost that characters have been ignoring\u2014the bill comes due simultaneously with the primary crisis."
+      "The midpoint hardens when clarity degrades as urgency increases and isolation removing witness and rescue simultaneously collide—what characters could previously handle as separate problems fuses into a single impossible demand.",
+      "Ceiling arrives when terrain dictating pace regardless of urgency reveals accumulated cost that characters have been ignoring—the bill comes due simultaneously with the primary crisis."
     ],
     "release_valves": [
-      "Tension drops when characters stop fighting supply limits creating zero-sum resource conflicts and start incorporating it\u2014accepting the constraint paradoxically opens paths that resistance blocked.",
-      "A second release comes from honest naming\u2014characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
+      "Tension drops when characters stop fighting supply limits creating zero-sum resource conflicts and start incorporating it—accepting the constraint paradoxically opens paths that resistance blocked.",
+      "A second release comes from honest naming—characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
     ]
   },
   "sensory_channels": [
@@ -40,9 +40,9 @@
     "Save the practical consequences of isolation removing witness and rescue simultaneously, not just the feeling that something intense occurred. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though shelter scarcity forcing shared space among adversaries politely accommodates building redundancy for partial misunderstanding instead of forcing it onto a different path. A draft that inventories shelter scarcity forcing shared space among adversaries but lets building redundancy for partial misunderstanding proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; building redundancy for partial misunderstanding must collide with shelter scarcity forcing shared space among adversaries to produce something that could not exist in another family. A version where building redundancy for partial misunderstanding succeeds on universal dynamics while shelter scarcity forcing shared space among adversaries provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when shelter scarcity forcing shared space among adversaries is catalogued without those details forcing a different version of building redundancy for partial misunderstanding. If every reference to shelter scarcity forcing shared space among adversaries could be deleted without changing the outcome of building redundancy for partial misunderstanding, the scene was decorating rather than integrating."
+    "JunctionKnot taboo-one check: if the beat map survives relocation, the scene is still substitutable. JunctionKnot taboo-one warning: naming open terrain, forests, mountains, and locations where weather and distance dominate without decision-branch impact is environmental tokenism. JunctionKnot taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "JunctionKnot taboo-two failure mode: vocabulary-only variation is cliché camouflage. JunctionKnot taboo-two warning: subtype correctness alone does not satisfy this record. JunctionKnot taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "JunctionKnot taboo-three failure mode: catalog prose with unchanged mechanics requires revision. JunctionKnot taboo-three warning: concrete detail without causal leverage is false specificity. JunctionKnot taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when building redundancy for partial misunderstanding produces its result without shelter scarcity forcing shared space among adversaries having forced a different path than the default. Until shelter scarcity forcing shared space among adversaries participates in the mechanics of building redundancy for partial misunderstanding rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what open terrain would actually do to its participants\u2014either understating damage or overstating recovery capacity.",
-    "repair_guidance": "The repair begins by identifying the beat where building redundancy for partial misunderstanding could succeed without shelter scarcity forcing shared space among adversaries and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing shelter scarcity forcing shared space among adversaries from the scene should collapse the mechanics of building redundancy for partial misunderstanding\u2014that is the test of successful repair."
+    "downstream_use": "JunctionKnot mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. JunctionKnot acceptance test: stripping place pressure should force a different failure point or a different winning path. JunctionKnot entry: route SLX-WILD-URGENT-INSTRUCTION-V1 to repair when urgent instruction completes after a reader removes the operative pressure of open terrain, forests, mountains, and locations where weather and distance dominate.",
+    "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what open terrain would actually do to its participants—either understating damage or overstating recovery capacity.",
+    "repair_guidance": "JunctionKnot repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. JunctionKnot repair step one: isolate a single hinge beat where urgent instruction succeeds too cleanly and rewrite that hinge first. JunctionKnot repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of open terrain, forests, mountains, and locations where weather and distance dominate."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where building redundancy for partial misunderstanding meets shelter scarcity forcing shared space among adversaries, the shaping instruction must specify how the environment changes the action's available tactics. If shelter scarcity forcing shared space among adversaries can be dropped from the prompt without changing how building redundancy for partial misunderstanding plays out, the instruction was too abstract."
+      "guidance": "JunctionKnot downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. JunctionKnot downstream prompt rule: require one abandoned option caused by open terrain, forests, mountains, and locations where weather and distance dominate before outcome prose appears. JunctionKnot downstream objective: make urgent instruction depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how shelter scarcity forcing shared space among adversaries reshaped the process of building redundancy for partial misunderstanding: what access changed, what knowledge shifted, what options closed. A note that strips out how shelter scarcity forcing shared space among adversaries specifically altered building redundancy for partial misunderstanding cannot serve as a downstream contradiction check."
+      "guidance": "JunctionKnot continuity invalid-state: mentioning open terrain, forests, mountains, and locations where weather and distance dominate without tracing its effect on urgent instruction fails this field. JunctionKnot continuity ledger requirement: log who lost access, who gained information, and who became exposed. JunctionKnot continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where building redundancy for partial misunderstanding proceeds without shelter scarcity forcing shared space among adversaries visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where shelter scarcity forcing shared space among adversaries was described but did not alter how building redundancy for partial misunderstanding resolved."
+      "guidance": "JunctionKnot editorial rewrite rule: revise that paragraph until open terrain, forests, mountains, and locations where weather and distance dominate changes route, rank, or reveal timing. JunctionKnot editorial target: locate the paragraph where urgent instruction appears solved before the environment charges a cost. JunctionKnot editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "Conversation in open terrain, forests, mountains, and locations where weather and distance dominate should feel rationed by the body's own limits: cold, exhaustion, and altitude all edit what characters can physically say. Urgent instruction speech should feel like a communication system under maximum load: every channel is in use, redundancy is eliminated, and the cost of transmission failure is real.",
-  "pacing_effect": "The rhythm of open terrain, forests, mountains, and locations where weather and distance dominate should feel organic and merciless\u2014the setting does not accelerate for climax or slow down for reflection. The instruction scene should pace itself as a controlled cascade: each action triggers the next, and the scene's tempo is the speed of that chain reaction."
+  "dialogue_effect": "JunctionKnot dialogue audit: if candor costs do not change by location, dialogue remains generic. JunctionKnot dialogue dynamic: speakers ration information according to overhearing and retaliation risk in open terrain, forests, mountains, and locations where weather and distance dominate. JunctionKnot dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "JunctionKnot pacing cue: acceleration without structural narrowing is ornamental speed. JunctionKnot pacing dynamic: tempo should alternate surge and snag as options open and close under open terrain, forests, mountains, and locations where weather and distance dominate. JunctionKnot pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

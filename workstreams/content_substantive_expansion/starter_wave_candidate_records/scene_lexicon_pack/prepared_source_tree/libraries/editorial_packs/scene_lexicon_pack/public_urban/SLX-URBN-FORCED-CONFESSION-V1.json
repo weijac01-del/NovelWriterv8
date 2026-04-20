@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-FORCED-CONFESSION-V1",
-  "definition": "Extracting confession on a public street uses exposure itself as leverage\u2014the threat of being seen, recorded, or interrupted creates pressure that enclosed spaces cannot. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
+  "definition": "Extracting confession on a public street uses exposure itself as leverage—the threat of being seen, recorded, or interrupted creates pressure that enclosed spaces cannot. The combination creates a problem that neither the subtype alone nor the setting alone could produce—it requires both to be legible as a scene.",
   "scene_family": "public_urban",
   "subtype": "forced_confession",
   "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
@@ -10,12 +10,12 @@
   "emotional_pressure_profile": {
     "baseline": "Ground-level pressure comes from the gap between standard operating procedure and actual conditions. What characters know how to do (handle power asymmetry makes silence more expensive than speech) meets what the environment demands (navigate noise requiring physical closeness for private exchange), and the mismatch generates constant low-grade stress.",
     "escalation_triggers": [
-      "Escalation begins with a small failure\u2014an attempt to work around noise requiring physical closeness for private exchange that reveals the constraint is harder than estimated.",
+      "Escalation begins with a small failure—an attempt to work around noise requiring physical closeness for private exchange that reveals the constraint is harder than estimated.",
       "Pressure compounds when exit routes depending on traffic and pedestrian flow turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
       "Peak: power asymmetry makes silence more expensive than speech demands immediate action under conditions where bystander phones recording without consent has made every available action carry unacceptable side effects."
     ],
     "release_valves": [
-      "The scene opens when someone converts noise requiring physical closeness for private exchange from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
+      "The scene opens when someone converts noise requiring physical closeness for private exchange from obstacle to tool—using the constraint itself as leverage rather than treating it as pure resistance.",
       "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
     ]
   },
@@ -40,9 +40,9 @@
     "Ask what the world now remembers because of exit routes depending on traffic and pedestrian flow, then make later scenes live with that answer. This is the anti-reset check for the chapter sequence that follows."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though CCTV placement creating surveilled and blind zones politely accommodates managing witnesses to the extraction process instead of forcing it onto a different path. A draft that inventories CCTV placement creating surveilled and blind zones but lets managing witnesses to the extraction process proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; managing witnesses to the extraction process must collide with CCTV placement creating surveilled and blind zones to produce something that could not exist in another family. A version where managing witnesses to the extraction process succeeds on universal dynamics while CCTV placement creating surveilled and blind zones provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when CCTV placement creating surveilled and blind zones is catalogued without those details forcing a different version of managing witnesses to the extraction process. If every reference to CCTV placement creating surveilled and blind zones could be deleted without changing the outcome of managing witnesses to the extraction process, the scene was decorating rather than integrating."
+    "GasketEdge taboo-one check: if the beat map survives relocation, the scene is still substitutable. GasketEdge taboo-one pass condition: setting pressure must force at least one non-portable choice. GasketEdge taboo-one warning: naming streets, markets, plazas, and mixed-use blocks with constant witness churn without decision-branch impact is environmental tokenism.",
+    "GasketEdge taboo-two failure mode: vocabulary-only variation is cliché camouflage. GasketEdge taboo-two check: outcomes must become non-transferable under this family pressure pattern. GasketEdge taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "GasketEdge taboo-three failure mode: catalog prose with unchanged mechanics requires revision. GasketEdge taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. GasketEdge taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when managing witnesses to the extraction process produces its result without CCTV placement creating surveilled and blind zones having forced a different path than the default. Until CCTV placement creating surveilled and blind zones participates in the mechanics of managing witnesses to the extraction process rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If ignored, future scenes cannot reliably build on this one because the environmental state was never honestly established\u2014creating gaps that only grow as the manuscript develops.",
-    "repair_guidance": "The repair begins by identifying the beat where managing witnesses to the extraction process could succeed without CCTV placement creating surveilled and blind zones and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing CCTV placement creating surveilled and blind zones from the scene should collapse the mechanics of managing witnesses to the extraction process\u2014that is the test of successful repair."
+    "downstream_use": "GasketEdge acceptance test: stripping place pressure should force a different failure point or a different winning path. GasketEdge entry: route SLX-URBN-FORCED-CONFESSION-V1 to repair when forced confession completes after a reader removes the operative pressure of streets, markets, plazas, and mixed-use blocks with constant witness churn. GasketEdge mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "If ignored, future scenes cannot reliably build on this one because the environmental state was never honestly established—creating gaps that only grow as the manuscript develops.",
+    "repair_guidance": "GasketEdge repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. GasketEdge repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of streets, markets, plazas, and mixed-use blocks with constant witness churn. GasketEdge repair step one: isolate a single hinge beat where forced confession succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where managing witnesses to the extraction process meets CCTV placement creating surveilled and blind zones, the shaping instruction must specify how the environment changes the action's available tactics. If CCTV placement creating surveilled and blind zones can be dropped from the prompt without changing how managing witnesses to the extraction process plays out, the instruction was too abstract."
+      "guidance": "GasketEdge downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. GasketEdge downstream objective: make forced confession depend on place-specific costs, not generic urgency. GasketEdge downstream prompt rule: require one abandoned option caused by streets, markets, plazas, and mixed-use blocks with constant witness churn before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how CCTV placement creating surveilled and blind zones reshaped the process of managing witnesses to the extraction process: what access changed, what knowledge shifted, what options closed. A note that strips out how CCTV placement creating surveilled and blind zones specifically altered managing witnesses to the extraction process cannot serve as a downstream contradiction check."
+      "guidance": "GasketEdge continuity invalid-state: mentioning streets, markets, plazas, and mixed-use blocks with constant witness churn without tracing its effect on forced confession fails this field. GasketEdge continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. GasketEdge continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where managing witnesses to the extraction process proceeds without CCTV placement creating surveilled and blind zones visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where CCTV placement creating surveilled and blind zones was described but did not alter how managing witnesses to the extraction process resolved."
+      "guidance": "GasketEdge editorial rewrite rule: revise that paragraph until streets, markets, plazas, and mixed-use blocks with constant witness churn changes route, rank, or reveal timing. GasketEdge editorial gate: only then permit line polish or cadence tuning. GasketEdge editorial target: locate the paragraph where forced confession appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "What streets, markets, plazas, and mixed-use blocks with constant witness churn does to conversation is shorten it\u2014the risk of being overheard or interrupted compresses every exchange into its essential content. The forced register makes every sentence a concession; characters are not communicating, they are yielding ground, and the dialogue should sound like controlled retreat.",
-  "pacing_effect": "Urban tempo creates pressure through visibility: the longer characters remain in place, the more the environment notices and reacts. Forced-confession pacing is governed by stakes escalation: each revealed fact raises the consequences, and the increasing weight changes the speed of subsequent revelations."
+  "dialogue_effect": "GasketEdge dialogue audit: if candor costs do not change by location, dialogue remains generic. GasketEdge dialogue cue: important lines redirect pressure rather than state it directly. GasketEdge dialogue dynamic: speakers ration information according to overhearing and retaliation risk in streets, markets, plazas, and mixed-use blocks with constant witness churn.",
+  "pacing_effect": "GasketEdge pacing cue: acceleration without structural narrowing is ornamental speed. GasketEdge pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. GasketEdge pacing dynamic: tempo should alternate surge and snag as options open and close under streets, markets, plazas, and mixed-use blocks with constant witness churn."
 }

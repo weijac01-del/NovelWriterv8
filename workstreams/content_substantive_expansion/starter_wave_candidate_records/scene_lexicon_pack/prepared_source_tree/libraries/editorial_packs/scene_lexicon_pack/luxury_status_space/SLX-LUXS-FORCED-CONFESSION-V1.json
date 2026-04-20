@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-LUXS-FORCED-CONFESSION-V1",
-  "definition": "Extracting confession in a luxury space uses social exposure as leverage\u2014the threat is not violence but revelation, not pain but exclusion from the room and everyone in it. Without this specific environmental pressure, extracting or yielding admission through leverage rather than violence alone would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
+  "definition": "Extracting confession in a luxury space uses social exposure as leverage—the threat is not violence but revelation, not pain but exclusion from the room and everyone in it. Without this specific environmental pressure, extracting or yielding admission through leverage rather than violence alone would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
   "scene_family": "luxury_status_space",
   "subtype": "forced_confession",
   "environment_type": "high-end venues where wealth signals and invitation control shape access",
   "narrative_function": "Identifies drafts where power asymmetry makes silence more expensive than speech proceeds according to its generic logic regardless of location. The fix requires showing how exit requiring permission rather than ability interrupts, redirects, or transforms that logic into something setting-specific.",
   "emotional_pressure_profile": {
-    "baseline": "Emotional ground zero is strategic patience\u2014characters waiting for the right moment while exit requiring permission rather than ability keeps rearranging what 'the right moment' means. The environment doesn't cooperate with their timing.",
+    "baseline": "Emotional ground zero is strategic patience—characters waiting for the right moment while exit requiring permission rather than ability keeps rearranging what 'the right moment' means. The environment doesn't cooperate with their timing.",
     "escalation_triggers": [
-      "Pressure starts interpersonally\u2014disagreement about how to navigate exit requiring permission rather than ability reveals deeper conflicts about priority and method.",
+      "Pressure starts interpersonally—disagreement about how to navigate exit requiring permission rather than ability reveals deeper conflicts about priority and method.",
       "The scene's midpoint arrives when courtesy masking aggression vindicates one character's assessment and punishes another's, creating operational hierarchy from proven competence.",
       "Peak escalation: power asymmetry makes silence more expensive than speech forces a decision that staff as intelligence network ensures will be remembered and judged, making the stakes simultaneously immediate and permanent."
     ],
     "release_valves": [
       "The scene breathes when characters acknowledge what they cannot control about exit requiring permission rather than ability and redirect all remaining energy toward what they can. Acceptance is the release.",
-      "Secondary relief: a physical shift\u2014moving to a different position relative to the constraint\u2014that reveals options invisible from the previous vantage."
+      "Secondary relief: a physical shift—moving to a different position relative to the constraint—that reveals options invisible from the previous vantage."
     ]
   },
   "sensory_channels": [
@@ -40,9 +40,9 @@
     "Continuity here is logistical as much as emotional; keep the downstream limits created by courtesy masking aggression. When the carry-forward list is missing, everything after the scene becomes suspiciously convenient."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though discreet exits maintaining effortless-access fiction politely accommodates escalating pressure without crossing into unreliable coercion instead of forcing it onto a different path. A draft that inventories discreet exits maintaining effortless-access fiction but lets escalating pressure without crossing into unreliable coercion proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; escalating pressure without crossing into unreliable coercion must collide with discreet exits maintaining effortless-access fiction to produce something that could not exist in another family. A version where escalating pressure without crossing into unreliable coercion succeeds on universal dynamics while discreet exits maintaining effortless-access fiction provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when discreet exits maintaining effortless-access fiction is catalogued without those details forcing a different version of escalating pressure without crossing into unreliable coercion. If every reference to discreet exits maintaining effortless-access fiction could be deleted without changing the outcome of escalating pressure without crossing into unreliable coercion, the scene was decorating rather than integrating."
+    "FathomEdge taboo-one pass condition: setting pressure must force at least one non-portable choice. FathomEdge taboo-one check: if the beat map survives relocation, the scene is still substitutable. FathomEdge taboo-one warning: naming high-end venues where wealth signals and invitation control shape access without decision-branch impact is environmental tokenism.",
+    "FathomEdge taboo-two warning: subtype correctness alone does not satisfy this record. FathomEdge taboo-two failure mode: vocabulary-only variation is cliché camouflage. FathomEdge taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "FathomEdge taboo-three warning: concrete detail without causal leverage is false specificity. FathomEdge taboo-three failure mode: catalog prose with unchanged mechanics requires revision. FathomEdge taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when escalating pressure without crossing into unreliable coercion produces its result without discreet exits maintaining effortless-access fiction having forced a different path than the default. Until discreet exits maintaining effortless-access fiction participates in the mechanics of escalating pressure without crossing into unreliable coercion rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without this repair, the scene teaches the reader that luxury venues are decoration\u2014undermining every future scene that needs the reader to take environmental constraint seriously.",
-    "repair_guidance": "The repair begins by identifying the beat where escalating pressure without crossing into unreliable coercion could succeed without discreet exits maintaining effortless-access fiction and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing discreet exits maintaining effortless-access fiction from the scene should collapse the mechanics of escalating pressure without crossing into unreliable coercion\u2014that is the test of successful repair."
+    "downstream_use": "FathomEdge entry: route SLX-LUXS-FORCED-CONFESSION-V1 to repair when forced confession completes after a reader removes the operative pressure of high-end venues where wealth signals and invitation control shape access. FathomEdge mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. FathomEdge acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "Without this repair, the scene teaches the reader that luxury venues are decoration—undermining every future scene that needs the reader to take environmental constraint seriously.",
+    "repair_guidance": "FathomEdge repair step one: isolate a single hinge beat where forced confession succeeds too cleanly and rewrite that hinge first. FathomEdge repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. FathomEdge repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of high-end venues where wealth signals and invitation control shape access."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where escalating pressure without crossing into unreliable coercion meets discreet exits maintaining effortless-access fiction, the shaping instruction must specify how the environment changes the action's available tactics. If discreet exits maintaining effortless-access fiction can be dropped from the prompt without changing how escalating pressure without crossing into unreliable coercion plays out, the instruction was too abstract."
+      "guidance": "FathomEdge downstream objective: make forced confession depend on place-specific costs, not generic urgency. FathomEdge downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. FathomEdge downstream prompt rule: require one abandoned option caused by high-end venues where wealth signals and invitation control shape access before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how discreet exits maintaining effortless-access fiction reshaped the process of escalating pressure without crossing into unreliable coercion: what access changed, what knowledge shifted, what options closed. A note that strips out how discreet exits maintaining effortless-access fiction specifically altered escalating pressure without crossing into unreliable coercion cannot serve as a downstream contradiction check."
+      "guidance": "FathomEdge continuity ledger requirement: log who lost access, who gained information, and who became exposed. FathomEdge continuity invalid-state: mentioning high-end venues where wealth signals and invitation control shape access without tracing its effect on forced confession fails this field. FathomEdge continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where escalating pressure without crossing into unreliable coercion proceeds without discreet exits maintaining effortless-access fiction visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where discreet exits maintaining effortless-access fiction was described but did not alter how escalating pressure without crossing into unreliable coercion resolved."
+      "guidance": "FathomEdge editorial gate: only then permit line polish or cadence tuning. FathomEdge editorial rewrite rule: revise that paragraph until high-end venues where wealth signals and invitation control shape access changes route, rank, or reveal timing. FathomEdge editorial target: locate the paragraph where forced confession appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "curated density with deliberate spacing signaling status tiers",
   "class_or_institutional_signal": "invitation hierarchy, dress enforcement, and discretion expectations",
   "threat_profile": "social exposure destroying access permanently and retroactively",
-  "dialogue_effect": "What high-end venues where wealth signals and invitation control shape access does to speech is layer it\u2014every statement carries a social surface and an operational interior, and the gap between them is where the scene lives. Confession dialogue runs on asymmetric information: the interrogator may already know the answer, and the confessor must decide how much truth to gamble on that possibility.",
-  "pacing_effect": "Status tempo creates a specific trap: the speed of the social surface versus the speed of the actual problem running underneath it. The extraction tempo makes silence productive: pauses in the confession are not empty but loaded with the question of what the next admission will cost."
+  "dialogue_effect": "FathomEdge dialogue dynamic: speakers ration information according to overhearing and retaliation risk in high-end venues where wealth signals and invitation control shape access. FathomEdge dialogue audit: if candor costs do not change by location, dialogue remains generic. FathomEdge dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "FathomEdge pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. FathomEdge pacing cue: acceleration without structural narrowing is ornamental speed. FathomEdge pacing dynamic: tempo should alternate surge and snag as options open and close under high-end venues where wealth signals and invitation control shape access."
 }

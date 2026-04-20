@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-AFTERSHOCK-TRIAGE-V1",
-  "definition": "Triage underground means limited stretcher width, no helicopter evacuation, and air supply that may already be compromised\u2014every minute of treatment costs breathable minutes. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what underground passages will remember and enforce afterward.",
+  "definition": "Triage underground means limited stretcher width, no helicopter evacuation, and air supply that may already be compromised—every minute of treatment costs breathable minutes. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what underground passages will remember and enforce afterward.",
   "scene_family": "subterranean_enclosed",
   "subtype": "aftershock_triage",
   "environment_type": "underground passages, tunnels, basements, and enclosed sub-surface spaces",
   "narrative_function": "Targets scenes where the setting enters through sense detail but exits before decision-making begins. A scene governed by this record lets sound travel making stealth difficult in tunnels shape not just what characters notice but what they decide and what options they lose.",
   "emotional_pressure_profile": {
-    "baseline": "The resting pressure comes from awareness\u2014characters in underground passages know that sound travel making stealth difficult in tunnels means consequences arrive faster and depart slower than they would elsewhere. Every decision carries amplified weight before it's even made.",
+    "baseline": "The resting pressure comes from awareness—characters in underground passages know that sound travel making stealth difficult in tunnels means consequences arrive faster and depart slower than they would elsewhere. Every decision carries amplified weight before it's even made.",
     "escalation_triggers": [
-      "Tension rises through visibility\u2014what characters are doing becomes harder to conceal as sound travel making stealth difficult in tunnels keeps exposing their activity to unwanted observation.",
-      "Pressure increases when light sources becoming dependency and vulnerability means their exposure carries real-time consequences rather than deferred ones\u2014witnesses are acting on what they see.",
-      "The ceiling arrives when triage forces visible ranking of losses requires openly acknowledging what maps and local knowledge determining survival has already made obvious\u2014the gap between pretense and reality becomes unsustainable."
+      "Tension rises through visibility—what characters are doing becomes harder to conceal as sound travel making stealth difficult in tunnels keeps exposing their activity to unwanted observation.",
+      "Pressure increases when light sources becoming dependency and vulnerability means their exposure carries real-time consequences rather than deferred ones—witnesses are acting on what they see.",
+      "The ceiling arrives when triage forces visible ranking of losses requires openly acknowledging what maps and local knowledge determining survival has already made obvious—the gap between pretense and reality becomes unsustainable."
     ],
     "release_valves": [
-      "The exhale comes from completing one piece of the problem well\u2014a small success that proves the constraint of sound travel making stealth difficult in tunnels doesn't make all success impossible, just harder.",
+      "The exhale comes from completing one piece of the problem well—a small success that proves the constraint of sound travel making stealth difficult in tunnels doesn't make all success impossible, just harder.",
       "Additional relief: a moment where the environment briefly cooperates, as if the constraint pauses, giving characters space to consolidate before it reasserts."
     ]
   },
@@ -26,7 +26,7 @@
   ],
   "action_affordances": [
     "In underground passages, sorting what can still be saved after the worst has already happened should arrive through workaround rather than direct command because sound travel making stealth difficult in tunnels keeps editing the plan. The beat earns itself only once the setting has made characters pay for their preferred method.",
-    "Use light sources becoming dependency and vulnerability to break the plan mid-stride and make characters show how quickly they can reconfigure. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "Use light sources becoming dependency and vulnerability to break the plan mid-stride and make characters show how quickly they can reconfigure. Let the adjustment leave residue—lost time, exposed intent, spent goodwill, or visible strain.",
     "The environment should create a chain reaction through maps and local knowledge determining survival, not just a pile of unrelated hassles. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
@@ -40,9 +40,9 @@
     "Ask what the world now remembers because of light sources becoming dependency and vulnerability, then make later scenes live with that answer. Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though single-exit geometry turning retreat into trap politely accommodates triaging emotional fallout alongside material damage instead of forcing it onto a different path. A draft that inventories single-exit geometry turning retreat into trap but lets triaging emotional fallout alongside material damage proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; triaging emotional fallout alongside material damage must collide with single-exit geometry turning retreat into trap to produce something that could not exist in another family. A version where triaging emotional fallout alongside material damage succeeds on universal dynamics while single-exit geometry turning retreat into trap provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when single-exit geometry turning retreat into trap is catalogued without those details forcing a different version of triaging emotional fallout alongside material damage. If every reference to single-exit geometry turning retreat into trap could be deleted without changing the outcome of triaging emotional fallout alongside material damage, the scene was decorating rather than integrating."
+    "HarborArc taboo-one check: if the beat map survives relocation, the scene is still substitutable. HarborArc taboo-one pass condition: setting pressure must force at least one non-portable choice. HarborArc taboo-one warning: naming underground passages, tunnels, basements, and enclosed sub-surface spaces without decision-branch impact is environmental tokenism.",
+    "HarborArc taboo-two failure mode: vocabulary-only variation is cliché camouflage. HarborArc taboo-two check: outcomes must become non-transferable under this family pressure pattern. HarborArc taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "HarborArc taboo-three failure mode: catalog prose with unchanged mechanics requires revision. HarborArc taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. HarborArc taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when triaging emotional fallout alongside material damage produces its result without single-exit geometry turning retreat into trap having forced a different path than the default. Until single-exit geometry turning retreat into trap participates in the mechanics of triaging emotional fallout alongside material damage rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
-    "repair_guidance": "The repair begins by identifying the beat where triaging emotional fallout alongside material damage could succeed without single-exit geometry turning retreat into trap and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing single-exit geometry turning retreat into trap from the scene should collapse the mechanics of triaging emotional fallout alongside material damage\u2014that is the test of successful repair."
+    "downstream_use": "HarborArc acceptance test: stripping place pressure should force a different failure point or a different winning path. HarborArc entry: route SLX-SUBE-AFTERSHOCK-TRIAGE-V1 to repair when aftershock triage completes after a reader removes the operative pressure of underground passages, tunnels, basements, and enclosed sub-surface spaces. HarborArc mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality—a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
+    "repair_guidance": "HarborArc repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. HarborArc repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of underground passages, tunnels, basements, and enclosed sub-surface spaces. HarborArc repair step one: isolate a single hinge beat where aftershock triage succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where triaging emotional fallout alongside material damage meets single-exit geometry turning retreat into trap, the shaping instruction must specify how the environment changes the action's available tactics. If single-exit geometry turning retreat into trap can be dropped from the prompt without changing how triaging emotional fallout alongside material damage plays out, the instruction was too abstract."
+      "guidance": "HarborArc downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. HarborArc downstream objective: make aftershock triage depend on place-specific costs, not generic urgency. HarborArc downstream prompt rule: require one abandoned option caused by underground passages, tunnels, basements, and enclosed sub-surface spaces before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how single-exit geometry turning retreat into trap reshaped the process of triaging emotional fallout alongside material damage: what access changed, what knowledge shifted, what options closed. A note that strips out how single-exit geometry turning retreat into trap specifically altered triaging emotional fallout alongside material damage cannot serve as a downstream contradiction check."
+      "guidance": "HarborArc continuity invalid-state: mentioning underground passages, tunnels, basements, and enclosed sub-surface spaces without tracing its effect on aftershock triage fails this field. HarborArc continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. HarborArc continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where triaging emotional fallout alongside material damage proceeds without single-exit geometry turning retreat into trap visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where single-exit geometry turning retreat into trap was described but did not alter how triaging emotional fallout alongside material damage resolved."
+      "guidance": "HarborArc editorial rewrite rule: revise that paragraph until underground passages, tunnels, basements, and enclosed sub-surface spaces changes route, rank, or reveal timing. HarborArc editorial gate: only then permit line polish or cadence tuning. HarborArc editorial target: locate the paragraph where aftershock triage appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "single-file compression at chokepoints, emptiness between",
   "class_or_institutional_signal": "knowledge of routes functioning as access currency",
   "threat_profile": "entrapment, air quality, and exit denial",
-  "dialogue_effect": "Underground acoustics transform dialogue\u2014in underground passages, tunnels, basements, and enclosed sub-surface spaces, whispers carry and shouts distort, forcing characters to recalibrate every verbal exchange. The aftershock register makes every pronoun political: who is 'we' and who is 'they' shifts with each new piece of damage assessment.",
-  "pacing_effect": "Underground pacing is constrained by passage\u2014underground passages, tunnels, basements, and enclosed sub-surface spaces creates a tempo of bottlenecks, dead ends, and one-way routes that force single-file decision-making. Triage tempo is governed by what the situation reveals: the pace of the scene is the pace of characters learning how bad things actually are."
+  "dialogue_effect": "HarborArc dialogue audit: if candor costs do not change by location, dialogue remains generic. HarborArc dialogue cue: important lines redirect pressure rather than state it directly. HarborArc dialogue dynamic: speakers ration information according to overhearing and retaliation risk in underground passages, tunnels, basements, and enclosed sub-surface spaces.",
+  "pacing_effect": "HarborArc pacing cue: acceleration without structural narrowing is ornamental speed. HarborArc pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. HarborArc pacing dynamic: tempo should alternate surge and snag as options open and close under underground passages, tunnels, basements, and enclosed sub-surface spaces."
 }

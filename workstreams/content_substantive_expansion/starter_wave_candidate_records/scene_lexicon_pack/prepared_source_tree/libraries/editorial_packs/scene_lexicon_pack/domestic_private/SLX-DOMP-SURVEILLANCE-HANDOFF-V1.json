@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Transferring observation duty at a home means coordinating around school schedules, shopping trips, and visitor patterns without the subject noticing an extra car or unfamiliar face on their street. The record captures a situation where competence at transferring observation responsibility without alerting the subject is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of homes.",
+  "definition": "Transferring observation duty at a home means coordinating around school schedules, shopping trips, and visitor patterns without the subject noticing an extra car or unfamiliar face on their street. The record captures a situation where competence at transferring observation responsibility without alerting the subject is insufficient—characters must also be competent at reading and navigating the specific pressures of homes.",
   "scene_family": "domestic_private",
   "subtype": "surveillance_handoff",
   "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
   "narrative_function": "Relevant when a draft achieves the right subtype mechanics (coordination gaps create vulnerability windows) but those mechanics float free of their setting. The fix roots every dramatic escalation in a specific environmental cause.",
   "emotional_pressure_profile": {
-    "baseline": "Resting emotion here is the specific discomfort of expertise being insufficient. Characters may know how to handle coordination gaps create vulnerability windows, but objects carrying emotional debt means their knowledge applies imperfectly\u2014the environment keeps introducing conditions they weren't trained for.",
+    "baseline": "Resting emotion here is the specific discomfort of expertise being insufficient. Characters may know how to handle coordination gaps create vulnerability windows, but objects carrying emotional debt means their knowledge applies imperfectly—the environment keeps introducing conditions they weren't trained for.",
     "escalation_triggers": [
-      "The first escalation is physical\u2014objects carrying emotional debt manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
-      "Mid-scene, coordination gaps create vulnerability windows and tomorrow-morning consequence hanging over tonight's choices together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
+      "The first escalation is physical—objects carrying emotional debt manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
+      "Mid-scene, coordination gaps create vulnerability windows and tomorrow-morning consequence hanging over tonight's choices together demand a response that splits the characters' capabilities—they cannot address both simultaneously and must choose.",
       "Maximum pressure: room ownership determining who gets privacy closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
     ],
     "release_valves": [
-      "Pressure drops when the worst-case scenario objects carrying emotional debt threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
+      "Pressure drops when the worst-case scenario objects carrying emotional debt threatened actually arrives and proves survivable—known damage replacing unknown dread.",
       "Further release: characters discovering that objects carrying emotional debt has already done its worst to them and anything remaining is residual rather than compounding."
     ]
   },
@@ -40,9 +40,9 @@
     "The novel needs a carry-forward list for tomorrow-morning consequence hanging over tonight's choices, otherwise the setting's costs evaporate. Readers do not need a spreadsheet, but they do need evidence that the world kept score."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though caregiving duties interrupting at critical moments politely accommodates using environmental features to mask the watcher transition instead of forcing it onto a different path. A draft that inventories caregiving duties interrupting at critical moments but lets using environmental features to mask the watcher transition proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; using environmental features to mask the watcher transition must collide with caregiving duties interrupting at critical moments to produce something that could not exist in another family. A version where using environmental features to mask the watcher transition succeeds on universal dynamics while caregiving duties interrupting at critical moments provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when caregiving duties interrupting at critical moments is catalogued without those details forcing a different version of using environmental features to mask the watcher transition. If every reference to caregiving duties interrupting at critical moments could be deleted without changing the outcome of using environmental features to mask the watcher transition, the scene was decorating rather than integrating."
+    "CipherIndex taboo-one check: if the beat map survives relocation, the scene is still substitutable. CipherIndex taboo-one pass condition: setting pressure must force at least one non-portable choice. CipherIndex taboo-one warning: naming homes and private dwellings where routine and intimacy are logistical forces without decision-branch impact is environmental tokenism.",
+    "CipherIndex taboo-two failure mode: vocabulary-only variation is cliché camouflage. CipherIndex taboo-two check: outcomes must become non-transferable under this family pressure pattern. CipherIndex taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "CipherIndex taboo-three failure mode: catalog prose with unchanged mechanics requires revision. CipherIndex taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. CipherIndex taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when using environmental features to mask the watcher transition produces its result without caregiving duties interrupting at critical moments having forced a different path than the default. Until caregiving duties interrupting at critical moments participates in the mechanics of using environmental features to mask the watcher transition rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Ignoring this lets the draft treat transferring observation responsibility without alerting the subject as a solved problem when homes ensure it's perpetually unsolvable\u2014creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
-    "repair_guidance": "The repair begins by identifying the beat where using environmental features to mask the watcher transition could succeed without caregiving duties interrupting at critical moments and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing caregiving duties interrupting at critical moments from the scene should collapse the mechanics of using environmental features to mask the watcher transition\u2014that is the test of successful repair."
+    "downstream_use": "CipherIndex acceptance test: stripping place pressure should force a different failure point or a different winning path. CipherIndex entry: route SLX-DOMP-SURVEILLANCE-HANDOFF-V1 to repair when surveillance handoff completes after a reader removes the operative pressure of homes and private dwellings where routine and intimacy are logistical forces. CipherIndex mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Ignoring this lets the draft treat transferring observation responsibility without alerting the subject as a solved problem when homes ensure it's perpetually unsolvable—creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
+    "repair_guidance": "CipherIndex repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. CipherIndex repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of homes and private dwellings where routine and intimacy are logistical forces. CipherIndex repair step one: isolate a single hinge beat where surveillance handoff succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where using environmental features to mask the watcher transition meets caregiving duties interrupting at critical moments, the shaping instruction must specify how the environment changes the action's available tactics. If caregiving duties interrupting at critical moments can be dropped from the prompt without changing how using environmental features to mask the watcher transition plays out, the instruction was too abstract."
+      "guidance": "CipherIndex downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. CipherIndex downstream objective: make surveillance handoff depend on place-specific costs, not generic urgency. CipherIndex downstream prompt rule: require one abandoned option caused by homes and private dwellings where routine and intimacy are logistical forces before outcome prose appears."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how caregiving duties interrupting at critical moments reshaped the process of using environmental features to mask the watcher transition: what access changed, what knowledge shifted, what options closed. A note that strips out how caregiving duties interrupting at critical moments specifically altered using environmental features to mask the watcher transition cannot serve as a downstream contradiction check."
+      "guidance": "CipherIndex continuity invalid-state: mentioning homes and private dwellings where routine and intimacy are logistical forces without tracing its effect on surveillance handoff fails this field. CipherIndex continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. CipherIndex continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where using environmental features to mask the watcher transition proceeds without caregiving duties interrupting at critical moments visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where caregiving duties interrupting at critical moments was described but did not alter how using environmental features to mask the watcher transition resolved."
+      "guidance": "CipherIndex editorial rewrite rule: revise that paragraph until homes and private dwellings where routine and intimacy are logistical forces changes route, rank, or reveal timing. CipherIndex editorial gate: only then permit line polish or cadence tuning. CipherIndex editorial target: locate the paragraph where surveillance handoff appears solved before the environment charges a cost."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "Speech in homes and private dwellings where routine and intimacy are logistical forces reveals operational hierarchy: who gets to close the door, who must keep their voice down, who can afford to say what everyone already knows. Characters executing a handoff speak with operational precision disguised as social normalcy\u2014the scene's tension comes from how close the disguise is to failing.",
-  "pacing_effect": "Household rhythms create the scene's meter: homes and private dwellings where routine and intimacy are logistical forces provides regular beats of obligation that characters must honor even while managing the scene's real business. Surveillance pacing is shaped by cover maintenance: the operatives must move at a pace that sustains their disguise, even when the target's behavior demands faster response."
+  "dialogue_effect": "CipherIndex dialogue audit: if candor costs do not change by location, dialogue remains generic. CipherIndex dialogue cue: important lines redirect pressure rather than state it directly. CipherIndex dialogue dynamic: speakers ration information according to overhearing and retaliation risk in homes and private dwellings where routine and intimacy are logistical forces.",
+  "pacing_effect": "CipherIndex pacing cue: acceleration without structural narrowing is ornamental speed. CipherIndex pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. CipherIndex pacing dynamic: tempo should alternate surge and snag as options open and close under homes and private dwellings where routine and intimacy are logistical forces."
 }

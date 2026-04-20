@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-URGENT-INSTRUCTION-V1",
-  "definition": "Issuing commands in a collapsing building means every instruction has a structural shelf life\u2014what was safe to do thirty seconds ago may no longer be possible. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
+  "definition": "Issuing commands in a collapsing building means every instruction has a structural shelf life—what was safe to do thirty seconds ago may no longer be possible. The combination creates a problem that neither the subtype alone nor the setting alone could produce—it requires both to be legible as a scene.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "urgent_instruction",
   "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
@@ -10,12 +10,12 @@
   "emotional_pressure_profile": {
     "baseline": "Ground-level pressure comes from the gap between standard operating procedure and actual conditions. What characters know how to do (handle clarity degrades as urgency increases) meets what the environment demands (navigate occupants defending territory through knowledge of collapse zones), and the mismatch generates constant low-grade stress.",
     "escalation_triggers": [
-      "Escalation begins with a small failure\u2014an attempt to work around occupants defending territory through knowledge of collapse zones that reveals the constraint is harder than estimated.",
+      "Escalation begins with a small failure—an attempt to work around occupants defending territory through knowledge of collapse zones that reveals the constraint is harder than estimated.",
       "Pressure compounds when sound carrying unpredictably through damaged walls turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
       "Peak: clarity degrades as urgency increases demands immediate action under conditions where safe paths changing without warning has made every available action carry unacceptable side effects."
     ],
     "release_valves": [
-      "The scene opens when someone converts occupants defending territory through knowledge of collapse zones from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
+      "The scene opens when someone converts occupants defending territory through knowledge of collapse zones from obstacle to tool—using the constraint itself as leverage rather than treating it as pure resistance.",
       "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
     ]
   },
@@ -26,7 +26,7 @@
   ],
   "action_affordances": [
     "The useful move is not to overpower occupants defending territory through knowledge of collapse zones but to make issuing time-critical commands that must survive misinterpretation travel through it. Otherwise the draft is staging subtype business in borrowed scenery.",
-    "Let sound carrying unpredictably through damaged walls invalidate the move that seemed smart one beat earlier. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "Let sound carrying unpredictably through damaged walls invalidate the move that seemed smart one beat earlier. Let the adjustment leave residue—lost time, exposed intent, spent goodwill, or visible strain.",
     "Let safe paths changing without warning braid together timing, movement, and emotional cost instead of treating them as separate lanes. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
@@ -40,9 +40,9 @@
     "Write continuity as follow-through on sound carrying unpredictably through damaged walls: what cannot be undone, unseen, unsaid, or unspent now? This is the anti-reset check for the chapter sequence that follows."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though abandoned furniture creating improvised barriers politely accommodates prioritizing which instructions survive time cuts instead of forcing it onto a different path. A draft that inventories abandoned furniture creating improvised barriers but lets prioritizing which instructions survive time cuts proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; prioritizing which instructions survive time cuts must collide with abandoned furniture creating improvised barriers to produce something that could not exist in another family. A version where prioritizing which instructions survive time cuts succeeds on universal dynamics while abandoned furniture creating improvised barriers provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when abandoned furniture creating improvised barriers is catalogued without those details forcing a different version of prioritizing which instructions survive time cuts. If every reference to abandoned furniture creating improvised barriers could be deleted without changing the outcome of prioritizing which instructions survive time cuts, the scene was decorating rather than integrating."
+    "BraidKnot taboo-one warning: naming abandoned structures, condemned buildings, and neglect-degraded interiors without decision-branch impact is environmental tokenism. BraidKnot taboo-one check: if the beat map survives relocation, the scene is still substitutable. BraidKnot taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "BraidKnot taboo-two check: outcomes must become non-transferable under this family pressure pattern. BraidKnot taboo-two warning: subtype correctness alone does not satisfy this record. BraidKnot taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "BraidKnot taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. BraidKnot taboo-three warning: concrete detail without causal leverage is false specificity. BraidKnot taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when prioritizing which instructions survive time cuts produces its result without abandoned furniture creating improvised barriers having forced a different path than the default. Until abandoned furniture creating improvised barriers participates in the mechanics of prioritizing which instructions survive time cuts rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If ignored, future scenes cannot reliably build on this one because the environmental state was never honestly established\u2014creating gaps that only grow as the manuscript develops.",
-    "repair_guidance": "The repair begins by identifying the beat where prioritizing which instructions survive time cuts could succeed without abandoned furniture creating improvised barriers and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing abandoned furniture creating improvised barriers from the scene should collapse the mechanics of prioritizing which instructions survive time cuts\u2014that is the test of successful repair."
+    "downstream_use": "BraidKnot entry: route SLX-DECA-URGENT-INSTRUCTION-V1 to repair when urgent instruction completes after a reader removes the operative pressure of abandoned structures, condemned buildings, and neglect-degraded interiors. BraidKnot acceptance test: stripping place pressure should force a different failure point or a different winning path. BraidKnot mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "If ignored, future scenes cannot reliably build on this one because the environmental state was never honestly established—creating gaps that only grow as the manuscript develops.",
+    "repair_guidance": "BraidKnot repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of abandoned structures, condemned buildings, and neglect-degraded interiors. BraidKnot repair step one: isolate a single hinge beat where urgent instruction succeeds too cleanly and rewrite that hinge first. BraidKnot repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where prioritizing which instructions survive time cuts meets abandoned furniture creating improvised barriers, the shaping instruction must specify how the environment changes the action's available tactics. If abandoned furniture creating improvised barriers can be dropped from the prompt without changing how prioritizing which instructions survive time cuts plays out, the instruction was too abstract."
+      "guidance": "BraidKnot downstream prompt rule: require one abandoned option caused by abandoned structures, condemned buildings, and neglect-degraded interiors before outcome prose appears. BraidKnot downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. BraidKnot downstream objective: make urgent instruction depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how abandoned furniture creating improvised barriers reshaped the process of prioritizing which instructions survive time cuts: what access changed, what knowledge shifted, what options closed. A note that strips out how abandoned furniture creating improvised barriers specifically altered prioritizing which instructions survive time cuts cannot serve as a downstream contradiction check."
+      "guidance": "BraidKnot continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. BraidKnot continuity ledger requirement: log who lost access, who gained information, and who became exposed. BraidKnot continuity invalid-state: mentioning abandoned structures, condemned buildings, and neglect-degraded interiors without tracing its effect on urgent instruction fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where prioritizing which instructions survive time cuts proceeds without abandoned furniture creating improvised barriers visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where abandoned furniture creating improvised barriers was described but did not alter how prioritizing which instructions survive time cuts resolved."
+      "guidance": "BraidKnot editorial target: locate the paragraph where urgent instruction appears solved before the environment charges a cost. BraidKnot editorial rewrite rule: revise that paragraph until abandoned structures, condemned buildings, and neglect-degraded interiors changes route, rank, or reveal timing. BraidKnot editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "The dialogue register of abandoned structures, condemned buildings, and neglect-degraded interiors is raw operational exchange\u2014survivors do not waste syllables on decorating the truth. The instruction register strips speech to imperative: commands, confirmations, and corrections, with no space for deliberation.",
-  "pacing_effect": "The rhythm of abandoned structures, condemned buildings, and neglect-degraded interiors should feel physically earned\u2014every advance costs effort that accumulates and eventually constrains what characters can still attempt. The instruction register creates a tempo of call-and-response: each command demands confirmation, and the speed of that loop is the scene's rhythm."
+  "dialogue_effect": "BraidKnot dialogue cue: important lines redirect pressure rather than state it directly. BraidKnot dialogue dynamic: speakers ration information according to overhearing and retaliation risk in abandoned structures, condemned buildings, and neglect-degraded interiors. BraidKnot dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "BraidKnot pacing dynamic: tempo should alternate surge and snag as options open and close under abandoned structures, condemned buildings, and neglect-degraded interiors. BraidKnot pacing cue: acceleration without structural narrowing is ornamental speed. BraidKnot pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

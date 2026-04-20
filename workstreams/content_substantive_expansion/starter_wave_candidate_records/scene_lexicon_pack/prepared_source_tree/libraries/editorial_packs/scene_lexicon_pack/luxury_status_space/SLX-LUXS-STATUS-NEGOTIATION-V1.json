@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
-  "definition": "Negotiating status in a space designed for status display means every physical choice\u2014where you sit, what you order, whom you acknowledge\u2014is already a bid. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014bargaining for position, access, or authority through display and concession under conditions that make the standard approach impossible.",
+  "definition": "Negotiating status in a space designed for status display means every physical choice—where you sit, what you order, whom you acknowledge—is already a bid. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial—bargaining for position, access, or authority through display and concession under conditions that make the standard approach impossible.",
   "scene_family": "luxury_status_space",
   "subtype": "status_negotiation",
   "environment_type": "high-end venues where wealth signals and invitation control shape access",
@@ -10,12 +10,12 @@
   "emotional_pressure_profile": {
     "baseline": "The starting state is contained impatience. Characters want every gesture is simultaneously offer and threat resolved, but courtesy masking aggression dictates a pace that ignores their preferences. The resulting baseline is the friction of wanting to move faster than the environment allows.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about courtesy masking aggression that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when every gesture is simultaneously offer and threat interacts with staff as intelligence network to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "Tension builds through knowledge—characters learn something about courtesy masking aggression that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when every gesture is simultaneously offer and threat interacts with staff as intelligence network to produce a problem that neither could create alone—the combination is worse than the sum.",
       "The ceiling: reputation damage outweighing physical harm removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs—patience becoming strategy rather than weakness.",
       "Another easing: discovering allies among people who already know how to navigate courtesy masking aggression and are willing to share that knowledge."
     ]
   },
@@ -40,9 +40,9 @@
     "The scene should leave material residue behind, and staff as intelligence network tells you which residue matters most. This is the anti-reset check for the chapter sequence that follows."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though exclusive-area boundaries marking belonging politely accommodates identifying which audience actually determines the outcome instead of forcing it onto a different path. A draft that inventories exclusive-area boundaries marking belonging but lets identifying which audience actually determines the outcome proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; identifying which audience actually determines the outcome must collide with exclusive-area boundaries marking belonging to produce something that could not exist in another family. A version where identifying which audience actually determines the outcome succeeds on universal dynamics while exclusive-area boundaries marking belonging provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when exclusive-area boundaries marking belonging is catalogued without those details forcing a different version of identifying which audience actually determines the outcome. If every reference to exclusive-area boundaries marking belonging could be deleted without changing the outcome of identifying which audience actually determines the outcome, the scene was decorating rather than integrating."
+    "FathomHelix taboo-one check: if the beat map survives relocation, the scene is still substitutable. FathomHelix taboo-one warning: naming high-end venues where wealth signals and invitation control shape access without decision-branch impact is environmental tokenism. FathomHelix taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "FathomHelix taboo-two failure mode: vocabulary-only variation is cliché camouflage. FathomHelix taboo-two warning: subtype correctness alone does not satisfy this record. FathomHelix taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "FathomHelix taboo-three failure mode: catalog prose with unchanged mechanics requires revision. FathomHelix taboo-three warning: concrete detail without causal leverage is false specificity. FathomHelix taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when identifying which audience actually determines the outcome produces its result without exclusive-area boundaries marking belonging having forced a different path than the default. Until exclusive-area boundaries marking belonging participates in the mechanics of identifying which audience actually determines the outcome rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
-    "repair_guidance": "The repair begins by identifying the beat where identifying which audience actually determines the outcome could succeed without exclusive-area boundaries marking belonging and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing exclusive-area boundaries marking belonging from the scene should collapse the mechanics of identifying which audience actually determines the outcome\u2014that is the test of successful repair."
+    "downstream_use": "FathomHelix mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. FathomHelix acceptance test: stripping place pressure should force a different failure point or a different winning path. FathomHelix entry: route SLX-LUXS-STATUS-NEGOTIATION-V1 to repair when status negotiation completes after a reader removes the operative pressure of high-end venues where wealth signals and invitation control shape access.",
+    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it—exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
+    "repair_guidance": "FathomHelix repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. FathomHelix repair step one: isolate a single hinge beat where status negotiation succeeds too cleanly and rewrite that hinge first. FathomHelix repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of high-end venues where wealth signals and invitation control shape access."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where identifying which audience actually determines the outcome meets exclusive-area boundaries marking belonging, the shaping instruction must specify how the environment changes the action's available tactics. If exclusive-area boundaries marking belonging can be dropped from the prompt without changing how identifying which audience actually determines the outcome plays out, the instruction was too abstract."
+      "guidance": "FathomHelix downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. FathomHelix downstream prompt rule: require one abandoned option caused by high-end venues where wealth signals and invitation control shape access before outcome prose appears. FathomHelix downstream objective: make status negotiation depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how exclusive-area boundaries marking belonging reshaped the process of identifying which audience actually determines the outcome: what access changed, what knowledge shifted, what options closed. A note that strips out how exclusive-area boundaries marking belonging specifically altered identifying which audience actually determines the outcome cannot serve as a downstream contradiction check."
+      "guidance": "FathomHelix continuity invalid-state: mentioning high-end venues where wealth signals and invitation control shape access without tracing its effect on status negotiation fails this field. FathomHelix continuity ledger requirement: log who lost access, who gained information, and who became exposed. FathomHelix continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where identifying which audience actually determines the outcome proceeds without exclusive-area boundaries marking belonging visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where exclusive-area boundaries marking belonging was described but did not alter how identifying which audience actually determines the outcome resolved."
+      "guidance": "FathomHelix editorial rewrite rule: revise that paragraph until high-end venues where wealth signals and invitation control shape access changes route, rank, or reveal timing. FathomHelix editorial target: locate the paragraph where status negotiation appears solved before the environment charges a cost. FathomHelix editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "curated density with deliberate spacing signaling status tiers",
   "class_or_institutional_signal": "invitation hierarchy, dress enforcement, and discretion expectations",
   "threat_profile": "social exposure destroying access permanently and retroactively",
-  "dialogue_effect": "Luxury dialogue is edited by aspiration: characters trim their speech to match the room's expectations, and the trimmings reveal what they cannot afford to say. Characters in status negotiation reveal their floor and ceiling through verbal behavior: how low they will go, how high they will reach, and where they pretend the limits are.",
-  "pacing_effect": "In high-end venues where wealth signals and invitation control shape access, acceleration is a tell\u2014characters who speed up reveal that they are losing control of the situation. The negotiation tempo makes patience a weapon: characters who can wait longest often extract the most, and the scene should make that endurance visible."
+  "dialogue_effect": "FathomHelix dialogue audit: if candor costs do not change by location, dialogue remains generic. FathomHelix dialogue dynamic: speakers ration information according to overhearing and retaliation risk in high-end venues where wealth signals and invitation control shape access. FathomHelix dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "FathomHelix pacing cue: acceleration without structural narrowing is ornamental speed. FathomHelix pacing dynamic: tempo should alternate surge and snag as options open and close under high-end venues where wealth signals and invitation control shape access. FathomHelix pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

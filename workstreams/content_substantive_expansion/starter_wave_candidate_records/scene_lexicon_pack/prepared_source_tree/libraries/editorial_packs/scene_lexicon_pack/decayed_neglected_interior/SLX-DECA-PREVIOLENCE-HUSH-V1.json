@@ -2,20 +2,20 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
-  "definition": "Pre-violence silence in a decaying interior means listening past the building's own sounds to detect human intent\u2014every settling timber could mask footsteps. The scene exists to demonstrate that the loaded stillness before physical aggression begins takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
+  "definition": "Pre-violence silence in a decaying interior means listening past the building's own sounds to detect human intent—every settling timber could mask footsteps. The scene exists to demonstrate that the loaded stillness before physical aggression begins takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "previolence_hush",
   "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
-  "narrative_function": "This targets the specific failure where tension builds in what is not said or moved operates independently of setting. In a correctly written version, occupants defending territory through knowledge of collapse zones doesn't merely complicate\u2014it determines which approaches are even available and which are foreclosed.",
+  "narrative_function": "This targets the specific failure where tension builds in what is not said or moved operates independently of setting. In a correctly written version, occupants defending territory through knowledge of collapse zones doesn't merely complicate—it determines which approaches are even available and which are foreclosed.",
   "emotional_pressure_profile": {
-    "baseline": "Ground-level emotion registers as divided attention\u2014characters must simultaneously track tension builds in what is not said or moved and manage the ongoing constraint of occupants defending territory through knowledge of collapse zones. Neither can be ignored, and neither pauses while they address the other.",
+    "baseline": "Ground-level emotion registers as divided attention—characters must simultaneously track tension builds in what is not said or moved and manage the ongoing constraint of occupants defending territory through knowledge of collapse zones. Neither can be ignored, and neither pauses while they address the other.",
     "escalation_triggers": [
-      "Tension increases through accumulation\u2014occupants defending territory through knowledge of collapse zones doesn't spike but steadily narrows the available options until characters notice how little room remains.",
+      "Tension increases through accumulation—occupants defending territory through knowledge of collapse zones doesn't spike but steadily narrows the available options until characters notice how little room remains.",
       "The scene tips when characters try to address tension builds in what is not said or moved and discover that sound carrying unpredictably through damaged walls has been quietly removing their fallback positions.",
       "Maximum pressure arrives not from a dramatic event but from the recognition that safe paths changing without warning has made their original plan impossible without announcing the change."
     ],
     "release_valves": [
-      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
+      "Relief comes not from resolution but from shared recognition—characters confirming that they all see the same constraint stops the isolation of individual strain.",
       "The second easing point: discovering that occupants defending territory through knowledge of collapse zones has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
     ]
   },
@@ -40,9 +40,9 @@
     "Hold onto the broken things, the observers, and the narrowed options that sound carrying unpredictably through damaged walls puts into circulation. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though vermin and debris signaling room history politely accommodates deciding whether to defuse or prepare during remaining stillness instead of forcing it onto a different path. A draft that inventories vermin and debris signaling room history but lets deciding whether to defuse or prepare during remaining stillness proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; deciding whether to defuse or prepare during remaining stillness must collide with vermin and debris signaling room history to produce something that could not exist in another family. A version where deciding whether to defuse or prepare during remaining stillness succeeds on universal dynamics while vermin and debris signaling room history provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when vermin and debris signaling room history is catalogued without those details forcing a different version of deciding whether to defuse or prepare during remaining stillness. If every reference to vermin and debris signaling room history could be deleted without changing the outcome of deciding whether to defuse or prepare during remaining stillness, the scene was decorating rather than integrating."
+    "BraidFrame taboo-one check: if the beat map survives relocation, the scene is still substitutable. BraidFrame taboo-one warning: naming abandoned structures, condemned buildings, and neglect-degraded interiors without decision-branch impact is environmental tokenism. BraidFrame taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "BraidFrame taboo-two failure mode: vocabulary-only variation is cliché camouflage. BraidFrame taboo-two warning: subtype correctness alone does not satisfy this record. BraidFrame taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
+    "BraidFrame taboo-three failure mode: catalog prose with unchanged mechanics requires revision. BraidFrame taboo-three warning: concrete detail without causal leverage is false specificity. BraidFrame taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when deciding whether to defuse or prepare during remaining stillness produces its result without vermin and debris signaling room history having forced a different path than the default. Until vermin and debris signaling room history participates in the mechanics of deciding whether to defuse or prepare during remaining stillness rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility\u2014characters act as though condemned buildings have no physics, no memory, no logic.",
-    "repair_guidance": "The repair begins by identifying the beat where deciding whether to defuse or prepare during remaining stillness could succeed without vermin and debris signaling room history and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing vermin and debris signaling room history from the scene should collapse the mechanics of deciding whether to defuse or prepare during remaining stillness\u2014that is the test of successful repair."
+    "downstream_use": "BraidFrame mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. BraidFrame acceptance test: stripping place pressure should force a different failure point or a different winning path. BraidFrame entry: route SLX-DECA-PREVIOLENCE-HUSH-V1 to repair when previolence hush completes after a reader removes the operative pressure of abandoned structures, condemned buildings, and neglect-degraded interiors.",
+    "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility—characters act as though condemned buildings have no physics, no memory, no logic.",
+    "repair_guidance": "BraidFrame repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. BraidFrame repair step one: isolate a single hinge beat where previolence hush succeeds too cleanly and rewrite that hinge first. BraidFrame repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of abandoned structures, condemned buildings, and neglect-degraded interiors."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where deciding whether to defuse or prepare during remaining stillness meets vermin and debris signaling room history, the shaping instruction must specify how the environment changes the action's available tactics. If vermin and debris signaling room history can be dropped from the prompt without changing how deciding whether to defuse or prepare during remaining stillness plays out, the instruction was too abstract."
+      "guidance": "BraidFrame downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. BraidFrame downstream prompt rule: require one abandoned option caused by abandoned structures, condemned buildings, and neglect-degraded interiors before outcome prose appears. BraidFrame downstream objective: make previolence hush depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how vermin and debris signaling room history reshaped the process of deciding whether to defuse or prepare during remaining stillness: what access changed, what knowledge shifted, what options closed. A note that strips out how vermin and debris signaling room history specifically altered deciding whether to defuse or prepare during remaining stillness cannot serve as a downstream contradiction check."
+      "guidance": "BraidFrame continuity invalid-state: mentioning abandoned structures, condemned buildings, and neglect-degraded interiors without tracing its effect on previolence hush fails this field. BraidFrame continuity ledger requirement: log who lost access, who gained information, and who became exposed. BraidFrame continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where deciding whether to defuse or prepare during remaining stillness proceeds without vermin and debris signaling room history visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where vermin and debris signaling room history was described but did not alter how deciding whether to defuse or prepare during remaining stillness resolved."
+      "guidance": "BraidFrame editorial rewrite rule: revise that paragraph until abandoned structures, condemned buildings, and neglect-degraded interiors changes route, rank, or reveal timing. BraidFrame editorial target: locate the paragraph where previolence hush appears solved before the environment charges a cost. BraidFrame editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "Dialogue in abandoned structures, condemned buildings, and neglect-degraded interiors should sound like the building: stripped to function, no ornament left to hide behind. The hush register makes every word louder than it should be: in the silence before violence, even small statements carry disproportionate weight.",
-  "pacing_effect": "Pacing in abandoned structures, condemned buildings, and neglect-degraded interiors is governed by structural discovery\u2014each new room, passage, or surface reveals whether speed is possible or forbidden. The hush creates a specific deceleration: the closer violence gets, the slower the scene should feel, because awareness sharpens and time subjectively stretches."
+  "dialogue_effect": "BraidFrame dialogue audit: if candor costs do not change by location, dialogue remains generic. BraidFrame dialogue dynamic: speakers ration information according to overhearing and retaliation risk in abandoned structures, condemned buildings, and neglect-degraded interiors. BraidFrame dialogue cue: important lines redirect pressure rather than state it directly.",
+  "pacing_effect": "BraidFrame pacing cue: acceleration without structural narrowing is ornamental speed. BraidFrame pacing dynamic: tempo should alternate surge and snag as options open and close under abandoned structures, condemned buildings, and neglect-degraded interiors. BraidFrame pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

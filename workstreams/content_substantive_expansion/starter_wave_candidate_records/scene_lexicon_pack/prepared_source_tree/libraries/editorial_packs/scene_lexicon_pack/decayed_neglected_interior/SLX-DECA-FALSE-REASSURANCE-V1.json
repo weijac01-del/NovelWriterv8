@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-FALSE-REASSURANCE-V1",
-  "definition": "Offering false comfort in a dangerous structure means pointing at solid-looking surfaces while knowing the load-bearing truth underneath. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014offering comfort that conceals genuine danger from the recipient under conditions that make the standard approach impossible.",
+  "definition": "Offering false comfort in a dangerous structure means pointing at solid-looking surfaces while knowing the load-bearing truth underneath. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial—offering comfort that conceals genuine danger from the recipient under conditions that make the standard approach impossible.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "false_reassurance",
   "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
@@ -10,12 +10,12 @@
   "emotional_pressure_profile": {
     "baseline": "The starting state is contained impatience. Characters want the gap between stated safety and actual risk widens visibly resolved, but safe paths changing without warning dictates a pace that ignores their preferences. The resulting baseline is the friction of wanting to move faster than the environment allows.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about safe paths changing without warning that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when the gap between stated safety and actual risk widens visibly interacts with evidence degrading alongside the building to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "Tension builds through knowledge—characters learn something about safe paths changing without warning that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when the gap between stated safety and actual risk widens visibly interacts with evidence degrading alongside the building to produce a problem that neither could create alone—the combination is worse than the sum.",
       "The ceiling: occupants defending territory through knowledge of collapse zones removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs—patience becoming strategy rather than weakness.",
       "Another easing: discovering allies among people who already know how to navigate safe paths changing without warning and are willing to share that knowledge."
     ]
   },
@@ -40,9 +40,9 @@
     "The scene should leave material residue behind, and evidence degrading alongside the building tells you which residue matters most. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though evidence degrading alongside the building politely accommodates choosing which truths to withhold and which to dilute instead of forcing it onto a different path. A draft that inventories evidence degrading alongside the building but lets choosing which truths to withhold and which to dilute proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; choosing which truths to withhold and which to dilute must collide with evidence degrading alongside the building to produce something that could not exist in another family. A version where choosing which truths to withhold and which to dilute succeeds on universal dynamics while evidence degrading alongside the building provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when evidence degrading alongside the building is catalogued without those details forcing a different version of choosing which truths to withhold and which to dilute. If every reference to evidence degrading alongside the building could be deleted without changing the outcome of choosing which truths to withhold and which to dilute, the scene was decorating rather than integrating."
+    "BraidDelta taboo-one warning: naming abandoned structures, condemned buildings, and neglect-degraded interiors without decision-branch impact is environmental tokenism. BraidDelta taboo-one check: if the beat map survives relocation, the scene is still substitutable. BraidDelta taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "BraidDelta taboo-two check: outcomes must become non-transferable under this family pressure pattern. BraidDelta taboo-two warning: subtype correctness alone does not satisfy this record. BraidDelta taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "BraidDelta taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. BraidDelta taboo-three warning: concrete detail without causal leverage is false specificity. BraidDelta taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when choosing which truths to withhold and which to dilute produces its result without evidence degrading alongside the building having forced a different path than the default. Until evidence degrading alongside the building participates in the mechanics of choosing which truths to withhold and which to dilute rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
-    "repair_guidance": "The repair begins by identifying the beat where choosing which truths to withhold and which to dilute could succeed without evidence degrading alongside the building and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing evidence degrading alongside the building from the scene should collapse the mechanics of choosing which truths to withhold and which to dilute\u2014that is the test of successful repair."
+    "downstream_use": "BraidDelta entry: route SLX-DECA-FALSE-REASSURANCE-V1 to repair when false reassurance completes after a reader removes the operative pressure of abandoned structures, condemned buildings, and neglect-degraded interiors. BraidDelta acceptance test: stripping place pressure should force a different failure point or a different winning path. BraidDelta mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it—exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
+    "repair_guidance": "BraidDelta repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of abandoned structures, condemned buildings, and neglect-degraded interiors. BraidDelta repair step one: isolate a single hinge beat where false reassurance succeeds too cleanly and rewrite that hinge first. BraidDelta repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where choosing which truths to withhold and which to dilute meets evidence degrading alongside the building, the shaping instruction must specify how the environment changes the action's available tactics. If evidence degrading alongside the building can be dropped from the prompt without changing how choosing which truths to withhold and which to dilute plays out, the instruction was too abstract."
+      "guidance": "BraidDelta downstream prompt rule: require one abandoned option caused by abandoned structures, condemned buildings, and neglect-degraded interiors before outcome prose appears. BraidDelta downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. BraidDelta downstream objective: make false reassurance depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how evidence degrading alongside the building reshaped the process of choosing which truths to withhold and which to dilute: what access changed, what knowledge shifted, what options closed. A note that strips out how evidence degrading alongside the building specifically altered choosing which truths to withhold and which to dilute cannot serve as a downstream contradiction check."
+      "guidance": "BraidDelta continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. BraidDelta continuity ledger requirement: log who lost access, who gained information, and who became exposed. BraidDelta continuity invalid-state: mentioning abandoned structures, condemned buildings, and neglect-degraded interiors without tracing its effect on false reassurance fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where choosing which truths to withhold and which to dilute proceeds without evidence degrading alongside the building visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where evidence degrading alongside the building was described but did not alter how choosing which truths to withhold and which to dilute resolved."
+      "guidance": "BraidDelta editorial target: locate the paragraph where false reassurance appears solved before the environment charges a cost. BraidDelta editorial rewrite rule: revise that paragraph until abandoned structures, condemned buildings, and neglect-degraded interiors changes route, rank, or reveal timing. BraidDelta editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "The disrepair of abandoned structures, condemned buildings, and neglect-degraded interiors makes every verbal exchange feel provisional; commitments are hard to enforce when the setting itself is falling apart. Characters offering reassurance they do not believe speak with detectable effort\u2014the dialogue should make visible the gap between the comforting surface and the uncertain interior.",
-  "pacing_effect": "Structural instability makes forward planning unreliable\u2014in abandoned structures, condemned buildings, and neglect-degraded interiors, the timeline shifts each time the building reveals another failure, forcing characters to replan on shorter horizons. The reassurance tempo creates an unstable rhythm: moments of calm that are visibly fragile, interrupted by flashes of the truth they are designed to conceal."
+  "dialogue_effect": "BraidDelta dialogue cue: important lines redirect pressure rather than state it directly. BraidDelta dialogue dynamic: speakers ration information according to overhearing and retaliation risk in abandoned structures, condemned buildings, and neglect-degraded interiors. BraidDelta dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "BraidDelta pacing dynamic: tempo should alternate surge and snag as options open and close under abandoned structures, condemned buildings, and neglect-degraded interiors. BraidDelta pacing cue: acceleration without structural narrowing is ornamental speed. BraidDelta pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

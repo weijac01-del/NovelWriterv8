@@ -8,14 +8,14 @@
   "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
   "narrative_function": "Targets scenes where the setting enters through sense detail but exits before decision-making begins. A scene governed by this record lets caregiving duties interrupting at critical moments shape not just what characters notice but what they decide and what options they lose.",
   "emotional_pressure_profile": {
-    "baseline": "The resting pressure comes from awareness\u2014characters in homes know that caregiving duties interrupting at critical moments means consequences arrive faster and depart slower than they would elsewhere. Every decision carries amplified weight before it's even made.",
+    "baseline": "The resting pressure comes from awareness—characters in homes know that caregiving duties interrupting at critical moments means consequences arrive faster and depart slower than they would elsewhere. Every decision carries amplified weight before it's even made.",
     "escalation_triggers": [
-      "Tension rises through visibility\u2014what characters are doing becomes harder to conceal as caregiving duties interrupting at critical moments keeps exposing their activity to unwanted observation.",
-      "Pressure increases when objects carrying emotional debt means their exposure carries real-time consequences rather than deferred ones\u2014witnesses are acting on what they see.",
-      "The ceiling arrives when tension builds in what is not said or moved requires openly acknowledging what tomorrow-morning consequence hanging over tonight's choices has already made obvious\u2014the gap between pretense and reality becomes unsustainable."
+      "Tension rises through visibility—what characters are doing becomes harder to conceal as caregiving duties interrupting at critical moments keeps exposing their activity to unwanted observation.",
+      "Pressure increases when objects carrying emotional debt means their exposure carries real-time consequences rather than deferred ones—witnesses are acting on what they see.",
+      "The ceiling arrives when tension builds in what is not said or moved requires openly acknowledging what tomorrow-morning consequence hanging over tonight's choices has already made obvious—the gap between pretense and reality becomes unsustainable."
     ],
     "release_valves": [
-      "The exhale comes from completing one piece of the problem well\u2014a small success that proves the constraint of caregiving duties interrupting at critical moments doesn't make all success impossible, just harder.",
+      "The exhale comes from completing one piece of the problem well—a small success that proves the constraint of caregiving duties interrupting at critical moments doesn't make all success impossible, just harder.",
       "Additional relief: a moment where the environment briefly cooperates, as if the constraint pauses, giving characters space to consolidate before it reasserts."
     ]
   },
@@ -40,9 +40,9 @@
     "Write continuity as follow-through on objects carrying emotional debt: what cannot be undone, unseen, unsaid, or unspent now? Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though next-morning consequence hanging over choices politely accommodates mapping physical positions against attack vectors instead of forcing it onto a different path. A draft that inventories next-morning consequence hanging over choices but lets mapping physical positions against attack vectors proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; mapping physical positions against attack vectors must collide with next-morning consequence hanging over choices to produce something that could not exist in another family. A version where mapping physical positions against attack vectors succeeds on universal dynamics while next-morning consequence hanging over choices provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when next-morning consequence hanging over choices is catalogued without those details forcing a different version of mapping physical positions against attack vectors. If every reference to next-morning consequence hanging over choices could be deleted without changing the outcome of mapping physical positions against attack vectors, the scene was decorating rather than integrating."
+    "CipherFrame taboo-one warning: naming homes and private dwellings where routine and intimacy are logistical forces without decision-branch impact is environmental tokenism. CipherFrame taboo-one check: if the beat map survives relocation, the scene is still substitutable. CipherFrame taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "CipherFrame taboo-two check: outcomes must become non-transferable under this family pressure pattern. CipherFrame taboo-two warning: subtype correctness alone does not satisfy this record. CipherFrame taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "CipherFrame taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. CipherFrame taboo-three warning: concrete detail without causal leverage is false specificity. CipherFrame taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when mapping physical positions against attack vectors produces its result without next-morning consequence hanging over choices having forced a different path than the default. Until next-morning consequence hanging over choices participates in the mechanics of mapping physical positions against attack vectors rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
-    "repair_guidance": "The repair begins by identifying the beat where mapping physical positions against attack vectors could succeed without next-morning consequence hanging over choices and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing next-morning consequence hanging over choices from the scene should collapse the mechanics of mapping physical positions against attack vectors\u2014that is the test of successful repair."
+    "downstream_use": "CipherFrame entry: route SLX-DOMP-PREVIOLENCE-HUSH-V1 to repair when previolence hush completes after a reader removes the operative pressure of homes and private dwellings where routine and intimacy are logistical forces. CipherFrame acceptance test: stripping place pressure should force a different failure point or a different winning path. CipherFrame mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality—a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
+    "repair_guidance": "CipherFrame repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of homes and private dwellings where routine and intimacy are logistical forces. CipherFrame repair step one: isolate a single hinge beat where previolence hush succeeds too cleanly and rewrite that hinge first. CipherFrame repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where mapping physical positions against attack vectors meets next-morning consequence hanging over choices, the shaping instruction must specify how the environment changes the action's available tactics. If next-morning consequence hanging over choices can be dropped from the prompt without changing how mapping physical positions against attack vectors plays out, the instruction was too abstract."
+      "guidance": "CipherFrame downstream prompt rule: require one abandoned option caused by homes and private dwellings where routine and intimacy are logistical forces before outcome prose appears. CipherFrame downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. CipherFrame downstream objective: make previolence hush depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how next-morning consequence hanging over choices reshaped the process of mapping physical positions against attack vectors: what access changed, what knowledge shifted, what options closed. A note that strips out how next-morning consequence hanging over choices specifically altered mapping physical positions against attack vectors cannot serve as a downstream contradiction check."
+      "guidance": "CipherFrame continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. CipherFrame continuity ledger requirement: log who lost access, who gained information, and who became exposed. CipherFrame continuity invalid-state: mentioning homes and private dwellings where routine and intimacy are logistical forces without tracing its effect on previolence hush fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where mapping physical positions against attack vectors proceeds without next-morning consequence hanging over choices visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where next-morning consequence hanging over choices was described but did not alter how mapping physical positions against attack vectors resolved."
+      "guidance": "CipherFrame editorial target: locate the paragraph where previolence hush appears solved before the environment charges a cost. CipherFrame editorial rewrite rule: revise that paragraph until homes and private dwellings where routine and intimacy are logistical forces changes route, rank, or reveal timing. CipherFrame editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "In homes and private dwellings where routine and intimacy are logistical forces, the furniture talks back\u2014objects with personal history force speakers into acknowledging debts, failures, and obligations that outsiders would never see. Characters in the pre-violence window speak with the awareness that what they say now is the last verbal record before the situation changes irrevocably.",
-  "pacing_effect": "Pacing in homes and private dwellings where routine and intimacy are logistical forces is shaped by who else is present\u2014the tempo changes when doors open, children appear, or routines demand attention. Pre-violence pacing is shaped by the gap between readiness and arrival\u2014characters may be prepared, but the timing of the violence is not theirs to choose."
+  "dialogue_effect": "CipherFrame dialogue cue: important lines redirect pressure rather than state it directly. CipherFrame dialogue dynamic: speakers ration information according to overhearing and retaliation risk in homes and private dwellings where routine and intimacy are logistical forces. CipherFrame dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "CipherFrame pacing dynamic: tempo should alternate surge and snag as options open and close under homes and private dwellings where routine and intimacy are logistical forces. CipherFrame pacing cue: acceleration without structural narrowing is ornamental speed. CipherFrame pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }

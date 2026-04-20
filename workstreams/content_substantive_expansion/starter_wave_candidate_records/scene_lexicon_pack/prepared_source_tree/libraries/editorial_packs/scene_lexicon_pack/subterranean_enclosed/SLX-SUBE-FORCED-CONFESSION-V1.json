@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-FORCED-CONFESSION-V1",
-  "definition": "Extracting confession underground uses the space's own claustrophobia\u2014the walls, the dark, the uncertain exit\u2014as psychological pressure without needing to threaten anything additional. What makes this irreducible to genre: extracting or yielding admission through leverage rather than violence alone cannot proceed by its standard logic here because underground passages impose constraints that redirect the entire operation.",
+  "definition": "Extracting confession underground uses the space's own claustrophobia—the walls, the dark, the uncertain exit—as psychological pressure without needing to threaten anything additional. What makes this irreducible to genre: extracting or yielding admission through leverage rather than violence alone cannot proceed by its standard logic here because underground passages impose constraints that redirect the entire operation.",
   "scene_family": "subterranean_enclosed",
   "subtype": "forced_confession",
   "environment_type": "underground passages, tunnels, basements, and enclosed sub-surface spaces",
-  "narrative_function": "Apply during revision when characters accomplish extracting or yielding admission through leverage rather than violence alone without visible environmental resistance. The scene should feel like underground passages have opinions about what's happening\u2014sound travel making stealth difficult in tunnels should function as an active participant, not a passive container.",
+  "narrative_function": "Apply during revision when characters accomplish extracting or yielding admission through leverage rather than violence alone without visible environmental resistance. The scene should feel like underground passages have opinions about what's happening—sound travel making stealth difficult in tunnels should function as an active participant, not a passive container.",
   "emotional_pressure_profile": {
     "baseline": "The resting state here is productive discomfort. Characters enter knowing that power asymmetry makes silence more expensive than speech will eventually demand action, but the environment's own rhythm (sound travel making stealth difficult in tunnels) determines when and how that demand arrives. Patience itself costs something.",
     "escalation_triggers": [
@@ -15,7 +15,7 @@
       "Peak: the environment's memory (maps and local knowledge determining survival) produces consequences that make the characters' previous choices look worse in retrospect."
     ],
     "release_valves": [
-      "The scene exhales when someone demonstrates competence at navigating the environment's constraint\u2014showing that sound travel making stealth difficult in tunnels can be worked with, not just endured.",
+      "The scene exhales when someone demonstrates competence at navigating the environment's constraint—showing that sound travel making stealth difficult in tunnels can be worked with, not just endured.",
       "Additional relief arrives through precision: a well-timed action that threads the narrow gap the environment still leaves open."
     ]
   },
@@ -40,9 +40,9 @@
     "A later scene should be able to trip over the residue left by light sources becoming dependency and vulnerability. This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though darkness depth scaling with distance from entrance politely accommodates calibrating revelation to extract without revealing too much instead of forcing it onto a different path. A draft that inventories darkness depth scaling with distance from entrance but lets calibrating revelation to extract without revealing too much proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; calibrating revelation to extract without revealing too much must collide with darkness depth scaling with distance from entrance to produce something that could not exist in another family. A version where calibrating revelation to extract without revealing too much succeeds on universal dynamics while darkness depth scaling with distance from entrance provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when darkness depth scaling with distance from entrance is catalogued without those details forcing a different version of calibrating revelation to extract without revealing too much. If every reference to darkness depth scaling with distance from entrance could be deleted without changing the outcome of calibrating revelation to extract without revealing too much, the scene was decorating rather than integrating."
+    "HarborEdge taboo-one warning: naming underground passages, tunnels, basements, and enclosed sub-surface spaces without decision-branch impact is environmental tokenism. HarborEdge taboo-one pass condition: setting pressure must force at least one non-portable choice. HarborEdge taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "HarborEdge taboo-two check: outcomes must become non-transferable under this family pressure pattern. HarborEdge taboo-two failure mode: vocabulary-only variation is cliché camouflage. HarborEdge taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "HarborEdge taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. HarborEdge taboo-three failure mode: catalog prose with unchanged mechanics requires revision. HarborEdge taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when calibrating revelation to extract without revealing too much produces its result without darkness depth scaling with distance from entrance having forced a different path than the default. Until darkness depth scaling with distance from entrance participates in the mechanics of calibrating revelation to extract without revealing too much rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
-    "repair_guidance": "The repair begins by identifying the beat where calibrating revelation to extract without revealing too much could succeed without darkness depth scaling with distance from entrance and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing darkness depth scaling with distance from entrance from the scene should collapse the mechanics of calibrating revelation to extract without revealing too much\u2014that is the test of successful repair."
+    "downstream_use": "HarborEdge mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. HarborEdge entry: route SLX-SUBE-FORCED-CONFESSION-V1 to repair when forced confession completes after a reader removes the operative pressure of underground passages, tunnels, basements, and enclosed sub-surface spaces. HarborEdge acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt—consequences the setting should have imposed were never registered or paid.",
+    "repair_guidance": "HarborEdge repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of underground passages, tunnels, basements, and enclosed sub-surface spaces. HarborEdge repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. HarborEdge repair step one: isolate a single hinge beat where forced confession succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where calibrating revelation to extract without revealing too much meets darkness depth scaling with distance from entrance, the shaping instruction must specify how the environment changes the action's available tactics. If darkness depth scaling with distance from entrance can be dropped from the prompt without changing how calibrating revelation to extract without revealing too much plays out, the instruction was too abstract."
+      "guidance": "HarborEdge downstream prompt rule: require one abandoned option caused by underground passages, tunnels, basements, and enclosed sub-surface spaces before outcome prose appears. HarborEdge downstream objective: make forced confession depend on place-specific costs, not generic urgency. HarborEdge downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how darkness depth scaling with distance from entrance reshaped the process of calibrating revelation to extract without revealing too much: what access changed, what knowledge shifted, what options closed. A note that strips out how darkness depth scaling with distance from entrance specifically altered calibrating revelation to extract without revealing too much cannot serve as a downstream contradiction check."
+      "guidance": "HarborEdge continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. HarborEdge continuity invalid-state: mentioning underground passages, tunnels, basements, and enclosed sub-surface spaces without tracing its effect on forced confession fails this field. HarborEdge continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where calibrating revelation to extract without revealing too much proceeds without darkness depth scaling with distance from entrance visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where darkness depth scaling with distance from entrance was described but did not alter how calibrating revelation to extract without revealing too much resolved."
+      "guidance": "HarborEdge editorial target: locate the paragraph where forced confession appears solved before the environment charges a cost. HarborEdge editorial gate: only then permit line polish or cadence tuning. HarborEdge editorial rewrite rule: revise that paragraph until underground passages, tunnels, basements, and enclosed sub-surface spaces changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "single-file compression at chokepoints, emptiness between",
   "class_or_institutional_signal": "knowledge of routes functioning as access currency",
   "threat_profile": "entrapment, air quality, and exit denial",
-  "dialogue_effect": "What underground passages, tunnels, basements, and enclosed sub-surface spaces does to conversation is trap it\u2014words spoken underground do not fade naturally, and their echoes outlast the speaker's intent. In confession mode, the questions matter as much as the answers\u2014the interrogator's phrasing reveals their strategy, and the confessor's responses reveal their defenses.",
-  "pacing_effect": "Subterranean tempo creates a distinctive compression: characters cannot turn back easily, so every forward step raises the cost of retreat. The confession register makes acceleration dangerous: the faster the admissions come, the less control the confessor has over what they reveal."
+  "dialogue_effect": "HarborEdge dialogue cue: important lines redirect pressure rather than state it directly. HarborEdge dialogue audit: if candor costs do not change by location, dialogue remains generic. HarborEdge dialogue dynamic: speakers ration information according to overhearing and retaliation risk in underground passages, tunnels, basements, and enclosed sub-surface spaces.",
+  "pacing_effect": "HarborEdge pacing dynamic: tempo should alternate surge and snag as options open and close under underground passages, tunnels, basements, and enclosed sub-surface spaces. HarborEdge pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. HarborEdge pacing cue: acceleration without structural narrowing is ornamental speed."
 }

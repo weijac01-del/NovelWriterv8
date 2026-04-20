@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-EVIDENCE-SEARCH-V1",
-  "definition": "Searching for evidence on a public street means competing with weather, foot traffic, street cleaning, and the fact that what you're looking for might be in someone's phone footage rather than on the ground. The record captures a situation where competence at locating, securing, or interpreting physical proof under time pressure is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of city streets.",
+  "definition": "Searching for evidence on a public street means competing with weather, foot traffic, street cleaning, and the fact that what you're looking for might be in someone's phone footage rather than on the ground. The record captures a situation where competence at locating, securing, or interpreting physical proof under time pressure is insufficient—characters must also be competent at reading and navigating the specific pressures of city streets.",
   "scene_family": "public_urban",
   "subtype": "evidence_search",
   "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
@@ -10,12 +10,12 @@
   "emotional_pressure_profile": {
     "baseline": "Start from a position where characters are already managing multiple low-grade demands: each object found reframes what came before requires attention, bystander phones recording without consent requires adaptation, and neither offers the courtesy of waiting for the other to resolve.",
     "escalation_triggers": [
-      "The first escalation is physical\u2014bystander phones recording without consent manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
-      "Mid-scene, each object found reframes what came before and crowd momentum overriding individual intent together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
+      "The first escalation is physical—bystander phones recording without consent manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
+      "Mid-scene, each object found reframes what came before and crowd momentum overriding individual intent together demand a response that splits the characters' capabilities—they cannot address both simultaneously and must choose.",
       "Maximum pressure: noise requiring physical closeness for private exchange closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
     ],
     "release_valves": [
-      "Pressure drops when the worst-case scenario bystander phones recording without consent threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
+      "Pressure drops when the worst-case scenario bystander phones recording without consent threatened actually arrives and proves survivable—known damage replacing unknown dread.",
       "Further release: characters discovering that bystander phones recording without consent has already done its worst to them and anything remaining is residual rather than compounding."
     ]
   },
@@ -40,9 +40,9 @@
     "The novel needs a carry-forward list for crowd momentum overriding individual intent, otherwise the setting's costs evaporate. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though noise floor forcing physical proximity for talk politely accommodates reading environmental cues as indirect testimony instead of forcing it onto a different path. A draft that inventories noise floor forcing physical proximity for talk but lets reading environmental cues as indirect testimony proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; reading environmental cues as indirect testimony must collide with noise floor forcing physical proximity for talk to produce something that could not exist in another family. A version where reading environmental cues as indirect testimony succeeds on universal dynamics while noise floor forcing physical proximity for talk provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when noise floor forcing physical proximity for talk is catalogued without those details forcing a different version of reading environmental cues as indirect testimony. If every reference to noise floor forcing physical proximity for talk could be deleted without changing the outcome of reading environmental cues as indirect testimony, the scene was decorating rather than integrating."
+    "GasketChord taboo-one warning: naming streets, markets, plazas, and mixed-use blocks with constant witness churn without decision-branch impact is environmental tokenism. GasketChord taboo-one pass condition: setting pressure must force at least one non-portable choice. GasketChord taboo-one check: if the beat map survives relocation, the scene is still substitutable.",
+    "GasketChord taboo-two check: outcomes must become non-transferable under this family pressure pattern. GasketChord taboo-two failure mode: vocabulary-only variation is cliché camouflage. GasketChord taboo-two warning: subtype correctness alone does not satisfy this record.",
+    "GasketChord taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. GasketChord taboo-three failure mode: catalog prose with unchanged mechanics requires revision. GasketChord taboo-three warning: concrete detail without causal leverage is false specificity."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when reading environmental cues as indirect testimony produces its result without noise floor forcing physical proximity for talk having forced a different path than the default. Until noise floor forcing physical proximity for talk participates in the mechanics of reading environmental cues as indirect testimony rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
-    "repair_guidance": "The repair begins by identifying the beat where reading environmental cues as indirect testimony could succeed without noise floor forcing physical proximity for talk and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing noise floor forcing physical proximity for talk from the scene should collapse the mechanics of reading environmental cues as indirect testimony\u2014that is the test of successful repair."
+    "downstream_use": "GasketChord mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. GasketChord entry: route SLX-URBN-EVIDENCE-SEARCH-V1 to repair when evidence search completes after a reader removes the operative pressure of streets, markets, plazas, and mixed-use blocks with constant witness churn. GasketChord acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained—making their future behavior either implausibly ignorant or implausibly skilled.",
+    "repair_guidance": "GasketChord repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of streets, markets, plazas, and mixed-use blocks with constant witness churn. GasketChord repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. GasketChord repair step one: isolate a single hinge beat where evidence search succeeds too cleanly and rewrite that hinge first."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where reading environmental cues as indirect testimony meets noise floor forcing physical proximity for talk, the shaping instruction must specify how the environment changes the action's available tactics. If noise floor forcing physical proximity for talk can be dropped from the prompt without changing how reading environmental cues as indirect testimony plays out, the instruction was too abstract."
+      "guidance": "GasketChord downstream prompt rule: require one abandoned option caused by streets, markets, plazas, and mixed-use blocks with constant witness churn before outcome prose appears. GasketChord downstream objective: make evidence search depend on place-specific costs, not generic urgency. GasketChord downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how noise floor forcing physical proximity for talk reshaped the process of reading environmental cues as indirect testimony: what access changed, what knowledge shifted, what options closed. A note that strips out how noise floor forcing physical proximity for talk specifically altered reading environmental cues as indirect testimony cannot serve as a downstream contradiction check."
+      "guidance": "GasketChord continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. GasketChord continuity invalid-state: mentioning streets, markets, plazas, and mixed-use blocks with constant witness churn without tracing its effect on evidence search fails this field. GasketChord continuity ledger requirement: log who lost access, who gained information, and who became exposed."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where reading environmental cues as indirect testimony proceeds without noise floor forcing physical proximity for talk visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where noise floor forcing physical proximity for talk was described but did not alter how reading environmental cues as indirect testimony resolved."
+      "guidance": "GasketChord editorial target: locate the paragraph where evidence search appears solved before the environment charges a cost. GasketChord editorial gate: only then permit line polish or cadence tuning. GasketChord editorial rewrite rule: revise that paragraph until streets, markets, plazas, and mixed-use blocks with constant witness churn changes route, rank, or reveal timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "The public register of streets, markets, plazas, and mixed-use blocks with constant witness churn means every exchange could become evidence, rumor, or viral content\u2014characters speak under that awareness. Evidence speech is constrained by what can be proved versus what is merely suspected\u2014characters must manage the gap between belief and demonstration in every exchange.",
-  "pacing_effect": "In streets, markets, plazas, and mixed-use blocks with constant witness churn, pacing comes from exposure windows\u2014how long characters can remain in one spot before the crowd's attention makes staying dangerous. Search pacing is constrained by what the evidence requires: some findings demand immediate action, others demand patient analysis, and the scene must shift tempo accordingly."
+  "dialogue_effect": "GasketChord dialogue cue: important lines redirect pressure rather than state it directly. GasketChord dialogue audit: if candor costs do not change by location, dialogue remains generic. GasketChord dialogue dynamic: speakers ration information according to overhearing and retaliation risk in streets, markets, plazas, and mixed-use blocks with constant witness churn.",
+  "pacing_effect": "GasketChord pacing dynamic: tempo should alternate surge and snag as options open and close under streets, markets, plazas, and mixed-use blocks with constant witness churn. GasketChord pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. GasketChord pacing cue: acceleration without structural narrowing is ornamental speed."
 }

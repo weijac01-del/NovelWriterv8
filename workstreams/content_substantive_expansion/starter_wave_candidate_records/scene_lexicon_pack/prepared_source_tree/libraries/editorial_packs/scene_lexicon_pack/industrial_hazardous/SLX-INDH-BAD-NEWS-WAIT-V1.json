@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-BAD-NEWS-WAIT-V1",
-  "definition": "Waiting for test results on a factory floor means the machines keep running regardless\u2014the noise and rhythm of production create an obscene counterpoint to dread. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
+  "definition": "Waiting for test results on a factory floor means the machines keep running regardless—the noise and rhythm of production create an obscene counterpoint to dread. The combination creates a problem that neither the subtype alone nor the setting alone could produce—it requires both to be legible as a scene.",
   "scene_family": "industrial_hazardous",
   "subtype": "bad_news_wait",
   "environment_type": "active or decommissioned industrial sites with operational hazards",
@@ -10,12 +10,12 @@
   "emotional_pressure_profile": {
     "baseline": "The emotional starting point is not calm but managed strain. Characters in industrial sites under conditions where anticipatory dread distorts all other activity apply are already spending cognitive resource on environmental navigation before the scene's own problem arrives.",
     "escalation_triggers": [
-      "Escalation begins with a small failure\u2014an attempt to work around lockout procedures constraining movement that reveals the constraint is harder than estimated.",
+      "Escalation begins with a small failure—an attempt to work around lockout procedures constraining movement that reveals the constraint is harder than estimated.",
       "Pressure compounds when noise levels forcing physical proximity for communication turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
       "Peak: anticipatory dread distorts all other activity demands immediate action under conditions where contamination zones creating hard boundaries has made every available action carry unacceptable side effects."
     ],
     "release_valves": [
-      "The scene opens when someone converts lockout procedures constraining movement from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
+      "The scene opens when someone converts lockout procedures constraining movement from obstacle to tool—using the constraint itself as leverage rather than treating it as pure resistance.",
       "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
     ]
   },
@@ -26,7 +26,7 @@
   ],
   "action_affordances": [
     "Give enduring the interval before confirmation of feared information a false easy path, then let lockout procedures constraining movement expose why that path belongs to some other setting. That turn keeps the location load-bearing instead of decorative.",
-    "Once the scene is moving, have noise levels forcing physical proximity for communication force a revision in method rather than a simple rise in volume. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "Once the scene is moving, have noise levels forcing physical proximity for communication force a revision in method rather than a simple rise in volume. Let the adjustment leave residue—lost time, exposed intent, spent goodwill, or visible strain.",
     "Keep the sequence readable by tying every later complication back to contamination zones creating hard boundaries. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
@@ -40,9 +40,9 @@
     "Write continuity as follow-through on noise levels forcing physical proximity for communication: what cannot be undone, unseen, unsaid, or unspent now? That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though safety protocols creating predictable movement patterns politely accommodates negotiating between denial and premature acceptance instead of forcing it onto a different path. A draft that inventories safety protocols creating predictable movement patterns but lets negotiating between denial and premature acceptance proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; negotiating between denial and premature acceptance must collide with safety protocols creating predictable movement patterns to produce something that could not exist in another family. A version where negotiating between denial and premature acceptance succeeds on universal dynamics while safety protocols creating predictable movement patterns provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when safety protocols creating predictable movement patterns is catalogued without those details forcing a different version of negotiating between denial and premature acceptance. If every reference to safety protocols creating predictable movement patterns could be deleted without changing the outcome of negotiating between denial and premature acceptance, the scene was decorating rather than integrating."
+    "DriftBridge taboo-one warning: naming active or decommissioned industrial sites with operational hazards without decision-branch impact is environmental tokenism. DriftBridge taboo-one check: if the beat map survives relocation, the scene is still substitutable. DriftBridge taboo-one pass condition: setting pressure must force at least one non-portable choice.",
+    "DriftBridge taboo-two check: outcomes must become non-transferable under this family pressure pattern. DriftBridge taboo-two warning: subtype correctness alone does not satisfy this record. DriftBridge taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
+    "DriftBridge taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. DriftBridge taboo-three warning: concrete detail without causal leverage is false specificity. DriftBridge taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when negotiating between denial and premature acceptance produces its result without safety protocols creating predictable movement patterns having forced a different path than the default. Until safety protocols creating predictable movement patterns participates in the mechanics of negotiating between denial and premature acceptance rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
-    "repair_guidance": "The repair begins by identifying the beat where negotiating between denial and premature acceptance could succeed without safety protocols creating predictable movement patterns and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing safety protocols creating predictable movement patterns from the scene should collapse the mechanics of negotiating between denial and premature acceptance\u2014that is the test of successful repair."
+    "downstream_use": "DriftBridge entry: route SLX-INDH-BAD-NEWS-WAIT-V1 to repair when bad news wait completes after a reader removes the operative pressure of active or decommissioned industrial sites with operational hazards. DriftBridge acceptance test: stripping place pressure should force a different failure point or a different winning path. DriftBridge mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting—weakening environmental engagement across the entire work.",
+    "repair_guidance": "DriftBridge repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of active or decommissioned industrial sites with operational hazards. DriftBridge repair step one: isolate a single hinge beat where bad news wait succeeds too cleanly and rewrite that hinge first. DriftBridge repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where negotiating between denial and premature acceptance meets safety protocols creating predictable movement patterns, the shaping instruction must specify how the environment changes the action's available tactics. If safety protocols creating predictable movement patterns can be dropped from the prompt without changing how negotiating between denial and premature acceptance plays out, the instruction was too abstract."
+      "guidance": "DriftBridge downstream prompt rule: require one abandoned option caused by active or decommissioned industrial sites with operational hazards before outcome prose appears. DriftBridge downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. DriftBridge downstream objective: make bad news wait depend on place-specific costs, not generic urgency."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how safety protocols creating predictable movement patterns reshaped the process of negotiating between denial and premature acceptance: what access changed, what knowledge shifted, what options closed. A note that strips out how safety protocols creating predictable movement patterns specifically altered negotiating between denial and premature acceptance cannot serve as a downstream contradiction check."
+      "guidance": "DriftBridge continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. DriftBridge continuity ledger requirement: log who lost access, who gained information, and who became exposed. DriftBridge continuity invalid-state: mentioning active or decommissioned industrial sites with operational hazards without tracing its effect on bad news wait fails this field."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where negotiating between denial and premature acceptance proceeds without safety protocols creating predictable movement patterns visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where safety protocols creating predictable movement patterns was described but did not alter how negotiating between denial and premature acceptance resolved."
+      "guidance": "DriftBridge editorial target: locate the paragraph where bad news wait appears solved before the environment charges a cost. DriftBridge editorial rewrite rule: revise that paragraph until active or decommissioned industrial sites with operational hazards changes route, rank, or reveal timing. DriftBridge editorial gate: only then permit line polish or cadence tuning."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "In active or decommissioned industrial sites with operational hazards, speech competes with equipment; the environment actively interferes with communication, turning every exchange into a physical effort. Bad-news dialogue is shaped by anticipation\u2014characters are editing their speech in real time, preparing for the version of reality they do not yet know.",
-  "pacing_effect": "The rhythm of active or decommissioned industrial sites with operational hazards is operational: move-during-safe-windows, freeze-during-hazard-peaks, and the tension lives in the transitions between those states. The waiting tempo makes ordinary duration feel distorted: routine events (a phone ringing, a door opening) temporarily accelerate the scene before the wait reasserts itself."
+  "dialogue_effect": "DriftBridge dialogue cue: important lines redirect pressure rather than state it directly. DriftBridge dialogue dynamic: speakers ration information according to overhearing and retaliation risk in active or decommissioned industrial sites with operational hazards. DriftBridge dialogue audit: if candor costs do not change by location, dialogue remains generic.",
+  "pacing_effect": "DriftBridge pacing dynamic: tempo should alternate surge and snag as options open and close under active or decommissioned industrial sites with operational hazards. DriftBridge pacing cue: acceleration without structural narrowing is ornamental speed. DriftBridge pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
 }
