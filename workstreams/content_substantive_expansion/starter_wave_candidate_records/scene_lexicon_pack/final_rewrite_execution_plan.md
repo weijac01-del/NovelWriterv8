@@ -22,13 +22,26 @@ No promotion/runtime manifests are in scope until staging acceptance is met.
 
 The final rewrite PR must consume:
 
-1. `pair_brief_matrix.json` (100-pair source of truth)
+1. `pair_brief_matrix.json` (100-pair structured source of truth with swap-test fields)
 2. `anti_pattern_inventory.md` / `.json`
 3. `field_authoring_guide.md`
 4. `validator_design.md` (foundation redesign)
 5. `gold_exemplars/**` as style/structure anchors
 
 If the final rewrite does not reference all five inputs, it is incomplete.
+
+### Pair-matrix usage rule (non-optional)
+
+Final rewrite must use structured matrix fields directly, especially:
+- `family_constraint_that_must_change_outcome`
+- `subtype_process_that_must_mutate_under_constraint`
+- `pair_specific_false_portability_test.*`
+- `pair_specific_revision_trigger`
+- `pair_specific_downstream_check`
+- `pair_specific_continuity_debt`
+
+Do not collapse these back into one universal review-failure sentence program.
+
 
 ---
 
@@ -48,7 +61,7 @@ If the final rewrite does not reference all five inputs, it is incomplete.
 A final rewrite PR is merge-eligible only if:
 
 1. 100/100 records are rewritten against `pair_brief_matrix.json` burdens.
-2. Validator stack layers L1–L9 are executed with artifacts produced.
+2. Validator stack layers L1–L11 are executed with artifacts produced (including matrix anti-template report).
 3. No unresolved residue corruption findings remain.
 4. No dominant macro stem families remain in high-risk fields.
 5. Manual hotspot review sign-off is present for same-family and same-subtype collisions.

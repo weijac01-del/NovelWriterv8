@@ -77,6 +77,13 @@ This stack is for **staging quality control** and intentionally fails open to ma
 - Measure exemplar field richness floors for sensory/action/interaction/continuity and downstream/repair guidance.
 - Require manual sign-off that exemplars are anchor-quality rather than scaffold variants.
 
+
+### L11. Foundation artifact anti-template checks (deterministic + heuristic)
+- Scan `pair_brief_matrix.json` for matrix-wide review-failure sentence molds.
+- Detect slot-swapped `must_not_sound_like` programs where only family/subtype tokens change.
+- Enforce minimum structural diversity in portability-test fields (`swap_operation`, `failure_condition`, `subtype_failure_signal`).
+- Fail open to manual review if matrix uniqueness is high but sentence-program diversity is low.
+
 ---
 
 ## Deterministic vs heuristic check map
@@ -88,6 +95,7 @@ This stack is for **staging quality control** and intentionally fails open to ma
 - L6 base residue lint rules
 - pairwise/top-k selection logic in L8
 - exemplar sentence-equality and placeholder-link checks in L10
+- matrix sentence-program and field-diversity checks in L11
 
 ## Heuristic checks
 - L3 clause-system recurrence scoring
@@ -96,6 +104,7 @@ This stack is for **staging quality control** and intentionally fails open to ma
 - L7 scaffolding-register classifier
 - L9 global mold clustering interpretation
 - exemplar anchor-quality judgment in L10
+- matrix mold-cluster judgment in L11
 
 Heuristic outputs **cannot auto-pass a pack**. They can only:
 - pass with low risk score, or
@@ -116,6 +125,7 @@ A staged pack can be considered foundation-valid only when all are true:
 7. L8 hotspot sample review completed and logged.
 8. L9 global mold report reviewed; unresolved concerns block promotion claims.
 9. L10 exemplar integrity checks pass with explicit manual sign-off.
+10. L11 matrix anti-template checks show no universal sentence-program dominance.
 
 ---
 
@@ -126,6 +136,7 @@ A staged pack can be considered foundation-valid only when all are true:
 - `validator_global_mold_report.md` (human review artifact)
 - `validator_residue_findings.json` (all corruption lints and dispositions)
 - `validator_exemplar_quality_report.md` (gold exemplar quality and compliance dispositions)
+- `validator_matrix_template_report.json` (matrix sentence-program diversity and mold findings)
 
 These are staging artifacts and must not be interpreted as runtime/promotion readiness by default.
 

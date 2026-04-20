@@ -3,16 +3,16 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "This follow-up remains staging-only in the scene_lexicon_pack workstream. It corrects foundation quality defects from PR #6 by rewriting gold exemplars, removing placeholder linked constructs, tightening pair-brief discriminating fields, and updating staging support docs/validator regression artifacts. No live runtime behavior, promoted lanes, tests/, or contributor-truth authority docs were changed."
+justification: "Staging-only follow-up focused on matrix-source quality: replaced pair-brief sentence-mold rows with structured portability-test schema, updated markdown rendering, and added matrix anti-template validator/regression coverage. No live runtime behavior, promoted lanes, tests/, or contributor-truth authority docs were changed."
 related_code_paths:
   - docs/status/DOC_IMPACT.yaml
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/integration_notes.md
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/final_rewrite_execution_plan.md
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/test_regression_cases.json
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/integration_notes.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/family_collision_map.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/subtype_collision_map.md

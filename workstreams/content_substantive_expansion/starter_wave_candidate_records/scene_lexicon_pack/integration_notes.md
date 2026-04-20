@@ -42,3 +42,18 @@ Proceed with the final rewrite PR using the corrected foundation artifacts:
 - `test_regression_cases.json`
 - `final_rewrite_execution_plan.md`
 
+
+
+## Additional matrix corrective findings (this pass)
+
+After exemplar fixes, the pair-brief matrix still carried a matrix-wide sentence mold in `false_portability_risk` and `must_not_sound_like` fields (slot-swapped family/subtype tokens).
+
+This pass replaces that mold with structured pair-specific fields:
+- `family_constraint_that_must_change_outcome`
+- `subtype_process_that_must_mutate_under_constraint`
+- `pair_specific_false_portability_test.{swap_operation, expected_breakages, failure_condition, subtype_failure_signal}`
+- `pair_specific_revision_trigger`
+- `pair_specific_downstream_check`
+- `pair_specific_continuity_debt`
+
+The markdown view was redesigned to per-family compact tables showing swap operation, bad generic drift, and revision trigger.

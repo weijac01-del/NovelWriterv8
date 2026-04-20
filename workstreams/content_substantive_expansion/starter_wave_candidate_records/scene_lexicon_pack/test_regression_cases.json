@@ -1,6 +1,6 @@
 {
-  "test_version": "9.0-foundation",
-  "purpose": "durable regression basis covering full failure-mode families across all known failed corrective passes",
+  "test_version": "9.1-foundation-matrix-corrective",
+  "purpose": "durable regression basis covering failed-pass families plus source-of-truth matrix anti-template protection",
   "policy": {
     "fail_open": true,
     "on_unknown": "manual_review_required",
@@ -244,11 +244,47 @@
     {
       "id": "REG-015",
       "failure_family": "pair_brief_matrix_template_overuse",
-      "name": "pair_brief_must_not_sound_like_not_identical_across_all_records",
+      "name": "matrix_false_portability_not_single_sentence_chassis",
+      "method": "matrix_sentence_program_cluster_check",
+      "target_file": "pair_brief_matrix.json",
+      "field": "portability_swap_failure_example",
+      "max_cluster_share": 0.2
+    },
+    {
+      "id": "REG-016",
+      "failure_family": "pair_brief_matrix_template_overuse",
+      "name": "matrix_must_not_sound_like_not_slot_swapped_program",
+      "method": "matrix_slot_swap_signature_check",
+      "target_file": "pair_brief_matrix.json",
+      "field": "must_not_sound_like",
+      "max_slot_swap_cluster_share": 0.25
+    },
+    {
+      "id": "REG-017",
+      "failure_family": "pair_brief_matrix_template_overuse",
+      "name": "matrix_structured_portability_fields_present",
+      "method": "matrix_required_field_check",
+      "target_file": "pair_brief_matrix.json",
+      "required_fields": [
+        "family_constraint_that_must_change_outcome",
+        "subtype_process_that_must_mutate_under_constraint",
+        "pair_specific_false_portability_test.swap_operation",
+        "pair_specific_false_portability_test.expected_breakages",
+        "pair_specific_false_portability_test.failure_condition",
+        "pair_specific_false_portability_test.subtype_failure_signal",
+        "pair_specific_revision_trigger",
+        "pair_specific_downstream_check",
+        "pair_specific_continuity_debt"
+      ]
+    },
+    {
+      "id": "REG-018",
+      "failure_family": "pair_brief_matrix_template_overuse",
+      "name": "matrix_swap_operations_show_family_diversity",
       "method": "matrix_field_uniqueness_check",
       "target_file": "pair_brief_matrix.json",
-      "field": "must_not_sound_like[2]",
-      "minimum_unique_values": 40
+      "field": "pair_specific_false_portability_test.swap_operation",
+      "minimum_unique_values": 10
     }
   ]
 }

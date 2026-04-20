@@ -37,3 +37,8 @@ Minimum sample volume for final rewrite merge: **20 same-family pair reviews tot
 
 PR #6 introduced exemplar-anchor weaknesses (core-field repetition and placeholder links). This corrective pass rewrote all gold exemplars and removed placeholders. Future family-collision audits must include exemplar records in hotspot review to prevent scaffold regression.
 
+
+## Matrix-source collision note
+
+Family collision review now also inspects pair-matrix artifact rows for sentence-program collapse. If family rows share one portability-test chassis with slot-swapped tokens, treat the matrix as blocked even before record rewrite begins.
+

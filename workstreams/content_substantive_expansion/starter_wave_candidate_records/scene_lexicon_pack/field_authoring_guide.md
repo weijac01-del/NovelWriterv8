@@ -166,3 +166,13 @@ Gold exemplar records are invalid if any of the following are true:
 
 Use this checklist before treating any exemplar as an anchor for the final 100-record rewrite.
 
+
+## Pair-brief matrix authoring guard (foundation source-of-truth)
+
+When authoring `pair_brief_matrix.json` entries:
+
+- Do not express all rows through one reusable sentence chassis.
+- Prefer structured fields (`swap_operation`, `expected_breakages`, `failure_condition`, `subtype_failure_signal`) over prose shells.
+- `must_not_sound_like` must identify the concrete fake-portable drift for that exact pair, not a slot-swapped universal warning.
+- If two rows differ only by family/subtype tokens while preserving the same sentence program, treat as regression.
+
