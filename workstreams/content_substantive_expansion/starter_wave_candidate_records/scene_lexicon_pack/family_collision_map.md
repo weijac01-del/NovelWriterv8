@@ -32,3 +32,8 @@ Minimum sample volume for final rewrite merge: **20 same-family pair reviews tot
 - Any hotspot pair with macro-register domination routes to rewrite.
 - Any unresolved residue/fragment finding routes to rewrite or manual hold.
 
+
+## Gold exemplar corrective note
+
+PR #6 introduced exemplar-anchor weaknesses (core-field repetition and placeholder links). This corrective pass rewrote all gold exemplars and removed placeholders. Future family-collision audits must include exemplar records in hotspot review to prevent scaffold regression.
+

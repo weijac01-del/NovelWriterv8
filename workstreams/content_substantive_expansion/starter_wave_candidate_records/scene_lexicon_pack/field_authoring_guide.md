@@ -152,3 +152,17 @@ This guide defines field purpose and anti-fake authoring expectations for the fi
 - **Do not:** claim promotion/runtime validation in staging artifacts.
 - **Distinctness signal:** provenance note explains what changed in this pass and what remains unverified.
 
+
+---
+
+## Gold exemplar compliance checks (added after PR #6 review)
+
+Gold exemplar records are invalid if any of the following are true:
+
+1. `definition`, `narrative_function`, and `emotional_pressure_profile.baseline` repeat the same sentence or near-identical sentence program.
+2. `linked_constructs` contains placeholders, stubs, or synthetic IDs.
+3. `sensory_channels`, `action_affordances`, or `interaction_affordances` are generic enough to transplant across most pairs.
+4. `repair_implication` and `downstream_uses[*].guidance` can be reused with only noun substitution.
+
+Use this checklist before treating any exemplar as an anchor for the final 100-record rewrite.
+

@@ -4,88 +4,88 @@
   "record_id": "SLX-GOLD-INST-PUBLIC-MASKING-V1",
   "scene_family": "institutional_corridor",
   "subtype": "public_masking",
-  "definition": "Masking in institutional corridors is a performance under policy surveillance, not simple lying.",
-  "environment_type": "clinical and bureaucratic corridors with controlled access",
-  "narrative_function": "Masking in institutional corridors is a performance under policy surveillance, not simple lying.",
+  "environment_type": "a trauma-hospital corridor during shift change with badge gates, family observers, and active incident logging",
+  "definition": "Public masking in institutional corridors is not simple deception; it is dual-channel speech calibrated for cameras, badge policy, and legal discoverability.",
+  "narrative_function": "Use when characters must coordinate privately while performing procedural compliance. The corridor should force them to split each utterance into \u201cchart-safe\u201d and \u201chuman-safe.\u201d",
   "emotional_pressure_profile": {
-    "baseline": "Masking in institutional corridors is a performance under policy surveillance, not simple lying.",
+    "baseline": "Pressure is bureaucratic before it is emotional: everyone knows one wrong phrase can become an incident-report exhibit.",
     "escalation_triggers": [
-      "Characters must preserve record-safe language while signaling private intent in side channels.",
-      "Chart what was said for the record versus what was signaled off-record."
+      "A supervisor enters earshot, so participants must replace explicit risk language with policy euphemism mid-exchange.",
+      "A family member asks a direct question that cannot be answered truthfully without triggering a protocol hold."
     ],
     "release_valves": [
-      "Relief requires a concrete operational adaptation, not mere reassurance."
+      "Release comes when one character uses an approved handoff phrase that signals the real plan to insiders without violating reporting rules."
     ]
   },
   "sensory_channels": [
-    "sound profile tied to control or exposure",
-    "material signals that indicate access and risk",
-    "body-language cues constrained by the setting"
+    "ID badge lanyards tapping plastic doors as staff cluster outside restricted units",
+    "printer spitting timestamped incident forms while people keep their faces neutral",
+    "antiseptic airflow and rolling gurney noise swallowing half-spoken qualifiers"
   ],
   "action_affordances": [
-    "Characters must preserve record-safe language while signaling private intent in side channels.",
-    "Action should reveal what the setting permits, blocks, or prices.",
-    "Chart what was said for the record versus what was signaled off-record."
+    "Make at least one crucial instruction happen through an officially benign phrase that insiders decode correctly.",
+    "Force a masking failure test: a literal-minded observer should misread the exchange as routine while the intended recipient acts urgently.",
+    "Use access barriers (badge check, unit lock, chart station) to delay private clarification and raise risk."
   ],
   "interaction_affordances": [
-    "Status and trust must be renegotiated through setting-specific constraints.",
-    "Dialogue should carry a surface message and a constrained operational subtext.",
-    "Conflict should move when environment rules move, not only when emotion spikes."
+    "Status leverage belongs to whoever controls documentation, not whoever has moral certainty.",
+    "Have one participant weaponize policy language to block another without overt refusal.",
+    "Trust should hinge on whether colleagues can decode masked phrasing consistently under scrutiny."
   ],
   "continuity_risks": [
-    "Chart what was said for the record versus what was signaled off-record.",
-    "Later chapters must inherit at least one unresolved operational debt from this scene.",
-    "Relationship change must tie to what the setting forced people to choose."
+    "Carry forward which statement was entered into the log versus what was operationally intended.",
+    "Record any witness who believed the mask at face value; that misread should influence later accusations.",
+    "Track the precedent created by this masking tactic\u2014others may reuse it and widen governance risk."
   ],
   "cliche_or_taboo_signals": [
-    "If compliance language has no procedural consequence, masking is decorative.",
-    "Do not let environment detail sit as decoration; each major detail must alter decision flow.",
-    "Avoid universalized coaching prose that can be pasted across family/subtype combinations."
+    "If masking is written as simple whispering in hallways with no policy pressure, the scene is false.",
+    "Do not treat institutional jargon as flavor text; each term should alter what actions are permissible.",
+    "Avoid moral monologue framing; this subtype succeeds or fails on procedural consequences."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-PLACEHOLDER-GOLD-LINK",
+      "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Exemplar anchors should cross-link to interaction-shape controls."
+      "rationale": "This pattern captures the pressure choreography used by this exemplar."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-PLACEHOLDER-GOLD-LINK",
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Exemplar anchors should identify likely repair lane if under-integrated."
+      "rationale": "This repair precedent addresses the most likely failure if setting pressure is abstracted away."
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route to repair when the scene outcome remains unchanged after removing the setting constraint language.",
-    "failure_if_ignored": "Subsequent scenes inherit false confidence and continuity drift about what the setting can enforce.",
-    "repair_guidance": "Rewrite the beat where outcome should hinge on setting mechanics; prove dependence by attempting a portability swap and failing it."
+    "downstream_use": "Route to repair when masked language can be replaced by direct speech with no change to outcome or risk profile.",
+    "failure_if_ignored": "If ignored, later continuity will contradict what is documented versus what was actually decided, collapsing institutional credibility.",
+    "repair_guidance": "Rebuild the exchange around one log-safe phrase and one withheld truth. Confirm that direct phrasing would trigger a materially different procedural path."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt must name the setting-specific constraint and require it to alter tactic choice."
+      "guidance": "Prompt shaping must include dual-channel utterances (officially benign phrasing with operational intent)."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Diagnostics should verify that later scenes pay the operational debt introduced here."
+      "guidance": "Diagnostics must compare charted language, witnessed interpretation, and actual downstream action taken."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Revision should target the first beat where environment detail appears without changing decisions."
+      "guidance": "Editorial review should target lines that feel emotionally clear but procedurally impossible in a monitored corridor."
     }
   ],
-  "dialogue_effect": "Dialogue should expose how characters adapt language to setting-specific risk and audience structure.",
-  "pacing_effect": "Pacing should alternate between constrained setup and consequence bursts determined by setting mechanics.",
+  "dialogue_effect": "Dialogue should carry practiced euphemism, interrupted clarifications, and strategic pronoun vagueness that protects both face and legal position.",
+  "pacing_effect": "Pacing should pulse with checkpoint interruptions\u2014badge gates, chart updates, and observer proximity repeatedly cut and restart decision flow.",
   "support_strength": "high",
   "provenance": {
-    "source": "foundation_pr_gold_exemplars",
+    "source": "foundation_pr_gold_exemplars_revision",
     "rights": "owned",
-    "method": "manual_authoring_for_final_rewrite_anchors",
+    "method": "manual_reauthoring_for_anchor_quality",
     "source_refs": [
-      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.md"
     ],
-    "notes": "Gold exemplar for foundation PR; not promoted runtime content."
+    "notes": "Rewritten after PR #6 defect review: removed placeholders and repeated core-field sentences."
   }
 }

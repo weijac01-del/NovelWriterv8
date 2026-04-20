@@ -32,7 +32,11 @@
       "failure_family": "clause_system_molds",
       "name": "legacy_triad_programs_absent",
       "method": "prefix_family_scan",
-      "tracked_fields": ["action_affordances", "interaction_affordances", "continuity_risks"],
+      "tracked_fields": [
+        "action_affordances",
+        "interaction_affordances",
+        "continuity_risks"
+      ],
       "forbidden_prefixes": [
         "Accomplish ",
         "Adapt operations when ",
@@ -153,7 +157,10 @@
       "failure_family": "dialogue_pacing_formula",
       "name": "dialogue_and_pacing_formula_families_absent",
       "method": "substring_scan",
-      "tracked_fields": ["dialogue_effect", "pacing_effect"],
+      "tracked_fields": [
+        "dialogue_effect",
+        "pacing_effect"
+      ],
       "forbidden_substrings": [
         "measuring words by weight",
         "Every unnecessary syllable costs something specific",
@@ -204,6 +211,44 @@
         "scaffolding_register_ratio"
       ],
       "on_regression": "block_and_require_manual_review"
+    },
+    {
+      "id": "REG-013",
+      "failure_family": "gold_exemplar_integrity",
+      "name": "gold_exemplar_core_fields_not_repeated",
+      "method": "gold_exemplar_core_field_similarity_scan",
+      "target_glob": "gold_exemplars/SLX-GOLD-*.json",
+      "fields": [
+        "definition",
+        "narrative_function",
+        "emotional_pressure_profile.baseline"
+      ],
+      "max_identical_fields_per_record": 1
+    },
+    {
+      "id": "REG-014",
+      "failure_family": "gold_exemplar_integrity",
+      "name": "gold_exemplar_placeholder_links_absent",
+      "method": "substring_scan",
+      "target_glob": "gold_exemplars/SLX-GOLD-*.json",
+      "tracked_fields": [
+        "linked_constructs[*].record_id"
+      ],
+      "forbidden_substrings": [
+        "PLACEHOLDER-GOLD-LINK",
+        "PPP-PLACEHOLDER",
+        "PREC-PLACEHOLDER"
+      ],
+      "expected_matches": 0
+    },
+    {
+      "id": "REG-015",
+      "failure_family": "pair_brief_matrix_template_overuse",
+      "name": "pair_brief_must_not_sound_like_not_identical_across_all_records",
+      "method": "matrix_field_uniqueness_check",
+      "target_file": "pair_brief_matrix.json",
+      "field": "must_not_sound_like[2]",
+      "minimum_unique_values": 40
     }
   ]
 }

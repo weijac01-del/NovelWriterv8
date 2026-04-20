@@ -1,44 +1,44 @@
-# Integration Notes — Foundation Authoring/Validation Basis Pass
+# Integration Notes — Foundation Corrective Pass (PR #6 follow-up)
 
 ## Status
 
 **Staging-only. Not promotion-ready. Not integration-ready.**
 
-This pass does **not** attempt a final 100-record rewrite. It establishes the foundation artifacts required for a trustworthy final rewrite PR.
+This corrective pass fixes foundation weaknesses from PR #6. It still does not perform the final 100-record rewrite.
 
-## What this pass adds
+## Defects confirmed from PR #6
 
-1. Pack-wide anti-pattern inventory (`anti_pattern_inventory.md` / `.json`)
-2. 100-record pair brief source-of-truth matrix (`pair_brief_matrix.json` + `.md`)
-3. Gold exemplar subset (`gold_exemplars/`, 12 records)
-4. Field-purpose authoring guide (`field_authoring_guide.md`)
-5. Durable validator redesign (`validator_design.md`)
-6. Durable regression basis redesign (`test_regression_cases.json`)
-7. Final rewrite execution plan (`final_rewrite_execution_plan.md`)
+1. Gold exemplar records repeated near-identical sentences across `definition`, `narrative_function`, and `emotional_pressure_profile.baseline`.
+2. Gold exemplar records used placeholder linked construct IDs (`PPP-PLACEHOLDER-GOLD-LINK`, `PREC-PLACEHOLDER-GOLD-LINK`).
+3. Gold exemplar body/downstream/repair content remained too scaffold-like for true anchor use.
+4. Pair brief matrix reused identical `must_not_sound_like` content across all 100 records.
 
-## Honest quality posture on current staged 100 records
+## What this corrective pass changed
 
-- The current staged pack remains **untrusted for promotion**.
-- Repeated corrective passes have shifted defect shape over time (noun-swapped molds, clause-system molds, synthetic scaffolding, editorial macro programs, residue contamination).
-- Current staged records still show macro-stem concentration in editorial/repair/downstream fields; this foundation pass documents and targets that defect class rather than claiming final resolution.
+1. Rewrote all 12 gold exemplar records with materially stronger, pair-specific authored content.
+2. Removed all placeholder linked construct IDs and replaced them with grounded IDs already used in staged scene records:
+   - phrase pattern IDs from `PPP-CONFESS-AFTERMATH-LEDGER-V1`, `PPP-CONFESS-STATUS-ASYMMETRY-V1`, `PPP-HOSTILE-HIDDEN-RESISTANCE-V1`, `PPP-POWER-FRAME-LEVERAGE-V1`, `PPP-REPAIR-PUBLIC-REVEAL-V1`
+   - repair precedent IDs from `PREC-CONT-CRITICAL-GLOBAL-V1`, `PREC-SCENE-CRITICAL-GLOBAL-V1`, `PREC-WORLD-CRITICAL-GLOBAL-V1`
+3. Tightened pair brief matrix discriminating value:
+   - pair-specific portability-failure notes per record
+   - non-identical `must_not_sound_like` entries tied to each pair
+4. Added explicit gold exemplar compliance checks to `field_authoring_guide.md`.
+5. Updated validator/regression docs to include exemplar-quality and placeholder-link guards.
 
-## What this pass does not claim
+## What this pass still does **not** claim
 
-- No claim that staged records are final-quality.
-- No claim of runtime or promotion readiness.
-- No claim that validator implementation exists in production gating.
-- No claim that all quality failures are auto-detectable without manual review.
+- No claim that the staged 100-record pack is final-quality.
+- No claim of promotion/runtime readiness.
+- No claim that manual sample review can be skipped.
 
-## Required next step
+## Next required step
 
-Execute the final rewrite PR using:
+Proceed with the final rewrite PR using the corrected foundation artifacts:
 - `pair_brief_matrix.json`
 - `anti_pattern_inventory.*`
 - `field_authoring_guide.md`
-- `gold_exemplars/**`
-- redesigned `validator_design.md`
-- redesigned `test_regression_cases.json`
+- `gold_exemplars/**` (corrected)
+- `validator_design.md`
+- `test_regression_cases.json`
 - `final_rewrite_execution_plan.md`
-
-Until that rewrite and review are complete, this package stays staging-only.
 

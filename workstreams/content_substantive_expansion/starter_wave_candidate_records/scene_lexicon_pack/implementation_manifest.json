@@ -1,10 +1,10 @@
 {
-  "manifest_version": "9.0-foundation",
+  "manifest_version": "9.1-foundation-corrective",
   "package": "scene_lexicon_pack",
   "status": "staging_only",
   "record_count": 100,
-  "pass_type": "foundation_authoring_and_validation_basis",
-  "objective": "prepare durable authoring and validation basis for a later final 100-record rewrite",
+  "pass_type": "foundation_authoring_and_validation_basis_corrective",
+  "objective": "repair weak gold exemplar anchors and tighten pair-brief discriminating power before final 100-record rewrite",
   "final_rewrite_completed": false,
   "promotion_readiness": false,
   "integration_readiness": false,
@@ -25,6 +25,19 @@
     "regression_basis": "test_regression_cases.json",
     "final_rewrite_plan": "final_rewrite_execution_plan.md"
   },
+  "pr6_defects_confirmed": [
+    "gold_exemplar_core_field_sentence_repetition",
+    "placeholder_linked_construct_ids_in_gold_exemplars",
+    "gold_exemplar_scaffold_like_body_fields",
+    "pair_brief_matrix_identical_must_not_sound_like_entries"
+  ],
+  "corrective_actions_applied": [
+    "rewrote_all_12_gold_exemplars_with_distinct_definition_narrative_baseline_fields",
+    "replaced_placeholder_links_with_grounded_phrase_pattern_and_repair_precedent_ids",
+    "strengthened_gold_exemplar_body_and_downstream_repair_fields",
+    "tightened_pair_brief_matrix_with_pair_specific_portability_fail_notes_and_nonidentical_must_not_sound_like_entries",
+    "added_gold_exemplar_compliance_checks_to_field_authoring_guide"
+  ],
   "known_failure_modes_observed": [
     "noun_swapped_molds",
     "clause_system_molds",
@@ -35,9 +48,9 @@
     "audit_gaming_mutation_across_passes"
   ],
   "current_pack_honesty_notes": [
-    "This pass does not rewrite the full 100-record staged source tree.",
-    "This pass does not claim the current staged records are final-quality.",
-    "Current staged records remain blocked from promotion and integration.",
-    "Final rewrite must consume pair_brief_matrix, anti-pattern inventory, field guide, gold exemplars, and validator redesign artifacts."
+    "This corrective pass still does not rewrite the full 100-record staged source tree.",
+    "This pass strengthens foundation artifacts; it does not claim current staged records are final-quality.",
+    "Current staged records remain blocked from promotion and integration pending final rewrite and review.",
+    "Final rewrite must consume pair_brief_matrix, anti-pattern inventory, field guide, gold exemplars, validator redesign, and regression basis."
   ]
 }

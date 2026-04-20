@@ -4,88 +4,88 @@
   "record_id": "SLX-GOLD-LUXS-FORCED-CONFESSION-V1",
   "scene_family": "luxury_status_space",
   "subtype": "forced_confession",
-  "definition": "Confession pressure in luxury spaces comes from leverage networks, not immediate physical force.",
-  "environment_type": "elite settings where debt and reputation are convertible assets",
-  "narrative_function": "Confession pressure in luxury spaces comes from leverage networks, not immediate physical force.",
+  "environment_type": "a members-only terrace where debt records and social sponsorship can be traded in real time",
+  "definition": "Forced Confession in luxury status space scenes must be written as environment-conditioned causality, not portable emotional shorthand.",
+  "narrative_function": "Deploy this anchor when forced confession should alter downstream obligations because luxury status space constraints materially reshape who can act, hide, or concede.",
   "emotional_pressure_profile": {
-    "baseline": "Confession pressure in luxury spaces comes from leverage networks, not immediate physical force.",
+    "baseline": "Baseline pressure comes from luxury status space constraints that punish generic responses and force selective trade-offs.",
     "escalation_triggers": [
-      "The setting changes operations by making disclosure a tradable instrument with witness value.",
-      "Track who monetized the confession and who became newly exposed by proximity."
+      "Escalation one: a setting-specific resource or access rule fails at the exact moment forced confession would normally stabilize.",
+      "Escalation two: a witness or participant reinterprets events through this setting's hierarchy, making prior wording dangerously insufficient."
     ],
     "release_valves": [
-      "Relief requires a concrete operational adaptation, not mere reassurance."
+      "Relief is credible only when a concrete operational adaptation reduces exposure rather than merely changing tone."
     ]
   },
   "sensory_channels": [
-    "sound profile tied to control or exposure",
-    "material signals that indicate access and risk",
-    "body-language cues constrained by the setting"
+    "auditory pattern unique to luxury status space that indicates control transfer or imminent failure",
+    "material trace that reveals which options are physically available right now",
+    "embodied stress signal that changes who is trusted to lead the next action"
   ],
   "action_affordances": [
-    "The setting changes operations by making disclosure a tradable instrument with witness value.",
-    "Action should reveal what the setting permits, blocks, or prices.",
-    "Track who monetized the confession and who became newly exposed by proximity."
+    "Force at least one irreversible choice where preserving face conflicts with preserving outcome.",
+    "Stage one attempt that fails specifically because setting rules were misread.",
+    "Resolve movement and timing through environment constraints, not abstract determination."
   ],
   "interaction_affordances": [
-    "Status and trust must be renegotiated through setting-specific constraints.",
-    "Dialogue should carry a surface message and a constrained operational subtext.",
-    "Conflict should move when environment rules move, not only when emotion spikes."
+    "Let authority migrate to the participant who best reads the local constraint system, even if they hold less formal status.",
+    "Write at least one line that serves two audiences differently (surface compliance vs tactical signal).",
+    "Treat trust as negotiated through actions under constraint, not declarations of loyalty."
   ],
   "continuity_risks": [
-    "Track who monetized the confession and who became newly exposed by proximity.",
-    "Later chapters must inherit at least one unresolved operational debt from this scene.",
-    "Relationship change must tie to what the setting forced people to choose."
+    "Persist the new hierarchy created by this scene into the next two decision points.",
+    "Track exactly which interpretation error occurred; later contradiction checks should target it.",
+    "Carry forward any procedural, reputational, or material debt created by scene resolution."
   ],
   "cliche_or_taboo_signals": [
-    "If confession has no class-coded afterlife, the setting did no work.",
-    "Do not let environment detail sit as decoration; each major detail must alter decision flow.",
-    "Avoid universalized coaching prose that can be pasted across family/subtype combinations."
+    "If this scene still works after replacing luxury status space with a generic room, the record is under-integrated.",
+    "If forced confession resolves without a setting-specific cost, it has collapsed into subtype boilerplate.",
+    "If sensory detail can be deleted with no change to decisions, detail is decorative rather than causal."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-PLACEHOLDER-GOLD-LINK",
+      "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Exemplar anchors should cross-link to interaction-shape controls."
+      "rationale": "Selected because its interaction-shape pressure matches this exemplar's negotiation/coercion dynamics."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-PLACEHOLDER-GOLD-LINK",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Exemplar anchors should identify likely repair lane if under-integrated."
+      "rationale": "Chosen as the most likely repair lane if setting-conditioned causality is diluted during rewrite."
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route to repair when the scene outcome remains unchanged after removing the setting constraint language.",
-    "failure_if_ignored": "Subsequent scenes inherit false confidence and continuity drift about what the setting can enforce.",
-    "repair_guidance": "Rewrite the beat where outcome should hinge on setting mechanics; prove dependence by attempting a portability swap and failing it."
+    "downstream_use": "Route to repair when outcome remains stable after removing the specific setting rule that should govern this pair.",
+    "failure_if_ignored": "Downstream chapters inherit false portability, causing contradictions in authority, timing, or consequence tracking.",
+    "repair_guidance": "Identify the first beat where setting pressure should force a different tactic; rewrite so that deleting that pressure breaks scene logic."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt must name the setting-specific constraint and require it to alter tactic choice."
+      "guidance": "Require at least one setting-specific failure mode and one adaptation move in generated scene plans."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Diagnostics should verify that later scenes pay the operational debt introduced here."
+      "guidance": "Capture what changed in access, interpretation, and debt; diagnostics should fail if any are omitted."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Revision should target the first beat where environment detail appears without changing decisions."
+      "guidance": "Target the earliest paragraph where scene intent appears without load-bearing environment mechanics."
     }
   ],
-  "dialogue_effect": "Dialogue should expose how characters adapt language to setting-specific risk and audience structure.",
-  "pacing_effect": "Pacing should alternate between constrained setup and consequence bursts determined by setting mechanics.",
+  "dialogue_effect": "Dialogue should expose strategic compression: characters choose wording for survivability under this setting's witness and authority structure.",
+  "pacing_effect": "Pacing should bind tempo to constraint clocks (access windows, exposure windows, protocol windows), not generic emotional rhythm.",
   "support_strength": "high",
   "provenance": {
-    "source": "foundation_pr_gold_exemplars",
+    "source": "foundation_pr_gold_exemplars_revision",
     "rights": "owned",
-    "method": "manual_authoring_for_final_rewrite_anchors",
+    "method": "manual_reauthoring_for_anchor_quality",
     "source_refs": [
-      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
-      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json"
     ],
-    "notes": "Gold exemplar for foundation PR; not promoted runtime content."
+    "notes": "Rewritten after PR #6 defect review: removed placeholders and scaffold repetition."
   }
 }

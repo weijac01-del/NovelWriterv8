@@ -30,3 +30,8 @@ Minimum sample volume for final rewrite merge: **20 same-subtype pair reviews to
 - If subtype guidance can be transplanted between families with minimal edits, rewrite is required.
 - If residue corruption appears in either side of a pair, pair is auto-fail until corrected.
 
+
+## Gold exemplar corrective note
+
+Subtype collision review now treats the gold exemplar subset as a protected anchor lane. Any subtype-level exemplar drift toward reusable scaffolds should block final-rewrite acceptance until corrected.
+

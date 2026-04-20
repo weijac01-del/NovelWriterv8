@@ -70,6 +70,13 @@ This stack is for **staging quality control** and intentionally fails open to ma
 - Report top repeated starter programs, clause signatures, and register clusters.
 - Requires explicit human sign-off if macro dominance exceeds threshold.
 
+
+### L10. Gold exemplar integrity checks (deterministic + manual)
+- Ensure exemplar records do not repeat `definition` = `narrative_function` = `emotional_pressure_profile.baseline`.
+- Ensure exemplar `linked_constructs` contains no placeholder IDs.
+- Measure exemplar field richness floors for sensory/action/interaction/continuity and downstream/repair guidance.
+- Require manual sign-off that exemplars are anchor-quality rather than scaffold variants.
+
 ---
 
 ## Deterministic vs heuristic check map
@@ -80,6 +87,7 @@ This stack is for **staging quality control** and intentionally fails open to ma
 - L5 family+subtype crutch recurrence counts
 - L6 base residue lint rules
 - pairwise/top-k selection logic in L8
+- exemplar sentence-equality and placeholder-link checks in L10
 
 ## Heuristic checks
 - L3 clause-system recurrence scoring
@@ -87,6 +95,7 @@ This stack is for **staging quality control** and intentionally fails open to ma
 - L6 advanced corruption detection beyond strict lint
 - L7 scaffolding-register classifier
 - L9 global mold clustering interpretation
+- exemplar anchor-quality judgment in L10
 
 Heuristic outputs **cannot auto-pass a pack**. They can only:
 - pass with low risk score, or
@@ -106,6 +115,7 @@ A staged pack can be considered foundation-valid only when all are true:
 6. L7 indicates authored register dominance in all high-risk fields.
 7. L8 hotspot sample review completed and logged.
 8. L9 global mold report reviewed; unresolved concerns block promotion claims.
+9. L10 exemplar integrity checks pass with explicit manual sign-off.
 
 ---
 
@@ -115,6 +125,7 @@ A staged pack can be considered foundation-valid only when all are true:
 - `validator_hotspot_pairs.json` (selected pairs + reasons)
 - `validator_global_mold_report.md` (human review artifact)
 - `validator_residue_findings.json` (all corruption lints and dispositions)
+- `validator_exemplar_quality_report.md` (gold exemplar quality and compliance dispositions)
 
 These are staging artifacts and must not be interpreted as runtime/promotion readiness by default.
 

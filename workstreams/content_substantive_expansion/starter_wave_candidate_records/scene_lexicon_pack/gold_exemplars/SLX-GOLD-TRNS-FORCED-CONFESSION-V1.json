@@ -4,88 +4,88 @@
   "record_id": "SLX-GOLD-TRNS-FORCED-CONFESSION-V1",
   "scene_family": "transport_transit",
   "subtype": "forced_confession",
-  "definition": "Transit coercion weaponizes arrival clocks and lack of exit options.",
-  "environment_type": "moving vehicles with constrained exits and timed stops",
-  "narrative_function": "Transit coercion weaponizes arrival clocks and lack of exit options.",
+  "environment_type": "an intercity train with assigned seating, intermittent signal, and scheduled platform surveillance",
+  "definition": "Forced confession in transit weaponizes timetable inevitability: each approaching stop narrows denial options while multiplying witnesses.",
+  "narrative_function": "Use when disclosure is extracted by route constraints rather than physical violence. The carriage should function as a moving pressure chamber with rotating social exposure.",
   "emotional_pressure_profile": {
-    "baseline": "Transit coercion weaponizes arrival clocks and lack of exit options.",
+    "baseline": "Pressure begins with containment\u2014everyone can hear, no one can leave without consequence, and arrival time is publicly known.",
     "escalation_triggers": [
-      "Confession pressure rises at each stop because witnesses rotate while targets remain trapped.",
-      "Track who heard which version at which station and how that changes leverage."
+      "An announcer names the next stop, converting private leverage into a countdown visible to the entire carriage.",
+      "A bystander starts recording, changing confession stakes from interpersonal fallout to permanent archive."
     ],
     "release_valves": [
-      "Relief requires a concrete operational adaptation, not mere reassurance."
+      "Release is partial: confession lands only after the coerced speaker secures one concession about how the statement will be framed at disembarkation."
     ]
   },
   "sensory_channels": [
-    "sound profile tied to control or exposure",
-    "material signals that indicate access and risk",
-    "body-language cues constrained by the setting"
+    "PA chime preceding station names like a metronome for shrinking options",
+    "seatback vibration rising as brakes engage before each platform",
+    "reflection in dark window turning passengers into visible audience while speaker avoids eye contact"
   ],
   "action_affordances": [
-    "Confession pressure rises at each stop because witnesses rotate while targets remain trapped.",
-    "Action should reveal what the setting permits, blocks, or prices.",
-    "Track who heard which version at which station and how that changes leverage."
+    "Tie confession beats to station intervals; major revelations should cluster around deceleration and door-open windows.",
+    "Force the confessor to choose between speaking now in public or being met by authorities at the next stop.",
+    "Use carriage geography (aisle block, vestibule queue, reserved seat ownership) to control who can interrupt."
   ],
   "interaction_affordances": [
-    "Status and trust must be renegotiated through setting-specific constraints.",
-    "Dialogue should carry a surface message and a constrained operational subtext.",
-    "Conflict should move when environment rules move, not only when emotion spikes."
+    "Coercive power should shift from one interrogator to ambient witness pressure as passengers pay attention.",
+    "Have an ally attempt protective reframing that unintentionally confirms key facts.",
+    "Let the coerced character negotiate wording to preserve one future relationship while sacrificing another."
   ],
   "continuity_risks": [
-    "Track who heard which version at which station and how that changes leverage.",
-    "Later chapters must inherit at least one unresolved operational debt from this scene.",
-    "Relationship change must tie to what the setting forced people to choose."
+    "Record which details were overheard by strangers; later scenes should reflect leak pathways beyond the original relationship.",
+    "Track promised concessions made in exchange for speaking\u2014broken promises should trigger retaliation arcs.",
+    "Carry forward whether confession was recorded, by whom, and where that record travels."
   ],
   "cliche_or_taboo_signals": [
-    "If confession could happen identically in a static room, transit causality is missing.",
-    "Do not let environment detail sit as decoration; each major detail must alter decision flow.",
-    "Avoid universalized coaching prose that can be pasted across family/subtype combinations."
+    "If confession reads like a private therapy session with no timetable pressure, transit causality is missing.",
+    "Avoid single-interrogator dominance for the entire scene; public witness dynamics must eventually reshape control.",
+    "Do not let the confession neatly resolve trust\u2014forced speech should produce mixed legitimacy."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-PLACEHOLDER-GOLD-LINK",
+      "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Exemplar anchors should cross-link to interaction-shape controls."
+      "rationale": "This pattern captures the pressure choreography used by this exemplar."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-PLACEHOLDER-GOLD-LINK",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Exemplar anchors should identify likely repair lane if under-integrated."
+      "rationale": "This repair precedent addresses the most likely failure if setting pressure is abstracted away."
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route to repair when the scene outcome remains unchanged after removing the setting constraint language.",
-    "failure_if_ignored": "Subsequent scenes inherit false confidence and continuity drift about what the setting can enforce.",
-    "repair_guidance": "Rewrite the beat where outcome should hinge on setting mechanics; prove dependence by attempting a portability swap and failing it."
+    "downstream_use": "Route to repair when moving the scene to a static room preserves leverage structure and timing without loss.",
+    "failure_if_ignored": "Ignoring this defect erases the route-based exposure logic and yields implausibly clean interpersonal fallout.",
+    "repair_guidance": "Reconstruct the reveal sequence around concrete stop announcements and doorway decision points. The confession should become impossible to stage identically off-route."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt must name the setting-specific constraint and require it to alter tactic choice."
+      "guidance": "Prompt must encode stop countdowns, witness turnover, and disembarkation consequences as hard constraints."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Diagnostics should verify that later scenes pay the operational debt introduced here."
+      "guidance": "Diagnostics should verify who heard each reveal segment and what commitments were traded for disclosure."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Revision should target the first beat where environment detail appears without changing decisions."
+      "guidance": "Editorial review should flag any confession paragraph that could survive unchanged in a private office setting."
     }
   ],
-  "dialogue_effect": "Dialogue should expose how characters adapt language to setting-specific risk and audience structure.",
-  "pacing_effect": "Pacing should alternate between constrained setup and consequence bursts determined by setting mechanics.",
+  "dialogue_effect": "Dialogue should oscillate between hushed bargaining and involuntary volume spikes as public attention rises.",
+  "pacing_effect": "Tempo should alternate brief braking-induced stalls with abrupt disclosure bursts at platform thresholds.",
   "support_strength": "high",
   "provenance": {
-    "source": "foundation_pr_gold_exemplars",
+    "source": "foundation_pr_gold_exemplars_revision",
     "rights": "owned",
-    "method": "manual_authoring_for_final_rewrite_anchors",
+    "method": "manual_reauthoring_for_anchor_quality",
     "source_refs": [
-      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.md"
     ],
-    "notes": "Gold exemplar for foundation PR; not promoted runtime content."
+    "notes": "Rewritten after PR #6 defect review: removed placeholders and repeated core-field sentences."
   }
 }
