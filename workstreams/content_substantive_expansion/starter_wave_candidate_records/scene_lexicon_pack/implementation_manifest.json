@@ -1,35 +1,34 @@
 {
-  "manifest_version": "10.0",
+  "manifest_version": "11.0",
   "package": "scene_lexicon_pack",
   "status": "staging_only",
   "record_count": 100,
-  "corrective_pass": "tenth",
-  "comparison_baseline": "PR #5 head",
+  "corrective_pass": "eleventh",
+  "comparison_baseline": "PR #5-derived staging state before this pass",
   "structural_claims": {
-    "pr5_synthetic_codeword_scaffolding_present": true,
-    "revised_pack_removes_synthetic_codeword_scaffolding": true,
-    "pr5_named_clause_system_molds_present": true,
-    "revised_pack_removes_named_clause_system_molds": true,
-    "audit_now_checks_codeword_prefix_and_clause_system_permutations": true,
+    "plain_english_noun_swapped_mold_families_present_in_baseline": true,
+    "revised_pack_removes_mold_families_1_through_7": true,
+    "audit_tracks_plain_english_mold_families": true,
+    "audit_tracks_family_subtype_label_crutch": true,
     "exact_sentence_reuse_in_8_fields_remains_zero": true
   },
   "metrics": {
-    "synthetic_codeword_prefix_hits": 0,
-    "named_clause_system_phrase_hits": 0,
-    "permutation_invariant_clause_system_hits": 0,
+    "baseline_detected_plain_english_mold_hits_total": 226,
+    "revised_detected_plain_english_mold_hits_total": 0,
     "revised_sentence_macro_distinct_repeated": 0,
     "revised_sentence_macro_peak_reuse": 1,
-    "program_target_field_count": 10,
-    "sentence_target_field_count": 8
+    "plain_english_mold_tracked_families": 7,
+    "sentence_tracked_field_count": 8,
+    "body_program_tracked_field_count": 10
   },
   "remaining_limitations": [
     "Staging-only pass: no promotion, runtime integration, or live validator wiring.",
-    "Audit layers catch structural scaffolding patterns but do not replace human editorial judgment.",
-    "Linked-construct and support-strength verification were not rerun in this pass."
+    "Human editorial review remains required for narrative quality and downstream usefulness.",
+    "Linked-construct and support-strength validity was not rerun in this corrective pass."
   ],
   "promotion_readiness": false,
   "integration_readiness": false,
   "human_review_required": true,
   "validator_implementation_required": true,
-  "notes": "This pass removes PR #5 synthetic codeword and renamed-clause framework leakage from staged content records while preserving prior gains against older macro families and exact-sentence reuse."
+  "notes": "This pass addresses the post-PR5 blind spot by removing plain-English noun-swapped molds and reducing family+subtype label repetition used as a uniqueness crutch."
 }

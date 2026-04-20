@@ -3,7 +3,7 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Tenth corrective scene_lexicon_pack pass remained strictly staging-only. It removed PR #5 synthetic codeword/clause-framework scaffolding from staged records, reauthored targeted staged body fields across all 100 records, and updated staging audit/support artifacts. No promoted runtime content, tests, or contributor-truth docs were changed."
+justification: "Eleventh scene_lexicon_pack corrective pass stayed staging-only. It reauthored targeted staged body fields across all 100 records to remove plain-English noun-swapped mold families and full family+subtype label-crutch patterns, and updated staging audit/support artifacts plus this receipt. No promoted/runtime/test surfaces or contributor-truth docs were modified."
 related_code_paths:
   - docs/status/DOC_IMPACT.yaml
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json

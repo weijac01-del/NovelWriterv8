@@ -40,9 +40,9 @@
     "The scene should leave material residue behind, and isolation removing witness and rescue simultaneously tells you which residue matters most. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "The wilderness exposure bad news wait draft turns false when environmental detail accumulates but choices remain unchanged. For wilderness exposure bad news wait, open terrain, forests, mountains, and locations where weather and distance dominate must bend the action map rather than decorate texture.",
-    "Do not accept lexically specific but mechanically generic wilderness exposure bad news wait scenes. In wilderness exposure bad news wait, interaction between bad news wait and open terrain, forests, mountains, and locations where weather and distance dominate must produce constraints that cannot transfer unchanged.",
-    "Even fluent wilderness exposure bad news wait prose stays generic if outcome logic ignores environment. Confirm that references to open terrain, forests, mountains, and locations where weather and distance dominate in wilderness exposure bad news wait trigger actionable shifts instead of decorative annotation."
+    "Cliché risk appears when setting texture is vivid while decisions still follow an interchangeable pattern for bad news wait The practical pressure point is the correction beat belongs to isolation. A credible draft must show at least one irreversible choice produced by conditions in open terrain, forests, mountains, and locations where weather and distance dominate The practical pressure point is the correction beat belongs to isolation.",
+    "Subtype naming alone is not enough; consequences should become non-transferable once open terrain, forests, mountains, and locations where weather and distance dominate enters the mechanics The practical pressure point is the correction beat belongs to isolation. A polished scene that only swaps vocabulary while keeping behavior intact still fails this record The practical pressure point is the correction beat belongs to isolation.",
+    "False specificity occurs when descriptive density rises but the decision tree does not move The practical pressure point is the correction beat belongs to isolation. Every major environmental cue in bad news wait should alter what can be attempted, verified, or concealed The practical pressure point is the correction beat belongs to isolation."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "For a wilderness exposure bad news wait passage, unresolved status means bad news wait still works on portable logic that ignores open terrain, forests, mountains, and locations where weather and distance dominate. A finished wilderness exposure bad news wait draft shows place constraints changing sequence, access, or consequence timing.",
+    "downstream_use": "Repair remains open when bad news wait reaches closure even though environmental pressure from open terrain, forests, mountains, and locations where weather and distance dominate could be removed without changing the route of action. The durable version needs place to drive consequences as concretely as treat enduring the interval before confirmation of feared.",
     "failure_if_ignored": "Skipping this produces a scene where competence at enduring the interval before confirmation of feared information is demonstrated without competence at reading the space—characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "For this wilderness exposure bad news wait revision, isolate a beat where bad news wait succeeds too smoothly and rewrite that beat so open terrain, forests, mountains, and locations where weather and distance dominate forces a new tactic. Confirm the wilderness exposure bad news wait fix by checking that a no-open terrain, forests, mountains, and locations where weather and distance dominate version now breaks by mechanism, not by style."
+    "repair_guidance": "Revision should begin at the beat where bad news wait currently succeeds on portable logic and then be rebuilt so local constraints in open terrain, forests, mountains, and locations where weather and distance dominate alter choice sequence. Keep revising until a no-environment read fails by mechanism, not by sentence polish, especially around build the conflict so terrain dictating pace regardless."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "A valid wilderness exposure bad news wait prompt binds bad news wait to one obstacle tied to open terrain, forests, mountains, and locations where weather and distance dominate and requires visible adaptation. Treat any wilderness exposure bad news wait scene that migrates unchanged as a failed prompt result."
+      "guidance": "Prompt shaping should force at least one abandoned option during bad news wait because of a pressure specific to open terrain, forests, mountains, and locations where weather and distance dominate. If the generated scene keeps the same decision map after relocation, the prompt is still generic rather than governed by place The practical pressure point is the correction beat belongs to isolation."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "For wilderness exposure bad news wait continuity, record causality rather than summary by mapping how open terrain, forests, mountains, and locations where weather and distance dominate changed access, witness exposure, and information order during bad news wait. A downstream wilderness exposure bad news wait editor should be able to test later scenes against those shifts."
+      "guidance": "Continuity notes need to preserve what open terrain, forests, mountains, and locations where weather and distance dominate changed about access, witness exposure, and information timing once bad news wait unfolded. Later chapters should be testable against that map, including details such as knowledge gained about supply limits creating zero sum."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The primary wilderness exposure bad news wait target is the beat that still functions if open terrain, forests, mountains, and locations where weather and distance dominate is removed. Rewrite until the wilderness exposure bad news wait answer changes because environment mechanics change."
+      "guidance": "Editorial targeting belongs on the first paragraph where the outcome could survive outside open terrain, forests, mountains, and locations where weather and distance dominate with minimal structural edits The practical pressure point is the correction beat belongs to isolation. That paragraph is only resolved when location pressure changes leverage, route, or reveal timing in bad news wait The practical pressure point is the correction beat belongs to isolation."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "In wilderness exposure bad news wait, disclosure should be negotiated moment by moment under open terrain, forests, mountains, and locations where weather and distance dominate. Characters in a wilderness exposure bad news wait scene ought to sound aware that each line can cost position, timing, or leverage.",
-  "pacing_effect": "Let time pressure in wilderness exposure bad news wait come from what open terrain, forests, mountains, and locations where weather and distance dominate permits or blocks at each beat. A smooth uninterrupted rush in wilderness exposure bad news wait often means place dynamics were never integrated."
+  "dialogue_effect": "Verbal beats should carry the friction of place: interruptions, witness awareness, and timing risk. Readers should hear strategy, not just information transfer.",
+  "pacing_effect": "Build rhythm from uneven windows of action: brief accelerations followed by stalls imposed by environment. If urgency stays uniform after removing place pressure, pacing is cosmetic."
 }

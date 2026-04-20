@@ -40,9 +40,9 @@
     "Write continuity as follow-through on symbolic violations carrying legal weight: what cannot be undone, unseen, unsaid, or unspent now? If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "A recurring ceremonial formal false reassurance failure is mood-heavy writing where ritual halls, sanctioned gatherings, and protocol-bound assemblies never interrupts false reassurance. When place can be swapped without decision surgery, the ceremonial formal false reassurance result is cliché.",
-    "For ceremonial formal false reassurance, subtype accuracy alone is insufficient; outcome logic must be non-transferable once ritual halls, sanctioned gatherings, and protocol-bound assemblies is active. A ceremonial formal false reassurance draft that only swaps vocabulary without changing mechanics should be marked risky.",
-    "In ceremonial formal false reassurance, false specificity appears when details of ritual halls, sanctioned gatherings, and protocol-bound assemblies are cataloged but the decision tree does not move. Every concrete environmental cue in ceremonial formal false reassurance should trigger a branch shift, delay, or exposure shift."
+    "Cliché risk appears when setting texture is vivid while decisions still follow an interchangeable pattern for false reassurance. A credible draft must show at least one irreversible choice produced by conditions in ritual halls, sanctioned gatherings, and protocol-bound assemblies A grounded pressure signal is the second action beat should turn.",
+    "Subtype naming alone is not enough; consequences should become non-transferable once ritual halls, sanctioned gatherings, and protocol-bound assemblies enters the mechanics A grounded pressure signal is the second action beat should turn. A polished scene that only swaps vocabulary while keeping behavior intact still fails this record A grounded pressure signal is the second action beat should turn.",
+    "False specificity occurs when descriptive density rises but the decision tree does not move A grounded pressure signal is the second action beat should turn. Every major environmental cue in false reassurance should alter what can be attempted, verified, or concealed."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Treat this ceremonial formal false reassurance record as unready if deleting ritual halls, sanctioned gatherings, and protocol-bound assemblies leaves false reassurance largely intact. The core demand of ceremonial formal false reassurance is causal environment, not atmospheric environment.",
+    "downstream_use": "Repair remains open when false reassurance reaches closure even though environmental pressure from ritual halls, sanctioned gatherings, and protocol-bound assemblies could be removed without changing the route of action. The durable version needs place to drive consequences as concretely as if offering comfort that conceals genuine danger from.",
     "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality—a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
-    "repair_guidance": "Run this ceremonial formal false reassurance repair backward from failure: locate where false reassurance escaped environmental cost and anchor it to ritual halls, sanctioned gatherings, and protocol-bound assemblies. A ceremonial formal false reassurance revision is complete when scene logic collapses if those constraints vanish."
+    "repair_guidance": "Revision should begin at the beat where false reassurance currently succeeds on portable logic and then be rebuilt so local constraints in ritual halls, sanctioned gatherings, and protocol-bound assemblies alter choice sequence. Keep revising until a no-environment read fails by mechanism, not by sentence polish, especially around let the argument hinge on how characters interpret."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompting for ceremonial formal false reassurance should force false reassurance to abandon at least one attractive option because of ritual halls, sanctioned gatherings, and protocol-bound assemblies. Reject ceremonial formal false reassurance outputs that can relocate cross-family without structural edits."
+      "guidance": "Prompt shaping should force at least one abandoned option during false reassurance because of a pressure specific to ritual halls, sanctioned gatherings, and protocol-bound assemblies. If the generated scene keeps the same decision map after relocation, the prompt is still generic rather than governed by place A grounded pressure signal is the second action beat should turn."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "For ceremonial formal false reassurance continuity, record causality rather than summary by mapping how ritual halls, sanctioned gatherings, and protocol-bound assemblies changed access, witness exposure, and information order during false reassurance. A downstream ceremonial formal false reassurance editor should be able to test later scenes against those shifts."
+      "guidance": "Continuity notes need to preserve what ritual halls, sanctioned gatherings, and protocol-bound assemblies changed about access, witness exposure, and information timing once false reassurance unfolded. Later chapters should be testable against that map, including details such as treat protocol timing overriding urgency as something characters."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial work on ceremonial formal false reassurance should start at the paragraph where false reassurance resolves before the setting exacts a cost. Rework that ceremonial formal false reassurance moment until ritual halls, sanctioned gatherings, and protocol-bound assemblies changes route, hierarchy, or revelation timing."
+      "guidance": "Editorial targeting belongs on the first paragraph where the outcome could survive outside ritual halls, sanctioned gatherings, and protocol-bound assemblies with minimal structural edits A grounded pressure signal is the second action beat should turn. That paragraph is only resolved when location pressure changes leverage, route, or reveal timing in false reassurance."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "Dialogue in ceremonial formal false reassurance should carry strategic omission because speakers in ritual halls, sanctioned gatherings, and protocol-bound assemblies constantly price overhearing and retaliation. The ceremonial formal false reassurance exchange is strongest when unsaid information steers interpretation as much as spoken lines.",
-  "pacing_effect": "Let time pressure in ceremonial formal false reassurance come from what ritual halls, sanctioned gatherings, and protocol-bound assemblies permits or blocks at each beat. A smooth uninterrupted rush in ceremonial formal false reassurance often means place dynamics were never integrated."
+  "dialogue_effect": "Verbal beats should carry the friction of place: interruptions, witness awareness, and timing risk. Readers should hear strategy, not just information transfer.",
+  "pacing_effect": "Build rhythm from uneven windows of action: brief accelerations followed by stalls imposed by environment. If urgency stays uniform after removing place pressure, pacing is cosmetic."
 }

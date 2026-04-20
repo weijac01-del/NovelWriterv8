@@ -1,10 +1,10 @@
-# Scene Lexicon Pack Staging Validator Design (Corrective Pass 10)
+# Scene Lexicon Pack Staging Validator Design (Corrective Pass 11)
 
 ## Scope
 
-This pass validates the PR #5 replacement defect: staged records that looked unique only because they were prefixed with synthetic labels and clause reordering.
+This pass targets the remaining PR #5 blind spot: **plain-English noun-swapped mold reuse** in staged body fields after synthetic labels and named clause systems were already removed.
 
-Targeted fields (10):
+Targeted fields:
 - `repair_implication.downstream_use`
 - `repair_implication.repair_guidance`
 - `downstream_uses[0].guidance`
@@ -16,50 +16,46 @@ Targeted fields (10):
 - `dialogue_effect`
 - `pacing_effect`
 
-## Why PR #5 audit was insufficient
+## Why prior validator still falsely passed
 
-PR #5 used a clause signature based on `(lead_token, pivot_token, tail_token, length_bucket)`.
-That can be gamed by:
-1. injecting unique synthetic lead prefixes (for example `CipherGate`, `AxiomEdge`, `GasketKnot`),
-2. keeping the same clause framework while shuffling clause order.
+PR #5/10 layers correctly blocked synthetic codewords and named clause systems, but they did not directly fail repeated plain-English starter molds such as:
+- “Treat this record as unready if deleting...”
+- “For this revision, isolate a beat...”
+- “Flag any passage where setting detail is vivid yet causally idle...”
+- “Use this entry to demand non-transferable action...”
+- “Aim revision effort at the first transferable beat...”
+- continuity-note templates with noun substitution
+- repeated family+subtype labels used as uniqueness crutch
 
-## Validation layers used in this pass
+These can pass exact-sentence checks and still read like generator programs.
 
-### 1) Synthetic codeword-prefix detector
-- Flags sentence-leading CamelCase codewords and known synthetic label families.
-- Goal: prevent audit scaffolding from leaking into staged content records.
+## New detection layer for this pass
 
-### 2) Named clause-system detector
-- Detects explicit renamed frameworks such as:
-  - `mechanism rule / entry / acceptance test`
-  - `repair step one/two/three`
-  - `prompt rule / objective / generation check`
-  - `continuity dependency rule / invalid-state / ledger requirement`
-  - `editorial target / gate / rewrite rule`
-  - `dialogue audit / cue / dynamic`
-  - `pacing cue / audit / dynamic`
+### A) Plain-English mold family probes
 
-### 3) Permutation-invariant keyword-set detector
-- Compares keyword sets (order-insensitive) to catch the same three-clause framework even when clauses are reordered.
-- This is explicitly designed to fail the “same mold, shuffled clauses” trick.
+Regex/phrase-family probes are tracked globally (not same-family-only and not same-subtype-only) for mold families M1–M7.
 
-### 4) Scaffolding-register detector
-- Flags meta-instructional scaffolding style in content fields (label headers and framework-like prefixes).
-- Goal: records should read as editorial guidance, not validator script output.
+### B) Family+subtype repetition-crutch detector
 
-### 5) Legacy gain guards
-- Keep checks for old A–E family probes and exact-sentence reuse.
-- Exact sentence reuse across the 8 sentence-split fields must stay at peak 1.
+For each record/field, detect repeated full family+subtype labels inside the same guidance block.
+A high repetition count indicates template uniqueness crutch behavior.
+
+### C) Legacy guard layers (preserved)
+
+- exact sentence reuse (8 sentence-split fields),
+- synthetic codeword prefix checks,
+- named clause-system checks,
+- permutation-keyword checks,
+- legacy A–E family probes.
 
 ## Acceptance criteria
 
-- Synthetic codeword prefix hits = 0.
-- Named clause-system phrase hits = 0.
-- Permutation-invariant clause-system hits = 0.
-- Legacy A–E probes = 0.
-- Exact sentence reuse in the 8 tracked fields remains 0 repeated sentences (peak 1).
+- M1–M7 probe hits = 0 across staged pack.
+- Family+subtype repetition-crutch hits = 0.
+- Exact sentence reuse remains 0 repeated sentences (peak 1) in the 8 tracked fields.
+- Legacy scaffold and A–E guards stay at zero.
 
 ## Limits
 
-- Staging-only by design; this does not claim runtime promotion.
-- Human editorial review is still required for craft quality.
+- Staging-only; no runtime promotion or live validator wiring claims.
+- Human editorial review remains required.

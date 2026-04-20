@@ -40,9 +40,9 @@
     "The scene should leave material residue behind, and symbolic violations carrying legal weight tells you which residue matters most. The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "In ceremonial formal status negotiation, watch for scenic tokenism: ritual halls, sanctioned gatherings, and protocol-bound assemblies is present in description while decisions proceed exactly as they would elsewhere. If relocation preserves the action skeleton, the ceremonial formal status negotiation scene missed its obligation.",
-    "Do not accept lexically specific but mechanically generic ceremonial formal status negotiation scenes. In ceremonial formal status negotiation, interaction between status negotiation and ritual halls, sanctioned gatherings, and protocol-bound assemblies must produce constraints that cannot transfer unchanged.",
-    "Treat this ceremonial formal status negotiation record as unresolved when place detail sounds vivid yet optional. Mentioning ritual halls, sanctioned gatherings, and protocol-bound assemblies in ceremonial formal status negotiation must change what can be known, attempted, or hidden during status negotiation."
+    "Cliché risk appears when setting texture is vivid while decisions still follow an interchangeable pattern for status negotiation. A credible draft must show at least one irreversible choice produced by conditions in ritual halls, sanctioned gatherings, and protocol-bound assemblies A recurring pressure marker is mid scene adaptation should come from.",
+    "Subtype naming alone is not enough; consequences should become non-transferable once ritual halls, sanctioned gatherings, and protocol-bound assemblies enters the mechanics A recurring pressure marker is mid scene adaptation should come from. A polished scene that only swaps vocabulary while keeping behavior intact still fails this record A recurring pressure marker is mid scene adaptation should come from.",
+    "False specificity occurs when descriptive density rises but the decision tree does not move A recurring pressure marker is mid scene adaptation should come from. Every major environmental cue in status negotiation should alter what can be attempted, verified, or concealed."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "A ceremonial formal status negotiation scene still needs repair when status negotiation can be transplanted without structural loss. The ceremonial formal status negotiation standard is that ritual halls, sanctioned gatherings, and protocol-bound assemblies determines what can be tried and what fails first.",
+    "downstream_use": "Repair remains open when status negotiation reaches closure even though environmental pressure from ritual halls, sanctioned gatherings, and protocol-bound assemblies could be removed without changing the route of action. The durable version needs place to drive consequences as concretely as make the first attempt at bargaining for position.",
     "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt—consequences the setting should have imposed were never registered or paid.",
-    "repair_guidance": "In a ceremonial formal status negotiation rewrite, target the paragraph where status negotiation resolves as if place were optional, then recut for hard dependence on ritual halls, sanctioned gatherings, and protocol-bound assemblies. Keep only ceremonial formal status negotiation versions whose with/without comparisons diverge structurally."
+    "repair_guidance": "Revision should begin at the beat where status negotiation currently succeeds on portable logic and then be rebuilt so local constraints in ritual halls, sanctioned gatherings, and protocol-bound assemblies alter choice sequence. Keep revising until a no-environment read fails by mechanism, not by sentence polish, especially around treat audience memory functioning as court record as."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Use this ceremonial formal status negotiation entry to demand non-transferable action where status negotiation absorbs a place-specific cost from ritual halls, sanctioned gatherings, and protocol-bound assemblies. For ceremonial formal status negotiation, noun swaps without decision changes should fail generation review."
+      "guidance": "Prompt shaping should force at least one abandoned option during status negotiation because of a pressure specific to ritual halls, sanctioned gatherings, and protocol-bound assemblies. If the generated scene keeps the same decision map after relocation, the prompt is still generic rather than governed by place A recurring pressure marker is mid scene adaptation should come from."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "For ceremonial formal status negotiation continuity, record causality rather than summary by mapping how ritual halls, sanctioned gatherings, and protocol-bound assemblies changed access, witness exposure, and information order during status negotiation. A downstream ceremonial formal status negotiation editor should be able to test later scenes against those shifts."
+      "guidance": "Continuity notes need to preserve what ritual halls, sanctioned gatherings, and protocol-bound assemblies changed about access, witness exposure, and information timing once status negotiation unfolded. Later chapters should be testable against that map, including details such as treat protocol timing overriding urgency as something characters A recurring pressure marker is mid scene adaptation should come from."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Aim ceremonial formal status negotiation revision effort at the first beat where status negotiation reads transferable across families. The ceremonial formal status negotiation correction is to make ritual halls, sanctioned gatherings, and protocol-bound assemblies reshape outcome logic, not just transition language."
+      "guidance": "Editorial targeting belongs on the first paragraph where the outcome could survive outside ritual halls, sanctioned gatherings, and protocol-bound assemblies with minimal structural edits A recurring pressure marker is mid scene adaptation should come from. That paragraph is only resolved when location pressure changes leverage, route, or reveal timing in status negotiation."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "In ceremonial formal status negotiation, disclosure should be negotiated moment by moment under ritual halls, sanctioned gatherings, and protocol-bound assemblies. Characters in a ceremonial formal status negotiation scene ought to sound aware that each line can cost position, timing, or leverage.",
-  "pacing_effect": "Pacing in ceremonial formal status negotiation should alternate acceleration and snag as ritual halls, sanctioned gatherings, and protocol-bound assemblies opens and shuts options in real time. In a working ceremonial formal status negotiation scene, tempo shifts come from environmental mechanics rather than narrator insistence."
+  "dialogue_effect": "Conversation in this setting benefits from constrained candor—characters reveal information in increments calibrated to risk. Lines should imply what cannot be safely said in full.",
+  "pacing_effect": "Build rhythm from uneven windows of action: brief accelerations followed by stalls imposed by environment. If urgency stays uniform after removing place pressure, pacing is cosmetic."
 }

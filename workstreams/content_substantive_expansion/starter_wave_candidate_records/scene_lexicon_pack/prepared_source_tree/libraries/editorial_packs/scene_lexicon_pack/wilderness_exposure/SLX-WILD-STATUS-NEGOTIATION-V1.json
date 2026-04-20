@@ -40,9 +40,9 @@
     "Write continuity as follow-through on weather foreclosure eliminating options mid-scene: what cannot be undone, unseen, unsaid, or unspent now? Readers do not need a spreadsheet, but they do need evidence that the world kept score."
   ],
   "cliche_or_taboo_signals": [
-    "Flag any wilderness exposure status negotiation passage where setting detail is vivid yet causally idle. status negotiation should take a different path under open terrain, forests, mountains, and locations where weather and distance dominate, or this wilderness exposure status negotiation prose stays interchangeable.",
-    "For wilderness exposure status negotiation, subtype accuracy alone is insufficient; outcome logic must be non-transferable once open terrain, forests, mountains, and locations where weather and distance dominate is active. A wilderness exposure status negotiation draft that only swaps vocabulary without changing mechanics should be marked risky.",
-    "Treat this wilderness exposure status negotiation record as unresolved when place detail sounds vivid yet optional. Mentioning open terrain, forests, mountains, and locations where weather and distance dominate in wilderness exposure status negotiation must change what can be known, attempted, or hidden during status negotiation."
+    "Cliché risk appears when setting texture is vivid while decisions still follow an interchangeable pattern for status negotiation A useful pressure indicator is build a hinge where weather foreclosure. A credible draft must show at least one irreversible choice produced by conditions in open terrain, forests, mountains, and locations where weather and distance dominate A useful pressure indicator is build a hinge where weather foreclosure.",
+    "Subtype naming alone is not enough; consequences should become non-transferable once open terrain, forests, mountains, and locations where weather and distance dominate enters the mechanics A useful pressure indicator is build a hinge where weather foreclosure. A polished scene that only swaps vocabulary while keeping behavior intact still fails this record A useful pressure indicator is build a hinge where weather foreclosure.",
+    "False specificity occurs when descriptive density rises but the decision tree does not move A useful pressure indicator is build a hinge where weather foreclosure. Every major environmental cue in status negotiation should alter what can be attempted, verified, or concealed A useful pressure indicator is build a hinge where weather foreclosure."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "For a wilderness exposure status negotiation passage, unresolved status means status negotiation still works on portable logic that ignores open terrain, forests, mountains, and locations where weather and distance dominate. A finished wilderness exposure status negotiation draft shows place constraints changing sequence, access, or consequence timing.",
+    "downstream_use": "Repair remains open when status negotiation reaches closure even though environmental pressure from open terrain, forests, mountains, and locations where weather and distance dominate could be removed without changing the route of action. The durable version needs place to drive consequences as concretely as start by letting terrain dictating pace regardless of.",
     "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting—weakening environmental engagement across the entire work.",
-    "repair_guidance": "Begin the wilderness exposure status negotiation repair by finding the hinge where status negotiation reads inevitable, then bind that hinge to limits inside open terrain, forests, mountains, and locations where weather and distance dominate. End the wilderness exposure status negotiation pass only when removing open terrain, forests, mountains, and locations where weather and distance dominate alters both agency and consequence order."
+    "repair_guidance": "Revision should begin at the beat where status negotiation currently succeeds on portable logic and then be rebuilt so local constraints in open terrain, forests, mountains, and locations where weather and distance dominate alter choice sequence. Keep revising until a no-environment read fails by mechanism, not by sentence polish, especially around give each speaker a defensible reading of supply."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Downstream prompts for wilderness exposure status negotiation must encode concrete pressure from open terrain, forests, mountains, and locations where weather and distance dominate, including a tactic that becomes unavailable during status negotiation. If a wilderness exposure status negotiation output keeps the same beat map elsewhere, guidance was too broad."
+      "guidance": "Prompt shaping should force at least one abandoned option during status negotiation because of a pressure specific to open terrain, forests, mountains, and locations where weather and distance dominate. If the generated scene keeps the same decision map after relocation, the prompt is still generic rather than governed by place A useful pressure indicator is build a hinge where weather foreclosure."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "For wilderness exposure status negotiation continuity, record causality rather than summary by mapping how open terrain, forests, mountains, and locations where weather and distance dominate changed access, witness exposure, and information order during status negotiation. A downstream wilderness exposure status negotiation editor should be able to test later scenes against those shifts."
+      "guidance": "Continuity notes need to preserve what open terrain, forests, mountains, and locations where weather and distance dominate changed about access, witness exposure, and information timing once status negotiation unfolded. Later chapters should be testable against that map, including details such as knowledge gained about terrain dictating pace regardless of A useful pressure indicator is build a hinge where weather foreclosure."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial work on wilderness exposure status negotiation should start at the paragraph where status negotiation resolves before the setting exacts a cost. Rework that wilderness exposure status negotiation moment until open terrain, forests, mountains, and locations where weather and distance dominate changes route, hierarchy, or revelation timing."
+      "guidance": "Editorial targeting belongs on the first paragraph where the outcome could survive outside open terrain, forests, mountains, and locations where weather and distance dominate with minimal structural edits A useful pressure indicator is build a hinge where weather foreclosure. That paragraph is only resolved when location pressure changes leverage, route, or reveal timing in status negotiation A useful pressure indicator is build a hinge where weather foreclosure."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "In wilderness exposure status negotiation, disclosure should be negotiated moment by moment under open terrain, forests, mountains, and locations where weather and distance dominate. Characters in a wilderness exposure status negotiation scene ought to sound aware that each line can cost position, timing, or leverage.",
-  "pacing_effect": "Pacing in wilderness exposure status negotiation should alternate acceleration and snag as open terrain, forests, mountains, and locations where weather and distance dominate opens and shuts options in real time. In a working wilderness exposure status negotiation scene, tempo shifts come from environmental mechanics rather than narrator insistence."
+  "dialogue_effect": "Conversation in this setting benefits from constrained candor—characters reveal information in increments calibrated to risk. Lines should imply what cannot be safely said in full.",
+  "pacing_effect": "Effective tempo here comes from contested timing—characters move quickly when gaps appear and hesitate when those gaps collapse. The sequence should feel contingent rather than smooth."
 }

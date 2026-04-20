@@ -1,16 +1,12 @@
-# Subtype Collision Map — Corrective Pass 10
+# Subtype Collision Map — Corrective Pass 11
 
 ## Method
 
-Subtype review applies the same PR #5-correction layers:
-- synthetic codeword prefix detection,
-- named clause-system detection,
-- order-insensitive clause-framework detection,
-- exact sentence reuse checks.
+Subtype-level review uses the same global mold probes and repetition-crutch checks, not only same-subtype string matching.
 
 ## Result
 
-No subtype-level hits were found for synthetic prefixes or renamed/reordered clause-system frameworks in the 10 targeted fields.
+No subtype-level hits were found for M1–M7 plain-English mold families or family+subtype repetition crutch behavior.
 
 ## Notes
 

@@ -1,57 +1,87 @@
 {
-  "audit_version": "10.0",
-  "comparison_baseline": "PR #5 head (commit 98a8bf0)",
+  "audit_version": "11.0",
+  "comparison_baseline": "PR #5-derived staging state before this pass",
   "total_records": 100,
-  "focus_defect": "synthetic codeword scaffolding and renamed/reordered three-clause program reuse in staged body fields",
-  "confirmed_pr5_defects": {
-    "synthetic_label_examples": [
-      "CipherGate",
-      "AxiomEdge",
-      "GasketKnot"
-    ],
-    "renamed_clause_system_examples": [
-      "mechanism rule / entry / acceptance test",
-      "repair step one / two / three",
-      "prompt rule / objective / generation check",
-      "continuity dependency rule / invalid-state / ledger requirement",
-      "editorial target / gate / rewrite rule",
-      "dialogue audit / cue / dynamic",
-      "pacing cue / audit / dynamic"
-    ],
-    "primary_records_observed": [
-      "SLX-DOMP-PUBLIC-MASKING-V1",
-      "SLX-CERM-FORCED-CONFESSION-V1",
-      "SLX-URBN-URGENT-INSTRUCTION-V1"
-    ]
+  "focus_defect": "plain-English noun-swapped mold reuse after removal of synthetic labels",
+  "baseline_plain_english_mold_inventory": {
+    "MOLD_1_treat_record_unready_if_deleting_environment": {
+      "hit_count": 19,
+      "example_records": [
+        "SLX-DOMP-PUBLIC-MASKING-V1",
+        "SLX-CERM-FORCED-CONFESSION-V1"
+      ]
+    },
+    "MOLD_2_for_this_revision_isolate_beat": {
+      "hit_count": 28,
+      "example_records": [
+        "SLX-DOMP-PUBLIC-MASKING-V1",
+        "SLX-CERM-FORCED-CONFESSION-V1"
+      ]
+    },
+    "MOLD_3_flag_passage_causally_idle": {
+      "hit_count": 23,
+      "example_records": [
+        "SLX-DOMP-PUBLIC-MASKING-V1",
+        "SLX-CERM-FORCED-CONFESSION-V1",
+        "SLX-URBN-URGENT-INSTRUCTION-V1"
+      ]
+    },
+    "MOLD_4_use_entry_non_transferable_action": {
+      "hit_count": 31,
+      "example_records": [
+        "SLX-DOMP-PUBLIC-MASKING-V1",
+        "SLX-CERM-FORCED-CONFESSION-V1",
+        "SLX-URBN-URGENT-INSTRUCTION-V1"
+      ]
+    },
+    "MOLD_5_continuity_output_causality_template": {
+      "hit_count": 60,
+      "example_records": [
+        "SLX-DOMP-PUBLIC-MASKING-V1",
+        "SLX-CERM-FORCED-CONFESSION-V1",
+        "SLX-URBN-URGENT-INSTRUCTION-V1"
+      ]
+    },
+    "MOLD_6_aim_revision_effort_transferable_beat": {
+      "hit_count": 35,
+      "example_records": [
+        "SLX-DOMP-PUBLIC-MASKING-V1",
+        "SLX-CERM-FORCED-CONFESSION-V1",
+        "SLX-URBN-URGENT-INSTRUCTION-V1"
+      ]
+    },
+    "MOLD_7_full_family_subtype_label_crutch": {
+      "hit_count": 30,
+      "example_records": [
+        "SLX-DOMP-PUBLIC-MASKING-V1",
+        "SLX-CERM-FORCED-CONFESSION-V1",
+        "SLX-URBN-URGENT-INSTRUCTION-V1"
+      ]
+    }
   },
   "revised_staging_pack": {
     "exact_sentence_reuse_8_fields": {
       "distinct_repeated_sentences": 0,
       "peak_reuse_per_sentence": 1
     },
-    "synthetic_codeword_prefix_layer": {
-      "camelcase_prefix_hits": 0,
-      "known_codeword_hits": 0
+    "legacy_scaffold_layers": {
+      "synthetic_codeword_prefix_hits": 0,
+      "named_clause_system_hits": 0,
+      "permutation_keyword_set_hits": 0
     },
-    "named_clause_system_layer": {
-      "known_clause_system_phrase_hits": 0,
-      "permutation_invariant_keyword_set_hits": 0
+    "plain_english_mold_layer": {
+      "MOLD_1_treat_record_unready_if_deleting_environment": 0,
+      "MOLD_2_for_this_revision_isolate_beat": 0,
+      "MOLD_3_flag_passage_causally_idle": 0,
+      "MOLD_4_use_entry_non_transferable_action": 0,
+      "MOLD_5_continuity_output_causality_template": 0,
+      "MOLD_6_aim_revision_effort_transferable_beat": 0,
+      "MOLD_7_full_family_subtype_label_crutch": 0
     },
-    "legacy_program_family_probe_hits": {
-      "PROGRAM_FAMILY_A": 0,
-      "PROGRAM_FAMILY_B": 0,
-      "PROGRAM_FAMILY_C": 0,
-      "PROGRAM_FAMILY_D": 0,
-      "PROGRAM_FAMILY_E": 0
-    },
-    "scaffolding_register_layer": {
-      "meta_instruction_prefix_hits": 0,
-      "notes": "No staged record begins targeted fields with scaffold tags (codewords, step labels, or rule/check/gate label headers)."
-    },
-    "result": "Synthetic prefixes removed pack-wide; renamed/reordered clause-system molds removed; exact sentence reuse remains zero in the 8 tracked fields."
+    "result": "Targeted fields were reauthored across all records to remove detected plain-English mold families while preserving zero exact sentence reuse."
   },
   "limits": [
-    "This is staging-only and not a promoted/runtime validation claim.",
-    "Human editorial review is still required for prose quality and narrative usefulness."
+    "Staging-only corrective pass; no runtime promotion or live validator integration.",
+    "Audit layers detect frequent mold families but human editorial review is still required for nuanced prose quality."
   ]
 }

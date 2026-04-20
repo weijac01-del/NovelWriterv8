@@ -1,29 +1,25 @@
-# Scene Lexicon Pack Staging Integration Notes (Corrective Pass 10)
+# Scene Lexicon Pack Staging Integration Notes (Corrective Pass 11)
 
 ## Integration posture
 
 - Scope remains staging-only under `workstreams/content_substantive_expansion/.../scene_lexicon_pack`.
-- No promotion to runtime content.
+- No runtime promotion.
 - No live validator/test surface modifications.
 
-## PR #5 correction applied
+## Correction focus in this pass
 
-This pass removed two PR #5 failure modes across all 100 staged records:
-1. synthetic codeword prefixes inside content fields,
-2. renamed/reordered three-clause scaffolding frameworks.
+Earlier passes removed codeword and named-clause scaffolding, but plain-English noun-swapped molds remained.
+This pass reauthored targeted fields across all 100 records to remove those mold families and reduce family+subtype label repetition.
 
 ## What changed
 
-- Reauthored the 10 targeted body fields in the full staged pack.
-- Replaced the gameable clause-signature-only framing with layered detection in docs/audit:
-  - codeword prefix detection,
-  - named clause-system detection,
-  - permutation-invariant clause-system detection,
-  - scaffolding-register checks,
-  - preserved exact-sentence and legacy-family guard checks.
+- Reauthored 10 targeted body fields pack-wide.
+- Added explicit plain-English mold detection (M1–M7) in staging audit artifacts.
+- Added family+subtype label-crutch detection.
+- Preserved sentence-level zero-reuse guard in 8 tracked fields.
 
 ## Truthful readiness
 
 - Still staging-only.
-- Not runtime-ready or promotion-ready.
+- Not runtime-ready/promotion-ready.
 - Human editorial review remains required.
