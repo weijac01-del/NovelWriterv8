@@ -1,12 +1,12 @@
 {
-  "archetype_label": "Exhausted caretaker \u2014 family anchor",
+  "archetype_label": "Exhausted caretaker — family anchor",
   "cadence_profile": {
     "interruption_style": "deadline reminders interruptions under pressure",
     "pause_style": "care-check interruptions pauses when recalibrating",
     "sentence_shape": "chore-sequencing directives with clipped follow-through",
     "turn_length_bias": "brief under urgency, extends only for risk framing"
   },
-  "definition": "Exhausted caretaker \u2014 family anchor is a reusable voice-control record for domestic crisis management with chronic emotional labor overload with distinct cadence, social pressure behavior, and failure modes.",
+  "definition": "Exhausted caretaker — family anchor is a reusable voice-control record for domestic crisis management with chronic emotional labor overload with distinct cadence, social pressure behavior, and failure modes.",
   "dialogue_markers": [
     "chore-sequencing directives",
     "care-check interruptions",
@@ -15,15 +15,15 @@
   "directness_profile": "Household exhausted voice: care through routine under depletion.",
   "downstream_uses": [
     {
-      "guidance": "When generating new lines, enforce the domestic care labor during chronic overload turn-shape and lexical boundaries so responses stay operationally plausible for VP-EXH-HOUSEHOLD-V1.",
+      "guidance": "The generation pass should sound like domestic crisis management with chronic emotional labor overload, not a generic archetype. Keep chore-sequencing directives in the spine, preserve care-check interruptions, and use deadline reminders as the pressure tell rather than borrowing triage category calls from the paired record.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "During review, flag passages where VP-EXH-HOUSEHOLD-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
+      "guidance": "Mark drift the moment the scene drops chore-sequencing directives, stops performing the status behavior 'Exercises status through routines that keep everyone fed, safe, and moving', or reaches for triage category calls instead of this record's own pressure cues.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "For revision passes, restore stress-shift progression specific to domestic care labor during chronic overload, then re-check false-note signals and linked construct alignment.",
+      "guidance": "Use the repair pass to put care-check interruptions back on the page, then recover 'Intimacy surfaces as practical noticing rather than elaborate reassurance' and 'Stress shortens patience into task lists, clipped reminders, and guilt flashes'. Do not polish wording until the record stops resembling triage category calls/stabilize-and-move commands.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "historical"
   ],
   "hedging_profile": "mid",
-  "humor_profile": "Humor is weary and practical, used to keep others functional without false optimism. In this variant (family anchor), humor cadence must remain compatible with domestic crisis management with chronic emotional labor overload.",
+  "humor_profile": "Keep humor specific to the role: tired domestic understatement that keeps the room moving. Once the scene starts borrowing the sibling's triage category calls-style energy, the humor has already gone off-model.",
   "idiolect": {
     "directness": "mid",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "VP-EXH-HOUSEHOLD-V1 needs this diction lane to keep lexical choices consistent with domestic care labor during chronic overload, preventing cross-family register bleed.",
+      "rationale": "DP-RURAL-MANUAL-LABOR-V1 supports the voice because its register can hold eat, sleep, and keys while the speaker manages domestic crisis management with chronic emotional labor overload; looser diction would blur this record into its pair.",
       "record_id": "DP-RURAL-MANUAL-LABOR-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "VP-EXH-HOUSEHOLD-V1 routes to PREC-PACE-MEDIUM-HOLDING-V1 because failures in domestic care labor during chronic overload scenes present as this precedent's diagnostic signature.",
+      "rationale": "The repair precedent is PREC-PACE-MEDIUM-HOLDING-V1 because it covers the kind of collapse this record suffers—specific markers disappear, domestic crisis management with chronic emotional labor overload becomes non-credible, and the paired record's habits start reading as acceptable.",
       "record_id": "PREC-PACE-MEDIUM-HOLDING-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_voice_pack_richness_rewrite_exhausted_caretaker",
-    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-EXH-HOUSEHOLD-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to domestic care labor during chronic overload.",
+    "method": "staging_voice_pack_family_anchor_shell_break",
+    "notes": "The record was revised again after audit showed shell reuse. Changes in this pass make the diagnostics, repair path, and optional fields answer to chore-sequencing directives, deadline reminders, the intimacy rule 'Intimacy surfaces as practical noticing rather than elaborate reassurance', and the pressure behavior 'Stress shortens patience into task lists, clipped reminders, and guilt flashes' instead of a family boilerplate sentence.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-EXH-HOUSEHOLD-V1",
   "repair_implication": {
-    "downstream_use": "Used to recover voice fidelity in domestic care labor during chronic overload scenes where dialogue drift flattens role-specific control patterns.",
-    "failure_if_ignored": "If ignored in domestic care labor during chronic overload beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
-    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
+    "downstream_use": "Use this entry to repair passages that should carry domestic crisis management with chronic emotional labor overload but instead slip into sibling-family phrasing. Its value is recovering deadline reminders without losing the social stance 'Exercises status through routines that keep everyone fed, safe, and moving'.",
+    "failure_if_ignored": "If no one repairs with VP-EXH-HOUSEHOLD-V1, the scene keeps the event sequence but drops the voice boundary: care-check interruptions disappears, the pressure behavior 'Stress shortens patience into task lists, clipped reminders, and guilt flashes' blurs, and the sibling record's habits start overriding chore-sequencing directives.",
+    "repair_guidance": "First put the record back in its job context of domestic crisis management with chronic emotional labor overload. That means restoring chore-sequencing directives, keeping care-check interruptions active, and making sure deadline reminders appears before any cosmetic line edits."
   },
   "role_context": "domestic crisis management with chronic emotional labor overload",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence appears when emotional bandwidth is depleted but duties continue. In this variant (family anchor), silence should track Stress shortens patience into task lists, clipped reminders, and guilt flashes.",
+  "silence_behavior": "When this record pauses, it does so to keep emotion from spilling while the duty list is reordered. Under pressure that quiet should bend toward 'Stress shortens patience into task lists, clipped reminders, and guilt flashes', not collapse into generic hesitation.",
   "status_behavior": "Exercises status through routines that keep everyone fed, safe, and moving.",
   "stress_shift": "Stress shortens patience into task lists, clipped reminders, and guilt flashes.",
   "support_strength": "high"

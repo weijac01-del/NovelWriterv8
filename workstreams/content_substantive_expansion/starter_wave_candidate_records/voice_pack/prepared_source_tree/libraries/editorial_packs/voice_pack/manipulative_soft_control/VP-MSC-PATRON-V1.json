@@ -1,12 +1,12 @@
 {
-  "archetype_label": "Manipulative soft-control \u2014 elite patron",
+  "archetype_label": "Manipulative soft-control — elite patron",
   "cadence_profile": {
     "interruption_style": "soft ultimatum compliments interruptions under pressure",
     "pause_style": "access-gate hints pauses when recalibrating",
     "sentence_shape": "favor-accounting reminders with clipped follow-through",
     "turn_length_bias": "brief under urgency, extends only for risk framing"
   },
-  "definition": "Manipulative soft-control \u2014 elite patron is a reusable voice-control record for resource-gatekeeping relationships framed as mentorship or sponsorship with distinct cadence, social pressure behavior, and failure modes.",
+  "definition": "Manipulative soft-control — elite patron is a reusable voice-control record for resource-gatekeeping relationships framed as mentorship or sponsorship with distinct cadence, social pressure behavior, and failure modes.",
   "dialogue_markers": [
     "favor-accounting reminders",
     "access-gate hints",
@@ -15,15 +15,15 @@
   "directness_profile": "Patron soft-control voice: transactional warmth with hidden invoices.",
   "downstream_uses": [
     {
-      "guidance": "When generating new lines, enforce the status-gated patronage and favor economics turn-shape and lexical boundaries so responses stay operationally plausible for VP-MSC-PATRON-V1.",
+      "guidance": "Treat VP-MSC-PATRON-V1 as a control record for resource-gatekeeping relationships framed as mentorship or sponsorship: open on favor-accounting reminders, let access-gate hints steer the turn, and let soft ultimatum compliments arrive only when pressure is visible. Pulling in love-bomb pivots breaks the distinction.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "During review, flag passages where VP-MSC-PATRON-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
+      "guidance": "Reviewers should treat VP-MSC-PATRON-V1 as broken if the intimacy rule 'Performs intimacy as selective favor while keeping obligations implicit' is replaced by generic warmth, if the pressure response 'Stress reveals transactional scorekeeping and threat of withdrawal' never arrives, or if the line borrows love-bomb pivots from the paired record.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "For revision passes, restore stress-shift progression specific to status-gated patronage and favor economics, then re-check false-note signals and linked construct alignment.",
+      "guidance": "Repair this voice in layers: rebuild the line around favor-accounting reminders, keep soft ultimatum compliments for the pressure beat, and make sure the social stance returns to 'Exerts status by controlling access, introductions, and career oxygen' rather than the sibling's love-bomb pivots habits.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "historical"
   ],
   "hedging_profile": "mid",
-  "humor_profile": "Humor is strategically flattering and designed to lower resistance before leverage. In this variant (elite patron), humor cadence must remain compatible with resource-gatekeeping relationships framed as mentorship or sponsorship.",
+  "humor_profile": "The comic release, when present, is velvet-room flattery with a hidden reminder about who owns access. It should still preserve the underlying social logic of 'Performs intimacy as selective favor while keeping obligations implicit' instead of sliding into generic banter.",
   "idiolect": {
     "directness": "low",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "VP-MSC-PATRON-V1 needs this diction lane to keep lexical choices consistent with status-gated patronage and favor economics, preventing cross-family register bleed.",
+      "rationale": "The diction construct matters here because scenes in resource-gatekeeping relationships framed as mentorship or sponsorship lean on the semantic field behind opportunity and access. DP-ARISTOCRATIC-COURTLY-V1 supplies that field and protects the record's distinct texture.",
       "record_id": "DP-ARISTOCRATIC-COURTLY-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "VP-MSC-PATRON-V1 routes to PREC-VOICE-HIGH2-CASCADE-V1 because failures in status-gated patronage and favor economics scenes present as this precedent's diagnostic signature.",
+      "rationale": "When VP-MSC-PATRON-V1 drifts, the scene does not merely lose flavor; it loses its governing social logic. PREC-VOICE-HIGH2-CASCADE-V1 is linked because it addresses that exact pattern of voice failure for resource-gatekeeping relationships framed as mentorship or sponsorship.",
       "record_id": "PREC-VOICE-HIGH2-CASCADE-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_voice_pack_richness_rewrite_manipulative_soft_control",
-    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-MSC-PATRON-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to status-gated patronage and favor economics.",
+    "method": "staging_voice_pack_elite_patron_shell_break",
+    "notes": "This corrective rewrite focuses on staged-source distinctness rather than live promotion. It breaks the old template overlap with VP-MSC-CULT-V1 by giving VP-MSC-PATRON-V1 its own downstream instructions around favor-accounting reminders and access-gate hints, a provenance note that names resource-gatekeeping relationships framed as mentorship or sponsorship, and linked-construct reasoning keyed to DP-ARISTOCRATIC-COURTLY-V1 and PREC-VOICE-HIGH2-CASCADE-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-MSC-PATRON-V1",
   "repair_implication": {
-    "downstream_use": "Used to recover voice fidelity in status-gated patronage and favor economics scenes where dialogue drift flattens role-specific control patterns.",
-    "failure_if_ignored": "If ignored in status-gated patronage and favor economics beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
-    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
+    "downstream_use": "Bring in VP-MSC-PATRON-V1 when dialogue needs its governing voice mechanics restored for resource-gatekeeping relationships framed as mentorship or sponsorship. The record is especially useful when passages lose favor-accounting reminders and the beat starts sounding like love-bomb pivots.",
+    "failure_if_ignored": "Leaving this record unused makes resource-gatekeeping relationships framed as mentorship or sponsorship scenes unreliable. The prose may still move, but it no longer signals favor-accounting reminders, the right social stance 'Exerts status by controlling access, introductions, and career oxygen', or the distinction from love-bomb pivots-driven sibling speech.",
+    "repair_guidance": "Repair from the social mechanics inward: restore 'Exerts status by controlling access, introductions, and career oxygen', make 'Performs intimacy as selective favor while keeping obligations implicit' visible in the contact beat, and then reseat favor-accounting reminders/access-gate hints so the stress turn can land as 'Stress reveals transactional scorekeeping and threat of withdrawal'."
   },
   "role_context": "resource-gatekeeping relationships framed as mentorship or sponsorship",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is used as social pressure, forcing targets to fill relational debt. In this variant (elite patron), silence should track Stress reveals transactional scorekeeping and threat of withdrawal.",
+  "silence_behavior": "Treat quiet beats as chances to let the petitioner feel the cost of access before the offer resumes. They are part of the record's control system for resource-gatekeeping relationships framed as mentorship or sponsorship and should hand cleanly back into favor-accounting reminders, access-gate hints, or soft ultimatum compliments.",
   "status_behavior": "Exerts status by controlling access, introductions, and career oxygen.",
   "stress_shift": "Stress reveals transactional scorekeeping and threat of withdrawal.",
   "support_strength": "high"

@@ -1,12 +1,12 @@
 {
-  "archetype_label": "Spiritually restrained \u2014 vowed ascetic",
+  "archetype_label": "Spiritually restrained — vowed ascetic",
   "cadence_profile": {
     "interruption_style": "minimalist assent/decline interruptions under pressure",
     "pause_style": "renunciation statements pauses when recalibrating",
     "sentence_shape": "vow-repetition lines with clipped follow-through",
     "turn_length_bias": "brief under urgency, extends only for risk framing"
   },
-  "definition": "Spiritually restrained \u2014 vowed ascetic is a reusable voice-control record for self-denying discipline voice centered on oath maintenance and restraint with distinct cadence, social pressure behavior, and failure modes.",
+  "definition": "Spiritually restrained — vowed ascetic is a reusable voice-control record for self-denying discipline voice centered on oath maintenance and restraint with distinct cadence, social pressure behavior, and failure modes.",
   "dialogue_markers": [
     "vow-repetition lines",
     "renunciation statements",
@@ -15,15 +15,15 @@
   "directness_profile": "Vowed restrained voice: oath-preserving minimalism under strain.",
   "downstream_uses": [
     {
-      "guidance": "When generating new lines, enforce the oath-preserving ascetic restraint practice turn-shape and lexical boundaries so responses stay operationally plausible for VP-SPR-VOWED-V1.",
+      "guidance": "When composing with VP-SPR-VOWED-V1, prioritize vow-repetition lines plus renunciation statements; reserve minimalist assent/decline for escalation beats so the line stays rooted in self-denying discipline voice centered on oath maintenance and restraint instead of sliding into ritualized prompts-style sibling behavior.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "During review, flag passages where VP-SPR-VOWED-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
+      "guidance": "A diagnostic failure is present when the speaker no longer sounds like self-denying discipline voice centered on oath maintenance and restraint: renunciation statements disappears, the intimacy stance 'Offers intimacy by sharing discipline practice, not by absolving others' is flattened, and sibling tells such as ritualized prompts start showing up.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "For revision passes, restore stress-shift progression specific to oath-preserving ascetic restraint practice, then re-check false-note signals and linked construct alignment.",
+      "guidance": "Revision should recover the structural tells first—vow-repetition lines, renunciation statements, minimalist assent/decline—and only then tune sentence polish. The pass is incomplete if 'Treats status as obligation to model restraint rather than advise others' or 'Offers intimacy by sharing discipline practice, not by absolving others' is still missing.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "gothic"
   ],
   "hedging_profile": "low",
-  "humor_profile": "Humor is gentle and sparing, aimed at humility rather than dominance. In this variant (vowed ascetic), humor cadence must remain compatible with self-denying discipline voice centered on oath maintenance and restraint.",
+  "humor_profile": "This record's humor is austere, self-directed humor that keeps pride from swelling, not generic levity. Use it to modulate self-denying discipline voice centered on oath maintenance and restraint without softening the status move 'Treats status as obligation to model restraint rather than advise others'.",
   "idiolect": {
     "directness": "low",
     "formality": "high",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "VP-SPR-VOWED-V1 needs this diction lane to keep lexical choices consistent with oath-preserving ascetic restraint practice, preventing cross-family register bleed.",
+      "rationale": "The diction link points to DP-RELIGIOUS-DEVOTIONAL-V1 so this record can speak its role truthfully: scenes inside self-denying discipline voice centered on oath maintenance and restraint want vow/discipline vocabulary and not the softer or flashier phrasing of sibling records.",
       "record_id": "DP-RELIGIOUS-DEVOTIONAL-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "VP-SPR-VOWED-V1 routes to PREC-PACE-LOW-LOCAL-V1 because failures in oath-preserving ascetic restraint practice scenes present as this precedent's diagnostic signature.",
+      "rationale": "The precedent link goes to PREC-PACE-LOW-LOCAL-V1 because this record usually fails by losing vow-repetition lines and sliding away from 'Treats status as obligation to model restraint rather than advise others'. That defect signature matches the precedent better than a generic voice fix.",
       "record_id": "PREC-PACE-LOW-LOCAL-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_voice_pack_richness_rewrite_spiritually_restrained",
-    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-SPR-VOWED-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to oath-preserving ascetic restraint practice.",
+    "method": "staging_voice_pack_vowed_ascetic_shell_break",
+    "notes": "Second corrective staging pass: this entry now names its own failure signs through vow-repetition lines/renunciation statements, points at DP-RELIGIOUS-DEVOTIONAL-V1 and PREC-PACE-LOW-LOCAL-V1 for record-specific reasons, and no longer shares the old pack-wide rewrite receipt used across sibling files such as VP-SPR-CONFESSOR-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-SPR-VOWED-V1",
   "repair_implication": {
-    "downstream_use": "Used to recover voice fidelity in oath-preserving ascetic restraint practice scenes where dialogue drift flattens role-specific control patterns.",
-    "failure_if_ignored": "If ignored in oath-preserving ascetic restraint practice beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
-    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
+    "downstream_use": "This repair record matters in revisions where self-denying discipline voice centered on oath maintenance and restraint has been flattened. It restores the practical combination of vow-repetition lines, minimalist assent/decline, and the status move 'Treats status as obligation to model restraint rather than advise others'.",
+    "failure_if_ignored": "Without this voice correction, passages lose the difference between VP-SPR-VOWED-V1 and its pair: pressure no longer lands as 'Stress compresses speech into vow formulas, refusals, and embodied endurance', the status move 'Treats status as obligation to model restraint rather than advise others' weakens, and sibling cues like ritualized prompts start reading as acceptable substitutions.",
+    "repair_guidance": "Work in sequence: recover the marker spine (vow-repetition lines, renunciation statements), reintroduce the pressure behavior 'Stress compresses speech into vow formulas, refusals, and embodied endurance', and finish by clearing out sibling bleed such as ritualized prompts."
   },
   "role_context": "self-denying discipline voice centered on oath maintenance and restraint",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is devotional discipline and a primary mode of self-governance. In this variant (vowed ascetic), silence should track Stress compresses speech into vow formulas, refusals, and embodied endurance.",
+  "silence_behavior": "Use silence to return the body to discipline before another vow-bound sentence is given. It is part of how the speaker manages self-denying discipline voice centered on oath maintenance and restraint, so the quiet beat should still feel connected to 'Treats status as obligation to model restraint rather than advise others' and never read as empty placeholder pause.",
   "status_behavior": "Treats status as obligation to model restraint rather than advise others.",
   "stress_shift": "Stress compresses speech into vow formulas, refusals, and embodied endurance.",
   "support_strength": "high"

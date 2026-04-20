@@ -1,40 +1,79 @@
 # Validator Design — voice_pack staging integration
 
 ## Scope
-Validation requirements for integrating staged `voice_pack` records into live source and promotion lanes, with both pairwise and pack-wide anti-boilerplate enforcement.
+Validation requirements for integrating staged `voice_pack` records into live source and promotion lanes. The validator must inspect the staged source tree itself, not only live source or promoted runtime summaries.
+
+## Required entrypoint
+1. **staged_voice_pack_source_tree_validation**  
+   Run over `prepared_source_tree/libraries/editorial_packs/voice_pack/**/*.json` before any copy into live source. Parse every staged file, validate against `VoiceArchetypeRecord`, and stop immediately on parse/model failure with explicit file-path diagnostics.
 
 ## Pairwise distinctness checks
-1. **pairwise_runtime_summary_duplication**  
+2. **pairwise_runtime_summary_duplication**  
    Fail if sibling records within the same archetype family share identical normalized runtime summaries.
-2. **pairwise_stress_shift_duplication**  
+3. **pairwise_stress_shift_duplication**  
    Fail if sibling `stress_shift` values normalize to the same string.
-3. **pairwise_repair_implication_duplication**  
+4. **pairwise_repair_implication_duplication**  
    Fail if sibling `repair_implication` objects are materially identical after normalization.
-4. **pairwise_dialogue_marker_duplication**  
+5. **pairwise_dialogue_marker_duplication**  
    Fail if sibling `dialogue_markers` sets are equivalent.
-5. **pairwise_interiority_marker_duplication**  
+6. **pairwise_interiority_marker_duplication**  
    Fail if sibling `interiority_markers` sets are equivalent.
-6. **pairwise_linked_construct_rationale_duplication**  
+7. **pairwise_linked_construct_rationale_duplication**  
    Fail if sibling records share both linked target IDs and near-identical rationale text.
-7. **archetype_same_skeleton_fingerprint**  
+8. **archetype_same_skeleton_fingerprint**  
    Build fingerprint over role_context + status_behavior + intimacy_behavior + stress_shift + cadence + preferred_terms; fail on sibling fingerprint collision.
 
-## Pack-wide richness and anti-boilerplate checks
-8. **pack_wide_repair_implication_boilerplate_reuse**  
-   Fail when normalized `repair_implication.downstream_use` or `repair_implication.failure_if_ignored` repeats above threshold across dissimilar records.
-9. **pack_wide_downstream_use_guidance_boilerplate_reuse**  
-   Fail when `downstream_uses[].guidance` strings show high n-gram overlap and differ only by record IDs/placeholders.
-10. **pack_wide_provenance_note_template_reuse**  
-   Fail on provenance methods/notes matching template signatures (e.g., single method value and role-ID-substituted note shells).
-11. **pack_wide_linked_construct_rationale_shell_reuse**  
-   Fail when linked-construct rationales are repeated scaffold text across unrelated archetype families.
-12. **optional_field_invariance_scaffold_check**  
-   For optional fields present in many records (`humor_profile`, `silence_behavior`, others), fail if uniqueness ratio is below threshold and semantic variance is weak.
-13. **generic_role_context_and_behavior_text_check**  
-   Fail records with generic role/status/intimacy text via denylist, low-specificity token counts, and low unique-content ratio.
+## Pack-wide shell and boilerplate checks
+9. **pack_wide_downstream_generation_shell_reuse**  
+   Inspect `downstream_uses[use_case=controlled_generation].guidance`; fail when normalized scaffolds differ only by record IDs, linked IDs, or role-context slot substitution.
+10. **pack_wide_downstream_diagnostics_shell_reuse**  
+    Inspect `downstream_uses[use_case=diagnostics].guidance`; fail when diagnostics language reuses the same sentence frame with only sibling or role substitutions.
+11. **pack_wide_downstream_repair_shell_reuse**  
+    Inspect `downstream_uses[use_case=repair].guidance`; fail when revision guidance reuses the same repair-order shell across records.
+12. **pack_wide_repair_downstream_use_shell_reuse**  
+    Inspect `repair_implication.downstream_use`; fail when role-context substitution is the only substantive difference.
+13. **pack_wide_repair_failure_shell_reuse**  
+    Inspect `repair_implication.failure_if_ignored`; fail when collapse/failure consequences share the same scaffold across records.
+14. **pack_wide_repair_guidance_shell_reuse**  
+    Inspect `repair_implication.repair_guidance`; fail when records share the same repair-order sentence shell.
+15. **pack_wide_provenance_note_template_reuse**  
+    Inspect `provenance.notes`; fail on rewrite-receipt templates that only swap record IDs, sibling IDs, or role-context phrases.
+16. **pack_wide_linked_construct_rationale_shell_reuse**  
+    Inspect every `linked_constructs[].rationale`; fail when diction or repair-route rationales reuse the same scaffold across unrelated records.
+17. **optional_field_humor_profile_shell_reuse**  
+    Inspect `humor_profile`; fail when lead sentences or pressure clauses collapse into shared pair shells.
+18. **optional_field_silence_behavior_shell_reuse**  
+    Inspect `silence_behavior`; fail when pause semantics are expressed with reusable family scaffolds rather than record-specific logic.
+19. **optional_field_invariance_scaffold_check**  
+    For any other optional string field present across many records, fail if uniqueness ratio is low and semantic variance is weak.
+20. **generic_role_context_and_behavior_text_check**  
+    Fail records with generic role/status/intimacy text via denylist, low-specificity token counts, and low unique-content ratio.
 
-## Implementation notes
-- Normalize by lowercasing, punctuation stripping, whitespace folding, and record-id placeholder replacement.
-- Report all failing record IDs with offending field excerpts and similarity scores.
-- Fail open: parse/model errors must stop promotion with explicit diagnostics.
-- Run pack-wide checks before promotion manifest/runtime regeneration to avoid propagating weak scaffolds.
+## Detection rules
+- Normalize with lowercase, punctuation stripping, whitespace folding, record-ID placeholder replacement, linked-ID placeholder replacement, and family-label placeholder replacement.
+- Run both:
+  - exact normalized collision checks
+  - similarity checks over token trigrams or 4-grams with a configurable threshold
+- Treat sibling-pair shell reuse and pack-wide shell reuse as separate failure classes; both must report.
+- Keep check names stable so a later integration PR can wire them directly into repo validation.
+
+## Failure reporting contract
+- Report failing check name.
+- Report exact staged file path(s) and record ID(s).
+- Report offending field path(s) (for example `downstream_uses[1].guidance`).
+- Report normalized-signature excerpt and similarity score.
+- Report whether failure is:
+  - pairwise duplicate
+  - pack-wide shell reuse
+  - optional-field invariance
+  - schema/model failure
+- Fail open: no silent demotion to warnings for staged-source validation failures.
+
+## Execution order
+1. parse + `VoiceArchetypeRecord` validation
+2. pairwise duplicate checks
+3. pack-wide shell checks
+4. optional-field invariance checks
+5. explicit staged-source-tree verification report emission
+
+Run all staged-source checks before promotion manifest/runtime regeneration so weak scaffolds cannot propagate forward.

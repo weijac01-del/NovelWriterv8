@@ -6,6 +6,7 @@ Deliverables in this folder provide a full pre-integration package for `voice_pa
 - `validator_design.md`
 - `integration_notes.md`
 - `test_regression_cases.json`
+- `staged_pack_verification.json`
 - `prepared_source_tree/...` rewritten source records
 - `implementation_manifest.json`
 

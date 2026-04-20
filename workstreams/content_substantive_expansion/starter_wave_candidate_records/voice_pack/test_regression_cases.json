@@ -14,37 +14,105 @@
       "lexical_preferences.preferred_terms"
     ]
   },
-  "bad_optional_field_invariance_example": {
-    "description": "Optional fields are present across most records but repeat near-identical wording.",
+  "bad_diagnostics_shell_reuse_example": {
+    "description": "Diagnostics guidance reuses one sentence frame and swaps only the record ID.",
     "expected_failure_rules": [
-      "optional_field_invariance_scaffold_check"
+      "pack_wide_downstream_diagnostics_shell_reuse"
     ],
-    "fields": [
-      "humor_profile",
-      "silence_behavior"
+    "records": [
+      "VP-CMD-FIELD-LEADER-V1",
+      "VP-CMD-SIEGE-CAPTAIN-V1",
+      "VP-MSC-CULT-V1",
+      "VP-MSC-PATRON-V1"
     ],
-    "invariant_values": [
-      "Rare and role-bound; humor cannot override control objective.",
-      "Silence is an active tactical choice specific to this role context."
-    ]
+    "guidance_shell": "During review, flag passages where VP-<ID> stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes."
   },
-  "bad_packwide_downstream_uses_shell_example": {
-    "description": "First two downstream guidance lines are shell templates with only record-id substitutions.",
+  "bad_repair_guidance_shell_reuse_example": {
+    "description": "Repair guidance repeats the same order-of-operations sentence across the pack.",
     "expected_failure_rules": [
-      "pack_wide_downstream_use_guidance_boilerplate_reuse"
+      "pack_wide_repair_guidance_shell_reuse"
+    ],
+    "records": [
+      "VP-BRT-RESEARCH-V1",
+      "VP-IDF-JUDGE-V1",
+      "VP-WRM-CAREGIVER-V1"
+    ],
+    "repair_guidance_shell": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
+  },
+  "bad_repair_failure_shell_reuse_example": {
+    "description": "Repair implication failure text uses one collapse sentence with only role-context substitutions.",
+    "expected_failure_rules": [
+      "pack_wide_repair_failure_shell_reuse"
+    ],
+    "records": [
+      "VP-CLP-DETECTIVE-V1",
+      "VP-EXH-HOUSEHOLD-V1",
+      "VP-MSC-CULT-V1"
+    ],
+    "failure_shell": "If ignored in <ROLE_CONTEXT> beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable."
+  },
+  "bad_packwide_generation_shell_example": {
+    "description": "Controlled-generation guidance shares a cleaned shell with only role-context substitutions.",
+    "expected_failure_rules": [
+      "pack_wide_downstream_generation_shell_reuse"
+    ],
+    "shell": "When generating new lines, enforce the <ROLE_CONTEXT> turn-shape and lexical boundaries so responses stay operationally plausible for VP-<ID>."
+  },
+  "bad_packwide_repair_downstream_shell_example": {
+    "description": "Repair downstream guidance shares one revision shell across staged records.",
+    "expected_failure_rules": [
+      "pack_wide_downstream_repair_shell_reuse",
+      "pack_wide_repair_downstream_use_shell_reuse"
     ],
     "shells": [
-      "Apply VP-<ID> cadence/marker profile as hard constraints for dialogue drafting.",
-      "Flag lines that omit VP-<ID> stress behavior or replace it with sibling-pair defaults."
+      "For revision passes, restore stress-shift progression specific to <ROLE_CONTEXT>, then re-check false-note signals and linked construct alignment.",
+      "Used to recover voice fidelity in <ROLE_CONTEXT> scenes where dialogue drift flattens role-specific control patterns."
     ]
   },
   "bad_packwide_provenance_template_example": {
-    "description": "All records use one provenance method and one note template with record-id substitution.",
+    "description": "Provenance notes still read like rewrite receipts with only record/context substitutions.",
     "expected_failure_rules": [
       "pack_wide_provenance_note_template_reuse"
     ],
-    "method": "staging_pairwise_dedup_rewrite",
-    "notes_template": "Staging rewrite for <RECORD_ID> to remove pair-template duplication and enforce record-level behavioral distinctness."
+    "method_examples": [
+      "staging_voice_pack_richness_rewrite_commanding",
+      "staging_voice_pack_richness_rewrite_manipulative_soft_control"
+    ],
+    "notes_template": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-<ID> now has role-specific downstream directives, repair consequences, and link rationales anchored to <ROLE_CONTEXT>."
+  },
+  "bad_shared_linked_construct_rationale_example": {
+    "description": "Linked-construct rationale text reuses one diction shell and one precedent shell.",
+    "expected_failure_rules": [
+      "pack_wide_linked_construct_rationale_shell_reuse"
+    ],
+    "record_ids": [
+      "VP-WRM-CAREGIVER-V1",
+      "VP-WRM-CREW-CHIEF-V1",
+      "VP-MSC-CULT-V1",
+      "VP-CLP-DETECTIVE-V1"
+    ],
+    "rationale_shells": [
+      "VP-<ID> needs this diction lane to keep lexical choices consistent with <ROLE_CONTEXT>, preventing cross-family register bleed.",
+      "VP-<ID> routes to PREC-<ID> because failures in <ROLE_CONTEXT> scenes present as this precedent's diagnostic signature."
+    ]
+  },
+  "bad_optional_field_shell_reuse_example": {
+    "description": "Optional fields repeat the same first sentence and then append only role-context substitutions.",
+    "expected_failure_rules": [
+      "optional_field_humor_profile_shell_reuse",
+      "optional_field_silence_behavior_shell_reuse",
+      "optional_field_invariance_scaffold_check"
+    ],
+    "records": [
+      "VP-CMD-FIELD-LEADER-V1",
+      "VP-CMD-SIEGE-CAPTAIN-V1",
+      "VP-IDF-JUDGE-V1",
+      "VP-IDF-REFORMER-V1"
+    ],
+    "field_shells": {
+      "humor_profile": "Uses dry situational irony to vent tension only after immediate risk is contained. In this variant (<ROLE>), humor cadence must remain compatible with <ROLE_CONTEXT>.",
+      "silence_behavior": "Silence marks decision windows before issuing constrained assignments. In this variant (<ROLE>), silence should track <STRESS_SHIFT>."
+    }
   },
   "bad_pairwise_duplicate_example": {
     "description": "Sibling records copy stress and dialogue markers verbatim.",
@@ -73,34 +141,5 @@
         "stress_shift": "Under stress, sentences get even shorter and checks replace explanation."
       }
     ]
-  },
-  "bad_shared_linked_construct_rationale_example": {
-    "description": "Unrelated archetypes share the same linked-construct rationale sentence scaffold.",
-    "expected_failure_rules": [
-      "pack_wide_linked_construct_rationale_shell_reuse"
-    ],
-    "rationale_shell": "The diction record keeps the voice grounded in a matching register.",
-    "record_ids": [
-      "VP-WRM-CAREGIVER-V1",
-      "VP-WRM-CREW-CHIEF-V1",
-      "VP-MSC-CULT-V1",
-      "VP-CLP-DETECTIVE-V1"
-    ]
-  },
-  "bad_shared_repair_scaffold_example": {
-    "description": "Multiple records share identical repair downstream/failure clauses with tiny guidance edits.",
-    "expected_failure_rules": [
-      "pack_wide_repair_implication_boilerplate_reuse"
-    ],
-    "records": [
-      "VP-BRT-RESEARCH-V1",
-      "VP-BRT-SEMINAR-V1",
-      "VP-IDF-JUDGE-V1",
-      "VP-IDF-REFORMER-V1"
-    ],
-    "shared_values": {
-      "repair_implication.downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
-      "repair_implication.failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior."
-    }
   }
 }

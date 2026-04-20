@@ -1,12 +1,12 @@
 {
-  "archetype_label": "Commanding \u2014 siege captain",
+  "archetype_label": "Commanding — siege captain",
   "cadence_profile": {
     "interruption_style": "breach-threshold warnings interruptions under pressure",
     "pause_style": "watch-rotation decrees pauses when recalibrating",
     "sentence_shape": "supply-led directives with clipped follow-through",
     "turn_length_bias": "brief under urgency, extends only for risk framing"
   },
-  "definition": "Commanding \u2014 siege captain is a reusable voice-control record for static perimeter command where attrition and morale management run in parallel with distinct cadence, social pressure behavior, and failure modes.",
+  "definition": "Commanding — siege captain is a reusable voice-control record for static perimeter command where attrition and morale management run in parallel with distinct cadence, social pressure behavior, and failure modes.",
   "dialogue_markers": [
     "supply-led directives",
     "watch-rotation decrees",
@@ -15,15 +15,15 @@
   "directness_profile": "Siege command voice: endurance governance under fixed pressure.",
   "downstream_uses": [
     {
-      "guidance": "When generating new lines, enforce the long-hold defensive command under attrition accounting turn-shape and lexical boundaries so responses stay operationally plausible for VP-CMD-SIEGE-CAPTAIN-V1.",
+      "guidance": "Compose as though the speaker's job is static perimeter command where attrition and morale management run in parallel: supply-led directives should launch the turn, watch-rotation decrees should manage the interaction, and breach-threshold warnings should mark escalation. Once clock checks shows up, the record boundary is gone.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "During review, flag passages where VP-CMD-SIEGE-CAPTAIN-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
+      "guidance": "Mark the voice as off-model if the dialogue no longer carries supply-led directives, if the stress response 'Stress pushes toward ledger language, ration math, and explicit sacrifice ordering' is absent, or if the paired record's clock checks starts steering the exchange.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "For revision passes, restore stress-shift progression specific to long-hold defensive command under attrition accounting, then re-check false-note signals and linked construct alignment.",
+      "guidance": "The repair pass should recover supply-led directives as the lead tell, keep watch-rotation decrees active through the turn, and let 'Stress pushes toward ledger language, ration math, and explicit sacrifice ordering' reshape the line. Once that is stable, trim any leftover clock checks-style contamination.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "fantasy"
   ],
   "hedging_profile": "low",
-  "humor_profile": "Uses dry situational irony to vent tension only after immediate risk is contained. In this variant (siege captain), humor cadence must remain compatible with static perimeter command where attrition and morale management run in parallel.",
+  "humor_profile": "This record's humor is barracks-dry understatement that keeps panic from spreading through the wall, not generic levity. Use it to modulate static perimeter command where attrition and morale management run in parallel without softening the status move 'Frames authority as stewardship of endurance resources and breach thresholds'.",
   "idiolect": {
     "directness": "high",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "VP-CMD-SIEGE-CAPTAIN-V1 needs this diction lane to keep lexical choices consistent with long-hold defensive command under attrition accounting, preventing cross-family register bleed.",
+      "rationale": "The diction link points to DP-MILITARY-COMMAND-BRIEF-V1 so this record can speak its role truthfully: scenes inside static perimeter command where attrition and morale management run in parallel want ration/bastion vocabulary and not the softer or flashier phrasing of sibling records.",
       "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "VP-CMD-SIEGE-CAPTAIN-V1 routes to PREC-PACE-HIGH2-CASCADE-V1 because failures in long-hold defensive command under attrition accounting scenes present as this precedent's diagnostic signature.",
+      "rationale": "The precedent link goes to PREC-PACE-HIGH2-CASCADE-V1 because this record usually fails by losing supply-led directives and sliding away from 'Frames authority as stewardship of endurance resources and breach thresholds'. That defect signature matches the precedent better than a generic voice fix.",
       "record_id": "PREC-PACE-HIGH2-CASCADE-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_voice_pack_richness_rewrite_commanding",
-    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-CMD-SIEGE-CAPTAIN-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to long-hold defensive command under attrition accounting.",
+    "method": "staging_voice_pack_siege_captain_shell_break",
+    "notes": "Corrective rewrite of the staged record only: the pass preserves the same ID and construct targets while replacing family-template guidance with text grounded in static perimeter command where attrition and morale management run in parallel, supply-led directives, the intimacy rule 'Signals care through ration transparency and guarded admissions of cost', and the record's own stress response 'Stress pushes toward ledger language, ration math, and explicit sacrifice ordering'.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
   "repair_implication": {
-    "downstream_use": "Used to recover voice fidelity in long-hold defensive command under attrition accounting scenes where dialogue drift flattens role-specific control patterns.",
-    "failure_if_ignored": "If ignored in long-hold defensive command under attrition accounting beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
-    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
+    "downstream_use": "This repair record matters in revisions where static perimeter command where attrition and morale management run in parallel has been flattened. It restores the practical combination of supply-led directives, breach-threshold warnings, and the status move 'Frames authority as stewardship of endurance resources and breach thresholds'.",
+    "failure_if_ignored": "Without this voice correction, passages lose the difference between VP-CMD-SIEGE-CAPTAIN-V1 and its pair: pressure no longer lands as 'Stress pushes toward ledger language, ration math, and explicit sacrifice ordering', the status move 'Frames authority as stewardship of endurance resources and breach thresholds' weakens, and sibling cues like clock checks start reading as acceptable substitutions.",
+    "repair_guidance": "Do not start by polishing prose. Re-establish supply-led directives, confirm watch-rotation decrees, let 'Stress pushes toward ledger language, ration math, and explicit sacrifice ordering' alter the cadence, and remove any leftover sibling signal such as route-fragment commands before tightening syntax."
   },
   "role_context": "static perimeter command where attrition and morale management run in parallel",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence marks decision windows before issuing constrained assignments. In this variant (siege captain), silence should track Stress pushes toward ledger language, ration math, and explicit sacrifice ordering.",
+  "silence_behavior": "Use silence to count cost and rotation exposure before naming the next sacrifice. It is part of how the speaker manages static perimeter command where attrition and morale management run in parallel, so the quiet beat should still feel connected to 'Frames authority as stewardship of endurance resources and breach thresholds' and never read as empty placeholder pause.",
   "status_behavior": "Frames authority as stewardship of endurance resources and breach thresholds.",
   "stress_shift": "Stress pushes toward ledger language, ration math, and explicit sacrifice ordering.",
   "support_strength": "high"

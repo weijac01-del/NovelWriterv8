@@ -1,12 +1,12 @@
 {
-  "archetype_label": "Charismatic performer \u2014 celebrity star",
+  "archetype_label": "Charismatic performer — celebrity star",
   "cadence_profile": {
     "interruption_style": "deflection-to-craft pivots interruptions under pressure",
     "pause_style": "brand-safe gratitude loops pauses when recalibrating",
     "sentence_shape": "flashbulb quips with clipped follow-through",
     "turn_length_bias": "brief under urgency, extends only for risk framing"
   },
-  "definition": "Charismatic performer \u2014 celebrity star is a reusable voice-control record for press and fan-stage communication where persona maintenance drives survival with distinct cadence, social pressure behavior, and failure modes.",
+  "definition": "Charismatic performer — celebrity star is a reusable voice-control record for press and fan-stage communication where persona maintenance drives survival with distinct cadence, social pressure behavior, and failure modes.",
   "dialogue_markers": [
     "flashbulb quips",
     "brand-safe gratitude loops",
@@ -15,15 +15,15 @@
   "directness_profile": "Star charisma voice: persona curation under exposure pressure.",
   "downstream_uses": [
     {
-      "guidance": "When generating new lines, enforce the persona maintenance under celebrity media pressure turn-shape and lexical boundaries so responses stay operationally plausible for VP-CHR-STAR-V1.",
+      "guidance": "When composing with VP-CHR-STAR-V1, prioritize flashbulb quips plus brand-safe gratitude loops; reserve deflection-to-craft pivots for escalation beats so the line stays rooted in press and fan-stage communication where persona maintenance drives survival instead of sliding into call-and-response prompts-style sibling behavior.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "During review, flag passages where VP-CHR-STAR-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
+      "guidance": "A diagnostic failure is present when the speaker no longer sounds like press and fan-stage communication where persona maintenance drives survival: brand-safe gratitude loops disappears, the intimacy stance 'Creates intimacy via confessional snippets calibrated for parasocial pull' is flattened, and sibling tells such as call-and-response prompts start showing up.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "For revision passes, restore stress-shift progression specific to persona maintenance under celebrity media pressure, then re-check false-note signals and linked construct alignment.",
+      "guidance": "Revision should recover the structural tells first—flashbulb quips, brand-safe gratitude loops, deflection-to-craft pivots—and only then tune sentence polish. The pass is incomplete if 'Treats status as spectacle gravity that must be fed yet controlled' or 'Creates intimacy via confessional snippets calibrated for parasocial pull' is still missing.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "drama"
   ],
   "hedging_profile": "low",
-  "humor_profile": "Humor is performative crowd regulation, toggled between self-deprecation and applause cues. In this variant (celebrity star), humor cadence must remain compatible with press and fan-stage communication where persona maintenance drives survival.",
+  "humor_profile": "Humor functions as flashbulb patter that keeps persona shine ahead of gossip pressure for this record. It belongs after the speaker has reasserted flashbulb quips or brand-safe gratitude loops, not as a substitute for those markers.",
   "idiolect": {
     "directness": "mid",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "VP-CHR-STAR-V1 needs this diction lane to keep lexical choices consistent with persona maintenance under celebrity media pressure, preventing cross-family register bleed.",
+      "rationale": "Linking to DP-STREET-INFORMAL-POWER-V1 keeps the vocabulary disciplined for press and fan-stage communication where persona maintenance drives survival. Without that register lane, flashbulb quips would still be present but the words around it would lose specificity.",
       "record_id": "DP-STREET-INFORMAL-POWER-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "VP-CHR-STAR-V1 routes to PREC-EXPO-HIGH-PUBLIC-V1 because failures in persona maintenance under celebrity media pressure scenes present as this precedent's diagnostic signature.",
+      "rationale": "PREC-EXPO-HIGH-PUBLIC-V1 fits this record's breakdown profile because the first visible damage is usually the loss of 'Creates intimacy via confessional snippets calibrated for parasocial pull' under stress, followed by generic family language replacing deflection-to-craft pivots.",
       "record_id": "PREC-EXPO-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "mid",
   "provenance": {
-    "method": "staging_voice_pack_richness_rewrite_charismatic_performer",
-    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-CHR-STAR-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to persona maintenance under celebrity media pressure.",
+    "method": "staging_voice_pack_celebrity_star_shell_break",
+    "notes": "Second corrective staging pass: this entry now names its own failure signs through flashbulb quips/brand-safe gratitude loops, points at DP-STREET-INFORMAL-POWER-V1 and PREC-EXPO-HIGH-PUBLIC-V1 for record-specific reasons, and no longer shares the old pack-wide rewrite receipt used across sibling files such as VP-CHR-POLITICIAN-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-CHR-STAR-V1",
   "repair_implication": {
-    "downstream_use": "Used to recover voice fidelity in persona maintenance under celebrity media pressure scenes where dialogue drift flattens role-specific control patterns.",
-    "failure_if_ignored": "If ignored in persona maintenance under celebrity media pressure beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
-    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
+    "downstream_use": "The staged record is for corrections where role logic survives but voice control does not. It puts flashbulb quips, brand-safe gratitude loops, and 'Creates intimacy via confessional snippets calibrated for parasocial pull' back in alignment for press and fan-stage communication where persona maintenance drives survival scenes.",
+    "failure_if_ignored": "When the corrective guidance is skipped, the line abandons 'Treats status as spectacle gravity that must be fed yet controlled' and 'Creates intimacy via confessional snippets calibrated for parasocial pull', so the speaker reads as a generic archetype rather than a person managing press and fan-stage communication where persona maintenance drives survival; the beat will often reach for sibling tells such as call-and-response prompts.",
+    "repair_guidance": "Work in sequence: recover the marker spine (flashbulb quips, brand-safe gratitude loops), reintroduce the pressure behavior 'Stress causes brand-protective evasions, abrupt candor spikes, then self-myth repair', and finish by clearing out sibling bleed such as call-and-response prompts."
   },
   "role_context": "press and fan-stage communication where persona maintenance drives survival",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is staged for effect, often to harvest audience anticipation. In this variant (celebrity star), silence should track Stress causes brand-protective evasions, abrupt candor spikes, then self-myth repair.",
+  "silence_behavior": "Silence is not neutral here; it is a way to let the room chase the persona before redirecting to craft or brand. Keep it tied to press and fan-stage communication where persona maintenance drives survival and let the following line re-enter through flashbulb quips or brand-safe gratitude loops instead of sibling-family habits.",
   "status_behavior": "Treats status as spectacle gravity that must be fed yet controlled.",
   "stress_shift": "Stress causes brand-protective evasions, abrupt candor spikes, then self-myth repair.",
   "support_strength": "high"

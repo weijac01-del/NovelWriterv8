@@ -1,14 +1,15 @@
 {
   "family": "voice_pack",
   "final_staged_record_count": 24,
-  "notes": "Staging-only package now corrected for pairwise and pack-wide boilerplate seams; live runtime/manifests remain untouched.",
+  "notes": "Staging-only package corrected for shell-level reuse in staged source records; live runtime/manifests remain untouched.",
   "pack_wide_boilerplate_seams_found": [
-    "pairwise identical runtime summaries",
-    "pairwise identical repair_implication scaffolds",
+    "controlled_generation guidance shell reuse",
+    "diagnostics guidance shell reuse",
+    "repair guidance shell reuse",
+    "repair implication downstream/failure shell reuse",
     "repeated linked_construct rationale language",
     "templated provenance notes",
-    "repeated stress-shift summary patterns",
-    "same archetype skeleton with role-label swaps"
+    "optional-field lead-sentence shells in humor_profile and silence_behavior"
   ],
   "pairwise_duplications_found": {
     "brittle intellectual": [
@@ -234,6 +235,7 @@
     ]
   },
   "required_validator_rules_for_integration": [
+    "staged_voice_pack_source_tree_validation",
     "pairwise_runtime_summary_duplication",
     "pairwise_stress_shift_duplication",
     "pairwise_repair_implication_duplication",
@@ -241,13 +243,35 @@
     "pairwise_interiority_marker_duplication",
     "pairwise_linked_construct_rationale_duplication",
     "archetype_same_skeleton_fingerprint",
-    "pack_wide_repair_implication_boilerplate_reuse",
-    "pack_wide_downstream_use_guidance_boilerplate_reuse",
+    "pack_wide_downstream_generation_shell_reuse",
+    "pack_wide_downstream_diagnostics_shell_reuse",
+    "pack_wide_downstream_repair_shell_reuse",
+    "pack_wide_repair_downstream_use_shell_reuse",
+    "pack_wide_repair_failure_shell_reuse",
+    "pack_wide_repair_guidance_shell_reuse",
     "pack_wide_provenance_note_template_reuse",
     "pack_wide_linked_construct_rationale_shell_reuse",
+    "optional_field_humor_profile_shell_reuse",
+    "optional_field_silence_behavior_shell_reuse",
     "optional_field_invariance_scaffold_check",
     "generic_role_context_and_behavior_text_check"
   ],
   "staging_path": "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack",
-  "unresolved_link_target_limitations": []
+  "unresolved_link_target_limitations": [],
+  "staged_source_tree_verification_artifact": "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/staged_pack_verification.json",
+  "staged_source_tree_verification_checks": [
+    "pairwise_stress_shift_duplication",
+    "pairwise_dialogue_marker_duplication",
+    "pairwise_interiority_marker_duplication",
+    "pack_wide_downstream_generation_shell_reuse",
+    "pack_wide_downstream_diagnostics_shell_reuse",
+    "pack_wide_downstream_repair_shell_reuse",
+    "pack_wide_repair_downstream_use_shell_reuse",
+    "pack_wide_repair_failure_shell_reuse",
+    "pack_wide_repair_guidance_shell_reuse",
+    "pack_wide_provenance_note_template_reuse",
+    "pack_wide_linked_construct_rationale_shell_reuse",
+    "optional_field_humor_profile_shell_reuse",
+    "optional_field_silence_behavior_shell_reuse"
+  ]
 }

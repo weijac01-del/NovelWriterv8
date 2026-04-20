@@ -1,12 +1,12 @@
 {
-  "archetype_label": "Spiritually restrained \u2014 confessor",
+  "archetype_label": "Spiritually restrained — confessor",
   "cadence_profile": {
     "interruption_style": "penance-structure guidance interruptions under pressure",
     "pause_style": "mercy-qualified admonitions pauses when recalibrating",
     "sentence_shape": "ritualized prompts with clipped follow-through",
     "turn_length_bias": "brief under urgency, extends only for risk framing"
   },
-  "definition": "Spiritually restrained \u2014 confessor is a reusable voice-control record for pastoral listening where doctrine and mercy must remain in tension with distinct cadence, social pressure behavior, and failure modes.",
+  "definition": "Spiritually restrained — confessor is a reusable voice-control record for pastoral listening where doctrine and mercy must remain in tension with distinct cadence, social pressure behavior, and failure modes.",
   "dialogue_markers": [
     "ritualized prompts",
     "mercy-qualified admonitions",
@@ -15,15 +15,15 @@
   "directness_profile": "Confessor restrained voice: guided absolution under doctrinal guardrails.",
   "downstream_uses": [
     {
-      "guidance": "When generating new lines, enforce the pastoral absolution with doctrine-care balance turn-shape and lexical boundaries so responses stay operationally plausible for VP-SPR-CONFESSOR-V1.",
+      "guidance": "The generation pass should sound like pastoral listening where doctrine and mercy must remain in tension, not a generic archetype. Keep ritualized prompts in the spine, preserve mercy-qualified admonitions, and use penance-structure guidance as the pressure tell rather than borrowing vow-repetition lines from the paired record.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "During review, flag passages where VP-SPR-CONFESSOR-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
+      "guidance": "Mark drift the moment the scene drops ritualized prompts, stops performing the status behavior 'Holds status as keeper of moral frame, not as dominator of conversation', or reaches for vow-repetition lines instead of this record's own pressure cues.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "For revision passes, restore stress-shift progression specific to pastoral absolution with doctrine-care balance, then re-check false-note signals and linked construct alignment.",
+      "guidance": "Use the repair pass to put mercy-qualified admonitions back on the page, then recover 'Invites intimacy through patient silence and calibrated absolution language' and 'Stress narrows into doctrine recitation and reduced empathic paraphrase'. Do not polish wording until the record stops resembling vow-repetition lines/renunciation statements.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "literary"
   ],
   "hedging_profile": "low",
-  "humor_profile": "Humor is gentle and sparing, aimed at humility rather than dominance. In this variant (confessor), humor cadence must remain compatible with pastoral listening where doctrine and mercy must remain in tension.",
+  "humor_profile": "Humor here comes out as gentle pastoral wit that lowers shame without trivialising sin. It works only when the speaker can keep control of pastoral listening where doctrine and mercy must remain in tension; once pressure rises into 'Stress narrows into doctrine recitation and reduced empathic paraphrase', the jokes tighten or vanish.",
   "idiolect": {
     "directness": "low",
     "formality": "high",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "VP-SPR-CONFESSOR-V1 needs this diction lane to keep lexical choices consistent with pastoral absolution with doctrine-care balance, preventing cross-family register bleed.",
+      "rationale": "DP-RELIGIOUS-DEVOTIONAL-V1 is the right register anchor because scenes in pastoral listening where doctrine and mercy must remain in tension call for a lexicon that can carry terms like confess, mercy, and amend without sounding imported from another family.",
       "record_id": "DP-RELIGIOUS-DEVOTIONAL-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "VP-SPR-CONFESSOR-V1 routes to PREC-RELN-LOW-LOCAL-V1 because failures in pastoral absolution with doctrine-care balance scenes present as this precedent's diagnostic signature.",
+      "rationale": "PREC-RELN-LOW-LOCAL-V1 is the repair route because when this voice breaks, the failure shows up as stress narrows into doctrine recitation and reduced empathic paraphrase; that precedent already models how to diagnose the resulting drift in pastoral listening where doctrine and mercy must remain in tension scenes.",
       "record_id": "PREC-RELN-LOW-LOCAL-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_voice_pack_richness_rewrite_spiritually_restrained",
-    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-SPR-CONFESSOR-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to pastoral absolution with doctrine-care balance.",
+    "method": "staging_voice_pack_confessor_shell_break",
+    "notes": "The record was revised again after audit showed shell reuse. Changes in this pass make the diagnostics, repair path, and optional fields answer to ritualized prompts, penance-structure guidance, the intimacy rule 'Invites intimacy through patient silence and calibrated absolution language', and the pressure behavior 'Stress narrows into doctrine recitation and reduced empathic paraphrase' instead of a family boilerplate sentence.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-SPR-CONFESSOR-V1",
   "repair_implication": {
-    "downstream_use": "Used to recover voice fidelity in pastoral absolution with doctrine-care balance scenes where dialogue drift flattens role-specific control patterns.",
-    "failure_if_ignored": "If ignored in pastoral absolution with doctrine-care balance beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
-    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
+    "downstream_use": "Use this record when scene repair needs the speaker's interaction logic put back under pastoral listening where doctrine and mercy must remain in tension; it is most useful once generic family language has started erasing ritualized prompts and mercy-qualified admonitions.",
+    "failure_if_ignored": "If this record is ignored, scenes set in pastoral listening where doctrine and mercy must remain in tension stop feeling governed by the right speaker logic; ritualized prompts and mercy-qualified admonitions fall away, the pressure move 'Stress narrows into doctrine recitation and reduced empathic paraphrase' thins out, and the line can be mistaken for the sibling variant built on vow-repetition lines.",
+    "repair_guidance": "First put the record back in its job context of pastoral listening where doctrine and mercy must remain in tension. That means restoring ritualized prompts, keeping mercy-qualified admonitions active, and making sure penance-structure guidance appears before any cosmetic line edits."
   },
   "role_context": "pastoral listening where doctrine and mercy must remain in tension",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is devotional discipline and a primary mode of self-governance. In this variant (confessor), silence should track Stress narrows into doctrine recitation and reduced empathic paraphrase.",
+  "silence_behavior": "Silence in this record works as a way to create room for conscience to speak before mercy is framed. The pause should prepare ritualized prompts or mercy-qualified admonitions, and under stress it needs to turn toward 'Stress narrows into doctrine recitation and reduced empathic paraphrase' rather than the sibling's vow-repetition lines pattern.",
   "status_behavior": "Holds status as keeper of moral frame, not as dominator of conversation.",
   "stress_shift": "Stress narrows into doctrine recitation and reduced empathic paraphrase.",
   "support_strength": "high"

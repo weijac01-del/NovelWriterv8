@@ -1,12 +1,12 @@
 {
-  "archetype_label": "Guarded loyalist \u2014 embattled second",
+  "archetype_label": "Guarded loyalist — embattled second",
   "cadence_profile": {
     "interruption_style": "loyalty challenge prompts interruptions under pressure",
     "pause_style": "quiet warning asides pauses when recalibrating",
     "sentence_shape": "leader-intent reframes with clipped follow-through",
     "turn_length_bias": "brief under urgency, extends only for risk framing"
   },
-  "definition": "Guarded loyalist \u2014 embattled second is a reusable voice-control record for deputy leadership balancing loyalty to leader with team dissent mediation with distinct cadence, social pressure behavior, and failure modes.",
+  "definition": "Guarded loyalist — embattled second is a reusable voice-control record for deputy leadership balancing loyalty to leader with team dissent mediation with distinct cadence, social pressure behavior, and failure modes.",
   "dialogue_markers": [
     "leader-intent reframes",
     "quiet warning asides",
@@ -15,15 +15,15 @@
   "directness_profile": "Second loyalist voice: loyalty mediation under faction strain.",
   "downstream_uses": [
     {
-      "guidance": "When generating new lines, enforce the loyal deputy mediation across faction strain turn-shape and lexical boundaries so responses stay operationally plausible for VP-GRD-SECOND-V1.",
+      "guidance": "Use VP-GRD-SECOND-V1 to govern scene-level phrasing for deputy leadership balancing loyalty to leader with team dissent mediation. The voice should keep leader-intent reframes and quiet warning asides active, reveal pressure through loyalty challenge prompts, and avoid the sibling's perimeter checks/movement vetoes habits.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "During review, flag passages where VP-GRD-SECOND-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
+      "guidance": "Call out any beat where VP-GRD-SECOND-V1 stops enacting the status behavior 'Claims status by translating leader intent into survivable team directives', treats intimacy in some other way than 'Shows intimacy through private truth-telling when public dissent is risky', or sounds closer to perimeter checks than leader-intent reframes.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "For revision passes, restore stress-shift progression specific to loyal deputy mediation across faction strain, then re-check false-note signals and linked construct alignment.",
+      "guidance": "Treat repair as a re-sequencing job. Put leader-intent reframes back in the opening move, reassert 'Shows intimacy through private truth-telling when public dissent is risky' during contact moments, and let 'Stress creates terse mediation language and loyalty tests for wavering allies' narrow the diction instead of reaching for sibling defaults.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "historical"
   ],
   "hedging_profile": "low",
-  "humor_profile": "Humor is rare, coded, and mostly reserved for loyalty-confirmed insiders. In this variant (embattled second), humor cadence must remain compatible with deputy leadership balancing loyalty to leader with team dissent mediation.",
+  "humor_profile": "This record's humor is under-the-breath faction humor that tests whether an ally still holds, not generic levity. Use it to modulate deputy leadership balancing loyalty to leader with team dissent mediation without softening the status move 'Claims status by translating leader intent into survivable team directives'.",
   "idiolect": {
     "directness": "mid",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "VP-GRD-SECOND-V1 needs this diction lane to keep lexical choices consistent with loyal deputy mediation across faction strain, preventing cross-family register bleed.",
+      "rationale": "The diction link points to DP-BUREAUCRATIC-CASEWORK-V1 so this record can speak its role truthfully: scenes inside deputy leadership balancing loyalty to leader with team dissent mediation want order/fallback vocabulary and not the softer or flashier phrasing of sibling records.",
       "record_id": "DP-BUREAUCRATIC-CASEWORK-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "VP-GRD-SECOND-V1 routes to PREC-RELN-HIGH-PUBLIC-V1 because failures in loyal deputy mediation across faction strain scenes present as this precedent's diagnostic signature.",
+      "rationale": "The precedent link goes to PREC-RELN-HIGH-PUBLIC-V1 because this record usually fails by losing leader-intent reframes and sliding away from 'Claims status by translating leader intent into survivable team directives'. That defect signature matches the precedent better than a generic voice fix.",
       "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_voice_pack_richness_rewrite_guarded_loyalist",
-    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-GRD-SECOND-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to loyal deputy mediation across faction strain.",
+    "method": "staging_voice_pack_embattled_second_shell_break",
+    "notes": "Updated after staged-pack shell review. The new wording ties generation, diagnostics, repair, humor, and silence directly to leader-intent reframes, quiet warning asides, the status behavior 'Claims status by translating leader intent into survivable team directives', and the sibling boundary marked by perimeter checks.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-GRD-SECOND-V1",
   "repair_implication": {
-    "downstream_use": "Used to recover voice fidelity in loyal deputy mediation across faction strain scenes where dialogue drift flattens role-specific control patterns.",
-    "failure_if_ignored": "If ignored in loyal deputy mediation across faction strain beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
-    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
+    "downstream_use": "This repair record matters in revisions where deputy leadership balancing loyalty to leader with team dissent mediation has been flattened. It restores the practical combination of leader-intent reframes, loyalty challenge prompts, and the status move 'Claims status by translating leader intent into survivable team directives'.",
+    "failure_if_ignored": "Without this voice correction, passages lose the difference between VP-GRD-SECOND-V1 and its pair: pressure no longer lands as 'Stress creates terse mediation language and loyalty tests for wavering allies', the status move 'Claims status by translating leader intent into survivable team directives' weakens, and sibling cues like perimeter checks start reading as acceptable substitutions.",
+    "repair_guidance": "The fastest truthful repair is to re-open with leader-intent reframes, keep quiet warning asides in the interaction loop, and check whether the line still performs deputy leadership balancing loyalty to leader with team dissent mediation instead of drifting toward perimeter checks-style delivery."
   },
   "role_context": "deputy leadership balancing loyalty to leader with team dissent mediation",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is a boundary tool that withholds intent from uncertain allies. In this variant (embattled second), silence should track Stress creates terse mediation language and loyalty tests for wavering allies.",
+  "silence_behavior": "Use silence to test whether dissent is safe to name before speaking it aloud. It is part of how the speaker manages deputy leadership balancing loyalty to leader with team dissent mediation, so the quiet beat should still feel connected to 'Claims status by translating leader intent into survivable team directives' and never read as empty placeholder pause.",
   "status_behavior": "Claims status by translating leader intent into survivable team directives.",
   "stress_shift": "Stress creates terse mediation language and loyalty tests for wavering allies.",
   "support_strength": "high"

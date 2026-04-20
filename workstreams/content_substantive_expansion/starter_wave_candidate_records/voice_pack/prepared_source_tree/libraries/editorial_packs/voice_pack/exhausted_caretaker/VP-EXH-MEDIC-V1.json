@@ -1,12 +1,12 @@
 {
-  "archetype_label": "Exhausted caretaker \u2014 triage medic",
+  "archetype_label": "Exhausted caretaker — triage medic",
   "cadence_profile": {
     "interruption_style": "consent-under-urgency checks interruptions under pressure",
     "pause_style": "stabilize-and-move commands pauses when recalibrating",
     "sentence_shape": "triage category calls with clipped follow-through",
     "turn_length_bias": "brief under urgency, extends only for risk framing"
   },
-  "definition": "Exhausted caretaker \u2014 triage medic is a reusable voice-control record for mass-casualty response where compassion must coexist with ruthless prioritization with distinct cadence, social pressure behavior, and failure modes.",
+  "definition": "Exhausted caretaker — triage medic is a reusable voice-control record for mass-casualty response where compassion must coexist with ruthless prioritization with distinct cadence, social pressure behavior, and failure modes.",
   "dialogue_markers": [
     "triage category calls",
     "stabilize-and-move commands",
@@ -15,15 +15,15 @@
   "directness_profile": "Medic exhausted voice: protocol care under impossible load.",
   "downstream_uses": [
     {
-      "guidance": "When generating new lines, enforce the triage-forward care under mass-casualty constraints turn-shape and lexical boundaries so responses stay operationally plausible for VP-EXH-MEDIC-V1.",
+      "guidance": "When composing with VP-EXH-MEDIC-V1, prioritize triage category calls plus stabilize-and-move commands; reserve consent-under-urgency checks for escalation beats so the line stays rooted in mass-casualty response where compassion must coexist with ruthless prioritization instead of sliding into chore-sequencing directives-style sibling behavior.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "During review, flag passages where VP-EXH-MEDIC-V1 stops signaling its documented status/intimacy behaviors or substitutes sibling-family reflexes.",
+      "guidance": "A diagnostic failure is present when the speaker no longer sounds like mass-casualty response where compassion must coexist with ruthless prioritization: stabilize-and-move commands disappears, the intimacy stance 'Intimacy is brief grounding contact before returning to protocol' is flattened, and sibling tells such as chore-sequencing directives start showing up.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "For revision passes, restore stress-shift progression specific to triage-forward care under mass-casualty constraints, then re-check false-note signals and linked construct alignment.",
+      "guidance": "Revision should recover the structural tells first—triage category calls, stabilize-and-move commands, consent-under-urgency checks—and only then tune sentence polish. The pass is incomplete if 'Status comes from triage authority and tolerance for impossible tradeoffs' or 'Intimacy is brief grounding contact before returning to protocol' is still missing.",
       "use_case": "repair"
     }
   ],
@@ -37,7 +37,7 @@
     "disaster"
   ],
   "hedging_profile": "mid",
-  "humor_profile": "Humor is weary and practical, used to keep others functional without false optimism. In this variant (triage medic), humor cadence must remain compatible with mass-casualty response where compassion must coexist with ruthless prioritization.",
+  "humor_profile": "The comic release, when present, is burnout-dark triage humor that buys one breath of focus between casualties. It should still preserve the underlying social logic of 'Intimacy is brief grounding contact before returning to protocol' instead of sliding into generic banter.",
   "idiolect": {
     "directness": "mid",
     "formality": "mid",
@@ -72,21 +72,21 @@
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "VP-EXH-MEDIC-V1 needs this diction lane to keep lexical choices consistent with triage-forward care under mass-casualty constraints, preventing cross-family register bleed.",
+      "rationale": "The diction construct matters here because scenes in mass-casualty response where compassion must coexist with ruthless prioritization lean on the semantic field behind airway and stable. DP-MEDICAL-TRIAGE-V1 supplies that field and protects the record's distinct texture.",
       "record_id": "DP-MEDICAL-TRIAGE-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "VP-EXH-MEDIC-V1 routes to PREC-VOICE-CRITICAL-GLOBAL-V1 because failures in triage-forward care under mass-casualty constraints scenes present as this precedent's diagnostic signature.",
+      "rationale": "When VP-EXH-MEDIC-V1 drifts, the scene does not merely lose flavor; it loses its governing social logic. PREC-VOICE-CRITICAL-GLOBAL-V1 is linked because it addresses that exact pattern of voice failure for mass-casualty response where compassion must coexist with ruthless prioritization.",
       "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "staging_voice_pack_richness_rewrite_exhausted_caretaker",
-    "notes": "Second-pass staging rewrite emphasizing pack-wide scaffold diversity: VP-EXH-MEDIC-V1 now has role-specific downstream directives, repair consequences, and link rationales anchored to triage-forward care under mass-casualty constraints.",
+    "method": "staging_voice_pack_triage_medic_shell_break",
+    "notes": "Second corrective staging pass: this entry now names its own failure signs through triage category calls/stabilize-and-move commands, points at DP-MEDICAL-TRIAGE-V1 and PREC-VOICE-CRITICAL-GLOBAL-V1 for record-specific reasons, and no longer shares the old pack-wide rewrite receipt used across sibling files such as VP-EXH-HOUSEHOLD-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,13 +99,13 @@
   },
   "record_id": "VP-EXH-MEDIC-V1",
   "repair_implication": {
-    "downstream_use": "Used to recover voice fidelity in triage-forward care under mass-casualty constraints scenes where dialogue drift flattens role-specific control patterns.",
-    "failure_if_ignored": "If ignored in triage-forward care under mass-casualty constraints beats, the speaker collapses into generic archetype voice and scene-level power logic becomes unreliable.",
-    "repair_guidance": "Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing."
+    "downstream_use": "Bring in VP-EXH-MEDIC-V1 when dialogue needs its governing voice mechanics restored for mass-casualty response where compassion must coexist with ruthless prioritization. The record is especially useful when passages lose triage category calls and the beat starts sounding like chore-sequencing directives.",
+    "failure_if_ignored": "Leaving this record unused makes mass-casualty response where compassion must coexist with ruthless prioritization scenes unreliable. The prose may still move, but it no longer signals triage category calls, the right social stance 'Status comes from triage authority and tolerance for impossible tradeoffs', or the distinction from chore-sequencing directives-driven sibling speech.",
+    "repair_guidance": "Work in sequence: recover the marker spine (triage category calls, stabilize-and-move commands), reintroduce the pressure behavior 'Stress shifts to clipped triage calls and moral-injury aftershocks between tasks', and finish by clearing out sibling bleed such as chore-sequencing directives."
   },
   "role_context": "mass-casualty response where compassion must coexist with ruthless prioritization",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence appears when emotional bandwidth is depleted but duties continue. In this variant (triage medic), silence should track Stress shifts to clipped triage calls and moral-injury aftershocks between tasks.",
+  "silence_behavior": "Treat quiet beats as chances to swallow moral injury long enough to make the next triage call. They are part of the record's control system for mass-casualty response where compassion must coexist with ruthless prioritization and should hand cleanly back into triage category calls, stabilize-and-move commands, or consent-under-urgency checks.",
   "status_behavior": "Status comes from triage authority and tolerance for impossible tradeoffs.",
   "stress_shift": "Stress shifts to clipped triage calls and moral-injury aftershocks between tasks.",
   "support_strength": "high"
