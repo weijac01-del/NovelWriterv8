@@ -1,5 +1,5 @@
 {
-  "test_version": "10.0-final-staged-rewrite",
+  "test_version": "10.1-pr7-corrective-rewrite",
   "purpose": "concrete staging regression basis for the completed scene_lexicon_pack rewrite",
   "policy": {
     "fail_open": true,
@@ -88,6 +88,84 @@
         "pacing_effect"
       ],
       "failing_mutation": "pair rewritten as a generalized post-crisis sorting scene that survives both family swaps"
+    },
+    {
+      "id": "SLX-REG-007",
+      "failure_family": "same_subtype_cross_family_shell_reuse",
+      "record_pair": [
+        "SLX-CERM-FALSE-REASSURANCE-V1",
+        "SLX-TRNS-FALSE-REASSURANCE-V1"
+      ],
+      "tracked_fields": [
+        "definition",
+        "narrative_function",
+        "emotional_pressure_profile",
+        "action_affordances",
+        "interaction_affordances",
+        "continuity_risks",
+        "repair_implication",
+        "downstream_uses",
+        "provenance"
+      ],
+      "failing_mutation": "ceremonial and transit false_reassurance records share one deep authored shell with only family nouns replaced"
+    },
+    {
+      "id": "SLX-REG-008",
+      "failure_family": "same_family_cross_subtype_shell_reuse",
+      "record_pair": [
+        "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
+        "SLX-CERM-FORCED-CONFESSION-V1"
+      ],
+      "tracked_fields": [
+        "definition",
+        "emotional_pressure_profile",
+        "action_affordances",
+        "interaction_affordances",
+        "continuity_risks",
+        "repair_implication",
+        "downstream_uses",
+        "provenance"
+      ],
+      "failing_mutation": "ceremonial records reuse one family shell and only substitute subtype nouns or duties"
+    },
+    {
+      "id": "SLX-REG-007",
+      "failure_family": "same_subtype_cross_family_shell_reuse",
+      "record_pair": [
+        "SLX-CERM-FALSE-REASSURANCE-V1",
+        "SLX-TRNS-FALSE-REASSURANCE-V1"
+      ],
+      "tracked_fields": [
+        "definition",
+        "narrative_function",
+        "emotional_pressure_profile",
+        "action_affordances",
+        "interaction_affordances",
+        "continuity_risks",
+        "repair_implication",
+        "downstream_uses",
+        "provenance"
+      ],
+      "failing_mutation": "ceremonial and transit false_reassurance records share one deep authored shell with only family nouns replaced"
+    },
+    {
+      "id": "SLX-REG-008",
+      "failure_family": "same_family_cross_subtype_shell_reuse",
+      "record_pair": [
+        "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
+        "SLX-CERM-FORCED-CONFESSION-V1"
+      ],
+      "tracked_fields": [
+        "definition",
+        "emotional_pressure_profile",
+        "action_affordances",
+        "interaction_affordances",
+        "continuity_risks",
+        "repair_implication",
+        "downstream_uses",
+        "provenance"
+      ],
+      "failing_mutation": "ceremonial records reuse one family shell and only substitute subtype nouns or duties"
     }
   ]
 }

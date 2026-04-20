@@ -1,34 +1,24 @@
-# Integration Notes — Final Staged Rewrite Complete
+# Integration Notes — PR #7 Corrective Rewrite
 
 ## Status
 
-**Final staged rewrite complete. The staging package is integration-ready for the later live pass.**
+**Staged corrective rewrite complete. Human review still required before integration/promotion claims.**
 
-## What this pass completed
+## What changed in this corrective pass
 
-1. Rewrote all 100 staged records under `prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack/**`.
-2. Logged a preflight failure map for the prior staged tree in `live_pack_audit.json`.
-3. Consumed all five required source artifacts: pair matrix, anti-pattern inventory, field guide, validator design, and gold exemplars.
-4. Updated the six staging support artifacts named in the rewrite plan.
-5. Removed the old foundation-only posture from the staging manifest and notes.
-
-## Anti-pattern disposition
-
-- Legacy editorial macro phrases: 600 → 0
-- Legacy clause-system triads: 6 → 0
-- Exact family/subtype crutch phrases: 0 → 0
-- Synthetic token scaffolding: 0 → 0
-- Residue fragment signatures: 0 → 0
+1. Re-audited the full 100-record staged tree for subtype leakage across families and same-family subtype shell reuse.
+2. Rewrote the staged records so family-specific mechanics, not subtype scaffolds alone, now drive action, interaction, continuity, repair, and downstream fields.
+3. Replaced prior hotspot artifacts that claimed `reviewed_distinct` with conservative manual-review-required dispositions.
+4. Lowered readiness claims in the manifest and notes to match the fact that this is still a staging package pending human acceptance.
 
 ## What remains out of scope
 
-- No live runtime or promotion files were touched.
+- No live runtime files changed.
+- No promoted runtime outputs changed.
 - No tests were added or modified.
-- No claim is made that live promotion has already happened.
 
 ## Readiness posture
 
 - Final staged rewrite: complete
-- Integration readiness (staging package terms): yes
-- Promotion readiness: no
-- Human review for later live pass: still required
+- Integration readiness: withheld pending human review
+- Promotion readiness: withheld pending human review and later live pass

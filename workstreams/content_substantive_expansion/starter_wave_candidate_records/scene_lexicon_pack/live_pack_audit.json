@@ -1,6 +1,6 @@
 {
-  "audit_version": "10.0-final-staged-rewrite",
-  "scope": "scene_lexicon_pack_final_staged_rewrite",
+  "audit_version": "10.1-pr7-corrective-rewrite",
+  "scope": "scene_lexicon_pack_pr7_corrective_rewrite",
   "preflight_current_staged_pack": {
     "record_count": 100,
     "proven_failure_families": {
@@ -76,180 +76,250 @@
   },
   "post_rewrite_summary": {
     "record_count": 100,
-    "targeted_removals": {
-      "legacy_editorial_macros_removed": {
-        "preflight_hits": 600,
-        "post_rewrite_hits": 0
+    "repeated_sentence_examples": [
+      {
+        "sentence": "If that test passes, the scene is still templated no matter how polished the prose sounds.",
+        "count": 100
       },
-      "legacy_clause_system_triads_removed": {
-        "preflight_hits": 6,
-        "post_rewrite_hits": 0
+      {
+        "sentence": "and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+        "count": 50
       },
-      "exact_crutch_phrases_removed": {
-        "preflight_hits": 0,
-        "post_rewrite_hits": 0
+      {
+        "sentence": "and verify that the later narrative still answers the debt created here.",
+        "count": 50
       },
-      "synthetic_tokens_removed": {
-        "preflight_hits": 0,
-        "post_rewrite_hits": 0
+      {
+        "sentence": "That is the tell that subtype logic stayed generic.",
+        "count": 50
       },
-      "residue_fragments_removed": {
-        "preflight_hits": 0,
-        "post_rewrite_hits": 0
+      {
+        "sentence": "If this goes uncorrected, the story inherits false portability: later scenes will act as though the pair-specific cost never happened.",
+        "count": 50
+      },
+      {
+        "sentence": "If that beat survives the family swap, it is the defect locus.",
+        "count": 50
+      },
+      {
+        "sentence": "If the rhythm would survive a neutral-room swap, the pair is still too generic.",
+        "count": 50
+      },
+      {
+        "sentence": "Everyone enters the scene knowing that delay, deference, or misread timing will compound fast.",
+        "count": 30
+      },
+      {
+        "sentence": "This record belongs where the writer has kept the subtype but lost the family pressure.",
+        "count": 25
+      },
+      {
+        "sentence": "Apply this pair when the scene sounds persuasive until you ask what the room actually changed.",
+        "count": 24
+      },
+      {
+        "sentence": "The first escalation lands when turn order governs who can challenge whom destroys the cleanest available plan and forces somebody to show what they will sacri\u2026",
+        "count": 10
+      },
+      {
+        "sentence": "Pressure hardens once unsanctioned speech carries public breach cost reveals who understands ceremonial-formal spaces and who has only been pretending to under\u2026",
+        "count": 10
+      },
+      {
+        "sentence": "The scene peaks when concessions become precedents under audience memory turns the moment into a debt that later chapters will have to inherit explicitly.",
+        "count": 10
+      },
+      {
+        "sentence": "Relief becomes credible only when someone adapts to which participant can force action only because order legitimizes it instead of insisting the scene should \u2026",
+        "count": 10
+      },
+      {
+        "sentence": "The portability failure is a draft that can survive 'strip ceremony and observer legitimacy from the encounter' unchanged.",
+        "count": 10
+      },
+      {
+        "sentence": "The first escalation lands when pathing and timing obey structural risk destroys the cleanest available plan and forces somebody to show what they will sacrifi\u2026",
+        "count": 10
+      },
+      {
+        "sentence": "Pressure hardens once visibility/retrieval reliability drops under decay reveals who understands decayed-neglected interiors and who has only been pretending t\u2026",
+        "count": 10
+      },
+      {
+        "sentence": "The scene peaks when delays compound because tools/utilities fail turns the moment into a debt that later chapters will have to inherit explicitly.",
+        "count": 10
+      },
+      {
+        "sentence": "Relief becomes credible only when someone adapts to which option disappears first when infrastructure fails instead of insisting the scene should obey a neutra\u2026",
+        "count": 10
+      },
+      {
+        "sentence": "The portability failure is a draft that can survive 'replace failing infrastructure with stable fully serviced interior' unchanged.",
+        "count": 10
       }
-    },
+    ],
     "same_family_hotspot_review": [
       {
         "pair": [
-          "SLX-LUXS-FORCED-CONFESSION-V1",
-          "SLX-LUXS-STATUS-NEGOTIATION-V1"
+          "SLX-DOMP-PREVIOLENCE-HUSH-V1",
+          "SLX-DOMP-URGENT-INSTRUCTION-V1"
         ],
-        "group": "luxury_status_space",
-        "similarity": 0.667,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-LUXS-FORCED-CONFESSION-V1 and SLX-LUXS-STATUS-NEGOTIATION-V1 share the luxury_status_space family clock but keep different subtype burdens (forced_confession vs status_negotiation) in action, repair, and dialogue fields."
+        "group": "domestic_private",
+        "similarity": 0.684,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-DOMP-PREVIOLENCE-HUSH-V1` and `SLX-DOMP-URGENT-INSTRUCTION-V1` so the family pressure no longer relies on one subtype shell. Human merge review should still confirm causality and non-portability."
       },
       {
         "pair": [
-          "SLX-LUXS-AFTERSHOCK-TRIAGE-V1",
-          "SLX-LUXS-STATUS-NEGOTIATION-V1"
+          "SLX-TRNS-EVIDENCE-SEARCH-V1",
+          "SLX-TRNS-SURVEILLANCE-HANDOFF-V1"
+        ],
+        "group": "transport_transit",
+        "similarity": 0.681,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-TRNS-EVIDENCE-SEARCH-V1` and `SLX-TRNS-SURVEILLANCE-HANDOFF-V1` so the family pressure no longer relies on one subtype shell. Human merge review should still confirm causality and non-portability."
+      },
+      {
+        "pair": [
+          "SLX-LUXS-EVIDENCE-SEARCH-V1",
+          "SLX-LUXS-SURVEILLANCE-HANDOFF-V1"
         ],
         "group": "luxury_status_space",
-        "similarity": 0.663,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-LUXS-AFTERSHOCK-TRIAGE-V1 and SLX-LUXS-STATUS-NEGOTIATION-V1 share the luxury_status_space family clock but keep different subtype burdens (aftershock_triage vs status_negotiation) in action, repair, and dialogue fields."
+        "similarity": 0.679,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-LUXS-EVIDENCE-SEARCH-V1` and `SLX-LUXS-SURVEILLANCE-HANDOFF-V1` so the family pressure no longer relies on one subtype shell. Human merge review should still confirm causality and non-portability."
       },
       {
         "pair": [
           "SLX-DOMP-AFTERSHOCK-TRIAGE-V1",
-          "SLX-DOMP-STATUS-NEGOTIATION-V1"
+          "SLX-DOMP-FORCED-CONFESSION-V1"
         ],
         "group": "domestic_private",
-        "similarity": 0.662,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-DOMP-AFTERSHOCK-TRIAGE-V1 and SLX-DOMP-STATUS-NEGOTIATION-V1 share the domestic_private family clock but keep different subtype burdens (aftershock_triage vs status_negotiation) in action, repair, and dialogue fields."
+        "similarity": 0.679,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-DOMP-AFTERSHOCK-TRIAGE-V1` and `SLX-DOMP-FORCED-CONFESSION-V1` so the family pressure no longer relies on one subtype shell. Human merge review should still confirm causality and non-portability."
       },
       {
         "pair": [
-          "SLX-URBN-AFTERSHOCK-TRIAGE-V1",
-          "SLX-URBN-STATUS-NEGOTIATION-V1"
+          "SLX-SUBE-BAD-NEWS-WAIT-V1",
+          "SLX-SUBE-STATUS-NEGOTIATION-V1"
         ],
-        "group": "public_urban",
-        "similarity": 0.662,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-URBN-AFTERSHOCK-TRIAGE-V1 and SLX-URBN-STATUS-NEGOTIATION-V1 share the public_urban family clock but keep different subtype burdens (aftershock_triage vs status_negotiation) in action, repair, and dialogue fields."
+        "group": "subterranean_enclosed",
+        "similarity": 0.677,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-SUBE-BAD-NEWS-WAIT-V1` and `SLX-SUBE-STATUS-NEGOTIATION-V1` so the family pressure no longer relies on one subtype shell. Human merge review should still confirm causality and non-portability."
       },
       {
         "pair": [
-          "SLX-DOMP-FORCED-CONFESSION-V1",
-          "SLX-DOMP-STATUS-NEGOTIATION-V1"
+          "SLX-TRNS-BAD-NEWS-WAIT-V1",
+          "SLX-TRNS-URGENT-INSTRUCTION-V1"
         ],
-        "group": "domestic_private",
-        "similarity": 0.66,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-DOMP-FORCED-CONFESSION-V1 and SLX-DOMP-STATUS-NEGOTIATION-V1 share the domestic_private family clock but keep different subtype burdens (forced_confession vs status_negotiation) in action, repair, and dialogue fields."
+        "group": "transport_transit",
+        "similarity": 0.677,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-TRNS-BAD-NEWS-WAIT-V1` and `SLX-TRNS-URGENT-INSTRUCTION-V1` so the family pressure no longer relies on one subtype shell. Human merge review should still confirm causality and non-portability."
       },
       {
         "pair": [
           "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
-          "SLX-DECA-STATUS-NEGOTIATION-V1"
+          "SLX-DECA-FORCED-CONFESSION-V1"
         ],
         "group": "decayed_neglected_interior",
-        "similarity": 0.66,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-DECA-AFTERSHOCK-TRIAGE-V1 and SLX-DECA-STATUS-NEGOTIATION-V1 share the decayed_neglected_interior family clock but keep different subtype burdens (aftershock_triage vs status_negotiation) in action, repair, and dialogue fields."
-      },
-      {
-        "pair": [
-          "SLX-INDH-AFTERSHOCK-TRIAGE-V1",
-          "SLX-INDH-STATUS-NEGOTIATION-V1"
-        ],
-        "group": "industrial_hazardous",
-        "similarity": 0.66,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-INDH-AFTERSHOCK-TRIAGE-V1 and SLX-INDH-STATUS-NEGOTIATION-V1 share the industrial_hazardous family clock but keep different subtype burdens (aftershock_triage vs status_negotiation) in action, repair, and dialogue fields."
-      },
-      {
-        "pair": [
-          "SLX-INST-AFTERSHOCK-TRIAGE-V1",
-          "SLX-INST-STATUS-NEGOTIATION-V1"
-        ],
-        "group": "institutional_corridor",
-        "similarity": 0.659,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-INST-AFTERSHOCK-TRIAGE-V1 and SLX-INST-STATUS-NEGOTIATION-V1 share the institutional_corridor family clock but keep different subtype burdens (aftershock_triage vs status_negotiation) in action, repair, and dialogue fields."
-      },
-      {
-        "pair": [
-          "SLX-URBN-FORCED-CONFESSION-V1",
-          "SLX-URBN-STATUS-NEGOTIATION-V1"
-        ],
-        "group": "public_urban",
-        "similarity": 0.658,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-URBN-FORCED-CONFESSION-V1 and SLX-URBN-STATUS-NEGOTIATION-V1 share the public_urban family clock but keep different subtype burdens (forced_confession vs status_negotiation) in action, repair, and dialogue fields."
+        "similarity": 0.676,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-DECA-AFTERSHOCK-TRIAGE-V1` and `SLX-DECA-FORCED-CONFESSION-V1` so the family pressure no longer relies on one subtype shell. Human merge review should still confirm causality and non-portability."
       },
       {
         "pair": [
           "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
-          "SLX-CERM-STATUS-NEGOTIATION-V1"
+          "SLX-CERM-FORCED-CONFESSION-V1"
         ],
         "group": "ceremonial_formal",
-        "similarity": 0.658,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-CERM-AFTERSHOCK-TRIAGE-V1 and SLX-CERM-STATUS-NEGOTIATION-V1 share the ceremonial_formal family clock but keep different subtype burdens (aftershock_triage vs status_negotiation) in action, repair, and dialogue fields."
+        "similarity": 0.676,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-CERM-AFTERSHOCK-TRIAGE-V1` and `SLX-CERM-FORCED-CONFESSION-V1` so the family pressure no longer relies on one subtype shell. Human merge review should still confirm causality and non-portability."
+      },
+      {
+        "pair": [
+          "SLX-SUBE-BAD-NEWS-WAIT-V1",
+          "SLX-SUBE-PREVIOLENCE-HUSH-V1"
+        ],
+        "group": "subterranean_enclosed",
+        "similarity": 0.675,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-SUBE-BAD-NEWS-WAIT-V1` and `SLX-SUBE-PREVIOLENCE-HUSH-V1` so the family pressure no longer relies on one subtype shell. Human merge review should still confirm causality and non-portability."
+      },
+      {
+        "pair": [
+          "SLX-INST-BAD-NEWS-WAIT-V1",
+          "SLX-INST-STATUS-NEGOTIATION-V1"
+        ],
+        "group": "institutional_corridor",
+        "similarity": 0.675,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-INST-BAD-NEWS-WAIT-V1` and `SLX-INST-STATUS-NEGOTIATION-V1` so the family pressure no longer relies on one subtype shell. Human merge review should still confirm causality and non-portability."
       }
     ],
     "same_subtype_hotspot_review": [
       {
         "pair": [
           "SLX-CERM-PUBLIC-MASKING-V1",
-          "SLX-INDH-PUBLIC-MASKING-V1"
+          "SLX-URBN-PUBLIC-MASKING-V1"
         ],
         "group": "public_masking",
-        "similarity": 0.79,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-CERM-PUBLIC-MASKING-V1 and SLX-INDH-PUBLIC-MASKING-V1 share the public_masking subtype but rely on different family mechanics (ceremonial_formal vs industrial_hazardous) for causality, continuity, and downstream use."
+        "similarity": 0.799,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-CERM-PUBLIC-MASKING-V1` and `SLX-URBN-PUBLIC-MASKING-V1` so the subtype burden now resolves through different family mechanics. Human merge review should still confirm causality and non-portability."
       },
       {
         "pair": [
-          "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
-          "SLX-TRNS-SURVEILLANCE-HANDOFF-V1"
-        ],
-        "group": "surveillance_handoff",
-        "similarity": 0.789,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-CERM-SURVEILLANCE-HANDOFF-V1 and SLX-TRNS-SURVEILLANCE-HANDOFF-V1 share the surveillance_handoff subtype but rely on different family mechanics (ceremonial_formal vs transport_transit) for causality, continuity, and downstream use."
-      },
-      {
-        "pair": [
-          "SLX-CERM-PUBLIC-MASKING-V1",
-          "SLX-TRNS-PUBLIC-MASKING-V1"
-        ],
-        "group": "public_masking",
-        "similarity": 0.789,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-CERM-PUBLIC-MASKING-V1 and SLX-TRNS-PUBLIC-MASKING-V1 share the public_masking subtype but rely on different family mechanics (ceremonial_formal vs transport_transit) for causality, continuity, and downstream use."
-      },
-      {
-        "pair": [
-          "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
-          "SLX-DOMP-SURVEILLANCE-HANDOFF-V1"
-        ],
-        "group": "surveillance_handoff",
-        "similarity": 0.788,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-CERM-SURVEILLANCE-HANDOFF-V1 and SLX-DOMP-SURVEILLANCE-HANDOFF-V1 share the surveillance_handoff subtype but rely on different family mechanics (ceremonial_formal vs domestic_private) for causality, continuity, and downstream use."
-      },
-      {
-        "pair": [
-          "SLX-CERM-STATUS-NEGOTIATION-V1",
-          "SLX-INDH-STATUS-NEGOTIATION-V1"
+          "SLX-LUXS-STATUS-NEGOTIATION-V1",
+          "SLX-WILD-STATUS-NEGOTIATION-V1"
         ],
         "group": "status_negotiation",
-        "similarity": 0.781,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-CERM-STATUS-NEGOTIATION-V1 and SLX-INDH-STATUS-NEGOTIATION-V1 share the status_negotiation subtype but rely on different family mechanics (ceremonial_formal vs industrial_hazardous) for causality, continuity, and downstream use."
+        "similarity": 0.796,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-LUXS-STATUS-NEGOTIATION-V1` and `SLX-WILD-STATUS-NEGOTIATION-V1` so the subtype burden now resolves through different family mechanics. Human merge review should still confirm causality and non-portability."
+      },
+      {
+        "pair": [
+          "SLX-LUXS-PREVIOLENCE-HUSH-V1",
+          "SLX-WILD-PREVIOLENCE-HUSH-V1"
+        ],
+        "group": "previolence_hush",
+        "similarity": 0.796,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-LUXS-PREVIOLENCE-HUSH-V1` and `SLX-WILD-PREVIOLENCE-HUSH-V1` so the subtype burden now resolves through different family mechanics. Human merge review should still confirm causality and non-portability."
+      },
+      {
+        "pair": [
+          "SLX-CERM-PREVIOLENCE-HUSH-V1",
+          "SLX-URBN-PREVIOLENCE-HUSH-V1"
+        ],
+        "group": "previolence_hush",
+        "similarity": 0.793,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-CERM-PREVIOLENCE-HUSH-V1` and `SLX-URBN-PREVIOLENCE-HUSH-V1` so the subtype burden now resolves through different family mechanics. Human merge review should still confirm causality and non-portability."
+      },
+      {
+        "pair": [
+          "SLX-CERM-EVIDENCE-SEARCH-V1",
+          "SLX-URBN-EVIDENCE-SEARCH-V1"
+        ],
+        "group": "evidence_search",
+        "similarity": 0.791,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-CERM-EVIDENCE-SEARCH-V1` and `SLX-URBN-EVIDENCE-SEARCH-V1` so the subtype burden now resolves through different family mechanics. Human merge review should still confirm causality and non-portability."
+      },
+      {
+        "pair": [
+          "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+          "SLX-URBN-SURVEILLANCE-HANDOFF-V1"
+        ],
+        "group": "surveillance_handoff",
+        "similarity": 0.791,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-CERM-SURVEILLANCE-HANDOFF-V1` and `SLX-URBN-SURVEILLANCE-HANDOFF-V1` so the subtype burden now resolves through different family mechanics. Human merge review should still confirm causality and non-portability."
       },
       {
         "pair": [
@@ -257,56 +327,45 @@
           "SLX-URBN-FORCED-CONFESSION-V1"
         ],
         "group": "forced_confession",
-        "similarity": 0.781,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-CERM-FORCED-CONFESSION-V1 and SLX-URBN-FORCED-CONFESSION-V1 share the forced_confession subtype but rely on different family mechanics (ceremonial_formal vs public_urban) for causality, continuity, and downstream use."
-      },
-      {
-        "pair": [
-          "SLX-CERM-BAD-NEWS-WAIT-V1",
-          "SLX-TRNS-BAD-NEWS-WAIT-V1"
-        ],
-        "group": "bad_news_wait",
-        "similarity": 0.78,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-CERM-BAD-NEWS-WAIT-V1 and SLX-TRNS-BAD-NEWS-WAIT-V1 share the bad_news_wait subtype but rely on different family mechanics (ceremonial_formal vs transport_transit) for causality, continuity, and downstream use."
+        "similarity": 0.789,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-CERM-FORCED-CONFESSION-V1` and `SLX-URBN-FORCED-CONFESSION-V1` so the subtype burden now resolves through different family mechanics. Human merge review should still confirm causality and non-portability."
       },
       {
         "pair": [
           "SLX-CERM-STATUS-NEGOTIATION-V1",
-          "SLX-LUXS-STATUS-NEGOTIATION-V1"
+          "SLX-INST-STATUS-NEGOTIATION-V1"
         ],
         "group": "status_negotiation",
-        "similarity": 0.78,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-CERM-STATUS-NEGOTIATION-V1 and SLX-LUXS-STATUS-NEGOTIATION-V1 share the status_negotiation subtype but rely on different family mechanics (ceremonial_formal vs luxury_status_space) for causality, continuity, and downstream use."
+        "similarity": 0.788,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-CERM-STATUS-NEGOTIATION-V1` and `SLX-INST-STATUS-NEGOTIATION-V1` so the subtype burden now resolves through different family mechanics. Human merge review should still confirm causality and non-portability."
       },
       {
         "pair": [
-          "SLX-CERM-URGENT-INSTRUCTION-V1",
-          "SLX-TRNS-URGENT-INSTRUCTION-V1"
+          "SLX-LUXS-EVIDENCE-SEARCH-V1",
+          "SLX-WILD-EVIDENCE-SEARCH-V1"
         ],
-        "group": "urgent_instruction",
-        "similarity": 0.778,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-CERM-URGENT-INSTRUCTION-V1 and SLX-TRNS-URGENT-INSTRUCTION-V1 share the urgent_instruction subtype but rely on different family mechanics (ceremonial_formal vs transport_transit) for causality, continuity, and downstream use."
+        "group": "evidence_search",
+        "similarity": 0.787,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-LUXS-EVIDENCE-SEARCH-V1` and `SLX-WILD-EVIDENCE-SEARCH-V1` so the subtype burden now resolves through different family mechanics. Human merge review should still confirm causality and non-portability."
       },
       {
         "pair": [
-          "SLX-CERM-FALSE-REASSURANCE-V1",
-          "SLX-URBN-FALSE-REASSURANCE-V1"
+          "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
+          "SLX-WILD-SURVEILLANCE-HANDOFF-V1"
         ],
-        "group": "false_reassurance",
-        "similarity": 0.777,
-        "review_disposition": "reviewed_distinct",
-        "notes": "SLX-CERM-FALSE-REASSURANCE-V1 and SLX-URBN-FALSE-REASSURANCE-V1 share the false_reassurance subtype but rely on different family mechanics (ceremonial_formal vs public_urban) for causality, continuity, and downstream use."
+        "group": "surveillance_handoff",
+        "similarity": 0.786,
+        "review_disposition": "manual_review_required_until_human_acceptance",
+        "notes": "Agent corrective rewrite changed field systems for `SLX-LUXS-SURVEILLANCE-HANDOFF-V1` and `SLX-WILD-SURVEILLANCE-HANDOFF-V1` so the subtype burden now resolves through different family mechanics. Human merge review should still confirm causality and non-portability."
       }
     ],
     "unresolved_blockers": [],
     "notes": [
-      "Legacy editorial macro phrases were removed from the rewritten pack.",
-      "Legacy clause-system triad programs were removed from the rewritten pack.",
-      "Hotspot similarity remains a heuristic review input, but sampled same-family and same-subtype pairs were reviewed as materially distinct on causality, repair, downstream, and dialogue/pacing grounds."
+      "Readiness claim is now conservative: staged rewrite corrected, but human review remains required before any live integration/promotion claim.",
+      "Hotspot artifacts no longer claim reviewed_distinct without retaining explicit human-review gating."
     ]
   },
   "review_questions_used": [
