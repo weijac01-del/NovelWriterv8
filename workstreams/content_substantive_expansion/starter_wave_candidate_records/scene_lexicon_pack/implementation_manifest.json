@@ -1,10 +1,10 @@
 {
-  "manifest_version": "9.2-foundation-matrix-corrective",
+  "manifest_version": "9.3-foundation-interaction-layer-corrective",
   "package": "scene_lexicon_pack",
   "status": "staging_only",
   "record_count": 100,
   "pass_type": "foundation_authoring_and_validation_basis_corrective",
-  "objective": "repair matrix-wide sentence mold reuse and convert pair matrix to structured discriminating source-of-truth before final rewrite",
+  "objective": "eliminate subtype-template leakage in pair matrix by separating family-only, subtype-only, and interaction-only payloads",
   "final_rewrite_completed": false,
   "promotion_readiness": false,
   "integration_readiness": false,
@@ -30,16 +30,18 @@
     "placeholder_linked_construct_ids_in_gold_exemplars",
     "gold_exemplar_scaffold_like_body_fields",
     "pair_brief_matrix_identical_must_not_sound_like_entries",
-    "pair_brief_matrix_sentence_mold_reuse"
+    "pair_brief_matrix_sentence_mold_reuse",
+    "pair_brief_matrix_subtype_template_reuse_in_pair_fields"
   ],
   "corrective_actions_applied": [
     "rewrote_all_12_gold_exemplars_with_distinct_definition_narrative_baseline_fields",
     "replaced_placeholder_links_with_grounded_phrase_pattern_and_repair_precedent_ids",
     "strengthened_gold_exemplar_body_and_downstream_repair_fields",
     "added_gold_exemplar_compliance_checks_to_field_authoring_guide",
-    "replaced_sentence_mold_matrix_fields_with_structured_swap_test_schema",
-    "redesigned_matrix_markdown_view_by_family_with_swap_drift_trigger_columns",
-    "added_regression_guards_against_matrix_wide_mold_reuse"
+    "rebuilt_pair_matrix_as_family_only_subtype_only_interaction_only_layers",
+    "rewrote_interaction_only_payloads_to_remove_subtype_wide_reuse_across_families",
+    "redesigned_markdown_to_surface_interaction_only_payload_per_record",
+    "added_regression_and_validator_guards_for_subtype_template_leakage_in_pair_fields"
   ],
   "known_failure_modes_observed": [
     "noun_swapped_molds",

@@ -80,9 +80,10 @@ This stack is for **staging quality control** and intentionally fails open to ma
 
 ### L11. Foundation artifact anti-template checks (deterministic + heuristic)
 - Scan `pair_brief_matrix.json` for matrix-wide review-failure sentence molds.
+- Detect subtype-template leakage inside `interaction_only` fields across families.
 - Detect slot-swapped `must_not_sound_like` programs where only family/subtype tokens change.
-- Enforce minimum structural diversity in portability-test fields (`swap_operation`, `failure_condition`, `subtype_failure_signal`).
-- Fail open to manual review if matrix uniqueness is high but sentence-program diversity is low.
+- Enforce minimum structural diversity in `interaction_only` fields (`pair_specific_wrong_version`, `pair_specific_revision_trigger`, `pair_specific_downstream_check`, `pair_specific_continuity_debt`).
+- Fail open to manual review if matrix uniqueness is high but interaction-layer semantic diversity is low.
 
 ---
 
@@ -125,7 +126,7 @@ A staged pack can be considered foundation-valid only when all are true:
 7. L8 hotspot sample review completed and logged.
 8. L9 global mold report reviewed; unresolved concerns block promotion claims.
 9. L10 exemplar integrity checks pass with explicit manual sign-off.
-10. L11 matrix anti-template checks show no universal sentence-program dominance.
+10. L11 matrix anti-template checks show no universal sentence-program dominance and no subtype-template leakage in interaction-only payload.
 
 ---
 
@@ -136,7 +137,7 @@ A staged pack can be considered foundation-valid only when all are true:
 - `validator_global_mold_report.md` (human review artifact)
 - `validator_residue_findings.json` (all corruption lints and dispositions)
 - `validator_exemplar_quality_report.md` (gold exemplar quality and compliance dispositions)
-- `validator_matrix_template_report.json` (matrix sentence-program diversity and mold findings)
+- `validator_matrix_template_report.json` (matrix sentence-program diversity, subtype-leakage findings, and interaction-layer diversity metrics)
 
 These are staging artifacts and must not be interpreted as runtime/promotion readiness by default.
 

@@ -32,15 +32,23 @@ If the final rewrite does not reference all five inputs, it is incomplete.
 
 ### Pair-matrix usage rule (non-optional)
 
-Final rewrite must use structured matrix fields directly, especially:
-- `family_constraint_that_must_change_outcome`
-- `subtype_process_that_must_mutate_under_constraint`
-- `pair_specific_false_portability_test.*`
+Final rewrite must consume matrix layers as follows:
+- `family_only` = shared family constraints and swap operations
+- `subtype_only` = shared subtype mechanics and baseline obligations
+- `interaction_only` = **primary pair-level authoring source** for rewrite behavior
+
+Required interaction fields:
+- `pair_specific_operational_delta`
+- `pair_specific_false_portability_test`
+- `pair_specific_wrong_version`
 - `pair_specific_revision_trigger`
 - `pair_specific_downstream_check`
 - `pair_specific_continuity_debt`
+- `pair_specific_cliche_drift`
+- `pair_specific_do_not_write`
+- `must_not_sound_like`
 
-Do not collapse these back into one universal review-failure sentence program.
+Do not substitute subtype-only payload in place of `interaction_only` fields.
 
 
 ---
@@ -61,7 +69,7 @@ Do not collapse these back into one universal review-failure sentence program.
 A final rewrite PR is merge-eligible only if:
 
 1. 100/100 records are rewritten against `pair_brief_matrix.json` burdens.
-2. Validator stack layers L1–L11 are executed with artifacts produced (including matrix anti-template report).
+2. Validator stack layers L1–L11 are executed with artifacts produced (including matrix anti-template and subtype-leakage reports).
 3. No unresolved residue corruption findings remain.
 4. No dominant macro stem families remain in high-risk fields.
 5. Manual hotspot review sign-off is present for same-family and same-subtype collisions.

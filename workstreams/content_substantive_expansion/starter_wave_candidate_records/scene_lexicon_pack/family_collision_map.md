@@ -42,3 +42,5 @@ PR #6 introduced exemplar-anchor weaknesses (core-field repetition and placehold
 
 Family collision review now also inspects pair-matrix artifact rows for sentence-program collapse. If family rows share one portability-test chassis with slot-swapped tokens, treat the matrix as blocked even before record rewrite begins.
 
+
+Family collision review now also checks whether `interaction_only` payloads collapse into subtype-wide templates inside a family. If interaction rows differ only by subtype label wording, block matrix acceptance.

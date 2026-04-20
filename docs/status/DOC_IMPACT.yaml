@@ -3,7 +3,7 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Staging-only follow-up focused on matrix-source quality: replaced pair-brief sentence-mold rows with structured portability-test schema, updated markdown rendering, and added matrix anti-template validator/regression coverage. No live runtime behavior, promoted lanes, tests/, or contributor-truth authority docs were changed."
+justification: "Staging-only follow-up focused on matrix source-of-truth quality. This pass replaced subtype-leaking matrix payloads with explicit family_only/subtype_only/interaction_only layers, rewrote interaction_only fields across all 100 rows, redesigned markdown rendering to surface interaction payloads, and added validator/regression guards for subtype-template leakage. No live runtime behavior, promoted lanes, tests/, or contributor-truth authority docs were changed."
 related_code_paths:
   - docs/status/DOC_IMPACT.yaml
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json

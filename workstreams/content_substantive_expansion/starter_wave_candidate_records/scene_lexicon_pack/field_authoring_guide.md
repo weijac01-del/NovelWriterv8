@@ -176,3 +176,13 @@ When authoring `pair_brief_matrix.json` entries:
 - `must_not_sound_like` must identify the concrete fake-portable drift for that exact pair, not a slot-swapped universal warning.
 - If two rows differ only by family/subtype tokens while preserving the same sentence program, treat as regression.
 
+
+### Matrix layer-separation rule
+
+`pair_brief_matrix.json` must keep explicit separation:
+- `family_only`: information allowed to repeat within a family.
+- `subtype_only`: information allowed to repeat within a subtype.
+- `interaction_only`: information that must be pair-specific.
+
+If a field under `interaction_only` is reused across all families for a subtype, that is a regression and must be rewritten.
+

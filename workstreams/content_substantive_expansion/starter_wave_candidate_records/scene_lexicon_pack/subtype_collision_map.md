@@ -40,3 +40,5 @@ Subtype collision review now treats the gold exemplar subset as a protected anch
 
 Subtype collision review now includes pair-matrix anti-template checks. If subtype rows reuse one must-not-sound-like sentence program across families, block final rewrite kickoff until matrix structure is corrected.
 
+
+Subtype collision review now explicitly tests `interaction_only` payload divergence across families. If a subtype keeps near-identical pair fields across families, block final rewrite kickoff.
