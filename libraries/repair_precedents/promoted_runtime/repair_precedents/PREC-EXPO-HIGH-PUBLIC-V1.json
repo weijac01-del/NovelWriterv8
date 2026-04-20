@@ -1,15 +1,15 @@
 {
   "coverage_bucket": "exposition_overload",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "payload_triage",
+    "resequence_plan",
+    "clarity_gate"
   ],
   "family": "repair_precedents",
   "label": "Exposition Overload \u2014 High",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category exposition_overload severity variant PUBLIC.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Payload order: 2026-04 corrective follow-up: PREC-EXPO-HIGH-PUBLIC-V1 was rebuilt again around public reveal-order restoration and visible recap-burden repair rather than high-public shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +24,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "compress_exposition",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Test whether the repaired section now reads as story movement rather than explanation delivery.",
+    "Check that each reader-visible reveal arrives at the moment of narrative need, not one paragraph early."
   ],
   "source_record_path": "libraries/repair_precedents/exposition_overload/PREC-EXPO-HIGH-PUBLIC-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
+  "summary": "Payload order: Treats the defect as public reveal-order restoration on the page rather than as invisible note cleanup.",
   "support_strength": "high"
 }

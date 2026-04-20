@@ -1,51 +1,55 @@
 {
   "continuity_risks": [
-    "Partial structure_beat_mismatch fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of structure_beat_mismatch may destabilize adjacent quality dimensions."
+    "Cluster realignment can simply move the mismatch to the next scene edge.",
+    "Reassigning one beat role can leave a neighboring beat redundant or purposeless."
   ],
   "defect_category": "structure_beat_mismatch",
-  "definition": "Operational repair precedent for structure_beat_mismatch at medium-holding severity focused on beat ordering, placement fidelity, and structural function integrity.",
+  "definition": "Beat slotting: When the beat is doing the wrong story job for the slot where it currently sits, this MEDIUM-HOLDING precedent assumes the fix has to govern setup/payoff order, hinge placement, scene function, and sequence role with containment work rather than cosmetic prose repair.",
   "detection_signals": [
-    "Primary indicator: beat ordering, placement fidelity, and structural function integrity defect is observable at medium-holding level.",
-    "Cause trace indicates events are placed at structurally wrong beats relative to intended story framework.",
-    "Post-edit replay still reproduces structure_beat_mismatch symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Beat slotting: The holding defect sits in a short structure corridor where adjacent beats keep serving the wrong setup, hinge, payoff, or aftermath jobs.",
+    "Instead of generic cluster spread, track which nearby beats were arranged to support the same structural misassignment or mistimed payoff lane.",
+    "You still have a contained structure problem only if one recoverable job corridor can be rebuilt around a coherent local sequence order.",
+    "If the wrong structural job has already jumped beyond that corridor, the issue has outrun holding-tier repair."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies structure_beat_mismatch failure evidence for medium-holding handling.",
-      "use_case": "diagnostics"
+      "guidance": "Beat slotting: Mark the job corridor where neighboring beats keep inheriting the same structural misassignment.",
+      "use_case": "beat_audit"
     },
     {
-      "guidance": "Guides operative repair sequencing for structure_beat_mismatch.",
-      "use_case": "repair"
+      "guidance": "Rebuild that corridor around one local sequence order, then retune nearby beats that were compensating for the mistimed job.",
+      "use_case": "slot_realign"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Fail open if the corridor still needs the same misplaced payoff, hinge, or aftermath job to stay readable.",
+      "use_case": "architecture_gate"
     }
   ],
-  "escalation_rule": "Escalate after bounded chapter reconcile pass if confidence remains medium-low. Category trigger: escalate when structure_beat_mismatch resolution changes governing project truth.",
+  "escalation_rule": "Beat slotting: Escalate when the job corridor cannot be repaired without reopening beats outside the mapped holding zone.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "likely_cause": "events are placed at structurally wrong beats relative to intended story framework",
+  "genre_specific_notes": [
+    "Readers forgive unusual shape; they do not forgive payoff before setup or aftermath before the hinge.",
+    "Keep the containment line tight; over-spreading the fix is its own failure mode."
+  ],
+  "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+  "likely_cause": "a short sequence inherited overlapping or misordered beat roles after partial revision",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for structure_beat_mismatch remediation at medium-holding severity.",
-      "record_id": "SLX-INDH-PREVIOLENCE-HUSH-V1",
+      "rationale": "Use scene context here to prove the correction for setup/payoff order, hinge placement, scene function, and sequence role survives outside isolated line editing.",
+      "record_id": "SLX-TRNS-STATUS-NEGOTIATION-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting structure_beat_mismatch repair.",
-      "record_id": "PPP-REASSURE-MISREAD-SIGNAL-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Supports restructuring a local sequence so information and power shifts land in the right order.",
+      "record_id": "PPP-QUESTION-STATUS-ASYMMETRY-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=structure_beat_mismatch; severity_variant=MEDIUM-HOLDING; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Beat slotting: 2026-04 corrective follow-up: PREC-STRUCT-MEDIUM-HOLDING-V1 was rebuilt again around job-corridor repair and local sequence-order containment rather than holding-shell prose.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -58,27 +62,29 @@
   },
   "record_id": "PREC-STRUCT-MEDIUM-HOLDING-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for structure_beat_mismatch triage/execution at medium-holding tier.",
-    "failure_if_ignored": "Ignoring this precedent allows structure_beat_mismatch damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy beat_medium_holding and fail open to human review if gates fail."
+    "downstream_use": "Beat slotting: Turns the defect into job-corridor reconstruction instead of generic containment rhetoric.",
+    "failure_if_ignored": "Nearby beats will keep inheriting the wrong structural job because the corridor still preserves the old slot logic.",
+    "repair_guidance": "Beat slotting: Repair the job corridor, recheck structural timing beat by beat, and stop if one misplaced job still survives the repair."
   },
   "repair_steps": [
-    "Identify first governing beat where structure_beat_mismatch diverges.",
-    "Apply beat repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by structure_beat_mismatch repair."
+    "Map the local beat run where one misplaced function has started warping nearby scene roles.",
+    "Repair the first slotting error, then reassign neighboring beats so preparation, turn, and consequence no longer overlap incorrectly.",
+    "Contain the realignment by checking that the local sequence now advances one coherent story job at a time."
   ],
-  "repair_strategy": "beat_medium_holding",
-  "scene_specific_notes": [],
+  "repair_strategy": "re-align_structure",
+  "scene_specific_notes": [
+    "Setup, hinge, and aftermath must read as different jobs once the slotting is repaired."
+  ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "contained to one chapter but actively destabilizing adjacent beats if deferred; category focus: beat ordering, placement fidelity, and structural function integrity.",
+  "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on turn placement, setup/payoff order, sequence role, and whether the beat is serving the promised structural function.",
   "severity": "medium",
   "support_strength": "medium",
   "validation_checks": [
-    "Category check: verify beat ordering, placement fidelity, and structural function integrity constraints now hold.",
-    "Severity check: confirm repaired scope matches medium-holding expectations.",
-    "Downstream check: no adjacent beat regresses after structure_beat_mismatch repair."
+    "Validate that every beat in the holding run now has a distinct structural role.",
+    "Check that setup, turn, and consequence appear in a legible order across the local sequence.",
+    "Confirm containment did not simply shove the mismatch into the next scene boundary."
   ],
   "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when structure_beat_mismatch cannot be repaired without recurring failures or cross-chapter collateral under medium-holding posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores beat ordering, placement fidelity, and structural function integrity and downstream checks pass for medium-holding."
+  "when_regeneration_is_required": "Beat slotting: Regeneration is required when the job corridor cannot be made coherent without broader sequence redesign beyond the mapped structure pocket.",
+  "when_surgical_fix_is_enough": "Beat slotting: Holding-tier repair is enough only when every beat in the job corridor now obeys one local structural order and no adjacent beat secretly reopens the old slot error."
 }

@@ -1,51 +1,55 @@
 {
   "continuity_risks": [
-    "Partial world_rule_breach fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of world_rule_breach may destabilize adjacent quality dimensions."
+    "Cluster repair can preserve a hidden exception in one neighboring beat.",
+    "Restoring one cost model can expose a second unsupported capability nearby."
   ],
   "defect_category": "world_rule_breach",
-  "definition": "Operational repair precedent for world_rule_breach at medium-holding severity focused on rule-system integrity, governance compliance, and causal legitimacy.",
+  "definition": "Cost law: MEDIUM-HOLDING world-rule breach work belongs to rule enforcement, cost payment, capability bounds, and sanction logic. Reach for this record when the story is asking the world to allow an action or outcome that its own law does not permit and the damage still matches a holding cluster that can still be contained.",
   "detection_signals": [
-    "Primary indicator: rule-system integrity, governance compliance, and causal legitimacy defect is observable at medium-holding level.",
-    "Cause trace indicates explicit world governance rules were violated by scene outcomes that ignored established constraints.",
-    "Post-edit replay still reproduces world_rule_breach symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Cost law: The holding defect shows up as a short rule corridor where one unpaid cost or untriggered sanction keeps licensing nearby impossibilities.",
+    "Do not map it like a generic cluster; track where one exception note, ritual shortcut, or institutional nonresponse is still being treated as valid local law.",
+    "The breach remains containable only if you can identify the first unauthorized exception, the beats that copied it, and the last adjacent beat still cashing it in.",
+    "If the corridor cannot be bounded around those exception payments, the defect is already beyond holding-tier rule repair."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies world_rule_breach failure evidence for medium-holding handling.",
-      "use_case": "diagnostics"
+      "guidance": "Cost law: Mark the exact exception corridor where unpaid cost, missing sanction, or overreach is still being spent as valid law.",
+      "use_case": "rule_trace"
     },
     {
-      "guidance": "Guides operative repair sequencing for world_rule_breach.",
-      "use_case": "repair"
+      "guidance": "Restore the missing cost or sanction at the first illegal exception, then reissue nearby beats against the corrected rule corridor.",
+      "use_case": "cost_repair"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Reject the pass if one adjacent beat still needs the old exception to keep its action legal.",
+      "use_case": "canon_gate"
     }
   ],
-  "escalation_rule": "Escalate after bounded chapter reconcile pass if confidence remains medium-low. Category trigger: escalate when world_rule_breach resolution changes governing project truth.",
+  "escalation_rule": "Cost law: Escalate when the exception corridor cannot be closed because more than one nearby beat still needs the unpaid cost or missing sanction. Route to human review if containment exposes multiple local law variants.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "likely_cause": "explicit world governance rules were violated by scene outcomes that ignored established constraints",
+  "genre_specific_notes": [
+    "Systems collapse when a flashy moment stops paying the cost the world promised it would charge.",
+    "Keep the containment line tight; over-spreading the fix is its own failure mode."
+  ],
+  "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+  "likely_cause": "a short sequence inherited a hidden exception and began treating it as normal law",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for world_rule_breach remediation at medium-holding severity.",
-      "record_id": "SLX-DOMP-URGENT-INSTRUCTION-V1",
+      "rationale": "This scene context exposes whether the fix actually restores rule enforcement, cost payment, capability bounds, and sanction logic inside live dramatic pressure.",
+      "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
       "relation": "situational_context"
     },
     {
       "family": "diction_pack",
-      "rationale": "Governs lexical precision for world_rule_breach repairs.",
-      "record_id": "DP-LEGAL-TRIAL-PREP-V1",
-      "relation": "register_or_term_governance"
+      "rationale": "Provides cost, taboo, and procedural phrasing when the law has ritual or supernatural structure.",
+      "record_id": "DP-OCCULT-RITUAL-INSTRUCTION-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=world_rule_breach; severity_variant=MEDIUM-HOLDING; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Cost law: 2026-04 corrective follow-up: PREC-WORLD-MEDIUM-HOLDING-V1 was rebuilt again around exception-corridor closure, missing-sanction restoration, and capability-bounds repair rather than shared containment-shell prose. This version records local law-corridor repair.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -58,27 +62,29 @@
   },
   "record_id": "PREC-WORLD-MEDIUM-HOLDING-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for world_rule_breach triage/execution at medium-holding tier.",
-    "failure_if_ignored": "Ignoring this precedent allows world_rule_breach damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy rule_medium_holding and fail open to human review if gates fail."
+    "downstream_use": "Cost law: Turns the problem into exception-corridor repair with explicit cost, sanction, and capability accounting.",
+    "failure_if_ignored": "Nearby beats will keep borrowing the same illegal exception because the first unpaid cost still functions as local law.",
+    "repair_guidance": "Cost law: Close the first illegal exception, restore the owed sanction or cost, and stop if the corridor still needs hidden waivers to function."
   },
   "repair_steps": [
-    "Identify first governing beat where world_rule_breach diverges.",
-    "Apply rule repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by world_rule_breach repair."
+    "Map the small cluster where one rule breach has started bending nearby consequence logic.",
+    "Restore the governing law\u2014cost, limit, taboo, institutional response, or physical constraint\u2014at the source of the breach.",
+    "Contain the fix by checking that adjacent beats now obey the same rule without requiring hidden exceptions."
   ],
-  "repair_strategy": "rule_medium_holding",
-  "scene_specific_notes": [],
+  "repair_strategy": "reconcile_world_rules",
+  "scene_specific_notes": [
+    "Action, cost, and consequence all need to testify to the same restored rule set."
+  ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "contained to one chapter but actively destabilizing adjacent beats if deferred; category focus: rule-system integrity, governance compliance, and causal legitimacy.",
+  "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on system law, cost/payment, capability bounds, sanction logic, and project governance truth.",
   "severity": "medium",
   "support_strength": "medium",
   "validation_checks": [
-    "Category check: verify rule-system integrity, governance compliance, and causal legitimacy constraints now hold.",
-    "Severity check: confirm repaired scope matches medium-holding expectations.",
-    "Downstream check: no adjacent beat regresses after world_rule_breach repair."
+    "Validate that every beat in the holding cluster now obeys the same rule and cost model.",
+    "Check that no adjacent scene still assumes the old impossible action or missing sanction.",
+    "Confirm containment did not solve the breach by inventing an unsupported exception."
   ],
   "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when world_rule_breach cannot be repaired without recurring failures or cross-chapter collateral under medium-holding posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores rule-system integrity, governance compliance, and causal legitimacy and downstream checks pass for medium-holding."
+  "when_regeneration_is_required": "Cost law: Regeneration is required when legalizing the corridor still demands broader rule rewriting beyond the recoverable exception zone.",
+  "when_surgical_fix_is_enough": "Cost law: Holding-tier repair is enough only when every beat in the exception corridor now obeys one restored law and no adjacent action still relies on a ghost waiver."
 }

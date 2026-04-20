@@ -1,53 +1,55 @@
 {
   "continuity_risks": [
-    "A local repair can create a second contradiction if downstream references are not rechecked.",
-    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+    "Cluster retiming can move the drag instead of removing it.",
+    "Adding breath in one spot can steal urgency from the next hinge beat if cadence is not rebalanced."
   ],
   "defect_category": "pacing_distortion",
-  "definition": "Operational precedent for repairing pacing distortion when the defect threatens scene or chapter momentum.",
+  "definition": "Tempo weight: Use this MEDIUM-HOLDING pacing distortion precedent when the page is moving at a speed that does not match the weight of what just happened; the real repair surface is tempo, beat spacing, reaction time, and event-weight timing, not generic cleanup.",
   "detection_signals": [
-    "Reviewers can point to a concrete scene or chapter momentum inconsistency.",
-    "The defect changes how later beats are interpreted, not just how they sound.",
-    "Re-evaluation flags the issue repeatedly after superficial edits."
+    "Tempo weight: The holding damage shows up as a pocket where beats disagree about how much breath the prior event actually earned.",
+    "Instead of a generic spillover cluster, watch for one scene segment that alternates between rush, drag, and misplaced recovery in ways the surrounding chapter does not.",
+    "The source is still local enough to identify: one badly timed reaction, summary compression, or overextended pause taught the neighboring beats the wrong pulse.",
+    "If that pulse cannot be isolated to one recoverable cadence pocket, the issue has already outrun holding-tier repair."
   ],
   "downstream_uses": [
     {
-      "guidance": "Maps evaluator findings to a concrete repair path.",
-      "use_case": "diagnostics"
+      "guidance": "Tempo weight: Score the damaged pocket beat by beat for rush, drag, and unpaid aftermath instead of treating the whole cluster as one blur.",
+      "use_case": "tempo_read"
     },
     {
-      "guidance": "Supplies repair strategy, steps, and escalation logic.",
-      "use_case": "repair"
+      "guidance": "Rebalance the pocket by restoring one governing pulse pattern, then align transitions into and out of that pocket to the repaired pulse.",
+      "use_case": "retime_pass"
     },
     {
-      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Reject the pass if the fix merely moves the drag or haste into the next hinge beat.",
+      "use_case": "momentum_gate"
     }
   ],
-  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "escalation_rule": "Tempo weight: Escalate when the repaired cadence pocket still cannot agree on breath, urgency, and aftermath without relocating the problem into adjacent beats. Route to human review if retiming one pocket forces a second pocket to inherit the imbalance.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+    "Action, intimacy, dread, and aftermath all need different breath patterns; none survive generic tempo.",
+    "Keep the containment line tight; over-spreading the fix is its own failure mode."
   ],
-  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
-  "likely_cause": "inserted exposition or repeated beats without a fresh turn",
+  "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+  "likely_cause": "a cluster of revisions taught nearby beats the wrong speed and made pacing instability self-reinforcing",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-      "relation": "scene_context"
+      "rationale": "Use the linked scene record to test whether tempo, beat spacing, reaction time, and event-weight timing now behaves truthfully under the current repair posture.",
+      "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
+      "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Repair conversations often need a clean re-entry pattern.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Supports rebalancing interruption and recovery time inside an unstable cluster.",
+      "record_id": "PPP-INTERRUPT-MISREAD-SIGNAL-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category pacing_distortion severity variant HOLDING.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Tempo weight: 2026-04 corrective follow-up: PREC-PACE-MEDIUM-HOLDING-V1 was rebuilt again around cadence-pocket triage, rush/drag accounting, and hinge-safe retiming rather than shared holding-tier shell language. This version records tempo-pocket containment.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,31 +62,29 @@
   },
   "record_id": "PREC-PACE-MEDIUM-HOLDING-V1",
   "repair_implication": {
-    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
-    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
-    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+    "downstream_use": "Tempo weight: Turns the defect into a cadence-pocket rebalance problem with explicit rush, drag, and aftermath accounting.",
+    "failure_if_ignored": "The chapter will keep paying the emotional event at the wrong speed because the damaged cadence pocket keeps re-teaching its pulse to nearby beats.",
+    "repair_guidance": "Tempo weight: Repair the pulse pocket, test the entry and exit beats, and stop if the retiming still steals breath from the next hinge."
   },
   "repair_steps": [
-    "Locate the smallest upstream statement that governs the pacing distortion issue.",
-    "Repair the source beat first instead of only patching the symptom line.",
-    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+    "Map the short run of beats where one speed error is teaching nearby beats to rush or sag.",
+    "Reset the governing tempo decision\u2014either by inserting breath where consequence is missing or cutting drag where motion stalled.",
+    "Contain the retiming across the cluster so transitions, reveals, and reaction time all agree on the same cadence."
   ],
   "repair_strategy": "re-time_beats",
   "scene_specific_notes": [
-    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
+    "The repaired beat sequence should pay action, consequence, and breath in the right order."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "scene or chapter momentum",
+  "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on tempo, beat spacing, acceleration, drag, and whether event weight is paid at the right speed.",
   "severity": "medium",
-  "support_strength": "high",
+  "support_strength": "medium",
   "validation_checks": [
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift.",
-    "Confirm that the fix preserved the governing Blueprint or planning intent."
+    "Validate that every beat in the holding cluster now shares a coherent cadence relative to stakes.",
+    "Check that transitions into and out of the cluster feel intentional after the retiming.",
+    "Confirm the containment pass did not erase necessary recovery time or create new lag."
   ],
-  "voice_specific_notes": [
-    "Re-check the selected voice pack after any heavy repair rewrite."
-  ],
-  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
-  "when_surgical_fix_is_enough": "Patch locally, then verify adjacent beats and any carried consequence."
+  "voice_specific_notes": [],
+  "when_regeneration_is_required": "Tempo weight: Regeneration is required when the damaged pulse pocket cannot be repaired without rebuilding the local scene order that distributes urgency and aftermath.",
+  "when_surgical_fix_is_enough": "Tempo weight: Holding-tier repair is enough only when the cadence pocket now pays action, consequence, and recovery at one believable speed and adjacent hinges no longer absorb the leftover drag."
 }

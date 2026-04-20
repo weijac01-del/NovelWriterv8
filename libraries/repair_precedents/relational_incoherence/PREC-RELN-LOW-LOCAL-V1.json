@@ -1,53 +1,57 @@
 {
   "continuity_risks": [
-    "A local repair can create a second contradiction if downstream references are not rechecked.",
-    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+    "A local dialogue patch can fix one response while leaving body language on the old trust setting.",
+    "Credibility repair can accidentally remove productive friction that should remain."
   ],
   "defect_category": "relational_incoherence",
-  "definition": "Operational precedent for repairing relational incoherence when the defect threatens trust, power, and attachment continuity.",
+  "definition": "Bond logic: LOW-LOCAL relational incoherence work belongs to trust cost, motive-response logic, bond memory, and social consequence. Reach for this record when characters are reacting in ways their history, resentment, loyalty, or fear would not actually support and the damage still matches one beat or one short exchange.",
   "detection_signals": [
-    "Reviewers can point to a concrete trust, power, and attachment continuity inconsistency.",
-    "The defect changes how later beats are interpreted, not just how they sound.",
-    "Re-evaluation flags the issue repeatedly after superficial edits."
+    "Bond logic: The local defect sits in one reply, refusal, or concession that spends more trust, fear, or resentment than the relationship has earned.",
+    "The surrounding exchange can stay intact; what fails is the single emotional price attached to this one visible move.",
+    "You know the problem is still local when fixing that one move should also bring the attached body language or silence back into line."
   ],
   "downstream_uses": [
     {
-      "guidance": "Maps evaluator findings to a concrete repair path.",
-      "use_case": "diagnostics"
+      "guidance": "Bond logic: Mark the one visible move that spends the wrong emotional price and note which gesture, pause, or motive cue has to be retuned with it.",
+      "use_case": "bond_audit"
     },
     {
-      "guidance": "Supplies repair strategy, steps, and escalation logic.",
-      "use_case": "repair"
+      "guidance": "Repair only that source move so the spoken choice, implied motive, and nonverbal signal all charge the same relationship debt.",
+      "use_case": "response_rebuild"
     },
     {
-      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Use a short readback to confirm the exchange still keeps its intended friction once the one bad move is repriced.",
+      "use_case": "arc_watch"
+    },
+    {
+      "guidance": "Reject the patch if the repaired move still needs an off-page motive explanation to feel earned.",
+      "use_case": "credibility_gate"
     }
   ],
-  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "escalation_rule": "Bond logic: Escalate only if repricing the one visible move still leaves the immediate exchange emotionally impossible.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+    "Romance, family drama, and intrigue all punish unearned trust or unearned hostility immediately."
   ],
-  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
-  "likely_cause": "character responses no longer match the established relationship state",
+  "human_review_trigger": null,
+  "likely_cause": "one response beat ignored the actual trust, debt, or grievance state between the characters",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-      "relation": "scene_context"
+      "rationale": "This scene context exposes whether the fix actually restores trust cost, motive-response logic, bond memory, and social consequence inside live dramatic pressure.",
+      "record_id": "SLX-DOMP-FALSE-REASSURANCE-V1",
+      "relation": "situational_context"
     },
     {
-      "family": "phrase_pattern_pack",
-      "rationale": "Repair conversations often need a clean re-entry pattern.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "family": "voice_pack",
+      "rationale": "Anchors credible warmth-with-authority behavior during local relational repair.",
+      "record_id": "VP-WRM-CREW-CHIEF-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category relational_incoherence severity variant LOCAL.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Bond logic: 2026-04 corrective follow-up: PREC-RELN-LOW-LOCAL-V1 was rebuilt again around one-move social-price repair and attached gesture alignment rather than local shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,31 +64,31 @@
   },
   "record_id": "PREC-RELN-LOW-LOCAL-V1",
   "repair_implication": {
-    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
-    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
-    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+    "downstream_use": "Bond logic: Treats the defect as one mispriced social move with attached gesture and motive cleanup.",
+    "failure_if_ignored": "That one mispriced response will keep teaching later edits the wrong bond cost for this relationship.",
+    "repair_guidance": "Bond logic: Repair the source move, retune the attached gesture or silence, and stop once the immediate exchange feels earned without extra explanation."
   },
   "repair_steps": [
-    "Locate the smallest upstream statement that governs the relational incoherence issue.",
-    "Repair the source beat first instead of only patching the symptom line.",
-    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+    "Locate the response beat that asks one character to react outside the established bond logic.",
+    "Adjust the motive cue, memory reference, or line of resistance that makes the local reaction believable again.",
+    "Check the immediate exchange to ensure the repaired response now costs what the relationship says it should cost."
   ],
   "repair_strategy": "repair_relationship_logic",
   "scene_specific_notes": [
-    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
+    "Gesture, silence, concession, and refusal should all point to the same repaired bond state."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "trust, power, and attachment continuity",
+  "scope_of_damage": "bounded to one beat or a very short span with limited collateral exposure with category emphasis on bond history, response credibility, motive alignment, trust cost, and social consequence.",
   "severity": "low",
-  "support_strength": "high",
+  "support_strength": "medium",
   "validation_checks": [
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift.",
-    "Confirm that the fix preserved the governing Blueprint or planning intent."
+    "Verify the repaired response now follows from the characters\u2019 recent history and current pressure.",
+    "Check that eye-line, silence, and spoken language all point to the same trust level.",
+    "Confirm the local fix preserved conflict cost instead of granting unearned harmony or hostility."
   ],
   "voice_specific_notes": [
-    "Re-check the selected voice pack after any heavy repair rewrite."
+    "Preserve the speakers\u2019 separate pressure language while you restore believable response logic."
   ],
-  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
-  "when_surgical_fix_is_enough": "A surgical line-level fix and one continuity check usually suffice."
+  "when_regeneration_is_required": "Bond logic: Regeneration is required when one local response cannot be repriced without rewriting the surrounding exchange logic.",
+  "when_surgical_fix_is_enough": "Bond logic: A local fix is enough only when the repaired move now charges the right emotional price and the immediate exchange no longer asks for hidden motive scaffolding."
 }

@@ -1,53 +1,55 @@
 {
   "continuity_risks": [
-    "Partial pacing_distortion fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of pacing_distortion may destabilize adjacent quality dimensions.",
-    "pacing_distortion at high2-cascade can dislocate linked constructs if cross-family references are not revalidated."
+    "Cascade retiming can create repeated crescendos that flatten one another.",
+    "A source-first pace repair can uncover hidden transition debt farther downstream."
   ],
   "defect_category": "pacing_distortion",
-  "definition": "Operational repair precedent for pacing_distortion at high2-cascade severity focused on tempo calibration, drag/compression control, and event-weight matching.",
+  "definition": "Tempo weight: Use this HIGH2-CASCADE pacing distortion precedent when the page is moving at a speed that does not match the weight of what just happened; the real repair surface is tempo, beat spacing, reaction time, and event-weight timing, not generic cleanup.",
   "detection_signals": [
-    "Primary indicator: tempo calibration, drag/compression control, and event-weight matching defect is observable at high2-cascade level.",
-    "Cause trace indicates scene durations and transition compression became mismatched to event consequence weight.",
-    "Post-edit replay still reproduces pacing_distortion symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Tempo weight: Identify the first beat where the story taught later scenes to rush past consequence or to linger past urgency.",
+    "A real pacing cascade exists when downstream reveals, transitions, or aftermath beats copy that bad pulse rather than choosing their own event weight.",
+    "The chain will stay dirty if later scenes still crescendo, stall, or recover according to the obsolete pulse map even after the source beat is retimed.",
+    "Treat the case as propagation the moment multiple later beats inherit the same false urgency budget."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies pacing_distortion failure evidence for high2-cascade handling.",
-      "use_case": "diagnostics"
+      "guidance": "Tempo weight: Build a pulse map showing which downstream beats copied the source rush, stall, or aftermath delay.",
+      "use_case": "tempo_read"
     },
     {
-      "guidance": "Guides operative repair sequencing for pacing_distortion.",
-      "use_case": "repair"
+      "guidance": "Retime the source event first, then propagate the corrected urgency budget through each dependent reveal, transition, and recovery beat.",
+      "use_case": "retime_pass"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Fail open if one downstream beat still peaks or idles according to the obsolete pulse map.",
+      "use_case": "momentum_gate"
     }
   ],
-  "escalation_rule": "Escalate immediately after root-cause mapping; require human gate before commit. Category trigger: escalate when pacing_distortion resolution changes governing project truth.",
+  "escalation_rule": "Tempo weight: Escalate when the repaired pulse map still leaves downstream scenes borrowing the wrong urgency budget. Human review is required once more than one later beat needs explicit repacing after the source correction.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "human_review_trigger": "pacing_distortion requires adjudication when repair alters canonical commitments. Human review required for acceptance due to cascade risk.",
-  "likely_cause": "scene durations and transition compression became mismatched to event consequence weight",
+  "genre_specific_notes": [
+    "Action, intimacy, dread, and aftermath all need different breath patterns; none survive generic tempo.",
+    "Check later payoffs, callbacks, and recap beats; cascade repair fails when only the source beat changes."
+  ],
+  "human_review_trigger": "Human review is required once a cascade map exists, because stopping the chain often changes multiple downstream commitments at once.",
+  "likely_cause": "an early tempo mistake propagated through reveals, transitions, and emotional payment across multiple beats",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for pacing_distortion remediation at high2-cascade severity.",
-      "record_id": "SLX-TRNS-PUBLIC-MASKING-V1",
+      "rationale": "Use the linked scene record to test whether tempo, beat spacing, reaction time, and event-weight timing now behaves truthfully under the current repair posture.",
+      "record_id": "SLX-WILD-SURVEILLANCE-HANDOFF-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting pacing_distortion repair.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Useful when cascade repair must propagate corrected urgency through downstream beats.",
+      "record_id": "PPP-REPAIR-CLOCK-PRESSURE-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=pacing_distortion; severity_variant=HIGH2-CASCADE; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Tempo weight: 2026-04 corrective follow-up: PREC-PACE-HIGH2-CASCADE-V1 was rebuilt again around pulse-map propagation, urgency-budget correction, and downstream repacing instead of generic cascade-shell reuse. This version records tempo propagation control.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,29 +62,31 @@
   },
   "record_id": "PREC-PACE-HIGH2-CASCADE-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for pacing_distortion triage/execution at high2-cascade tier.",
-    "failure_if_ignored": "Ignoring this precedent allows pacing_distortion damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy tempo_high2_cascade and fail open to human review if gates fail."
+    "downstream_use": "Tempo weight: Frames the defect as pulse propagation through dependent reveals, transitions, and aftermath beats rather than as generic scene drag.",
+    "failure_if_ignored": "Later beats will keep replaying the wrong urgency budget, so the same rush or drag reappears even after the source scene improves.",
+    "repair_guidance": "Tempo weight: Publish a corrected pulse map from the source beat, re-time each dependent beat against that map, and stop if one branch still peaks at the wrong moment."
   },
   "repair_steps": [
-    "Identify first governing beat where pacing_distortion diverges.",
-    "Apply tempo repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by pacing_distortion repair."
+    "Create a tempo cascade map showing where one bad speed decision distorted later beats, reveals, or transitions.",
+    "Retune the source beat first, then propagate the corrected cadence through every dependent motion or reflection beat.",
+    "Audit the chain for new whiplash, dead air, or duplicated emotional payment introduced during the retiming."
   ],
-  "repair_strategy": "tempo_high2_cascade",
+  "repair_strategy": "re-time_beats",
   "scene_specific_notes": [
-    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving pacing_distortion."
+    "The repaired beat sequence should pay action, consequence, and breath in the right order."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "multi-beat propagation spanning chapter boundaries with compounding collateral risk; category focus: tempo calibration, drag/compression control, and event-weight matching.",
+  "scope_of_damage": "multi-beat cascade exposure where one bad source decision is already contaminating follow-on beats with category emphasis on tempo, beat spacing, acceleration, drag, and whether event weight is paid at the right speed.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify tempo calibration, drag/compression control, and event-weight matching constraints now hold.",
-    "Severity check: confirm repaired scope matches high2-cascade expectations.",
-    "Downstream check: no adjacent beat regresses after pacing_distortion repair."
+    "Walk the tempo cascade map and confirm downstream beats now inherit the corrected pace choice.",
+    "Check for secondary whiplash where one propagated timing fix collides with another scene objective.",
+    "Verify no repeated emotional payment or transition lag survived the chain repair."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when pacing_distortion cannot be repaired without recurring failures or cross-chapter collateral under high2-cascade posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores tempo calibration, drag/compression control, and event-weight matching and downstream checks pass for high2-cascade."
+  "voice_specific_notes": [
+    "Retiming is not permission to flatten pause patterns or speaker-specific rhythm."
+  ],
+  "when_regeneration_is_required": "Tempo weight: Regeneration is required when fixing the source pulse still leaves too many dependent scenes needing structural re-timing to preserve event weight honestly.",
+  "when_surgical_fix_is_enough": "Tempo weight: Cascade repair is enough only when every downstream beat now spends urgency, pause, and aftermath from the corrected pulse map rather than from the obsolete one."
 }

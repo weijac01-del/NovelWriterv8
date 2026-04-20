@@ -1,51 +1,55 @@
 {
   "continuity_risks": [
-    "Partial continuity_drift fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of continuity_drift may destabilize adjacent quality dimensions."
+    "Containment edits can fork chronology if one scene-side note keeps the old state.",
+    "A repaired anchor can expose older callback assumptions that now need explicit cleanup."
   ],
   "defect_category": "continuity_drift",
-  "definition": "Operational repair precedent for continuity_drift at medium-holding severity focused on sequence integrity, state carryover, and temporal anchor coherence.",
+  "definition": "Chronology triage: Use this MEDIUM-HOLDING continuity drift precedent when the story remembers events in the wrong order or hands the wrong state into the next beat; the real repair surface is sequence handoffs, carryover state, prop tracking, and elapsed-time order, not generic cleanup.",
   "detection_signals": [
-    "Primary indicator: sequence integrity, state carryover, and temporal anchor coherence defect is observable at medium-holding level.",
-    "Cause trace indicates timeline anchors and state handoff markers were edited without propagating downstream state references.",
-    "Post-edit replay still reproduces continuity_drift symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Chronology triage: Look for a short run where the same prop, wound state, or elapsed-time marker is handed forward in two incompatible versions.",
+    "The containment question is not abstract spread; it is whether adjacent beats are still reading from the obsolete handoff note or from the corrected one.",
+    "A truthful audit should name the first ledger break, the next beat that copied it, and the last beat that can still be repaired without reopening the whole sequence.",
+    "If you cannot isolate those handoff boundaries, the defect is already beyond holding-tier containment."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies continuity_drift failure evidence for medium-holding handling.",
-      "use_case": "diagnostics"
+      "guidance": "Chronology triage: Mark the exact state handoff that forked, then list every immediate beat still reading the stale handoff.",
+      "use_case": "handoff_trace"
     },
     {
-      "guidance": "Guides operative repair sequencing for continuity_drift.",
-      "use_case": "repair"
+      "guidance": "Rebuild the local continuity ledger so entrances, possessions, wounds, and elapsed time all inherit one corrected sequence.",
+      "use_case": "sequence_patch"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Reject the containment pass if one nearby callback still needs a hidden exception to make the repaired order work.",
+      "use_case": "callback_gate"
     }
   ],
-  "escalation_rule": "Escalate after bounded chapter reconcile pass if confidence remains medium-low. Category trigger: escalate when continuity_drift resolution changes governing project truth.",
+  "escalation_rule": "Chronology triage: Escalate when the team can no longer name one recoverable handoff corridor because props, wounds, and elapsed-time markers now disagree in multiple adjacent beats. Route to human review if containment exposes more than one stale sequence ledger.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "likely_cause": "timeline anchors and state handoff markers were edited without propagating downstream state references",
+  "genre_specific_notes": [
+    "In suspense or logistics-heavy material, continuity repair must keep the clock and the object trail legible at the same time.",
+    "Keep the containment line tight; over-spreading the fix is its own failure mode."
+  ],
+  "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+  "likely_cause": "scene-level revisions rewired state carryover in one place and left adjacent references on the old track",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for continuity_drift remediation at medium-holding severity.",
-      "record_id": "SLX-TRNS-FORCED-CONFESSION-V1",
+      "rationale": "Use the linked scene record to test whether sequence handoffs, carryover state, prop tracking, and elapsed-time order now behaves truthfully under the current repair posture.",
+      "record_id": "SLX-INST-STATUS-NEGOTIATION-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting continuity_drift repair.",
-      "record_id": "PPP-INSTRUCT-HIDDEN-RESISTANCE-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Supports confirming a repaired carryover state between adjacent beats.",
+      "record_id": "PPP-ALIGN-CHECKBACK-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=continuity_drift; severity_variant=MEDIUM-HOLDING; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-MEDIUM-HOLDING-V1 was rebuilt again around handoff-corridor containment, stale-state edge finding, and sequence-ledger repair instead of severity-shell reuse. This version records corridor-bounded continuity reconciliation.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -58,29 +62,29 @@
   },
   "record_id": "PREC-CONT-MEDIUM-HOLDING-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for continuity_drift triage/execution at medium-holding tier.",
-    "failure_if_ignored": "Ignoring this precedent allows continuity_drift damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy timeline_medium_holding and fail open to human review if gates fail."
+    "downstream_use": "Chronology triage: Turns the defect into a handoff-ledger reconciliation pass with an explicit edge, last-correct beat, and first-stale beat.",
+    "failure_if_ignored": "Nearby beats will keep inheriting contradictory state because the stale handoff note still outranks the repaired one.",
+    "repair_guidance": "Chronology triage: Repair the first stale handoff, reissue the dependent state trail, and confirm the cluster no longer requires hidden chronology excuses."
   },
   "repair_steps": [
-    "Identify first governing beat where continuity_drift diverges.",
-    "Apply timeline repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by continuity_drift repair."
+    "Chart the unstable handoff across the scene pair so every exposed state reference is visible at once.",
+    "Correct the earliest temporal anchor and update the carryover language that depends on it in the same pass.",
+    "Run a containment sweep over neighboring beats to stop the drift from hardening into a callback chain."
   ],
-  "repair_strategy": "timeline_medium_holding",
+  "repair_strategy": "adjust_continuity",
   "scene_specific_notes": [
-    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving continuity_drift."
+    "Entrances, exits, object placement, and elapsed time still need to read naturally after the fix."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "contained to one chapter but actively destabilizing adjacent beats if deferred; category focus: sequence integrity, state carryover, and temporal anchor coherence.",
+  "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on timeline anchors, carryover state, callback order, and object continuity.",
   "severity": "medium",
   "support_strength": "medium",
   "validation_checks": [
-    "Category check: verify sequence integrity, state carryover, and temporal anchor coherence constraints now hold.",
-    "Severity check: confirm repaired scope matches medium-holding expectations.",
-    "Downstream check: no adjacent beat regresses after continuity_drift repair."
+    "Confirm every exposed state reference in the holding cluster now points to the same chronology.",
+    "Check that no callback, time jump, or inventory mention still cites the pre-fix state.",
+    "Verify containment stayed inside the intended cluster and did not create a new drift branch."
   ],
   "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when continuity_drift cannot be repaired without recurring failures or cross-chapter collateral under medium-holding posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores sequence integrity, state carryover, and temporal anchor coherence and downstream checks pass for medium-holding."
+  "when_regeneration_is_required": "Chronology triage: Regenerate when the damaged corridor has no single trustworthy handoff to rebuild from and adjacent beats must be resequenced as a block.",
+  "when_surgical_fix_is_enough": "Chronology triage: A holding-tier fix is enough only when the corrected handoff now governs every beat in the damaged corridor and no prop, wound, or timestamp needs a private exception."
 }

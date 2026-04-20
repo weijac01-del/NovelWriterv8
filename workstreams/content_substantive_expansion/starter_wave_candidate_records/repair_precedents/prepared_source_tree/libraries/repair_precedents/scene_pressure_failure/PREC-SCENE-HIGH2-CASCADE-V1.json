@@ -1,53 +1,55 @@
 {
   "continuity_risks": [
-    "Partial scene_pressure_failure fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of scene_pressure_failure may destabilize adjacent quality dimensions.",
-    "scene_pressure_failure at high2-cascade can dislocate linked constructs if cross-family references are not revalidated."
+    "Cascade pressure repair can overcorrect into relentless uniform intensity.",
+    "Restoring one countdown can expose downstream scenes that still have no enforcement mechanism."
   ],
   "defect_category": "scene_pressure_failure",
-  "definition": "Operational repair precedent for scene_pressure_failure at high2-cascade severity focused on scene-level pressure mechanics and escalating constraint behavior.",
+  "definition": "Pressure engine: Treat scene pressure failure at HIGH2-CASCADE scale as a control problem around obstacle force, countdown bite, resistance mechanics, and consequence pressure. This record is for cases where the scene should be tightening but the resistance engine is no longer making choices costly.",
   "detection_signals": [
-    "Primary indicator: scene-level pressure mechanics and escalating constraint behavior defect is observable at high2-cascade level.",
-    "Cause trace indicates scene objective, obstacle, and consequence loop was under-specified so pressure never compounds.",
-    "Post-edit replay still reproduces scene_pressure_failure symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Pressure engine: Start with the first beat where cost, threat, or deadline stopped tightening choices and later beats copied that release.",
+    "The cascade is real when downstream scenes inherit the same weak obstacle pressure even though the surface action changes.",
+    "A source fix is fake if later decisions, stalls, or escapes still behave as though the pressure engine never restarted.",
+    "Treat the problem as propagation once multiple downstream beats still offer easy options that the repaired source scene would have closed."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies scene_pressure_failure failure evidence for high2-cascade handling.",
-      "use_case": "diagnostics"
+      "guidance": "Pressure engine: Build a squeeze-chain showing where later beats kept inheriting soft costs, open options, or missing countdown bite.",
+      "use_case": "pressure_probe"
     },
     {
-      "guidance": "Guides operative repair sequencing for scene_pressure_failure.",
-      "use_case": "repair"
+      "guidance": "Restart the source resistance engine, then republish the corrected costs and narrowed options through each dependent beat.",
+      "use_case": "resistance_rebuild"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Fail open if one downstream beat still grants an easy choice that the repaired pressure engine should have made costly.",
+      "use_case": "stakes_gate"
     }
   ],
-  "escalation_rule": "Escalate immediately after root-cause mapping; require human gate before commit. Category trigger: escalate when scene_pressure_failure resolution changes governing project truth.",
+  "escalation_rule": "Pressure engine: Escalate when the restarted source pressure still leaves downstream beats with the obsolete soft-cost lane. Human review is required once more than one dependent resistance lane must be rebuilt.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "human_review_trigger": "scene_pressure_failure requires adjudication when repair alters canonical commitments. Human review required for acceptance due to cascade risk.",
-  "likely_cause": "scene objective, obstacle, and consequence loop was under-specified so pressure never compounds",
+  "genre_specific_notes": [
+    "Pressure can come from danger, intimacy, shame, scarcity, or surveillance, but it must actually bite.",
+    "Check later payoffs, callbacks, and recap beats; cascade repair fails when only the source beat changes."
+  ],
+  "human_review_trigger": "Human review is required once a cascade map exists, because stopping the chain often changes multiple downstream commitments at once.",
+  "likely_cause": "an upstream pressure failure flattened later beats because cost and countdown logic were never restored",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for scene_pressure_failure remediation at high2-cascade severity.",
-      "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+      "rationale": "The linked scene is where you verify that repaired obstacle force, countdown bite, resistance mechanics, and consequence pressure still works once action and consequence resume.",
+      "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting scene_pressure_failure repair.",
-      "record_id": "PPP-DISCLOSE-STATUS-ASYMMETRY-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Supports tracing cascade fallout after pressure mechanics were missing upstream.",
+      "record_id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=scene_pressure_failure; severity_variant=HIGH2-CASCADE; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Pressure engine: 2026-04 corrective follow-up: PREC-SCENE-HIGH2-CASCADE-V1 was rebuilt again around squeeze-chain restoration, downstream option-narrowing, and resistance propagation repair rather than generic cascade-shell prose. This version records pressure propagation control.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,29 +62,31 @@
   },
   "record_id": "PREC-SCENE-HIGH2-CASCADE-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for scene_pressure_failure triage/execution at high2-cascade tier.",
-    "failure_if_ignored": "Ignoring this precedent allows scene_pressure_failure damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy pressure_high2_cascade and fail open to human review if gates fail."
+    "downstream_use": "Pressure engine: Frames the defect as soft-cost propagation through dependent choices, not as generic cascade rhetoric.",
+    "failure_if_ignored": "Later beats will keep offering cheap exits, weak resistance, or missing countdown pressure even after the source scene tightens.",
+    "repair_guidance": "Pressure engine: Restore the source cost curve, walk the squeeze-chain, and stop if one later beat still behaves as though the obstacle engine is off."
   },
   "repair_steps": [
-    "Identify first governing beat where scene_pressure_failure diverges.",
-    "Apply pressure repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by scene_pressure_failure repair."
+    "Construct a pressure cascade map showing how one missing mechanic flattened later beats, reveals, or confrontations.",
+    "Reinstall the source pressure engine, then propagate cost and resistance through each dependent beat in sequence.",
+    "Audit the chain for hollow urgency language, stakes without enforcement, or countdowns that still fail to bite."
   ],
-  "repair_strategy": "pressure_high2_cascade",
+  "repair_strategy": "rebuild_scene_pressure",
   "scene_specific_notes": [
-    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving scene_pressure_failure."
+    "Every repaired beat needs to either raise cost, narrow options, or expose the consequence of delay."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "multi-beat propagation spanning chapter boundaries with compounding collateral risk; category focus: scene-level pressure mechanics and escalating constraint behavior.",
+  "scope_of_damage": "multi-beat cascade exposure where one bad source decision is already contaminating follow-on beats with category emphasis on obstacle force, ticking cost, resistance mechanics, consequence visibility, and pressure escalation.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify scene-level pressure mechanics and escalating constraint behavior constraints now hold.",
-    "Severity check: confirm repaired scope matches high2-cascade expectations.",
-    "Downstream check: no adjacent beat regresses after scene_pressure_failure repair."
+    "Walk the pressure cascade map and confirm every downstream beat now inherits the restored squeeze.",
+    "Check for lingering hollow urgency where language claims danger but mechanics still fail to enforce it.",
+    "Verify the cascade repair did not overinflate every beat to maximum pressure and flatten contrast."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when scene_pressure_failure cannot be repaired without recurring failures or cross-chapter collateral under high2-cascade posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores scene-level pressure mechanics and escalating constraint behavior and downstream checks pass for high2-cascade."
+  "voice_specific_notes": [
+    "Sharper pressure should alter line behavior, not replace it with generic shouty prose."
+  ],
+  "when_regeneration_is_required": "Pressure engine: Regeneration is required when repairing the source pressure engine still leaves too many downstream beats structurally dependent on cheap choices.",
+  "when_surgical_fix_is_enough": "Pressure engine: Cascade repair is enough only when every dependent beat now inherits the corrected cost curve, narrowed options, and countdown bite rather than the obsolete soft-cost lane."
 }

@@ -1,55 +1,55 @@
 {
   "continuity_risks": [
-    "Partial diction_false_note fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of diction_false_note may destabilize adjacent quality dimensions.",
-    "diction_false_note at critical-global can dislocate linked constructs if cross-family references are not revalidated."
+    "A baseline reset can create competing lexicons if one project lane keeps obsolete terms.",
+    "Global diction repair can preserve the wrong worldview if regenerated scenes still frame expertise with the false note."
   ],
   "defect_category": "diction_false_note",
-  "definition": "Operational repair precedent for diction_false_note at critical-global severity focused on register credibility and domain-authentic lexical truth.",
+  "definition": "Lexicon truth: Treat diction false note at CRITICAL-GLOBAL scale as a control problem around register fit, insider vocabulary, narrator filtering, and lexical credibility. This record is for cases where the language no longer sounds truthful for the speaker, the milieu, or the expertise level on page.",
   "detection_signals": [
-    "Primary indicator: register credibility and domain-authentic lexical truth defect is observable at critical-global level.",
-    "Cause trace indicates domain/register terms were generalized during cleanup, breaking authenticity for in-world expertise level.",
-    "Post-edit replay still reproduces diction_false_note symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Lexicon truth: This tier is critical when the repo now carries rival glossaries, rival narrator-distance rules, or rival expertise bands for the same material.",
+    "The failure is global once planning, prose, and support assets no longer agree on which lexicon is authoritative for a speaker class or domain.",
+    "You are no longer fixing scene wording; you are reconciling the project's governing language law before regenerated material can be trusted.",
+    "If one language baseline cannot be restated and adopted everywhere authority is claimed, the package still fails open."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies diction_false_note failure evidence for critical-global handling.",
-      "use_case": "diagnostics"
+      "guidance": "Lexicon truth: Freeze the governing glossary, taboo list, and narrator-distance rules, then enumerate every surface still teaching a rival language law.",
+      "use_case": "lexicon_probe"
     },
     {
-      "guidance": "Guides operative repair sequencing for diction_false_note.",
-      "use_case": "repair"
+      "guidance": "Restore one authoritative project lexicon and rebuild dependent prose, plans, and aids from that single language baseline.",
+      "use_case": "register_patch"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Block promotion until no authoritative surface still licenses the obsolete expertise band or social register.",
+      "use_case": "voice_guard"
     }
   ],
-  "escalation_rule": "Immediate human escalation mandatory before any commit. Category trigger: escalate when diction_false_note resolution changes governing project truth.",
+  "escalation_rule": "Lexicon truth: Escalate when any authoritative project lane still publishes a rival glossary or register law after reconciliation. Human review is mandatory because this resets project-wide language authority.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Genre sensitivity: ensure diction_false_note repair preserves consequence signaling."
+    "Technical, legal, criminal, and occult scenes lose authority fast when the term choice is socially wrong.",
+    "Baseline recovery has to stay honest across every governing lane; do not certify partial coherence."
   ],
-  "human_review_trigger": "diction_false_note requires adjudication when repair alters canonical commitments. Human review mandatory with adjudication record.",
-  "likely_cause": "domain/register terms were generalized during cleanup, breaking authenticity for in-world expertise level",
+  "human_review_trigger": "Human review is mandatory because this tier changes governing truth or project-wide coherence and cannot be accepted on automated confidence alone.",
+  "likely_cause": "project-level language guidance drifted away from the governing diction model across multiple surfaces",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for diction_false_note remediation at critical-global severity.",
-      "record_id": "SLX-TRNS-AFTERSHOCK-TRIAGE-V1",
+      "rationale": "The linked scene is where you verify that repaired register fit, insider vocabulary, narrator filtering, and lexical credibility still works once action and consequence resume.",
+      "record_id": "SLX-INST-EVIDENCE-SEARCH-V1",
       "relation": "situational_context"
     },
     {
       "family": "diction_pack",
-      "rationale": "Governs lexical precision for diction_false_note repairs.",
+      "rationale": "Useful when project-wide terminology and rule-language have drifted out of sync.",
       "record_id": "DP-SPECULATIVE-TECHNICAL-V1",
-      "relation": "register_or_term_governance"
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=diction_false_note; severity_variant=CRITICAL-GLOBAL; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Lexicon truth: 2026-04 corrective follow-up: PREC-DICT-CRITICAL-GLOBAL-V1 was rebuilt again around project-wide glossary-law reconciliation and authoritative language baseline recovery rather than critical-shell prose.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -62,29 +62,31 @@
   },
   "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for diction_false_note triage/execution at critical-global tier.",
-    "failure_if_ignored": "Ignoring this precedent allows diction_false_note damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy register_critical_global and fail open to human review if gates fail."
+    "downstream_use": "Lexicon truth: Treats the defect as project-wide glossary-law reconciliation rather than as generic baseline rhetoric.",
+    "failure_if_ignored": "Different surfaces will keep teaching incompatible expertise bands, term hierarchies, and narrator-distance rules.",
+    "repair_guidance": "Lexicon truth: Reconcile the governing glossary first, rebuild dependent materials from that baseline, and fail open if one lane still advertises the rival law."
   },
   "repair_steps": [
-    "Identify first governing beat where diction_false_note diverges.",
-    "Apply register repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by diction_false_note repair."
+    "Freeze the governing diction model, glossary assumptions, and speaker register commitments before editing prose.",
+    "Re-establish the project-wide term hierarchy so dialogue, narration, and planning all agree on what language belongs where.",
+    "Regenerate any section whose social world or competence signals were built on the broken lexical baseline."
   ],
-  "repair_strategy": "register_critical_global",
-  "scene_specific_notes": [],
+  "repair_strategy": "repair_diction",
+  "scene_specific_notes": [
+    "The repaired wording should feel like it rose from the scene\u2019s pressure, not from an outside glossary."
+  ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "systemic failure touching major governing truth and project-wide coherence; category focus: register credibility and domain-authentic lexical truth.",
+  "scope_of_damage": "systemic failure that touches governing truth, shared canon, or project-wide coherence with category emphasis on insider term choice, narrator filtering, speech register, and domain-authentic lexical truth.",
   "severity": "critical",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify register credibility and domain-authentic lexical truth constraints now hold.",
-    "Severity check: confirm repaired scope matches critical-global expectations.",
-    "Downstream check: no adjacent beat regresses after diction_false_note repair."
+    "Confirm every governing language lane now agrees on term hierarchy, taboo terms, and translation rules.",
+    "Check that no planning document, prompt support, or runtime reference still teaches the broken lexical baseline.",
+    "Verify regenerated chapters carry the restored register model consistently across dialogue and narration."
   ],
   "voice_specific_notes": [
-    "Voice guardrail: ensure diction_false_note repair does not flatten speaker cadence."
+    "A corrected term still has to belong to the speaker\u2019s cadence and social rank."
   ],
-  "when_regeneration_is_required": "Regenerate when diction_false_note cannot be repaired without recurring failures or cross-chapter collateral under critical-global posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores register credibility and domain-authentic lexical truth and downstream checks pass for critical-global."
+  "when_regeneration_is_required": "Lexicon truth: Regeneration is required when the restored glossary law still leaves dependent materials carrying incompatible expertise bands or narrator-distance rules.",
+  "when_surgical_fix_is_enough": "Lexicon truth: Baseline recovery is enough only when one governing glossary and register law now controls every authoritative surface that speaks for the project."
 }

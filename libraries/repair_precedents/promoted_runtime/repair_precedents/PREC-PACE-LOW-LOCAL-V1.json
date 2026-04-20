@@ -1,15 +1,15 @@
 {
   "coverage_bucket": "pacing_distortion",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "tempo_read",
+    "retime_pass",
+    "momentum_gate"
   ],
   "family": "repair_precedents",
   "label": "Pacing Distortion \u2014 Low",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category pacing_distortion severity variant LOCAL.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Tempo weight: 2026-04 corrective follow-up: PREC-PACE-LOW-LOCAL-V1 was reauthored again to strip deeper shell reuse out of tempo, beat spacing, reaction time, and event-weight timing at LOW-LOCAL scale. This version records single-node correction evidence and adjacent-beat stability.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +24,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "re-time_beats",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Verify the repaired beat now grants consequence exactly as much page time as the moment needs.",
+    "Check that adjacent beats no longer feel like abrupt whiplash or dead air because of the local retiming."
   ],
   "source_record_path": "libraries/repair_precedents/pacing_distortion/PREC-PACE-LOW-LOCAL-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
-  "support_strength": "high"
+  "summary": "Tempo weight: Keeps a tiny break in tempo, beat spacing, reaction time, and event-weight timing from being mistaken for a whole-chapter rewrite problem.",
+  "support_strength": "medium"
 }

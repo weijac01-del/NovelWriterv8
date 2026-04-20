@@ -1,51 +1,55 @@
 {
   "continuity_risks": [
-    "Partial exposition_overload fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of exposition_overload may destabilize adjacent quality dimensions."
+    "Redistribution can simply move overload into the next beat if urgency is not recalculated.",
+    "Cutting background from one spot can expose a hidden dependency two beats later."
   ],
   "defect_category": "exposition_overload",
-  "definition": "Operational repair precedent for exposition_overload at medium-holding severity focused on information weight distribution and revelation delivery control.",
+  "definition": "Payload order: When the scene is trying to deliver too much explanation before the dramatic moment has earned it, this MEDIUM-HOLDING precedent assumes the fix has to govern reveal burden, payload order, briefing drag, and reader processing load with containment work rather than cosmetic prose repair.",
   "detection_signals": [
-    "Primary indicator: information weight distribution and revelation delivery control defect is observable at medium-holding level.",
-    "Cause trace indicates explanatory payload was front-loaded into scenes that should prioritize action or relational motion.",
-    "Post-edit replay still reproduces exposition_overload symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Payload order: The holding defect sits in a short explanation corridor where adjacent beats keep over-carrying facts the scene has not earned yet.",
+    "Instead of generic cluster spread, track which nearby beats were written to support the same premature briefing burden or recap residue.",
+    "You still have a contained exposition problem only if one recoverable information corridor can be rebuilt around a coherent reveal order.",
+    "If explanation debt has already jumped beyond that corridor, the issue has outrun holding-tier repair."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies exposition_overload failure evidence for medium-holding handling.",
-      "use_case": "diagnostics"
+      "guidance": "Payload order: Mark the explanation corridor where recap burden and early hinge facts keep reinforcing one another.",
+      "use_case": "payload_triage"
     },
     {
-      "guidance": "Guides operative repair sequencing for exposition_overload.",
-      "use_case": "repair"
+      "guidance": "Rebuild that corridor around one reveal order, then retune the nearby beats that were compensating for the overloaded briefing.",
+      "use_case": "resequence_plan"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Fail open if the corridor still needs the same premature recap burden to stay readable.",
+      "use_case": "clarity_gate"
     }
   ],
-  "escalation_rule": "Escalate after bounded chapter reconcile pass if confidence remains medium-low. Category trigger: escalate when exposition_overload resolution changes governing project truth.",
+  "escalation_rule": "Payload order: Escalate when the explanation corridor cannot be repaired without reopening beats outside the mapped holding zone.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "likely_cause": "explanatory payload was front-loaded into scenes that should prioritize action or relational motion",
+  "genre_specific_notes": [
+    "Any genre with secrets or systems depends on reveal timing, not just on factual completeness.",
+    "Keep the containment line tight; over-spreading the fix is its own failure mode."
+  ],
+  "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+  "likely_cause": "background cleanup spread briefing language across a short cluster of otherwise active beats",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for exposition_overload remediation at medium-holding severity.",
-      "record_id": "SLX-DECA-BAD-NEWS-WAIT-V1",
+      "rationale": "Use scene context here to prove the correction for reveal burden, payload order, briefing drag, and reader processing load survives outside isolated line editing.",
+      "record_id": "SLX-DOMP-STATUS-NEGOTIATION-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting exposition_overload repair.",
-      "record_id": "PPP-CONFESS-HIDDEN-RESISTANCE-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Useful when information should emerge through contested questioning rather than briefing.",
+      "record_id": "PPP-QUESTION-STATUS-ASYMMETRY-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=exposition_overload; severity_variant=MEDIUM-HOLDING; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Payload order: 2026-04 corrective follow-up: PREC-EXPO-MEDIUM-HOLDING-V1 was rebuilt again around explanation-corridor repair and reveal-order containment rather than holding-shell prose.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -58,29 +62,29 @@
   },
   "record_id": "PREC-EXPO-MEDIUM-HOLDING-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for exposition_overload triage/execution at medium-holding tier.",
-    "failure_if_ignored": "Ignoring this precedent allows exposition_overload damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy revelation_medium_holding and fail open to human review if gates fail."
+    "downstream_use": "Payload order: Turns the defect into explanation-corridor reconstruction instead of generic containment rhetoric.",
+    "failure_if_ignored": "Nearby beats will keep inheriting the wrong reveal order because the corridor still preserves the old briefing burden.",
+    "repair_guidance": "Payload order: Repair the explanation corridor, recheck hinge-fact timing beat by beat, and stop if one early recap still survives the repair."
   },
   "repair_steps": [
-    "Identify first governing beat where exposition_overload diverges.",
-    "Apply revelation repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by exposition_overload repair."
+    "Trace the holding cluster where one heavy explanation block has infected adjacent beats with recap drag.",
+    "Split the payload by urgency: move background matter out, keep only what the current decision genuinely requires.",
+    "Check that scene motion, question flow, and reader orientation stay intact after the burden is redistributed."
   ],
-  "repair_strategy": "revelation_medium_holding",
+  "repair_strategy": "compress_exposition",
   "scene_specific_notes": [
-    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving exposition_overload."
+    "After repair, information should arrive because the beat needs it, not because the author needs it stored."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "contained to one chapter but actively destabilizing adjacent beats if deferred; category focus: information weight distribution and revelation delivery control.",
+  "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on reveal density, explanatory drag, payload ordering, and burden on the reader\u2019s working memory.",
   "severity": "medium",
   "support_strength": "medium",
   "validation_checks": [
-    "Category check: verify information weight distribution and revelation delivery control constraints now hold.",
-    "Severity check: confirm repaired scope matches medium-holding expectations.",
-    "Downstream check: no adjacent beat regresses after exposition_overload repair."
+    "Validate that the holding cluster now distributes information according to urgency instead of chronology of author knowledge.",
+    "Check that no adjacent beat has inherited the removed burden as a delayed info-dump.",
+    "Confirm readers can still orient themselves without being front-loaded with unnecessary background."
   ],
   "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when exposition_overload cannot be repaired without recurring failures or cross-chapter collateral under medium-holding posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores information weight distribution and revelation delivery control and downstream checks pass for medium-holding."
+  "when_regeneration_is_required": "Payload order: Regeneration is required when the explanation corridor cannot be made coherent without broader scene redesign beyond the mapped information pocket.",
+  "when_surgical_fix_is_enough": "Payload order: Holding-tier repair is enough only when every beat in the explanation corridor now obeys one reveal order and no adjacent beat secretly reopens the premature briefing burden."
 }

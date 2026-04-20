@@ -1,55 +1,55 @@
 {
   "continuity_risks": [
-    "Partial scene_pressure_failure fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of scene_pressure_failure may destabilize adjacent quality dimensions.",
-    "scene_pressure_failure at critical-global can dislocate linked constructs if cross-family references are not revalidated."
+    "A baseline reset can split dramatic law if planning and prose disagree on how cost escalates.",
+    "Project-wide pressure repair can preserve false urgency if regenerated chapters keep descriptive substitutes instead of mechanics."
   ],
   "defect_category": "scene_pressure_failure",
-  "definition": "Operational repair precedent for scene_pressure_failure at critical-global severity focused on scene-level pressure mechanics and escalating constraint behavior.",
+  "definition": "Pressure engine: Treat scene pressure failure at CRITICAL-GLOBAL scale as a control problem around obstacle force, countdown bite, resistance mechanics, and consequence pressure. This record is for cases where the scene should be tightening but the resistance engine is no longer making choices costly.",
   "detection_signals": [
-    "Primary indicator: scene-level pressure mechanics and escalating constraint behavior defect is observable at critical-global level.",
-    "Cause trace indicates scene objective, obstacle, and consequence loop was under-specified so pressure never compounds.",
-    "Post-edit replay still reproduces scene_pressure_failure symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Pressure engine: Treat this as critical when the project no longer agrees on which ladders are supposed to tighten, what clocks are supposed to bite, or which consequences are supposed to close options.",
+    "The failure is global once chapter briefs, prose, and reference logic each assume a different obstacle doctrine for the same story lanes.",
+    "What must be reconciled here is the project's threat-and-cost doctrine, not merely one scene's urgency level.",
+    "If one authoritative squeeze model cannot be reissued and inherited across all owning materials, the package still fails open."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies scene_pressure_failure failure evidence for critical-global handling.",
-      "use_case": "diagnostics"
+      "guidance": "Pressure engine: Freeze the project's threat ladder, deadline doctrine, and cost curve, then list every surface still teaching a rival squeeze model.",
+      "use_case": "pressure_probe"
     },
     {
-      "guidance": "Guides operative repair sequencing for scene_pressure_failure.",
-      "use_case": "repair"
+      "guidance": "Reissue one governing obstacle doctrine and rebuild dependent chapters, plans, and reference aids so they all charge cost the same way.",
+      "use_case": "resistance_rebuild"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Block promotion until no authoritative lane still grants the obsolete cheap-choice model.",
+      "use_case": "stakes_gate"
     }
   ],
-  "escalation_rule": "Immediate human escalation mandatory before any commit. Category trigger: escalate when scene_pressure_failure resolution changes governing project truth.",
+  "escalation_rule": "Pressure engine: Escalate when any authoritative project lane still teaches a rival threat ladder or cost doctrine after reconciliation. Human review is mandatory because this resets project-wide pressure law.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Genre sensitivity: ensure scene_pressure_failure repair preserves consequence signaling."
+    "Pressure can come from danger, intimacy, shame, scarcity, or surveillance, but it must actually bite.",
+    "Baseline recovery has to stay honest across every governing lane; do not certify partial coherence."
   ],
-  "human_review_trigger": "scene_pressure_failure requires adjudication when repair alters canonical commitments. Human review mandatory with adjudication record.",
-  "likely_cause": "scene objective, obstacle, and consequence loop was under-specified so pressure never compounds",
+  "human_review_trigger": "Human review is mandatory because this tier changes governing truth or project-wide coherence and cannot be accepted on automated confidence alone.",
+  "likely_cause": "project-scale escalation architecture drifted away from the governing pressure model",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for scene_pressure_failure remediation at critical-global severity.",
-      "record_id": "SLX-SUBE-FALSE-REASSURANCE-V1",
+      "rationale": "The linked scene is where you verify that repaired obstacle force, countdown bite, resistance mechanics, and consequence pressure still works once action and consequence resume.",
+      "record_id": "SLX-WILD-AFTERSHOCK-TRIAGE-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting scene_pressure_failure repair.",
-      "record_id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Useful when the governing pressure ladder must be restored at project scale.",
+      "record_id": "PPP-INSTRUCT-AFTERMATH-LEDGER-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=scene_pressure_failure; severity_variant=CRITICAL-GLOBAL; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Pressure engine: 2026-04 corrective follow-up: PREC-SCENE-CRITICAL-GLOBAL-V1 was rebuilt again around threat-doctrine reconciliation, countdown ownership, and project-wide cost-law recovery rather than critical-shell prose.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -62,29 +62,31 @@
   },
   "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for scene_pressure_failure triage/execution at critical-global tier.",
-    "failure_if_ignored": "Ignoring this precedent allows scene_pressure_failure damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy pressure_critical_global and fail open to human review if gates fail."
+    "downstream_use": "Pressure engine: Frames the defect as project-wide threat-doctrine reconciliation across ladders, clocks, and consequence rules.",
+    "failure_if_ignored": "Different project surfaces will keep assigning different prices, deadlines, and narrowing mechanics to the same story pressure.",
+    "repair_guidance": "Pressure engine: Reconcile the governing squeeze doctrine first, rebuild dependent materials from that doctrine, and fail open if one authoritative lane still publishes a cheaper rival model."
   },
   "repair_steps": [
-    "Identify first governing beat where scene_pressure_failure diverges.",
-    "Apply pressure repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by scene_pressure_failure repair."
+    "Freeze the governing pressure architecture for chapters, scene ladders, and escalation promises.",
+    "Re-establish which engines create squeeze in this project and how cost escalates across scenes and sequences.",
+    "Regenerate any section whose dramatic shape depends on the broken pressure baseline and cannot be honestly re-energized in place."
   ],
-  "repair_strategy": "pressure_critical_global",
+  "repair_strategy": "rebuild_scene_pressure",
   "scene_specific_notes": [
-    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving scene_pressure_failure."
+    "Every repaired beat needs to either raise cost, narrow options, or expose the consequence of delay."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "systemic failure touching major governing truth and project-wide coherence; category focus: scene-level pressure mechanics and escalating constraint behavior.",
+  "scope_of_damage": "systemic failure that touches governing truth, shared canon, or project-wide coherence with category emphasis on obstacle force, ticking cost, resistance mechanics, consequence visibility, and pressure escalation.",
   "severity": "critical",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify scene-level pressure mechanics and escalating constraint behavior constraints now hold.",
-    "Severity check: confirm repaired scope matches critical-global expectations.",
-    "Downstream check: no adjacent beat regresses after scene_pressure_failure repair."
+    "Confirm chapter ladders, scene plans, and prose now agree about how pressure escalates across the project.",
+    "Check that no governing asset still encodes the broken \u201clow-cost motion\u201d baseline.",
+    "Verify regenerated sequences now use restored pressure mechanics instead of descriptive substitutes."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when scene_pressure_failure cannot be repaired without recurring failures or cross-chapter collateral under critical-global posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores scene-level pressure mechanics and escalating constraint behavior and downstream checks pass for critical-global."
+  "voice_specific_notes": [
+    "Sharper pressure should alter line behavior, not replace it with generic shouty prose."
+  ],
+  "when_regeneration_is_required": "Pressure engine: Regeneration is required when the restored pressure doctrine still leaves dependent materials charging incompatible costs or countdown behavior.",
+  "when_surgical_fix_is_enough": "Pressure engine: Baseline recovery is enough only when one governing squeeze doctrine now controls every authoritative ladder, clock, and consequence rule used by the project."
 }

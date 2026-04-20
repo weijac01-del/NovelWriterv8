@@ -1,55 +1,55 @@
 {
   "continuity_risks": [
-    "Partial structure_beat_mismatch fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of structure_beat_mismatch may destabilize adjacent quality dimensions.",
-    "structure_beat_mismatch at critical-global can dislocate linked constructs if cross-family references are not revalidated."
+    "A baseline reset can split architectural truth if planning and prose follow different spine assumptions.",
+    "Project-wide structure repair can preserve old promises if regenerated sequences still serve the broken slotting model."
   ],
   "defect_category": "structure_beat_mismatch",
-  "definition": "Operational repair precedent for structure_beat_mismatch at critical-global severity focused on beat ordering, placement fidelity, and structural function integrity.",
+  "definition": "Beat slotting: When the beat is doing the wrong story job for the slot where it currently sits, this CRITICAL-GLOBAL precedent assumes the fix has to govern setup/payoff order, hinge placement, scene function, and sequence role with governing-baseline recovery rather than cosmetic prose repair.",
   "detection_signals": [
-    "Primary indicator: beat ordering, placement fidelity, and structural function integrity defect is observable at critical-global level.",
-    "Cause trace indicates events are placed at structurally wrong beats relative to intended story framework.",
-    "Post-edit replay still reproduces structure_beat_mismatch symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Beat slotting: Treat this as critical when the project no longer agrees on the spine map that says which beats are setup, hinge, payoff, aftermath, or reversal.",
+    "The failure is global once Blueprint, planning packets, and manuscript execution each publish a different job order for the same major turns.",
+    "What must be reconciled here is the project's spine-map authority, not merely one scene's local slotting.",
+    "If one authoritative beat-job map cannot be reissued and inherited across all owning materials, the package still fails open."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies structure_beat_mismatch failure evidence for critical-global handling.",
-      "use_case": "diagnostics"
+      "guidance": "Beat slotting: Freeze the authoritative spine map and list every surface still teaching a rival job order for setup, hinge, payoff, or aftermath.",
+      "use_case": "beat_audit"
     },
     {
-      "guidance": "Guides operative repair sequencing for structure_beat_mismatch.",
-      "use_case": "repair"
+      "guidance": "Reissue one governing beat-job map and rebuild dependent chapters, plans, and sequence notes so they all honor the same structural spine.",
+      "use_case": "slot_realign"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Block promotion until no authoritative lane still assigns a rival story job to the same major turn.",
+      "use_case": "architecture_gate"
     }
   ],
-  "escalation_rule": "Immediate human escalation mandatory before any commit. Category trigger: escalate when structure_beat_mismatch resolution changes governing project truth.",
+  "escalation_rule": "Beat slotting: Escalate when any authoritative project lane still teaches a rival spine map or beat-job order after reconciliation. Human review is mandatory because this resets project-wide structural authority.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Genre sensitivity: ensure structure_beat_mismatch repair preserves consequence signaling."
+    "Readers forgive unusual shape; they do not forgive payoff before setup or aftermath before the hinge.",
+    "Baseline recovery has to stay honest across every governing lane; do not certify partial coherence."
   ],
-  "human_review_trigger": "structure_beat_mismatch requires adjudication when repair alters canonical commitments. Human review mandatory with adjudication record.",
-  "likely_cause": "events are placed at structurally wrong beats relative to intended story framework",
+  "human_review_trigger": "Human review is mandatory because this tier changes governing truth or project-wide coherence and cannot be accepted on automated confidence alone.",
+  "likely_cause": "the governing structure model drifted out of sync with planning and prose execution",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for structure_beat_mismatch remediation at critical-global severity.",
-      "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
+      "rationale": "Use scene context here to prove the correction for setup/payoff order, hinge placement, scene function, and sequence role survives outside isolated line editing.",
+      "record_id": "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting structure_beat_mismatch repair.",
-      "record_id": "PPP-QUESTION-PRIVATE-LOCK-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Supports restoring project-scale structural promises without losing scene-level tension.",
+      "record_id": "PPP-REPAIR-STATUS-ASYMMETRY-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=structure_beat_mismatch; severity_variant=CRITICAL-GLOBAL; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Beat slotting: 2026-04 corrective follow-up: PREC-STRUCT-CRITICAL-GLOBAL-V1 was rebuilt again around spine-map reconciliation, beat-job authority, and project-wide turn-order recovery rather than critical-shell prose.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -62,27 +62,31 @@
   },
   "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for structure_beat_mismatch triage/execution at critical-global tier.",
-    "failure_if_ignored": "Ignoring this precedent allows structure_beat_mismatch damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy beat_critical_global and fail open to human review if gates fail."
+    "downstream_use": "Beat slotting: Frames the defect as project-wide spine-map reconciliation across beat jobs and major turn order.",
+    "failure_if_ignored": "Different project surfaces will keep assigning incompatible setup, hinge, payoff, and aftermath jobs to the same story turns.",
+    "repair_guidance": "Beat slotting: Reconcile the governing spine map first, rebuild dependent materials from that map, and fail open if one authoritative lane still publishes a rival beat order."
   },
   "repair_steps": [
-    "Identify first governing beat where structure_beat_mismatch diverges.",
-    "Apply beat repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by structure_beat_mismatch repair."
+    "Freeze the governing structure model, chapter spine, and major sequence promises before moving prose-level beats.",
+    "Reconcile Blueprint, planning, and manuscript order so every key beat type occupies the slot the project architecture expects.",
+    "Regenerate any sequence whose shape depends on the broken structural baseline and cannot be honestly re-aligned in place."
   ],
-  "repair_strategy": "beat_critical_global",
-  "scene_specific_notes": [],
+  "repair_strategy": "re-align_structure",
+  "scene_specific_notes": [
+    "Setup, hinge, and aftermath must read as different jobs once the slotting is repaired."
+  ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "systemic failure touching major governing truth and project-wide coherence; category focus: beat ordering, placement fidelity, and structural function integrity.",
+  "scope_of_damage": "systemic failure that touches governing truth, shared canon, or project-wide coherence with category emphasis on turn placement, setup/payoff order, sequence role, and whether the beat is serving the promised structural function.",
   "severity": "critical",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify beat ordering, placement fidelity, and structural function integrity constraints now hold.",
-    "Severity check: confirm repaired scope matches critical-global expectations.",
-    "Downstream check: no adjacent beat regresses after structure_beat_mismatch repair."
+    "Confirm Blueprint spine, planning packets, and manuscript order now agree on the role and placement of key beats.",
+    "Check that no governing artifact still encodes the broken structural slotting baseline.",
+    "Verify regenerated sequences now satisfy the restored architecture without importing the old mismatch."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when structure_beat_mismatch cannot be repaired without recurring failures or cross-chapter collateral under critical-global posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores beat ordering, placement fidelity, and structural function integrity and downstream checks pass for critical-global."
+  "voice_specific_notes": [
+    "Moving a beat should not erase how the characters process that turn."
+  ],
+  "when_regeneration_is_required": "Beat slotting: Regeneration is required when the restored spine map still leaves dependent materials carrying incompatible beat jobs or turn order.",
+  "when_surgical_fix_is_enough": "Beat slotting: Baseline recovery is enough only when one governing spine map now controls every authoritative beat job and major turn order used by the project."
 }

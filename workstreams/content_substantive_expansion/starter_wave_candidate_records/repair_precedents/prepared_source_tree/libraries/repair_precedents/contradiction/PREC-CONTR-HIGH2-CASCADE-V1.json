@@ -1,53 +1,59 @@
 {
   "continuity_risks": [
-    "Partial contradiction fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of contradiction may destabilize adjacent quality dimensions.",
-    "contradiction at high2-cascade can dislocate linked constructs if cross-family references are not revalidated."
+    "Cascade contradiction repair can miss a dependent stake line and preserve the wrong consequence chain.",
+    "Fact propagation can flatten suspense if every callback is rewritten at the same abstraction level."
   ],
   "defect_category": "contradiction",
-  "definition": "Operational repair precedent for contradiction at high2-cascade severity focused on explicit fact incompatibility and claim-level logical conflict.",
+  "definition": "Canon split: HIGH2-CASCADE contradiction work belongs to fact ownership, canon branch selection, reaction logic, and consequence alignment. Reach for this record when two incompatible statements are being asked to survive as if they were both true and the damage still matches a cascade of downstream beats.",
   "detection_signals": [
-    "Primary indicator: explicit fact incompatibility and claim-level logical conflict defect is observable at high2-cascade level.",
-    "Cause trace indicates competing assertions about the same fact survived merge edits and now coexist in canon-visible prose.",
-    "Post-edit replay still reproduces contradiction symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Canon split: Find the earliest surviving-branch decision that later scenes kept misreporting, misremembering, or reacting against.",
+    "The contradiction becomes a cascade when later revelations, accusations, or recap beats all inherit the same wrong fact priority from that source decision.",
+    "A source-only correction is fake if downstream testimony, planning, or emotional fallout still treat the discarded branch as actionable truth.",
+    "Once multiple later beats depend on the same wrong fact order, the case has become truth-propagation cleanup rather than scene repair."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies contradiction failure evidence for high2-cascade handling.",
-      "use_case": "diagnostics"
+      "guidance": "Canon split: Map the surviving-branch dependency chain so each later beat is tied back to the fact version it believes.",
+      "use_case": "claim_sort"
     },
     {
-      "guidance": "Guides operative repair sequencing for contradiction.",
-      "use_case": "repair"
+      "guidance": "Reissue the authoritative branch at the source, then repair each downstream reveal, accusation, and recap beat to match it.",
+      "use_case": "truth_rewrite"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Audit every dependent reaction for leftover grief, suspicion, or certainty that still belongs to the discarded branch.",
+      "use_case": "reaction_audit"
+    },
+    {
+      "guidance": "Fail open if one downstream beat still needs the obsolete fact order to remain dramatically legible.",
+      "use_case": "canon_gate"
     }
   ],
-  "escalation_rule": "Escalate immediately after root-cause mapping; require human gate before commit. Category trigger: escalate when contradiction resolution changes governing project truth.",
+  "escalation_rule": "Canon split: Escalate when the reissued fact hierarchy still leaves downstream accusation, witness, or recap beats dependent on the losing branch. Human review is required once the contradiction has spawned more than one truth-dependent lane.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "human_review_trigger": "contradiction requires adjudication when repair alters canonical commitments. Human review required for acceptance due to cascade risk.",
-  "likely_cause": "competing assertions about the same fact survived merge edits and now coexist in canon-visible prose",
+  "genre_specific_notes": [
+    "Mystery, political, and revelation-heavy scenes need an unmistakable winner once contradictory facts collide.",
+    "Check later payoffs, callbacks, and recap beats; cascade repair fails when only the source beat changes."
+  ],
+  "human_review_trigger": "Human review is required once a cascade map exists, because stopping the chain often changes multiple downstream commitments at once.",
+  "likely_cause": "an upstream fact swap propagated through callbacks, stakes, and recap lines unevenly",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for contradiction remediation at high2-cascade severity.",
-      "record_id": "SLX-INST-FALSE-REASSURANCE-V1",
+      "rationale": "This scene context exposes whether the fix actually restores fact ownership, canon branch selection, reaction logic, and consequence alignment inside live dramatic pressure.",
+      "record_id": "SLX-DECA-EVIDENCE-SEARCH-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting contradiction repair.",
-      "record_id": "PPP-REASSURE-CHECKBACK-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Supports walking the downstream consequence ledger after a contradiction is resolved.",
+      "record_id": "PPP-QUESTION-AFTERMATH-LEDGER-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=contradiction; severity_variant=HIGH2-CASCADE; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Canon split: 2026-04 corrective follow-up: PREC-CONTR-HIGH2-CASCADE-V1 was rebuilt again around truth-dependency propagation, reveal-order cleanup, and reaction-branch repair rather than generic cascade-shell prose. This version records contradiction propagation control.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,27 +66,31 @@
   },
   "record_id": "PREC-CONTR-HIGH2-CASCADE-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for contradiction triage/execution at high2-cascade tier.",
-    "failure_if_ignored": "Ignoring this precedent allows contradiction damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy claim_high2_cascade and fail open to human review if gates fail."
+    "downstream_use": "Canon split: Frames the defect as truth-propagation through dependent reveals and reactions, not as a generic cascade template.",
+    "failure_if_ignored": "The discarded branch will keep re-entering the story through recap and reaction beats even after the source scene is fixed.",
+    "repair_guidance": "Canon split: Reissue the authoritative fact at the source, walk the truth-dependency chain, and stop if one downstream beat still pays stakes to the wrong branch."
   },
   "repair_steps": [
-    "Identify first governing beat where contradiction diverges.",
-    "Apply claim repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by contradiction repair."
+    "Construct a contradiction ledger listing every chapter, recap, or callback fed by the losing branch.",
+    "Replace the obsolete fact at the authority point and propagate the surviving truth through each dependent beat.",
+    "Audit the cascade for silent leftovers such as mislabeled motives, invalid stakes, or impossible consequences."
   ],
-  "repair_strategy": "claim_high2_cascade",
-  "scene_specific_notes": [],
+  "repair_strategy": "patch_text",
+  "scene_specific_notes": [
+    "The repaired scene has to show one surviving truth through reactions, stakes, and physical evidence."
+  ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "multi-beat propagation spanning chapter boundaries with compounding collateral risk; category focus: explicit fact incompatibility and claim-level logical conflict.",
+  "scope_of_damage": "multi-beat cascade exposure where one bad source decision is already contaminating follow-on beats with category emphasis on claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify explicit fact incompatibility and claim-level logical conflict constraints now hold.",
-    "Severity check: confirm repaired scope matches high2-cascade expectations.",
-    "Downstream check: no adjacent beat regresses after contradiction repair."
+    "Walk the contradiction ledger and confirm every downstream beat now inherits the surviving fact.",
+    "Check that no cascade branch preserves consequences that belong only to the discarded version.",
+    "Verify the propagation pass updated summaries, callbacks, and inferred motives consistently."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when contradiction cannot be repaired without recurring failures or cross-chapter collateral under high2-cascade posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores explicit fact incompatibility and claim-level logical conflict and downstream checks pass for high2-cascade."
+  "voice_specific_notes": [
+    "Keep characters sounding like themselves while you remove the losing fact branch."
+  ],
+  "when_regeneration_is_required": "Canon split: Regeneration is required when downstream truth-dependency cleanup becomes a wholesale rewrite of later reveal logic rather than an ordered branch repair.",
+  "when_surgical_fix_is_enough": "Canon split: Cascade repair is enough only when every dependent reveal and reaction now spends stakes on the same surviving branch and no later beat secretly preserves the losing one."
 }

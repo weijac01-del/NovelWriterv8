@@ -1,54 +1,57 @@
 {
   "continuity_risks": [
-    "Partial voice_collapse fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of voice_collapse may destabilize adjacent quality dimensions."
+    "Reader-visible voice repair can feel ornamental if the emotional pressure does not shape the restored signature.",
+    "Visible cleanup can preserve generic sentence rhythm under more specific word choice."
   ],
   "defect_category": "voice_collapse",
-  "definition": "Operational repair precedent for voice_collapse at high-public severity focused on speaker distinctiveness, cadence, and interiority signature continuity.",
+  "definition": "Idiolect trace: Use this HIGH-PUBLIC voice collapse precedent when a speaker or narrator now sounds like the neutral prose layer instead of themselves; the real repair surface is idiolect markers, cadence, silence behavior, and interiority signature, not generic cleanup.",
   "detection_signals": [
-    "Primary indicator: speaker distinctiveness, cadence, and interiority signature continuity defect is observable at high-public level.",
-    "Cause trace indicates speaker idiolect markers were flattened by normalization edits and lost distinctive interiority patterns.",
-    "Post-edit replay still reproduces voice_collapse symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Idiolect trace: The public defect lands when the audience can no longer tell the speaker's private grain from the neutral prose carrying them.",
+    "What breaks trust here is not abstract vividness loss but a visible flattening of sentence pressure, metaphor choice, or silence behavior that makes the speaker sound unowned.",
+    "The page itself must recover the speaker's grain on contact if the audience is going to stop hearing a generic substitute voice."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies voice_collapse failure evidence for high-public handling.",
-      "use_case": "diagnostics"
+      "guidance": "Idiolect trace: Mark the first public line where the speaker's grain disappears, then note the visible sentences still sounding like neutral narrative substitute.",
+      "use_case": "idiolect_probe"
     },
     {
-      "guidance": "Guides operative repair sequencing for voice_collapse.",
-      "use_case": "repair"
+      "guidance": "Rebuild the exposed passage so cadence, lexical pressure, and silence behavior all sound like one owned speaker again.",
+      "use_case": "signature_rebuild"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Keep the passage blocked until a cold reread no longer hears a generic replacement voice inside the repair.",
+      "use_case": "speaker_guard"
+    },
+    {
+      "guidance": "Fail open if one visible sentence still needs a name tag or context note to prove who is speaking.",
+      "use_case": "readback_gate"
     }
   ],
-  "escalation_rule": "Escalate if any reader-visible defect survives first full repair cycle. Category trigger: escalate when voice_collapse resolution changes governing project truth.",
+  "escalation_rule": "Idiolect trace: Escalate when the public passage still sounds generically narrated after the visible speaker grain was rebuilt.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Genre sensitivity: ensure voice_collapse repair preserves consequence signaling."
+    "Close POV and dialogue-heavy material lose identity at sentence level when voice collapses."
   ],
-  "human_review_trigger": "voice_collapse requires adjudication when repair alters canonical commitments. Human review strongly recommended before acceptance.",
-  "likely_cause": "speaker idiolect markers were flattened by normalization edits and lost distinctive interiority patterns",
+  "human_review_trigger": "Human review is required before acceptance because the reader-visible patch can easily trade one public-facing failure for another.",
+  "likely_cause": "reader-facing revisions privileged smoothness over preserving the speaker\u2019s actual signature",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for voice_collapse remediation at high-public severity.",
-      "record_id": "SLX-INDH-BAD-NEWS-WAIT-V1",
+      "rationale": "Use the linked scene record to test whether idiolect markers, cadence, silence behavior, and interiority signature now behaves truthfully under the current repair posture.",
+      "record_id": "SLX-LUXS-PUBLIC-MASKING-V1",
       "relation": "situational_context"
     },
     {
       "family": "voice_pack",
-      "rationale": "Anchors behavior while repairing voice_collapse.",
+      "rationale": "Helps restore reader-visible manipulation or softness without flattening cadence.",
       "record_id": "VP-MSC-PATRON-V1",
-      "relation": "voice_alignment_reference"
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=voice_collapse; severity_variant=HIGH-PUBLIC; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Idiolect trace: 2026-04 corrective follow-up: PREC-VOICE-HIGH-PUBLIC-V1 was rebuilt again around public speaker-grain restoration and visible signature repair rather than high-public shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -61,29 +64,29 @@
   },
   "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for voice_collapse triage/execution at high-public tier.",
-    "failure_if_ignored": "Ignoring this precedent allows voice_collapse damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy voice_high_public and fail open to human review if gates fail."
+    "downstream_use": "Idiolect trace: Treats the defect as public speaker-grain restoration rather than as invisible style cleanup.",
+    "failure_if_ignored": "Readers will keep hearing a substitute voice because the page still fails to make the speaker's grain audible on contact.",
+    "repair_guidance": "Idiolect trace: Rebuild the visible speaker grain where trust broke, then reread as a first-time audience asking whether the line still needs outside help to identify its owner."
   },
   "repair_steps": [
-    "Identify first governing beat where voice_collapse diverges.",
-    "Apply voice repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by voice_collapse repair."
+    "Repair the reader-visible voice loss where character or narrator identity obviously blurs on the page.",
+    "Rewrite the visible passage so rhythm, vocabulary, and thought texture reassert the speaker\u2019s distinct signature under stress.",
+    "Perform a reader-facing voice pass to confirm the corrected section now sounds owned rather than interchangeable."
   ],
-  "repair_strategy": "voice_high_public",
+  "repair_strategy": "re-anchor_voice",
   "scene_specific_notes": [],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "reader-visible damage with immediate interpretive consequences in published-facing beats; category focus: speaker distinctiveness, cadence, and interiority signature continuity.",
+  "scope_of_damage": "reader-facing damage in publicly legible beats where the defect changes interpretation immediately with category emphasis on idiolect markers, cadence, lexical habits, silence patterns, and interiority signature.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify speaker distinctiveness, cadence, and interiority signature continuity constraints now hold.",
-    "Severity check: confirm repaired scope matches high-public expectations.",
-    "Downstream check: no adjacent beat regresses after voice_collapse repair."
+    "Test the repaired section for reader-visible distinctiveness: the speaker should now be identifiable without a name tag.",
+    "Check that public-facing dialogue and interiority agree on the same signature rather than competing voices.",
+    "Verify the visible repair preserved clarity and scene pressure while restoring identity."
   ],
   "voice_specific_notes": [
-    "Voice guardrail: ensure voice_collapse repair does not flatten speaker cadence."
+    "Restore signature, not just vividness."
   ],
-  "when_regeneration_is_required": "Regenerate when voice_collapse cannot be repaired without recurring failures or cross-chapter collateral under high-public posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores speaker distinctiveness, cadence, and interiority signature continuity and downstream checks pass for high-public."
+  "when_regeneration_is_required": "Idiolect trace: Regeneration is required when restoring public voice truth demands redesigning the broader scene sequence that taught readers the substitute cadence.",
+  "when_surgical_fix_is_enough": "Idiolect trace: Public repair is enough only when the visible passage now sounds owned by one speaker or narrator without name-tag assistance or generic filler cadence."
 }

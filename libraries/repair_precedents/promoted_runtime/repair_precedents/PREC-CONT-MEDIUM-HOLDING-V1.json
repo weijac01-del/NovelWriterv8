@@ -1,15 +1,15 @@
 {
   "coverage_bucket": "continuity_drift",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "handoff_trace",
+    "sequence_patch",
+    "callback_gate"
   ],
   "family": "repair_precedents",
   "label": "Continuity Drift \u2014 Medium",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category continuity_drift severity variant HOLDING.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-MEDIUM-HOLDING-V1 was rebuilt again around handoff-corridor containment, stale-state edge finding, and sequence-ledger repair instead of severity-shell reuse. This version records corridor-bounded continuity reconciliation.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +24,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "adjust_continuity",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Confirm every exposed state reference in the holding cluster now points to the same chronology.",
+    "Check that no callback, time jump, or inventory mention still cites the pre-fix state."
   ],
   "source_record_path": "libraries/repair_precedents/continuity_drift/PREC-CONT-MEDIUM-HOLDING-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
-  "support_strength": "high"
+  "summary": "Chronology triage: Turns the defect into a handoff-ledger reconciliation pass with an explicit edge, last-correct beat, and first-stale beat.",
+  "support_strength": "medium"
 }

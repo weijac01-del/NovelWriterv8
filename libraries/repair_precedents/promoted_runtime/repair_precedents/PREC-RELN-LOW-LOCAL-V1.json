@@ -1,15 +1,16 @@
 {
   "coverage_bucket": "relational_incoherence",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "bond_audit",
+    "response_rebuild",
+    "arc_watch",
+    "credibility_gate"
   ],
   "family": "repair_precedents",
   "label": "Relational Incoherence \u2014 Low",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category relational_incoherence severity variant LOCAL.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Bond logic: 2026-04 corrective follow-up: PREC-RELN-LOW-LOCAL-V1 was rebuilt again around one-move social-price repair and attached gesture alignment rather than local shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +25,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "repair_relationship_logic",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Verify the repaired response now follows from the characters\u2019 recent history and current pressure.",
+    "Check that eye-line, silence, and spoken language all point to the same trust level."
   ],
   "source_record_path": "libraries/repair_precedents/relational_incoherence/PREC-RELN-LOW-LOCAL-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
-  "support_strength": "high"
+  "summary": "Bond logic: Treats the defect as one mispriced social move with attached gesture and motive cleanup.",
+  "support_strength": "medium"
 }

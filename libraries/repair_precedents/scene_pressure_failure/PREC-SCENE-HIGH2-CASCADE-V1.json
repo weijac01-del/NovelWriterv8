@@ -1,53 +1,55 @@
 {
   "continuity_risks": [
-    "A local repair can create a second contradiction if downstream references are not rechecked.",
-    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+    "Cascade pressure repair can overcorrect into relentless uniform intensity.",
+    "Restoring one countdown can expose downstream scenes that still have no enforcement mechanism."
   ],
   "defect_category": "scene_pressure_failure",
-  "definition": "Operational precedent for repairing scene pressure failure when the defect threatens scene escalation and conflict usefulness.",
+  "definition": "Pressure engine: Treat scene pressure failure at HIGH2-CASCADE scale as a control problem around obstacle force, countdown bite, resistance mechanics, and consequence pressure. This record is for cases where the scene should be tightening but the resistance engine is no longer making choices costly.",
   "detection_signals": [
-    "Reviewers can point to a concrete scene escalation and conflict usefulness inconsistency.",
-    "The defect changes how later beats are interpreted, not just how they sound.",
-    "Re-evaluation flags the issue repeatedly after superficial edits."
+    "Pressure engine: Start with the first beat where cost, threat, or deadline stopped tightening choices and later beats copied that release.",
+    "The cascade is real when downstream scenes inherit the same weak obstacle pressure even though the surface action changes.",
+    "A source fix is fake if later decisions, stalls, or escapes still behave as though the pressure engine never restarted.",
+    "Treat the problem as propagation once multiple downstream beats still offer easy options that the repaired source scene would have closed."
   ],
   "downstream_uses": [
     {
-      "guidance": "Maps evaluator findings to a concrete repair path.",
-      "use_case": "diagnostics"
+      "guidance": "Pressure engine: Build a squeeze-chain showing where later beats kept inheriting soft costs, open options, or missing countdown bite.",
+      "use_case": "pressure_probe"
     },
     {
-      "guidance": "Supplies repair strategy, steps, and escalation logic.",
-      "use_case": "repair"
+      "guidance": "Restart the source resistance engine, then republish the corrected costs and narrowed options through each dependent beat.",
+      "use_case": "resistance_rebuild"
     },
     {
-      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Fail open if one downstream beat still grants an easy choice that the repaired pressure engine should have made costly.",
+      "use_case": "stakes_gate"
     }
   ],
-  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "escalation_rule": "Pressure engine: Escalate when the restarted source pressure still leaves downstream beats with the obsolete soft-cost lane. Human review is required once more than one dependent resistance lane must be rebuilt.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+    "Pressure can come from danger, intimacy, shame, scarcity, or surveillance, but it must actually bite.",
+    "Check later payoffs, callbacks, and recap beats; cascade repair fails when only the source beat changes."
   ],
-  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
-  "likely_cause": "the scene retained information but lost pressure mechanics",
+  "human_review_trigger": "Human review is required once a cascade map exists, because stopping the chain often changes multiple downstream commitments at once.",
+  "likely_cause": "an upstream pressure failure flattened later beats because cost and countdown logic were never restored",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-      "relation": "scene_context"
+      "rationale": "The linked scene is where you verify that repaired obstacle force, countdown bite, resistance mechanics, and consequence pressure still works once action and consequence resume.",
+      "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
+      "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Repair conversations often need a clean re-entry pattern.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Supports tracing cascade fallout after pressure mechanics were missing upstream.",
+      "record_id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category scene_pressure_failure severity variant CASCADE.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Pressure engine: 2026-04 corrective follow-up: PREC-SCENE-HIGH2-CASCADE-V1 was rebuilt again around squeeze-chain restoration, downstream option-narrowing, and resistance propagation repair rather than generic cascade-shell prose. This version records pressure propagation control.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,31 +62,31 @@
   },
   "record_id": "PREC-SCENE-HIGH2-CASCADE-V1",
   "repair_implication": {
-    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
-    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
-    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+    "downstream_use": "Pressure engine: Frames the defect as soft-cost propagation through dependent choices, not as generic cascade rhetoric.",
+    "failure_if_ignored": "Later beats will keep offering cheap exits, weak resistance, or missing countdown pressure even after the source scene tightens.",
+    "repair_guidance": "Pressure engine: Restore the source cost curve, walk the squeeze-chain, and stop if one later beat still behaves as though the obstacle engine is off."
   },
   "repair_steps": [
-    "Locate the smallest upstream statement that governs the scene pressure failure issue.",
-    "Repair the source beat first instead of only patching the symptom line.",
-    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+    "Construct a pressure cascade map showing how one missing mechanic flattened later beats, reveals, or confrontations.",
+    "Reinstall the source pressure engine, then propagate cost and resistance through each dependent beat in sequence.",
+    "Audit the chain for hollow urgency language, stakes without enforcement, or countdowns that still fail to bite."
   ],
   "repair_strategy": "rebuild_scene_pressure",
   "scene_specific_notes": [
-    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
+    "Every repaired beat needs to either raise cost, narrow options, or expose the consequence of delay."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "scene escalation and conflict usefulness",
+  "scope_of_damage": "multi-beat cascade exposure where one bad source decision is already contaminating follow-on beats with category emphasis on obstacle force, ticking cost, resistance mechanics, consequence visibility, and pressure escalation.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift.",
-    "Confirm that the fix preserved the governing Blueprint or planning intent."
+    "Walk the pressure cascade map and confirm every downstream beat now inherits the restored squeeze.",
+    "Check for lingering hollow urgency where language claims danger but mechanics still fail to enforce it.",
+    "Verify the cascade repair did not overinflate every beat to maximum pressure and flatten contrast."
   ],
   "voice_specific_notes": [
-    "Re-check the selected voice pack after any heavy repair rewrite."
+    "Sharper pressure should alter line behavior, not replace it with generic shouty prose."
   ],
-  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
-  "when_surgical_fix_is_enough": "Use when the same category has started to infect multiple downstream beats even before full contradiction is visible."
+  "when_regeneration_is_required": "Pressure engine: Regeneration is required when repairing the source pressure engine still leaves too many downstream beats structurally dependent on cheap choices.",
+  "when_surgical_fix_is_enough": "Pressure engine: Cascade repair is enough only when every dependent beat now inherits the corrected cost curve, narrowed options, and countdown bite rather than the obsolete soft-cost lane."
 }

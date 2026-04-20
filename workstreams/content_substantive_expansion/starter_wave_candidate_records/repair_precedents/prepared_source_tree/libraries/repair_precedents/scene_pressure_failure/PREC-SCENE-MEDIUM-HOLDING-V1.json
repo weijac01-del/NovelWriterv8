@@ -1,51 +1,55 @@
 {
   "continuity_risks": [
-    "Partial scene_pressure_failure fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of scene_pressure_failure may destabilize adjacent quality dimensions."
+    "Cluster pressure repair can produce one sharp spike followed by fresh flatness if escalation is not staged.",
+    "Containment work can accidentally remove valuable quiet if every beat is forced to shout."
   ],
   "defect_category": "scene_pressure_failure",
-  "definition": "Operational repair precedent for scene_pressure_failure at medium-holding severity focused on scene-level pressure mechanics and escalating constraint behavior.",
+  "definition": "Pressure engine: Treat scene pressure failure at MEDIUM-HOLDING scale as a control problem around obstacle force, countdown bite, resistance mechanics, and consequence pressure. This record is for cases where the scene should be tightening but the resistance engine is no longer making choices costly.",
   "detection_signals": [
-    "Primary indicator: scene-level pressure mechanics and escalating constraint behavior defect is observable at medium-holding level.",
-    "Cause trace indicates scene objective, obstacle, and consequence loop was under-specified so pressure never compounds.",
-    "Post-edit replay still reproduces scene_pressure_failure symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Pressure engine: The holding defect sits inside a short squeeze corridor where several nearby beats now offer too much room to breathe, bargain, or delay.",
+    "Instead of generic spread, track which beats were written to support the same missing countdown, weak obstacle, or underpriced consequence.",
+    "You still have a contained pressure problem only if one recoverable squeeze corridor can be rebuilt around a coherent cost curve.",
+    "If the scene keeps opening fresh easy options beyond that corridor, the defect has already outrun holding-tier repair."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies scene_pressure_failure failure evidence for medium-holding handling.",
-      "use_case": "diagnostics"
+      "guidance": "Pressure engine: Mark the squeeze corridor where cheap choices, weak resistance, or missing countdown bite keep reappearing.",
+      "use_case": "pressure_probe"
     },
     {
-      "guidance": "Guides operative repair sequencing for scene_pressure_failure.",
-      "use_case": "repair"
+      "guidance": "Rebuild that corridor around one escalating cost curve, then retune nearby beats that were compensating for the softened obstacle.",
+      "use_case": "resistance_rebuild"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Fail open if the corridor still leaves one adjacent beat cheaper or safer than the repaired pressure model allows.",
+      "use_case": "stakes_gate"
     }
   ],
-  "escalation_rule": "Escalate after bounded chapter reconcile pass if confidence remains medium-low. Category trigger: escalate when scene_pressure_failure resolution changes governing project truth.",
+  "escalation_rule": "Pressure engine: Escalate when the squeeze corridor cannot be repaired without reopening beats outside the mapped holding zone.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "likely_cause": "scene objective, obstacle, and consequence loop was under-specified so pressure never compounds",
+  "genre_specific_notes": [
+    "Pressure can come from danger, intimacy, shame, scarcity, or surveillance, but it must actually bite.",
+    "Keep the containment line tight; over-spreading the fix is its own failure mode."
+  ],
+  "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+  "likely_cause": "a short cluster inherited low-cost motion after one resistance mechanic was softened",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for scene_pressure_failure remediation at medium-holding severity.",
-      "record_id": "SLX-TRNS-PREVIOLENCE-HUSH-V1",
+      "rationale": "The linked scene is where you verify that repaired obstacle force, countdown bite, resistance mechanics, and consequence pressure still works once action and consequence resume.",
+      "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting scene_pressure_failure repair.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Useful when the scene cluster needs believable pushback instead of easy progress.",
+      "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=scene_pressure_failure; severity_variant=MEDIUM-HOLDING; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Pressure engine: 2026-04 corrective follow-up: PREC-SCENE-MEDIUM-HOLDING-V1 was rebuilt again around squeeze-corridor repair and cost-curve containment rather than holding-shell prose.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -58,29 +62,29 @@
   },
   "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for scene_pressure_failure triage/execution at medium-holding tier.",
-    "failure_if_ignored": "Ignoring this precedent allows scene_pressure_failure damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy pressure_medium_holding and fail open to human review if gates fail."
+    "downstream_use": "Pressure engine: Turns the defect into squeeze-corridor reconstruction instead of generic containment rhetoric.",
+    "failure_if_ignored": "Nearby beats will keep inheriting a weak cost curve because the corridor still preserves the softened obstacle logic.",
+    "repair_guidance": "Pressure engine: Rebuild the squeeze corridor, recheck the cost curve beat by beat, and stop if one easy option still survives the repair."
   },
   "repair_steps": [
-    "Identify first governing beat where scene_pressure_failure diverges.",
-    "Apply pressure repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by scene_pressure_failure repair."
+    "Map the short sequence where weak resistance has turned several beats into low-cost motion.",
+    "Restore the governing pressure mechanic\u2014countdown, surveillance risk, scarcity, opposition, or exposure\u2014at the earliest soft spot.",
+    "Contain the rebuild by checking that each nearby beat now either escalates cost or narrows options."
   ],
-  "repair_strategy": "pressure_medium_holding",
+  "repair_strategy": "rebuild_scene_pressure",
   "scene_specific_notes": [
-    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving scene_pressure_failure."
+    "Every repaired beat needs to either raise cost, narrow options, or expose the consequence of delay."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "contained to one chapter but actively destabilizing adjacent beats if deferred; category focus: scene-level pressure mechanics and escalating constraint behavior.",
+  "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on obstacle force, ticking cost, resistance mechanics, consequence visibility, and pressure escalation.",
   "severity": "medium",
   "support_strength": "medium",
   "validation_checks": [
-    "Category check: verify scene-level pressure mechanics and escalating constraint behavior constraints now hold.",
-    "Severity check: confirm repaired scope matches medium-holding expectations.",
-    "Downstream check: no adjacent beat regresses after scene_pressure_failure repair."
+    "Validate that every beat in the holding cluster now either increases cost, narrows options, or deepens exposure.",
+    "Check that no nearby beat still lets the character progress without paying a meaningful price.",
+    "Confirm containment restored a coherent pressure curve instead of one isolated spike."
   ],
   "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when scene_pressure_failure cannot be repaired without recurring failures or cross-chapter collateral under medium-holding posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores scene-level pressure mechanics and escalating constraint behavior and downstream checks pass for medium-holding."
+  "when_regeneration_is_required": "Pressure engine: Regeneration is required when the squeeze corridor cannot be made coherent without wider scene redesign beyond the mapped pressure pocket.",
+  "when_surgical_fix_is_enough": "Pressure engine: Holding-tier repair is enough only when every beat in the squeeze corridor now obeys one escalating cost curve and no adjacent beat secretly reopens a cheap path."
 }

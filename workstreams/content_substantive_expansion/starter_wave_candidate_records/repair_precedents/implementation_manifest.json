@@ -1,8 +1,960 @@
 {
+  "baseline_collision_summary": {
+    "record_count": 50,
+    "same_category_flagged_pairs": 100,
+    "same_severity_flagged_pairs": 225,
+    "top_same_category_pair": {
+      "detection_signals": 1.0,
+      "downstream_uses": 1.0,
+      "escalation_rule": 1.0,
+      "left_category": "relational_incoherence",
+      "left_record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+      "left_variant": "CRITICAL-GLOBAL",
+      "linked_rationale": 1.0,
+      "optional_notes": 1.0,
+      "provenance": 1.0,
+      "repair_implication": 1.0,
+      "repair_steps": 1.0,
+      "right_category": "relational_incoherence",
+      "right_record_id": "PREC-RELN-HIGH-PUBLIC-V1",
+      "right_variant": "HIGH-PUBLIC",
+      "same_category_score": 0.975,
+      "same_severity_score": 1.044,
+      "semantic_similarity": 0.945,
+      "validation_checks": 1.0,
+      "when_regeneration_is_required": 1.0,
+      "when_surgical_fix_is_enough": 0.071
+    },
+    "top_same_severity_pair": {
+      "detection_signals": 0.917,
+      "downstream_uses": 1.0,
+      "escalation_rule": 1.0,
+      "left_category": "exposition_overload",
+      "left_record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "left_variant": "CRITICAL-GLOBAL",
+      "linked_rationale": 1.0,
+      "optional_notes": 1.0,
+      "provenance": 1.0,
+      "repair_implication": 1.0,
+      "repair_steps": 1.0,
+      "right_category": "pacing_distortion",
+      "right_record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "right_variant": "CRITICAL-GLOBAL",
+      "same_category_score": 1.072,
+      "same_severity_score": 1.067,
+      "semantic_similarity": 0.934,
+      "validation_checks": 1.0,
+      "when_regeneration_is_required": 1.0,
+      "when_surgical_fix_is_enough": 1.0
+    }
+  },
+  "boilerplate_seams_removed": [
+    "definition shell reuse",
+    "detection-signal shell reuse",
+    "downstream-use shell reuse",
+    "repair-implication shell reuse",
+    "threshold shell reuse",
+    "escalation shell reuse",
+    "provenance shell reuse",
+    "linked-construct rationale shell reuse"
+  ],
   "family": "repair_precedents",
   "final_staged_record_count": 50,
+  "highest_risk_baseline_pairs": {
+    "same_category": [
+      {
+        "detection_signals": 1.0,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "relational_incoherence",
+        "left_record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "relational_incoherence",
+        "right_record_id": "PREC-RELN-HIGH-PUBLIC-V1",
+        "right_variant": "HIGH-PUBLIC",
+        "same_category_score": 0.975,
+        "same_severity_score": 1.044,
+        "semantic_similarity": 0.945,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 0.071
+      },
+      {
+        "detection_signals": 1.0,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "continuity_drift",
+        "left_record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "continuity_drift",
+        "right_record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+        "right_variant": "HIGH-PUBLIC",
+        "same_category_score": 0.974,
+        "same_severity_score": 1.042,
+        "semantic_similarity": 0.94,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 0.071
+      },
+      {
+        "detection_signals": 1.0,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "continuity_drift",
+        "left_record_id": "PREC-CONT-HIGH2-CASCADE-V1",
+        "left_variant": "HIGH2-CASCADE",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "continuity_drift",
+        "right_record_id": "PREC-CONT-MEDIUM-HOLDING-V1",
+        "right_variant": "MEDIUM-HOLDING",
+        "same_category_score": 0.974,
+        "same_severity_score": 1.043,
+        "semantic_similarity": 0.946,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 0.059
+      },
+      {
+        "detection_signals": 1.0,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "diction_false_note",
+        "left_record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "diction_false_note",
+        "right_record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+        "right_variant": "HIGH-PUBLIC",
+        "same_category_score": 0.974,
+        "same_severity_score": 1.042,
+        "semantic_similarity": 0.94,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 0.071
+      },
+      {
+        "detection_signals": 1.0,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "structure_beat_mismatch",
+        "left_record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "structure_beat_mismatch",
+        "right_record_id": "PREC-STRUCT-HIGH-PUBLIC-V1",
+        "right_variant": "HIGH-PUBLIC",
+        "same_category_score": 0.974,
+        "same_severity_score": 1.042,
+        "semantic_similarity": 0.94,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 0.071
+      },
+      {
+        "detection_signals": 1.0,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "structure_beat_mismatch",
+        "left_record_id": "PREC-STRUCT-HIGH2-CASCADE-V1",
+        "left_variant": "HIGH2-CASCADE",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "structure_beat_mismatch",
+        "right_record_id": "PREC-STRUCT-MEDIUM-HOLDING-V1",
+        "right_variant": "MEDIUM-HOLDING",
+        "same_category_score": 0.974,
+        "same_severity_score": 1.043,
+        "semantic_similarity": 0.946,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 0.059
+      },
+      {
+        "detection_signals": 1.0,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "contradiction",
+        "left_record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "contradiction",
+        "right_record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "right_variant": "HIGH-PUBLIC",
+        "same_category_score": 0.973,
+        "same_severity_score": 1.042,
+        "semantic_similarity": 0.939,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 0.071
+      },
+      {
+        "detection_signals": 1.0,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "contradiction",
+        "left_record_id": "PREC-CONTR-HIGH2-CASCADE-V1",
+        "left_variant": "HIGH2-CASCADE",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "contradiction",
+        "right_record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+        "right_variant": "MEDIUM-HOLDING",
+        "same_category_score": 0.973,
+        "same_severity_score": 1.043,
+        "semantic_similarity": 0.945,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 0.059
+      },
+      {
+        "detection_signals": 1.0,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "diction_false_note",
+        "left_record_id": "PREC-DICT-HIGH2-CASCADE-V1",
+        "left_variant": "HIGH2-CASCADE",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "diction_false_note",
+        "right_record_id": "PREC-DICT-MEDIUM-HOLDING-V1",
+        "right_variant": "MEDIUM-HOLDING",
+        "same_category_score": 0.973,
+        "same_severity_score": 1.043,
+        "semantic_similarity": 0.945,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 0.059
+      },
+      {
+        "detection_signals": 1.0,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "exposition_overload",
+        "left_record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "exposition_overload",
+        "right_record_id": "PREC-EXPO-HIGH-PUBLIC-V1",
+        "right_variant": "HIGH-PUBLIC",
+        "same_category_score": 0.973,
+        "same_severity_score": 1.042,
+        "semantic_similarity": 0.939,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 0.071
+      }
+    ],
+    "same_severity": [
+      {
+        "detection_signals": 0.917,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "exposition_overload",
+        "left_record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "pacing_distortion",
+        "right_record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+        "right_variant": "CRITICAL-GLOBAL",
+        "same_category_score": 1.072,
+        "same_severity_score": 1.067,
+        "semantic_similarity": 0.934,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 1.0
+      },
+      {
+        "detection_signals": 0.917,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "exposition_overload",
+        "left_record_id": "PREC-EXPO-HIGH2-CASCADE-V1",
+        "left_variant": "HIGH2-CASCADE",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "pacing_distortion",
+        "right_record_id": "PREC-PACE-HIGH2-CASCADE-V1",
+        "right_variant": "HIGH2-CASCADE",
+        "same_category_score": 1.072,
+        "same_severity_score": 1.067,
+        "semantic_similarity": 0.934,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 1.0
+      },
+      {
+        "detection_signals": 0.917,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "exposition_overload",
+        "left_record_id": "PREC-EXPO-HIGH-PUBLIC-V1",
+        "left_variant": "HIGH-PUBLIC",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "pacing_distortion",
+        "right_record_id": "PREC-PACE-HIGH-PUBLIC-V1",
+        "right_variant": "HIGH-PUBLIC",
+        "same_category_score": 1.071,
+        "same_severity_score": 1.066,
+        "semantic_similarity": 0.933,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 1.0
+      },
+      {
+        "detection_signals": 0.917,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "exposition_overload",
+        "left_record_id": "PREC-EXPO-LOW-LOCAL-V1",
+        "left_variant": "LOW-LOCAL",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "pacing_distortion",
+        "right_record_id": "PREC-PACE-LOW-LOCAL-V1",
+        "right_variant": "LOW-LOCAL",
+        "same_category_score": 1.071,
+        "same_severity_score": 1.066,
+        "semantic_similarity": 0.933,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 1.0
+      },
+      {
+        "detection_signals": 0.917,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "exposition_overload",
+        "left_record_id": "PREC-EXPO-MEDIUM-HOLDING-V1",
+        "left_variant": "MEDIUM-HOLDING",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "pacing_distortion",
+        "right_record_id": "PREC-PACE-MEDIUM-HOLDING-V1",
+        "right_variant": "MEDIUM-HOLDING",
+        "same_category_score": 1.071,
+        "same_severity_score": 1.066,
+        "semantic_similarity": 0.933,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 1.0
+      },
+      {
+        "detection_signals": 0.848,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "contradiction",
+        "left_record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "pacing_distortion",
+        "right_record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+        "right_variant": "CRITICAL-GLOBAL",
+        "same_category_score": 1.059,
+        "same_severity_score": 1.055,
+        "semantic_similarity": 0.923,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 1.0
+      },
+      {
+        "detection_signals": 0.848,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "contradiction",
+        "left_record_id": "PREC-CONTR-HIGH2-CASCADE-V1",
+        "left_variant": "HIGH2-CASCADE",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "pacing_distortion",
+        "right_record_id": "PREC-PACE-HIGH2-CASCADE-V1",
+        "right_variant": "HIGH2-CASCADE",
+        "same_category_score": 1.059,
+        "same_severity_score": 1.055,
+        "semantic_similarity": 0.922,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 1.0
+      },
+      {
+        "detection_signals": 0.848,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "contradiction",
+        "left_record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+        "left_variant": "HIGH-PUBLIC",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "pacing_distortion",
+        "right_record_id": "PREC-PACE-HIGH-PUBLIC-V1",
+        "right_variant": "HIGH-PUBLIC",
+        "same_category_score": 1.059,
+        "same_severity_score": 1.054,
+        "semantic_similarity": 0.921,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 1.0
+      },
+      {
+        "detection_signals": 0.848,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "contradiction",
+        "left_record_id": "PREC-CONTR-LOW-LOCAL-V1",
+        "left_variant": "LOW-LOCAL",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "pacing_distortion",
+        "right_record_id": "PREC-PACE-LOW-LOCAL-V1",
+        "right_variant": "LOW-LOCAL",
+        "same_category_score": 1.059,
+        "same_severity_score": 1.054,
+        "semantic_similarity": 0.921,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 1.0
+      },
+      {
+        "detection_signals": 0.848,
+        "downstream_uses": 1.0,
+        "escalation_rule": 1.0,
+        "left_category": "contradiction",
+        "left_record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+        "left_variant": "MEDIUM-HOLDING",
+        "linked_rationale": 1.0,
+        "optional_notes": 1.0,
+        "provenance": 1.0,
+        "repair_implication": 1.0,
+        "repair_steps": 1.0,
+        "right_category": "pacing_distortion",
+        "right_record_id": "PREC-PACE-MEDIUM-HOLDING-V1",
+        "right_variant": "MEDIUM-HOLDING",
+        "same_category_score": 1.059,
+        "same_severity_score": 1.054,
+        "semantic_similarity": 0.921,
+        "validation_checks": 1.0,
+        "when_regeneration_is_required": 1.0,
+        "when_surgical_fix_is_enough": 1.0
+      }
+    ]
+  },
+  "highest_risk_remaining_pairs": {
+    "same_category": [
+      {
+        "detection_signals": 0.118,
+        "downstream_uses": 0.205,
+        "escalation_rule": 0.371,
+        "left_category": "continuity_drift",
+        "left_record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 0.51,
+        "optional_notes": 1.0,
+        "provenance": 0.692,
+        "repair_implication": 0.315,
+        "repair_steps": 0.078,
+        "right_category": "continuity_drift",
+        "right_record_id": "PREC-CONT-LOW-LOCAL-V1",
+        "right_variant": "LOW-LOCAL",
+        "same_category_score": 0.305,
+        "same_severity_score": 0.3,
+        "semantic_similarity": 0.333,
+        "validation_checks": 0.075,
+        "when_regeneration_is_required": 0.429,
+        "when_surgical_fix_is_enough": 0.467
+      },
+      {
+        "detection_signals": 0.146,
+        "downstream_uses": 0.172,
+        "escalation_rule": 0.39,
+        "left_category": "continuity_drift",
+        "left_record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 0.5,
+        "optional_notes": 1.0,
+        "provenance": 0.711,
+        "repair_implication": 0.316,
+        "repair_steps": 0.014,
+        "right_category": "continuity_drift",
+        "right_record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+        "right_variant": "HIGH-PUBLIC",
+        "same_category_score": 0.296,
+        "same_severity_score": 0.282,
+        "semantic_similarity": 0.301,
+        "validation_checks": 0.085,
+        "when_regeneration_is_required": 0.536,
+        "when_surgical_fix_is_enough": 0.406
+      },
+      {
+        "detection_signals": 0.15,
+        "downstream_uses": 0.17,
+        "escalation_rule": 0.4,
+        "left_category": "continuity_drift",
+        "left_record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+        "left_variant": "HIGH-PUBLIC",
+        "linked_rationale": 0.51,
+        "optional_notes": 1.0,
+        "provenance": 0.711,
+        "repair_implication": 0.331,
+        "repair_steps": 0.068,
+        "right_category": "continuity_drift",
+        "right_record_id": "PREC-CONT-LOW-LOCAL-V1",
+        "right_variant": "LOW-LOCAL",
+        "same_category_score": 0.29,
+        "same_severity_score": 0.29,
+        "semantic_similarity": 0.309,
+        "validation_checks": 0.095,
+        "when_regeneration_is_required": 0.414,
+        "when_surgical_fix_is_enough": 0.364
+      },
+      {
+        "detection_signals": 0.148,
+        "downstream_uses": 0.181,
+        "escalation_rule": 0.273,
+        "left_category": "relational_incoherence",
+        "left_record_id": "PREC-RELN-HIGH-PUBLIC-V1",
+        "left_variant": "HIGH-PUBLIC",
+        "linked_rationale": 0.521,
+        "optional_notes": 1.0,
+        "provenance": 0.667,
+        "repair_implication": 0.156,
+        "repair_steps": 0.109,
+        "right_category": "relational_incoherence",
+        "right_record_id": "PREC-RELN-LOW-LOCAL-V1",
+        "right_variant": "LOW-LOCAL",
+        "same_category_score": 0.281,
+        "same_severity_score": 0.293,
+        "semantic_similarity": 0.359,
+        "validation_checks": 0.125,
+        "when_regeneration_is_required": 0.182,
+        "when_surgical_fix_is_enough": 0.44
+      },
+      {
+        "detection_signals": 0.095,
+        "downstream_uses": 0.171,
+        "escalation_rule": 0.294,
+        "left_category": "voice_collapse",
+        "left_record_id": "PREC-VOICE-HIGH2-CASCADE-V1",
+        "left_variant": "HIGH2-CASCADE",
+        "linked_rationale": 0.523,
+        "optional_notes": 1.0,
+        "provenance": 0.657,
+        "repair_implication": 0.29,
+        "repair_steps": 0.053,
+        "right_category": "voice_collapse",
+        "right_record_id": "PREC-VOICE-LOW-LOCAL-V1",
+        "right_variant": "LOW-LOCAL",
+        "same_category_score": 0.278,
+        "same_severity_score": 0.278,
+        "semantic_similarity": 0.321,
+        "validation_checks": 0.083,
+        "when_regeneration_is_required": 0.409,
+        "when_surgical_fix_is_enough": 0.407
+      },
+      {
+        "detection_signals": 0.14,
+        "downstream_uses": 0.125,
+        "escalation_rule": 0.317,
+        "left_category": "voice_collapse",
+        "left_record_id": "PREC-VOICE-HIGH2-CASCADE-V1",
+        "left_variant": "HIGH2-CASCADE",
+        "linked_rationale": 0.511,
+        "optional_notes": 1.0,
+        "provenance": 0.676,
+        "repair_implication": 0.282,
+        "repair_steps": 0.079,
+        "right_category": "voice_collapse",
+        "right_record_id": "PREC-VOICE-MEDIUM-HOLDING-V1",
+        "right_variant": "MEDIUM-HOLDING",
+        "same_category_score": 0.278,
+        "same_severity_score": 0.275,
+        "semantic_similarity": 0.304,
+        "validation_checks": 0.096,
+        "when_regeneration_is_required": 0.375,
+        "when_surgical_fix_is_enough": 0.379
+      },
+      {
+        "detection_signals": 0.12,
+        "downstream_uses": 0.139,
+        "escalation_rule": 0.257,
+        "left_category": "voice_collapse",
+        "left_record_id": "PREC-VOICE-LOW-LOCAL-V1",
+        "left_variant": "LOW-LOCAL",
+        "linked_rationale": 0.511,
+        "optional_notes": 1.0,
+        "provenance": 0.676,
+        "repair_implication": 0.305,
+        "repair_steps": 0.038,
+        "right_category": "voice_collapse",
+        "right_record_id": "PREC-VOICE-MEDIUM-HOLDING-V1",
+        "right_variant": "MEDIUM-HOLDING",
+        "same_category_score": 0.274,
+        "same_severity_score": 0.28,
+        "semantic_similarity": 0.34,
+        "validation_checks": 0.103,
+        "when_regeneration_is_required": 0.417,
+        "when_surgical_fix_is_enough": 0.333
+      },
+      {
+        "detection_signals": 0.114,
+        "downstream_uses": 0.164,
+        "escalation_rule": 0.268,
+        "left_category": "voice_collapse",
+        "left_record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 0.511,
+        "optional_notes": 1.0,
+        "provenance": 0.657,
+        "repair_implication": 0.252,
+        "repair_steps": 0.0,
+        "right_category": "voice_collapse",
+        "right_record_id": "PREC-VOICE-HIGH2-CASCADE-V1",
+        "right_variant": "HIGH2-CASCADE",
+        "same_category_score": 0.265,
+        "same_severity_score": 0.266,
+        "semantic_similarity": 0.311,
+        "validation_checks": 0.126,
+        "when_regeneration_is_required": 0.375,
+        "when_surgical_fix_is_enough": 0.407
+      },
+      {
+        "detection_signals": 0.164,
+        "downstream_uses": 0.196,
+        "escalation_rule": 0.13,
+        "left_category": "structure_beat_mismatch",
+        "left_record_id": "PREC-STRUCT-LOW-LOCAL-V1",
+        "left_variant": "LOW-LOCAL",
+        "linked_rationale": 0.52,
+        "optional_notes": 1.0,
+        "provenance": 0.542,
+        "repair_implication": 0.179,
+        "repair_steps": 0.059,
+        "right_category": "structure_beat_mismatch",
+        "right_record_id": "PREC-STRUCT-MEDIUM-HOLDING-V1",
+        "right_variant": "MEDIUM-HOLDING",
+        "same_category_score": 0.263,
+        "same_severity_score": 0.273,
+        "semantic_similarity": 0.334,
+        "validation_checks": 0.113,
+        "when_regeneration_is_required": 0.273,
+        "when_surgical_fix_is_enough": 0.4
+      },
+      {
+        "detection_signals": 0.078,
+        "downstream_uses": 0.159,
+        "escalation_rule": 0.405,
+        "left_category": "contradiction",
+        "left_record_id": "PREC-CONTR-HIGH2-CASCADE-V1",
+        "left_variant": "HIGH2-CASCADE",
+        "linked_rationale": 0.536,
+        "optional_notes": 1.0,
+        "provenance": 0.559,
+        "repair_implication": 0.2,
+        "repair_steps": 0.095,
+        "right_category": "contradiction",
+        "right_record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+        "right_variant": "MEDIUM-HOLDING",
+        "same_category_score": 0.262,
+        "same_severity_score": 0.29,
+        "semantic_similarity": 0.381,
+        "validation_checks": 0.13,
+        "when_regeneration_is_required": 0.192,
+        "when_surgical_fix_is_enough": 0.25
+      }
+    ],
+    "same_severity": [
+      {
+        "detection_signals": 0.6,
+        "downstream_uses": 0.621,
+        "escalation_rule": 0.531,
+        "left_category": "pacing_distortion",
+        "left_record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 0.196,
+        "optional_notes": 0.5,
+        "provenance": 0.568,
+        "repair_implication": 0.488,
+        "repair_steps": 0.277,
+        "right_category": "voice_collapse",
+        "right_record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+        "right_variant": "CRITICAL-GLOBAL",
+        "same_category_score": 0.478,
+        "same_severity_score": 0.499,
+        "semantic_similarity": 0.52,
+        "validation_checks": 0.218,
+        "when_regeneration_is_required": 0.4,
+        "when_surgical_fix_is_enough": 0.423
+      },
+      {
+        "detection_signals": 0.6,
+        "downstream_uses": 0.712,
+        "escalation_rule": 0.529,
+        "left_category": "continuity_drift",
+        "left_record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 0.24,
+        "optional_notes": 0.5,
+        "provenance": 0.55,
+        "repair_implication": 0.498,
+        "repair_steps": 0.128,
+        "right_category": "pacing_distortion",
+        "right_record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+        "right_variant": "CRITICAL-GLOBAL",
+        "same_category_score": 0.446,
+        "same_severity_score": 0.477,
+        "semantic_similarity": 0.496,
+        "validation_checks": 0.159,
+        "when_regeneration_is_required": 0.407,
+        "when_surgical_fix_is_enough": 0.429
+      },
+      {
+        "detection_signals": 0.593,
+        "downstream_uses": 0.626,
+        "escalation_rule": 0.472,
+        "left_category": "continuity_drift",
+        "left_record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 0.208,
+        "optional_notes": 0.553,
+        "provenance": 0.512,
+        "repair_implication": 0.47,
+        "repair_steps": 0.113,
+        "right_category": "voice_collapse",
+        "right_record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+        "right_variant": "CRITICAL-GLOBAL",
+        "same_category_score": 0.412,
+        "same_severity_score": 0.446,
+        "semantic_similarity": 0.479,
+        "validation_checks": 0.143,
+        "when_regeneration_is_required": 0.345,
+        "when_surgical_fix_is_enough": 0.367
+      },
+      {
+        "detection_signals": 0.647,
+        "downstream_uses": 0.696,
+        "escalation_rule": 0.385,
+        "left_category": "continuity_drift",
+        "left_record_id": "PREC-CONT-LOW-LOCAL-V1",
+        "left_variant": "LOW-LOCAL",
+        "linked_rationale": 0.219,
+        "optional_notes": 0.071,
+        "provenance": 0.55,
+        "repair_implication": 0.427,
+        "repair_steps": 0.048,
+        "right_category": "pacing_distortion",
+        "right_record_id": "PREC-PACE-LOW-LOCAL-V1",
+        "right_variant": "LOW-LOCAL",
+        "same_category_score": 0.403,
+        "same_severity_score": 0.438,
+        "semantic_similarity": 0.487,
+        "validation_checks": 0.073,
+        "when_regeneration_is_required": 0.36,
+        "when_surgical_fix_is_enough": 0.429
+      },
+      {
+        "detection_signals": 0.627,
+        "downstream_uses": 0.6,
+        "escalation_rule": 0.375,
+        "left_category": "pacing_distortion",
+        "left_record_id": "PREC-PACE-LOW-LOCAL-V1",
+        "left_variant": "LOW-LOCAL",
+        "linked_rationale": 0.196,
+        "optional_notes": 0.077,
+        "provenance": 0.568,
+        "repair_implication": 0.43,
+        "repair_steps": 0.109,
+        "right_category": "voice_collapse",
+        "right_record_id": "PREC-VOICE-LOW-LOCAL-V1",
+        "right_variant": "LOW-LOCAL",
+        "same_category_score": 0.404,
+        "same_severity_score": 0.431,
+        "semantic_similarity": 0.474,
+        "validation_checks": 0.103,
+        "when_regeneration_is_required": 0.348,
+        "when_surgical_fix_is_enough": 0.423
+      },
+      {
+        "detection_signals": 0.515,
+        "downstream_uses": 0.42,
+        "escalation_rule": 0.667,
+        "left_category": "exposition_overload",
+        "left_record_id": "PREC-EXPO-MEDIUM-HOLDING-V1",
+        "left_variant": "MEDIUM-HOLDING",
+        "linked_rationale": 0.251,
+        "optional_notes": 0.525,
+        "provenance": 0.636,
+        "repair_implication": 0.517,
+        "repair_steps": 0.033,
+        "right_category": "structure_beat_mismatch",
+        "right_record_id": "PREC-STRUCT-MEDIUM-HOLDING-V1",
+        "right_variant": "MEDIUM-HOLDING",
+        "same_category_score": 0.426,
+        "same_severity_score": 0.414,
+        "semantic_similarity": 0.433,
+        "validation_checks": 0.081,
+        "when_regeneration_is_required": 0.632,
+        "when_surgical_fix_is_enough": 0.478
+      },
+      {
+        "detection_signals": 0.253,
+        "downstream_uses": 0.355,
+        "escalation_rule": 0.577,
+        "left_category": "relational_incoherence",
+        "left_record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 0.306,
+        "optional_notes": 0.5,
+        "provenance": 0.75,
+        "repair_implication": 0.486,
+        "repair_steps": 0.181,
+        "right_category": "world_rule_breach",
+        "right_record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
+        "right_variant": "CRITICAL-GLOBAL",
+        "same_category_score": 0.42,
+        "same_severity_score": 0.413,
+        "semantic_similarity": 0.44,
+        "validation_checks": 0.229,
+        "when_regeneration_is_required": 0.417,
+        "when_surgical_fix_is_enough": 0.65
+      },
+      {
+        "detection_signals": 0.622,
+        "downstream_uses": 0.606,
+        "escalation_rule": 0.321,
+        "left_category": "continuity_drift",
+        "left_record_id": "PREC-CONT-LOW-LOCAL-V1",
+        "left_variant": "LOW-LOCAL",
+        "linked_rationale": 0.191,
+        "optional_notes": 0.105,
+        "provenance": 0.512,
+        "repair_implication": 0.414,
+        "repair_steps": 0.068,
+        "right_category": "voice_collapse",
+        "right_record_id": "PREC-VOICE-LOW-LOCAL-V1",
+        "right_variant": "LOW-LOCAL",
+        "same_category_score": 0.373,
+        "same_severity_score": 0.409,
+        "semantic_similarity": 0.452,
+        "validation_checks": 0.1,
+        "when_regeneration_is_required": 0.296,
+        "when_surgical_fix_is_enough": 0.367
+      },
+      {
+        "detection_signals": 0.402,
+        "downstream_uses": 0.328,
+        "escalation_rule": 0.519,
+        "left_category": "scene_pressure_failure",
+        "left_record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 0.042,
+        "optional_notes": 0.513,
+        "provenance": 0.483,
+        "repair_implication": 0.385,
+        "repair_steps": 0.266,
+        "right_category": "structure_beat_mismatch",
+        "right_record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+        "right_variant": "CRITICAL-GLOBAL",
+        "same_category_score": 0.414,
+        "same_severity_score": 0.404,
+        "semantic_similarity": 0.433,
+        "validation_checks": 0.315,
+        "when_regeneration_is_required": 0.381,
+        "when_surgical_fix_is_enough": 0.435
+      },
+      {
+        "detection_signals": 0.421,
+        "downstream_uses": 0.313,
+        "escalation_rule": 0.615,
+        "left_category": "exposition_overload",
+        "left_record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+        "left_variant": "CRITICAL-GLOBAL",
+        "linked_rationale": 0.22,
+        "optional_notes": 0.526,
+        "provenance": 0.552,
+        "repair_implication": 0.372,
+        "repair_steps": 0.117,
+        "right_category": "structure_beat_mismatch",
+        "right_record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+        "right_variant": "CRITICAL-GLOBAL",
+        "same_category_score": 0.408,
+        "same_severity_score": 0.4,
+        "semantic_similarity": 0.457,
+        "validation_checks": 0.199,
+        "when_regeneration_is_required": 0.455,
+        "when_surgical_fix_is_enough": 0.458
+      }
+    ]
+  },
   "live_record_disposition": {
     "kept_reused": [],
+    "replaced": [],
     "rewritten": [
       "PREC-CONT-CRITICAL-GLOBAL-V1",
       "PREC-CONT-HIGH-PUBLIC-V1",
@@ -54,738 +1006,64 @@
       "PREC-WORLD-HIGH2-CASCADE-V1",
       "PREC-WORLD-LOW-LOCAL-V1",
       "PREC-WORLD-MEDIUM-HOLDING-V1"
-    ],
-    "replaced": []
+    ]
   },
-  "same_category_severity_collisions_found": [
-    {
-      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
-        "similarity": 1.0
-      }
+  "mandatory_validator_rules": [
+    "hard-fail banned scaffold markers and templated provenance phrases",
+    "pack-level scaffold tuple reuse rejection for detection/downstream/repair/threshold families",
+    "same-category cross-severity architecture and threshold-shell rejection",
+    "same-severity cross-category architecture and multi-field scaffold rejection",
+    "fail-open runtime summary/cue overlap checks"
+  ],
+  "post_fix_collision_summary": {
+    "record_count": 50,
+    "same_category_flagged_pairs": 0,
+    "same_severity_flagged_pairs": 0,
+    "top_same_category_pair": {
+      "detection_signals": 0.118,
+      "downstream_uses": 0.205,
+      "escalation_rule": 0.371,
+      "left_category": "continuity_drift",
+      "left_record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "left_variant": "CRITICAL-GLOBAL",
+      "linked_rationale": 0.51,
+      "optional_notes": 1.0,
+      "provenance": 0.692,
+      "repair_implication": 0.315,
+      "repair_steps": 0.078,
+      "right_category": "continuity_drift",
+      "right_record_id": "PREC-CONT-LOW-LOCAL-V1",
+      "right_variant": "LOW-LOCAL",
+      "same_category_score": 0.305,
+      "same_severity_score": 0.3,
+      "semantic_similarity": 0.333,
+      "validation_checks": 0.075,
+      "when_regeneration_is_required": 0.429,
+      "when_surgical_fix_is_enough": 0.467
     },
-    {
-      "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-CONT-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-CONT-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-CONT-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-CONTR-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-DICT-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-DICT-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-DICT-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-EXPO-HIGH-PUBLIC-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-EXPO-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-EXPO-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-EXPO-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-EXPO-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-PACE-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-PACE-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-PACE-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-RELN-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-SCENE-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-SCENE-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-STRUCT-HIGH-PUBLIC-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-STRUCT-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-STRUCT-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-STRUCT-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-STRUCT-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-VOICE-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-VOICE-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-VOICE-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-WORLD-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-WORLD-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
-    },
-    {
-      "record_id": "PREC-WORLD-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
-        "similarity": 1.0
-      }
+    "top_same_severity_pair": {
+      "detection_signals": 0.6,
+      "downstream_uses": 0.621,
+      "escalation_rule": 0.531,
+      "left_category": "pacing_distortion",
+      "left_record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "left_variant": "CRITICAL-GLOBAL",
+      "linked_rationale": 0.196,
+      "optional_notes": 0.5,
+      "provenance": 0.568,
+      "repair_implication": 0.488,
+      "repair_steps": 0.277,
+      "right_category": "voice_collapse",
+      "right_record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+      "right_variant": "CRITICAL-GLOBAL",
+      "same_category_score": 0.478,
+      "same_severity_score": 0.499,
+      "semantic_similarity": 0.52,
+      "validation_checks": 0.218,
+      "when_regeneration_is_required": 0.4,
+      "when_surgical_fix_is_enough": 0.423
     }
-  ],
-  "same_severity_category_collisions_found": [
-    {
-      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-CONT-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-CONT-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-CONT-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-CONTR-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-CONTR-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONT-LOW-LOCAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONT-MEDIUM-HOLDING-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-        "similarity": 0.913
-      }
-    },
-    {
-      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.913
-      }
-    },
-    {
-      "record_id": "PREC-DICT-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.913
-      }
-    },
-    {
-      "record_id": "PREC-DICT-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
-        "similarity": 0.913
-      }
-    },
-    {
-      "record_id": "PREC-DICT-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
-        "similarity": 0.913
-      }
-    },
-    {
-      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-EXPO-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-EXPO-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-EXPO-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-EXPO-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-PACE-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-PACE-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-PACE-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-RELN-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-SCENE-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-SCENE-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-STRUCT-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-STRUCT-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-STRUCT-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-STRUCT-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-VOICE-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-VOICE-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-VOICE-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
-        "similarity": 0.933
-      }
-    },
-    {
-      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
-        "similarity": 0.913
-      }
-    },
-    {
-      "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.913
-      }
-    },
-    {
-      "record_id": "PREC-WORLD-HIGH2-CASCADE-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-        "similarity": 0.913
-      }
-    },
-    {
-      "record_id": "PREC-WORLD-LOW-LOCAL-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-LOW-LOCAL-V1",
-        "similarity": 0.913
-      }
-    },
-    {
-      "record_id": "PREC-WORLD-MEDIUM-HOLDING-V1",
-      "overlap_with": {
-        "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
-        "similarity": 0.913
-      }
-    }
-  ],
-  "pack_wide_boilerplate_seams_found": [
-    "continuity_risks",
-    "downstream_uses",
-    "escalation_rule",
-    "validation_checks",
-    "provenance-template",
-    "linked-construct/rationale",
-    "repair_implication",
-    "runtime-summary duplication risk"
-  ],
-  "validator_rules_the_integration_pass_must_implement": [
-    "rule_1",
-    "rule_2",
-    "rule_3",
-    "rule_4",
-    "rule_5",
-    "rule_6",
-    "rule_7",
-    "rule_8",
-    "rule_9",
-    "rule_10",
-    "rule_11",
-    "rule_12"
-  ],
-  "unresolved_link_target_limitations": [
-    "Link targets are existence-based selections; integration should perform qualitative rationale review."
-  ]
+  },
+  "status": "corrected-live-and-staged-package",
+  "unresolved_limitations": []
 }

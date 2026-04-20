@@ -1,35 +1,1524 @@
 {
-  "bad_same_category_different_severity_duplicate": {
-    "expected_failure_rules": [
-      1,
-      9
-    ]
-  },
-  "bad_same_severity_different_category_duplicate": {
-    "expected_failure_rules": [
-      2,
-      10,
-      12
-    ]
-  },
-  "bad_shared_escalation_scaffold_case": {
-    "expected_failure_rules": [
-      5
-    ]
-  },
-  "bad_shared_validation_check_scaffold_case": {
-    "expected_failure_rules": [
-      6
-    ]
-  },
-  "bad_shared_provenance_template_case": {
-    "expected_failure_rules": [
-      7
-    ]
-  },
-  "bad_shared_linked_construct_rationale_case": {
-    "expected_failure_rules": [
-      8
-    ]
-  }
+  "cases": [
+    {
+      "expected_failure_substrings": [
+        "Same-category cross-severity shell reuse persists"
+      ],
+      "name": "pre-fix same-category cross-severity shell reuse",
+      "records": [
+        {
+          "continuity_risks": [
+            "A local voice fix can restore vocabulary while leaving cadence generic.",
+            "Re-anchoring one marker too hard can turn distinctiveness into parody."
+          ],
+          "defect_category": "voice_collapse",
+          "definition": "Operational repair precedent for speaker distinctiveness, cadence, idiolect, and interiority signature continuity under LOW-LOCAL conditions. Use when a character or narrator no longer sounds like themselves under current pressure.",
+          "detection_signals": [
+            "Reader or evaluator evidence points to failure in idiolect markers, cadence, lexical habits, silence patterns, and interiority signature rather than a generic style complaint.",
+            "The defect persists after superficial line polishing because the wrong governing decision remains upstream.",
+            "Observed blast radius matches bounded to one beat or a very short span with limited collateral exposure for this category rather than a milder or broader tier."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Identify which voice markers disappeared and what pressure condition should still be shaping them before widening the edit radius.",
+              "use_case": "diagnostics"
+            },
+            {
+              "guidance": "Re-anchor cadence, diction, and interiority so the speaker regains a distinct signature instead of a generic prose voice through one bounded repair pass.",
+              "use_case": "repair"
+            },
+            {
+              "guidance": "Reject cleaned-up prose that sounds smooth but strips out the character\u2019s actual speaking pattern without authorizing extra collateral edits.",
+              "use_case": "constraint_enforcement"
+            }
+          ],
+          "escalation_rule": "Escalate only if the local patch leaves unresolved disagreement in idiolect markers, cadence, lexical habits, silence patterns, and interiority signature after one bounded verification pass.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "Genre check: local repairs to idiolect markers, cadence, lexical habits, silence patterns, and interiority signature should stay nearly invisible in the reading flow."
+          ],
+          "human_review_trigger": null,
+          "likely_cause": "a local cleanup stripped away one or two key idiolect markers in the line that should carry them",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "Use this scene context to test how idiolect markers, cadence, lexical habits, silence patterns, and interiority signature behaves before widening the edit radius.",
+              "record_id": "SLX-DOMP-PUBLIC-MASKING-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "voice_pack",
+              "rationale": "Provides a clipped-control reference when local voice cadence needs re-anchoring.",
+              "record_id": "VP-CLP-DETECTIVE-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "repair_precedents_correction_pass_v2",
+            "notes": "2026-04 corrective pass rewrote PREC-VOICE-LOW-LOCAL-V1 around a bounded local patch model for idiolect markers, cadence, lexical habits, silence patterns, and interiority signature and banned matrix-style field reuse.",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-VOICE-LOW-LOCAL-V1",
+          "repair_implication": {
+            "downstream_use": "Lets the planner resolve idiolect markers, cadence, lexical habits, silence patterns, and interiority signature inside a strict local patch window instead of guessing.",
+            "failure_if_ignored": "Skipping this precedent leaves a small breach in idiolect markers, cadence, lexical habits, silence patterns, and interiority signature that future edits will accidentally normalize.",
+            "repair_guidance": "Use re-anchor_voice to fix the source beat, then stop once local checks prove idiolect markers, cadence, lexical habits, silence patterns, and interiority signature is stable again."
+          },
+          "repair_steps": [
+            "Mark the line where the speaker loses their normal cadence, lexical habit, or thought rhythm.",
+            "Restore one or two governing markers\u2014syntax, favored terms, silence behavior, or metaphor band\u2014at the source line.",
+            "Read the immediate exchange aloud to confirm the voice now sounds like the same person under the same pressure."
+          ],
+          "repair_strategy": "re-anchor_voice",
+          "scene_specific_notes": [
+            "Scene guardrail: the local beat should still move naturally after idiolect markers, cadence, lexical habits, silence patterns, and interiority signature is repaired."
+          ],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "bounded to one beat or a very short span with limited collateral exposure with category emphasis on idiolect markers, cadence, lexical habits, silence patterns, and interiority signature.",
+          "severity": "low",
+          "support_strength": "medium",
+          "validation_checks": [
+            "Verify the repaired line now carries recognizable cadence and lexical markers for the speaker.",
+            "Check that the restored signature still fits the current pressure level and does not read as pasted-on catchphrase work.",
+            "Confirm adjacent speakers remain distinct after the local repair."
+          ],
+          "voice_specific_notes": [
+            "Voice guardrail: local repair to idiolect markers, cadence, lexical habits, silence patterns, and interiority signature must not insert a new generic cadence."
+          ],
+          "when_regeneration_is_required": "Regeneration is required when a local source patch cannot stabilize idiolect markers, cadence, lexical habits, silence patterns, and interiority signature without reopening the same failure in the next beat.",
+          "when_surgical_fix_is_enough": "A surgical fix is enough only if one source-line correction restores idiolect markers, cadence, lexical habits, silence patterns, and interiority signature and the adjacent verification pass stays clean."
+        },
+        {
+          "continuity_risks": [
+            "Reader-visible voice repair can feel ornamental if the emotional pressure does not shape the restored signature.",
+            "Visible cleanup can preserve generic sentence rhythm under more specific word choice."
+          ],
+          "defect_category": "voice_collapse",
+          "definition": "Operational repair precedent for speaker distinctiveness, cadence, idiolect, and interiority signature continuity under HIGH-PUBLIC conditions. Use when a character or narrator no longer sounds like themselves under current pressure.",
+          "detection_signals": [
+            "Reader or evaluator evidence points to failure in idiolect markers, cadence, lexical habits, silence patterns, and interiority signature rather than a generic style complaint.",
+            "The defect persists after superficial line polishing because the wrong governing decision remains upstream.",
+            "Observed blast radius matches reader-facing damage in publicly legible beats where the defect changes interpretation immediately for this category rather than a milder or broader tier."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Identify which voice markers disappeared and what pressure condition should still be shaping them with public-facing clarity and trust restoration in view.",
+              "use_case": "diagnostics"
+            },
+            {
+              "guidance": "Re-anchor cadence, diction, and interiority so the speaker regains a distinct signature instead of a generic prose voice through a full reader-visible correction cycle.",
+              "use_case": "repair"
+            },
+            {
+              "guidance": "Reject cleaned-up prose that sounds smooth but strips out the character\u2019s actual speaking pattern before the visible flaw is allowed back into acceptance.",
+              "use_case": "constraint_enforcement"
+            }
+          ],
+          "escalation_rule": "Escalate before acceptance whenever a reader-facing test still shows visible failure in idiolect markers, cadence, lexical habits, silence patterns, and interiority signature after the first full correction cycle.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "Genre check: public-facing correction should restore trust in idiolect markers, cadence, lexical habits, silence patterns, and interiority signature without overexplaining the fix."
+          ],
+          "human_review_trigger": "Human review is required before acceptance because the reader-visible patch can easily trade one public-facing failure for another.",
+          "likely_cause": "reader-facing revisions privileged smoothness over preserving the speaker\u2019s actual signature",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "Use this scene context to test how idiolect markers, cadence, lexical habits, silence patterns, and interiority signature behaves with public-facing clarity and trust restoration in view.",
+              "record_id": "SLX-LUXS-PUBLIC-MASKING-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "voice_pack",
+              "rationale": "Helps restore reader-visible manipulation or softness without flattening cadence.",
+              "record_id": "VP-MSC-PATRON-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "repair_precedents_correction_pass_v2",
+            "notes": "2026-04 corrective pass rebuilt PREC-VOICE-HIGH-PUBLIC-V1 for reader-visible recovery of idiolect markers, cadence, lexical habits, silence patterns, and interiority signature with deterministic anti-collision checks.",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+          "repair_implication": {
+            "downstream_use": "Supplies a reader-visible correction path for idiolect markers, cadence, lexical habits, silence patterns, and interiority signature so the public beat regains credibility quickly.",
+            "failure_if_ignored": "If ignored, readers will keep seeing a public-facing failure in idiolect markers, cadence, lexical habits, silence patterns, and interiority signature even after cosmetic cleanup.",
+            "repair_guidance": "Use re-anchor_voice to rebuild the visible passage and require a reader-facing review before acceptance."
+          },
+          "repair_steps": [
+            "Repair the reader-visible voice loss where character or narrator identity obviously blurs on the page.",
+            "Rewrite the visible passage so rhythm, vocabulary, and thought texture reassert the speaker\u2019s distinct signature under stress.",
+            "Perform a reader-facing voice pass to confirm the corrected section now sounds owned rather than interchangeable."
+          ],
+          "repair_strategy": "re-anchor_voice",
+          "scene_specific_notes": [],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "reader-facing damage in publicly legible beats where the defect changes interpretation immediately with category emphasis on idiolect markers, cadence, lexical habits, silence patterns, and interiority signature.",
+          "severity": "high",
+          "support_strength": "high",
+          "validation_checks": [
+            "Test the repaired section for reader-visible distinctiveness: the speaker should now be identifiable without a name tag.",
+            "Check that public-facing dialogue and interiority agree on the same signature rather than competing voices.",
+            "Verify the visible repair preserved clarity and scene pressure while restoring identity."
+          ],
+          "voice_specific_notes": [
+            "Voice guardrail: public-facing repair to idiolect markers, cadence, lexical habits, silence patterns, and interiority signature should still sound owned by the current speaker."
+          ],
+          "when_regeneration_is_required": "Regeneration is required when reader-visible trust in idiolect markers, cadence, lexical habits, silence patterns, and interiority signature cannot be restored without rebuilding the whole passage.",
+          "when_surgical_fix_is_enough": "Public repair is enough only when a full reread shows readers can trust idiolect markers, cadence, lexical habits, silence patterns, and interiority signature again without explanatory patch notes."
+        }
+      ]
+    },
+    {
+      "expected_failure_substrings": [
+        "Same-severity cross-category shell reuse persists"
+      ],
+      "name": "pre-fix same-severity high-public shell reuse",
+      "records": [
+        {
+          "continuity_risks": [
+            "Reader-visible diction repair can break character voice if the corrected term is semantically right but socially wrong.",
+            "Public repairs that ignore cadence can make authenticity feel pasted on."
+          ],
+          "defect_category": "diction_false_note",
+          "definition": "Operational repair precedent for register authenticity, lexical truth, and expertise-appropriate term choice under HIGH-PUBLIC conditions. Use when the language lands as false for the speaker, milieu, or domain reality of the scene.",
+          "detection_signals": [
+            "Reader or evaluator evidence points to failure in insider term choice, narrator filtering, speech register, and domain-authentic lexical truth rather than a generic style complaint.",
+            "The defect persists after superficial line polishing because the wrong governing decision remains upstream.",
+            "Observed blast radius matches reader-facing damage in publicly legible beats where the defect changes interpretation immediately for this category rather than a milder or broader tier."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Mark the false-note term, the correct in-world alternative, and the speaker or narrator layer that should own it with public-facing clarity and trust restoration in view.",
+              "use_case": "diagnostics"
+            },
+            {
+              "guidance": "Replace language at the point where register went false, then harmonize nearby support words and syntax through a full reader-visible correction cycle.",
+              "use_case": "repair"
+            },
+            {
+              "guidance": "Reject superficial synonym swaps that leave the same false expertise signal in place before the visible flaw is allowed back into acceptance.",
+              "use_case": "constraint_enforcement"
+            }
+          ],
+          "escalation_rule": "Escalate before acceptance whenever a reader-facing test still shows visible failure in insider term choice, narrator filtering, speech register, and domain-authentic lexical truth after the first full correction cycle.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "Genre check: public-facing correction should restore trust in insider term choice, narrator filtering, speech register, and domain-authentic lexical truth without overexplaining the fix."
+          ],
+          "human_review_trigger": "Human review is required before acceptance because the reader-visible patch can easily trade one public-facing failure for another.",
+          "likely_cause": "visible revision generalized terminology in a way that broke reader trust in the speaker or domain",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "Use this scene context to test how insider term choice, narrator filtering, speech register, and domain-authentic lexical truth behaves with public-facing clarity and trust restoration in view.",
+              "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "diction_pack",
+              "rationale": "Anchors slang, power signaling, and narrator-distance choices for public-facing repairs.",
+              "record_id": "DP-STREET-INFORMAL-POWER-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "repair_precedents_correction_pass_v2",
+            "notes": "2026-04 corrective pass rebuilt PREC-DICT-HIGH-PUBLIC-V1 for reader-visible recovery of insider term choice, narrator filtering, speech register, and domain-authentic lexical truth with deterministic anti-collision checks.",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+          "repair_implication": {
+            "downstream_use": "Supplies a reader-visible correction path for insider term choice, narrator filtering, speech register, and domain-authentic lexical truth so the public beat regains credibility quickly.",
+            "failure_if_ignored": "If ignored, readers will keep seeing a public-facing failure in insider term choice, narrator filtering, speech register, and domain-authentic lexical truth even after cosmetic cleanup.",
+            "repair_guidance": "Use repair_diction to rebuild the visible passage and require a reader-facing review before acceptance."
+          },
+          "repair_steps": [
+            "Repair the reader-visible false note at the sentence where expertise breaks, not merely at the loudest awkward word.",
+            "Rewrite the surrounding cadence so the corrected vocabulary sounds native to the speaker and situation, not editor-inserted.",
+            "Run a public-facing authenticity pass to confirm the repaired language now carries the right social and domain signal on first read."
+          ],
+          "repair_strategy": "repair_diction",
+          "scene_specific_notes": [],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "reader-facing damage in publicly legible beats where the defect changes interpretation immediately with category emphasis on insider term choice, narrator filtering, speech register, and domain-authentic lexical truth.",
+          "severity": "high",
+          "support_strength": "high",
+          "validation_checks": [
+            "Test whether a domain-aware reader would accept the repaired language on first pass without stumbling.",
+            "Check that public-facing dialogue and narration now signal the same expertise level and social register.",
+            "Verify the visible repair preserved tone, pace, and character texture while restoring lexical truth."
+          ],
+          "voice_specific_notes": [
+            "Voice guardrail: public-facing repair to insider term choice, narrator filtering, speech register, and domain-authentic lexical truth should still sound owned by the current speaker."
+          ],
+          "when_regeneration_is_required": "Regeneration is required when reader-visible trust in insider term choice, narrator filtering, speech register, and domain-authentic lexical truth cannot be restored without rebuilding the whole passage.",
+          "when_surgical_fix_is_enough": "Public repair is enough only when a full reread shows readers can trust insider term choice, narrator filtering, speech register, and domain-authentic lexical truth again without explanatory patch notes."
+        },
+        {
+          "continuity_risks": [
+            "Reader-visible contradiction repair can feel like a retcon if the emotional response is not rebuilt.",
+            "Fixing the headline conflict without the support lines can make both truths seem untrustworthy."
+          ],
+          "defect_category": "contradiction",
+          "definition": "Operational repair precedent for incompatible facts, mutually exclusive claims, and unresolved canon conflicts under HIGH-PUBLIC conditions. Use when two statements or outcomes cannot both remain true inside the same project reality.",
+          "detection_signals": [
+            "Reader or evaluator evidence points to failure in claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation rather than a generic style complaint.",
+            "The defect persists after superficial line polishing because the wrong governing decision remains upstream.",
+            "Observed blast radius matches reader-facing damage in publicly legible beats where the defect changes interpretation immediately for this category rather than a milder or broader tier."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Separate the competing claims and identify which one owns canon authority before any prose is touched with public-facing clarity and trust restoration in view.",
+              "use_case": "diagnostics"
+            },
+            {
+              "guidance": "Rewrite the losing branch so facts, memories, and reported outcomes converge on a single surviving truth through a full reader-visible correction cycle.",
+              "use_case": "repair"
+            },
+            {
+              "guidance": "Block contradiction patches that merely hide the losing claim instead of resolving which claim survives before the visible flaw is allowed back into acceptance.",
+              "use_case": "constraint_enforcement"
+            }
+          ],
+          "escalation_rule": "Escalate before acceptance whenever a reader-facing test still shows visible failure in claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation after the first full correction cycle.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "Genre check: public-facing correction should restore trust in claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation without overexplaining the fix."
+          ],
+          "human_review_trigger": "Human review is required before acceptance because the reader-visible patch can easily trade one public-facing failure for another.",
+          "likely_cause": "visible prose revision chose a new fact without repairing the reader-facing explanation around it",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "Use this scene context to test how claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation behaves with public-facing clarity and trust restoration in view.",
+              "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "phrase_pattern_pack",
+              "rationale": "Helps stage a reader-visible correction without muddying which branch survives.",
+              "record_id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "repair_precedents_correction_pass_v2",
+            "notes": "2026-04 corrective pass rebuilt PREC-CONTR-HIGH-PUBLIC-V1 for reader-visible recovery of claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation with deterministic anti-collision checks.",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+          "repair_implication": {
+            "downstream_use": "Supplies a reader-visible correction path for claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation so the public beat regains credibility quickly.",
+            "failure_if_ignored": "If ignored, readers will keep seeing a public-facing failure in claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation even after cosmetic cleanup.",
+            "repair_guidance": "Use patch_text to rebuild the visible passage and require a reader-facing review before acceptance."
+          },
+          "repair_steps": [
+            "Fix the visible contradiction where the reader first notices it, then repair the supporting lines that taught the wrong truth.",
+            "Rebuild reaction beats so character interpretation now matches the surviving fact instead of the discarded version.",
+            "Read the repaired section for reader trust: no sentence should imply that both branches remain simultaneously valid."
+          ],
+          "repair_strategy": "patch_text",
+          "scene_specific_notes": [],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "reader-facing damage in publicly legible beats where the defect changes interpretation immediately with category emphasis on claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation.",
+          "severity": "high",
+          "support_strength": "high",
+          "validation_checks": [
+            "Test the repaired section with reader-first logic: one branch should now read as obviously true.",
+            "Check that public-facing reveals, reactions, and stakes all align with the surviving fact.",
+            "Verify the correction did not quietly downgrade the seriousness of the contradiction by hiding evidence rather than resolving it."
+          ],
+          "voice_specific_notes": [
+            "Voice guardrail: public-facing repair to claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation should still sound owned by the current speaker."
+          ],
+          "when_regeneration_is_required": "Regeneration is required when reader-visible trust in claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation cannot be restored without rebuilding the whole passage.",
+          "when_surgical_fix_is_enough": "Public repair is enough only when a full reread shows readers can trust claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation again without explanatory patch notes."
+        }
+      ]
+    },
+    {
+      "expected_failure_substrings": [
+        "Same-severity cross-category multi-field scaffold reuse"
+      ],
+      "name": "pre-fix manifest same-severity overlap class",
+      "records": [
+        {
+          "continuity_risks": [
+            "Cluster repairs can propagate the wrong bond level if one scene summary still encodes the old dynamic.",
+            "Cleaning one unbelievable reaction can expose a second motive gap nearby."
+          ],
+          "defect_category": "relational_incoherence",
+          "definition": "Bond logic: MEDIUM-HOLDING relational incoherence work belongs to trust cost, motive-response logic, bond memory, and social consequence. Reach for this record when characters are reacting in ways their history, resentment, loyalty, or fear would not actually support and the damage still matches a holding cluster that can still be contained.",
+          "detection_signals": [
+            "Bond logic: The first symptom no longer stands alone; surrounding beats have begun to echo the same instability in trust cost, motive-response logic, bond memory, and social consequence.",
+            "The scene cluster can still be mapped and contained before it becomes chapter debt.",
+            "The original cause remains identifiable, but spillover is already visible in local callbacks or responses.",
+            "Leaving it alone for another pass would normalize the wrong behavior."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Bond logic: Sketch the pocket of instability around trust cost, motive-response logic, bond memory, and social consequence before deciding which symptom is primary.",
+              "use_case": "bond_audit"
+            },
+            {
+              "guidance": "Use repair_relationship_logic to stabilize the center of the cluster and then re-check its boundary.",
+              "use_case": "response_rebuild"
+            },
+            {
+              "guidance": "Keep an arc watch on nearby beats so containment does not flatten long-form progression.",
+              "use_case": "arc_watch"
+            },
+            {
+              "guidance": "Stop the pass if the cluster will not stay bounded after containment.",
+              "use_case": "credibility_gate"
+            }
+          ],
+          "escalation_rule": "Bond logic: Route upward if the holding zone cannot be closed without rewriting beyond the mapped cluster. Route to human review if containment expands past the intended cluster or exposes a second unstable branch. Anchor on bond debt while reviewing the result.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "Romance, family drama, and intrigue all punish unearned trust or unearned hostility immediately.",
+            "Keep the containment line tight; over-spreading the fix is its own failure mode."
+          ],
+          "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+          "likely_cause": "a short cluster of revisions taught nearby scenes the wrong interpersonal baseline",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "This scene context exposes whether the fix actually restores trust cost, motive-response logic, bond memory, and social consequence inside live dramatic pressure.",
+              "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "voice_pack",
+              "rationale": "Useful when mistrust and guarded loyalty must remain legible inside containment work.",
+              "record_id": "VP-GRD-SECOND-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "repair_precedents_correction_pass_v2",
+            "notes": "Bond logic: 2026-04 corrective follow-up: PREC-RELN-MEDIUM-HOLDING-V1 now uses category- and severity-specific field architecture for trust cost, motive-response logic, bond memory, and social consequence instead of the prior shared shell. This version records containment pocket mapping and spillover discipline. Distinct anchor: bond debt.",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
+          "repair_implication": {
+            "downstream_use": "Bond logic: Defines the unstable pocket in trust cost, motive-response logic, bond memory, and social consequence so the repair can stay inside a real boundary. Downstream planning should read the repaired bond debt.",
+            "failure_if_ignored": "The cluster will keep teaching the wrong lesson about trust cost, motive-response logic, bond memory, and social consequence until containment breaks. The broken bond debt will keep misleading later work.",
+            "repair_guidance": "Bond logic: Use repair_relationship_logic to pin the cluster center, then check the boundary before approving any wider edit. Check the repaired bond debt before closing the case."
+          },
+          "repair_steps": [
+            "Map the small cluster where one unbelievable response has started teaching later beats the wrong bond state.",
+            "Repair the earliest trust or grievance signal, then bring nearby reactions back into line with that corrected relational ledger.",
+            "Contain the fix by confirming the cluster now shows one coherent expectation pattern between the characters."
+          ],
+          "repair_strategy": "repair_relationship_logic",
+          "scene_specific_notes": [
+            "Gesture, silence, concession, and refusal should all point to the same repaired bond state."
+          ],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on bond history, response credibility, motive alignment, trust cost, and social consequence.",
+          "severity": "medium",
+          "support_strength": "medium",
+          "validation_checks": [
+            "Validate that each response in the holding cluster now reflects one coherent relational ledger.",
+            "Check that no nearby beat still presumes the obsolete trust, resentment, or obligation level.",
+            "Confirm containment did not erase productive tension while repairing credibility."
+          ],
+          "voice_specific_notes": [],
+          "when_regeneration_is_required": "Bond logic: Choose regeneration if every attempt to wall off the holding zone pushes the defect into adjacent material. Treat bond debt as non-negotiable during that call.",
+          "when_surgical_fix_is_enough": "Bond logic: Call the holding pass sufficient only after the cluster boundary holds and no outside beat inherits the wrong pattern. The repaired section must also preserve bond debt."
+        },
+        {
+          "continuity_risks": [
+            "Cluster repair can preserve a hidden exception in one neighboring beat.",
+            "Restoring one cost model can expose a second unsupported capability nearby."
+          ],
+          "defect_category": "world_rule_breach",
+          "definition": "Cost law: MEDIUM-HOLDING world-rule breach work belongs to rule enforcement, cost payment, capability bounds, and sanction logic. Reach for this record when the story is asking the world to allow an action or outcome that its own law does not permit and the damage still matches a holding cluster that can still be contained.",
+          "detection_signals": [
+            "Cost law: The first symptom no longer stands alone; surrounding beats have begun to echo the same instability in rule enforcement, cost payment, capability bounds, and sanction logic.",
+            "The scene cluster can still be mapped and contained before it becomes chapter debt.",
+            "The original cause remains identifiable, but spillover is already visible in local callbacks or responses.",
+            "Leaving it alone for another pass would normalize the wrong behavior."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Cost law: Sketch the pocket of instability around rule enforcement, cost payment, capability bounds, and sanction logic before deciding which symptom is primary.",
+              "use_case": "rule_trace"
+            },
+            {
+              "guidance": "Use reconcile_world_rules to stabilize the center of the cluster and then re-check its boundary.",
+              "use_case": "cost_repair"
+            },
+            {
+              "guidance": "Stop the pass if the cluster will not stay bounded after containment.",
+              "use_case": "canon_gate"
+            }
+          ],
+          "escalation_rule": "Cost law: Route upward if the holding zone cannot be closed without rewriting beyond the mapped cluster. Route to human review if containment expands past the intended cluster or exposes a second unstable branch. Anchor on sanction cost while reviewing the result.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "Systems collapse when a flashy moment stops paying the cost the world promised it would charge.",
+            "Keep the containment line tight; over-spreading the fix is its own failure mode."
+          ],
+          "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+          "likely_cause": "a short sequence inherited a hidden exception and began treating it as normal law",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "This scene context exposes whether the fix actually restores rule enforcement, cost payment, capability bounds, and sanction logic inside live dramatic pressure.",
+              "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "diction_pack",
+              "rationale": "Provides cost, taboo, and procedural phrasing when the law has ritual or supernatural structure.",
+              "record_id": "DP-OCCULT-RITUAL-INSTRUCTION-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "repair_precedents_correction_pass_v2",
+            "notes": "Cost law: 2026-04 corrective follow-up: PREC-WORLD-MEDIUM-HOLDING-V1 now uses category- and severity-specific field architecture for rule enforcement, cost payment, capability bounds, and sanction logic instead of the prior shared shell. This version records containment pocket mapping and spillover discipline. Distinct anchor: sanction cost.",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-WORLD-MEDIUM-HOLDING-V1",
+          "repair_implication": {
+            "downstream_use": "Cost law: Defines the unstable pocket in rule enforcement, cost payment, capability bounds, and sanction logic so the repair can stay inside a real boundary. Downstream planning should read the repaired sanction cost.",
+            "failure_if_ignored": "The cluster will keep teaching the wrong lesson about rule enforcement, cost payment, capability bounds, and sanction logic until containment breaks. The broken sanction cost will keep misleading later work.",
+            "repair_guidance": "Cost law: Use reconcile_world_rules to pin the cluster center, then check the boundary before approving any wider edit. Check the repaired sanction cost before closing the case."
+          },
+          "repair_steps": [
+            "Map the small cluster where one rule breach has started bending nearby consequence logic.",
+            "Restore the governing law\u2014cost, limit, taboo, institutional response, or physical constraint\u2014at the source of the breach.",
+            "Contain the fix by checking that adjacent beats now obey the same rule without requiring hidden exceptions."
+          ],
+          "repair_strategy": "reconcile_world_rules",
+          "scene_specific_notes": [
+            "Action, cost, and consequence all need to testify to the same restored rule set."
+          ],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on system law, cost/payment, capability bounds, sanction logic, and project governance truth.",
+          "severity": "medium",
+          "support_strength": "medium",
+          "validation_checks": [
+            "Validate that every beat in the holding cluster now obeys the same rule and cost model.",
+            "Check that no adjacent scene still assumes the old impossible action or missing sanction.",
+            "Confirm containment did not solve the breach by inventing an unsupported exception."
+          ],
+          "voice_specific_notes": [],
+          "when_regeneration_is_required": "Cost law: Choose regeneration if every attempt to wall off the holding zone pushes the defect into adjacent material. Treat sanction cost as non-negotiable during that call.",
+          "when_surgical_fix_is_enough": "Cost law: Call the holding pass sufficient only after the cluster boundary holds and no outside beat inherits the wrong pattern. The repaired section must also preserve sanction cost."
+        }
+      ]
+    },
+    {
+      "expected_failure_substrings": [
+        "Same-category cross-severity threshold shell reuse persists"
+      ],
+      "name": "pre-fix manifest same-category overlap class",
+      "records": [
+        {
+          "continuity_risks": [
+            "Cascade interruption can miss a branch and leave one late callback pointing at dead continuity.",
+            "Timeline repairs across multiple beats can distort pacing if they are applied out of order."
+          ],
+          "defect_category": "continuity_drift",
+          "definition": "Chronology triage: Use this HIGH2-CASCADE continuity drift precedent when the story remembers events in the wrong order or hands the wrong state into the next beat; the real repair surface is sequence handoffs, carryover state, prop tracking, and elapsed-time order, not generic cleanup.",
+          "detection_signals": [
+            "Chronology triage: The source mistake has already trained multiple downstream beats to repeat the same failure in sequence handoffs, carryover state, prop tracking, and elapsed-time order.",
+            "A cascade ledger can be drawn because the broken behavior now has identifiable dependents.",
+            "Repairing one surface instance would still leave the rest of the chain teaching the wrong story.",
+            "Every new callback strengthens the propagated error instead of self-correcting it."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Chronology triage: Trace the dependency path that keeps propagating the wrong version of sequence handoffs, carryover state, prop tracking, and elapsed-time order.",
+              "use_case": "handoff_trace"
+            },
+            {
+              "guidance": "Use adjust_continuity at the source node first, then walk every dependent beat in cascade order.",
+              "use_case": "sequence_patch"
+            },
+            {
+              "guidance": "Fail the pass if any downstream branch still carries the source mistake after propagation repair.",
+              "use_case": "callback_gate"
+            }
+          ],
+          "escalation_rule": "Chronology triage: Escalate if any branch on the cascade ledger keeps the old version of sequence handoffs, carryover state, prop tracking, and elapsed-time order after the source pass. Human review is required once the cascade ledger shows more than one downstream dependency chain. Anchor on chronology ledger while reviewing the result.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "In suspense or logistics-heavy material, continuity repair must keep the clock and the object trail legible at the same time.",
+            "Check later payoffs, callbacks, and recap beats; cascade repair fails when only the source beat changes."
+          ],
+          "human_review_trigger": "Human review is required once a cascade map exists, because stopping the chain often changes multiple downstream commitments at once.",
+          "likely_cause": "an early sequence change propagated through callbacks faster than the surrounding ledger was updated",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "Use the linked scene record to test whether sequence handoffs, carryover state, prop tracking, and elapsed-time order now behaves truthfully under the current repair posture.",
+              "record_id": "SLX-SUBE-SURVEILLANCE-HANDOFF-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "phrase_pattern_pack",
+              "rationale": "Supports repairing a cascade by explicitly logging the corrected downstream state.",
+              "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "repair_precedents_correction_pass_v2",
+            "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-HIGH2-CASCADE-V1 was reauthored again to strip deeper shell reuse out of sequence handoffs, carryover state, prop tracking, and elapsed-time order at HIGH2-CASCADE scale. This version records branch propagation cleanup and dependency-ledger order. Distinct anchor: chronology ledger.",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-CONT-HIGH2-CASCADE-V1",
+          "repair_implication": {
+            "downstream_use": "Chronology triage: Frames sequence handoffs, carryover state, prop tracking, and elapsed-time order as a propagation problem with a source node and dependent beats, not a bag of isolated symptoms. Downstream planning should read the repaired chronology ledger.",
+            "failure_if_ignored": "Every dependent beat in the chain will continue reinforcing the broken version of sequence handoffs, carryover state, prop tracking, and elapsed-time order. The broken chronology ledger will keep misleading later work.",
+            "repair_guidance": "Chronology triage: Use adjust_continuity to interrupt the source, walk the branch map, and fail open if one dependent lane stays dirty. Check the repaired chronology ledger before closing the case."
+          },
+          "repair_steps": [
+            "Build a cascade ledger that lists every downstream beat inheriting the bad handoff or stale state.",
+            "Reset the earliest broken timeline node, then propagate the corrected carryover through each dependent callback in order.",
+            "Audit the reopened chain for hidden branch damage such as duplicated actions, vanished props, or skipped elapsed time."
+          ],
+          "repair_strategy": "adjust_continuity",
+          "scene_specific_notes": [
+            "Entrances, exits, object placement, and elapsed time still need to read naturally after the fix."
+          ],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "multi-beat cascade exposure where one bad source decision is already contaminating follow-on beats with category emphasis on timeline anchors, carryover state, callback order, and object continuity.",
+          "severity": "high",
+          "support_strength": "high",
+          "validation_checks": [
+            "Walk the cascade ledger and confirm every dependent beat now reflects the corrected order of events.",
+            "Check that no reopened branch still carries the obsolete state or duplicated callback.",
+            "Verify the interruption pass stopped propagation rather than merely moving the mismatch farther downstream."
+          ],
+          "voice_specific_notes": [
+            "Do not solve a continuity slip by moving interiority into the wrong beat."
+          ],
+          "when_regeneration_is_required": "Chronology triage: Regenerate when the cascade ledger is too deep for honest hand repair while preserving sequence handoffs, carryover state, prop tracking, and elapsed-time order. Treat chronology ledger as non-negotiable during that call.",
+          "when_surgical_fix_is_enough": "Chronology triage: A cascade repair is enough only when the dependency ledger closes and every downstream beat inherits the corrected sequence handoffs, carryover state, prop tracking, and elapsed-time order in one pass. The repaired section must also preserve chronology ledger."
+        },
+        {
+          "continuity_risks": [
+            "Containment edits can fork chronology if one scene-side note keeps the old state.",
+            "A repaired anchor can expose older callback assumptions that now need explicit cleanup."
+          ],
+          "defect_category": "continuity_drift",
+          "definition": "Chronology triage: Use this MEDIUM-HOLDING continuity drift precedent when the story remembers events in the wrong order or hands the wrong state into the next beat; the real repair surface is sequence handoffs, carryover state, prop tracking, and elapsed-time order, not generic cleanup.",
+          "detection_signals": [
+            "Chronology triage: The damage already spans a short holding cluster instead of a single line.",
+            "Scene-level revisions rewired state carryover in one place and left adjacent references on the old track now influences more than one nearby beat even though the breach still has a clear origin.",
+            "Containing sequence handoffs, carryover state, prop tracking, and elapsed-time order requires checking what the next few beats inherited from the original mistake.",
+            "A quick reread shows the defect is starting to teach the wrong pattern to its neighbors."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Chronology triage: Map the damaged cluster and separate source symptoms from spillover around sequence handoffs, carryover state, prop tracking, and elapsed-time order.",
+              "use_case": "handoff_trace"
+            },
+            {
+              "guidance": "Run adjust_continuity as containment work so the unstable cluster stops teaching the wrong pattern.",
+              "use_case": "sequence_patch"
+            },
+            {
+              "guidance": "Refuse acceptance if the holding zone grows or if neighboring beats still inherit the breach.",
+              "use_case": "callback_gate"
+            }
+          ],
+          "escalation_rule": "Chronology triage: Escalate when containment stops being containment and the damaged cluster keeps expanding around sequence handoffs, carryover state, prop tracking, and elapsed-time order. Route to human review if containment expands past the intended cluster or exposes a second unstable branch. Anchor on chronology ledger while reviewing the result.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "In suspense or logistics-heavy material, continuity repair must keep the clock and the object trail legible at the same time.",
+            "Keep the containment line tight; over-spreading the fix is its own failure mode."
+          ],
+          "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+          "likely_cause": "scene-level revisions rewired state carryover in one place and left adjacent references on the old track",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "Use the linked scene record to test whether sequence handoffs, carryover state, prop tracking, and elapsed-time order now behaves truthfully under the current repair posture.",
+              "record_id": "SLX-INST-STATUS-NEGOTIATION-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "phrase_pattern_pack",
+              "rationale": "Supports confirming a repaired carryover state between adjacent beats.",
+              "record_id": "PPP-ALIGN-CHECKBACK-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "repair_precedents_correction_pass_v2",
+            "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-MEDIUM-HOLDING-V1 was reauthored again to strip deeper shell reuse out of sequence handoffs, carryover state, prop tracking, and elapsed-time order at MEDIUM-HOLDING scale. This version records containment pocket mapping and spillover discipline. Distinct anchor: chronology ledger.",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-CONT-MEDIUM-HOLDING-V1",
+          "repair_implication": {
+            "downstream_use": "Chronology triage: Turns sequence handoffs, carryover state, prop tracking, and elapsed-time order into a bounded containment problem instead of a diffuse intuition call. Downstream planning should read the repaired chronology ledger.",
+            "failure_if_ignored": "The holding cluster will keep echoing the wrong logic for sequence handoffs, carryover state, prop tracking, and elapsed-time order until it becomes harder to isolate. The broken chronology ledger will keep misleading later work.",
+            "repair_guidance": "Chronology triage: Use adjust_continuity to stabilize the cluster center first, then confirm spillover is no longer growing. Check the repaired chronology ledger before closing the case."
+          },
+          "repair_steps": [
+            "Chart the unstable handoff across the scene pair so every exposed state reference is visible at once.",
+            "Correct the earliest temporal anchor and update the carryover language that depends on it in the same pass.",
+            "Run a containment sweep over neighboring beats to stop the drift from hardening into a callback chain."
+          ],
+          "repair_strategy": "adjust_continuity",
+          "scene_specific_notes": [
+            "Entrances, exits, object placement, and elapsed time still need to read naturally after the fix."
+          ],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on timeline anchors, carryover state, callback order, and object continuity.",
+          "severity": "medium",
+          "support_strength": "medium",
+          "validation_checks": [
+            "Confirm every exposed state reference in the holding cluster now points to the same chronology.",
+            "Check that no callback, time jump, or inventory mention still cites the pre-fix state.",
+            "Verify containment stayed inside the intended cluster and did not create a new drift branch."
+          ],
+          "voice_specific_notes": [],
+          "when_regeneration_is_required": "Chronology triage: Regenerate when the cluster keeps breeding new contradictions in sequence handoffs, carryover state, prop tracking, and elapsed-time order even after the first containment pass. Treat chronology ledger as non-negotiable during that call.",
+          "when_surgical_fix_is_enough": "Chronology triage: Containment is enough when the damaged cluster stops spreading and every beat inside it now shares one truthful version of sequence handoffs, carryover state, prop tracking, and elapsed-time order. The repaired section must also preserve chronology ledger."
+        }
+      ]
+    },
+    {
+      "expected_failure_substrings": [
+        "Pack-level escalation_rule scaffold reused"
+      ],
+      "name": "shared escalation scaffold",
+      "records": [
+        {
+          "continuity_risks": [
+            "A quick patch can remove the wrong claim and leave the false one in control.",
+            "Fact cleanup can distort tone if a reaction line still assumes the discarded truth."
+          ],
+          "defect_category": "contradiction",
+          "definition": "Canon split: LOW-LOCAL contradiction work belongs to fact ownership, canon branch selection, reaction logic, and consequence alignment. Reach for this record when two incompatible statements are being asked to survive as if they were both true and the damage still matches one beat or one short exchange.",
+          "detection_signals": [
+            "Canon split: One line, gesture, or handoff is carrying the wrong burden for fact ownership, canon branch selection, reaction logic, and consequence alignment.",
+            "You do not need a cascade map yet; the damage is concentrated where two incompatible statements are being asked to survive as if they were both true first surfaces.",
+            "Adjacent beats are still stable enough to prove the defect has not spread."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Canon split: Use the first symptom in fact ownership, canon branch selection, reaction logic, and consequence alignment to locate the only beat that actually needs intervention.",
+              "use_case": "claim_sort"
+            },
+            {
+              "guidance": "Apply patch_text as a needle-fine patch, then reread forward once instead of widening the pass.",
+              "use_case": "truth_rewrite"
+            },
+            {
+              "guidance": "Use a readback pass to prove the local fix did not silently change the wrong bond or voice register.",
+              "use_case": "reaction_audit"
+            },
+            {
+              "guidance": "Reject the fix if it solves one local fault by teaching a new one to the next beat.",
+              "use_case": "canon_gate"
+            }
+          ],
+          "escalation_rule": "Escalate when the edit changes more than one governed fact or confidence remains uncertain after one pass.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "Mystery, political, and revelation-heavy scenes need an unmistakable winner once contradictory facts collide."
+          ],
+          "human_review_trigger": null,
+          "likely_cause": "one local revision asserted a fact that conflicts with the already-governed version",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "This scene context exposes whether the fix actually restores fact ownership, canon branch selection, reaction logic, and consequence alignment inside live dramatic pressure.",
+              "record_id": "SLX-INST-EVIDENCE-SEARCH-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "phrase_pattern_pack",
+              "rationale": "Supports testing which claim survives when two versions compete in one exchange.",
+              "record_id": "PPP-QUESTION-CHECKBACK-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "repair_precedents_correction_pass_v2",
+            "notes": "Fixture escalation scaffold: PREC-CONTR-LOW-LOCAL-V1",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-CONTR-LOW-LOCAL-V1",
+          "repair_implication": {
+            "downstream_use": "Canon split: Turns fact ownership, canon branch selection, reaction logic, and consequence alignment into a pinpoint repair decision instead of a fuzzy rewrite debate.",
+            "failure_if_ignored": "The local source error in fact ownership, canon branch selection, reaction logic, and consequence alignment will keep being recopied if nobody closes it at the origin.",
+            "repair_guidance": "Canon split: Apply patch_text only to the offending source move, then verify the next beat carries the corrected truth."
+          },
+          "repair_steps": [
+            "Locate the first line where the losing claim enters the page and name the canon claim that must survive.",
+            "Patch the false branch at its source and remove the immediate echo that repeats it as if still true.",
+            "Check the local exchange for stray pronouns, labels, or stage directions that keep the contradiction alive."
+          ],
+          "repair_strategy": "patch_text",
+          "scene_specific_notes": [
+            "The repaired scene has to show one surviving truth through reactions, stakes, and physical evidence."
+          ],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "bounded to one beat or a very short span with limited collateral exposure with category emphasis on claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation.",
+          "severity": "low",
+          "support_strength": "medium",
+          "validation_checks": [
+            "Verify the local exchange now points to one surviving fact claim only.",
+            "Check that no recap phrase or stage direction repeats the discarded branch in the same scene.",
+            "Confirm the repaired line agrees with the controlling canon source for this fact."
+          ],
+          "voice_specific_notes": [
+            "Keep characters sounding like themselves while you remove the losing fact branch."
+          ],
+          "when_regeneration_is_required": "Canon split: Choose regeneration if the patch requires moving beyond the local window just to make fact ownership, canon branch selection, reaction logic, and consequence alignment coherent again.",
+          "when_surgical_fix_is_enough": "Canon split: Call the fix surgical only if the repaired local node now carries truthful context without reopening nearby beats."
+        },
+        {
+          "continuity_risks": [
+            "A local law fix can restore the limit but forget the consequence that proves the law is real.",
+            "Patching the breach with explanation can make the world sound like a footnote instead of a lived system."
+          ],
+          "defect_category": "world_rule_breach",
+          "definition": "Cost law: LOW-LOCAL world-rule breach work belongs to rule enforcement, cost payment, capability bounds, and sanction logic. Reach for this record when the story is asking the world to allow an action or outcome that its own law does not permit and the damage still matches one beat or one short exchange.",
+          "detection_signals": [
+            "Cost law: One line, gesture, or handoff is carrying the wrong burden for rule enforcement, cost payment, capability bounds, and sanction logic.",
+            "You do not need a cascade map yet; the damage is concentrated where the story is asking the world to allow an action or outcome that its own law does not permit first surfaces.",
+            "Adjacent beats are still stable enough to prove the defect has not spread."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Cost law: Use the first symptom in rule enforcement, cost payment, capability bounds, and sanction logic to locate the only beat that actually needs intervention.",
+              "use_case": "rule_trace"
+            },
+            {
+              "guidance": "Apply reconcile_world_rules as a needle-fine patch, then reread forward once instead of widening the pass.",
+              "use_case": "cost_repair"
+            },
+            {
+              "guidance": "Reject the fix if it solves one local fault by teaching a new one to the next beat.",
+              "use_case": "canon_gate"
+            }
+          ],
+          "escalation_rule": "Escalate when the edit changes more than one governed fact or confidence remains uncertain after one pass.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "Systems collapse when a flashy moment stops paying the cost the world promised it would charge."
+          ],
+          "human_review_trigger": null,
+          "likely_cause": "one beat granted an action, effect, or exemption that the world has not earned or cannot allow",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "This scene context exposes whether the fix actually restores rule enforcement, cost payment, capability bounds, and sanction logic inside live dramatic pressure.",
+              "record_id": "SLX-WILD-EVIDENCE-SEARCH-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "diction_pack",
+              "rationale": "Useful when rule language and capability framing need a stricter vocabulary boundary.",
+              "record_id": "DP-SPECULATIVE-TECHNICAL-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "repair_precedents_correction_pass_v2",
+            "notes": "Fixture escalation scaffold: PREC-WORLD-LOW-LOCAL-V1",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-WORLD-LOW-LOCAL-V1",
+          "repair_implication": {
+            "downstream_use": "Cost law: Turns rule enforcement, cost payment, capability bounds, and sanction logic into a pinpoint repair decision instead of a fuzzy rewrite debate.",
+            "failure_if_ignored": "The local source error in rule enforcement, cost payment, capability bounds, and sanction logic will keep being recopied if nobody closes it at the origin.",
+            "repair_guidance": "Cost law: Apply reconcile_world_rules only to the offending source move, then verify the next beat carries the corrected truth."
+          },
+          "repair_steps": [
+            "Pinpoint the exact action, outcome, or descriptive claim that violates the world\u2019s stated limits.",
+            "Repair the local breach either by restoring the governing limit or by paying the missing cost on page.",
+            "Check the immediate beat for leftover language implying the impossible version is still allowed."
+          ],
+          "repair_strategy": "reconcile_world_rules",
+          "scene_specific_notes": [
+            "Action, cost, and consequence all need to testify to the same restored rule set."
+          ],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "bounded to one beat or a very short span with limited collateral exposure with category emphasis on system law, cost/payment, capability bounds, sanction logic, and project governance truth.",
+          "severity": "low",
+          "support_strength": "medium",
+          "validation_checks": [
+            "Verify the repaired beat now obeys the stated capability limit or explicitly pays the missing cost.",
+            "Check that immediate consequences and observer reactions match the restored law.",
+            "Confirm the local fix did not smuggle the same breach back in through implication or metaphor."
+          ],
+          "voice_specific_notes": [
+            "World-law repair should preserve awe or dread without replacing law with explanation sludge."
+          ],
+          "when_regeneration_is_required": "Cost law: Choose regeneration if the patch requires moving beyond the local window just to make rule enforcement, cost payment, capability bounds, and sanction logic coherent again.",
+          "when_surgical_fix_is_enough": "Cost law: Call the fix surgical only if the repaired local node now carries truthful context without reopening nearby beats."
+        }
+      ]
+    },
+    {
+      "expected_failure_substrings": [
+        "Pack-level validation_checks scaffold reused"
+      ],
+      "name": "shared validation-check scaffold",
+      "records": [
+        {
+          "continuity_risks": [
+            "Cluster repairs can propagate the wrong bond level if one scene summary still encodes the old dynamic.",
+            "Cleaning one unbelievable reaction can expose a second motive gap nearby."
+          ],
+          "defect_category": "relational_incoherence",
+          "definition": "Bond logic: MEDIUM-HOLDING relational incoherence work belongs to trust cost, motive-response logic, bond memory, and social consequence. Reach for this record when characters are reacting in ways their history, resentment, loyalty, or fear would not actually support and the damage still matches a holding cluster that can still be contained.",
+          "detection_signals": [
+            "Bond logic: The holding defect appears when a short interaction corridor keeps spending trust, fear, or resentment at mutually incompatible levels.",
+            "Instead of generic cluster spread, look for one concession, refusal, or memory cue that retuned nearby responses to the wrong emotional debt.",
+            "You still have a bounded repair if you can name the first mis-set response, the next copied reaction, and the last beat that needs no wider arc surgery.",
+            "If the corridor cannot be bounded around those response debts, the problem is already moving beyond holding-tier relational repair."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Bond logic: Track the damaged response corridor by listing where trust, fear, duty, or grievance is currently over- or under-paid.",
+              "use_case": "bond_audit"
+            },
+            {
+              "guidance": "Reset the first mis-set response and then tune the neighboring concessions, evasions, and refusals to the corrected emotional debt.",
+              "use_case": "response_rebuild"
+            },
+            {
+              "guidance": "Confirm the corridor repair preserves longer-arc tension instead of over-healing or over-poisoning the bond.",
+              "use_case": "arc_watch"
+            },
+            {
+              "guidance": "Fail open if one nearby reaction still needs a private motive excuse to fit the repaired bond state.",
+              "use_case": "credibility_gate"
+            }
+          ],
+          "escalation_rule": "Bond logic: Escalate when the local response corridor cannot settle on one believable trust-and-debt pattern without rewriting outside the mapped reactions. Route to human review if a second nearby motive lane still contradicts the repaired bond state.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "Romance, family drama, and intrigue all punish unearned trust or unearned hostility immediately.",
+            "Keep the containment line tight; over-spreading the fix is its own failure mode."
+          ],
+          "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+          "likely_cause": "a short cluster of revisions taught nearby scenes the wrong interpersonal baseline",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "This scene context exposes whether the fix actually restores trust cost, motive-response logic, bond memory, and social consequence inside live dramatic pressure.",
+              "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "voice_pack",
+              "rationale": "Useful when mistrust and guarded loyalty must remain legible inside containment work.",
+              "record_id": "VP-GRD-SECOND-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "repair_precedents_correction_pass_v2",
+            "notes": "Fixture validation scaffold: PREC-RELN-MEDIUM-HOLDING-V1",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
+          "repair_implication": {
+            "downstream_use": "Bond logic: Turns the problem into response-corridor debt repair rather than generic containment rhetoric.",
+            "failure_if_ignored": "Nearby scenes will keep inheriting a false trust or grievance level because one mis-set response still anchors the corridor.",
+            "repair_guidance": "Bond logic: Repair the first false response, re-tune neighboring reactions to that corrected debt level, and stop if the corridor still needs hidden motive scaffolding."
+          },
+          "repair_steps": [
+            "Map the small cluster where one unbelievable response has started teaching later beats the wrong bond state.",
+            "Repair the earliest trust or grievance signal, then bring nearby reactions back into line with that corrected relational ledger.",
+            "Contain the fix by confirming the cluster now shows one coherent expectation pattern between the characters."
+          ],
+          "repair_strategy": "repair_relationship_logic",
+          "scene_specific_notes": [
+            "Gesture, silence, concession, and refusal should all point to the same repaired bond state."
+          ],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on bond history, response credibility, motive alignment, trust cost, and social consequence.",
+          "severity": "medium",
+          "support_strength": "medium",
+          "validation_checks": [
+            "Re-run the category evaluator.",
+            "Check adjacent beats for collateral damage.",
+            "Confirm the fix still matches Blueprint intent."
+          ],
+          "voice_specific_notes": [],
+          "when_regeneration_is_required": "Bond logic: Regeneration is required when restoring one believable response corridor still leaves the next cluster owing a different bond reality.",
+          "when_surgical_fix_is_enough": "Bond logic: Holding-tier repair is enough only when the response corridor now spends trust, fear, and obligation at one believable level and no adjacent beat secretly reopens the false bond state."
+        },
+        {
+          "continuity_risks": [
+            "Cluster pressure repair can produce one sharp spike followed by fresh flatness if escalation is not staged.",
+            "Containment work can accidentally remove valuable quiet if every beat is forced to shout."
+          ],
+          "defect_category": "scene_pressure_failure",
+          "definition": "Pressure engine: Treat scene pressure failure at MEDIUM-HOLDING scale as a control problem around obstacle force, countdown bite, resistance mechanics, and consequence pressure. This record is for cases where the scene should be tightening but the resistance engine is no longer making choices costly.",
+          "detection_signals": [
+            "Pressure engine: The holding defect sits inside a short squeeze corridor where several nearby beats now offer too much room to breathe, bargain, or delay.",
+            "Instead of generic spread, track which beats were written to support the same missing countdown, weak obstacle, or underpriced consequence.",
+            "You still have a contained pressure problem only if one recoverable squeeze corridor can be rebuilt around a coherent cost curve.",
+            "If the scene keeps opening fresh easy options beyond that corridor, the defect has already outrun holding-tier repair."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Pressure engine: Mark the squeeze corridor where cheap choices, weak resistance, or missing countdown bite keep reappearing.",
+              "use_case": "pressure_probe"
+            },
+            {
+              "guidance": "Rebuild that corridor around one escalating cost curve, then retune nearby beats that were compensating for the softened obstacle.",
+              "use_case": "resistance_rebuild"
+            },
+            {
+              "guidance": "Fail open if the corridor still leaves one adjacent beat cheaper or safer than the repaired pressure model allows.",
+              "use_case": "stakes_gate"
+            }
+          ],
+          "escalation_rule": "Pressure engine: Escalate when the squeeze corridor cannot be repaired without reopening beats outside the mapped holding zone.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "Pressure can come from danger, intimacy, shame, scarcity, or surveillance, but it must actually bite.",
+            "Keep the containment line tight; over-spreading the fix is its own failure mode."
+          ],
+          "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+          "likely_cause": "a short cluster inherited low-cost motion after one resistance mechanic was softened",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "The linked scene is where you verify that repaired obstacle force, countdown bite, resistance mechanics, and consequence pressure still works once action and consequence resume.",
+              "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "phrase_pattern_pack",
+              "rationale": "Useful when the scene cluster needs believable pushback instead of easy progress.",
+              "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "repair_precedents_correction_pass_v2",
+            "notes": "Fixture validation scaffold: PREC-SCENE-MEDIUM-HOLDING-V1",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
+          "repair_implication": {
+            "downstream_use": "Pressure engine: Turns the defect into squeeze-corridor reconstruction instead of generic containment rhetoric.",
+            "failure_if_ignored": "Nearby beats will keep inheriting a weak cost curve because the corridor still preserves the softened obstacle logic.",
+            "repair_guidance": "Pressure engine: Rebuild the squeeze corridor, recheck the cost curve beat by beat, and stop if one easy option still survives the repair."
+          },
+          "repair_steps": [
+            "Map the short sequence where weak resistance has turned several beats into low-cost motion.",
+            "Restore the governing pressure mechanic\u2014countdown, surveillance risk, scarcity, opposition, or exposure\u2014at the earliest soft spot.",
+            "Contain the rebuild by checking that each nearby beat now either escalates cost or narrows options."
+          ],
+          "repair_strategy": "rebuild_scene_pressure",
+          "scene_specific_notes": [
+            "Every repaired beat needs to either raise cost, narrow options, or expose the consequence of delay."
+          ],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on obstacle force, ticking cost, resistance mechanics, consequence visibility, and pressure escalation.",
+          "severity": "medium",
+          "support_strength": "medium",
+          "validation_checks": [
+            "Re-run the category evaluator.",
+            "Check adjacent beats for collateral damage.",
+            "Confirm the fix still matches Blueprint intent."
+          ],
+          "voice_specific_notes": [],
+          "when_regeneration_is_required": "Pressure engine: Regeneration is required when the squeeze corridor cannot be made coherent without wider scene redesign beyond the mapped pressure pocket.",
+          "when_surgical_fix_is_enough": "Pressure engine: Holding-tier repair is enough only when every beat in the squeeze corridor now obeys one escalating cost curve and no adjacent beat secretly reopens a cheap path."
+        }
+      ]
+    },
+    {
+      "expected_failure_substrings": [
+        "contains banned scaffold marker"
+      ],
+      "name": "shared provenance-template scaffold",
+      "records": [
+        {
+          "continuity_risks": [
+            "Cascade retiming can create repeated crescendos that flatten one another.",
+            "A source-first pace repair can uncover hidden transition debt farther downstream."
+          ],
+          "defect_category": "pacing_distortion",
+          "definition": "Tempo weight: Use this HIGH2-CASCADE pacing distortion precedent when the page is moving at a speed that does not match the weight of what just happened; the real repair surface is tempo, beat spacing, reaction time, and event-weight timing, not generic cleanup.",
+          "detection_signals": [
+            "Tempo weight: Identify the first beat where the story taught later scenes to rush past consequence or to linger past urgency.",
+            "A real pacing cascade exists when downstream reveals, transitions, or aftermath beats copy that bad pulse rather than choosing their own event weight.",
+            "The chain will stay dirty if later scenes still crescendo, stall, or recover according to the obsolete pulse map even after the source beat is retimed.",
+            "Treat the case as propagation the moment multiple later beats inherit the same false urgency budget."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Tempo weight: Build a pulse map showing which downstream beats copied the source rush, stall, or aftermath delay.",
+              "use_case": "tempo_read"
+            },
+            {
+              "guidance": "Retime the source event first, then propagate the corrected urgency budget through each dependent reveal, transition, and recovery beat.",
+              "use_case": "retime_pass"
+            },
+            {
+              "guidance": "Fail open if one downstream beat still peaks or idles according to the obsolete pulse map.",
+              "use_case": "momentum_gate"
+            }
+          ],
+          "escalation_rule": "Tempo weight: Escalate when the repaired pulse map still leaves downstream scenes borrowing the wrong urgency budget. Human review is required once more than one later beat needs explicit repacing after the source correction.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "Action, intimacy, dread, and aftermath all need different breath patterns; none survive generic tempo.",
+            "Check later payoffs, callbacks, and recap beats; cascade repair fails when only the source beat changes."
+          ],
+          "human_review_trigger": "Human review is required once a cascade map exists, because stopping the chain often changes multiple downstream commitments at once.",
+          "likely_cause": "an early tempo mistake propagated through reveals, transitions, and emotional payment across multiple beats",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "Use the linked scene record to test whether tempo, beat spacing, reaction time, and event-weight timing now behaves truthfully under the current repair posture.",
+              "record_id": "SLX-WILD-SURVEILLANCE-HANDOFF-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "phrase_pattern_pack",
+              "rationale": "Useful when cascade repair must propagate corrected urgency through downstream beats.",
+              "record_id": "PPP-REPAIR-CLOCK-PRESSURE-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "staging_substantive_reauthoring",
+            "notes": "Staging re-authored to eliminate matrix boilerplate; category=X; severity_variant=HIGH2-CASCADE; pass=fixture.",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-PACE-HIGH2-CASCADE-V1",
+          "repair_implication": {
+            "downstream_use": "Tempo weight: Frames the defect as pulse propagation through dependent reveals, transitions, and aftermath beats rather than as generic scene drag.",
+            "failure_if_ignored": "Later beats will keep replaying the wrong urgency budget, so the same rush or drag reappears even after the source scene improves.",
+            "repair_guidance": "Tempo weight: Publish a corrected pulse map from the source beat, re-time each dependent beat against that map, and stop if one branch still peaks at the wrong moment."
+          },
+          "repair_steps": [
+            "Create a tempo cascade map showing where one bad speed decision distorted later beats, reveals, or transitions.",
+            "Retune the source beat first, then propagate the corrected cadence through every dependent motion or reflection beat.",
+            "Audit the chain for new whiplash, dead air, or duplicated emotional payment introduced during the retiming."
+          ],
+          "repair_strategy": "re-time_beats",
+          "scene_specific_notes": [
+            "The repaired beat sequence should pay action, consequence, and breath in the right order."
+          ],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "multi-beat cascade exposure where one bad source decision is already contaminating follow-on beats with category emphasis on tempo, beat spacing, acceleration, drag, and whether event weight is paid at the right speed.",
+          "severity": "high",
+          "support_strength": "high",
+          "validation_checks": [
+            "Walk the tempo cascade map and confirm downstream beats now inherit the corrected pace choice.",
+            "Check for secondary whiplash where one propagated timing fix collides with another scene objective.",
+            "Verify no repeated emotional payment or transition lag survived the chain repair."
+          ],
+          "voice_specific_notes": [
+            "Retiming is not permission to flatten pause patterns or speaker-specific rhythm."
+          ],
+          "when_regeneration_is_required": "Tempo weight: Regeneration is required when fixing the source pulse still leaves too many dependent scenes needing structural re-timing to preserve event weight honestly.",
+          "when_surgical_fix_is_enough": "Tempo weight: Cascade repair is enough only when every downstream beat now spends urgency, pause, and aftermath from the corrected pulse map rather than from the obsolete one."
+        },
+        {
+          "continuity_risks": [
+            "Cascade realignment can uncover several latent payoffs that no longer have valid setup support.",
+            "Propagating order changes too bluntly can flatten purposeful variation in scene rhythm."
+          ],
+          "defect_category": "structure_beat_mismatch",
+          "definition": "Beat slotting: When the beat is doing the wrong story job for the slot where it currently sits, this HIGH2-CASCADE precedent assumes the fix has to govern setup/payoff order, hinge placement, scene function, and sequence role with source-first propagation repair rather than cosmetic prose repair.",
+          "detection_signals": [
+            "Beat slotting: Identify the first misplaced hinge, payoff, or aftermath beat that taught later scenes the wrong structural job.",
+            "The cascade is real when downstream scenes still arrive as if setup, reversal, or payoff timing were ordered according to that original slotting mistake.",
+            "A source correction is fake if later beats still require the obsolete job order to keep their entrances, reveals, or callbacks legible.",
+            "Treat the issue as propagation once multiple dependent beats still derive structural timing from the original slotting error."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Beat slotting: Build a job-order map showing which downstream beats still think they are setup, hinge, payoff, or aftermath in the obsolete sequence.",
+              "use_case": "beat_audit"
+            },
+            {
+              "guidance": "Repair the source slot first, then republish the corrected job order through each dependent beat and callback.",
+              "use_case": "slot_realign"
+            },
+            {
+              "guidance": "Fail open if one downstream beat still needs the obsolete slot order to explain its function.",
+              "use_case": "architecture_gate"
+            }
+          ],
+          "escalation_rule": "Beat slotting: Escalate when the corrected source slot still leaves downstream beats operating from the obsolete structural job order. Human review is required once more than one dependent timing lane must be realigned.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "Readers forgive unusual shape; they do not forgive payoff before setup or aftermath before the hinge.",
+            "Check later payoffs, callbacks, and recap beats; cascade repair fails when only the source beat changes."
+          ],
+          "human_review_trigger": "Human review is required once a cascade map exists, because stopping the chain often changes multiple downstream commitments at once.",
+          "likely_cause": "an early slotting error propagated through setup and payoff timing across multiple beats",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "Use scene context here to prove the correction for setup/payoff order, hinge placement, scene function, and sequence role survives outside isolated line editing.",
+              "record_id": "SLX-SUBE-EVIDENCE-SEARCH-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "phrase_pattern_pack",
+              "rationale": "Useful when cascade slotting repair needs an explicit downstream consequence ledger.",
+              "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "staging_substantive_reauthoring",
+            "notes": "Staging re-authored to eliminate matrix boilerplate; category=X; severity_variant=HIGH2-CASCADE; pass=fixture.",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-STRUCT-HIGH2-CASCADE-V1",
+          "repair_implication": {
+            "downstream_use": "Beat slotting: Frames the defect as job-order propagation through dependent setup, hinge, payoff, and aftermath beats rather than as generic cascade rhetoric.",
+            "failure_if_ignored": "Later beats will keep entering with the wrong structural job, so the repaired source slot will be undermined by obsolete timing assumptions downstream.",
+            "repair_guidance": "Beat slotting: Reissue the corrected structural job at the source, walk the job-order map, and stop if one later beat still depends on the obsolete slot timing."
+          },
+          "repair_steps": [
+            "Create a beat-order cascade map showing how one misplaced structural job distorted later setup, payoff, or reversal timing.",
+            "Reset the source slotting decision, then propagate the corrected beat order through each dependent scene turn.",
+            "Audit the repaired chain for stray payoffs without setup, setups without payoff, or reversals that still arrive in the wrong lane."
+          ],
+          "repair_strategy": "re-align_structure",
+          "scene_specific_notes": [
+            "Setup, hinge, and aftermath must read as different jobs once the slotting is repaired."
+          ],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "multi-beat cascade exposure where one bad source decision is already contaminating follow-on beats with category emphasis on turn placement, setup/payoff order, sequence role, and whether the beat is serving the promised structural function.",
+          "severity": "high",
+          "support_strength": "high",
+          "validation_checks": [
+            "Walk the beat-order cascade map and confirm each downstream scene now inherits the corrected slotting.",
+            "Check for hidden structural debt such as callbacks waiting on a setup that still arrives too late.",
+            "Verify the cascade repair did not flatten deliberate asymmetry into mechanical regularity."
+          ],
+          "voice_specific_notes": [
+            "Moving a beat should not erase how the characters process that turn."
+          ],
+          "when_regeneration_is_required": "Beat slotting: Regeneration is required when restoring the source slot still leaves too many downstream beats structurally committed to the obsolete order.",
+          "when_surgical_fix_is_enough": "Beat slotting: Cascade repair is enough only when every dependent beat now performs the corrected structural job rather than the obsolete setup/payoff order."
+        }
+      ]
+    },
+    {
+      "expected_failure_substrings": [
+        "Pack-level linked_rationale scaffold reused"
+      ],
+      "name": "shared linked-construct rationale scaffold",
+      "records": [
+        {
+          "continuity_risks": [
+            "Project-wide reveal repair can split truth ownership if planning and prose disagree about when facts land.",
+            "A baseline reset can leave regenerated chapters obeying different information-order rules."
+          ],
+          "defect_category": "exposition_overload",
+          "definition": "Payload order: When the scene is trying to deliver too much explanation before the dramatic moment has earned it, this CRITICAL-GLOBAL precedent assumes the fix has to govern reveal burden, payload order, briefing drag, and reader processing load with governing-baseline recovery rather than cosmetic prose repair.",
+          "detection_signals": [
+            "Payload order: Treat this as critical when the project no longer agrees on the reveal-rights matrix that decides which document or scene may disclose which facts and when.",
+            "The failure is global once Blueprint, planning, and prose each publish a different answer to who may front-load, defer, or recap the same information.",
+            "What must be reconciled here is the project's reveal-rights matrix, not merely one scene's explanation density.",
+            "If one authoritative disclosure law cannot be reissued and inherited across all owning materials, the package still fails open."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Payload order: Freeze the authoritative reveal-rights matrix and list every surface still teaching a rival disclosure order or recap entitlement.",
+              "use_case": "payload_triage"
+            },
+            {
+              "guidance": "Reissue one governing disclosure law and rebuild dependent chapters, plans, and aids so the same facts are revealed under the same dramatic permissions.",
+              "use_case": "resequence_plan"
+            },
+            {
+              "guidance": "Block promotion until no authoritative lane still front-loads or withholds facts according to the obsolete reveal-rights matrix.",
+              "use_case": "clarity_gate"
+            }
+          ],
+          "escalation_rule": "Payload order: Escalate when any authoritative project lane still teaches a rival reveal-rights matrix after reconciliation. Human review is mandatory because this resets project-wide disclosure authority.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "Any genre with secrets or systems depends on reveal timing, not just on factual completeness.",
+            "Baseline recovery has to stay honest across every governing lane; do not certify partial coherence."
+          ],
+          "human_review_trigger": "Human review is mandatory because this tier changes governing truth or project-wide coherence and cannot be accepted on automated confidence alone.",
+          "likely_cause": "project-wide reveal policy drifted into exposition-first delivery across multiple surfaces",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "Context for category repair at this severity.",
+              "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "phrase_pattern_pack",
+              "rationale": "Interaction rewrite shape supporting category repair.",
+              "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "repair_precedents_correction_pass_v2",
+            "notes": "Fixture link scaffold: PREC-EXPO-CRITICAL-GLOBAL-V1",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+          "repair_implication": {
+            "downstream_use": "Payload order: Frames the defect as project-wide reveal-rights reconciliation across disclosure timing and recap permissions.",
+            "failure_if_ignored": "Different project surfaces will keep teaching incompatible answers to who may reveal, defer, or recap the same facts.",
+            "repair_guidance": "Payload order: Reconcile the governing reveal-rights matrix first, rebuild dependent materials from that matrix, and fail open if one authoritative lane still publishes a rival disclosure law."
+          },
+          "repair_steps": [
+            "Freeze the governing reveal architecture and identify where project-wide information delivery lost its sequence discipline.",
+            "Re-establish what the reader is allowed to know, when they are allowed to know it, and which document owns each reveal.",
+            "Regenerate chapters or planning materials whose logic depends on the collapsed exposition baseline."
+          ],
+          "repair_strategy": "compress_exposition",
+          "scene_specific_notes": [
+            "After repair, information should arrive because the beat needs it, not because the author needs it stored."
+          ],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "systemic failure that touches governing truth, shared canon, or project-wide coherence with category emphasis on reveal density, explanatory drag, payload ordering, and burden on the reader\u2019s working memory.",
+          "severity": "critical",
+          "support_strength": "high",
+          "validation_checks": [
+            "Confirm the governing reveal architecture now matches Blueprint, chapter planning, and prose execution.",
+            "Check that no surface still teaches the collapsed \u201cexplain now, dramatize later\u201d baseline.",
+            "Verify regenerated materials respect the restored information-order law across the whole project."
+          ],
+          "voice_specific_notes": [
+            "Compression should not turn every speaker into the same explanatory instrument."
+          ],
+          "when_regeneration_is_required": "Payload order: Regeneration is required when the restored disclosure law still leaves dependent materials carrying incompatible reveal timing or recap permissions.",
+          "when_surgical_fix_is_enough": "Payload order: Baseline recovery is enough only when one governing reveal-rights matrix now controls every authoritative disclosure order and recap permission used by the project."
+        },
+        {
+          "continuity_risks": [
+            "A baseline reset can split project truth if chapter docs and prose are not regenerated from the same chronology.",
+            "Global continuity surgery can preserve a polished line that still encodes the broken order underneath."
+          ],
+          "defect_category": "continuity_drift",
+          "definition": "Chronology triage: Use this CRITICAL-GLOBAL continuity drift precedent when the story remembers events in the wrong order or hands the wrong state into the next beat; the real repair surface is sequence handoffs, carryover state, prop tracking, and elapsed-time order, not generic cleanup.",
+          "detection_signals": [
+            "Chronology triage: The defect now touches governing project truth instead of a local execution lane.",
+            "Because governing chronology changed upstream and dependent chapters kept inheriting the obsolete baseline, multiple surfaces disagree about sequence handoffs, carryover state, prop tracking, and elapsed-time order at the same time.",
+            "The breach cannot be judged honestly until baseline authority is frozen and reissued."
+          ],
+          "downstream_uses": [
+            {
+              "guidance": "Chronology triage: Freeze baseline evidence for sequence handoffs, carryover state, prop tracking, and elapsed-time order and identify which source still owns authority.",
+              "use_case": "handoff_trace"
+            },
+            {
+              "guidance": "Use adjust_continuity to restore one governing truth before dependent prose or planning gets rebuilt.",
+              "use_case": "sequence_patch"
+            },
+            {
+              "guidance": "Block promotion until the same baseline now appears across every affected project lane.",
+              "use_case": "callback_gate"
+            }
+          ],
+          "escalation_rule": "Chronology triage: Escalate the moment baseline authority for sequence handoffs, carryover state, prop tracking, and elapsed-time order still forks after reconciliation. Human review is mandatory because this tier changes canon authority, shared truth, or regeneration scope.",
+          "family": "repair_precedents",
+          "genre_specific_notes": [
+            "In suspense or logistics-heavy material, continuity repair must keep the clock and the object trail legible at the same time.",
+            "Baseline recovery has to stay honest across every governing lane; do not certify partial coherence."
+          ],
+          "human_review_trigger": "Human review is mandatory because this tier changes governing truth or project-wide coherence and cannot be accepted on automated confidence alone.",
+          "likely_cause": "governing chronology changed upstream and dependent chapters kept inheriting the obsolete baseline",
+          "linked_constructs": [
+            {
+              "family": "scene_lexicon_pack",
+              "rationale": "Context for category repair at this severity.",
+              "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
+              "relation": "situational_context"
+            },
+            {
+              "family": "phrase_pattern_pack",
+              "rationale": "Interaction rewrite shape supporting category repair.",
+              "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
+              "relation": "repair_alignment_reference"
+            }
+          ],
+          "provenance": {
+            "method": "repair_precedents_correction_pass_v2",
+            "notes": "Fixture link scaffold: PREC-CONT-CRITICAL-GLOBAL-V1",
+            "rights": "owned",
+            "source": "repo_authored",
+            "source_refs": [
+              "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+              "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+              "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+              "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+              "docs/content_pipeline.md"
+            ]
+          },
+          "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+          "repair_implication": {
+            "downstream_use": "Chronology triage: Defines how governing-baseline recovery has to restore sequence handoffs, carryover state, prop tracking, and elapsed-time order before the project can trust any derived material again.",
+            "failure_if_ignored": "Project truth around sequence handoffs, carryover state, prop tracking, and elapsed-time order will stay split across prose, planning, and canon surfaces.",
+            "repair_guidance": "Chronology triage: Use adjust_continuity to reset authority first; if the baseline still forks, stop and escalate instead of pretending the package is clean."
+          },
+          "repair_steps": [
+            "Freeze the canon timeline, chapter ledger, and baseline facts before any prose patching begins.",
+            "Reconstruct the authoritative order of events and reissue every dependent state handoff from that recovered baseline.",
+            "Plan regeneration for any chapter or packet whose continuity logic cannot be trusted after the baseline reset."
+          ],
+          "repair_strategy": "adjust_continuity",
+          "scene_specific_notes": [
+            "Entrances, exits, object placement, and elapsed time still need to read naturally after the fix."
+          ],
+          "schema_version": "library.repair-precedent-record.v1",
+          "scope_of_damage": "systemic failure that touches governing truth, shared canon, or project-wide coherence with category emphasis on timeline anchors, carryover state, callback order, and object continuity.",
+          "severity": "critical",
+          "support_strength": "high",
+          "validation_checks": [
+            "Confirm the governing timeline, chapter summaries, and cross-project references now tell the same event order.",
+            "Check that no global canon record, outline milestone, or continuity ledger preserves the broken baseline.",
+            "Verify every regenerated section inherits the reset chronology rather than reimporting stale state."
+          ],
+          "voice_specific_notes": [
+            "Do not solve a continuity slip by moving interiority into the wrong beat."
+          ],
+          "when_regeneration_is_required": "Chronology triage: Regenerate when the baseline cannot be restored for sequence handoffs, carryover state, prop tracking, and elapsed-time order without rebuilding dependent chapters or planning artifacts.",
+          "when_surgical_fix_is_enough": "Chronology triage: Baseline work is enough only when one governing version of sequence handoffs, carryover state, prop tracking, and elapsed-time order now appears everywhere that claims authority."
+        }
+      ]
+    }
+  ],
+  "schema_version": "repair_precedents.regression-fixtures.v4"
 }

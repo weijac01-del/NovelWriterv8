@@ -1,54 +1,57 @@
 {
   "continuity_risks": [
-    "Partial contradiction fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of contradiction may destabilize adjacent quality dimensions."
+    "Reader-visible contradiction repair can feel like a retcon if the emotional response is not rebuilt.",
+    "Fixing the headline conflict without the support lines can make both truths seem untrustworthy."
   ],
   "defect_category": "contradiction",
-  "definition": "Operational repair precedent for contradiction at high-public severity focused on explicit fact incompatibility and claim-level logical conflict.",
+  "definition": "Canon split: HIGH-PUBLIC contradiction work belongs to fact ownership, canon branch selection, reaction logic, and consequence alignment. Reach for this record when two incompatible statements are being asked to survive as if they were both true and the damage still matches reader-visible credibility on the page.",
   "detection_signals": [
-    "Primary indicator: explicit fact incompatibility and claim-level logical conflict defect is observable at high-public level.",
-    "Cause trace indicates competing assertions about the same fact survived merge edits and now coexist in canon-visible prose.",
-    "Post-edit replay still reproduces contradiction symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Canon split: The public defect lands when the reader sees one scene asking them to believe two mutually exclusive facts at once.",
+    "What breaks trust here is not generic credibility drag but a visible conflict between the line that claims truth and the lines that still behave as though the losing branch survived.",
+    "The page itself must show one surviving fact cleanly if the audience is going to stop reading the scene as a live contradiction."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies contradiction failure evidence for high-public handling.",
-      "use_case": "diagnostics"
+      "guidance": "Canon split: Mark the first public line that asserts the surviving fact and every visible reaction line still lobbying for the losing branch.",
+      "use_case": "claim_sort"
     },
     {
-      "guidance": "Guides operative repair sequencing for contradiction.",
-      "use_case": "repair"
+      "guidance": "Rebuild the exposed passage so witness language, recap phrasing, and consequence cues all ratify the same surviving truth.",
+      "use_case": "truth_rewrite"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Keep the passage blocked until a cold reread no longer sees two live truth claims competing for the same scene.",
+      "use_case": "reaction_audit"
+    },
+    {
+      "guidance": "Fail open if one visible beat still needs ambiguity between the branches to remain understandable.",
+      "use_case": "canon_gate"
     }
   ],
-  "escalation_rule": "Escalate if any reader-visible defect survives first full repair cycle. Category trigger: escalate when contradiction resolution changes governing project truth.",
+  "escalation_rule": "Canon split: Escalate when the public passage still reads as two live truths contesting the same moment after the exposed contradiction was rebuilt.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Genre sensitivity: ensure contradiction repair preserves consequence signaling."
+    "Mystery, political, and revelation-heavy scenes need an unmistakable winner once contradictory facts collide."
   ],
-  "human_review_trigger": "contradiction requires adjudication when repair alters canonical commitments. Human review strongly recommended before acceptance.",
-  "likely_cause": "competing assertions about the same fact survived merge edits and now coexist in canon-visible prose",
+  "human_review_trigger": "Human review is required before acceptance because the reader-visible patch can easily trade one public-facing failure for another.",
+  "likely_cause": "visible prose revision chose a new fact without repairing the reader-facing explanation around it",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for contradiction remediation at high-public severity.",
-      "record_id": "SLX-TRNS-URGENT-INSTRUCTION-V1",
+      "rationale": "This scene context exposes whether the fix actually restores fact ownership, canon branch selection, reaction logic, and consequence alignment inside live dramatic pressure.",
+      "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting contradiction repair.",
-      "record_id": "PPP-QUESTION-MISREAD-SIGNAL-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Helps stage a reader-visible correction without muddying which branch survives.",
+      "record_id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=contradiction; severity_variant=HIGH-PUBLIC; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Canon split: 2026-04 corrective follow-up: PREC-CONTR-HIGH-PUBLIC-V1 was rebuilt again around public truth-order repair and visible branch eviction rather than high-public shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -61,27 +64,29 @@
   },
   "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for contradiction triage/execution at high-public tier.",
-    "failure_if_ignored": "Ignoring this precedent allows contradiction damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy claim_high_public and fail open to human review if gates fail."
+    "downstream_use": "Canon split: Treats the defect as public truth-order repair, where one fact must visibly win on page.",
+    "failure_if_ignored": "Readers will keep carrying both branches forward because the scene still spends attention on the losing fact as if it remained actionable.",
+    "repair_guidance": "Canon split: Rebuild the visible claim order, retune every exposed reaction to the surviving fact, and reread until the losing branch no longer has page authority."
   },
   "repair_steps": [
-    "Identify first governing beat where contradiction diverges.",
-    "Apply claim repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by contradiction repair."
+    "Fix the visible contradiction where the reader first notices it, then repair the supporting lines that taught the wrong truth.",
+    "Rebuild reaction beats so character interpretation now matches the surviving fact instead of the discarded version.",
+    "Read the repaired section for reader trust: no sentence should imply that both branches remain simultaneously valid."
   ],
-  "repair_strategy": "claim_high_public",
+  "repair_strategy": "patch_text",
   "scene_specific_notes": [],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "reader-visible damage with immediate interpretive consequences in published-facing beats; category focus: explicit fact incompatibility and claim-level logical conflict.",
+  "scope_of_damage": "reader-facing damage in publicly legible beats where the defect changes interpretation immediately with category emphasis on claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify explicit fact incompatibility and claim-level logical conflict constraints now hold.",
-    "Severity check: confirm repaired scope matches high-public expectations.",
-    "Downstream check: no adjacent beat regresses after contradiction repair."
+    "Test the repaired section with reader-first logic: one branch should now read as obviously true.",
+    "Check that public-facing reveals, reactions, and stakes all align with the surviving fact.",
+    "Verify the correction did not quietly downgrade the seriousness of the contradiction by hiding evidence rather than resolving it."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when contradiction cannot be repaired without recurring failures or cross-chapter collateral under high-public posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores explicit fact incompatibility and claim-level logical conflict and downstream checks pass for high-public."
+  "voice_specific_notes": [
+    "Keep characters sounding like themselves while you remove the losing fact branch."
+  ],
+  "when_regeneration_is_required": "Canon split: Regeneration is required when the exposed contradiction can only be fixed by redesigning the whole reveal sequence that taught readers to carry both branches.",
+  "when_surgical_fix_is_enough": "Canon split: Public repair is enough only when the visible scene now makes one fact decisively authoritative and no exposed reaction still pays attention to the losing branch."
 }

@@ -1,15 +1,15 @@
 {
   "coverage_bucket": "diction_false_note",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "lexicon_probe",
+    "register_patch",
+    "voice_guard"
   ],
   "family": "repair_precedents",
   "label": "Diction False Note \u2014 Critical",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category diction_false_note severity variant GLOBAL.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Lexicon truth: 2026-04 corrective follow-up: PREC-DICT-CRITICAL-GLOBAL-V1 was rebuilt again around project-wide glossary-law reconciliation and authoritative language baseline recovery rather than critical-shell prose.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +24,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "repair_diction",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Confirm every governing language lane now agrees on term hierarchy, taboo terms, and translation rules.",
+    "Check that no planning document, prompt support, or runtime reference still teaches the broken lexical baseline."
   ],
   "source_record_path": "libraries/repair_precedents/diction_false_note/PREC-DICT-CRITICAL-GLOBAL-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
+  "summary": "Lexicon truth: Treats the defect as project-wide glossary-law reconciliation rather than as generic baseline rhetoric.",
   "support_strength": "high"
 }

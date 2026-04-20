@@ -1,15 +1,15 @@
 {
   "coverage_bucket": "world_rule_breach",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "rule_trace",
+    "cost_repair",
+    "canon_gate"
   ],
   "family": "repair_precedents",
   "label": "World Rule Breach \u2014 Low",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category world_rule_breach severity variant LOCAL.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Cost law: 2026-04 corrective follow-up: PREC-WORLD-LOW-LOCAL-V1 was rebuilt again around one-waiver law repair and attached consequence restoration rather than local shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +24,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "reconcile_world_rules",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Verify the repaired beat now obeys the stated capability limit or explicitly pays the missing cost.",
+    "Check that immediate consequences and observer reactions match the restored law."
   ],
   "source_record_path": "libraries/repair_precedents/world_rule_breach/PREC-WORLD-LOW-LOCAL-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
-  "support_strength": "high"
+  "summary": "Cost law: Treats the defect as one illegal waiver with attached cost-and-consequence restoration.",
+  "support_strength": "medium"
 }

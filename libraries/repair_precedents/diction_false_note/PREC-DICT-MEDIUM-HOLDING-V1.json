@@ -1,53 +1,55 @@
 {
   "continuity_risks": [
-    "A local repair can create a second contradiction if downstream references are not rechecked.",
-    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+    "Cluster-level diction repair can overcorrect into glossary explanation or flatten social texture.",
+    "One surviving false-note support word can make the whole repaired register feel fake again."
   ],
   "defect_category": "diction_false_note",
-  "definition": "Operational precedent for repairing diction false note when the defect threatens register credibility and domain authenticity.",
+  "definition": "Lexicon truth: Treat diction false note at MEDIUM-HOLDING scale as a control problem around register fit, insider vocabulary, narrator filtering, and lexical credibility. This record is for cases where the language no longer sounds truthful for the speaker, the milieu, or the expertise level on page.",
   "detection_signals": [
-    "Reviewers can point to a concrete register credibility and domain authenticity inconsistency.",
-    "The defect changes how later beats are interpreted, not just how they sound.",
-    "Re-evaluation flags the issue repeatedly after superficial edits."
+    "Lexicon truth: The holding defect sits in a short language corridor where multiple nearby lines now imply the wrong expertise band or social register.",
+    "Instead of generic cluster spread, track which nearby lines were written to support the same false terminology choice, euphemism, or narrator distance.",
+    "You still have a contained diction problem only if one recoverable glossary corridor can be redlined and brought back to one believable register law.",
+    "If the wrong language habit has already jumped beyond that corridor, the issue has outrun holding-tier correction."
   ],
   "downstream_uses": [
     {
-      "guidance": "Maps evaluator findings to a concrete repair path.",
-      "use_case": "diagnostics"
+      "guidance": "Lexicon truth: Mark the glossary corridor where jargon, euphemism, or narrator distance keeps reinforcing the same false expertise band.",
+      "use_case": "lexicon_probe"
     },
     {
-      "guidance": "Supplies repair strategy, steps, and escalation logic.",
-      "use_case": "repair"
+      "guidance": "Rebuild that corridor around one coherent register law, then retune nearby support words that were compensating for the false term family.",
+      "use_case": "register_patch"
     },
     {
-      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Fail open if the corridor still needs mixed social ranks or fake expertise to remain readable after repair.",
+      "use_case": "voice_guard"
     }
   ],
-  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "escalation_rule": "Lexicon truth: Escalate when the glossary corridor cannot be repaired without reopening language choices outside the mapped holding zone.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+    "Technical, legal, criminal, and occult scenes lose authority fast when the term choice is socially wrong.",
+    "Keep the containment line tight; over-spreading the fix is its own failure mode."
   ],
-  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
-  "likely_cause": "domain language drifted away from the selected diction model",
+  "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+  "likely_cause": "a local cleanup spread generic vocabulary across several nearby beats and diluted the governing register",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-      "relation": "scene_context"
+      "rationale": "The linked scene is where you verify that repaired register fit, insider vocabulary, narrator filtering, and lexical credibility still works once action and consequence resume.",
+      "record_id": "SLX-DOMP-BAD-NEWS-WAIT-V1",
+      "relation": "situational_context"
     },
     {
-      "family": "phrase_pattern_pack",
-      "rationale": "Repair conversations often need a clean re-entry pattern.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "family": "diction_pack",
+      "rationale": "Useful when status and formal register are being conflated during cleanup.",
+      "record_id": "DP-LEGAL-TRIAL-PREP-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category diction_false_note severity variant HOLDING.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Lexicon truth: 2026-04 corrective follow-up: PREC-DICT-MEDIUM-HOLDING-V1 was rebuilt again around glossary-corridor repair and expertise-band containment rather than shared holding-shell prose.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,31 +62,29 @@
   },
   "record_id": "PREC-DICT-MEDIUM-HOLDING-V1",
   "repair_implication": {
-    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
-    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
-    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+    "downstream_use": "Lexicon truth: Turns the defect into glossary-corridor reconstruction instead of generic containment rhetoric.",
+    "failure_if_ignored": "Nearby lines will keep teaching the wrong expertise band because the corridor still preserves the false term family.",
+    "repair_guidance": "Lexicon truth: Repair the glossary corridor, recheck narrator and dialogue ownership, and stop if one line still depends on the obsolete register rule."
   },
   "repair_steps": [
-    "Locate the smallest upstream statement that governs the diction false note issue.",
-    "Repair the source beat first instead of only patching the symptom line.",
-    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+    "Mark the cluster of nearby terms where one false-note substitution has already contaminated the local register.",
+    "Reset the governing vocabulary choice, then rebuild narrator and dialogue support words around that corrected term field.",
+    "Contain the repair by checking adjacent beats for stray jargon dilution or overcorrection into glossary prose."
   ],
   "repair_strategy": "repair_diction",
   "scene_specific_notes": [
-    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
+    "The repaired wording should feel like it rose from the scene\u2019s pressure, not from an outside glossary."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "register credibility and domain authenticity",
+  "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on insider term choice, narrator filtering, speech register, and domain-authentic lexical truth.",
   "severity": "medium",
-  "support_strength": "high",
+  "support_strength": "medium",
   "validation_checks": [
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift.",
-    "Confirm that the fix preserved the governing Blueprint or planning intent."
+    "Validate that every key term in the holding cluster now belongs to the same register family.",
+    "Check that narrator, dialogue, and internal thought are no longer fighting over incompatible vocabulary levels.",
+    "Confirm containment did not replace one false note with heavy-handed exposition about the term choice."
   ],
-  "voice_specific_notes": [
-    "Re-check the selected voice pack after any heavy repair rewrite."
-  ],
-  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
-  "when_surgical_fix_is_enough": "Patch locally, then verify adjacent beats and any carried consequence."
+  "voice_specific_notes": [],
+  "when_regeneration_is_required": "Lexicon truth: Regeneration is required when the glossary corridor cannot be made coherent without rewriting broader domain-language assumptions outside the local cluster.",
+  "when_surgical_fix_is_enough": "Lexicon truth: Holding-tier repair is enough only when every line in the glossary corridor now obeys one believable expertise band and no adjacent line secretly reopens the false register."
 }

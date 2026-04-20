@@ -1,15 +1,15 @@
 {
   "coverage_bucket": "diction_false_note",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "lexicon_probe",
+    "register_patch",
+    "voice_guard"
   ],
   "family": "repair_precedents",
   "label": "Diction False Note \u2014 Low",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category diction_false_note severity variant LOCAL.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Lexicon truth: 2026-04 corrective follow-up: PREC-DICT-LOW-LOCAL-V1 was rebuilt again around token-level register correction, expertise-band accountability, and single-phrase repair instead of local severity-shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +24,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "repair_diction",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Verify the corrected term now matches the speaker\u2019s expertise, rank, and scene context.",
+    "Check that nearby support words reinforce the same register instead of drifting back toward the false note."
   ],
   "source_record_path": "libraries/repair_precedents/diction_false_note/PREC-DICT-LOW-LOCAL-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
-  "support_strength": "high"
+  "summary": "Lexicon truth: Treats the defect as a token-level register correction with one accountable source phrase instead of a global diction complaint.",
+  "support_strength": "medium"
 }

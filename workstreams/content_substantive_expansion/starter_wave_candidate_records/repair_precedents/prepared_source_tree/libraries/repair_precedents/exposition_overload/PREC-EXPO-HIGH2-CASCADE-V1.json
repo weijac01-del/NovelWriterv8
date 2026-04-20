@@ -1,53 +1,55 @@
 {
   "continuity_risks": [
-    "Partial exposition_overload fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of exposition_overload may destabilize adjacent quality dimensions.",
-    "exposition_overload at high2-cascade can dislocate linked constructs if cross-family references are not revalidated."
+    "Cascade compression can leave recap residue in downstream beats.",
+    "Moving one payload may destabilize suspense if the repaired chain now reveals consequences too early."
   ],
   "defect_category": "exposition_overload",
-  "definition": "Operational repair precedent for exposition_overload at high2-cascade severity focused on information weight distribution and revelation delivery control.",
+  "definition": "Payload order: When the scene is trying to deliver too much explanation before the dramatic moment has earned it, this HIGH2-CASCADE precedent assumes the fix has to govern reveal burden, payload order, briefing drag, and reader processing load with source-first propagation repair rather than cosmetic prose repair.",
   "detection_signals": [
-    "Primary indicator: information weight distribution and revelation delivery control defect is observable at high2-cascade level.",
-    "Cause trace indicates explanatory payload was front-loaded into scenes that should prioritize action or relational motion.",
-    "Post-edit replay still reproduces exposition_overload symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Payload order: Identify the first briefing or explanation block that later scenes kept quoting, paraphrasing, or compensating for.",
+    "The cascade is real when downstream beats inherit the same information burden, recap drag, or missing reveal spacing from that source payload dump.",
+    "A source trim is fake if later scenes still carry recap residue or comprehension scaffolding designed for the old payload order.",
+    "Treat the issue as propagation once multiple downstream beats still budget information around the obsolete explanation block."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies exposition_overload failure evidence for high2-cascade handling.",
-      "use_case": "diagnostics"
+      "guidance": "Payload order: Build an information-relay map showing where downstream beats still carry recap burden from the source explanation block.",
+      "use_case": "payload_triage"
     },
     {
-      "guidance": "Guides operative repair sequencing for exposition_overload.",
-      "use_case": "repair"
+      "guidance": "Resequence the source payload, then redistribute dependent hinge facts and recap beats to the corrected reveal order.",
+      "use_case": "resequence_plan"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Fail open if one downstream beat still needs the obsolete recap scaffold to remain comprehensible.",
+      "use_case": "clarity_gate"
     }
   ],
-  "escalation_rule": "Escalate immediately after root-cause mapping; require human gate before commit. Category trigger: escalate when exposition_overload resolution changes governing project truth.",
+  "escalation_rule": "Payload order: Escalate when the resequenced source payload still leaves downstream beats budgeting revelation against the obsolete explanation block. Human review is required once more than one dependent information lane must be re-authored.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "human_review_trigger": "exposition_overload requires adjudication when repair alters canonical commitments. Human review required for acceptance due to cascade risk.",
-  "likely_cause": "explanatory payload was front-loaded into scenes that should prioritize action or relational motion",
+  "genre_specific_notes": [
+    "Any genre with secrets or systems depends on reveal timing, not just on factual completeness.",
+    "Check later payoffs, callbacks, and recap beats; cascade repair fails when only the source beat changes."
+  ],
+  "human_review_trigger": "Human review is required once a cascade map exists, because stopping the chain often changes multiple downstream commitments at once.",
+  "likely_cause": "one overloaded explanation block became the source for repeated recap and reveal drag downstream",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for exposition_overload remediation at high2-cascade severity.",
-      "record_id": "SLX-DECA-FORCED-CONFESSION-V1",
+      "rationale": "Use scene context here to prove the correction for reveal burden, payload order, briefing drag, and reader processing load survives outside isolated line editing.",
+      "record_id": "SLX-TRNS-SURVEILLANCE-HANDOFF-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting exposition_overload repair.",
-      "record_id": "PPP-ALIGN-MISREAD-SIGNAL-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Supports carrying redistributed facts through a cascade without repeating whole briefings.",
+      "record_id": "PPP-QUESTION-AFTERMATH-LEDGER-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=exposition_overload; severity_variant=HIGH2-CASCADE; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Payload order: 2026-04 corrective follow-up: PREC-EXPO-HIGH2-CASCADE-V1 was rebuilt again around information-relay cleanup, recap-burden redistribution, and dependent reveal repair rather than generic cascade-shell prose. This version records exposition propagation control.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,29 +62,31 @@
   },
   "record_id": "PREC-EXPO-HIGH2-CASCADE-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for exposition_overload triage/execution at high2-cascade tier.",
-    "failure_if_ignored": "Ignoring this precedent allows exposition_overload damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy revelation_high2_cascade and fail open to human review if gates fail."
+    "downstream_use": "Payload order: Frames the defect as information-relay propagation through dependent reveals and recaps rather than as generic cascade prose.",
+    "failure_if_ignored": "Later scenes will keep hauling recap burden, missing hinge facts, or mistimed explanation from the obsolete payload block.",
+    "repair_guidance": "Payload order: Reissue the source reveal order, walk the information-relay map, and stop if one later beat still depends on the obsolete recap scaffold."
   },
   "repair_steps": [
-    "Identify first governing beat where exposition_overload diverges.",
-    "Apply revelation repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by exposition_overload repair."
+    "Build a payload cascade map showing every later beat that now depends on the overloaded explanation block.",
+    "Restore the core reveal order at the source, then propagate concise replacements through beats that inherited the same burden.",
+    "Audit the repaired chain for recap drag, repeated explanation, or missing hinge facts introduced by the redistribution."
   ],
-  "repair_strategy": "revelation_high2_cascade",
+  "repair_strategy": "compress_exposition",
   "scene_specific_notes": [
-    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving exposition_overload."
+    "After repair, information should arrive because the beat needs it, not because the author needs it stored."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "multi-beat propagation spanning chapter boundaries with compounding collateral risk; category focus: information weight distribution and revelation delivery control.",
+  "scope_of_damage": "multi-beat cascade exposure where one bad source decision is already contaminating follow-on beats with category emphasis on reveal density, explanatory drag, payload ordering, and burden on the reader\u2019s working memory.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify information weight distribution and revelation delivery control constraints now hold.",
-    "Severity check: confirm repaired scope matches high2-cascade expectations.",
-    "Downstream check: no adjacent beat regresses after exposition_overload repair."
+    "Walk the payload cascade map and confirm repeated explanation has been removed from every dependent beat.",
+    "Check that redistributed facts still arrive in a coherent order across the cascade.",
+    "Verify no repair created a hidden comprehension gap by moving the wrong hinge fact too far downstream."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when exposition_overload cannot be repaired without recurring failures or cross-chapter collateral under high2-cascade posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores information weight distribution and revelation delivery control and downstream checks pass for high2-cascade."
+  "voice_specific_notes": [
+    "Compression should not turn every speaker into the same explanatory instrument."
+  ],
+  "when_regeneration_is_required": "Payload order: Regeneration is required when resequencing the source payload still leaves too many downstream beats structurally tied to the old explanation burden.",
+  "when_surgical_fix_is_enough": "Payload order: Cascade repair is enough only when every dependent reveal and recap now inherits the corrected information order rather than the obsolete payload scaffold."
 }

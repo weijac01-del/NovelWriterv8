@@ -10,600 +10,600 @@
           "id": "PREC-CONT-HIGH-PUBLIC-V1",
           "label": "Continuity Drift \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category continuity_drift severity variant PUBLIC.",
+            "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-HIGH-PUBLIC-V1 was reauthored again to strip deeper shell reuse out of sequence handoffs, carryover state, prop tracking, and elapsed-time order at HIGH-PUBLIC scale. This version records reader-visible credibility repair and cold-reread standards.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-HIGH-PUBLIC-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Chronology triage: Makes the visible section answer honestly for sequence handoffs, carryover state, prop tracking, and elapsed-time order instead of hiding behind cleaner wording."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-CONT-CRITICAL-GLOBAL-V1",
           "label": "Continuity Drift \u2014 Critical",
           "provenance": {
-            "notes": "Authored for repair category continuity_drift severity variant GLOBAL.",
+            "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-CRITICAL-GLOBAL-V1 was reauthored again to strip deeper shell reuse out of sequence handoffs, carryover state, prop tracking, and elapsed-time order at CRITICAL-GLOBAL scale. This version records baseline authority reset and dependent-material reconciliation.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-CRITICAL-GLOBAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Chronology triage: Defines how governing-baseline recovery has to restore sequence handoffs, carryover state, prop tracking, and elapsed-time order before the project can trust any derived material again."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-CONT-HIGH2-CASCADE-V1",
           "label": "Continuity Drift \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category continuity_drift severity variant CASCADE.",
+            "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-HIGH2-CASCADE-V1 was rebuilt again around callback-tree propagation, branch resequencing, and stale-state dependency cleanup rather than cascade-shell reuse. This version records chronology propagation control.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-HIGH2-CASCADE-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Chronology triage: Frames the defect as callback propagation through a timeline dependency tree rather than as a pile of independent continuity glitches."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-CONT-LOW-LOCAL-V1",
           "label": "Continuity Drift \u2014 Low",
           "provenance": {
-            "notes": "Authored for repair category continuity_drift severity variant LOCAL.",
+            "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-LOW-LOCAL-V1 was reauthored again to strip deeper shell reuse out of sequence handoffs, carryover state, prop tracking, and elapsed-time order at LOW-LOCAL scale. This version records single-node correction evidence and adjacent-beat stability.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-LOW-LOCAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Chronology triage: Keeps a tiny break in sequence handoffs, carryover state, prop tracking, and elapsed-time order from being mistaken for a whole-chapter rewrite problem."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-CONT-MEDIUM-HOLDING-V1",
           "label": "Continuity Drift \u2014 Medium",
           "provenance": {
-            "notes": "Authored for repair category continuity_drift severity variant HOLDING.",
+            "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-MEDIUM-HOLDING-V1 was rebuilt again around handoff-corridor containment, stale-state edge finding, and sequence-ledger repair instead of severity-shell reuse. This version records corridor-bounded continuity reconciliation.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONT-MEDIUM-HOLDING-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Chronology triage: Turns the defect into a handoff-ledger reconciliation pass with an explicit edge, last-correct beat, and first-stale beat."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
           "label": "Contradiction \u2014 Critical",
           "provenance": {
-            "notes": "Authored for repair category contradiction severity variant GLOBAL.",
+            "notes": "Canon split: 2026-04 corrective follow-up: PREC-CONTR-CRITICAL-GLOBAL-V1 now uses category- and severity-specific field architecture for fact ownership, canon branch selection, reaction logic, and consequence alignment instead of the prior shared shell. This version records baseline authority reset and dependent-material reconciliation.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-CRITICAL-GLOBAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Canon split: Treats fact ownership, canon branch selection, reaction logic, and consequence alignment as a baseline authority crisis rather than a content-editing task."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-CONTR-HIGH-PUBLIC-V1",
           "label": "Contradiction \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category contradiction severity variant PUBLIC.",
+            "notes": "Canon split: 2026-04 corrective follow-up: PREC-CONTR-HIGH-PUBLIC-V1 was rebuilt again around public truth-order repair and visible branch eviction rather than high-public shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-HIGH-PUBLIC-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Canon split: Treats the defect as public truth-order repair, where one fact must visibly win on page."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-CONTR-HIGH2-CASCADE-V1",
           "label": "Contradiction \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category contradiction severity variant CASCADE.",
+            "notes": "Canon split: 2026-04 corrective follow-up: PREC-CONTR-HIGH2-CASCADE-V1 was rebuilt again around truth-dependency propagation, reveal-order cleanup, and reaction-branch repair rather than generic cascade-shell prose. This version records contradiction propagation control.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-HIGH2-CASCADE-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Canon split: Frames the defect as truth-propagation through dependent reveals and reactions, not as a generic cascade template."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-CONTR-LOW-LOCAL-V1",
           "label": "Contradiction \u2014 Low",
           "provenance": {
-            "notes": "Authored for repair category contradiction severity variant LOCAL.",
+            "notes": "Canon split: 2026-04 corrective follow-up: PREC-CONTR-LOW-LOCAL-V1 now uses category- and severity-specific field architecture for fact ownership, canon branch selection, reaction logic, and consequence alignment instead of the prior shared shell. This version records single-node correction evidence and adjacent-beat stability.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-LOW-LOCAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Canon split: Turns fact ownership, canon branch selection, reaction logic, and consequence alignment into a pinpoint repair decision instead of a fuzzy rewrite debate."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-CONTR-MEDIUM-HOLDING-V1",
           "label": "Contradiction \u2014 Medium",
           "provenance": {
-            "notes": "Authored for repair category contradiction severity variant HOLDING.",
+            "notes": "Canon split: 2026-04 corrective follow-up: PREC-CONTR-MEDIUM-HOLDING-V1 was rebuilt again around corridor-truth reconciliation, witness-response cleanup, and losing-branch eviction rather than shared containment-shell prose. This version records contradiction-corridor repair.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-CONTR-MEDIUM-HOLDING-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Canon split: Turns the defect into a corridor truth-ledger cleanup instead of a generic containment pass."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-DICT-CRITICAL-GLOBAL-V1",
           "label": "Diction False Note \u2014 Critical",
           "provenance": {
-            "notes": "Authored for repair category diction_false_note severity variant GLOBAL.",
+            "notes": "Lexicon truth: 2026-04 corrective follow-up: PREC-DICT-CRITICAL-GLOBAL-V1 was rebuilt again around project-wide glossary-law reconciliation and authoritative language baseline recovery rather than critical-shell prose.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-CRITICAL-GLOBAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Lexicon truth: Treats the defect as project-wide glossary-law reconciliation rather than as generic baseline rhetoric."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-DICT-HIGH-PUBLIC-V1",
           "label": "Diction False Note \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category diction_false_note severity variant PUBLIC.",
+            "notes": "Lexicon truth: 2026-04 corrective follow-up: PREC-DICT-HIGH-PUBLIC-V1 was rebuilt again around public register restoration, visible expertise repair, and scene-level language authority rather than high-public shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-HIGH-PUBLIC-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Lexicon truth: Treats the defect as public authority restoration on the page rather than as invisible note cleanup."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-DICT-HIGH2-CASCADE-V1",
           "label": "Diction False Note \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category diction_false_note severity variant CASCADE.",
+            "notes": "Lexicon truth: 2026-04 corrective follow-up: PREC-DICT-HIGH2-CASCADE-V1 was rebuilt again around term-family contagion cleanup, expertise-band reissuance, and downstream register repair rather than generic cascade-shell prose. This version records diction propagation control.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-HIGH2-CASCADE-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Lexicon truth: Frames the defect as term-family contagion through dependent beats rather than as generic branch infection prose."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-DICT-LOW-LOCAL-V1",
           "label": "Diction False Note \u2014 Low",
           "provenance": {
-            "notes": "Authored for repair category diction_false_note severity variant LOCAL.",
+            "notes": "Lexicon truth: 2026-04 corrective follow-up: PREC-DICT-LOW-LOCAL-V1 was rebuilt again around token-level register correction, expertise-band accountability, and single-phrase repair instead of local severity-shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-LOW-LOCAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Lexicon truth: Treats the defect as a token-level register correction with one accountable source phrase instead of a global diction complaint."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-DICT-MEDIUM-HOLDING-V1",
           "label": "Diction False Note \u2014 Medium",
           "provenance": {
-            "notes": "Authored for repair category diction_false_note severity variant HOLDING.",
+            "notes": "Lexicon truth: 2026-04 corrective follow-up: PREC-DICT-MEDIUM-HOLDING-V1 was rebuilt again around glossary-corridor repair and expertise-band containment rather than shared holding-shell prose.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-DICT-MEDIUM-HOLDING-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Lexicon truth: Turns the defect into glossary-corridor reconstruction instead of generic containment rhetoric."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
           "label": "Exposition Overload \u2014 Critical",
           "provenance": {
-            "notes": "Authored for repair category exposition_overload severity variant GLOBAL.",
+            "notes": "Payload order: 2026-04 corrective follow-up: PREC-EXPO-CRITICAL-GLOBAL-V1 was rebuilt again around reveal-rights reconciliation, disclosure authority, and project-wide information-law recovery rather than critical-shell prose.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-CRITICAL-GLOBAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Payload order: Frames the defect as project-wide reveal-rights reconciliation across disclosure timing and recap permissions."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-EXPO-HIGH-PUBLIC-V1",
           "label": "Exposition Overload \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category exposition_overload severity variant PUBLIC.",
+            "notes": "Payload order: 2026-04 corrective follow-up: PREC-EXPO-HIGH-PUBLIC-V1 was rebuilt again around public reveal-order restoration and visible recap-burden repair rather than high-public shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-HIGH-PUBLIC-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Payload order: Treats the defect as public reveal-order restoration on the page rather than as invisible note cleanup."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-EXPO-HIGH2-CASCADE-V1",
           "label": "Exposition Overload \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category exposition_overload severity variant CASCADE.",
+            "notes": "Payload order: 2026-04 corrective follow-up: PREC-EXPO-HIGH2-CASCADE-V1 was rebuilt again around information-relay cleanup, recap-burden redistribution, and dependent reveal repair rather than generic cascade-shell prose. This version records exposition propagation control.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-HIGH2-CASCADE-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Payload order: Frames the defect as information-relay propagation through dependent reveals and recaps rather than as generic cascade prose."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-EXPO-LOW-LOCAL-V1",
           "label": "Exposition Overload \u2014 Low",
           "provenance": {
-            "notes": "Authored for repair category exposition_overload severity variant LOCAL.",
+            "notes": "Payload order: 2026-04 corrective follow-up: PREC-EXPO-LOW-LOCAL-V1 was rebuilt again around single-burst payload repair and one-hinge resequencing rather than local severity-shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-LOW-LOCAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Payload order: Treats the defect as one premature payload burst instead of a general clarity complaint."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-EXPO-MEDIUM-HOLDING-V1",
           "label": "Exposition Overload \u2014 Medium",
           "provenance": {
-            "notes": "Authored for repair category exposition_overload severity variant HOLDING.",
+            "notes": "Payload order: 2026-04 corrective follow-up: PREC-EXPO-MEDIUM-HOLDING-V1 was rebuilt again around explanation-corridor repair and reveal-order containment rather than holding-shell prose.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-EXPO-MEDIUM-HOLDING-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Payload order: Turns the defect into explanation-corridor reconstruction instead of generic containment rhetoric."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-PACE-CRITICAL-GLOBAL-V1",
           "label": "Pacing Distortion \u2014 Critical",
           "provenance": {
-            "notes": "Authored for repair category pacing_distortion severity variant GLOBAL.",
+            "notes": "Tempo weight: 2026-04 corrective follow-up: PREC-PACE-CRITICAL-GLOBAL-V1 was reauthored again to strip deeper shell reuse out of tempo, beat spacing, reaction time, and event-weight timing at CRITICAL-GLOBAL scale. This version records baseline authority reset and dependent-material reconciliation.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-CRITICAL-GLOBAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Tempo weight: Defines how governing-baseline recovery has to restore tempo, beat spacing, reaction time, and event-weight timing before the project can trust any derived material again."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-PACE-HIGH-PUBLIC-V1",
           "label": "Pacing Distortion \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category pacing_distortion severity variant PUBLIC.",
+            "notes": "Tempo weight: 2026-04 corrective follow-up: PREC-PACE-HIGH-PUBLIC-V1 was rebuilt again around public breath-budget repair and visible consequence timing rather than high-public shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-HIGH-PUBLIC-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Tempo weight: Treats the defect as public breath-budget repair rather than as invisible rhythm tuning."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-PACE-HIGH2-CASCADE-V1",
           "label": "Pacing Distortion \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category pacing_distortion severity variant CASCADE.",
+            "notes": "Tempo weight: 2026-04 corrective follow-up: PREC-PACE-HIGH2-CASCADE-V1 was rebuilt again around pulse-map propagation, urgency-budget correction, and downstream repacing instead of generic cascade-shell reuse. This version records tempo propagation control.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-HIGH2-CASCADE-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Tempo weight: Frames the defect as pulse propagation through dependent reveals, transitions, and aftermath beats rather than as generic scene drag."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-PACE-LOW-LOCAL-V1",
           "label": "Pacing Distortion \u2014 Low",
           "provenance": {
-            "notes": "Authored for repair category pacing_distortion severity variant LOCAL.",
+            "notes": "Tempo weight: 2026-04 corrective follow-up: PREC-PACE-LOW-LOCAL-V1 was reauthored again to strip deeper shell reuse out of tempo, beat spacing, reaction time, and event-weight timing at LOW-LOCAL scale. This version records single-node correction evidence and adjacent-beat stability.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-LOW-LOCAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Tempo weight: Keeps a tiny break in tempo, beat spacing, reaction time, and event-weight timing from being mistaken for a whole-chapter rewrite problem."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-PACE-MEDIUM-HOLDING-V1",
           "label": "Pacing Distortion \u2014 Medium",
           "provenance": {
-            "notes": "Authored for repair category pacing_distortion severity variant HOLDING.",
+            "notes": "Tempo weight: 2026-04 corrective follow-up: PREC-PACE-MEDIUM-HOLDING-V1 was rebuilt again around cadence-pocket triage, rush/drag accounting, and hinge-safe retiming rather than shared holding-tier shell language. This version records tempo-pocket containment.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-PACE-MEDIUM-HOLDING-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Tempo weight: Turns the defect into a cadence-pocket rebalance problem with explicit rush, drag, and aftermath accounting."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-RELN-CRITICAL-GLOBAL-V1",
           "label": "Relational Incoherence \u2014 Critical",
           "provenance": {
-            "notes": "Authored for repair category relational_incoherence severity variant GLOBAL.",
+            "notes": "Bond logic: 2026-04 corrective follow-up: PREC-RELN-CRITICAL-GLOBAL-V1 was rebuilt again around project-wide relationship-ledger reconciliation rather than baseline-template reuse. This version records global bond-baseline recovery.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-CRITICAL-GLOBAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Bond logic: Defines how project-wide relationship authority must be reset before dependent chapters can be trusted again."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-RELN-HIGH-PUBLIC-V1",
           "label": "Relational Incoherence \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category relational_incoherence severity variant PUBLIC.",
+            "notes": "Bond logic: 2026-04 corrective follow-up: PREC-RELN-HIGH-PUBLIC-V1 was rebuilt again around public social-price repair and visible bond-state correction rather than high-public shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-HIGH-PUBLIC-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Bond logic: Treats the defect as public social-price repair, where the scene must visibly charge the bond what history requires."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-RELN-HIGH2-CASCADE-V1",
           "label": "Relational Incoherence \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category relational_incoherence severity variant CASCADE.",
+            "notes": "Bond logic: 2026-04 corrective follow-up: PREC-RELN-HIGH2-CASCADE-V1 was rebuilt again around relationship-debt propagation, dependent reaction cleanup, and emotional balance reissuance rather than generic cascade-shell prose. This version records relational propagation control.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-HIGH2-CASCADE-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Bond logic: Frames the defect as relationship-debt propagation through dependent reactions rather than as generic branch cleanup."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-RELN-LOW-LOCAL-V1",
           "label": "Relational Incoherence \u2014 Low",
           "provenance": {
-            "notes": "Authored for repair category relational_incoherence severity variant LOCAL.",
+            "notes": "Bond logic: 2026-04 corrective follow-up: PREC-RELN-LOW-LOCAL-V1 was rebuilt again around one-move social-price repair and attached gesture alignment rather than local shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-LOW-LOCAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Bond logic: Treats the defect as one mispriced social move with attached gesture and motive cleanup."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-RELN-MEDIUM-HOLDING-V1",
           "label": "Relational Incoherence \u2014 Medium",
           "provenance": {
-            "notes": "Authored for repair category relational_incoherence severity variant HOLDING.",
+            "notes": "Bond logic: 2026-04 corrective follow-up: PREC-RELN-MEDIUM-HOLDING-V1 was rebuilt again around response-corridor debt repair, mis-set reaction cleanup, and motive-lane bounding instead of shared containment-shell prose. This version records relational corridor repair.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-RELN-MEDIUM-HOLDING-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Bond logic: Turns the problem into response-corridor debt repair rather than generic containment rhetoric."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
           "label": "Scene Pressure Failure \u2014 Critical",
           "provenance": {
-            "notes": "Authored for repair category scene_pressure_failure severity variant GLOBAL.",
+            "notes": "Pressure engine: 2026-04 corrective follow-up: PREC-SCENE-CRITICAL-GLOBAL-V1 was rebuilt again around threat-doctrine reconciliation, countdown ownership, and project-wide cost-law recovery rather than critical-shell prose.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-CRITICAL-GLOBAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Pressure engine: Frames the defect as project-wide threat-doctrine reconciliation across ladders, clocks, and consequence rules."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-SCENE-HIGH-PUBLIC-V1",
           "label": "Scene Pressure Failure \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category scene_pressure_failure severity variant PUBLIC.",
+            "notes": "Pressure engine: 2026-04 corrective follow-up: PREC-SCENE-HIGH-PUBLIC-V1 was rebuilt again around public squeeze restoration, visible cost mechanics, and reader-facing pressure authority rather than high-public shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-HIGH-PUBLIC-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Pressure engine: Treats the defect as public squeeze restoration on the page rather than as invisible note cleanup."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-SCENE-HIGH2-CASCADE-V1",
           "label": "Scene Pressure Failure \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category scene_pressure_failure severity variant CASCADE.",
+            "notes": "Pressure engine: 2026-04 corrective follow-up: PREC-SCENE-HIGH2-CASCADE-V1 was rebuilt again around squeeze-chain restoration, downstream option-narrowing, and resistance propagation repair rather than generic cascade-shell prose. This version records pressure propagation control.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-HIGH2-CASCADE-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Pressure engine: Frames the defect as soft-cost propagation through dependent choices, not as generic cascade rhetoric."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-SCENE-LOW-LOCAL-V1",
           "label": "Scene Pressure Failure \u2014 Low",
           "provenance": {
-            "notes": "Authored for repair category scene_pressure_failure severity variant LOCAL.",
+            "notes": "Pressure engine: 2026-04 corrective follow-up: PREC-SCENE-LOW-LOCAL-V1 was rebuilt again around single-beat squeeze restoration and missing-cost repair rather than low-tier shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-LOW-LOCAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Pressure engine: Treats the defect as one missing-cost repair point instead of a general scene-intensity complaint."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-SCENE-MEDIUM-HOLDING-V1",
           "label": "Scene Pressure Failure \u2014 Medium",
           "provenance": {
-            "notes": "Authored for repair category scene_pressure_failure severity variant HOLDING.",
+            "notes": "Pressure engine: 2026-04 corrective follow-up: PREC-SCENE-MEDIUM-HOLDING-V1 was rebuilt again around squeeze-corridor repair and cost-curve containment rather than holding-shell prose.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-SCENE-MEDIUM-HOLDING-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Pressure engine: Turns the defect into squeeze-corridor reconstruction instead of generic containment rhetoric."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
           "label": "Structure Beat Mismatch \u2014 Critical",
           "provenance": {
-            "notes": "Authored for repair category structure_beat_mismatch severity variant GLOBAL.",
+            "notes": "Beat slotting: 2026-04 corrective follow-up: PREC-STRUCT-CRITICAL-GLOBAL-V1 was rebuilt again around spine-map reconciliation, beat-job authority, and project-wide turn-order recovery rather than critical-shell prose.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-CRITICAL-GLOBAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Beat slotting: Frames the defect as project-wide spine-map reconciliation across beat jobs and major turn order."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-STRUCT-HIGH-PUBLIC-V1",
           "label": "Structure Beat Mismatch \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category structure_beat_mismatch severity variant PUBLIC.",
+            "notes": "Beat slotting: 2026-04 corrective follow-up: PREC-STRUCT-HIGH-PUBLIC-V1 was rebuilt again around public structural-trust restoration and visible job-order repair rather than high-public shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-HIGH-PUBLIC-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Beat slotting: Treats the defect as public structural-trust restoration on the page rather than as invisible note cleanup."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-STRUCT-HIGH2-CASCADE-V1",
           "label": "Structure Beat Mismatch \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category structure_beat_mismatch severity variant CASCADE.",
+            "notes": "Beat slotting: 2026-04 corrective follow-up: PREC-STRUCT-HIGH2-CASCADE-V1 was rebuilt again around job-order propagation, dependent slot realignment, and structural timing repair rather than generic cascade-shell prose. This version records structure propagation control.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-HIGH2-CASCADE-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Beat slotting: Frames the defect as job-order propagation through dependent setup, hinge, payoff, and aftermath beats rather than as generic cascade rhetoric."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-STRUCT-LOW-LOCAL-V1",
           "label": "Structure Beat Mismatch \u2014 Low",
           "provenance": {
-            "notes": "Authored for repair category structure_beat_mismatch severity variant LOCAL.",
+            "notes": "Beat slotting: 2026-04 corrective follow-up: PREC-STRUCT-LOW-LOCAL-V1 was rebuilt again around single-job slot repair and one-beat structural reassignment rather than local severity-shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-LOW-LOCAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Beat slotting: Treats the defect as one misassigned structural job instead of a general architecture complaint."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-STRUCT-MEDIUM-HOLDING-V1",
           "label": "Structure Beat Mismatch \u2014 Medium",
           "provenance": {
-            "notes": "Authored for repair category structure_beat_mismatch severity variant HOLDING.",
+            "notes": "Beat slotting: 2026-04 corrective follow-up: PREC-STRUCT-MEDIUM-HOLDING-V1 was rebuilt again around job-corridor repair and local sequence-order containment rather than holding-shell prose.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-STRUCT-MEDIUM-HOLDING-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Beat slotting: Turns the defect into job-corridor reconstruction instead of generic containment rhetoric."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
           "label": "Voice Collapse \u2014 Critical",
           "provenance": {
-            "notes": "Authored for repair category voice_collapse severity variant GLOBAL.",
+            "notes": "Idiolect trace: 2026-04 corrective follow-up: PREC-VOICE-CRITICAL-GLOBAL-V1 was reauthored again to strip deeper shell reuse out of idiolect markers, cadence, silence behavior, and interiority signature at CRITICAL-GLOBAL scale. This version records baseline authority reset and dependent-material reconciliation.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-CRITICAL-GLOBAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Idiolect trace: Defines how governing-baseline recovery has to restore idiolect markers, cadence, silence behavior, and interiority signature before the project can trust any derived material again."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-VOICE-HIGH-PUBLIC-V1",
           "label": "Voice Collapse \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category voice_collapse severity variant PUBLIC.",
+            "notes": "Idiolect trace: 2026-04 corrective follow-up: PREC-VOICE-HIGH-PUBLIC-V1 was rebuilt again around public speaker-grain restoration and visible signature repair rather than high-public shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-HIGH-PUBLIC-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Idiolect trace: Treats the defect as public speaker-grain restoration rather than as invisible style cleanup."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-VOICE-HIGH2-CASCADE-V1",
           "label": "Voice Collapse \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category voice_collapse severity variant CASCADE.",
+            "notes": "Idiolect trace: 2026-04 corrective follow-up: PREC-VOICE-HIGH2-CASCADE-V1 was reauthored again to strip deeper shell reuse out of idiolect markers, cadence, silence behavior, and interiority signature at HIGH2-CASCADE scale. This version records branch propagation cleanup and dependency-ledger order.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-HIGH2-CASCADE-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Idiolect trace: Frames idiolect markers, cadence, silence behavior, and interiority signature as a propagation problem with a source node and dependent beats, not a bag of isolated symptoms."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-VOICE-LOW-LOCAL-V1",
           "label": "Voice Collapse \u2014 Low",
           "provenance": {
-            "notes": "Authored for repair category voice_collapse severity variant LOCAL.",
+            "notes": "Idiolect trace: 2026-04 corrective follow-up: PREC-VOICE-LOW-LOCAL-V1 was reauthored again to strip deeper shell reuse out of idiolect markers, cadence, silence behavior, and interiority signature at LOW-LOCAL scale. This version records single-node correction evidence and adjacent-beat stability.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-LOW-LOCAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Idiolect trace: Keeps a tiny break in idiolect markers, cadence, silence behavior, and interiority signature from being mistaken for a whole-chapter rewrite problem."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-VOICE-MEDIUM-HOLDING-V1",
           "label": "Voice Collapse \u2014 Medium",
           "provenance": {
-            "notes": "Authored for repair category voice_collapse severity variant HOLDING.",
+            "notes": "Idiolect trace: 2026-04 corrective follow-up: PREC-VOICE-MEDIUM-HOLDING-V1 was reauthored again to strip deeper shell reuse out of idiolect markers, cadence, silence behavior, and interiority signature at MEDIUM-HOLDING scale. This version records containment pocket mapping and spillover discipline.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-VOICE-MEDIUM-HOLDING-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Idiolect trace: Turns idiolect markers, cadence, silence behavior, and interiority signature into a bounded containment problem instead of a diffuse intuition call."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
           "label": "World Rule Breach \u2014 Critical",
           "provenance": {
-            "notes": "Authored for repair category world_rule_breach severity variant GLOBAL.",
+            "notes": "Cost law: 2026-04 corrective follow-up: PREC-WORLD-CRITICAL-GLOBAL-V1 was rebuilt again around project-wide law-ledger reconciliation rather than baseline-template reuse. This version records global world-law recovery.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-CRITICAL-GLOBAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Cost law: Defines how project-wide law authority must be reset before any dependent scene or plan can be trusted again."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-WORLD-HIGH-PUBLIC-V1",
           "label": "World Rule Breach \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category world_rule_breach severity variant PUBLIC.",
+            "notes": "Cost law: 2026-04 corrective follow-up: PREC-WORLD-HIGH-PUBLIC-V1 was rebuilt again around public cost-chain restoration and visible sanction repair rather than high-public shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-HIGH-PUBLIC-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Cost law: Treats the defect as public cost-chain restoration, where the world must visibly collect the price it promised."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-WORLD-HIGH2-CASCADE-V1",
           "label": "World Rule Breach \u2014 High",
           "provenance": {
-            "notes": "Authored for repair category world_rule_breach severity variant CASCADE.",
+            "notes": "Cost law: 2026-04 corrective follow-up: PREC-WORLD-HIGH2-CASCADE-V1 was rebuilt again around waiver-chain cleanup, downstream sanction propagation, and capability-limit reissuance rather than generic cascade-shell prose. This version records world-law propagation control.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-HIGH2-CASCADE-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Cost law: Frames the defect as waiver propagation through dependent costs, sanctions, and capability claims rather than as generic branch cleanup."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-WORLD-LOW-LOCAL-V1",
           "label": "World Rule Breach \u2014 Low",
           "provenance": {
-            "notes": "Authored for repair category world_rule_breach severity variant LOCAL.",
+            "notes": "Cost law: 2026-04 corrective follow-up: PREC-WORLD-LOW-LOCAL-V1 was rebuilt again around one-waiver law repair and attached consequence restoration rather than local shell reuse.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-LOW-LOCAL-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Cost law: Treats the defect as one illegal waiver with attached cost-and-consequence restoration."
         },
         {
           "gating_status": "validated-promoted",
           "id": "PREC-WORLD-MEDIUM-HOLDING-V1",
           "label": "World Rule Breach \u2014 Medium",
           "provenance": {
-            "notes": "Authored for repair category world_rule_breach severity variant HOLDING.",
+            "notes": "Cost law: 2026-04 corrective follow-up: PREC-WORLD-MEDIUM-HOLDING-V1 was rebuilt again around exception-corridor closure, missing-sanction restoration, and capability-bounds repair rather than shared containment-shell prose. This version records local law-corridor repair.",
             "rights": "owned",
             "source": "repo_authored"
           },
           "source_path": "libraries/repair_precedents/promoted_runtime/repair_precedents/PREC-WORLD-MEDIUM-HOLDING-V1.json",
-          "summary": "Used directly by the bounded repair planner and by human review checklists."
+          "summary": "Cost law: Turns the problem into exception-corridor repair with explicit cost, sanction, and capability accounting."
         }
       ]
     }

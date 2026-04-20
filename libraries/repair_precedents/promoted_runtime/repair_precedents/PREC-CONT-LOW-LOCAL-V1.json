@@ -1,15 +1,15 @@
 {
   "coverage_bucket": "continuity_drift",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "handoff_trace",
+    "sequence_patch",
+    "callback_gate"
   ],
   "family": "repair_precedents",
   "label": "Continuity Drift \u2014 Low",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category continuity_drift severity variant LOCAL.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-LOW-LOCAL-V1 was reauthored again to strip deeper shell reuse out of sequence handoffs, carryover state, prop tracking, and elapsed-time order at LOW-LOCAL scale. This version records single-node correction evidence and adjacent-beat stability.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +24,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "adjust_continuity",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Verify the repaired beat hands the correct prop, wound state, or timeline marker into the next beat.",
+    "Confirm no duplicate action or impossible repositioning appears inside the local patch window."
   ],
   "source_record_path": "libraries/repair_precedents/continuity_drift/PREC-CONT-LOW-LOCAL-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
-  "support_strength": "high"
+  "summary": "Chronology triage: Keeps a tiny break in sequence handoffs, carryover state, prop tracking, and elapsed-time order from being mistaken for a whole-chapter rewrite problem.",
+  "support_strength": "medium"
 }

@@ -1,51 +1,59 @@
 {
   "continuity_risks": [
-    "Partial relational_incoherence fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of relational_incoherence may destabilize adjacent quality dimensions."
+    "Cluster repairs can propagate the wrong bond level if one scene summary still encodes the old dynamic.",
+    "Cleaning one unbelievable reaction can expose a second motive gap nearby."
   ],
   "defect_category": "relational_incoherence",
-  "definition": "Operational repair precedent for relational_incoherence at medium-holding severity focused on interpersonal logic, motivation consistency, and response credibility.",
+  "definition": "Bond logic: MEDIUM-HOLDING relational incoherence work belongs to trust cost, motive-response logic, bond memory, and social consequence. Reach for this record when characters are reacting in ways their history, resentment, loyalty, or fear would not actually support and the damage still matches a holding cluster that can still be contained.",
   "detection_signals": [
-    "Primary indicator: interpersonal logic, motivation consistency, and response credibility defect is observable at medium-holding level.",
-    "Cause trace indicates character response logic diverged from established motives, trust history, or status dynamics.",
-    "Post-edit replay still reproduces relational_incoherence symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Bond logic: The holding defect appears when a short interaction corridor keeps spending trust, fear, or resentment at mutually incompatible levels.",
+    "Instead of generic cluster spread, look for one concession, refusal, or memory cue that retuned nearby responses to the wrong emotional debt.",
+    "You still have a bounded repair if you can name the first mis-set response, the next copied reaction, and the last beat that needs no wider arc surgery.",
+    "If the corridor cannot be bounded around those response debts, the problem is already moving beyond holding-tier relational repair."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies relational_incoherence failure evidence for medium-holding handling.",
-      "use_case": "diagnostics"
+      "guidance": "Bond logic: Track the damaged response corridor by listing where trust, fear, duty, or grievance is currently over- or under-paid.",
+      "use_case": "bond_audit"
     },
     {
-      "guidance": "Guides operative repair sequencing for relational_incoherence.",
-      "use_case": "repair"
+      "guidance": "Reset the first mis-set response and then tune the neighboring concessions, evasions, and refusals to the corrected emotional debt.",
+      "use_case": "response_rebuild"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Confirm the corridor repair preserves longer-arc tension instead of over-healing or over-poisoning the bond.",
+      "use_case": "arc_watch"
+    },
+    {
+      "guidance": "Fail open if one nearby reaction still needs a private motive excuse to fit the repaired bond state.",
+      "use_case": "credibility_gate"
     }
   ],
-  "escalation_rule": "Escalate after bounded chapter reconcile pass if confidence remains medium-low. Category trigger: escalate when relational_incoherence resolution changes governing project truth.",
+  "escalation_rule": "Bond logic: Escalate when the local response corridor cannot settle on one believable trust-and-debt pattern without rewriting outside the mapped reactions. Route to human review if a second nearby motive lane still contradicts the repaired bond state.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "likely_cause": "character response logic diverged from established motives, trust history, or status dynamics",
+  "genre_specific_notes": [
+    "Romance, family drama, and intrigue all punish unearned trust or unearned hostility immediately.",
+    "Keep the containment line tight; over-spreading the fix is its own failure mode."
+  ],
+  "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+  "likely_cause": "a short cluster of revisions taught nearby scenes the wrong interpersonal baseline",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for relational_incoherence remediation at medium-holding severity.",
-      "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
+      "rationale": "This scene context exposes whether the fix actually restores trust cost, motive-response logic, bond memory, and social consequence inside live dramatic pressure.",
+      "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
       "relation": "situational_context"
     },
     {
       "family": "voice_pack",
-      "rationale": "Anchors behavior while repairing relational_incoherence.",
-      "record_id": "VP-MSC-CULT-V1",
-      "relation": "voice_alignment_reference"
+      "rationale": "Useful when mistrust and guarded loyalty must remain legible inside containment work.",
+      "record_id": "VP-GRD-SECOND-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=relational_incoherence; severity_variant=MEDIUM-HOLDING; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Bond logic: 2026-04 corrective follow-up: PREC-RELN-MEDIUM-HOLDING-V1 was rebuilt again around response-corridor debt repair, mis-set reaction cleanup, and motive-lane bounding instead of shared containment-shell prose. This version records relational corridor repair.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -58,29 +66,29 @@
   },
   "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for relational_incoherence triage/execution at medium-holding tier.",
-    "failure_if_ignored": "Ignoring this precedent allows relational_incoherence damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy motive_medium_holding and fail open to human review if gates fail."
+    "downstream_use": "Bond logic: Turns the problem into response-corridor debt repair rather than generic containment rhetoric.",
+    "failure_if_ignored": "Nearby scenes will keep inheriting a false trust or grievance level because one mis-set response still anchors the corridor.",
+    "repair_guidance": "Bond logic: Repair the first false response, re-tune neighboring reactions to that corrected debt level, and stop if the corridor still needs hidden motive scaffolding."
   },
   "repair_steps": [
-    "Identify first governing beat where relational_incoherence diverges.",
-    "Apply motive repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by relational_incoherence repair."
+    "Map the small cluster where one unbelievable response has started teaching later beats the wrong bond state.",
+    "Repair the earliest trust or grievance signal, then bring nearby reactions back into line with that corrected relational ledger.",
+    "Contain the fix by confirming the cluster now shows one coherent expectation pattern between the characters."
   ],
-  "repair_strategy": "motive_medium_holding",
-  "scene_specific_notes": [],
+  "repair_strategy": "repair_relationship_logic",
+  "scene_specific_notes": [
+    "Gesture, silence, concession, and refusal should all point to the same repaired bond state."
+  ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "contained to one chapter but actively destabilizing adjacent beats if deferred; category focus: interpersonal logic, motivation consistency, and response credibility.",
+  "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on bond history, response credibility, motive alignment, trust cost, and social consequence.",
   "severity": "medium",
   "support_strength": "medium",
   "validation_checks": [
-    "Category check: verify interpersonal logic, motivation consistency, and response credibility constraints now hold.",
-    "Severity check: confirm repaired scope matches medium-holding expectations.",
-    "Downstream check: no adjacent beat regresses after relational_incoherence repair."
+    "Validate that each response in the holding cluster now reflects one coherent relational ledger.",
+    "Check that no nearby beat still presumes the obsolete trust, resentment, or obligation level.",
+    "Confirm containment did not erase productive tension while repairing credibility."
   ],
-  "voice_specific_notes": [
-    "Voice guardrail: ensure relational_incoherence repair does not flatten speaker cadence."
-  ],
-  "when_regeneration_is_required": "Regenerate when relational_incoherence cannot be repaired without recurring failures or cross-chapter collateral under medium-holding posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores interpersonal logic, motivation consistency, and response credibility and downstream checks pass for medium-holding."
+  "voice_specific_notes": [],
+  "when_regeneration_is_required": "Bond logic: Regeneration is required when restoring one believable response corridor still leaves the next cluster owing a different bond reality.",
+  "when_surgical_fix_is_enough": "Bond logic: Holding-tier repair is enough only when the response corridor now spends trust, fear, and obligation at one believable level and no adjacent beat secretly reopens the false bond state."
 }

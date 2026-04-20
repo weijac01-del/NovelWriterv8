@@ -1,55 +1,58 @@
 {
   "continuity_risks": [
-    "Partial voice_collapse fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of voice_collapse may destabilize adjacent quality dimensions.",
-    "voice_collapse at critical-global can dislocate linked constructs if cross-family references are not revalidated."
+    "A baseline reset can split voice truth if prompts, notes, and prose disagree about signature markers.",
+    "Project-wide voice repair can preserve flattening if regenerated scenes still use the old neutral cadence law."
   ],
   "defect_category": "voice_collapse",
-  "definition": "Operational repair precedent for voice_collapse at critical-global severity focused on speaker distinctiveness, cadence, and interiority signature continuity.",
+  "definition": "Idiolect trace: Use this CRITICAL-GLOBAL voice collapse precedent when a speaker or narrator now sounds like the neutral prose layer instead of themselves; the real repair surface is idiolect markers, cadence, silence behavior, and interiority signature, not generic cleanup.",
   "detection_signals": [
-    "Primary indicator: speaker distinctiveness, cadence, and interiority signature continuity defect is observable at critical-global level.",
-    "Cause trace indicates speaker idiolect markers were flattened by normalization edits and lost distinctive interiority patterns.",
-    "Post-edit replay still reproduces voice_collapse symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Idiolect trace: The defect now touches governing project truth instead of a local execution lane.",
+    "Because voice governance drifted across project lanes and major speakers lost their shared baseline definitions, multiple surfaces disagree about idiolect markers, cadence, silence behavior, and interiority signature at the same time.",
+    "The breach cannot be judged honestly until baseline authority is frozen and reissued."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies voice_collapse failure evidence for critical-global handling.",
-      "use_case": "diagnostics"
+      "guidance": "Idiolect trace: Freeze baseline evidence for idiolect markers, cadence, silence behavior, and interiority signature and identify which source still owns authority.",
+      "use_case": "idiolect_probe"
     },
     {
-      "guidance": "Guides operative repair sequencing for voice_collapse.",
-      "use_case": "repair"
+      "guidance": "Use re-anchor_voice to restore one governing truth before dependent prose or planning gets rebuilt.",
+      "use_case": "signature_rebuild"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Maintain a baseline watch until regeneration scope, canon truth, and dependent materials all line up.",
+      "use_case": "speaker_guard"
+    },
+    {
+      "guidance": "Block promotion until the same baseline now appears across every affected project lane.",
+      "use_case": "readback_gate"
     }
   ],
-  "escalation_rule": "Immediate human escalation mandatory before any commit. Category trigger: escalate when voice_collapse resolution changes governing project truth.",
+  "escalation_rule": "Idiolect trace: Escalate the moment baseline authority for idiolect markers, cadence, silence behavior, and interiority signature still forks after reconciliation. Human review is mandatory because this tier changes canon authority, shared truth, or regeneration scope.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Genre sensitivity: ensure voice_collapse repair preserves consequence signaling."
+    "Close POV and dialogue-heavy material lose identity at sentence level when voice collapses.",
+    "Baseline recovery has to stay honest across every governing lane; do not certify partial coherence."
   ],
-  "human_review_trigger": "voice_collapse requires adjudication when repair alters canonical commitments. Human review mandatory with adjudication record.",
-  "likely_cause": "speaker idiolect markers were flattened by normalization edits and lost distinctive interiority patterns",
+  "human_review_trigger": "Human review is mandatory because this tier changes governing truth or project-wide coherence and cannot be accepted on automated confidence alone.",
+  "likely_cause": "voice governance drifted across project lanes and major speakers lost their shared baseline definitions",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for voice_collapse remediation at critical-global severity.",
-      "record_id": "SLX-TRNS-FALSE-REASSURANCE-V1",
+      "rationale": "Use the linked scene record to test whether idiolect markers, cadence, silence behavior, and interiority signature now behaves truthfully under the current repair posture.",
+      "record_id": "SLX-INST-SURVEILLANCE-HANDOFF-V1",
       "relation": "situational_context"
     },
     {
       "family": "voice_pack",
-      "rationale": "Anchors behavior while repairing voice_collapse.",
-      "record_id": "VP-EVS-SURVIVOR-V1",
-      "relation": "voice_alignment_reference"
+      "rationale": "Useful when project-wide voice law must be restated around formality, precision, and interior reserve.",
+      "record_id": "VP-IDF-JUDGE-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=voice_collapse; severity_variant=CRITICAL-GLOBAL; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Idiolect trace: 2026-04 corrective follow-up: PREC-VOICE-CRITICAL-GLOBAL-V1 was reauthored again to strip deeper shell reuse out of idiolect markers, cadence, silence behavior, and interiority signature at CRITICAL-GLOBAL scale. This version records baseline authority reset and dependent-material reconciliation.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -62,29 +65,31 @@
   },
   "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for voice_collapse triage/execution at critical-global tier.",
-    "failure_if_ignored": "Ignoring this precedent allows voice_collapse damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy voice_critical_global and fail open to human review if gates fail."
+    "downstream_use": "Idiolect trace: Defines how governing-baseline recovery has to restore idiolect markers, cadence, silence behavior, and interiority signature before the project can trust any derived material again.",
+    "failure_if_ignored": "Project truth around idiolect markers, cadence, silence behavior, and interiority signature will stay split across prose, planning, and canon surfaces.",
+    "repair_guidance": "Idiolect trace: Use re-anchor_voice to reset authority first; if the baseline still forks, stop and escalate instead of pretending the package is clean."
   },
   "repair_steps": [
-    "Identify first governing beat where voice_collapse diverges.",
-    "Apply voice repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by voice_collapse repair."
+    "Freeze the governing voice references, archetype controls, and narrator commitments before editing chapters.",
+    "Re-establish the project-wide signature set for major speakers and the narrator so every lane shares the same voice law again.",
+    "Regenerate any section whose expressive identity depends on the broken voice baseline and cannot be honestly recovered line by line."
   ],
-  "repair_strategy": "voice_critical_global",
-  "scene_specific_notes": [],
+  "repair_strategy": "re-anchor_voice",
+  "scene_specific_notes": [
+    "Speech, silence, and interiority should belong to the same person again after the fix."
+  ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "systemic failure touching major governing truth and project-wide coherence; category focus: speaker distinctiveness, cadence, and interiority signature continuity.",
+  "scope_of_damage": "systemic failure that touches governing truth, shared canon, or project-wide coherence with category emphasis on idiolect markers, cadence, lexical habits, silence patterns, and interiority signature.",
   "severity": "critical",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify speaker distinctiveness, cadence, and interiority signature continuity constraints now hold.",
-    "Severity check: confirm repaired scope matches critical-global expectations.",
-    "Downstream check: no adjacent beat regresses after voice_collapse repair."
+    "Confirm voice references, planning notes, and manuscript execution now agree on the signature set for each major speaker.",
+    "Check that no project lane still teaches the flattened voice baseline.",
+    "Verify regenerated scenes carry the restored voice law consistently across dialogue and narration."
   ],
   "voice_specific_notes": [
-    "Voice guardrail: ensure voice_collapse repair does not flatten speaker cadence."
+    "Restore signature, not just vividness."
   ],
-  "when_regeneration_is_required": "Regenerate when voice_collapse cannot be repaired without recurring failures or cross-chapter collateral under critical-global posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores speaker distinctiveness, cadence, and interiority signature continuity and downstream checks pass for critical-global."
+  "when_regeneration_is_required": "Idiolect trace: Regenerate when the baseline cannot be restored for idiolect markers, cadence, silence behavior, and interiority signature without rebuilding dependent chapters or planning artifacts.",
+  "when_surgical_fix_is_enough": "Idiolect trace: Baseline work is enough only when one governing version of idiolect markers, cadence, silence behavior, and interiority signature now appears everywhere that claims authority."
 }

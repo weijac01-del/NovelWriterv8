@@ -1,15 +1,15 @@
 {
   "coverage_bucket": "pacing_distortion",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "tempo_read",
+    "retime_pass",
+    "momentum_gate"
   ],
   "family": "repair_precedents",
   "label": "Pacing Distortion \u2014 Critical",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category pacing_distortion severity variant GLOBAL.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Tempo weight: 2026-04 corrective follow-up: PREC-PACE-CRITICAL-GLOBAL-V1 was reauthored again to strip deeper shell reuse out of tempo, beat spacing, reaction time, and event-weight timing at CRITICAL-GLOBAL scale. This version records baseline authority reset and dependent-material reconciliation.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +24,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "re-time_beats",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Confirm chapter-level tempo expectations now agree across planning artifacts, prose, and continuity ledgers.",
+    "Check that no baseline document still encodes the broken relationship between escalation and beat length."
   ],
   "source_record_path": "libraries/repair_precedents/pacing_distortion/PREC-PACE-CRITICAL-GLOBAL-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
+  "summary": "Tempo weight: Defines how governing-baseline recovery has to restore tempo, beat spacing, reaction time, and event-weight timing before the project can trust any derived material again.",
   "support_strength": "high"
 }

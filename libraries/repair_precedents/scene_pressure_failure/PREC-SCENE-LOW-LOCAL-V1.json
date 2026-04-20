@@ -1,53 +1,53 @@
 {
   "continuity_risks": [
-    "A local repair can create a second contradiction if downstream references are not rechecked.",
-    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+    "A local pressure patch can add noise without adding real cost.",
+    "One restored obstacle can still leave the following beat consequence-free."
   ],
   "defect_category": "scene_pressure_failure",
-  "definition": "Operational precedent for repairing scene pressure failure when the defect threatens scene escalation and conflict usefulness.",
+  "definition": "Pressure engine: Treat scene pressure failure at LOW-LOCAL scale as a control problem around obstacle force, countdown bite, resistance mechanics, and consequence pressure. This record is for cases where the scene should be tightening but the resistance engine is no longer making choices costly.",
   "detection_signals": [
-    "Reviewers can point to a concrete scene escalation and conflict usefulness inconsistency.",
-    "The defect changes how later beats are interpreted, not just how they sound.",
-    "Re-evaluation flags the issue repeatedly after superficial edits."
+    "Pressure engine: The local defect lives in one beat where cost, threat, or deadline suddenly stops narrowing choices.",
+    "You should be able to point to the exact easy option, missing consequence, or softened resistance move that made the scene exhale too early.",
+    "The issue stays local only if the next beat regains pressure as soon as that one weak choice becomes costly again."
   ],
   "downstream_uses": [
     {
-      "guidance": "Maps evaluator findings to a concrete repair path.",
-      "use_case": "diagnostics"
+      "guidance": "Pressure engine: Identify the single cheap option or missing cost that broke the squeeze in this beat.",
+      "use_case": "pressure_probe"
     },
     {
-      "guidance": "Supplies repair strategy, steps, and escalation logic.",
-      "use_case": "repair"
+      "guidance": "Restore one concrete obstacle, countdown tick, or social consequence so the beat tightens without rewriting the whole scene.",
+      "use_case": "resistance_rebuild"
     },
     {
-      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Reject the patch if the next beat still offers the same easy exit after the local pressure fix.",
+      "use_case": "stakes_gate"
     }
   ],
-  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "escalation_rule": "Pressure engine: Escalate if one restored cost still leaves the next beat playing as though the obstacle never tightened.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+    "Pressure can come from danger, intimacy, shame, scarcity, or surveillance, but it must actually bite."
   ],
-  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
-  "likely_cause": "the scene retained information but lost pressure mechanics",
+  "human_review_trigger": null,
+  "likely_cause": "one beat lost the obstacle or cost that should have answered the character\u2019s move",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-      "relation": "scene_context"
+      "rationale": "The linked scene is where you verify that repaired obstacle force, countdown bite, resistance mechanics, and consequence pressure still works once action and consequence resume.",
+      "record_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+      "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Repair conversations often need a clean re-entry pattern.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Provides a concrete move shape when pressure should intensify with each exchange.",
+      "record_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category scene_pressure_failure severity variant LOCAL.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Pressure engine: 2026-04 corrective follow-up: PREC-SCENE-LOW-LOCAL-V1 was rebuilt again around single-beat squeeze restoration and missing-cost repair rather than low-tier shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,31 +60,31 @@
   },
   "record_id": "PREC-SCENE-LOW-LOCAL-V1",
   "repair_implication": {
-    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
-    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
-    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+    "downstream_use": "Pressure engine: Treats the defect as one missing-cost repair point instead of a general scene-intensity complaint.",
+    "failure_if_ignored": "That one cheap option will keep draining urgency from the surrounding action until later edits normalize it.",
+    "repair_guidance": "Pressure engine: Repair the missing cost, reread the immediate follow-through, and stop if the squeeze now resumes without broader rewriting."
   },
   "repair_steps": [
-    "Locate the smallest upstream statement that governs the scene pressure failure issue.",
-    "Repair the source beat first instead of only patching the symptom line.",
-    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+    "Identify the beat where resistance disappears or fails to answer the character\u2019s move.",
+    "Insert or clarify the obstacle, ticking cost, or counterforce that should make the local action harder.",
+    "Replay the beat to verify the scene now tightens when the character acts instead of staying flat."
   ],
   "repair_strategy": "rebuild_scene_pressure",
   "scene_specific_notes": [
-    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
+    "Every repaired beat needs to either raise cost, narrow options, or expose the consequence of delay."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "scene escalation and conflict usefulness",
+  "scope_of_damage": "bounded to one beat or a very short span with limited collateral exposure with category emphasis on obstacle force, ticking cost, resistance mechanics, consequence visibility, and pressure escalation.",
   "severity": "low",
-  "support_strength": "high",
+  "support_strength": "medium",
   "validation_checks": [
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift.",
-    "Confirm that the fix preserved the governing Blueprint or planning intent."
+    "Verify the repaired beat now contains a real obstacle, cost, or countdown response.",
+    "Check that the character\u2019s move changes the pressure state instead of bouncing off inert prose.",
+    "Confirm the local fix added mechanics, not just tense adjectives."
   ],
   "voice_specific_notes": [
-    "Re-check the selected voice pack after any heavy repair rewrite."
+    "Sharper pressure should alter line behavior, not replace it with generic shouty prose."
   ],
-  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
-  "when_surgical_fix_is_enough": "A surgical line-level fix and one continuity check usually suffice."
+  "when_regeneration_is_required": "Pressure engine: Regeneration is required when restoring one local cost still leaves the surrounding scene mechanically easy to escape.",
+  "when_surgical_fix_is_enough": "Pressure engine: A local fix is enough only when one repaired obstacle or consequence closes the cheap option and the next beat immediately inherits the restored squeeze."
 }

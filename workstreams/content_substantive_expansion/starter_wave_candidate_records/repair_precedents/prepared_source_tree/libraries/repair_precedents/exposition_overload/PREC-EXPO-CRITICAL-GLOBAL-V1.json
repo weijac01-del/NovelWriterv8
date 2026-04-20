@@ -1,55 +1,55 @@
 {
   "continuity_risks": [
-    "Partial exposition_overload fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of exposition_overload may destabilize adjacent quality dimensions.",
-    "exposition_overload at critical-global can dislocate linked constructs if cross-family references are not revalidated."
+    "Project-wide reveal repair can split truth ownership if planning and prose disagree about when facts land.",
+    "A baseline reset can leave regenerated chapters obeying different information-order rules."
   ],
   "defect_category": "exposition_overload",
-  "definition": "Operational repair precedent for exposition_overload at critical-global severity focused on information weight distribution and revelation delivery control.",
+  "definition": "Payload order: When the scene is trying to deliver too much explanation before the dramatic moment has earned it, this CRITICAL-GLOBAL precedent assumes the fix has to govern reveal burden, payload order, briefing drag, and reader processing load with governing-baseline recovery rather than cosmetic prose repair.",
   "detection_signals": [
-    "Primary indicator: information weight distribution and revelation delivery control defect is observable at critical-global level.",
-    "Cause trace indicates explanatory payload was front-loaded into scenes that should prioritize action or relational motion.",
-    "Post-edit replay still reproduces exposition_overload symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Payload order: Treat this as critical when the project no longer agrees on the reveal-rights matrix that decides which document or scene may disclose which facts and when.",
+    "The failure is global once Blueprint, planning, and prose each publish a different answer to who may front-load, defer, or recap the same information.",
+    "What must be reconciled here is the project's reveal-rights matrix, not merely one scene's explanation density.",
+    "If one authoritative disclosure law cannot be reissued and inherited across all owning materials, the package still fails open."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies exposition_overload failure evidence for critical-global handling.",
-      "use_case": "diagnostics"
+      "guidance": "Payload order: Freeze the authoritative reveal-rights matrix and list every surface still teaching a rival disclosure order or recap entitlement.",
+      "use_case": "payload_triage"
     },
     {
-      "guidance": "Guides operative repair sequencing for exposition_overload.",
-      "use_case": "repair"
+      "guidance": "Reissue one governing disclosure law and rebuild dependent chapters, plans, and aids so the same facts are revealed under the same dramatic permissions.",
+      "use_case": "resequence_plan"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Block promotion until no authoritative lane still front-loads or withholds facts according to the obsolete reveal-rights matrix.",
+      "use_case": "clarity_gate"
     }
   ],
-  "escalation_rule": "Immediate human escalation mandatory before any commit. Category trigger: escalate when exposition_overload resolution changes governing project truth.",
+  "escalation_rule": "Payload order: Escalate when any authoritative project lane still teaches a rival reveal-rights matrix after reconciliation. Human review is mandatory because this resets project-wide disclosure authority.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Genre sensitivity: ensure exposition_overload repair preserves consequence signaling."
+    "Any genre with secrets or systems depends on reveal timing, not just on factual completeness.",
+    "Baseline recovery has to stay honest across every governing lane; do not certify partial coherence."
   ],
-  "human_review_trigger": "exposition_overload requires adjudication when repair alters canonical commitments. Human review mandatory with adjudication record.",
-  "likely_cause": "explanatory payload was front-loaded into scenes that should prioritize action or relational motion",
+  "human_review_trigger": "Human review is mandatory because this tier changes governing truth or project-wide coherence and cannot be accepted on automated confidence alone.",
+  "likely_cause": "project-wide reveal policy drifted into exposition-first delivery across multiple surfaces",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for exposition_overload remediation at critical-global severity.",
-      "record_id": "SLX-DECA-STATUS-NEGOTIATION-V1",
+      "rationale": "Use scene context here to prove the correction for reveal burden, payload order, briefing drag, and reader processing load survives outside isolated line editing.",
+      "record_id": "SLX-CERM-URGENT-INSTRUCTION-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting exposition_overload repair.",
-      "record_id": "PPP-HOSTILE-STATUS-ASYMMETRY-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Useful when the reveal architecture itself must be re-governed across multiple lanes.",
+      "record_id": "PPP-INSTRUCT-STATUS-ASYMMETRY-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=exposition_overload; severity_variant=CRITICAL-GLOBAL; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Payload order: 2026-04 corrective follow-up: PREC-EXPO-CRITICAL-GLOBAL-V1 was rebuilt again around reveal-rights reconciliation, disclosure authority, and project-wide information-law recovery rather than critical-shell prose.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -62,29 +62,31 @@
   },
   "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for exposition_overload triage/execution at critical-global tier.",
-    "failure_if_ignored": "Ignoring this precedent allows exposition_overload damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy revelation_critical_global and fail open to human review if gates fail."
+    "downstream_use": "Payload order: Frames the defect as project-wide reveal-rights reconciliation across disclosure timing and recap permissions.",
+    "failure_if_ignored": "Different project surfaces will keep teaching incompatible answers to who may reveal, defer, or recap the same facts.",
+    "repair_guidance": "Payload order: Reconcile the governing reveal-rights matrix first, rebuild dependent materials from that matrix, and fail open if one authoritative lane still publishes a rival disclosure law."
   },
   "repair_steps": [
-    "Identify first governing beat where exposition_overload diverges.",
-    "Apply revelation repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by exposition_overload repair."
+    "Freeze the governing reveal architecture and identify where project-wide information delivery lost its sequence discipline.",
+    "Re-establish what the reader is allowed to know, when they are allowed to know it, and which document owns each reveal.",
+    "Regenerate chapters or planning materials whose logic depends on the collapsed exposition baseline."
   ],
-  "repair_strategy": "revelation_critical_global",
+  "repair_strategy": "compress_exposition",
   "scene_specific_notes": [
-    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving exposition_overload."
+    "After repair, information should arrive because the beat needs it, not because the author needs it stored."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "systemic failure touching major governing truth and project-wide coherence; category focus: information weight distribution and revelation delivery control.",
+  "scope_of_damage": "systemic failure that touches governing truth, shared canon, or project-wide coherence with category emphasis on reveal density, explanatory drag, payload ordering, and burden on the reader\u2019s working memory.",
   "severity": "critical",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify information weight distribution and revelation delivery control constraints now hold.",
-    "Severity check: confirm repaired scope matches critical-global expectations.",
-    "Downstream check: no adjacent beat regresses after exposition_overload repair."
+    "Confirm the governing reveal architecture now matches Blueprint, chapter planning, and prose execution.",
+    "Check that no surface still teaches the collapsed \u201cexplain now, dramatize later\u201d baseline.",
+    "Verify regenerated materials respect the restored information-order law across the whole project."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when exposition_overload cannot be repaired without recurring failures or cross-chapter collateral under critical-global posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores information weight distribution and revelation delivery control and downstream checks pass for critical-global."
+  "voice_specific_notes": [
+    "Compression should not turn every speaker into the same explanatory instrument."
+  ],
+  "when_regeneration_is_required": "Payload order: Regeneration is required when the restored disclosure law still leaves dependent materials carrying incompatible reveal timing or recap permissions.",
+  "when_surgical_fix_is_enough": "Payload order: Baseline recovery is enough only when one governing reveal-rights matrix now controls every authoritative disclosure order and recap permission used by the project."
 }

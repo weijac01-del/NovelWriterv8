@@ -8,6 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from .diction_validator import validate_diction_pack
 from .models import (
     DictionDomainRecord,
     FamilyValidationReport,
@@ -22,8 +23,8 @@ from .models import (
     SceneLexiconRecord,
     VoiceArchetypeRecord,
 )
-from .diction_validator import validate_diction_pack
 from .phrase_pattern_validator import validate_phrase_pattern_pack
+from .repair_precedent_validator import validate_repair_precedents
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 CONTENT_ROOT = REPO_ROOT / "content"
@@ -221,13 +222,23 @@ def _score_thickness(records: list[LoadedRecord]) -> tuple[int, list[str]]:
             failures.append(f"{record.record_id} lacks downstream uses.")
 
     if records and records[0].family == "phrase_pattern_pack":
-        phrase_records = [loaded.record for loaded in records if isinstance(loaded.record, PhrasePatternRecord)]
+        phrase_records = [
+            loaded.record for loaded in records if isinstance(loaded.record, PhrasePatternRecord)
+        ]
         phrase_report = validate_phrase_pattern_pack(phrase_records)
         failures.extend(phrase_report.failure_reasons)
     if records and records[0].family == "diction_pack":
-        diction_records = [loaded.record for loaded in records if isinstance(loaded.record, DictionDomainRecord)]
+        diction_records = [
+            loaded.record for loaded in records if isinstance(loaded.record, DictionDomainRecord)
+        ]
         diction_report = validate_diction_pack(diction_records)
         failures.extend(diction_report.failure_reasons)
+    if records and records[0].family == "repair_precedents":
+        repair_records = [
+            loaded.record for loaded in records if isinstance(loaded.record, RepairPrecedentRecord)
+        ]
+        repair_report = validate_repair_precedents(repair_records)
+        failures.extend(repair_report.failure_reasons)
 
     return (5, []) if not failures else (0, failures)
 
@@ -739,6 +750,25 @@ def validate_promoted_library_outputs(repo_root: Path | None = None) -> dict[str
                 raise LibraryContentError(
                     "Diction runtime records are too generic or incoherent: "
                     + "; ".join(diction_report.failure_reasons)
+                )
+        if family == "repair_precedents":
+            repair_records = [
+                loaded.record
+                for loaded in family_records[family]
+                if isinstance(loaded.record, RepairPrecedentRecord)
+            ]
+            runtime_records = [
+                RuntimeOptionRecord.model_validate(runtime_file["payload"])
+                for runtime_file in expected_state["runtime_files"].values()
+            ]
+            repair_report = validate_repair_precedents(
+                repair_records,
+                runtime_records=runtime_records,
+            )
+            if repair_report.failure_reasons:
+                raise LibraryContentError(
+                    "Repair precedent runtime records are too generic or incoherent: "
+                    + "; ".join(repair_report.failure_reasons)
                 )
     expected_editorial_catalog = {
         "schema_version": "library.runtime-option-catalog.v1",

@@ -1,53 +1,58 @@
 {
   "continuity_risks": [
-    "A local repair can create a second contradiction if downstream references are not rechecked.",
-    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+    "Project-wide contradiction repair can split canon authority if one document lane keeps the obsolete branch.",
+    "Global reconciliation can preserve invalid motivations if regenerated scenes still remember the discarded truth."
   ],
   "defect_category": "contradiction",
-  "definition": "Operational precedent for repairing contradiction when the defect threatens mutually incompatible assertions at scene or chapter scope.",
+  "definition": "Canon split: CRITICAL-GLOBAL contradiction work belongs to fact ownership, canon branch selection, reaction logic, and consequence alignment. Reach for this record when two incompatible statements are being asked to survive as if they were both true and the damage still matches governing baseline truth across the project.",
   "detection_signals": [
-    "Reviewers can point to a concrete mutually incompatible assertions at scene or chapter scope inconsistency.",
-    "The defect changes how later beats are interpreted, not just how they sound.",
-    "Re-evaluation flags the issue repeatedly after superficial edits."
+    "Canon split: The failure has crossed into canon-scale or project-scale coherence debt.",
+    "The repo is now holding more than one baseline for fact ownership, canon branch selection, reaction logic, and consequence alignment, which means ordinary patch logic is no longer enough.",
+    "Any fix must reconcile authority before prose can be trusted again."
   ],
   "downstream_uses": [
     {
-      "guidance": "Maps evaluator findings to a concrete repair path.",
-      "use_case": "diagnostics"
+      "guidance": "Canon split: Collect the authoritative sources that still claim ownership of fact ownership, canon branch selection, reaction logic, and consequence alignment and expose where they disagree.",
+      "use_case": "claim_sort"
     },
     {
-      "guidance": "Supplies repair strategy, steps, and escalation logic.",
-      "use_case": "repair"
+      "guidance": "Use patch_text to reconcile baseline truth before downstream material is trusted again.",
+      "use_case": "truth_rewrite"
     },
     {
-      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Maintain a baseline watch until regeneration scope, canon truth, and dependent materials all line up.",
+      "use_case": "reaction_audit"
+    },
+    {
+      "guidance": "Treat every affected lane as blocked until the restored baseline matches everywhere it should.",
+      "use_case": "canon_gate"
     }
   ],
-  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "escalation_rule": "Canon split: If canon, planning, and prose do not align on one governing truth for fact ownership, canon branch selection, reaction logic, and consequence alignment, treat the case as escalated by default. Human review is mandatory because this tier changes canon authority, shared truth, or regeneration scope.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+    "Mystery, political, and revelation-heavy scenes need an unmistakable winner once contradictory facts collide.",
+    "Baseline recovery has to stay honest across every governing lane; do not certify partial coherence."
   ],
-  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
-  "likely_cause": "later beats overwrite earlier truth conditions",
+  "human_review_trigger": "Human review is mandatory because this tier changes governing truth or project-wide coherence and cannot be accepted on automated confidence alone.",
+  "likely_cause": "canon authority diverged across Blueprint, planning, and prose after a major truth change",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-      "relation": "scene_context"
+      "rationale": "This scene context exposes whether the fix actually restores fact ownership, canon branch selection, reaction logic, and consequence alignment inside live dramatic pressure.",
+      "record_id": "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
+      "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Repair conversations often need a clean re-entry pattern.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Useful when the governing baseline must be restated across multiple public-facing beats.",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category contradiction severity variant GLOBAL.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Canon split: 2026-04 corrective follow-up: PREC-CONTR-CRITICAL-GLOBAL-V1 now uses category- and severity-specific field architecture for fact ownership, canon branch selection, reaction logic, and consequence alignment instead of the prior shared shell. This version records baseline authority reset and dependent-material reconciliation.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,31 +65,31 @@
   },
   "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
   "repair_implication": {
-    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
-    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
-    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+    "downstream_use": "Canon split: Treats fact ownership, canon branch selection, reaction logic, and consequence alignment as a baseline authority crisis rather than a content-editing task.",
+    "failure_if_ignored": "Every downstream lane will keep inheriting different truths for fact ownership, canon branch selection, reaction logic, and consequence alignment.",
+    "repair_guidance": "Canon split: Use patch_text to reconcile authority before touching dependent material, and stop immediately if two baselines remain."
   },
   "repair_steps": [
-    "Locate the smallest upstream statement that governs the contradiction issue.",
-    "Repair the source beat first instead of only patching the symptom line.",
-    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+    "Freeze the governing source of truth and identify which canon layer overruled the rest of the project.",
+    "Reconcile outline, Blueprint, prose, and runtime references so the same fact hierarchy exists everywhere again.",
+    "Regenerate any section whose emotional logic or downstream planning was built on the discarded contradiction branch."
   ],
   "repair_strategy": "patch_text",
   "scene_specific_notes": [
-    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
+    "The repaired scene has to show one surviving truth through reactions, stakes, and physical evidence."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "mutually incompatible assertions at scene or chapter scope",
+  "scope_of_damage": "systemic failure that touches governing truth, shared canon, or project-wide coherence with category emphasis on claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation.",
   "severity": "critical",
   "support_strength": "high",
   "validation_checks": [
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift.",
-    "Confirm that the fix preserved the governing Blueprint or planning intent."
+    "Confirm Blueprint truth, planning documents, prose, and runtime references now encode the same canon fact.",
+    "Check that no governing document still grants authority to the discarded contradiction branch.",
+    "Verify regenerated sections no longer import stakes, motives, or outcomes from the invalid truth line."
   ],
   "voice_specific_notes": [
-    "Re-check the selected voice pack after any heavy repair rewrite."
+    "Keep characters sounding like themselves while you remove the losing fact branch."
   ],
-  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
-  "when_surgical_fix_is_enough": "Treat the defect as chapter-threatening and plan bounded regeneration if repair cannot restore trust quickly."
+  "when_regeneration_is_required": "Canon split: Choose regeneration if competing authorities for fact ownership, canon branch selection, reaction logic, and consequence alignment still exist after baseline reconciliation.",
+  "when_surgical_fix_is_enough": "Canon split: Only skip regeneration if restoring baseline truth also reconciles every authoritative surface that speaks for fact ownership, canon branch selection, reaction logic, and consequence alignment."
 }

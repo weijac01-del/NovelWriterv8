@@ -1,15 +1,16 @@
 {
   "coverage_bucket": "relational_incoherence",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "bond_audit",
+    "response_rebuild",
+    "arc_watch",
+    "credibility_gate"
   ],
   "family": "repair_precedents",
   "label": "Relational Incoherence \u2014 Medium",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category relational_incoherence severity variant HOLDING.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Bond logic: 2026-04 corrective follow-up: PREC-RELN-MEDIUM-HOLDING-V1 was rebuilt again around response-corridor debt repair, mis-set reaction cleanup, and motive-lane bounding instead of shared containment-shell prose. This version records relational corridor repair.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +25,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "repair_relationship_logic",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Validate that each response in the holding cluster now reflects one coherent relational ledger.",
+    "Check that no nearby beat still presumes the obsolete trust, resentment, or obligation level."
   ],
   "source_record_path": "libraries/repair_precedents/relational_incoherence/PREC-RELN-MEDIUM-HOLDING-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
-  "support_strength": "high"
+  "summary": "Bond logic: Turns the problem into response-corridor debt repair rather than generic containment rhetoric.",
+  "support_strength": "medium"
 }

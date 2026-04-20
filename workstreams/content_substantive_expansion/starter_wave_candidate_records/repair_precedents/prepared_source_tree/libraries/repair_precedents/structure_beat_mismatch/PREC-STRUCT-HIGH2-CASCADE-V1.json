@@ -1,53 +1,55 @@
 {
   "continuity_risks": [
-    "Partial structure_beat_mismatch fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of structure_beat_mismatch may destabilize adjacent quality dimensions.",
-    "structure_beat_mismatch at high2-cascade can dislocate linked constructs if cross-family references are not revalidated."
+    "Cascade realignment can uncover several latent payoffs that no longer have valid setup support.",
+    "Propagating order changes too bluntly can flatten purposeful variation in scene rhythm."
   ],
   "defect_category": "structure_beat_mismatch",
-  "definition": "Operational repair precedent for structure_beat_mismatch at high2-cascade severity focused on beat ordering, placement fidelity, and structural function integrity.",
+  "definition": "Beat slotting: When the beat is doing the wrong story job for the slot where it currently sits, this HIGH2-CASCADE precedent assumes the fix has to govern setup/payoff order, hinge placement, scene function, and sequence role with source-first propagation repair rather than cosmetic prose repair.",
   "detection_signals": [
-    "Primary indicator: beat ordering, placement fidelity, and structural function integrity defect is observable at high2-cascade level.",
-    "Cause trace indicates events are placed at structurally wrong beats relative to intended story framework.",
-    "Post-edit replay still reproduces structure_beat_mismatch symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Beat slotting: Identify the first misplaced hinge, payoff, or aftermath beat that taught later scenes the wrong structural job.",
+    "The cascade is real when downstream scenes still arrive as if setup, reversal, or payoff timing were ordered according to that original slotting mistake.",
+    "A source correction is fake if later beats still require the obsolete job order to keep their entrances, reveals, or callbacks legible.",
+    "Treat the issue as propagation once multiple dependent beats still derive structural timing from the original slotting error."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies structure_beat_mismatch failure evidence for high2-cascade handling.",
-      "use_case": "diagnostics"
+      "guidance": "Beat slotting: Build a job-order map showing which downstream beats still think they are setup, hinge, payoff, or aftermath in the obsolete sequence.",
+      "use_case": "beat_audit"
     },
     {
-      "guidance": "Guides operative repair sequencing for structure_beat_mismatch.",
-      "use_case": "repair"
+      "guidance": "Repair the source slot first, then republish the corrected job order through each dependent beat and callback.",
+      "use_case": "slot_realign"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Fail open if one downstream beat still needs the obsolete slot order to explain its function.",
+      "use_case": "architecture_gate"
     }
   ],
-  "escalation_rule": "Escalate immediately after root-cause mapping; require human gate before commit. Category trigger: escalate when structure_beat_mismatch resolution changes governing project truth.",
+  "escalation_rule": "Beat slotting: Escalate when the corrected source slot still leaves downstream beats operating from the obsolete structural job order. Human review is required once more than one dependent timing lane must be realigned.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "human_review_trigger": "structure_beat_mismatch requires adjudication when repair alters canonical commitments. Human review required for acceptance due to cascade risk.",
-  "likely_cause": "events are placed at structurally wrong beats relative to intended story framework",
+  "genre_specific_notes": [
+    "Readers forgive unusual shape; they do not forgive payoff before setup or aftermath before the hinge.",
+    "Check later payoffs, callbacks, and recap beats; cascade repair fails when only the source beat changes."
+  ],
+  "human_review_trigger": "Human review is required once a cascade map exists, because stopping the chain often changes multiple downstream commitments at once.",
+  "likely_cause": "an early slotting error propagated through setup and payoff timing across multiple beats",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for structure_beat_mismatch remediation at high2-cascade severity.",
-      "record_id": "SLX-SUBE-PREVIOLENCE-HUSH-V1",
+      "rationale": "Use scene context here to prove the correction for setup/payoff order, hinge placement, scene function, and sequence role survives outside isolated line editing.",
+      "record_id": "SLX-SUBE-EVIDENCE-SEARCH-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting structure_beat_mismatch repair.",
-      "record_id": "PPP-CONFESS-MISREAD-SIGNAL-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Useful when cascade slotting repair needs an explicit downstream consequence ledger.",
+      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=structure_beat_mismatch; severity_variant=HIGH2-CASCADE; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Beat slotting: 2026-04 corrective follow-up: PREC-STRUCT-HIGH2-CASCADE-V1 was rebuilt again around job-order propagation, dependent slot realignment, and structural timing repair rather than generic cascade-shell prose. This version records structure propagation control.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,27 +62,31 @@
   },
   "record_id": "PREC-STRUCT-HIGH2-CASCADE-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for structure_beat_mismatch triage/execution at high2-cascade tier.",
-    "failure_if_ignored": "Ignoring this precedent allows structure_beat_mismatch damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy beat_high2_cascade and fail open to human review if gates fail."
+    "downstream_use": "Beat slotting: Frames the defect as job-order propagation through dependent setup, hinge, payoff, and aftermath beats rather than as generic cascade rhetoric.",
+    "failure_if_ignored": "Later beats will keep entering with the wrong structural job, so the repaired source slot will be undermined by obsolete timing assumptions downstream.",
+    "repair_guidance": "Beat slotting: Reissue the corrected structural job at the source, walk the job-order map, and stop if one later beat still depends on the obsolete slot timing."
   },
   "repair_steps": [
-    "Identify first governing beat where structure_beat_mismatch diverges.",
-    "Apply beat repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by structure_beat_mismatch repair."
+    "Create a beat-order cascade map showing how one misplaced structural job distorted later setup, payoff, or reversal timing.",
+    "Reset the source slotting decision, then propagate the corrected beat order through each dependent scene turn.",
+    "Audit the repaired chain for stray payoffs without setup, setups without payoff, or reversals that still arrive in the wrong lane."
   ],
-  "repair_strategy": "beat_high2_cascade",
-  "scene_specific_notes": [],
+  "repair_strategy": "re-align_structure",
+  "scene_specific_notes": [
+    "Setup, hinge, and aftermath must read as different jobs once the slotting is repaired."
+  ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "multi-beat propagation spanning chapter boundaries with compounding collateral risk; category focus: beat ordering, placement fidelity, and structural function integrity.",
+  "scope_of_damage": "multi-beat cascade exposure where one bad source decision is already contaminating follow-on beats with category emphasis on turn placement, setup/payoff order, sequence role, and whether the beat is serving the promised structural function.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify beat ordering, placement fidelity, and structural function integrity constraints now hold.",
-    "Severity check: confirm repaired scope matches high2-cascade expectations.",
-    "Downstream check: no adjacent beat regresses after structure_beat_mismatch repair."
+    "Walk the beat-order cascade map and confirm each downstream scene now inherits the corrected slotting.",
+    "Check for hidden structural debt such as callbacks waiting on a setup that still arrives too late.",
+    "Verify the cascade repair did not flatten deliberate asymmetry into mechanical regularity."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when structure_beat_mismatch cannot be repaired without recurring failures or cross-chapter collateral under high2-cascade posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores beat ordering, placement fidelity, and structural function integrity and downstream checks pass for high2-cascade."
+  "voice_specific_notes": [
+    "Moving a beat should not erase how the characters process that turn."
+  ],
+  "when_regeneration_is_required": "Beat slotting: Regeneration is required when restoring the source slot still leaves too many downstream beats structurally committed to the obsolete order.",
+  "when_surgical_fix_is_enough": "Beat slotting: Cascade repair is enough only when every dependent beat now performs the corrected structural job rather than the obsolete setup/payoff order."
 }

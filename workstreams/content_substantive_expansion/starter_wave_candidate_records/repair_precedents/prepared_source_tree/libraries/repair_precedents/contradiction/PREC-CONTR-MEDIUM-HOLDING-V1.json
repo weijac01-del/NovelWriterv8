@@ -1,51 +1,59 @@
 {
   "continuity_risks": [
-    "Partial contradiction fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of contradiction may destabilize adjacent quality dimensions."
+    "Cluster-level contradiction repair can leave summary lines on the obsolete branch.",
+    "Reconciling the fact can expose a second unsupported inference nearby."
   ],
   "defect_category": "contradiction",
-  "definition": "Operational repair precedent for contradiction at medium-holding severity focused on explicit fact incompatibility and claim-level logical conflict.",
+  "definition": "Canon split: MEDIUM-HOLDING contradiction work belongs to fact ownership, canon branch selection, reaction logic, and consequence alignment. Reach for this record when two incompatible statements are being asked to survive as if they were both true and the damage still matches a holding cluster that can still be contained.",
   "detection_signals": [
-    "Primary indicator: explicit fact incompatibility and claim-level logical conflict defect is observable at medium-holding level.",
-    "Cause trace indicates competing assertions about the same fact survived merge edits and now coexist in canon-visible prose.",
-    "Post-edit replay still reproduces contradiction symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Canon split: The holding-zone version of this defect appears when one short scene cluster keeps alternating between the surviving fact and the discarded one.",
+    "Do not treat it as generic spillover; inspect whether summaries, witness reactions, and recap lines inside the same corridor are still answering different truths.",
+    "The source remains containable when you can name the first sentence that reintroduced the losing branch and the last nearby sentence still echoing it.",
+    "If those boundaries blur together, the contradiction has already escaped the holding lane."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies contradiction failure evidence for medium-holding handling.",
-      "use_case": "diagnostics"
+      "guidance": "Canon split: Build a truth ledger for the damaged corridor showing which lines still speak for the discarded branch.",
+      "use_case": "claim_sort"
     },
     {
-      "guidance": "Guides operative repair sequencing for contradiction.",
-      "use_case": "repair"
+      "guidance": "Rewrite the corridor so witness reactions, summaries, and narration all answer to the same surviving fact.",
+      "use_case": "truth_rewrite"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Check that no nearby beat still spends stakes, suspicion, or grief on the losing branch.",
+      "use_case": "reaction_audit"
+    },
+    {
+      "guidance": "Stop the pass if the corridor still needs one ambiguous line to hold both branches open.",
+      "use_case": "canon_gate"
     }
   ],
-  "escalation_rule": "Escalate after bounded chapter reconcile pass if confidence remains medium-low. Category trigger: escalate when contradiction resolution changes governing project truth.",
+  "escalation_rule": "Canon split: Escalate when the damaged corridor cannot be made to speak one truth without reopening surrounding recap or witness beats. Route to human review if more than one nearby response lane still depends on the losing branch.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "likely_cause": "competing assertions about the same fact survived merge edits and now coexist in canon-visible prose",
+  "genre_specific_notes": [
+    "Mystery, political, and revelation-heavy scenes need an unmistakable winner once contradictory facts collide.",
+    "Keep the containment line tight; over-spreading the fix is its own failure mode."
+  ],
+  "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+  "likely_cause": "a scene cluster inherited mixed canon branches after partial revision cleanup",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for contradiction remediation at medium-holding severity.",
-      "record_id": "SLX-INST-PUBLIC-MASKING-V1",
+      "rationale": "This scene context exposes whether the fix actually restores fact ownership, canon branch selection, reaction logic, and consequence alignment inside live dramatic pressure.",
+      "record_id": "SLX-CERM-FORCED-CONFESSION-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting contradiction repair.",
-      "record_id": "PPP-INSTRUCT-CHECKBACK-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Useful when the contradiction is resolved by forcing one character to state the surviving truth clearly.",
+      "record_id": "PPP-CONFESS-CHECKBACK-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=contradiction; severity_variant=MEDIUM-HOLDING; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Canon split: 2026-04 corrective follow-up: PREC-CONTR-MEDIUM-HOLDING-V1 was rebuilt again around corridor-truth reconciliation, witness-response cleanup, and losing-branch eviction rather than shared containment-shell prose. This version records contradiction-corridor repair.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -58,27 +66,29 @@
   },
   "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for contradiction triage/execution at medium-holding tier.",
-    "failure_if_ignored": "Ignoring this precedent allows contradiction damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy claim_medium_holding and fail open to human review if gates fail."
+    "downstream_use": "Canon split: Turns the defect into a corridor truth-ledger cleanup instead of a generic containment pass.",
+    "failure_if_ignored": "The scene cluster will keep spending tension on two incompatible facts because the losing branch still has local representation.",
+    "repair_guidance": "Canon split: Remove the losing branch from the corridor, retune every nearby reaction to the surviving fact, and stop if one line still needs contradiction as atmosphere."
   },
   "repair_steps": [
-    "Identify first governing beat where contradiction diverges.",
-    "Apply claim repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by contradiction repair."
+    "Map every mention inside the holding cluster that currently points to the losing fact branch.",
+    "Choose the authoritative branch once, then reconcile paraphrase, reaction, and recap lines against that choice.",
+    "Contain the cleanup by confirming no nearby scene summary or planning note still advertises the obsolete version."
   ],
-  "repair_strategy": "claim_medium_holding",
-  "scene_specific_notes": [],
+  "repair_strategy": "patch_text",
+  "scene_specific_notes": [
+    "The repaired scene has to show one surviving truth through reactions, stakes, and physical evidence."
+  ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "contained to one chapter but actively destabilizing adjacent beats if deferred; category focus: explicit fact incompatibility and claim-level logical conflict.",
+  "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation.",
   "severity": "medium",
   "support_strength": "medium",
   "validation_checks": [
-    "Category check: verify explicit fact incompatibility and claim-level logical conflict constraints now hold.",
-    "Severity check: confirm repaired scope matches medium-holding expectations.",
-    "Downstream check: no adjacent beat regresses after contradiction repair."
+    "Validate that every mention inside the holding cluster now names the same surviving truth.",
+    "Check surrounding reactions to ensure characters no longer respond as if the discarded fact were still live.",
+    "Confirm the containment pass removed the contradiction without inventing a second unsupported fact."
   ],
   "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when contradiction cannot be repaired without recurring failures or cross-chapter collateral under medium-holding posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores explicit fact incompatibility and claim-level logical conflict and downstream checks pass for medium-holding."
+  "when_regeneration_is_required": "Canon split: Regeneration is required when reconciling the corridor truth forces broader witness, summary, or stakes rewriting outside the local contradiction corridor.",
+  "when_surgical_fix_is_enough": "Canon split: Holding-tier repair is enough only when every line in the damaged corridor now points to one surviving fact and no nearby response still pays emotional cost to the discarded version."
 }

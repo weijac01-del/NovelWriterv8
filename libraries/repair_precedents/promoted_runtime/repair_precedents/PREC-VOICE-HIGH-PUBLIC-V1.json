@@ -1,15 +1,16 @@
 {
   "coverage_bucket": "voice_collapse",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "idiolect_probe",
+    "signature_rebuild",
+    "speaker_guard",
+    "readback_gate"
   ],
   "family": "repair_precedents",
   "label": "Voice Collapse \u2014 High",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category voice_collapse severity variant PUBLIC.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Idiolect trace: 2026-04 corrective follow-up: PREC-VOICE-HIGH-PUBLIC-V1 was rebuilt again around public speaker-grain restoration and visible signature repair rather than high-public shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +25,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "re-anchor_voice",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Test the repaired section for reader-visible distinctiveness: the speaker should now be identifiable without a name tag.",
+    "Check that public-facing dialogue and interiority agree on the same signature rather than competing voices."
   ],
   "source_record_path": "libraries/repair_precedents/voice_collapse/PREC-VOICE-HIGH-PUBLIC-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
+  "summary": "Idiolect trace: Treats the defect as public speaker-grain restoration rather than as invisible style cleanup.",
   "support_strength": "high"
 }

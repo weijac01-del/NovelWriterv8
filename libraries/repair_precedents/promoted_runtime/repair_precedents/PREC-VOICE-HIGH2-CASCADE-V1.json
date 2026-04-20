@@ -1,15 +1,16 @@
 {
   "coverage_bucket": "voice_collapse",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "idiolect_probe",
+    "signature_rebuild",
+    "speaker_guard",
+    "readback_gate"
   ],
   "family": "repair_precedents",
   "label": "Voice Collapse \u2014 High",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category voice_collapse severity variant CASCADE.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Idiolect trace: 2026-04 corrective follow-up: PREC-VOICE-HIGH2-CASCADE-V1 was reauthored again to strip deeper shell reuse out of idiolect markers, cadence, silence behavior, and interiority signature at HIGH2-CASCADE scale. This version records branch propagation cleanup and dependency-ledger order.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +25,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "re-anchor_voice",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Walk the voice cascade map and confirm every downstream beat now inherits the corrected signature choices.",
+    "Check for remaining generic phrasing or borrowed rhythms that still make speakers bleed together."
   ],
   "source_record_path": "libraries/repair_precedents/voice_collapse/PREC-VOICE-HIGH2-CASCADE-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
+  "summary": "Idiolect trace: Frames idiolect markers, cadence, silence behavior, and interiority signature as a propagation problem with a source node and dependent beats, not a bag of isolated symptoms.",
   "support_strength": "high"
 }

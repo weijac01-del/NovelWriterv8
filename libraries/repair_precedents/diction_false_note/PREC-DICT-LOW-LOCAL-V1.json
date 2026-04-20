@@ -1,53 +1,53 @@
 {
   "continuity_risks": [
-    "A local repair can create a second contradiction if downstream references are not rechecked.",
-    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+    "A word swap can leave neighboring support terms in the wrong register.",
+    "Fixing terminology without cadence can make the line sound mechanically corrected."
   ],
   "defect_category": "diction_false_note",
-  "definition": "Operational precedent for repairing diction false note when the defect threatens register credibility and domain authenticity.",
+  "definition": "Lexicon truth: Treat diction false note at LOW-LOCAL scale as a control problem around register fit, insider vocabulary, narrator filtering, and lexical credibility. This record is for cases where the language no longer sounds truthful for the speaker, the milieu, or the expertise level on page.",
   "detection_signals": [
-    "Reviewers can point to a concrete register credibility and domain authenticity inconsistency.",
-    "The defect changes how later beats are interpreted, not just how they sound.",
-    "Re-evaluation flags the issue repeatedly after superficial edits."
+    "Lexicon truth: The local defect lives in one phrase, epithet, or jargon choice that breaks the speaker's believable expertise band on contact.",
+    "You should be able to point to the exact false-note token and name the correct in-world alternative without widening the edit into a general style pass.",
+    "The problem remains local only if the next line can stay intact once that one lexical choice is repaired."
   ],
   "downstream_uses": [
     {
-      "guidance": "Maps evaluator findings to a concrete repair path.",
-      "use_case": "diagnostics"
+      "guidance": "Lexicon truth: Identify the single false-note token, who should be allowed to say it, and what knowledge rank the scene actually supports.",
+      "use_case": "lexicon_probe"
     },
     {
-      "guidance": "Supplies repair strategy, steps, and escalation logic.",
-      "use_case": "repair"
+      "guidance": "Replace the token at source, then tune only the immediately supporting syntax needed to make the corrected register sound native.",
+      "use_case": "register_patch"
     },
     {
-      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Reject the patch if fixing one term forces wider vocabulary flattening or a generic narrator voice.",
+      "use_case": "voice_guard"
     }
   ],
-  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "escalation_rule": "Lexicon truth: Escalate if the corrected token still leaves the next line sounding socially wrong or expertise-false, because the issue is no longer local.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+    "Technical, legal, criminal, and occult scenes lose authority fast when the term choice is socially wrong."
   ],
-  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
-  "likely_cause": "domain language drifted away from the selected diction model",
+  "human_review_trigger": null,
+  "likely_cause": "one line used a socially or domain-inaccurate term that the scene voice would never naturally choose",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-      "relation": "scene_context"
+      "rationale": "The linked scene is where you verify that repaired register fit, insider vocabulary, narrator filtering, and lexical credibility still works once action and consequence resume.",
+      "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
+      "relation": "situational_context"
     },
     {
-      "family": "phrase_pattern_pack",
-      "rationale": "Repair conversations often need a clean re-entry pattern.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "family": "diction_pack",
+      "rationale": "Provides a concrete domain register model for choosing the truthful term set.",
+      "record_id": "DP-MEDICAL-TRIAGE-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category diction_false_note severity variant LOCAL.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Lexicon truth: 2026-04 corrective follow-up: PREC-DICT-LOW-LOCAL-V1 was rebuilt again around token-level register correction, expertise-band accountability, and single-phrase repair instead of local severity-shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,31 +60,31 @@
   },
   "record_id": "PREC-DICT-LOW-LOCAL-V1",
   "repair_implication": {
-    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
-    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
-    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+    "downstream_use": "Lexicon truth: Treats the defect as a token-level register correction with one accountable source phrase instead of a global diction complaint.",
+    "failure_if_ignored": "That single false-note term will keep teaching the wrong expertise band to later edits and line reads.",
+    "repair_guidance": "Lexicon truth: Fix the offending token, reread the immediate exchange, and stop if the corrected register now sounds native without widening the pass."
   },
   "repair_steps": [
-    "Locate the smallest upstream statement that governs the diction false note issue.",
-    "Repair the source beat first instead of only patching the symptom line.",
-    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+    "Identify the exact false-note word or phrase and name the in-world term the speaker would actually reach for.",
+    "Swap the lexical offender and adjust the immediate support words so the replacement does not sound pasted in.",
+    "Reread the line in voice to ensure register, rank, and expertise all match the speaker again."
   ],
   "repair_strategy": "repair_diction",
   "scene_specific_notes": [
-    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
+    "The repaired wording should feel like it rose from the scene\u2019s pressure, not from an outside glossary."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "register credibility and domain authenticity",
+  "scope_of_damage": "bounded to one beat or a very short span with limited collateral exposure with category emphasis on insider term choice, narrator filtering, speech register, and domain-authentic lexical truth.",
   "severity": "low",
-  "support_strength": "high",
+  "support_strength": "medium",
   "validation_checks": [
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift.",
-    "Confirm that the fix preserved the governing Blueprint or planning intent."
+    "Verify the corrected term now matches the speaker\u2019s expertise, rank, and scene context.",
+    "Check that nearby support words reinforce the same register instead of drifting back toward the false note.",
+    "Confirm the line sounds idiomatic rather than glossary-translated."
   ],
   "voice_specific_notes": [
-    "Re-check the selected voice pack after any heavy repair rewrite."
+    "A corrected term still has to belong to the speaker\u2019s cadence and social rank."
   ],
-  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
-  "when_surgical_fix_is_enough": "A surgical line-level fix and one continuity check usually suffice."
+  "when_regeneration_is_required": "Lexicon truth: Regeneration is required when replacing the false-note term exposes a broader vocabulary law mismatch rather than a single local mistake.",
+  "when_surgical_fix_is_enough": "Lexicon truth: A local fix is enough only when one corrected term restores the believable expertise band and the adjacent line no longer needs cleanup to support it."
 }

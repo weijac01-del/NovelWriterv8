@@ -1,54 +1,53 @@
 {
   "continuity_risks": [
-    "Partial pacing_distortion fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of pacing_distortion may destabilize adjacent quality dimensions."
+    "Reader-visible pacing repair can feel artificial if emotional payment and motion are reweighted separately.",
+    "Fixing drag without consequence can turn the scene glib."
   ],
   "defect_category": "pacing_distortion",
-  "definition": "Operational repair precedent for pacing_distortion at high-public severity focused on tempo calibration, drag/compression control, and event-weight matching.",
+  "definition": "Tempo weight: Use this HIGH-PUBLIC pacing distortion precedent when the page is moving at a speed that does not match the weight of what just happened; the real repair surface is tempo, beat spacing, reaction time, and event-weight timing, not generic cleanup.",
   "detection_signals": [
-    "Primary indicator: tempo calibration, drag/compression control, and event-weight matching defect is observable at high-public level.",
-    "Cause trace indicates scene durations and transition compression became mismatched to event consequence weight.",
-    "Post-edit replay still reproduces pacing_distortion symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Tempo weight: The public defect lands when the audience feels the scene sprint past consequence or stall after urgency in a way they can notice sentence by sentence.",
+    "What breaks trust here is not abstract rhythm theory but a visible mismatch between event weight and the amount of breath the page actually gives it.",
+    "The page itself must spend urgency, impact, and recovery in a new order if the audience is going to stop stumbling over the pacing."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies pacing_distortion failure evidence for high-public handling.",
-      "use_case": "diagnostics"
+      "guidance": "Tempo weight: Mark the first public beat where the page underpays or overpays consequence, then note the visible lines still carrying that wrong breath budget.",
+      "use_case": "tempo_read"
     },
     {
-      "guidance": "Guides operative repair sequencing for pacing_distortion.",
-      "use_case": "repair"
+      "guidance": "Rebuild the exposed passage so urgency, impact, and recovery land in one readable breath pattern instead of in competing speeds.",
+      "use_case": "retime_pass"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Keep the passage blocked until a cold reread no longer trips over sprint, lag, or dead-air residue in the visible beat order.",
+      "use_case": "momentum_gate"
     }
   ],
-  "escalation_rule": "Escalate if any reader-visible defect survives first full repair cycle. Category trigger: escalate when pacing_distortion resolution changes governing project truth.",
+  "escalation_rule": "Tempo weight: Escalate when the public passage still spends consequence at the wrong speed after the visible breath pattern was rebuilt.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Genre sensitivity: ensure pacing_distortion repair preserves consequence signaling."
+    "Action, intimacy, dread, and aftermath all need different breath patterns; none survive generic tempo."
   ],
-  "human_review_trigger": "pacing_distortion requires adjudication when repair alters canonical commitments. Human review strongly recommended before acceptance.",
-  "likely_cause": "scene durations and transition compression became mismatched to event consequence weight",
+  "human_review_trigger": "Human review is required before acceptance because the reader-visible patch can easily trade one public-facing failure for another.",
+  "likely_cause": "reader-facing edits prioritized surface smoothness over the right relationship between urgency and breath",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for pacing_distortion remediation at high-public severity.",
-      "record_id": "SLX-SUBE-STATUS-NEGOTIATION-V1",
+      "rationale": "Use the linked scene record to test whether tempo, beat spacing, reaction time, and event-weight timing now behaves truthfully under the current repair posture.",
+      "record_id": "SLX-TRNS-PUBLIC-MASKING-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting pacing_distortion repair.",
-      "record_id": "PPP-REFUSE-STATUS-ASYMMETRY-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Helps rebuild a visible reveal so tempo and consequence land together.",
+      "record_id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=pacing_distortion; severity_variant=HIGH-PUBLIC; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Tempo weight: 2026-04 corrective follow-up: PREC-PACE-HIGH-PUBLIC-V1 was rebuilt again around public breath-budget repair and visible consequence timing rather than high-public shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -61,29 +60,29 @@
   },
   "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for pacing_distortion triage/execution at high-public tier.",
-    "failure_if_ignored": "Ignoring this precedent allows pacing_distortion damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy tempo_high_public and fail open to human review if gates fail."
+    "downstream_use": "Tempo weight: Treats the defect as public breath-budget repair rather than as invisible rhythm tuning.",
+    "failure_if_ignored": "Readers will keep experiencing the same stumble because the page still underpays or overpays the event's visible consequence.",
+    "repair_guidance": "Tempo weight: Rebuild the visible breath pattern where trust broke, then reread as a first-time audience measuring urgency, impact, and recovery on the page."
   },
   "repair_steps": [
-    "Identify first governing beat where pacing_distortion diverges.",
-    "Apply tempo repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by pacing_distortion repair."
+    "Repair the reader-visible pacing miss at the moment the scene obviously feels breathless or bogged down.",
+    "Rebuild beat spacing so consequence, reaction, and forward motion are all paid on the page in the right order.",
+    "Do a reader-facing rhythm pass to ensure the corrected scene now feels inevitable rather than mechanically sped up or slowed down."
   ],
-  "repair_strategy": "tempo_high_public",
-  "scene_specific_notes": [
-    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving pacing_distortion."
-  ],
+  "repair_strategy": "re-time_beats",
+  "scene_specific_notes": [],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "reader-visible damage with immediate interpretive consequences in published-facing beats; category focus: tempo calibration, drag/compression control, and event-weight matching.",
+  "scope_of_damage": "reader-facing damage in publicly legible beats where the defect changes interpretation immediately with category emphasis on tempo, beat spacing, acceleration, drag, and whether event weight is paid at the right speed.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify tempo calibration, drag/compression control, and event-weight matching constraints now hold.",
-    "Severity check: confirm repaired scope matches high-public expectations.",
-    "Downstream check: no adjacent beat regresses after pacing_distortion repair."
+    "Test the repaired section for reader-visible momentum: the scene should neither sprint past impact nor wallow after it lands.",
+    "Check that public-facing reveals and reversals now arrive with proportionate tempo.",
+    "Verify the visible rhythm repair preserved clarity and pressure while changing speed."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when pacing_distortion cannot be repaired without recurring failures or cross-chapter collateral under high-public posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores tempo calibration, drag/compression control, and event-weight matching and downstream checks pass for high-public."
+  "voice_specific_notes": [
+    "Retiming is not permission to flatten pause patterns or speaker-specific rhythm."
+  ],
+  "when_regeneration_is_required": "Tempo weight: Regeneration is required when restoring public pace truth demands redesigning the broader scene sequence that taught readers the wrong breath budget.",
+  "when_surgical_fix_is_enough": "Tempo weight: Public repair is enough only when the visible beat order now pays urgency, impact, and recovery in one believable breath pattern."
 }

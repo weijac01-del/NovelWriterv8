@@ -1,54 +1,57 @@
 {
   "continuity_risks": [
-    "Partial relational_incoherence fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of relational_incoherence may destabilize adjacent quality dimensions."
+    "Reader-visible relational repair can feel manipulative if surface tone changes but cost does not.",
+    "Fixing the obvious exchange without the follow-on reaction can leave the bond logic split in half."
   ],
   "defect_category": "relational_incoherence",
-  "definition": "Operational repair precedent for relational_incoherence at high-public severity focused on interpersonal logic, motivation consistency, and response credibility.",
+  "definition": "Bond logic: HIGH-PUBLIC relational incoherence work belongs to trust cost, motive-response logic, bond memory, and social consequence. Reach for this record when characters are reacting in ways their history, resentment, loyalty, or fear would not actually support and the damage still matches reader-visible credibility on the page.",
   "detection_signals": [
-    "Primary indicator: interpersonal logic, motivation consistency, and response credibility defect is observable at high-public level.",
-    "Cause trace indicates character response logic diverged from established motives, trust history, or status dynamics.",
-    "Post-edit replay still reproduces relational_incoherence symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Bond logic: The public defect lands when the audience watches a character spend trust, fear, tenderness, or resentment at a price the relationship never earned.",
+    "What breaks trust here is not generic character inconsistency but a visible exchange whose gestures, silence, and motive cost all point to different bond states.",
+    "The page itself must make the social price legible if the audience is going to stop reading the scene as emotionally counterfeit."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies relational_incoherence failure evidence for high-public handling.",
-      "use_case": "diagnostics"
+      "guidance": "Bond logic: Mark the first public exchange where the social price is wrong, then note every visible gesture or concession still pricing the bond incorrectly.",
+      "use_case": "bond_audit"
     },
     {
-      "guidance": "Guides operative repair sequencing for relational_incoherence.",
-      "use_case": "repair"
+      "guidance": "Rebuild the exposed interaction so spoken moves, withheld moves, and motive cost all agree on one believable bond state.",
+      "use_case": "response_rebuild"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Keep the passage blocked until a cold reread no longer feels the scene is emotionally underpriced or overforgiven.",
+      "use_case": "arc_watch"
+    },
+    {
+      "guidance": "Fail open if one visible move still needs a hidden motive memo to justify the repaired relationship.",
+      "use_case": "credibility_gate"
     }
   ],
-  "escalation_rule": "Escalate if any reader-visible defect survives first full repair cycle. Category trigger: escalate when relational_incoherence resolution changes governing project truth.",
+  "escalation_rule": "Bond logic: Escalate when the public exchange still spends the wrong emotional price after the visible relationship mechanics were rebuilt.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Genre sensitivity: ensure relational_incoherence repair preserves consequence signaling."
+    "Romance, family drama, and intrigue all punish unearned trust or unearned hostility immediately."
   ],
-  "human_review_trigger": "relational_incoherence requires adjudication when repair alters canonical commitments. Human review strongly recommended before acceptance.",
-  "likely_cause": "character response logic diverged from established motives, trust history, or status dynamics",
+  "human_review_trigger": "Human review is required before acceptance because the reader-visible patch can easily trade one public-facing failure for another.",
+  "likely_cause": "reader-facing rewrites smoothed the exchange until motive and social cost no longer matched the relationship",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for relational_incoherence remediation at high-public severity.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
+      "rationale": "This scene context exposes whether the fix actually restores trust cost, motive-response logic, bond memory, and social consequence inside live dramatic pressure.",
+      "record_id": "SLX-CERM-PUBLIC-MASKING-V1",
       "relation": "situational_context"
     },
     {
       "family": "voice_pack",
-      "rationale": "Anchors behavior while repairing relational_incoherence.",
-      "record_id": "VP-IDF-JUDGE-V1",
-      "relation": "voice_alignment_reference"
+      "rationale": "Supports repairing reader-visible social maneuvering without flattening motive.",
+      "record_id": "VP-CHR-POLITICIAN-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=relational_incoherence; severity_variant=HIGH-PUBLIC; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Bond logic: 2026-04 corrective follow-up: PREC-RELN-HIGH-PUBLIC-V1 was rebuilt again around public social-price repair and visible bond-state correction rather than high-public shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -61,29 +64,29 @@
   },
   "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for relational_incoherence triage/execution at high-public tier.",
-    "failure_if_ignored": "Ignoring this precedent allows relational_incoherence damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy motive_high_public and fail open to human review if gates fail."
+    "downstream_use": "Bond logic: Treats the defect as public social-price repair, where the scene must visibly charge the bond what history requires.",
+    "failure_if_ignored": "Readers will keep experiencing the relationship as emotionally counterfeit because the scene still misprices trust, duty, fear, or resentment on the page.",
+    "repair_guidance": "Bond logic: Rebuild the exposed social-price exchange, retune visible gestures and refusals to one believable bond state, and reread until no hidden motive patch is required."
   },
   "repair_steps": [
-    "Identify first governing beat where relational_incoherence diverges.",
-    "Apply motive repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by relational_incoherence repair."
+    "Repair the reader-visible interpersonal break where a character\u2019s response obviously betrays the history or pressure on the page.",
+    "Rewrite the visible exchange so motive, resentment, fear, affection, or obligation actually explain the spoken and silent moves.",
+    "Read the repaired section for social credibility: the relationship should now feel strained, warm, brittle, or guarded for earned reasons."
   ],
-  "repair_strategy": "motive_high_public",
+  "repair_strategy": "repair_relationship_logic",
   "scene_specific_notes": [],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "reader-visible damage with immediate interpretive consequences in published-facing beats; category focus: interpersonal logic, motivation consistency, and response credibility.",
+  "scope_of_damage": "reader-facing damage in publicly legible beats where the defect changes interpretation immediately with category emphasis on bond history, response credibility, motive alignment, trust cost, and social consequence.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify interpersonal logic, motivation consistency, and response credibility constraints now hold.",
-    "Severity check: confirm repaired scope matches high-public expectations.",
-    "Downstream check: no adjacent beat regresses after relational_incoherence repair."
+    "Test the repaired exchange for reader-visible social truth: every reaction should now feel earned by history and pressure.",
+    "Check that visible gestures, refusals, concessions, and interiority all align with the same bond state.",
+    "Verify the public-facing repair did not simplify a complex relationship into bland agreement or generic conflict."
   ],
   "voice_specific_notes": [
-    "Voice guardrail: ensure relational_incoherence repair does not flatten speaker cadence."
+    "Preserve the speakers\u2019 separate pressure language while you restore believable response logic."
   ],
-  "when_regeneration_is_required": "Regenerate when relational_incoherence cannot be repaired without recurring failures or cross-chapter collateral under high-public posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores interpersonal logic, motivation consistency, and response credibility and downstream checks pass for high-public."
+  "when_regeneration_is_required": "Bond logic: Regeneration is required when restoring public relational truth demands redesigning the wider scene sequence that taught the audience the wrong bond price.",
+  "when_surgical_fix_is_enough": "Bond logic: Public repair is enough only when the visible exchange now charges the right emotional price and every exposed move agrees on the same bond state."
 }

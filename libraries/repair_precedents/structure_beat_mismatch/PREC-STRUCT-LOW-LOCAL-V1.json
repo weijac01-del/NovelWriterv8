@@ -1,53 +1,53 @@
 {
   "continuity_risks": [
-    "A local repair can create a second contradiction if downstream references are not rechecked.",
-    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+    "A local move can fix one slot and quietly orphan the payoff it used to serve.",
+    "Function repair can overexplain structure if the beat is labelled rather than dramatized."
   ],
   "defect_category": "structure_beat_mismatch",
-  "definition": "Operational precedent for repairing structure beat mismatch when the defect threatens chapter role, framework fit, and progression.",
+  "definition": "Beat slotting: When the beat is doing the wrong story job for the slot where it currently sits, this LOW-LOCAL precedent assumes the fix has to govern setup/payoff order, hinge placement, scene function, and sequence role with local patch discipline rather than cosmetic prose repair.",
   "detection_signals": [
-    "Reviewers can point to a concrete chapter role, framework fit, and progression inconsistency.",
-    "The defect changes how later beats are interpreted, not just how they sound.",
-    "Re-evaluation flags the issue repeatedly after superficial edits."
+    "Beat slotting: The local defect lives in one beat doing the wrong structural job for the spot it occupies.",
+    "You should be able to name the exact setup, hinge, payoff, or aftermath task that landed in the wrong slot without widening the pass into full sequence surgery.",
+    "The issue stays local only if the neighboring beats still make structural sense once that one job is reassigned or reframed."
   ],
   "downstream_uses": [
     {
-      "guidance": "Maps evaluator findings to a concrete repair path.",
-      "use_case": "diagnostics"
+      "guidance": "Beat slotting: Mark the one beat whose structural job is misassigned in the current slot.",
+      "use_case": "beat_audit"
     },
     {
-      "guidance": "Supplies repair strategy, steps, and escalation logic.",
-      "use_case": "repair"
+      "guidance": "Repair that beat so its setup, hinge, payoff, or aftermath function matches the slot it occupies.",
+      "use_case": "slot_realign"
     },
     {
-      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Reject the patch if the next beat still needs the old misassigned job to stay legible.",
+      "use_case": "architecture_gate"
     }
   ],
-  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "escalation_rule": "Beat slotting: Escalate if correcting one misassigned job still leaves the neighboring beat structurally dependent on the old slot error.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+    "Readers forgive unusual shape; they do not forgive payoff before setup or aftermath before the hinge."
   ],
-  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
-  "likely_cause": "chapter or scene content drifted from its assigned structural job",
+  "human_review_trigger": null,
+  "likely_cause": "one beat was revised into the wrong local story function for its position",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-      "relation": "scene_context"
+      "rationale": "Use scene context here to prove the correction for setup/payoff order, hinge placement, scene function, and sequence role survives outside isolated line editing.",
+      "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+      "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Repair conversations often need a clean re-entry pattern.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Useful when a local beat needs re-entry after being moved to the correct slot.",
+      "record_id": "PPP-REPAIR-CHECKBACK-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category structure_beat_mismatch severity variant LOCAL.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Beat slotting: 2026-04 corrective follow-up: PREC-STRUCT-LOW-LOCAL-V1 was rebuilt again around single-job slot repair and one-beat structural reassignment rather than local severity-shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,31 +60,31 @@
   },
   "record_id": "PREC-STRUCT-LOW-LOCAL-V1",
   "repair_implication": {
-    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
-    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
-    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+    "downstream_use": "Beat slotting: Treats the defect as one misassigned structural job instead of a general architecture complaint.",
+    "failure_if_ignored": "That one misplaced job will keep teaching later edits the wrong order of setup, hinge, payoff, or aftermath.",
+    "repair_guidance": "Beat slotting: Repair the misassigned job, reread the immediate sequence, and stop if the local structural order now holds without wider surgery."
   },
   "repair_steps": [
-    "Locate the smallest upstream statement that governs the structure beat mismatch issue.",
-    "Repair the source beat first instead of only patching the symptom line.",
-    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+    "Mark the beat that lands in the wrong slot\u2014setup posing as payoff, reversal arriving before setup, or aftermath stealing the hinge moment.",
+    "Realign that beat with its actual function by moving, compressing, or recontextualizing it at the local level.",
+    "Check the immediate sequence to confirm the repaired order now creates the intended setup-turn-payoff rhythm."
   ],
   "repair_strategy": "re-align_structure",
   "scene_specific_notes": [
-    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
+    "Setup, hinge, and aftermath must read as different jobs once the slotting is repaired."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "chapter role, framework fit, and progression",
+  "scope_of_damage": "bounded to one beat or a very short span with limited collateral exposure with category emphasis on turn placement, setup/payoff order, sequence role, and whether the beat is serving the promised structural function.",
   "severity": "low",
-  "support_strength": "high",
+  "support_strength": "medium",
   "validation_checks": [
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift.",
-    "Confirm that the fix preserved the governing Blueprint or planning intent."
+    "Verify the repaired beat now performs the right structural job for its immediate position.",
+    "Check that neighboring beats no longer duplicate or pre-empt the same story function.",
+    "Confirm the local fix changed order or function, not merely wording."
   ],
   "voice_specific_notes": [
-    "Re-check the selected voice pack after any heavy repair rewrite."
+    "Moving a beat should not erase how the characters process that turn."
   ],
-  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
-  "when_surgical_fix_is_enough": "A surgical line-level fix and one continuity check usually suffice."
+  "when_regeneration_is_required": "Beat slotting: Regeneration is required when one local slot correction exposes a broader sequence architecture that cannot survive in place.",
+  "when_surgical_fix_is_enough": "Beat slotting: A local fix is enough only when one corrected beat now performs the right structural job and the neighboring beats no longer depend on the old slot error."
 }

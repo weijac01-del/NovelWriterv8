@@ -1,53 +1,55 @@
 {
   "continuity_risks": [
-    "Partial world_rule_breach fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of world_rule_breach may destabilize adjacent quality dimensions.",
-    "world_rule_breach at high2-cascade can dislocate linked constructs if cross-family references are not revalidated."
+    "Cascade repair can miss later strategy beats that still rely on the impossible rule break.",
+    "Propagating restored law too bluntly can erase lawful flexibility the world genuinely allows."
   ],
   "defect_category": "world_rule_breach",
-  "definition": "Operational repair precedent for world_rule_breach at high2-cascade severity focused on rule-system integrity, governance compliance, and causal legitimacy.",
+  "definition": "Cost law: HIGH2-CASCADE world-rule breach work belongs to rule enforcement, cost payment, capability bounds, and sanction logic. Reach for this record when the story is asking the world to allow an action or outcome that its own law does not permit and the damage still matches a cascade of downstream beats.",
   "detection_signals": [
-    "Primary indicator: rule-system integrity, governance compliance, and causal legitimacy defect is observable at high2-cascade level.",
-    "Cause trace indicates explicit world governance rules were violated by scene outcomes that ignored established constraints.",
-    "Post-edit replay still reproduces world_rule_breach symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Cost law: Start with the first rule break that later scenes kept treating as if it had paid its cost or survived sanction review.",
+    "The cascade is real when downstream strategy, miracle, or escape beats all borrow that same illegal waiver as if it were now part of the world's law.",
+    "Fixing the source is fake if later institutions, rituals, bodies, or devices still react according to the obsolete waiver instead of the restored rule.",
+    "Treat the case as propagation once multiple later beats still spend capability or consequence from the same illegal exception."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies world_rule_breach failure evidence for high2-cascade handling.",
-      "use_case": "diagnostics"
+      "guidance": "Cost law: Build a waiver chain showing which later beats still depend on the original unpaid cost, missing sanction, or false capability.",
+      "use_case": "rule_trace"
     },
     {
-      "guidance": "Guides operative repair sequencing for world_rule_breach.",
-      "use_case": "repair"
+      "guidance": "Restore the governing law at the source, then republish the corrected cost, sanction, and capability limits through each dependent beat.",
+      "use_case": "cost_repair"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Fail open if one downstream beat still needs the obsolete waiver to keep its action, recovery, or escape possible.",
+      "use_case": "canon_gate"
     }
   ],
-  "escalation_rule": "Escalate immediately after root-cause mapping; require human gate before commit. Category trigger: escalate when world_rule_breach resolution changes governing project truth.",
+  "escalation_rule": "Cost law: Escalate when the repaired waiver chain still leaves downstream scenes behaving as though the illegal exception were canon. Human review is required once more than one dependent consequence lane must be restated.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "human_review_trigger": "world_rule_breach requires adjudication when repair alters canonical commitments. Human review required for acceptance due to cascade risk.",
-  "likely_cause": "explicit world governance rules were violated by scene outcomes that ignored established constraints",
+  "genre_specific_notes": [
+    "Systems collapse when a flashy moment stops paying the cost the world promised it would charge.",
+    "Check later payoffs, callbacks, and recap beats; cascade repair fails when only the source beat changes."
+  ],
+  "human_review_trigger": "Human review is required once a cascade map exists, because stopping the chain often changes multiple downstream commitments at once.",
+  "likely_cause": "an early rule breach propagated through later strategy, consequence, and sanction beats",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for world_rule_breach remediation at high2-cascade severity.",
-      "record_id": "SLX-CERM-FORCED-CONFESSION-V1",
+      "rationale": "This scene context exposes whether the fix actually restores rule enforcement, cost payment, capability bounds, and sanction logic inside live dramatic pressure.",
+      "record_id": "SLX-SUBE-SURVEILLANCE-HANDOFF-V1",
       "relation": "situational_context"
     },
     {
       "family": "diction_pack",
-      "rationale": "Governs lexical precision for world_rule_breach repairs.",
-      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
-      "relation": "register_or_term_governance"
+      "rationale": "Supports tracking cascade repairs through procedural records, exceptions, and approvals.",
+      "record_id": "DP-BUREAUCRATIC-CASEWORK-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=world_rule_breach; severity_variant=HIGH2-CASCADE; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Cost law: 2026-04 corrective follow-up: PREC-WORLD-HIGH2-CASCADE-V1 was rebuilt again around waiver-chain cleanup, downstream sanction propagation, and capability-limit reissuance rather than generic cascade-shell prose. This version records world-law propagation control.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,27 +62,31 @@
   },
   "record_id": "PREC-WORLD-HIGH2-CASCADE-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for world_rule_breach triage/execution at high2-cascade tier.",
-    "failure_if_ignored": "Ignoring this precedent allows world_rule_breach damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy rule_high2_cascade and fail open to human review if gates fail."
+    "downstream_use": "Cost law: Frames the defect as waiver propagation through dependent costs, sanctions, and capability claims rather than as generic branch cleanup.",
+    "failure_if_ignored": "Later beats will keep spending the illegal waiver, so the restored source law will be recontaminated by downstream outcomes and institutions.",
+    "repair_guidance": "Cost law: Reissue the lawful cost model at the source, walk the waiver chain through each dependent beat, and stop if one later outcome still spends the obsolete exception."
   },
   "repair_steps": [
-    "Identify first governing beat where world_rule_breach diverges.",
-    "Apply rule repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by world_rule_breach repair."
+    "Build a rule-breach cascade map showing every later beat that now depends on the impossible action or missing cost.",
+    "Reinstate the broken law at the earliest source point, then propagate corrected capability and consequence limits downstream.",
+    "Audit the chain for remaining impossible outcomes, unpaid costs, or institutions that still fail to react as the world requires."
   ],
-  "repair_strategy": "rule_high2_cascade",
-  "scene_specific_notes": [],
+  "repair_strategy": "reconcile_world_rules",
+  "scene_specific_notes": [
+    "Action, cost, and consequence all need to testify to the same restored rule set."
+  ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "multi-beat propagation spanning chapter boundaries with compounding collateral risk; category focus: rule-system integrity, governance compliance, and causal legitimacy.",
+  "scope_of_damage": "multi-beat cascade exposure where one bad source decision is already contaminating follow-on beats with category emphasis on system law, cost/payment, capability bounds, sanction logic, and project governance truth.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify rule-system integrity, governance compliance, and causal legitimacy constraints now hold.",
-    "Severity check: confirm repaired scope matches high2-cascade expectations.",
-    "Downstream check: no adjacent beat regresses after world_rule_breach repair."
+    "Walk the rule-breach cascade map and confirm every dependent beat now inherits the restored limit and cost logic.",
+    "Check for silent leftovers such as invalid strategy choices, impossible recoveries, or missing sanctions.",
+    "Verify the cascade repair did not flatten the world into bland caution by overcorrecting beyond the stated law."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when world_rule_breach cannot be repaired without recurring failures or cross-chapter collateral under high2-cascade posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores rule-system integrity, governance compliance, and causal legitimacy and downstream checks pass for high2-cascade."
+  "voice_specific_notes": [
+    "World-law repair should preserve awe or dread without replacing law with explanation sludge."
+  ],
+  "when_regeneration_is_required": "Cost law: Regeneration is required when restoring the source law still leaves too many downstream scenes structurally dependent on the illegal waiver.",
+  "when_surgical_fix_is_enough": "Cost law: Cascade repair is enough only when every dependent beat now pays the restored cost, obeys the restored limit, and triggers the restored sanction path rather than the obsolete waiver."
 }

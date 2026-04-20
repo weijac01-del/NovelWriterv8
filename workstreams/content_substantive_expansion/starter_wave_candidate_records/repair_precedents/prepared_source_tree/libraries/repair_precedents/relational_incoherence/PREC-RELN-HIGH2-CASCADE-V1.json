@@ -1,53 +1,59 @@
 {
   "continuity_risks": [
-    "Partial relational_incoherence fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of relational_incoherence may destabilize adjacent quality dimensions.",
-    "relational_incoherence at high2-cascade can dislocate linked constructs if cross-family references are not revalidated."
+    "Cascade repair can miss a later scene that still treats the relationship as more healed or more broken than it is.",
+    "Propagating a new trust level too bluntly can flatten arc progression."
   ],
   "defect_category": "relational_incoherence",
-  "definition": "Operational repair precedent for relational_incoherence at high2-cascade severity focused on interpersonal logic, motivation consistency, and response credibility.",
+  "definition": "Bond logic: HIGH2-CASCADE relational incoherence work belongs to trust cost, motive-response logic, bond memory, and social consequence. Reach for this record when characters are reacting in ways their history, resentment, loyalty, or fear would not actually support and the damage still matches a cascade of downstream beats.",
   "detection_signals": [
-    "Primary indicator: interpersonal logic, motivation consistency, and response credibility defect is observable at high2-cascade level.",
-    "Cause trace indicates character response logic diverged from established motives, trust history, or status dynamics.",
-    "Post-edit replay still reproduces relational_incoherence symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Bond logic: Start with the first scene that taught later beats the wrong level of trust, fear, loyalty, or resentment.",
+    "The cascade is real when downstream apologies, refusals, confessions, or retaliations all inherit that false emotional debt from the same source interaction.",
+    "Fixing the source is not enough if later scenes still distribute intimacy, hostility, or obligation according to the obsolete bond balance.",
+    "Treat the issue as propagation once more than one later beat spends relationship stakes from the same bad debt model."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies relational_incoherence failure evidence for high2-cascade handling.",
-      "use_case": "diagnostics"
+      "guidance": "Bond logic: Build a relationship-debt chain showing where later scenes borrowed the wrong trust, duty, or grievance level from the source interaction.",
+      "use_case": "bond_audit"
     },
     {
-      "guidance": "Guides operative repair sequencing for relational_incoherence.",
-      "use_case": "repair"
+      "guidance": "Reset the source interaction and then republish the corrected debt balance through dependent apologies, refusals, confrontations, and reconciliations.",
+      "use_case": "response_rebuild"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Audit the dependent chain for places where the repaired bond state would accidentally flatten earned volatility or slow-burn mistrust.",
+      "use_case": "arc_watch"
+    },
+    {
+      "guidance": "Fail open if one later scene still requires the obsolete bond balance to justify its reaction pattern.",
+      "use_case": "credibility_gate"
     }
   ],
-  "escalation_rule": "Escalate immediately after root-cause mapping; require human gate before commit. Category trigger: escalate when relational_incoherence resolution changes governing project truth.",
+  "escalation_rule": "Bond logic: Escalate when the repaired debt chain still leaves downstream scenes reacting from the obsolete trust or grievance balance. Human review is required once the relationship fault has propagated into more than one dependent reaction lane.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "human_review_trigger": "relational_incoherence requires adjudication when repair alters canonical commitments. Human review required for acceptance due to cascade risk.",
-  "likely_cause": "character response logic diverged from established motives, trust history, or status dynamics",
+  "genre_specific_notes": [
+    "Romance, family drama, and intrigue all punish unearned trust or unearned hostility immediately.",
+    "Check later payoffs, callbacks, and recap beats; cascade repair fails when only the source beat changes."
+  ],
+  "human_review_trigger": "Human review is required once a cascade map exists, because stopping the chain often changes multiple downstream commitments at once.",
+  "likely_cause": "a source interaction mis-set trust or resentment and later scenes inherited the false bond level",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for relational_incoherence remediation at high2-cascade severity.",
-      "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
+      "rationale": "This scene context exposes whether the fix actually restores trust cost, motive-response logic, bond memory, and social consequence inside live dramatic pressure.",
+      "record_id": "SLX-TRNS-FORCED-CONFESSION-V1",
       "relation": "situational_context"
     },
     {
       "family": "voice_pack",
-      "rationale": "Anchors behavior while repairing relational_incoherence.",
-      "record_id": "VP-GRD-DETAIL-V1",
-      "relation": "voice_alignment_reference"
+      "rationale": "Helps track cascade fallout when fear and testimony reshape later reactions.",
+      "record_id": "VP-EVS-WITNESS-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=relational_incoherence; severity_variant=HIGH2-CASCADE; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Bond logic: 2026-04 corrective follow-up: PREC-RELN-HIGH2-CASCADE-V1 was rebuilt again around relationship-debt propagation, dependent reaction cleanup, and emotional balance reissuance rather than generic cascade-shell prose. This version records relational propagation control.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,29 +66,31 @@
   },
   "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for relational_incoherence triage/execution at high2-cascade tier.",
-    "failure_if_ignored": "Ignoring this precedent allows relational_incoherence damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy motive_high2_cascade and fail open to human review if gates fail."
+    "downstream_use": "Bond logic: Frames the defect as relationship-debt propagation through dependent reactions rather than as generic branch cleanup.",
+    "failure_if_ignored": "Later scenes will keep spending the wrong trust, resentment, or duty balance, so the repaired source interaction will be recontaminated by its own fallout.",
+    "repair_guidance": "Bond logic: Reissue the corrected bond balance at the source, walk the dependent reaction chain, and stop if one later scene still relies on the obsolete debt model."
   },
   "repair_steps": [
-    "Identify first governing beat where relational_incoherence diverges.",
-    "Apply motive repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by relational_incoherence repair."
+    "Create a relational cascade map showing every later beat now inheriting the false trust level or impossible grievance response.",
+    "Reset the source interaction that mis-set the bond ledger, then propagate the corrected expectation through dependent scenes.",
+    "Audit the chain for leftover reactions that still assume the obsolete level of intimacy, power, or forgiveness."
   ],
-  "repair_strategy": "motive_high2_cascade",
-  "scene_specific_notes": [],
+  "repair_strategy": "repair_relationship_logic",
+  "scene_specific_notes": [
+    "Gesture, silence, concession, and refusal should all point to the same repaired bond state."
+  ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "multi-beat propagation spanning chapter boundaries with compounding collateral risk; category focus: interpersonal logic, motivation consistency, and response credibility.",
+  "scope_of_damage": "multi-beat cascade exposure where one bad source decision is already contaminating follow-on beats with category emphasis on bond history, response credibility, motive alignment, trust cost, and social consequence.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify interpersonal logic, motivation consistency, and response credibility constraints now hold.",
-    "Severity check: confirm repaired scope matches high2-cascade expectations.",
-    "Downstream check: no adjacent beat regresses after relational_incoherence repair."
+    "Walk the relational cascade map and confirm downstream beats now inherit the corrected bond logic.",
+    "Check that no later scene still assumes intimacy, loyalty, or enmity the source interaction can no longer support.",
+    "Verify the propagation pass preserved arc progression instead of freezing the relationship at one static setting."
   ],
   "voice_specific_notes": [
-    "Voice guardrail: ensure relational_incoherence repair does not flatten speaker cadence."
+    "Preserve the speakers\u2019 separate pressure language while you restore believable response logic."
   ],
-  "when_regeneration_is_required": "Regenerate when relational_incoherence cannot be repaired without recurring failures or cross-chapter collateral under high2-cascade posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores interpersonal logic, motivation consistency, and response credibility and downstream checks pass for high2-cascade."
+  "when_regeneration_is_required": "Bond logic: Regeneration is required when repairing the source interaction still leaves too many downstream scenes needing wholesale emotional restaging.",
+  "when_surgical_fix_is_enough": "Bond logic: Cascade repair is enough only when every dependent reaction now spends intimacy, hostility, duty, or fear from the corrected debt balance rather than the obsolete one."
 }

@@ -1,53 +1,55 @@
 {
   "continuity_risks": [
-    "A local repair can create a second contradiction if downstream references are not rechecked.",
-    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+    "Cascade interruption can miss a branch and leave one late callback pointing at dead continuity.",
+    "Timeline repairs across multiple beats can distort pacing if they are applied out of order."
   ],
   "defect_category": "continuity_drift",
-  "definition": "Operational precedent for repairing continuity drift when the defect threatens facts, props, and timeline consistency.",
+  "definition": "Chronology triage: Use this HIGH2-CASCADE continuity drift precedent when the story remembers events in the wrong order or hands the wrong state into the next beat; the real repair surface is sequence handoffs, carryover state, prop tracking, and elapsed-time order, not generic cleanup.",
   "detection_signals": [
-    "Reviewers can point to a concrete facts, props, and timeline consistency inconsistency.",
-    "The defect changes how later beats are interpreted, not just how they sound.",
-    "Re-evaluation flags the issue repeatedly after superficial edits."
+    "Chronology triage: Trace the source beat that taught later callbacks the wrong order of actions, possessions, or elapsed time.",
+    "The real cascade sign is not merely multiple bad beats; it is a dependency chain where each reopened callback now relies on the same broken state handoff.",
+    "A source-only patch is dishonest if later recap lines, search beats, or travel beats still inherit the obsolete timeline.",
+    "Once the chain includes more than one downstream branch, the repair must be managed as timeline propagation rather than ordinary local cleanup."
   ],
   "downstream_uses": [
     {
-      "guidance": "Maps evaluator findings to a concrete repair path.",
-      "use_case": "diagnostics"
+      "guidance": "Chronology triage: Build a callback dependency tree that shows which later beats borrowed the broken order from the source handoff.",
+      "use_case": "handoff_trace"
     },
     {
-      "guidance": "Supplies repair strategy, steps, and escalation logic.",
-      "use_case": "repair"
+      "guidance": "Reset the origin beat, then republish the corrected sequence through each dependent callback, recap, and travel beat in branch order.",
+      "use_case": "sequence_patch"
     },
     {
-      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Fail open if any downstream branch still requires the obsolete order to explain where an object, injury, or character ended up.",
+      "use_case": "callback_gate"
     }
   ],
-  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "escalation_rule": "Chronology triage: Escalate when one repaired branch still forces another branch to preserve the obsolete timeline. Human review is required once the callback tree forks into multiple live dependencies.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+    "In suspense or logistics-heavy material, continuity repair must keep the clock and the object trail legible at the same time.",
+    "Check later payoffs, callbacks, and recap beats; cascade repair fails when only the source beat changes."
   ],
-  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
-  "likely_cause": "revision layers were applied without updating all references",
+  "human_review_trigger": "Human review is required once a cascade map exists, because stopping the chain often changes multiple downstream commitments at once.",
+  "likely_cause": "an early sequence change propagated through callbacks faster than the surrounding ledger was updated",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-      "relation": "scene_context"
+      "rationale": "Use the linked scene record to test whether sequence handoffs, carryover state, prop tracking, and elapsed-time order now behaves truthfully under the current repair posture.",
+      "record_id": "SLX-SUBE-SURVEILLANCE-HANDOFF-V1",
+      "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Repair conversations often need a clean re-entry pattern.",
+      "rationale": "Supports repairing a cascade by explicitly logging the corrected downstream state.",
       "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category continuity_drift severity variant CASCADE.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-HIGH2-CASCADE-V1 was rebuilt again around callback-tree propagation, branch resequencing, and stale-state dependency cleanup rather than cascade-shell reuse. This version records chronology propagation control.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,31 +62,31 @@
   },
   "record_id": "PREC-CONT-HIGH2-CASCADE-V1",
   "repair_implication": {
-    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
-    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
-    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+    "downstream_use": "Chronology triage: Frames the defect as callback propagation through a timeline dependency tree rather than as a pile of independent continuity glitches.",
+    "failure_if_ignored": "Every recap, travel, or aftermath beat that inherited the stale order will keep recontaminating the repaired source beat.",
+    "repair_guidance": "Chronology triage: Reissue the source timeline, walk the callback tree branch by branch, and stop if one reopened branch still needs the obsolete sequence to remain readable."
   },
   "repair_steps": [
-    "Locate the smallest upstream statement that governs the continuity drift issue.",
-    "Repair the source beat first instead of only patching the symptom line.",
-    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+    "Build a cascade ledger that lists every downstream beat inheriting the bad handoff or stale state.",
+    "Reset the earliest broken timeline node, then propagate the corrected carryover through each dependent callback in order.",
+    "Audit the reopened chain for hidden branch damage such as duplicated actions, vanished props, or skipped elapsed time."
   ],
   "repair_strategy": "adjust_continuity",
   "scene_specific_notes": [
-    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
+    "Entrances, exits, object placement, and elapsed time still need to read naturally after the fix."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "facts, props, and timeline consistency",
+  "scope_of_damage": "multi-beat cascade exposure where one bad source decision is already contaminating follow-on beats with category emphasis on timeline anchors, carryover state, callback order, and object continuity.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift.",
-    "Confirm that the fix preserved the governing Blueprint or planning intent."
+    "Walk the cascade ledger and confirm every dependent beat now reflects the corrected order of events.",
+    "Check that no reopened branch still carries the obsolete state or duplicated callback.",
+    "Verify the interruption pass stopped propagation rather than merely moving the mismatch farther downstream."
   ],
   "voice_specific_notes": [
-    "Re-check the selected voice pack after any heavy repair rewrite."
+    "Do not solve a continuity slip by moving interiority into the wrong beat."
   ],
-  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
-  "when_surgical_fix_is_enough": "Use when the same category has started to infect multiple downstream beats even before full contradiction is visible."
+  "when_regeneration_is_required": "Chronology triage: Regeneration is required when the callback tree has forked so widely that honest propagation repair would amount to resequencing the dependent scenes wholesale.",
+  "when_surgical_fix_is_enough": "Chronology triage: Cascade repair is enough only when every dependent callback now reads from the same reissued event order and no branch still carries a ghost version of the old state trail."
 }

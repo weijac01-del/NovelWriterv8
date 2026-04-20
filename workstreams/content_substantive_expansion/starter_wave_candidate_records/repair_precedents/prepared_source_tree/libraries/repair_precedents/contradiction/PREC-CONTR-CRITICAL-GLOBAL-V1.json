@@ -1,55 +1,58 @@
 {
   "continuity_risks": [
-    "Partial contradiction fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of contradiction may destabilize adjacent quality dimensions.",
-    "contradiction at critical-global can dislocate linked constructs if cross-family references are not revalidated."
+    "Project-wide contradiction repair can split canon authority if one document lane keeps the obsolete branch.",
+    "Global reconciliation can preserve invalid motivations if regenerated scenes still remember the discarded truth."
   ],
   "defect_category": "contradiction",
-  "definition": "Operational repair precedent for contradiction at critical-global severity focused on explicit fact incompatibility and claim-level logical conflict.",
+  "definition": "Canon split: CRITICAL-GLOBAL contradiction work belongs to fact ownership, canon branch selection, reaction logic, and consequence alignment. Reach for this record when two incompatible statements are being asked to survive as if they were both true and the damage still matches governing baseline truth across the project.",
   "detection_signals": [
-    "Primary indicator: explicit fact incompatibility and claim-level logical conflict defect is observable at critical-global level.",
-    "Cause trace indicates competing assertions about the same fact survived merge edits and now coexist in canon-visible prose.",
-    "Post-edit replay still reproduces contradiction symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Canon split: The failure has crossed into canon-scale or project-scale coherence debt.",
+    "The repo is now holding more than one baseline for fact ownership, canon branch selection, reaction logic, and consequence alignment, which means ordinary patch logic is no longer enough.",
+    "Any fix must reconcile authority before prose can be trusted again."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies contradiction failure evidence for critical-global handling.",
-      "use_case": "diagnostics"
+      "guidance": "Canon split: Collect the authoritative sources that still claim ownership of fact ownership, canon branch selection, reaction logic, and consequence alignment and expose where they disagree.",
+      "use_case": "claim_sort"
     },
     {
-      "guidance": "Guides operative repair sequencing for contradiction.",
-      "use_case": "repair"
+      "guidance": "Use patch_text to reconcile baseline truth before downstream material is trusted again.",
+      "use_case": "truth_rewrite"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Maintain a baseline watch until regeneration scope, canon truth, and dependent materials all line up.",
+      "use_case": "reaction_audit"
+    },
+    {
+      "guidance": "Treat every affected lane as blocked until the restored baseline matches everywhere it should.",
+      "use_case": "canon_gate"
     }
   ],
-  "escalation_rule": "Immediate human escalation mandatory before any commit. Category trigger: escalate when contradiction resolution changes governing project truth.",
+  "escalation_rule": "Canon split: If canon, planning, and prose do not align on one governing truth for fact ownership, canon branch selection, reaction logic, and consequence alignment, treat the case as escalated by default. Human review is mandatory because this tier changes canon authority, shared truth, or regeneration scope.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Genre sensitivity: ensure contradiction repair preserves consequence signaling."
+    "Mystery, political, and revelation-heavy scenes need an unmistakable winner once contradictory facts collide.",
+    "Baseline recovery has to stay honest across every governing lane; do not certify partial coherence."
   ],
-  "human_review_trigger": "contradiction requires adjudication when repair alters canonical commitments. Human review mandatory with adjudication record.",
-  "likely_cause": "competing assertions about the same fact survived merge edits and now coexist in canon-visible prose",
+  "human_review_trigger": "Human review is mandatory because this tier changes governing truth or project-wide coherence and cannot be accepted on automated confidence alone.",
+  "likely_cause": "canon authority diverged across Blueprint, planning, and prose after a major truth change",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for contradiction remediation at critical-global severity.",
-      "record_id": "SLX-URBN-STATUS-NEGOTIATION-V1",
+      "rationale": "This scene context exposes whether the fix actually restores fact ownership, canon branch selection, reaction logic, and consequence alignment inside live dramatic pressure.",
+      "record_id": "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting contradiction repair.",
-      "record_id": "PPP-REASSURE-STATUS-ASYMMETRY-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Useful when the governing baseline must be restated across multiple public-facing beats.",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=contradiction; severity_variant=CRITICAL-GLOBAL; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Canon split: 2026-04 corrective follow-up: PREC-CONTR-CRITICAL-GLOBAL-V1 now uses category- and severity-specific field architecture for fact ownership, canon branch selection, reaction logic, and consequence alignment instead of the prior shared shell. This version records baseline authority reset and dependent-material reconciliation.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -62,27 +65,31 @@
   },
   "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for contradiction triage/execution at critical-global tier.",
-    "failure_if_ignored": "Ignoring this precedent allows contradiction damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy claim_critical_global and fail open to human review if gates fail."
+    "downstream_use": "Canon split: Treats fact ownership, canon branch selection, reaction logic, and consequence alignment as a baseline authority crisis rather than a content-editing task.",
+    "failure_if_ignored": "Every downstream lane will keep inheriting different truths for fact ownership, canon branch selection, reaction logic, and consequence alignment.",
+    "repair_guidance": "Canon split: Use patch_text to reconcile authority before touching dependent material, and stop immediately if two baselines remain."
   },
   "repair_steps": [
-    "Identify first governing beat where contradiction diverges.",
-    "Apply claim repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by contradiction repair."
+    "Freeze the governing source of truth and identify which canon layer overruled the rest of the project.",
+    "Reconcile outline, Blueprint, prose, and runtime references so the same fact hierarchy exists everywhere again.",
+    "Regenerate any section whose emotional logic or downstream planning was built on the discarded contradiction branch."
   ],
-  "repair_strategy": "claim_critical_global",
-  "scene_specific_notes": [],
+  "repair_strategy": "patch_text",
+  "scene_specific_notes": [
+    "The repaired scene has to show one surviving truth through reactions, stakes, and physical evidence."
+  ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "systemic failure touching major governing truth and project-wide coherence; category focus: explicit fact incompatibility and claim-level logical conflict.",
+  "scope_of_damage": "systemic failure that touches governing truth, shared canon, or project-wide coherence with category emphasis on claim hierarchy, surviving canon branch, witness conflict, and fact reconciliation.",
   "severity": "critical",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify explicit fact incompatibility and claim-level logical conflict constraints now hold.",
-    "Severity check: confirm repaired scope matches critical-global expectations.",
-    "Downstream check: no adjacent beat regresses after contradiction repair."
+    "Confirm Blueprint truth, planning documents, prose, and runtime references now encode the same canon fact.",
+    "Check that no governing document still grants authority to the discarded contradiction branch.",
+    "Verify regenerated sections no longer import stakes, motives, or outcomes from the invalid truth line."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when contradiction cannot be repaired without recurring failures or cross-chapter collateral under critical-global posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores explicit fact incompatibility and claim-level logical conflict and downstream checks pass for critical-global."
+  "voice_specific_notes": [
+    "Keep characters sounding like themselves while you remove the losing fact branch."
+  ],
+  "when_regeneration_is_required": "Canon split: Choose regeneration if competing authorities for fact ownership, canon branch selection, reaction logic, and consequence alignment still exist after baseline reconciliation.",
+  "when_surgical_fix_is_enough": "Canon split: Only skip regeneration if restoring baseline truth also reconciles every authoritative surface that speaks for fact ownership, canon branch selection, reaction logic, and consequence alignment."
 }

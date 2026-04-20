@@ -1,15 +1,15 @@
 {
   "coverage_bucket": "scene_pressure_failure",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "pressure_probe",
+    "resistance_rebuild",
+    "stakes_gate"
   ],
   "family": "repair_precedents",
   "label": "Scene Pressure Failure \u2014 Medium",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category scene_pressure_failure severity variant HOLDING.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Pressure engine: 2026-04 corrective follow-up: PREC-SCENE-MEDIUM-HOLDING-V1 was rebuilt again around squeeze-corridor repair and cost-curve containment rather than holding-shell prose.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +24,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "rebuild_scene_pressure",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Validate that every beat in the holding cluster now either increases cost, narrows options, or deepens exposure.",
+    "Check that no nearby beat still lets the character progress without paying a meaningful price."
   ],
   "source_record_path": "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-MEDIUM-HOLDING-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
-  "support_strength": "high"
+  "summary": "Pressure engine: Turns the defect into squeeze-corridor reconstruction instead of generic containment rhetoric.",
+  "support_strength": "medium"
 }

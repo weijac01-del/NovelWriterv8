@@ -1,53 +1,53 @@
 {
   "continuity_risks": [
-    "A local repair can create a second contradiction if downstream references are not rechecked.",
-    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+    "Reader-visible diction repair can break character voice if the corrected term is semantically right but socially wrong.",
+    "Public repairs that ignore cadence can make authenticity feel pasted on."
   ],
   "defect_category": "diction_false_note",
-  "definition": "Operational precedent for repairing diction false note when the defect threatens register credibility and domain authenticity.",
+  "definition": "Lexicon truth: Treat diction false note at HIGH-PUBLIC scale as a control problem around register fit, insider vocabulary, narrator filtering, and lexical credibility. This record is for cases where the language no longer sounds truthful for the speaker, the milieu, or the expertise level on page.",
   "detection_signals": [
-    "Reviewers can point to a concrete register credibility and domain authenticity inconsistency.",
-    "The defect changes how later beats are interpreted, not just how they sound.",
-    "Re-evaluation flags the issue repeatedly after superficial edits."
+    "Lexicon truth: The public defect shows up when the audience hears or reads one visible language choice and immediately stops trusting the speaker's competence or milieu fit.",
+    "The problem is not abstract credibility loss; it is a reader-visible register breach that changes how the scene's authority is interpreted on first pass.",
+    "The visible passage itself must be rebuilt if the page still sounds like borrowed jargon, misplaced politeness, or fake domain confidence."
   ],
   "downstream_uses": [
     {
-      "guidance": "Maps evaluator findings to a concrete repair path.",
-      "use_case": "diagnostics"
+      "guidance": "Lexicon truth: Mark the first reader-visible phrase that breaks domain or social credibility, then name which speaker layer should own the correction.",
+      "use_case": "lexicon_probe"
     },
     {
-      "guidance": "Supplies repair strategy, steps, and escalation logic.",
-      "use_case": "repair"
+      "guidance": "Rebuild the public-facing passage so term choice, supporting syntax, and narrator distance all signal the same expertise band.",
+      "use_case": "register_patch"
     },
     {
-      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Keep the passage blocked until a cold reread no longer reads like corrected jargon pasted over the same false social register.",
+      "use_case": "voice_guard"
     }
   ],
-  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "escalation_rule": "Lexicon truth: Escalate when a cold reread still hears the wrong expertise or social rank in the visible passage even after the language was rebuilt.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+    "Technical, legal, criminal, and occult scenes lose authority fast when the term choice is socially wrong."
   ],
-  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
-  "likely_cause": "domain language drifted away from the selected diction model",
+  "human_review_trigger": "Human review is required before acceptance because the reader-visible patch can easily trade one public-facing failure for another.",
+  "likely_cause": "visible revision generalized terminology in a way that broke reader trust in the speaker or domain",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-      "relation": "scene_context"
+      "rationale": "The linked scene is where you verify that repaired register fit, insider vocabulary, narrator filtering, and lexical credibility still works once action and consequence resume.",
+      "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
+      "relation": "situational_context"
     },
     {
-      "family": "phrase_pattern_pack",
-      "rationale": "Repair conversations often need a clean re-entry pattern.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "family": "diction_pack",
+      "rationale": "Anchors slang, power signaling, and narrator-distance choices for public-facing repairs.",
+      "record_id": "DP-STREET-INFORMAL-POWER-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category diction_false_note severity variant PUBLIC.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Lexicon truth: 2026-04 corrective follow-up: PREC-DICT-HIGH-PUBLIC-V1 was rebuilt again around public register restoration, visible expertise repair, and scene-level language authority rather than high-public shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,31 +60,29 @@
   },
   "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
   "repair_implication": {
-    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
-    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
-    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+    "downstream_use": "Lexicon truth: Treats the defect as public authority restoration on the page rather than as invisible note cleanup.",
+    "failure_if_ignored": "Readers will keep experiencing the same false expertise signal even if the prose is smoother.",
+    "repair_guidance": "Lexicon truth: Rebuild the visible language where trust broke, then reread as a domain-aware outsider rather than as the author of the fix."
   },
   "repair_steps": [
-    "Locate the smallest upstream statement that governs the diction false note issue.",
-    "Repair the source beat first instead of only patching the symptom line.",
-    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+    "Repair the reader-visible false note at the sentence where expertise breaks, not merely at the loudest awkward word.",
+    "Rewrite the surrounding cadence so the corrected vocabulary sounds native to the speaker and situation, not editor-inserted.",
+    "Run a public-facing authenticity pass to confirm the repaired language now carries the right social and domain signal on first read."
   ],
   "repair_strategy": "repair_diction",
-  "scene_specific_notes": [
-    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
-  ],
+  "scene_specific_notes": [],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "register credibility and domain authenticity",
+  "scope_of_damage": "reader-facing damage in publicly legible beats where the defect changes interpretation immediately with category emphasis on insider term choice, narrator filtering, speech register, and domain-authentic lexical truth.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift.",
-    "Confirm that the fix preserved the governing Blueprint or planning intent."
+    "Test whether a domain-aware reader would accept the repaired language on first pass without stumbling.",
+    "Check that public-facing dialogue and narration now signal the same expertise level and social register.",
+    "Verify the visible repair preserved tone, pace, and character texture while restoring lexical truth."
   ],
   "voice_specific_notes": [
-    "Re-check the selected voice pack after any heavy repair rewrite."
+    "A corrected term still has to belong to the speaker\u2019s cadence and social rank."
   ],
-  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
-  "when_surgical_fix_is_enough": "Repair the local failure, then re-walk the whole chapter for collateral damage."
+  "when_regeneration_is_required": "Lexicon truth: Regeneration is required when restoring public language trust needs a larger scene redesign rather than a passage-level register rebuild.",
+  "when_surgical_fix_is_enough": "Lexicon truth: Public repair is enough only when the visible passage now sounds like native speech or narration for that world and no explanatory scaffolding is required to defend it."
 }

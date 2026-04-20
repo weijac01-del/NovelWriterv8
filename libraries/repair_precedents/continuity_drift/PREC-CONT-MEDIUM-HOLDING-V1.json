@@ -1,53 +1,55 @@
 {
   "continuity_risks": [
-    "A local repair can create a second contradiction if downstream references are not rechecked.",
-    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+    "Containment edits can fork chronology if one scene-side note keeps the old state.",
+    "A repaired anchor can expose older callback assumptions that now need explicit cleanup."
   ],
   "defect_category": "continuity_drift",
-  "definition": "Operational precedent for repairing continuity drift when the defect threatens facts, props, and timeline consistency.",
+  "definition": "Chronology triage: Use this MEDIUM-HOLDING continuity drift precedent when the story remembers events in the wrong order or hands the wrong state into the next beat; the real repair surface is sequence handoffs, carryover state, prop tracking, and elapsed-time order, not generic cleanup.",
   "detection_signals": [
-    "Reviewers can point to a concrete facts, props, and timeline consistency inconsistency.",
-    "The defect changes how later beats are interpreted, not just how they sound.",
-    "Re-evaluation flags the issue repeatedly after superficial edits."
+    "Chronology triage: Look for a short run where the same prop, wound state, or elapsed-time marker is handed forward in two incompatible versions.",
+    "The containment question is not abstract spread; it is whether adjacent beats are still reading from the obsolete handoff note or from the corrected one.",
+    "A truthful audit should name the first ledger break, the next beat that copied it, and the last beat that can still be repaired without reopening the whole sequence.",
+    "If you cannot isolate those handoff boundaries, the defect is already beyond holding-tier containment."
   ],
   "downstream_uses": [
     {
-      "guidance": "Maps evaluator findings to a concrete repair path.",
-      "use_case": "diagnostics"
+      "guidance": "Chronology triage: Mark the exact state handoff that forked, then list every immediate beat still reading the stale handoff.",
+      "use_case": "handoff_trace"
     },
     {
-      "guidance": "Supplies repair strategy, steps, and escalation logic.",
-      "use_case": "repair"
+      "guidance": "Rebuild the local continuity ledger so entrances, possessions, wounds, and elapsed time all inherit one corrected sequence.",
+      "use_case": "sequence_patch"
     },
     {
-      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Reject the containment pass if one nearby callback still needs a hidden exception to make the repaired order work.",
+      "use_case": "callback_gate"
     }
   ],
-  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "escalation_rule": "Chronology triage: Escalate when the team can no longer name one recoverable handoff corridor because props, wounds, and elapsed-time markers now disagree in multiple adjacent beats. Route to human review if containment exposes more than one stale sequence ledger.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+    "In suspense or logistics-heavy material, continuity repair must keep the clock and the object trail legible at the same time.",
+    "Keep the containment line tight; over-spreading the fix is its own failure mode."
   ],
-  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
-  "likely_cause": "revision layers were applied without updating all references",
+  "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+  "likely_cause": "scene-level revisions rewired state carryover in one place and left adjacent references on the old track",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-      "relation": "scene_context"
+      "rationale": "Use the linked scene record to test whether sequence handoffs, carryover state, prop tracking, and elapsed-time order now behaves truthfully under the current repair posture.",
+      "record_id": "SLX-INST-STATUS-NEGOTIATION-V1",
+      "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Repair conversations often need a clean re-entry pattern.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Supports confirming a repaired carryover state between adjacent beats.",
+      "record_id": "PPP-ALIGN-CHECKBACK-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category continuity_drift severity variant HOLDING.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-MEDIUM-HOLDING-V1 was rebuilt again around handoff-corridor containment, stale-state edge finding, and sequence-ledger repair instead of severity-shell reuse. This version records corridor-bounded continuity reconciliation.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,31 +62,29 @@
   },
   "record_id": "PREC-CONT-MEDIUM-HOLDING-V1",
   "repair_implication": {
-    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
-    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
-    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+    "downstream_use": "Chronology triage: Turns the defect into a handoff-ledger reconciliation pass with an explicit edge, last-correct beat, and first-stale beat.",
+    "failure_if_ignored": "Nearby beats will keep inheriting contradictory state because the stale handoff note still outranks the repaired one.",
+    "repair_guidance": "Chronology triage: Repair the first stale handoff, reissue the dependent state trail, and confirm the cluster no longer requires hidden chronology excuses."
   },
   "repair_steps": [
-    "Locate the smallest upstream statement that governs the continuity drift issue.",
-    "Repair the source beat first instead of only patching the symptom line.",
-    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+    "Chart the unstable handoff across the scene pair so every exposed state reference is visible at once.",
+    "Correct the earliest temporal anchor and update the carryover language that depends on it in the same pass.",
+    "Run a containment sweep over neighboring beats to stop the drift from hardening into a callback chain."
   ],
   "repair_strategy": "adjust_continuity",
   "scene_specific_notes": [
-    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
+    "Entrances, exits, object placement, and elapsed time still need to read naturally after the fix."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "facts, props, and timeline consistency",
+  "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on timeline anchors, carryover state, callback order, and object continuity.",
   "severity": "medium",
-  "support_strength": "high",
+  "support_strength": "medium",
   "validation_checks": [
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift.",
-    "Confirm that the fix preserved the governing Blueprint or planning intent."
+    "Confirm every exposed state reference in the holding cluster now points to the same chronology.",
+    "Check that no callback, time jump, or inventory mention still cites the pre-fix state.",
+    "Verify containment stayed inside the intended cluster and did not create a new drift branch."
   ],
-  "voice_specific_notes": [
-    "Re-check the selected voice pack after any heavy repair rewrite."
-  ],
-  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
-  "when_surgical_fix_is_enough": "Patch locally, then verify adjacent beats and any carried consequence."
+  "voice_specific_notes": [],
+  "when_regeneration_is_required": "Chronology triage: Regenerate when the damaged corridor has no single trustworthy handoff to rebuild from and adjacent beats must be resequenced as a block.",
+  "when_surgical_fix_is_enough": "Chronology triage: A holding-tier fix is enough only when the corrected handoff now governs every beat in the damaged corridor and no prop, wound, or timestamp needs a private exception."
 }

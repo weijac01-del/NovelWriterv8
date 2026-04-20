@@ -1,54 +1,53 @@
 {
   "continuity_risks": [
-    "Partial exposition_overload fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of exposition_overload may destabilize adjacent quality dimensions."
+    "Reader-visible exposition repair can create confusion if the reveal order is cleaner but incomplete.",
+    "A polished paragraph can still overload if the same number of ideas arrive before the beat earns them."
   ],
   "defect_category": "exposition_overload",
-  "definition": "Operational repair precedent for exposition_overload at high-public severity focused on information weight distribution and revelation delivery control.",
+  "definition": "Payload order: When the scene is trying to deliver too much explanation before the dramatic moment has earned it, this HIGH-PUBLIC precedent assumes the fix has to govern reveal burden, payload order, briefing drag, and reader processing load with reader-facing recovery rather than cosmetic prose repair.",
   "detection_signals": [
-    "Primary indicator: information weight distribution and revelation delivery control defect is observable at high-public level.",
-    "Cause trace indicates explanatory payload was front-loaded into scenes that should prioritize action or relational motion.",
-    "Post-edit replay still reproduces exposition_overload symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Payload order: The public defect shows up when the reader can feel the scene explain itself before the dramatic moment has justified the information spend.",
+    "The problem is not abstract clarity debt; it is a reader-visible dump, recap drag, or hinge fact arriving so early that the scene announces its scaffolding.",
+    "The visible passage itself must be rebuilt if a cold reread still experiences explanation as leading action rather than serving it."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies exposition_overload failure evidence for high-public handling.",
-      "use_case": "diagnostics"
+      "guidance": "Payload order: Mark the first reader-visible payload dump or recap drag that makes the scene explain before it dramatizes.",
+      "use_case": "payload_triage"
     },
     {
-      "guidance": "Guides operative repair sequencing for exposition_overload.",
-      "use_case": "repair"
+      "guidance": "Rebuild the public-facing passage so hinge facts arrive under dramatic pressure instead of in advance of it.",
+      "use_case": "resequence_plan"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Keep the passage blocked until a cold reread no longer feels briefed ahead of the drama.",
+      "use_case": "clarity_gate"
     }
   ],
-  "escalation_rule": "Escalate if any reader-visible defect survives first full repair cycle. Category trigger: escalate when exposition_overload resolution changes governing project truth.",
+  "escalation_rule": "Payload order: Escalate when a cold reread still feels pre-briefed even after the visible passage was resequenced.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Genre sensitivity: ensure exposition_overload repair preserves consequence signaling."
+    "Any genre with secrets or systems depends on reveal timing, not just on factual completeness."
   ],
-  "human_review_trigger": "exposition_overload requires adjudication when repair alters canonical commitments. Human review strongly recommended before acceptance.",
-  "likely_cause": "explanatory payload was front-loaded into scenes that should prioritize action or relational motion",
+  "human_review_trigger": "Human review is required before acceptance because the reader-visible patch can easily trade one public-facing failure for another.",
+  "likely_cause": "reader-facing revision prioritized clarity dumps over dramatized reveal timing",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for exposition_overload remediation at high-public severity.",
-      "record_id": "SLX-INST-FORCED-CONFESSION-V1",
+      "rationale": "Use scene context here to prove the correction for reveal burden, payload order, briefing drag, and reader processing load survives outside isolated line editing.",
+      "record_id": "SLX-LUXS-PUBLIC-MASKING-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting exposition_overload repair.",
-      "record_id": "PPP-REPAIR-CLOCK-PRESSURE-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Helps restage a visible explanation beat as consequence-bearing dialogue.",
+      "record_id": "PPP-REASSURE-PUBLIC-REVEAL-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=exposition_overload; severity_variant=HIGH-PUBLIC; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Payload order: 2026-04 corrective follow-up: PREC-EXPO-HIGH-PUBLIC-V1 was rebuilt again around public reveal-order restoration and visible recap-burden repair rather than high-public shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -61,29 +60,29 @@
   },
   "record_id": "PREC-EXPO-HIGH-PUBLIC-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for exposition_overload triage/execution at high-public tier.",
-    "failure_if_ignored": "Ignoring this precedent allows exposition_overload damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy revelation_high_public and fail open to human review if gates fail."
+    "downstream_use": "Payload order: Treats the defect as public reveal-order restoration on the page rather than as invisible note cleanup.",
+    "failure_if_ignored": "Readers will keep experiencing the same recap drag or premature explanation even if the prose is smoother.",
+    "repair_guidance": "Payload order: Rebuild the visible reveal order where trust broke, then reread as a first-time reader checking whether the scene still explains before it earns the right."
   },
   "repair_steps": [
-    "Identify first governing beat where exposition_overload diverges.",
-    "Apply revelation repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by exposition_overload repair."
+    "Repair the visible info-dump where readers first feel the scene stop reading like story and start reading like briefing.",
+    "Reorder the reveal sequence so necessity, not author convenience, determines when each fact arrives.",
+    "Perform a reader-facing pass to ensure the corrected section now delivers knowledge through consequence and decision rather than lecture."
   ],
-  "repair_strategy": "revelation_high_public",
-  "scene_specific_notes": [
-    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving exposition_overload."
-  ],
+  "repair_strategy": "compress_exposition",
+  "scene_specific_notes": [],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "reader-visible damage with immediate interpretive consequences in published-facing beats; category focus: information weight distribution and revelation delivery control.",
+  "scope_of_damage": "reader-facing damage in publicly legible beats where the defect changes interpretation immediately with category emphasis on reveal density, explanatory drag, payload ordering, and burden on the reader\u2019s working memory.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify information weight distribution and revelation delivery control constraints now hold.",
-    "Severity check: confirm repaired scope matches high-public expectations.",
-    "Downstream check: no adjacent beat regresses after exposition_overload repair."
+    "Test whether the repaired section now reads as story movement rather than explanation delivery.",
+    "Check that each reader-visible reveal arrives at the moment of narrative need, not one paragraph early.",
+    "Verify the visible compression preserved stakes and causal clarity while lowering burden."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when exposition_overload cannot be repaired without recurring failures or cross-chapter collateral under high-public posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores information weight distribution and revelation delivery control and downstream checks pass for high-public."
+  "voice_specific_notes": [
+    "Compression should not turn every speaker into the same explanatory instrument."
+  ],
+  "when_regeneration_is_required": "Payload order: Regeneration is required when restoring public reveal order demands a larger scene redesign rather than a passage-level resequencing.",
+  "when_surgical_fix_is_enough": "Payload order: Public repair is enough only when the visible passage now delivers hinge facts under dramatic need rather than in advance of it."
 }

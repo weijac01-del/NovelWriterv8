@@ -1,55 +1,55 @@
 {
   "continuity_risks": [
-    "Partial world_rule_breach fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of world_rule_breach may destabilize adjacent quality dimensions.",
-    "world_rule_breach at critical-global can dislocate linked constructs if cross-family references are not revalidated."
+    "A baseline reset can split world truth if one canon surface keeps the broken law or exception.",
+    "Project-wide world repair can preserve impossible stakes if regenerated scenes still assume the obsolete rule stack."
   ],
   "defect_category": "world_rule_breach",
-  "definition": "Operational repair precedent for world_rule_breach at critical-global severity focused on rule-system integrity, governance compliance, and causal legitimacy.",
+  "definition": "Cost law: CRITICAL-GLOBAL world-rule breach work belongs to rule enforcement, cost payment, capability bounds, and sanction logic. Reach for this record when the story is asking the world to allow an action or outcome that its own law does not permit and the damage still matches governing baseline truth across the project.",
   "detection_signals": [
-    "Primary indicator: rule-system integrity, governance compliance, and causal legitimacy defect is observable at critical-global level.",
-    "Cause trace indicates explicit world governance rules were violated by scene outcomes that ignored established constraints.",
-    "Post-edit replay still reproduces world_rule_breach symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Cost law: This tier is critical when canon documents, planning artifacts, and drafted scenes disagree about what the world actually permits, costs, or punishes.",
+    "The break is global if different project surfaces are each publishing their own rulebook for the same power, ritual, institution, or physical limit.",
+    "You are no longer repairing one scene exception; you are reconciling the authoritative law ledger that all derived material must obey.",
+    "If one governing law cannot be restated and have every authoritative surface conform, the package still fails open."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies world_rule_breach failure evidence for critical-global handling.",
-      "use_case": "diagnostics"
+      "guidance": "Cost law: Freeze the authoritative rule ledger and list every project surface still claiming a different capability, cost, or sanction model.",
+      "use_case": "rule_trace"
     },
     {
-      "guidance": "Guides operative repair sequencing for world_rule_breach.",
-      "use_case": "repair"
+      "guidance": "Restore one governing law baseline, then realign planning, scene logic, and reference materials to that same law ledger.",
+      "use_case": "cost_repair"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Block promotion until every authoritative surface now agrees on the same cost, limit, and sanction model.",
+      "use_case": "canon_gate"
     }
   ],
-  "escalation_rule": "Immediate human escalation mandatory before any commit. Category trigger: escalate when world_rule_breach resolution changes governing project truth.",
+  "escalation_rule": "Cost law: Escalate the moment canon, planning, and drafted scenes still publish different rule authority after reconciliation. Human review is mandatory because this tier resets project-wide law truth.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Genre sensitivity: ensure world_rule_breach repair preserves consequence signaling."
+    "Systems collapse when a flashy moment stops paying the cost the world promised it would charge.",
+    "Baseline recovery has to stay honest across every governing lane; do not certify partial coherence."
   ],
-  "human_review_trigger": "world_rule_breach requires adjudication when repair alters canonical commitments. Human review mandatory with adjudication record.",
-  "likely_cause": "explicit world governance rules were violated by scene outcomes that ignored established constraints",
+  "human_review_trigger": "Human review is mandatory because this tier changes governing truth or project-wide coherence and cannot be accepted on automated confidence alone.",
+  "likely_cause": "project-scale world governance drifted across Blueprint, planning, prose, and runtime references",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for world_rule_breach remediation at critical-global severity.",
-      "record_id": "SLX-TRNS-EVIDENCE-SEARCH-V1",
+      "rationale": "This scene context exposes whether the fix actually restores rule enforcement, cost payment, capability bounds, and sanction logic inside live dramatic pressure.",
+      "record_id": "SLX-CERM-EVIDENCE-SEARCH-V1",
       "relation": "situational_context"
     },
     {
       "family": "diction_pack",
-      "rationale": "Governs lexical precision for world_rule_breach repairs.",
-      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
-      "relation": "register_or_term_governance"
+      "rationale": "Useful when the governing baseline must reassert hard capability limits across project surfaces.",
+      "record_id": "DP-SPECULATIVE-TECHNICAL-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=world_rule_breach; severity_variant=CRITICAL-GLOBAL; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Cost law: 2026-04 corrective follow-up: PREC-WORLD-CRITICAL-GLOBAL-V1 was rebuilt again around project-wide law-ledger reconciliation rather than baseline-template reuse. This version records global world-law recovery.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -62,27 +62,31 @@
   },
   "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for world_rule_breach triage/execution at critical-global tier.",
-    "failure_if_ignored": "Ignoring this precedent allows world_rule_breach damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy rule_critical_global and fail open to human review if gates fail."
+    "downstream_use": "Cost law: Defines how project-wide law authority must be reset before any dependent scene or plan can be trusted again.",
+    "failure_if_ignored": "Different project surfaces will keep licensing incompatible powers, costs, sanctions, or exemptions.",
+    "repair_guidance": "Cost law: Reconcile the governing rule ledger first, then rebuild dependent scenes and plans from that baseline; fail open if one authoritative lane still advertises a rival law model."
   },
   "repair_steps": [
-    "Identify first governing beat where world_rule_breach diverges.",
-    "Apply rule repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by world_rule_breach repair."
+    "Freeze the governing world bible, Blueprint rules, and runtime references before prose-level changes begin.",
+    "Re-establish the authoritative rule stack for capability, cost, taboo, and sanction across every project lane.",
+    "Regenerate any chapter, packet, or reference surface whose logic depends on the broken world-law baseline."
   ],
-  "repair_strategy": "rule_critical_global",
-  "scene_specific_notes": [],
+  "repair_strategy": "reconcile_world_rules",
+  "scene_specific_notes": [
+    "Action, cost, and consequence all need to testify to the same restored rule set."
+  ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "systemic failure touching major governing truth and project-wide coherence; category focus: rule-system integrity, governance compliance, and causal legitimacy.",
+  "scope_of_damage": "systemic failure that touches governing truth, shared canon, or project-wide coherence with category emphasis on system law, cost/payment, capability bounds, sanction logic, and project governance truth.",
   "severity": "critical",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify rule-system integrity, governance compliance, and causal legitimacy constraints now hold.",
-    "Severity check: confirm repaired scope matches critical-global expectations.",
-    "Downstream check: no adjacent beat regresses after world_rule_breach repair."
+    "Confirm Blueprint rules, planning notes, prose, and runtime references now encode the same governing law stack.",
+    "Check that no project lane still grants authority to the broken capability or cost baseline.",
+    "Verify regenerated material now obeys the restored world law without importing forbidden exceptions."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when world_rule_breach cannot be repaired without recurring failures or cross-chapter collateral under critical-global posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores rule-system integrity, governance compliance, and causal legitimacy and downstream checks pass for critical-global."
+  "voice_specific_notes": [
+    "World-law repair should preserve awe or dread without replacing law with explanation sludge."
+  ],
+  "when_regeneration_is_required": "Cost law: Regeneration is required when resetting the law baseline still leaves dependent scenes and plans structurally committed to incompatible capabilities or unpaid costs.",
+  "when_surgical_fix_is_enough": "Cost law: Baseline work is enough only when one authoritative law ledger now governs every dependent summary, plan, and scene outcome."
 }

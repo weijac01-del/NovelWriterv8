@@ -1,51 +1,53 @@
 {
   "continuity_risks": [
-    "Partial pacing_distortion fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of pacing_distortion may destabilize adjacent quality dimensions."
+    "A local speed fix can erase needed reaction time or preserve dead air one beat later.",
+    "Line-level trimming can look busy while leaving event weight untouched."
   ],
   "defect_category": "pacing_distortion",
-  "definition": "Operational repair precedent for pacing_distortion at low-local severity focused on tempo calibration, drag/compression control, and event-weight matching.",
+  "definition": "Tempo weight: Use this LOW-LOCAL pacing distortion precedent when the page is moving at a speed that does not match the weight of what just happened; the real repair surface is tempo, beat spacing, reaction time, and event-weight timing, not generic cleanup.",
   "detection_signals": [
-    "Primary indicator: tempo calibration, drag/compression control, and event-weight matching defect is observable at low-local level.",
-    "Cause trace indicates scene durations and transition compression became mismatched to event consequence weight.",
-    "Post-edit replay still reproduces pacing_distortion symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Tempo weight: The failure can be pointed to inside one beat or one short exchange, not across the whole chapter.",
+    "One beat was cut or expanded without re-evaluating the consequence weight attached to it is still visible at the exact place where tempo, beat spacing, reaction time, and event-weight timing first slips.",
+    "If that node is corrected, the surrounding material still reads as structurally intact."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies pacing_distortion failure evidence for low-local handling.",
-      "use_case": "diagnostics"
+      "guidance": "Tempo weight: Pinpoint the smallest source beat where tempo, beat spacing, reaction time, and event-weight timing goes wrong before the edit radius expands.",
+      "use_case": "tempo_read"
     },
     {
-      "guidance": "Guides operative repair sequencing for pacing_distortion.",
-      "use_case": "repair"
+      "guidance": "Use re-time_beats for a local in-place repair that stops once the repaired beat hands off truthfully.",
+      "use_case": "retime_pass"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Block follow-on edits if the patch starts inventing new collateral outside the local window.",
+      "use_case": "momentum_gate"
     }
   ],
-  "escalation_rule": "Escalate only after one targeted repair pass fails category-specific validation. Category trigger: escalate when pacing_distortion resolution changes governing project truth.",
+  "escalation_rule": "Tempo weight: Escalate only if the local source fix still leaves a visible mismatch in tempo, beat spacing, reaction time, and event-weight timing on the very next beat.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "likely_cause": "scene durations and transition compression became mismatched to event consequence weight",
+  "genre_specific_notes": [
+    "Action, intimacy, dread, and aftermath all need different breath patterns; none survive generic tempo."
+  ],
+  "human_review_trigger": null,
+  "likely_cause": "one beat was cut or expanded without re-evaluating the consequence weight attached to it",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for pacing_distortion remediation at low-local severity.",
-      "record_id": "SLX-LUXS-EVIDENCE-SEARCH-V1",
+      "rationale": "Use the linked scene record to test whether tempo, beat spacing, reaction time, and event-weight timing now behaves truthfully under the current repair posture.",
+      "record_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting pacing_distortion repair.",
-      "record_id": "PPP-INTERRUPT-MISREAD-SIGNAL-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Useful when pace repair must restore urgency beats and action timing.",
+      "record_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=pacing_distortion; severity_variant=LOW-LOCAL; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Tempo weight: 2026-04 corrective follow-up: PREC-PACE-LOW-LOCAL-V1 was reauthored again to strip deeper shell reuse out of tempo, beat spacing, reaction time, and event-weight timing at LOW-LOCAL scale. This version records single-node correction evidence and adjacent-beat stability.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -58,29 +60,31 @@
   },
   "record_id": "PREC-PACE-LOW-LOCAL-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for pacing_distortion triage/execution at low-local tier.",
-    "failure_if_ignored": "Ignoring this precedent allows pacing_distortion damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy tempo_low_local and fail open to human review if gates fail."
+    "downstream_use": "Tempo weight: Keeps a tiny break in tempo, beat spacing, reaction time, and event-weight timing from being mistaken for a whole-chapter rewrite problem.",
+    "failure_if_ignored": "The same local miss in tempo, beat spacing, reaction time, and event-weight timing will keep getting normalized one beat at a time.",
+    "repair_guidance": "Tempo weight: Run re-time_beats at the source beat and stop as soon as the next handoff proves stable."
   },
   "repair_steps": [
-    "Identify first governing beat where pacing_distortion diverges.",
-    "Apply tempo repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by pacing_distortion repair."
+    "Mark the single beat where the scene either rushes past a consequence or lingers past its useful life.",
+    "Shorten, extend, or reposition that beat so action and emotional processing pay the same event.",
+    "Read the immediate sequence for rhythm to confirm the local speed now matches the beat\u2019s actual weight."
   ],
-  "repair_strategy": "tempo_low_local",
+  "repair_strategy": "re-time_beats",
   "scene_specific_notes": [
-    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving pacing_distortion."
+    "The repaired beat sequence should pay action, consequence, and breath in the right order."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "bounded to one beat or short span with limited collateral exposure; category focus: tempo calibration, drag/compression control, and event-weight matching.",
+  "scope_of_damage": "bounded to one beat or a very short span with limited collateral exposure with category emphasis on tempo, beat spacing, acceleration, drag, and whether event weight is paid at the right speed.",
   "severity": "low",
   "support_strength": "medium",
   "validation_checks": [
-    "Category check: verify tempo calibration, drag/compression control, and event-weight matching constraints now hold.",
-    "Severity check: confirm repaired scope matches low-local expectations.",
-    "Downstream check: no adjacent beat regresses after pacing_distortion repair."
+    "Verify the repaired beat now grants consequence exactly as much page time as the moment needs.",
+    "Check that adjacent beats no longer feel like abrupt whiplash or dead air because of the local retiming.",
+    "Confirm the fix changed scene rhythm, not just sentence count."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when pacing_distortion cannot be repaired without recurring failures or cross-chapter collateral under low-local posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores tempo calibration, drag/compression control, and event-weight matching and downstream checks pass for low-local."
+  "voice_specific_notes": [
+    "Retiming is not permission to flatten pause patterns or speaker-specific rhythm."
+  ],
+  "when_regeneration_is_required": "Tempo weight: Regenerate if the supposedly local fix keeps leaking the same breach in tempo, beat spacing, reaction time, and event-weight timing into the next linked beat.",
+  "when_surgical_fix_is_enough": "Tempo weight: Surgical work is enough when one source-beat change restores tempo, beat spacing, reaction time, and event-weight timing and the next beat no longer inherits the mistake."
 }

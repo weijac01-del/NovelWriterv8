@@ -1,15 +1,16 @@
 {
   "coverage_bucket": "voice_collapse",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "idiolect_probe",
+    "signature_rebuild",
+    "speaker_guard",
+    "readback_gate"
   ],
   "family": "repair_precedents",
   "label": "Voice Collapse \u2014 Low",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category voice_collapse severity variant LOCAL.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Idiolect trace: 2026-04 corrective follow-up: PREC-VOICE-LOW-LOCAL-V1 was reauthored again to strip deeper shell reuse out of idiolect markers, cadence, silence behavior, and interiority signature at LOW-LOCAL scale. This version records single-node correction evidence and adjacent-beat stability.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +25,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "re-anchor_voice",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Verify the repaired line now carries recognizable cadence and lexical markers for the speaker.",
+    "Check that the restored signature still fits the current pressure level and does not read as pasted-on catchphrase work."
   ],
   "source_record_path": "libraries/repair_precedents/voice_collapse/PREC-VOICE-LOW-LOCAL-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
-  "support_strength": "high"
+  "summary": "Idiolect trace: Keeps a tiny break in idiolect markers, cadence, silence behavior, and interiority signature from being mistaken for a whole-chapter rewrite problem.",
+  "support_strength": "medium"
 }

@@ -1,53 +1,53 @@
 {
   "continuity_risks": [
-    "A local repair can create a second contradiction if downstream references are not rechecked.",
-    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+    "A local handoff patch can leave a hidden stale-state mention one beat later.",
+    "Overcorrecting a small chronology slip can accidentally delete a useful callback."
   ],
   "defect_category": "continuity_drift",
-  "definition": "Operational precedent for repairing continuity drift when the defect threatens facts, props, and timeline consistency.",
+  "definition": "Chronology triage: Use this LOW-LOCAL continuity drift precedent when the story remembers events in the wrong order or hands the wrong state into the next beat; the real repair surface is sequence handoffs, carryover state, prop tracking, and elapsed-time order, not generic cleanup.",
   "detection_signals": [
-    "Reviewers can point to a concrete facts, props, and timeline consistency inconsistency.",
-    "The defect changes how later beats are interpreted, not just how they sound.",
-    "Re-evaluation flags the issue repeatedly after superficial edits."
+    "Chronology triage: The failure can be pointed to inside one beat or one short exchange, not across the whole chapter.",
+    "A local revision moved one action or prop mention without updating the next handoff is still visible at the exact place where sequence handoffs, carryover state, prop tracking, and elapsed-time order first slips.",
+    "If that node is corrected, the surrounding material still reads as structurally intact."
   ],
   "downstream_uses": [
     {
-      "guidance": "Maps evaluator findings to a concrete repair path.",
-      "use_case": "diagnostics"
+      "guidance": "Chronology triage: Pinpoint the smallest source beat where sequence handoffs, carryover state, prop tracking, and elapsed-time order goes wrong before the edit radius expands.",
+      "use_case": "handoff_trace"
     },
     {
-      "guidance": "Supplies repair strategy, steps, and escalation logic.",
-      "use_case": "repair"
+      "guidance": "Use adjust_continuity for a local in-place repair that stops once the repaired beat hands off truthfully.",
+      "use_case": "sequence_patch"
     },
     {
-      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Block follow-on edits if the patch starts inventing new collateral outside the local window.",
+      "use_case": "callback_gate"
     }
   ],
-  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "escalation_rule": "Chronology triage: Escalate only if the local source fix still leaves a visible mismatch in sequence handoffs, carryover state, prop tracking, and elapsed-time order on the very next beat.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+    "In suspense or logistics-heavy material, continuity repair must keep the clock and the object trail legible at the same time."
   ],
-  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
-  "likely_cause": "revision layers were applied without updating all references",
+  "human_review_trigger": null,
+  "likely_cause": "a local revision moved one action or prop mention without updating the next handoff",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-      "relation": "scene_context"
+      "rationale": "Use the linked scene record to test whether sequence handoffs, carryover state, prop tracking, and elapsed-time order now behaves truthfully under the current repair posture.",
+      "record_id": "SLX-TRNS-SURVEILLANCE-HANDOFF-V1",
+      "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Repair conversations often need a clean re-entry pattern.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Use a checkback exchange to restate the corrected handoff without dumping exposition.",
+      "record_id": "PPP-REPAIR-CHECKBACK-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category continuity_drift severity variant LOCAL.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-LOW-LOCAL-V1 was reauthored again to strip deeper shell reuse out of sequence handoffs, carryover state, prop tracking, and elapsed-time order at LOW-LOCAL scale. This version records single-node correction evidence and adjacent-beat stability.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,31 +60,31 @@
   },
   "record_id": "PREC-CONT-LOW-LOCAL-V1",
   "repair_implication": {
-    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
-    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
-    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+    "downstream_use": "Chronology triage: Keeps a tiny break in sequence handoffs, carryover state, prop tracking, and elapsed-time order from being mistaken for a whole-chapter rewrite problem.",
+    "failure_if_ignored": "The same local miss in sequence handoffs, carryover state, prop tracking, and elapsed-time order will keep getting normalized one beat at a time.",
+    "repair_guidance": "Chronology triage: Run adjust_continuity at the source beat and stop as soon as the next handoff proves stable."
   },
   "repair_steps": [
-    "Locate the smallest upstream statement that governs the continuity drift issue.",
-    "Repair the source beat first instead of only patching the symptom line.",
-    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+    "Pin the first beat where time, prop position, or carryover state jumps out of sequence.",
+    "Repair the governing handoff line or ledger marker before touching any echo beat.",
+    "Replay the immediate before-and-after beats to confirm the corrected order holds without secondary drift."
   ],
   "repair_strategy": "adjust_continuity",
   "scene_specific_notes": [
-    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
+    "Entrances, exits, object placement, and elapsed time still need to read naturally after the fix."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "facts, props, and timeline consistency",
+  "scope_of_damage": "bounded to one beat or a very short span with limited collateral exposure with category emphasis on timeline anchors, carryover state, callback order, and object continuity.",
   "severity": "low",
-  "support_strength": "high",
+  "support_strength": "medium",
   "validation_checks": [
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift.",
-    "Confirm that the fix preserved the governing Blueprint or planning intent."
+    "Verify the repaired beat hands the correct prop, wound state, or timeline marker into the next beat.",
+    "Confirm no duplicate action or impossible repositioning appears inside the local patch window.",
+    "Check that the recovered order still matches Blueprint and planning chronology for the scene."
   ],
   "voice_specific_notes": [
-    "Re-check the selected voice pack after any heavy repair rewrite."
+    "Do not solve a continuity slip by moving interiority into the wrong beat."
   ],
-  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
-  "when_surgical_fix_is_enough": "A surgical line-level fix and one continuity check usually suffice."
+  "when_regeneration_is_required": "Chronology triage: Regenerate if the supposedly local fix keeps leaking the same breach in sequence handoffs, carryover state, prop tracking, and elapsed-time order into the next linked beat.",
+  "when_surgical_fix_is_enough": "Chronology triage: Surgical work is enough when one source-beat change restores sequence handoffs, carryover state, prop tracking, and elapsed-time order and the next beat no longer inherits the mistake."
 }

@@ -1,15 +1,15 @@
 {
   "coverage_bucket": "continuity_drift",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "handoff_trace",
+    "sequence_patch",
+    "callback_gate"
   ],
   "family": "repair_precedents",
   "label": "Continuity Drift \u2014 High",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category continuity_drift severity variant PUBLIC.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-HIGH-PUBLIC-V1 was reauthored again to strip deeper shell reuse out of sequence handoffs, carryover state, prop tracking, and elapsed-time order at HIGH-PUBLIC scale. This version records reader-visible credibility repair and cold-reread standards.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +24,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "adjust_continuity",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Validate that a cold reader can follow elapsed time and carryover state without stumbling on the repaired section.",
+    "Check that public-facing callback beats now land in the corrected order on first read."
   ],
   "source_record_path": "libraries/repair_precedents/continuity_drift/PREC-CONT-HIGH-PUBLIC-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
+  "summary": "Chronology triage: Makes the visible section answer honestly for sequence handoffs, carryover state, prop tracking, and elapsed-time order instead of hiding behind cleaner wording.",
   "support_strength": "high"
 }

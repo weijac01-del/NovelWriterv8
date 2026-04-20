@@ -1,55 +1,54 @@
 {
   "continuity_risks": [
-    "Partial continuity_drift fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of continuity_drift may destabilize adjacent quality dimensions.",
-    "continuity_drift at critical-global can dislocate linked constructs if cross-family references are not revalidated."
+    "A baseline reset can split project truth if chapter docs and prose are not regenerated from the same chronology.",
+    "Global continuity surgery can preserve a polished line that still encodes the broken order underneath."
   ],
   "defect_category": "continuity_drift",
-  "definition": "Operational repair precedent for continuity_drift at critical-global severity focused on sequence integrity, state carryover, and temporal anchor coherence.",
+  "definition": "Chronology triage: Use this CRITICAL-GLOBAL continuity drift precedent when the story remembers events in the wrong order or hands the wrong state into the next beat; the real repair surface is sequence handoffs, carryover state, prop tracking, and elapsed-time order, not generic cleanup.",
   "detection_signals": [
-    "Primary indicator: sequence integrity, state carryover, and temporal anchor coherence defect is observable at critical-global level.",
-    "Cause trace indicates timeline anchors and state handoff markers were edited without propagating downstream state references.",
-    "Post-edit replay still reproduces continuity_drift symptoms after superficial edits.",
-    "Dependency walk shows propagation across downstream beats/chapters."
+    "Chronology triage: The defect now touches governing project truth instead of a local execution lane.",
+    "Because governing chronology changed upstream and dependent chapters kept inheriting the obsolete baseline, multiple surfaces disagree about sequence handoffs, carryover state, prop tracking, and elapsed-time order at the same time.",
+    "The breach cannot be judged honestly until baseline authority is frozen and reissued."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies continuity_drift failure evidence for critical-global handling.",
-      "use_case": "diagnostics"
+      "guidance": "Chronology triage: Freeze baseline evidence for sequence handoffs, carryover state, prop tracking, and elapsed-time order and identify which source still owns authority.",
+      "use_case": "handoff_trace"
     },
     {
-      "guidance": "Guides operative repair sequencing for continuity_drift.",
-      "use_case": "repair"
+      "guidance": "Use adjust_continuity to restore one governing truth before dependent prose or planning gets rebuilt.",
+      "use_case": "sequence_patch"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Block promotion until the same baseline now appears across every affected project lane.",
+      "use_case": "callback_gate"
     }
   ],
-  "escalation_rule": "Immediate human escalation mandatory before any commit. Category trigger: escalate when continuity_drift resolution changes governing project truth.",
+  "escalation_rule": "Chronology triage: Escalate the moment baseline authority for sequence handoffs, carryover state, prop tracking, and elapsed-time order still forks after reconciliation. Human review is mandatory because this tier changes canon authority, shared truth, or regeneration scope.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Genre sensitivity: ensure continuity_drift repair preserves consequence signaling."
+    "In suspense or logistics-heavy material, continuity repair must keep the clock and the object trail legible at the same time.",
+    "Baseline recovery has to stay honest across every governing lane; do not certify partial coherence."
   ],
-  "human_review_trigger": "continuity_drift requires adjudication when repair alters canonical commitments. Human review mandatory with adjudication record.",
-  "likely_cause": "timeline anchors and state handoff markers were edited without propagating downstream state references",
+  "human_review_trigger": "Human review is mandatory because this tier changes governing truth or project-wide coherence and cannot be accepted on automated confidence alone.",
+  "likely_cause": "governing chronology changed upstream and dependent chapters kept inheriting the obsolete baseline",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for continuity_drift remediation at critical-global severity.",
-      "record_id": "SLX-CERM-BAD-NEWS-WAIT-V1",
+      "rationale": "Use the linked scene record to test whether sequence handoffs, carryover state, prop tracking, and elapsed-time order now behaves truthfully under the current repair posture.",
+      "record_id": "SLX-CERM-EVIDENCE-SEARCH-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting continuity_drift repair.",
-      "record_id": "PPP-INSTRUCT-STATUS-ASYMMETRY-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Useful when the baseline reset changes who knows what and when they know it.",
+      "record_id": "PPP-REPAIR-STATUS-ASYMMETRY-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=continuity_drift; severity_variant=CRITICAL-GLOBAL; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Chronology triage: 2026-04 corrective follow-up: PREC-CONT-CRITICAL-GLOBAL-V1 was reauthored again to strip deeper shell reuse out of sequence handoffs, carryover state, prop tracking, and elapsed-time order at CRITICAL-GLOBAL scale. This version records baseline authority reset and dependent-material reconciliation.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -62,29 +61,31 @@
   },
   "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for continuity_drift triage/execution at critical-global tier.",
-    "failure_if_ignored": "Ignoring this precedent allows continuity_drift damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy timeline_critical_global and fail open to human review if gates fail."
+    "downstream_use": "Chronology triage: Defines how governing-baseline recovery has to restore sequence handoffs, carryover state, prop tracking, and elapsed-time order before the project can trust any derived material again.",
+    "failure_if_ignored": "Project truth around sequence handoffs, carryover state, prop tracking, and elapsed-time order will stay split across prose, planning, and canon surfaces.",
+    "repair_guidance": "Chronology triage: Use adjust_continuity to reset authority first; if the baseline still forks, stop and escalate instead of pretending the package is clean."
   },
   "repair_steps": [
-    "Identify first governing beat where continuity_drift diverges.",
-    "Apply timeline repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by continuity_drift repair."
+    "Freeze the canon timeline, chapter ledger, and baseline facts before any prose patching begins.",
+    "Reconstruct the authoritative order of events and reissue every dependent state handoff from that recovered baseline.",
+    "Plan regeneration for any chapter or packet whose continuity logic cannot be trusted after the baseline reset."
   ],
-  "repair_strategy": "timeline_critical_global",
+  "repair_strategy": "adjust_continuity",
   "scene_specific_notes": [
-    "Scene guardrail: repaired beat must preserve pressure trajectory while resolving continuity_drift."
+    "Entrances, exits, object placement, and elapsed time still need to read naturally after the fix."
   ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "systemic failure touching major governing truth and project-wide coherence; category focus: sequence integrity, state carryover, and temporal anchor coherence.",
+  "scope_of_damage": "systemic failure that touches governing truth, shared canon, or project-wide coherence with category emphasis on timeline anchors, carryover state, callback order, and object continuity.",
   "severity": "critical",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify sequence integrity, state carryover, and temporal anchor coherence constraints now hold.",
-    "Severity check: confirm repaired scope matches critical-global expectations.",
-    "Downstream check: no adjacent beat regresses after continuity_drift repair."
+    "Confirm the governing timeline, chapter summaries, and cross-project references now tell the same event order.",
+    "Check that no global canon record, outline milestone, or continuity ledger preserves the broken baseline.",
+    "Verify every regenerated section inherits the reset chronology rather than reimporting stale state."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when continuity_drift cannot be repaired without recurring failures or cross-chapter collateral under critical-global posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores sequence integrity, state carryover, and temporal anchor coherence and downstream checks pass for critical-global."
+  "voice_specific_notes": [
+    "Do not solve a continuity slip by moving interiority into the wrong beat."
+  ],
+  "when_regeneration_is_required": "Chronology triage: Regenerate when the baseline cannot be restored for sequence handoffs, carryover state, prop tracking, and elapsed-time order without rebuilding dependent chapters or planning artifacts.",
+  "when_surgical_fix_is_enough": "Chronology triage: Baseline work is enough only when one governing version of sequence handoffs, carryover state, prop tracking, and elapsed-time order now appears everywhere that claims authority."
 }

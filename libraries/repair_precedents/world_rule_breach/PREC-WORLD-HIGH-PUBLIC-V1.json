@@ -1,53 +1,53 @@
 {
   "continuity_risks": [
-    "A local repair can create a second contradiction if downstream references are not rechecked.",
-    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+    "Reader-visible world repair can feel arbitrary if the repaired law is stated but not enforced through consequence.",
+    "A flashy scene can remain dishonest even after one impossible move is removed."
   ],
   "defect_category": "world_rule_breach",
-  "definition": "Operational precedent for repairing world rule breach when the defect threatens governed setting logic and consequence chain.",
+  "definition": "Cost law: HIGH-PUBLIC world-rule breach work belongs to rule enforcement, cost payment, capability bounds, and sanction logic. Reach for this record when the story is asking the world to allow an action or outcome that its own law does not permit and the damage still matches reader-visible credibility on the page.",
   "detection_signals": [
-    "Reviewers can point to a concrete governed setting logic and consequence chain inconsistency.",
-    "The defect changes how later beats are interpreted, not just how they sound.",
-    "Re-evaluation flags the issue repeatedly after superficial edits."
+    "Cost law: The public defect lands when the audience watches the world waive a cost, limit, or sanction it previously promised to enforce.",
+    "What breaks trust here is not generic spectacle drift but a visible action-consequence pair that no longer behaves by the world's declared law.",
+    "The page itself must make the restored cost model legible if the audience is going to stop reading the scene as a cheat."
   ],
   "downstream_uses": [
     {
-      "guidance": "Maps evaluator findings to a concrete repair path.",
-      "use_case": "diagnostics"
+      "guidance": "Cost law: Mark the first public move that spends an illegal waiver, then note every visible consequence or institution beat still acting as though the waiver were lawful.",
+      "use_case": "rule_trace"
     },
     {
-      "guidance": "Supplies repair strategy, steps, and escalation logic.",
-      "use_case": "repair"
+      "guidance": "Rebuild the exposed passage so action, cost payment, and sanction or physical consequence all ratify the same world law.",
+      "use_case": "cost_repair"
     },
     {
-      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Keep the passage blocked until a cold reread no longer sees the world granting a free illegal move.",
+      "use_case": "canon_gate"
     }
   ],
-  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "escalation_rule": "Cost law: Escalate when the public passage still reads as a law-breaking freebie after the visible action-and-cost chain was rebuilt.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+    "Systems collapse when a flashy moment stops paying the cost the world promised it would charge."
   ],
-  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
-  "likely_cause": "later material ignored a previously enforced world constraint",
+  "human_review_trigger": "Human review is required before acceptance because the reader-visible patch can easily trade one public-facing failure for another.",
+  "likely_cause": "reader-facing revision preferred dramatic effect over the world\u2019s declared cost and limit logic",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-      "relation": "scene_context"
+      "rationale": "This scene context exposes whether the fix actually restores rule enforcement, cost payment, capability bounds, and sanction logic inside live dramatic pressure.",
+      "record_id": "SLX-LUXS-PUBLIC-MASKING-V1",
+      "relation": "situational_context"
     },
     {
-      "family": "phrase_pattern_pack",
-      "rationale": "Repair conversations often need a clean re-entry pattern.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "family": "diction_pack",
+      "rationale": "Helps encode institutional sanction and consequence when public-facing law must be restored.",
+      "record_id": "DP-LEGAL-TRIAL-PREP-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category world_rule_breach severity variant PUBLIC.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Cost law: 2026-04 corrective follow-up: PREC-WORLD-HIGH-PUBLIC-V1 was rebuilt again around public cost-chain restoration and visible sanction repair rather than high-public shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,31 +60,29 @@
   },
   "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
   "repair_implication": {
-    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
-    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
-    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+    "downstream_use": "Cost law: Treats the defect as public cost-chain restoration, where the world must visibly collect the price it promised.",
+    "failure_if_ignored": "Readers will keep experiencing the scene as a system cheat because the page still spends an illegal waiver without payment or sanction.",
+    "repair_guidance": "Cost law: Rebuild the visible action-cost-consequence chain, retest the scene as a first-time reader, and stop only when the world collects its due on page."
   },
   "repair_steps": [
-    "Locate the smallest upstream statement that governs the world rule breach issue.",
-    "Repair the source beat first instead of only patching the symptom line.",
-    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+    "Repair the reader-visible rule break where the world obviously stops behaving like itself.",
+    "Rewrite visible action and consequence so the scene pays the law it invokes instead of borrowing spectacle on credit.",
+    "Run a reader-facing world-logic pass to confirm the repaired section now feels governed rather than arbitrary."
   ],
   "repair_strategy": "reconcile_world_rules",
-  "scene_specific_notes": [
-    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
-  ],
+  "scene_specific_notes": [],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "governed setting logic and consequence chain",
+  "scope_of_damage": "reader-facing damage in publicly legible beats where the defect changes interpretation immediately with category emphasis on system law, cost/payment, capability bounds, sanction logic, and project governance truth.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift.",
-    "Confirm that the fix preserved the governing Blueprint or planning intent."
+    "Test the repaired section for reader-visible rule integrity: the world should feel coherent on first read again.",
+    "Check that visible action, cost, and institutional or physical consequence all point to the same law.",
+    "Verify the public-facing repair preserved wonder, fear, or drama without cheating the system."
   ],
   "voice_specific_notes": [
-    "Re-check the selected voice pack after any heavy repair rewrite."
+    "World-law repair should preserve awe or dread without replacing law with explanation sludge."
   ],
-  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
-  "when_surgical_fix_is_enough": "Repair the local failure, then re-walk the whole chapter for collateral damage."
+  "when_regeneration_is_required": "Cost law: Regeneration is required when restoring public world-law trust demands redesigning the broader spectacle or consequence sequence that taught readers the cheat.",
+  "when_surgical_fix_is_enough": "Cost law: Public repair is enough only when the visible passage now pays the world's declared cost and no exposed action still depends on a free illegal waiver."
 }

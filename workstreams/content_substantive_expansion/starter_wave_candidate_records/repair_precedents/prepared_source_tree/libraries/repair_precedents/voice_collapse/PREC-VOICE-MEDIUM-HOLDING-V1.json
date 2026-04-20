@@ -1,51 +1,59 @@
 {
   "continuity_risks": [
-    "Partial voice_collapse fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of voice_collapse may destabilize adjacent quality dimensions."
+    "Cluster repair can make two speakers distinct from the generic baseline but still too similar to one another.",
+    "Normalization artifacts can hide in narration even after dialogue is repaired."
   ],
   "defect_category": "voice_collapse",
-  "definition": "Operational repair precedent for voice_collapse at medium-holding severity focused on speaker distinctiveness, cadence, and interiority signature continuity.",
+  "definition": "Idiolect trace: Use this MEDIUM-HOLDING voice collapse precedent when a speaker or narrator now sounds like the neutral prose layer instead of themselves; the real repair surface is idiolect markers, cadence, silence behavior, and interiority signature, not generic cleanup.",
   "detection_signals": [
-    "Primary indicator: speaker distinctiveness, cadence, and interiority signature continuity defect is observable at medium-holding level.",
-    "Cause trace indicates speaker idiolect markers were flattened by normalization edits and lost distinctive interiority patterns.",
-    "Post-edit replay still reproduces voice_collapse symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Idiolect trace: The damage already spans a short holding cluster instead of a single line.",
+    "Several nearby edits normalized distinct speech patterns into the same safe prose band now influences more than one nearby beat even though the breach still has a clear origin.",
+    "Containing idiolect markers, cadence, silence behavior, and interiority signature requires checking what the next few beats inherited from the original mistake.",
+    "A quick reread shows the defect is starting to teach the wrong pattern to its neighbors."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies voice_collapse failure evidence for medium-holding handling.",
-      "use_case": "diagnostics"
+      "guidance": "Idiolect trace: Map the damaged cluster and separate source symptoms from spillover around idiolect markers, cadence, silence behavior, and interiority signature.",
+      "use_case": "idiolect_probe"
     },
     {
-      "guidance": "Guides operative repair sequencing for voice_collapse.",
-      "use_case": "repair"
+      "guidance": "Run re-anchor_voice as containment work so the unstable cluster stops teaching the wrong pattern.",
+      "use_case": "signature_rebuild"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Keep an arc watch on nearby beats so containment does not flatten long-form progression.",
+      "use_case": "speaker_guard"
+    },
+    {
+      "guidance": "Refuse acceptance if the holding zone grows or if neighboring beats still inherit the breach.",
+      "use_case": "readback_gate"
     }
   ],
-  "escalation_rule": "Escalate after bounded chapter reconcile pass if confidence remains medium-low. Category trigger: escalate when voice_collapse resolution changes governing project truth.",
+  "escalation_rule": "Idiolect trace: Escalate when containment stops being containment and the damaged cluster keeps expanding around idiolect markers, cadence, silence behavior, and interiority signature. Route to human review if containment expands past the intended cluster or exposes a second unstable branch.",
   "family": "repair_precedents",
-  "genre_specific_notes": [],
-  "likely_cause": "speaker idiolect markers were flattened by normalization edits and lost distinctive interiority patterns",
+  "genre_specific_notes": [
+    "Close POV and dialogue-heavy material lose identity at sentence level when voice collapses.",
+    "Keep the containment line tight; over-spreading the fix is its own failure mode."
+  ],
+  "human_review_trigger": "Human review is warranted if the containment pass changes more than one adjacent beat or exposes a second hidden failure branch.",
+  "likely_cause": "several nearby edits normalized distinct speech patterns into the same safe prose band",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for voice_collapse remediation at medium-holding severity.",
-      "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
+      "rationale": "Use the linked scene record to test whether idiolect markers, cadence, silence behavior, and interiority signature now behaves truthfully under the current repair posture.",
+      "record_id": "SLX-CERM-FALSE-REASSURANCE-V1",
       "relation": "situational_context"
     },
     {
       "family": "voice_pack",
-      "rationale": "Anchors behavior while repairing voice_collapse.",
-      "record_id": "VP-IDF-JUDGE-V1",
-      "relation": "voice_alignment_reference"
+      "rationale": "Useful when guarded restraint and withheld feeling must stay distinct during containment work.",
+      "record_id": "VP-GRD-DETAIL-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=voice_collapse; severity_variant=MEDIUM-HOLDING; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Idiolect trace: 2026-04 corrective follow-up: PREC-VOICE-MEDIUM-HOLDING-V1 was reauthored again to strip deeper shell reuse out of idiolect markers, cadence, silence behavior, and interiority signature at MEDIUM-HOLDING scale. This version records containment pocket mapping and spillover discipline.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -58,29 +66,29 @@
   },
   "record_id": "PREC-VOICE-MEDIUM-HOLDING-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for voice_collapse triage/execution at medium-holding tier.",
-    "failure_if_ignored": "Ignoring this precedent allows voice_collapse damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy voice_medium_holding and fail open to human review if gates fail."
+    "downstream_use": "Idiolect trace: Turns idiolect markers, cadence, silence behavior, and interiority signature into a bounded containment problem instead of a diffuse intuition call.",
+    "failure_if_ignored": "The holding cluster will keep echoing the wrong logic for idiolect markers, cadence, silence behavior, and interiority signature until it becomes harder to isolate.",
+    "repair_guidance": "Idiolect trace: Use re-anchor_voice to stabilize the cluster center first, then confirm spillover is no longer growing."
   },
   "repair_steps": [
-    "Identify first governing beat where voice_collapse diverges.",
-    "Apply voice repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by voice_collapse repair."
+    "Trace the short cluster where normalization edits have flattened several nearby turns into one generic voice.",
+    "Re-anchor the strongest signature markers first, then rebalance surrounding lines so cadence and interiority match them again.",
+    "Contain the repair by checking that nearby speakers remain distinct from one another after the voice is restored."
   ],
-  "repair_strategy": "voice_medium_holding",
-  "scene_specific_notes": [],
+  "repair_strategy": "re-anchor_voice",
+  "scene_specific_notes": [
+    "Speech, silence, and interiority should belong to the same person again after the fix."
+  ],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "contained to one chapter but actively destabilizing adjacent beats if deferred; category focus: speaker distinctiveness, cadence, and interiority signature continuity.",
+  "scope_of_damage": "contained inside one scene cluster but already seeding propagation risk with category emphasis on idiolect markers, cadence, lexical habits, silence patterns, and interiority signature.",
   "severity": "medium",
   "support_strength": "medium",
   "validation_checks": [
-    "Category check: verify speaker distinctiveness, cadence, and interiority signature continuity constraints now hold.",
-    "Severity check: confirm repaired scope matches medium-holding expectations.",
-    "Downstream check: no adjacent beat regresses after voice_collapse repair."
+    "Validate that each line in the holding cluster now belongs to the correct speaker or narrator layer.",
+    "Check that cadence, preferred terms, and interiority patterns no longer collapse into the same neutral prose.",
+    "Confirm containment did not overamplify one marker until the voice became caricature."
   ],
-  "voice_specific_notes": [
-    "Voice guardrail: ensure voice_collapse repair does not flatten speaker cadence."
-  ],
-  "when_regeneration_is_required": "Regenerate when voice_collapse cannot be repaired without recurring failures or cross-chapter collateral under medium-holding posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores speaker distinctiveness, cadence, and interiority signature continuity and downstream checks pass for medium-holding."
+  "voice_specific_notes": [],
+  "when_regeneration_is_required": "Idiolect trace: Regenerate when the cluster keeps breeding new contradictions in idiolect markers, cadence, silence behavior, and interiority signature even after the first containment pass.",
+  "when_surgical_fix_is_enough": "Idiolect trace: Containment is enough when the damaged cluster stops spreading and every beat inside it now shares one truthful version of idiolect markers, cadence, silence behavior, and interiority signature."
 }

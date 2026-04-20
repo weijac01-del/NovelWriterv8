@@ -1,15 +1,15 @@
 {
   "coverage_bucket": "scene_pressure_failure",
   "downstream_uses": [
-    "diagnostics",
-    "repair",
-    "constraint_enforcement"
+    "pressure_probe",
+    "resistance_rebuild",
+    "stakes_gate"
   ],
   "family": "repair_precedents",
   "label": "Scene Pressure Failure \u2014 High",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category scene_pressure_failure severity variant PUBLIC.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Pressure engine: 2026-04 corrective follow-up: PREC-SCENE-HIGH-PUBLIC-V1 was rebuilt again around public squeeze restoration, visible cost mechanics, and reader-facing pressure authority rather than high-public shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -24,10 +24,10 @@
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
     "rebuild_scene_pressure",
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift."
+    "Test the repaired scene for reader-visible squeeze: the pressure should be felt through action and consequence, not announced.",
+    "Check that visible stakes, resistance, and timing all reinforce one another after the repair."
   ],
   "source_record_path": "libraries/repair_precedents/scene_pressure_failure/PREC-SCENE-HIGH-PUBLIC-V1.json",
-  "summary": "Used directly by the bounded repair planner and by human review checklists.",
+  "summary": "Pressure engine: Treats the defect as public squeeze restoration on the page rather than as invisible note cleanup.",
   "support_strength": "high"
 }

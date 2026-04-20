@@ -1,53 +1,53 @@
 {
   "continuity_risks": [
-    "A local repair can create a second contradiction if downstream references are not rechecked.",
-    "Voice, pacing, or relationship cues can be damaged by overcorrecting only the surface wording."
+    "Reader-visible pressure repair can feel melodramatic if cost rises but motive does not.",
+    "A visible rebuild that adds obstacles without consequence can still read hollow."
   ],
   "defect_category": "scene_pressure_failure",
-  "definition": "Operational precedent for repairing scene pressure failure when the defect threatens scene escalation and conflict usefulness.",
+  "definition": "Pressure engine: Treat scene pressure failure at HIGH-PUBLIC scale as a control problem around obstacle force, countdown bite, resistance mechanics, and consequence pressure. This record is for cases where the scene should be tightening but the resistance engine is no longer making choices costly.",
   "detection_signals": [
-    "Reviewers can point to a concrete scene escalation and conflict usefulness inconsistency.",
-    "The defect changes how later beats are interpreted, not just how they sound.",
-    "Re-evaluation flags the issue repeatedly after superficial edits."
+    "Pressure engine: The public defect shows up when the audience can feel the scene stop charging a real price for delay, resistance, or misstep.",
+    "The problem is not abstract pacing drag; it is a reader-visible collapse in obstacle force or countdown bite that makes choices look too easy on first pass.",
+    "The visible passage itself must be rebuilt if the page still offers safe exits where the scene promises narrowing options."
   ],
   "downstream_uses": [
     {
-      "guidance": "Maps evaluator findings to a concrete repair path.",
-      "use_case": "diagnostics"
+      "guidance": "Pressure engine: Mark the first reader-visible beat where the scene stops charging a real price for the next choice.",
+      "use_case": "pressure_probe"
     },
     {
-      "guidance": "Supplies repair strategy, steps, and escalation logic.",
-      "use_case": "repair"
+      "guidance": "Rebuild the public-facing passage so obstacle force, countdown bite, and consequence pressure all tighten in the same visible place.",
+      "use_case": "resistance_rebuild"
     },
     {
-      "guidance": "Prevents weak \u201ctouch-up\u201d edits when regeneration is the honest path.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Keep the passage blocked until a cold reread no longer finds an easy option hiding inside the repair.",
+      "use_case": "stakes_gate"
     }
   ],
-  "escalation_rule": "Escalate to manual review when the repair changes multiple governed facts or when confidence remains low after one bounded pass.",
+  "escalation_rule": "Pressure engine: Escalate when a cold reread still finds the scene publicly underpriced even after the pressure mechanics were rebuilt.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Escalate faster in thriller or war material when pacing and consequence chains are tight."
+    "Pressure can come from danger, intimacy, shame, scarcity, or surveillance, but it must actually bite."
   ],
-  "human_review_trigger": "Trigger human review when the fix touches both governance truth and emotional payoff.",
-  "likely_cause": "the scene retained information but lost pressure mechanics",
+  "human_review_trigger": "Human review is required before acceptance because the reader-visible patch can easily trade one public-facing failure for another.",
+  "likely_cause": "reader-facing revisions kept tension language but removed the scene mechanics that made it true",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Use scene context to understand how the defect manifested under pressure.",
-      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-      "relation": "scene_context"
+      "rationale": "The linked scene is where you verify that repaired obstacle force, countdown bite, resistance mechanics, and consequence pressure still works once action and consequence resume.",
+      "record_id": "SLX-TRNS-PUBLIC-MASKING-V1",
+      "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Repair conversations often need a clean re-entry pattern.",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Helps restage a visible pressure beat so cost changes on the page.",
+      "record_id": "PPP-INSTRUCT-PUBLIC-REVEAL-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for repair category scene_pressure_failure severity variant PUBLIC.",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Pressure engine: 2026-04 corrective follow-up: PREC-SCENE-HIGH-PUBLIC-V1 was rebuilt again around public squeeze restoration, visible cost mechanics, and reader-facing pressure authority rather than high-public shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -60,31 +60,29 @@
   },
   "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
   "repair_implication": {
-    "downstream_use": "Used directly by the bounded repair planner and by human review checklists.",
-    "failure_if_ignored": "If ignored, repair recommendations stay vague and regeneration thresholds become inconsistent.",
-    "repair_guidance": "Choose the smallest truthful fix path first, then escalate only when validation still fails."
+    "downstream_use": "Pressure engine: Treats the defect as public squeeze restoration on the page rather than as invisible note cleanup.",
+    "failure_if_ignored": "Readers will keep experiencing the same low-cost scene even if the prose becomes smoother or louder.",
+    "repair_guidance": "Pressure engine: Rebuild the visible pressure mechanics where trust broke, then reread as an audience member looking for the cheapest surviving option."
   },
   "repair_steps": [
-    "Locate the smallest upstream statement that governs the scene pressure failure issue.",
-    "Repair the source beat first instead of only patching the symptom line.",
-    "Re-run adjacent-scene or adjacent-chapter validation after the repair lands."
+    "Repair the reader-visible dead zone where the scene obviously stops pressing on the characters.",
+    "Restage visible action, refusal, and consequence so the scene feels squeezed rather than merely described as tense.",
+    "Perform a reader-facing pressure pass to confirm every beat now changes risk, time, leverage, or available options."
   ],
   "repair_strategy": "rebuild_scene_pressure",
-  "scene_specific_notes": [
-    "If the defect is scene-local, confirm the scene still matches its intended pressure profile."
-  ],
+  "scene_specific_notes": [],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "scene escalation and conflict usefulness",
+  "scope_of_damage": "reader-facing damage in publicly legible beats where the defect changes interpretation immediately with category emphasis on obstacle force, ticking cost, resistance mechanics, consequence visibility, and pressure escalation.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Re-run the category-specific evaluator or scorecard check.",
-    "Check the repaired beat against adjacent scenes for collateral drift.",
-    "Confirm that the fix preserved the governing Blueprint or planning intent."
+    "Test the repaired scene for reader-visible squeeze: the pressure should be felt through action and consequence, not announced.",
+    "Check that visible stakes, resistance, and timing all reinforce one another after the repair.",
+    "Verify the public-facing rebuild preserved clarity while making the scene materially harder."
   ],
   "voice_specific_notes": [
-    "Re-check the selected voice pack after any heavy repair rewrite."
+    "Sharper pressure should alter line behavior, not replace it with generic shouty prose."
   ],
-  "when_regeneration_is_required": "Regenerate when the source beat no longer supports a truthful local patch or when downstream scenes would otherwise need cascading ad hoc edits.",
-  "when_surgical_fix_is_enough": "Repair the local failure, then re-walk the whole chapter for collateral damage."
+  "when_regeneration_is_required": "Pressure engine: Regeneration is required when restoring visible pressure truth demands a larger scene redesign rather than a passage-level rebuild.",
+  "when_surgical_fix_is_enough": "Pressure engine: Public repair is enough only when the visible passage now charges believable cost for delay, refusal, or misstep without outside explanation."
 }

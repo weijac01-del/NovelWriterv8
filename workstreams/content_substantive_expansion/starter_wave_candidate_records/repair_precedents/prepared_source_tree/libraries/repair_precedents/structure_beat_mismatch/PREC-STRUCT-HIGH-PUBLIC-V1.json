@@ -1,54 +1,53 @@
 {
   "continuity_risks": [
-    "Partial structure_beat_mismatch fixes can reintroduce hidden defects in callbacks.",
-    "Over-correction of structure_beat_mismatch may destabilize adjacent quality dimensions."
+    "Reader-visible structural repair can feel manipulative if emotion is not rebuilt along with order.",
+    "Fixing the obvious placement miss without the dependent beats can still leave flow broken."
   ],
   "defect_category": "structure_beat_mismatch",
-  "definition": "Operational repair precedent for structure_beat_mismatch at high-public severity focused on beat ordering, placement fidelity, and structural function integrity.",
+  "definition": "Beat slotting: When the beat is doing the wrong story job for the slot where it currently sits, this HIGH-PUBLIC precedent assumes the fix has to govern setup/payoff order, hinge placement, scene function, and sequence role with reader-facing recovery rather than cosmetic prose repair.",
   "detection_signals": [
-    "Primary indicator: beat ordering, placement fidelity, and structural function integrity defect is observable at high-public level.",
-    "Cause trace indicates events are placed at structurally wrong beats relative to intended story framework.",
-    "Post-edit replay still reproduces structure_beat_mismatch symptoms after superficial edits.",
-    "Boundary check confirms defect remains localized."
+    "Beat slotting: The public defect shows up when the reader can feel payoff arriving before setup, hinge arriving after aftermath, or a scene doing the wrong story job in plain view.",
+    "The problem is not abstract architecture debt; it is a reader-visible structural mismatch that changes how the scene is interpreted on first pass.",
+    "The visible passage itself must be rebuilt if a cold reread still feels like the scene is serving the wrong dramatic function."
   ],
   "downstream_uses": [
     {
-      "guidance": "Classifies structure_beat_mismatch failure evidence for high-public handling.",
-      "use_case": "diagnostics"
+      "guidance": "Beat slotting: Mark the first reader-visible beat whose dramatic job is clearly misassigned in the public sequence.",
+      "use_case": "beat_audit"
     },
     {
-      "guidance": "Guides operative repair sequencing for structure_beat_mismatch.",
-      "use_case": "repair"
+      "guidance": "Rebuild the public-facing passage so setup, hinge, payoff, and aftermath land in the order the reader can actually trust.",
+      "use_case": "slot_realign"
     },
     {
-      "guidance": "Blocks acceptance when declared severity posture and actual repair posture diverge.",
-      "use_case": "constraint_enforcement"
+      "guidance": "Keep the passage blocked until a cold reread no longer feels structurally mistimed.",
+      "use_case": "architecture_gate"
     }
   ],
-  "escalation_rule": "Escalate if any reader-visible defect survives first full repair cycle. Category trigger: escalate when structure_beat_mismatch resolution changes governing project truth.",
+  "escalation_rule": "Beat slotting: Escalate when a cold reread still experiences the scene as doing the wrong structural job after the public passage was rebuilt.",
   "family": "repair_precedents",
   "genre_specific_notes": [
-    "Genre sensitivity: ensure structure_beat_mismatch repair preserves consequence signaling."
+    "Readers forgive unusual shape; they do not forgive payoff before setup or aftermath before the hinge."
   ],
-  "human_review_trigger": "structure_beat_mismatch requires adjudication when repair alters canonical commitments. Human review strongly recommended before acceptance.",
-  "likely_cause": "events are placed at structurally wrong beats relative to intended story framework",
+  "human_review_trigger": "Human review is required before acceptance because the reader-visible patch can easily trade one public-facing failure for another.",
+  "likely_cause": "reader-facing edits changed the visible order of discovery, turn, and payoff without rebuilding structure",
   "linked_constructs": [
     {
       "family": "scene_lexicon_pack",
-      "rationale": "Context for structure_beat_mismatch remediation at high-public severity.",
-      "record_id": "SLX-TRNS-PUBLIC-MASKING-V1",
+      "rationale": "Use scene context here to prove the correction for setup/payoff order, hinge placement, scene function, and sequence role survives outside isolated line editing.",
+      "record_id": "SLX-LUXS-PUBLIC-MASKING-V1",
       "relation": "situational_context"
     },
     {
       "family": "phrase_pattern_pack",
-      "rationale": "Interaction rewrite shape supporting structure_beat_mismatch repair.",
-      "record_id": "PPP-QUESTION-PRIVATE-LOCK-V1",
-      "relation": "repair_dialogue_shape"
+      "rationale": "Helps restage a public-facing hinge beat after structural realignment.",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
+      "relation": "repair_alignment_reference"
     }
   ],
   "provenance": {
-    "method": "staging_substantive_reauthoring",
-    "notes": "Staging re-authored to eliminate matrix boilerplate; category=structure_beat_mismatch; severity_variant=HIGH-PUBLIC; pass=repair_precedents_preintegration_v1",
+    "method": "repair_precedents_correction_pass_v2",
+    "notes": "Beat slotting: 2026-04 corrective follow-up: PREC-STRUCT-HIGH-PUBLIC-V1 was rebuilt again around public structural-trust restoration and visible job-order repair rather than high-public shell reuse.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -61,27 +60,29 @@
   },
   "record_id": "PREC-STRUCT-HIGH-PUBLIC-V1",
   "repair_implication": {
-    "downstream_use": "Used by planner for structure_beat_mismatch triage/execution at high-public tier.",
-    "failure_if_ignored": "Ignoring this precedent allows structure_beat_mismatch damage to persist or propagate beyond acceptable bounds.",
-    "repair_guidance": "Apply strategy beat_high_public and fail open to human review if gates fail."
+    "downstream_use": "Beat slotting: Treats the defect as public structural-trust restoration on the page rather than as invisible note cleanup.",
+    "failure_if_ignored": "Readers will keep experiencing the same structural mismatch even if the prose becomes smoother.",
+    "repair_guidance": "Beat slotting: Rebuild the visible job order where trust broke, then reread as a first-time reader checking whether payoff, hinge, and aftermath now arrive honestly."
   },
   "repair_steps": [
-    "Identify first governing beat where structure_beat_mismatch diverges.",
-    "Apply beat repair at source before downstream symptoms.",
-    "Revalidate downstream chain for collateral defects caused by structure_beat_mismatch repair."
+    "Repair the reader-visible structural stumble where the story obviously feels early, late, or out of order.",
+    "Rebuild visible beat placement so discovery, confrontation, reversal, and aftermath arrive in the sequence readers can actually process.",
+    "Run a reader-facing flow pass to confirm the section now feels architecturally inevitable rather than arbitrarily rearranged."
   ],
-  "repair_strategy": "beat_high_public",
+  "repair_strategy": "re-align_structure",
   "scene_specific_notes": [],
   "schema_version": "library.repair-precedent-record.v1",
-  "scope_of_damage": "reader-visible damage with immediate interpretive consequences in published-facing beats; category focus: beat ordering, placement fidelity, and structural function integrity.",
+  "scope_of_damage": "reader-facing damage in publicly legible beats where the defect changes interpretation immediately with category emphasis on turn placement, setup/payoff order, sequence role, and whether the beat is serving the promised structural function.",
   "severity": "high",
   "support_strength": "high",
   "validation_checks": [
-    "Category check: verify beat ordering, placement fidelity, and structural function integrity constraints now hold.",
-    "Severity check: confirm repaired scope matches high-public expectations.",
-    "Downstream check: no adjacent beat regresses after structure_beat_mismatch repair."
+    "Test the repaired section for reader-visible flow: the sequence should now feel like it turns where it ought to turn.",
+    "Check that visible payoff follows setup and aftermath follows the actual hinge rather than preceding it.",
+    "Verify the public-facing realignment preserved emotional logic while restoring structural order."
   ],
-  "voice_specific_notes": [],
-  "when_regeneration_is_required": "Regenerate when structure_beat_mismatch cannot be repaired without recurring failures or cross-chapter collateral under high-public posture.",
-  "when_surgical_fix_is_enough": "Surgical fix is enough when one coherent pass restores beat ordering, placement fidelity, and structural function integrity and downstream checks pass for high-public."
+  "voice_specific_notes": [
+    "Moving a beat should not erase how the characters process that turn."
+  ],
+  "when_regeneration_is_required": "Beat slotting: Regeneration is required when restoring public structural trust demands a larger scene redesign rather than a passage-level realignment.",
+  "when_surgical_fix_is_enough": "Beat slotting: Public repair is enough only when the visible passage now performs the right structural job in the right order without outside explanation."
 }
