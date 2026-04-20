@@ -3,7 +3,7 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Ninth corrective scene_lexicon_pack pass remained strictly staging-only. Changes were limited to staged scene lexicon records and staging support artifacts (audit/manifest/maps/validator design/regression cases) plus this receipt. No promoted runtime content, live validators/tests, or contributor-truth docs were modified."
+justification: "Tenth corrective scene_lexicon_pack pass remained strictly staging-only. It removed PR #5 synthetic codeword/clause-framework scaffolding from staged records, reauthored targeted staged body fields across all 100 records, and updated staging audit/support artifacts. No promoted runtime content, tests, or contributor-truth docs were changed."
 related_code_paths:
   - docs/status/DOC_IMPACT.yaml
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json

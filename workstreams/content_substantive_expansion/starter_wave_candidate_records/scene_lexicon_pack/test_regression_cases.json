@@ -1,48 +1,48 @@
 {
-  "regression_suite_version": "9.0",
-  "purpose": "Prevent reintroduction of global sentence-program reuse that can evade exact-sentence and same-family/same-subtype checks.",
+  "regression_suite_version": "10.0",
+  "purpose": "Block PR #5-style fake diversity (codeword prefixes + reordered clause systems) while preserving real anti-reuse gains.",
   "cases": [
     {
-      "id": "PROGRAM_FAMILY_A",
-      "title": "Repair downstream lane uses until-participates-in-mechanics mold",
-      "previous_false_pass_mode": "Exact sentences differed by noun substitution and same-family checks were zero, so prior audit could pass.",
-      "must_fail_when_detected_in": "repair_implication.downstream_use",
-      "trigger_example": "Until [constraint] participates in the mechanics of [process], the scene stays in repair."
-    },
-    {
-      "id": "PROGRAM_FAMILY_B",
-      "title": "Repair guidance identify-the-beat mold",
-      "previous_false_pass_mode": "Sentence text was non-identical across records but rhetorical program remained identical.",
-      "must_fail_when_detected_in": "repair_implication.repair_guidance",
-      "trigger_example": "The repair begins by identifying the beat where [process] could succeed without [constraint]."
-    },
-    {
-      "id": "PROGRAM_FAMILY_C",
-      "title": "Continuity reshaped-process diagnostics mold",
-      "previous_false_pass_mode": "Same-subtype and exact-sentence checks passed while continuity guidance reused the same clause program.",
-      "must_fail_when_detected_in": "downstream_uses[1].guidance",
-      "trigger_example": "Continuity notes must capture how [constraint] reshaped the process of [process]."
-    },
-    {
-      "id": "PROGRAM_FAMILY_D",
-      "title": "Editorial paragraph-targeting mold",
-      "previous_false_pass_mode": "Normalized full-string differences masked structural equivalence.",
-      "must_fail_when_detected_in": "downstream_uses[2].guidance",
-      "trigger_example": "Editorial attention should focus on the paragraph where [process] proceeds without [constraint]."
-    },
-    {
-      "id": "PROGRAM_FAMILY_E",
-      "title": "Three-step clich\u00e9/taboo mold",
-      "previous_false_pass_mode": "Three taboo statements were sentence-unique but preserved the same three-step logic program.",
-      "must_fail_when_detected_in": "cliche_or_taboo_signals[0..2]",
-      "trigger_example": "Environment politely accommodates process; subtype alone is enough; catalog detail without causal effect."
-    },
-    {
-      "id": "GLOBAL_PROGRAM_SIGNATURE",
-      "title": "Cross-family noun-swapped structural reuse",
-      "previous_false_pass_mode": "Old audit only compared exact strings or pair-limited collisions.",
+      "id": "SYNTHETIC_CODEWORD_PREFIX_REUSE",
+      "title": "Synthetic prefix families in content fields",
       "must_fail_when_detected_in": "all ten targeted fields",
-      "trigger_example": "Repeated clause-role signature `(lead, pivot, tail, length_bucket)` across unrelated records."
+      "previous_false_pass_mode": "Unique codeword per record masked repeated scaffolding under token-based signatures.",
+      "trigger_example": "CipherGate mechanism rule: ..."
+    },
+    {
+      "id": "RENAMED_CLAUSE_SYSTEM_REPAIR_TRIAD",
+      "title": "Renamed repair three-clause framework",
+      "must_fail_when_detected_in": "repair_implication.*",
+      "previous_false_pass_mode": "Clause labels differed from old families but retained the same framework program.",
+      "trigger_example": "repair step one / repair step two / repair step three"
+    },
+    {
+      "id": "RENAMED_CLAUSE_SYSTEM_TABOO_TRIAD",
+      "title": "Renamed taboo clause framework",
+      "must_fail_when_detected_in": "cliche_or_taboo_signals[0..2]",
+      "previous_false_pass_mode": "taboo-one/two/three labels replaced prior wording but preserved the scaffold.",
+      "trigger_example": "taboo-one warning ... taboo-two ... taboo-three ..."
+    },
+    {
+      "id": "PERMUTED_FRAMEWORK_ORDER",
+      "title": "Same clause framework with reordered clauses",
+      "must_fail_when_detected_in": "all ten targeted fields",
+      "previous_false_pass_mode": "Clause permutation defeated order-sensitive signatures.",
+      "trigger_example": "entry / acceptance / mechanism in shuffled order"
+    },
+    {
+      "id": "META_SCAFFOLDING_REGISTER",
+      "title": "Validator scaffolding voice inside content",
+      "must_fail_when_detected_in": "all ten targeted fields",
+      "previous_false_pass_mode": "Text passed sentence uniqueness checks but still read as framework scripting.",
+      "trigger_example": "editorial gate / continuity invalid-state / dialogue audit"
+    },
+    {
+      "id": "LEGACY_PROGRAM_FAMILY_A_TO_E",
+      "title": "Original PR4 family probes remain guarded",
+      "must_fail_when_detected_in": "legacy probe fields",
+      "previous_false_pass_mode": "Legacy forms can reappear during corrective rewrites if not explicitly guarded.",
+      "trigger_example": "Until [constraint] participates in the mechanics ..."
     }
   ]
 }

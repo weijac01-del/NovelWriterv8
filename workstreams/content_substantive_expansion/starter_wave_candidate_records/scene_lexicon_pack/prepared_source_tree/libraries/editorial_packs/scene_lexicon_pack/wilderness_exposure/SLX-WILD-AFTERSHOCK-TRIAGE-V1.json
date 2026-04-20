@@ -40,9 +40,9 @@
     "The novel needs a carry-forward list for terrain dictating pace regardless of urgency, otherwise the setting's costs evaporate. The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "JunctionArc taboo-one pass condition: setting pressure must force at least one non-portable choice. JunctionArc taboo-one check: if the beat map survives relocation, the scene is still substitutable. JunctionArc taboo-one warning: naming open terrain, forests, mountains, and locations where weather and distance dominate without decision-branch impact is environmental tokenism.",
-    "JunctionArc taboo-two warning: subtype correctness alone does not satisfy this record. JunctionArc taboo-two failure mode: vocabulary-only variation is cliché camouflage. JunctionArc taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
-    "JunctionArc taboo-three warning: concrete detail without causal leverage is false specificity. JunctionArc taboo-three failure mode: catalog prose with unchanged mechanics requires revision. JunctionArc taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
+    "The wilderness exposure aftershock triage draft turns false when environmental detail accumulates but choices remain unchanged. For wilderness exposure aftershock triage, open terrain, forests, mountains, and locations where weather and distance dominate must bend the action map rather than decorate texture.",
+    "For wilderness exposure aftershock triage, subtype accuracy alone is insufficient; outcome logic must be non-transferable once open terrain, forests, mountains, and locations where weather and distance dominate is active. A wilderness exposure aftershock triage draft that only swaps vocabulary without changing mechanics should be marked risky.",
+    "In wilderness exposure aftershock triage, false specificity appears when details of open terrain, forests, mountains, and locations where weather and distance dominate are cataloged but the decision tree does not move. Every concrete environmental cue in wilderness exposure aftershock triage should trigger a branch shift, delay, or exposure shift."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "JunctionArc entry: route SLX-WILD-AFTERSHOCK-TRIAGE-V1 to repair when aftershock triage completes after a reader removes the operative pressure of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionArc mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. JunctionArc acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "downstream_use": "In this wilderness exposure aftershock triage scene, keep repair open whenever aftershock triage lands the same outcome after the pressure of open terrain, forests, mountains, and locations where weather and distance dominate is mentally removed. In this wilderness exposure aftershock triage setting, the environment must redirect action rather than merely color the prose.",
     "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream—future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
-    "repair_guidance": "JunctionArc repair step one: isolate a single hinge beat where aftershock triage succeeds too cleanly and rewrite that hinge first. JunctionArc repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. JunctionArc repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of open terrain, forests, mountains, and locations where weather and distance dominate."
+    "repair_guidance": "For this wilderness exposure aftershock triage revision, isolate a beat where aftershock triage succeeds too smoothly and rewrite that beat so open terrain, forests, mountains, and locations where weather and distance dominate forces a new tactic. Confirm the wilderness exposure aftershock triage fix by checking that a no-open terrain, forests, mountains, and locations where weather and distance dominate version now breaks by mechanism, not by style."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "JunctionArc downstream objective: make aftershock triage depend on place-specific costs, not generic urgency. JunctionArc downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. JunctionArc downstream prompt rule: require one abandoned option caused by open terrain, forests, mountains, and locations where weather and distance dominate before outcome prose appears."
+      "guidance": "Downstream prompts for wilderness exposure aftershock triage must encode concrete pressure from open terrain, forests, mountains, and locations where weather and distance dominate, including a tactic that becomes unavailable during aftershock triage. If a wilderness exposure aftershock triage output keeps the same beat map elsewhere, guidance was too broad."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "JunctionArc continuity ledger requirement: log who lost access, who gained information, and who became exposed. JunctionArc continuity invalid-state: mentioning open terrain, forests, mountains, and locations where weather and distance dominate without tracing its effect on aftershock triage fails this field. JunctionArc continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
+      "guidance": "Continuity notes for wilderness exposure aftershock triage should track which channels opened, which channels closed, and who learned key facts earlier or later because of open terrain, forests, mountains, and locations where weather and distance dominate. A wilderness exposure aftershock triage note that omits how open terrain, forests, mountains, and locations where weather and distance dominate changed aftershock triage cannot support contradiction checks."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "JunctionArc editorial gate: only then permit line polish or cadence tuning. JunctionArc editorial rewrite rule: revise that paragraph until open terrain, forests, mountains, and locations where weather and distance dominate changes route, rank, or reveal timing. JunctionArc editorial target: locate the paragraph where aftershock triage appears solved before the environment charges a cost."
+      "guidance": "Prioritize wilderness exposure aftershock triage edits where aftershock triage appears solved by generic momentum. Keep revising until open terrain, forests, mountains, and locations where weather and distance dominate controls the decisive turn in this wilderness exposure aftershock triage scene."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "JunctionArc dialogue dynamic: speakers ration information according to overhearing and retaliation risk in open terrain, forests, mountains, and locations where weather and distance dominate. JunctionArc dialogue audit: if candor costs do not change by location, dialogue remains generic. JunctionArc dialogue cue: important lines redirect pressure rather than state it directly.",
-  "pacing_effect": "JunctionArc pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. JunctionArc pacing cue: acceleration without structural narrowing is ornamental speed. JunctionArc pacing dynamic: tempo should alternate surge and snag as options open and close under open terrain, forests, mountains, and locations where weather and distance dominate."
+  "dialogue_effect": "In wilderness exposure aftershock triage, disclosure should be negotiated moment by moment under open terrain, forests, mountains, and locations where weather and distance dominate. Characters in a wilderness exposure aftershock triage scene ought to sound aware that each line can cost position, timing, or leverage.",
+  "pacing_effect": "Let time pressure in wilderness exposure aftershock triage come from what open terrain, forests, mountains, and locations where weather and distance dominate permits or blocks at each beat. A smooth uninterrupted rush in wilderness exposure aftershock triage often means place dynamics were never integrated."
 }

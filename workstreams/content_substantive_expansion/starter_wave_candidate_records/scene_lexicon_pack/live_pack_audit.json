@@ -1,103 +1,57 @@
 {
-  "audit_version": "9.0",
-  "comparison_baseline": "PR #4 merged main staging state",
+  "audit_version": "10.0",
+  "comparison_baseline": "PR #5 head (commit 98a8bf0)",
   "total_records": 100,
-  "focus_defect": "global cross-record sentence-program reuse in body fields after noun substitution",
-  "merged_main_known_program_families": {
-    "A": [
-      "SLX-DOMP-PUBLIC-MASKING-V1",
-      "SLX-CERM-FORCED-CONFESSION-V1"
+  "focus_defect": "synthetic codeword scaffolding and renamed/reordered three-clause program reuse in staged body fields",
+  "confirmed_pr5_defects": {
+    "synthetic_label_examples": [
+      "CipherGate",
+      "AxiomEdge",
+      "GasketKnot"
     ],
-    "B": [
-      "SLX-DOMP-PUBLIC-MASKING-V1",
-      "SLX-CERM-FORCED-CONFESSION-V1"
+    "renamed_clause_system_examples": [
+      "mechanism rule / entry / acceptance test",
+      "repair step one / two / three",
+      "prompt rule / objective / generation check",
+      "continuity dependency rule / invalid-state / ledger requirement",
+      "editorial target / gate / rewrite rule",
+      "dialogue audit / cue / dynamic",
+      "pacing cue / audit / dynamic"
     ],
-    "C": [
+    "primary_records_observed": [
       "SLX-DOMP-PUBLIC-MASKING-V1",
-      "SLX-CERM-FORCED-CONFESSION-V1"
-    ],
-    "D": [
-      "SLX-DOMP-PUBLIC-MASKING-V1",
-      "SLX-CERM-FORCED-CONFESSION-V1"
-    ],
-    "E": [
-      "SLX-DOMP-PUBLIC-MASKING-V1",
-      "SLX-CERM-FORCED-CONFESSION-V1"
+      "SLX-CERM-FORCED-CONFESSION-V1",
+      "SLX-URBN-URGENT-INSTRUCTION-V1"
     ]
   },
   "revised_staging_pack": {
-    "sentence_level_reuse_across_8_fields": {
+    "exact_sentence_reuse_8_fields": {
       "distinct_repeated_sentences": 0,
       "peak_reuse_per_sentence": 1
     },
-    "program_signature_layer": {
-      "repair_implication.downstream_use": {
-        "program_signature_peak_reuse": 1,
-        "repeated_signature_groups": 0
-      },
-      "repair_implication.repair_guidance": {
-        "program_signature_peak_reuse": 1,
-        "repeated_signature_groups": 0
-      },
-      "downstream_uses[0].guidance": {
-        "program_signature_peak_reuse": 1,
-        "repeated_signature_groups": 0
-      },
-      "downstream_uses[1].guidance": {
-        "program_signature_peak_reuse": 1,
-        "repeated_signature_groups": 0
-      },
-      "downstream_uses[2].guidance": {
-        "program_signature_peak_reuse": 1,
-        "repeated_signature_groups": 0
-      },
-      "cliche_or_taboo_signals[0]": {
-        "program_signature_peak_reuse": 1,
-        "repeated_signature_groups": 0
-      },
-      "cliche_or_taboo_signals[1]": {
-        "program_signature_peak_reuse": 1,
-        "repeated_signature_groups": 0
-      },
-      "cliche_or_taboo_signals[2]": {
-        "program_signature_peak_reuse": 1,
-        "repeated_signature_groups": 0
-      },
-      "dialogue_effect": {
-        "program_signature_peak_reuse": 1,
-        "repeated_signature_groups": 0
-      },
-      "pacing_effect": {
-        "program_signature_peak_reuse": 1,
-        "repeated_signature_groups": 0
-      }
+    "synthetic_codeword_prefix_layer": {
+      "camelcase_prefix_hits": 0,
+      "known_codeword_hits": 0
     },
-    "known_program_family_hits_after_rewrite": {
-      "PROGRAM_FAMILY_A_repair_downstream_route_lane": {
-        "hit_count": 0,
-        "sample": []
-      },
-      "PROGRAM_FAMILY_B_repair_identify_the_beat": {
-        "hit_count": 0,
-        "sample": []
-      },
-      "PROGRAM_FAMILY_C_continuity_reshaped_process": {
-        "hit_count": 0,
-        "sample": []
-      },
-      "PROGRAM_FAMILY_D_editorial_attention_paragraph_where": {
-        "hit_count": 0,
-        "sample": []
-      },
-      "PROGRAM_FAMILY_E_taboo_three_step_suite": {
-        "hit_count": 0,
-        "sample": []
-      }
+    "named_clause_system_layer": {
+      "known_clause_system_phrase_hits": 0,
+      "permutation_invariant_keyword_set_hits": 0
     },
-    "result": "Known A-E families removed and program-signature peaks reduced to 1 across all ten targeted fields."
+    "legacy_program_family_probe_hits": {
+      "PROGRAM_FAMILY_A": 0,
+      "PROGRAM_FAMILY_B": 0,
+      "PROGRAM_FAMILY_C": 0,
+      "PROGRAM_FAMILY_D": 0,
+      "PROGRAM_FAMILY_E": 0
+    },
+    "scaffolding_register_layer": {
+      "meta_instruction_prefix_hits": 0,
+      "notes": "No staged record begins targeted fields with scaffold tags (codewords, step labels, or rule/check/gate label headers)."
+    },
+    "result": "Synthetic prefixes removed pack-wide; renamed/reordered clause-system molds removed; exact sentence reuse remains zero in the 8 tracked fields."
   },
   "limits": [
-    "This remains staging-only content work; no runtime promotion or live validator integration was performed.",
-    "Program-signature detection is heuristic and still requires human editorial review for qualitative prose judgments."
+    "This is staging-only and not a promoted/runtime validation claim.",
+    "Human editorial review is still required for prose quality and narrative usefulness."
   ]
 }

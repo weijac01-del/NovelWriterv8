@@ -1,20 +1,20 @@
-# Family Collision Map — Corrective Pass 9
+# Family Collision Map — Corrective Pass 10
 
 ## Method
 
-Collisions were evaluated globally (not only within families) for program-signature reuse in:
-- repair implication fields
-- downstream guidance fields
-- cliché/taboo signals
-- dialogue/pacing effects
+Family-level review uses staged audit layers aimed at PR #5 replacement defects:
+- synthetic codeword-prefix scan,
+- named clause-system scan,
+- permutation-invariant clause-system scan,
+- exact sentence reuse check for the 8 sentence-split fields.
 
 ## Result
 
-For the revised staged pack, the program-signature peak reuse is 1 for every targeted field.
-
-This means no repeated structural-program signatures were detected in-family after normalization for this pass.
+- Synthetic codeword-family prefixes: 0 hits.
+- Named clause-system frameworks: 0 hits.
+- Permutation-invariant clause-system collisions: 0 hits.
+- Exact sentence reuse in tracked sentence fields: 0 repeated sentences.
 
 ## Notes
 
-- This does not claim runtime usefulness; this is a staging de-duplication map only.
-- Human review is still required for stylistic strength and narrative utility.
+This is a staging de-duplication artifact only and does not claim runtime promotion readiness.

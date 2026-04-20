@@ -1,19 +1,29 @@
-# Scene Lexicon Pack Staging Integration Notes (Corrective Pass 9)
+# Scene Lexicon Pack Staging Integration Notes (Corrective Pass 10)
 
 ## Integration posture
 
-- Scope remains **staging-only** under `workstreams/content_substantive_expansion/.../scene_lexicon_pack`.
-- No runtime promotion occurred.
-- No live validator code was changed.
+- Scope remains staging-only under `workstreams/content_substantive_expansion/.../scene_lexicon_pack`.
+- No promotion to runtime content.
+- No live validator/test surface modifications.
 
-## What changed in this corrective pass
+## PR #5 correction applied
 
-1. Reauthored targeted body fields across the full 100-record staged pack to remove merged-main program families A-E.
-2. Added global program-signature audit metrics to `live_pack_audit.json` so noun-substitution templates are measurable beyond exact sentence checks.
-3. Updated regression-case definitions to preserve failures that previously slipped through same-family/same-subtype checks.
+This pass removed two PR #5 failure modes across all 100 staged records:
+1. synthetic codeword prefixes inside content fields,
+2. renamed/reordered three-clause scaffolding frameworks.
 
-## Truthful readiness statement
+## What changed
 
-- This package is **not** runtime-ready or promotion-ready.
-- Human editorial review is still required for prose quality and downstream utility.
-- Current claims are limited to staged structural de-duplication and audit coverage improvements.
+- Reauthored the 10 targeted body fields in the full staged pack.
+- Replaced the gameable clause-signature-only framing with layered detection in docs/audit:
+  - codeword prefix detection,
+  - named clause-system detection,
+  - permutation-invariant clause-system detection,
+  - scaffolding-register checks,
+  - preserved exact-sentence and legacy-family guard checks.
+
+## Truthful readiness
+
+- Still staging-only.
+- Not runtime-ready or promotion-ready.
+- Human editorial review remains required.

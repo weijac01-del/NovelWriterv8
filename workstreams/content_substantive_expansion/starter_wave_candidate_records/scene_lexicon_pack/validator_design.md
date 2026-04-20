@@ -1,35 +1,10 @@
-# Scene Lexicon Pack Staging Validator Design (Corrective Pass 9)
+# Scene Lexicon Pack Staging Validator Design (Corrective Pass 10)
 
 ## Scope
 
-This staging validator design targets **global cross-record sentence-program reuse** in the prepared scene lexicon pack.
+This pass validates the PR #5 replacement defect: staged records that looked unique only because they were prefixed with synthetic labels and clause reordering.
 
-It extends prior checks (exact sentence reuse, normalized skeleton collisions, same-family pair checks, same-subtype pair checks) with a global program-signature layer that works across all records regardless of family/subtype.
-
-## Why prior audit missed this defect
-
-Prior passes proved:
-- no exact repeated sentences in 8 targeted fields,
-- no same-family shared skeleton collisions,
-- no same-subtype shared skeleton collisions.
-
-But those checks could still pass when different records reused the same rhetorical program with noun substitution (e.g., swapping process and constraint phrases).
-
-## New detection layer
-
-### Program-signature normalization
-
-For each targeted field, derive a per-text program signature:
-1. split into clauses by sentence punctuation,
-2. lowercase and normalize record IDs,
-3. remove stopwords,
-4. map each clause to `(lead_token, pivot_token, tail_token, length_bucket)`,
-5. compare signatures globally across all records.
-
-This catches repeated structural programs even when exact strings differ.
-
-### Targeted fields
-
+Targeted fields (10):
 - `repair_implication.downstream_use`
 - `repair_implication.repair_guidance`
 - `downstream_uses[0].guidance`
@@ -41,22 +16,50 @@ This catches repeated structural programs even when exact strings differ.
 - `dialogue_effect`
 - `pacing_effect`
 
-### Program-family regression probes
+## Why PR #5 audit was insufficient
 
-The validator must also explicitly test for legacy mold families:
-- Family A: `until [constraint] participates in mechanics` downstream-route mold
-- Family B: `identify the beat where...` repair-guidance mold
-- Family C: `constraint reshaped process` continuity-note mold
-- Family D: `editorial attention should focus on paragraph` revision-targeting mold
-- Family E: taboo three-step mold (courtesy/subtype-only/catalog-without-causality)
+PR #5 used a clause signature based on `(lead_token, pivot_token, tail_token, length_bucket)`.
+That can be gamed by:
+1. injecting unique synthetic lead prefixes (for example `CipherGate`, `AxiomEdge`, `GasketKnot`),
+2. keeping the same clause framework while shuffling clause order.
 
-## Acceptance criteria for this pass
+## Validation layers used in this pass
 
-- Known program family hits A-E = 0 across the staged pack.
-- Program-signature peak reuse = 1 in all 10 targeted fields.
-- Exact sentence reuse peak = 1 across the 8 sentence-split fields.
+### 1) Synthetic codeword-prefix detector
+- Flags sentence-leading CamelCase codewords and known synthetic label families.
+- Goal: prevent audit scaffolding from leaking into staged content records.
 
-## Remaining limits
+### 2) Named clause-system detector
+- Detects explicit renamed frameworks such as:
+  - `mechanism rule / entry / acceptance test`
+  - `repair step one/two/three`
+  - `prompt rule / objective / generation check`
+  - `continuity dependency rule / invalid-state / ledger requirement`
+  - `editorial target / gate / rewrite rule`
+  - `dialogue audit / cue / dynamic`
+  - `pacing cue / audit / dynamic`
 
-- This remains staging-only validation documentation; no live runtime validator integration is claimed.
-- Program signatures are still heuristic and require human editorial review for prose quality decisions.
+### 3) Permutation-invariant keyword-set detector
+- Compares keyword sets (order-insensitive) to catch the same three-clause framework even when clauses are reordered.
+- This is explicitly designed to fail the “same mold, shuffled clauses” trick.
+
+### 4) Scaffolding-register detector
+- Flags meta-instructional scaffolding style in content fields (label headers and framework-like prefixes).
+- Goal: records should read as editorial guidance, not validator script output.
+
+### 5) Legacy gain guards
+- Keep checks for old A–E family probes and exact-sentence reuse.
+- Exact sentence reuse across the 8 sentence-split fields must stay at peak 1.
+
+## Acceptance criteria
+
+- Synthetic codeword prefix hits = 0.
+- Named clause-system phrase hits = 0.
+- Permutation-invariant clause-system hits = 0.
+- Legacy A–E probes = 0.
+- Exact sentence reuse in the 8 tracked fields remains 0 repeated sentences (peak 1).
+
+## Limits
+
+- Staging-only by design; this does not claim runtime promotion.
+- Human editorial review is still required for craft quality.

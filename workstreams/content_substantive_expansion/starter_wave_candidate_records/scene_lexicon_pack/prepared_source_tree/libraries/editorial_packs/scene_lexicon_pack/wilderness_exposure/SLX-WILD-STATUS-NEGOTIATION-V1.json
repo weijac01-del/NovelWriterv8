@@ -40,9 +40,9 @@
     "Write continuity as follow-through on weather foreclosure eliminating options mid-scene: what cannot be undone, unseen, unsaid, or unspent now? Readers do not need a spreadsheet, but they do need evidence that the world kept score."
   ],
   "cliche_or_taboo_signals": [
-    "JunctionHelix taboo-one warning: naming open terrain, forests, mountains, and locations where weather and distance dominate without decision-branch impact is environmental tokenism. JunctionHelix taboo-one check: if the beat map survives relocation, the scene is still substitutable. JunctionHelix taboo-one pass condition: setting pressure must force at least one non-portable choice.",
-    "JunctionHelix taboo-two check: outcomes must become non-transferable under this family pressure pattern. JunctionHelix taboo-two warning: subtype correctness alone does not satisfy this record. JunctionHelix taboo-two failure mode: vocabulary-only variation is cliché camouflage.",
-    "JunctionHelix taboo-three check: each setting detail should create a branch shift, delay, or exposure shift. JunctionHelix taboo-three warning: concrete detail without causal leverage is false specificity. JunctionHelix taboo-three failure mode: catalog prose with unchanged mechanics requires revision."
+    "Flag any wilderness exposure status negotiation passage where setting detail is vivid yet causally idle. status negotiation should take a different path under open terrain, forests, mountains, and locations where weather and distance dominate, or this wilderness exposure status negotiation prose stays interchangeable.",
+    "For wilderness exposure status negotiation, subtype accuracy alone is insufficient; outcome logic must be non-transferable once open terrain, forests, mountains, and locations where weather and distance dominate is active. A wilderness exposure status negotiation draft that only swaps vocabulary without changing mechanics should be marked risky.",
+    "Treat this wilderness exposure status negotiation record as unresolved when place detail sounds vivid yet optional. Mentioning open terrain, forests, mountains, and locations where weather and distance dominate in wilderness exposure status negotiation must change what can be known, attempted, or hidden during status negotiation."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "JunctionHelix entry: route SLX-WILD-STATUS-NEGOTIATION-V1 to repair when status negotiation completes after a reader removes the operative pressure of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionHelix acceptance test: stripping place pressure should force a different failure point or a different winning path. JunctionHelix mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery.",
+    "downstream_use": "For a wilderness exposure status negotiation passage, unresolved status means status negotiation still works on portable logic that ignores open terrain, forests, mountains, and locations where weather and distance dominate. A finished wilderness exposure status negotiation draft shows place constraints changing sequence, access, or consequence timing.",
     "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting—weakening environmental engagement across the entire work.",
-    "repair_guidance": "JunctionHelix repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of open terrain, forests, mountains, and locations where weather and distance dominate. JunctionHelix repair step one: isolate a single hinge beat where status negotiation succeeds too cleanly and rewrite that hinge first. JunctionHelix repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges."
+    "repair_guidance": "Begin the wilderness exposure status negotiation repair by finding the hinge where status negotiation reads inevitable, then bind that hinge to limits inside open terrain, forests, mountains, and locations where weather and distance dominate. End the wilderness exposure status negotiation pass only when removing open terrain, forests, mountains, and locations where weather and distance dominate alters both agency and consequence order."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "JunctionHelix downstream prompt rule: require one abandoned option caused by open terrain, forests, mountains, and locations where weather and distance dominate before outcome prose appears. JunctionHelix downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. JunctionHelix downstream objective: make status negotiation depend on place-specific costs, not generic urgency."
+      "guidance": "Downstream prompts for wilderness exposure status negotiation must encode concrete pressure from open terrain, forests, mountains, and locations where weather and distance dominate, including a tactic that becomes unavailable during status negotiation. If a wilderness exposure status negotiation output keeps the same beat map elsewhere, guidance was too broad."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "JunctionHelix continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal. JunctionHelix continuity ledger requirement: log who lost access, who gained information, and who became exposed. JunctionHelix continuity invalid-state: mentioning open terrain, forests, mountains, and locations where weather and distance dominate without tracing its effect on status negotiation fails this field."
+      "guidance": "For wilderness exposure status negotiation continuity, record causality rather than summary by mapping how open terrain, forests, mountains, and locations where weather and distance dominate changed access, witness exposure, and information order during status negotiation. A downstream wilderness exposure status negotiation editor should be able to test later scenes against those shifts."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "JunctionHelix editorial target: locate the paragraph where status negotiation appears solved before the environment charges a cost. JunctionHelix editorial rewrite rule: revise that paragraph until open terrain, forests, mountains, and locations where weather and distance dominate changes route, rank, or reveal timing. JunctionHelix editorial gate: only then permit line polish or cadence tuning."
+      "guidance": "Editorial work on wilderness exposure status negotiation should start at the paragraph where status negotiation resolves before the setting exacts a cost. Rework that wilderness exposure status negotiation moment until open terrain, forests, mountains, and locations where weather and distance dominate changes route, hierarchy, or revelation timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "JunctionHelix dialogue cue: important lines redirect pressure rather than state it directly. JunctionHelix dialogue dynamic: speakers ration information according to overhearing and retaliation risk in open terrain, forests, mountains, and locations where weather and distance dominate. JunctionHelix dialogue audit: if candor costs do not change by location, dialogue remains generic.",
-  "pacing_effect": "JunctionHelix pacing dynamic: tempo should alternate surge and snag as options open and close under open terrain, forests, mountains, and locations where weather and distance dominate. JunctionHelix pacing cue: acceleration without structural narrowing is ornamental speed. JunctionHelix pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity."
+  "dialogue_effect": "In wilderness exposure status negotiation, disclosure should be negotiated moment by moment under open terrain, forests, mountains, and locations where weather and distance dominate. Characters in a wilderness exposure status negotiation scene ought to sound aware that each line can cost position, timing, or leverage.",
+  "pacing_effect": "Pacing in wilderness exposure status negotiation should alternate acceleration and snag as open terrain, forests, mountains, and locations where weather and distance dominate opens and shuts options in real time. In a working wilderness exposure status negotiation scene, tempo shifts come from environmental mechanics rather than narrator insistence."
 }

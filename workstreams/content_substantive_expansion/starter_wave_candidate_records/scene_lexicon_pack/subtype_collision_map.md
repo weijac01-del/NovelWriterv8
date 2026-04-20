@@ -1,14 +1,17 @@
-# Subtype Collision Map — Corrective Pass 9
+# Subtype Collision Map — Corrective Pass 10
 
 ## Method
 
-Subtype collision checks now include a global program-signature layer so subtype pairs cannot evade detection via noun-swapped sentence molds.
+Subtype review applies the same PR #5-correction layers:
+- synthetic codeword prefix detection,
+- named clause-system detection,
+- order-insensitive clause-framework detection,
+- exact sentence reuse checks.
 
 ## Result
 
-For the revised staged pack, no repeated subtype-level program signatures were detected in the 10 targeted fields (peak reuse = 1).
+No subtype-level hits were found for synthetic prefixes or renamed/reordered clause-system frameworks in the 10 targeted fields.
 
 ## Notes
 
-- This is a staging-only result.
-- Runtime behavior and promotion integrity are out of scope for this corrective pass.
+Staging-only status is unchanged; human editorial review remains required.

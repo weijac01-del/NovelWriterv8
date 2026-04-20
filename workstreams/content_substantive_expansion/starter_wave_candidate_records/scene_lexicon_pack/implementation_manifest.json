@@ -1,33 +1,35 @@
 {
-  "manifest_version": "9.0",
+  "manifest_version": "10.0",
   "package": "scene_lexicon_pack",
   "status": "staging_only",
   "record_count": 100,
-  "corrective_pass": "ninth",
-  "comparison_baseline": "PR #4 merged main staging state",
+  "corrective_pass": "tenth",
+  "comparison_baseline": "PR #5 head",
   "structural_claims": {
-    "known_program_families_A_to_E_present_in_merged_main": true,
-    "known_program_families_A_to_E_removed_in_revised_pack": true,
-    "global_program_signature_layer_added": true,
-    "program_signature_peak_reuse_equal_one_across_target_fields": true,
-    "sentence_level_macro_reuse_removed_in_8_fields": true
+    "pr5_synthetic_codeword_scaffolding_present": true,
+    "revised_pack_removes_synthetic_codeword_scaffolding": true,
+    "pr5_named_clause_system_molds_present": true,
+    "revised_pack_removes_named_clause_system_molds": true,
+    "audit_now_checks_codeword_prefix_and_clause_system_permutations": true,
+    "exact_sentence_reuse_in_8_fields_remains_zero": true
   },
   "metrics": {
+    "synthetic_codeword_prefix_hits": 0,
+    "named_clause_system_phrase_hits": 0,
+    "permutation_invariant_clause_system_hits": 0,
     "revised_sentence_macro_distinct_repeated": 0,
     "revised_sentence_macro_peak_reuse": 1,
-    "revised_program_signature_peak": 1,
-    "revised_program_signature_repeated_groups_total": 0,
-    "revised_program_tracked_field_count": 10,
-    "revised_sentence_tracked_field_count": 8
+    "program_target_field_count": 10,
+    "sentence_target_field_count": 8
   },
   "remaining_limitations": [
     "Staging-only pass: no promotion, runtime integration, or live validator wiring.",
-    "Heuristic program-signature auditing reduces structural reuse risk but does not replace human editorial assessment.",
-    "Linked-construct and support-strength truth were not revalidated in this pass."
+    "Audit layers catch structural scaffolding patterns but do not replace human editorial judgment.",
+    "Linked-construct and support-strength verification were not rerun in this pass."
   ],
   "promotion_readiness": false,
   "integration_readiness": false,
   "human_review_required": true,
   "validator_implementation_required": true,
-  "notes": "This corrective pass reauthored targeted body fields across all staged records and added a global program-signature detection layer intended to catch noun-swapped structural molds that previously escaped same-family/same-subtype checks."
+  "notes": "This pass removes PR #5 synthetic codeword and renamed-clause framework leakage from staged content records while preserving prior gains against older macro families and exact-sentence reuse."
 }

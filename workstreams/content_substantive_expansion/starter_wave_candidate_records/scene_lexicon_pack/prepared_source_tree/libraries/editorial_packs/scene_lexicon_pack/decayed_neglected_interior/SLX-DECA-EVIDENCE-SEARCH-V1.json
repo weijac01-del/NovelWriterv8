@@ -40,9 +40,9 @@
     "The novel needs a carry-forward list for occupants defending territory through knowledge of collapse zones, otherwise the setting's costs evaporate. This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "BraidChord taboo-one pass condition: setting pressure must force at least one non-portable choice. BraidChord taboo-one check: if the beat map survives relocation, the scene is still substitutable. BraidChord taboo-one warning: naming abandoned structures, condemned buildings, and neglect-degraded interiors without decision-branch impact is environmental tokenism.",
-    "BraidChord taboo-two warning: subtype correctness alone does not satisfy this record. BraidChord taboo-two failure mode: vocabulary-only variation is cliché camouflage. BraidChord taboo-two check: outcomes must become non-transferable under this family pressure pattern.",
-    "BraidChord taboo-three warning: concrete detail without causal leverage is false specificity. BraidChord taboo-three failure mode: catalog prose with unchanged mechanics requires revision. BraidChord taboo-three check: each setting detail should create a branch shift, delay, or exposure shift."
+    "In decayed neglected interior evidence search, watch for scenic tokenism: abandoned structures, condemned buildings, and neglect-degraded interiors is present in description while decisions proceed exactly as they would elsewhere. If relocation preserves the action skeleton, the decayed neglected interior evidence search scene missed its obligation.",
+    "Do not accept lexically specific but mechanically generic decayed neglected interior evidence search scenes. In decayed neglected interior evidence search, interaction between evidence search and abandoned structures, condemned buildings, and neglect-degraded interiors must produce constraints that cannot transfer unchanged.",
+    "A decayed neglected interior evidence search scene can gain sensory precision while still imitating depth if causality is fixed. The decayed neglected interior evidence search requirement is that abandoned structures, condemned buildings, and neglect-degraded interiors alters consequences, not only imagery."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "BraidChord entry: route SLX-DECA-EVIDENCE-SEARCH-V1 to repair when evidence search completes after a reader removes the operative pressure of abandoned structures, condemned buildings, and neglect-degraded interiors. BraidChord mechanism rule: the environment must alter tactic order or authority flow rather than functioning as scenery. BraidChord acceptance test: stripping place pressure should force a different failure point or a different winning path.",
+    "downstream_use": "Treat this decayed neglected interior evidence search record as unready if deleting abandoned structures, condemned buildings, and neglect-degraded interiors leaves evidence search largely intact. The core demand of decayed neglected interior evidence search is causal environment, not atmospheric environment.",
     "failure_if_ignored": "Without this, the manuscript accumulates a pattern of settings that host but don't shape—training both writer and reader to treat environment as optional rather than constitutive.",
-    "repair_guidance": "BraidChord repair step one: isolate a single hinge beat where evidence search succeeds too cleanly and rewrite that hinge first. BraidChord repair step three: compare with/without variants and keep iterating until mechanism—not just tone—diverges. BraidChord repair step two: bind the beat to setting mechanics so access, timing, or visibility changes because of abandoned structures, condemned buildings, and neglect-degraded interiors."
+    "repair_guidance": "For this decayed neglected interior evidence search revision, isolate a beat where evidence search succeeds too smoothly and rewrite that beat so abandoned structures, condemned buildings, and neglect-degraded interiors forces a new tactic. Confirm the decayed neglected interior evidence search fix by checking that a no-abandoned structures, condemned buildings, and neglect-degraded interiors version now breaks by mechanism, not by style."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "BraidChord downstream objective: make evidence search depend on place-specific costs, not generic urgency. BraidChord downstream generation check: if the output can move families unchanged, reject it as transferable scaffolding. BraidChord downstream prompt rule: require one abandoned option caused by abandoned structures, condemned buildings, and neglect-degraded interiors before outcome prose appears."
+      "guidance": "Prompting for decayed neglected interior evidence search should force evidence search to abandon at least one attractive option because of abandoned structures, condemned buildings, and neglect-degraded interiors. Reject decayed neglected interior evidence search outputs that can relocate cross-family without structural edits."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "BraidChord continuity ledger requirement: log who lost access, who gained information, and who became exposed. BraidChord continuity invalid-state: mentioning abandoned structures, condemned buildings, and neglect-degraded interiors without tracing its effect on evidence search fails this field. BraidChord continuity dependency rule: map each logged change to a later scene obligation so contradiction checks stay causal."
+      "guidance": "Continuity notes for decayed neglected interior evidence search should track which channels opened, which channels closed, and who learned key facts earlier or later because of abandoned structures, condemned buildings, and neglect-degraded interiors. A decayed neglected interior evidence search note that omits how abandoned structures, condemned buildings, and neglect-degraded interiors changed evidence search cannot support contradiction checks."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "BraidChord editorial gate: only then permit line polish or cadence tuning. BraidChord editorial rewrite rule: revise that paragraph until abandoned structures, condemned buildings, and neglect-degraded interiors changes route, rank, or reveal timing. BraidChord editorial target: locate the paragraph where evidence search appears solved before the environment charges a cost."
+      "guidance": "Editorial work on decayed neglected interior evidence search should start at the paragraph where evidence search resolves before the setting exacts a cost. Rework that decayed neglected interior evidence search moment until abandoned structures, condemned buildings, and neglect-degraded interiors changes route, hierarchy, or revelation timing."
     }
   ],
   "support_strength": "medium",
@@ -98,6 +98,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "BraidChord dialogue dynamic: speakers ration information according to overhearing and retaliation risk in abandoned structures, condemned buildings, and neglect-degraded interiors. BraidChord dialogue audit: if candor costs do not change by location, dialogue remains generic. BraidChord dialogue cue: important lines redirect pressure rather than state it directly.",
-  "pacing_effect": "BraidChord pacing audit: removing environment pressure should alter sequence geometry, not just narration intensity. BraidChord pacing cue: acceleration without structural narrowing is ornamental speed. BraidChord pacing dynamic: tempo should alternate surge and snag as options open and close under abandoned structures, condemned buildings, and neglect-degraded interiors."
+  "dialogue_effect": "In decayed neglected interior evidence search, disclosure should be negotiated moment by moment under abandoned structures, condemned buildings, and neglect-degraded interiors. Characters in a decayed neglected interior evidence search scene ought to sound aware that each line can cost position, timing, or leverage.",
+  "pacing_effect": "Effective decayed neglected interior evidence search pacing emerges from uneven access to action: characters surge when a window opens and stall when abandoned structures, condemned buildings, and neglect-degraded interiors closes it. The decayed neglected interior evidence search rhythm should feel structurally contingent, not uniformly fast."
 }
