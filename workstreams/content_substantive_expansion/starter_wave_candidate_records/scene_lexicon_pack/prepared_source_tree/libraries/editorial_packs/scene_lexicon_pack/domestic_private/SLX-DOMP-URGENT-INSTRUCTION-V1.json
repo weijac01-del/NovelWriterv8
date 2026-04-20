@@ -25,24 +25,24 @@
     "photographs and personal objects encoding unspoken obligations"
   ],
   "action_affordances": [
-    "Accomplish issuing time-critical commands that must survive misinterpretation while caregiving duties interrupting at critical moments constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when objects carrying emotional debt forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while tomorrow-morning consequence hanging over tonight's choices introduces complications that threaten to scatter focus across competing environmental demands."
+    "If issuing time-critical commands that must survive misinterpretation lands cleanly on first pass, the scene is being written too generously; caregiving duties interrupting at critical moments should complicate the opening move. The place should appear as an accomplice, saboteur, or reluctant broker before it ever looks picturesque.",
+    "Treat objects carrying emotional debt as the moment the room rewrites the instructions for issuing time-critical commands that must survive misinterpretation. That residue is what keeps the action from resetting to generic competence.",
+    "Coherence comes from showing how tomorrow-morning consequence hanging over tonight's choices keeps reordering priorities while issuing time-critical commands that must survive misinterpretation is still unfinished. A strong version leaves no doubt about which environmental force kept the scene coherent."
   ],
   "interaction_affordances": [
-    "Navigate authority when objects carrying emotional debt redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of tomorrow-morning consequence hanging over tonight's choices differently and therefore disagree about urgency.",
-    "Sustain trust when room ownership determining who gets privacy gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Build the conversation so objects carrying emotional debt quietly rearranges whose words carry weight. The conversation should feel policed by place before it feels policed by personality.",
+    "Treat tomorrow-morning consequence hanging over tonight's choices as the source of rival obligations, not just rival opinions. That is how the scene avoids looking like subtype labels pasted onto a stock argument.",
+    "Show how room ownership determining who gets privacy tempts each participant toward private insurance against collective failure. The environment must be shaping the terms of faith, not merely hosting people who happen to distrust one another."
   ],
   "continuity_risks": [
-    "Track what characters learn about caregiving duties interrupting at critical moments\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how clarity degrades as urgency increases played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what objects carrying emotional debt means for available options going forward."
+    "What changes here is not only emotion but literacy in caregiving duties interrupting at critical moments. Later scenes should expose both impossible expertise and impossible innocence on this point.",
+    "Do not archive this scene as mood alone; record the social rearrangement produced by clarity degrades as urgency increases. Otherwise the scene becomes a dramatic sugar rush with no metabolic effect on the novel.",
+    "The scene should leave material residue behind, and objects carrying emotional debt tells you which residue matters most. This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where homes function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where issuing time-critical commands that must survive misinterpretation proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "If homes can be reduced to d\u00e9cor without damaging the beat, the record has been missed. The sentence-level beauty test is irrelevant if the space changes nothing.",
+    "This record is not satisfied by subtype accuracy alone; issuing time-critical commands that must survive misinterpretation has to be rewritten by homes. Anything less invites the same defect under a cleaner prose surface.",
+    "Finally, distrust sensory detail that never bends choice, timing, trust, or consequence. Use it as a check against atmospheric overperformance."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This record catches drafts where homes appear in description but not in decision-making\u2014where the setting is decorative rather than structural. Send here when removing the environment from the prose changes nothing about the plot.",
+    "downstream_use": "Once issuing time-critical commands that must survive misinterpretation reads plausibly in isolation and falsely in location, the draft belongs here. What needs repair is the causal chain between environment and outcome.",
     "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
-    "repair_guidance": "The editing test: remove all references to homes. If the remaining scene still makes sense, the integration is insufficient. Revise until the setting is load-bearing rather than decorative."
+    "repair_guidance": "Caregiving duties interrupting at critical moments or objects carrying emotional debt marks the missed revision point; begin there. Only after that structural repair should you worry about polishing sentences."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Frame the prompt as a problem: characters need to achieve issuing time-critical commands that must survive misinterpretation, but caregiving duties interrupting at critical moments makes their preferred method unavailable. Specify what's blocked and require the output to find the setting-specific alternative."
+      "guidance": "Issuing time-critical commands that must survive misinterpretation should be framed as an environmental bargain in which characters surrender time, cover, certainty, or status because of conditions specific to homes. If the prompt can be reused unchanged in another family, it is too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Log which relationships shifted because of environmental pressure: who demonstrated competence at navigating caregiving duties interrupting at critical moments, who revealed ignorance, and how that redistribution of credibility persists."
+      "guidance": "Who knows what now, who trusts whom less or more, and which options have closed should all be logged after this scene. That is how aftermath becomes something editors can actually verify."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Test each scene beat against portability: if this moment could happen identically in a different setting, it hasn't yet engaged caregiving duties interrupting at critical moments. Revise until transplantation would break the logic."
+      "guidance": "Silent resets to default hierarchy, default tactic, or default trust logic are the stress points editorial review should probe. The edit should alter event logic, not merely intensify local color."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-DOMP-URGENT-INSTRUCTION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-DOMP-URGENT-INSTRUCTION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

@@ -25,24 +25,24 @@
     "crowd compression at doors creating forced physical contact"
   ],
   "action_affordances": [
-    "Accomplish enduring the interval before confirmation of feared information while jurisdiction changing with each stop constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when countdown clocks removing negotiation time forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while vehicle movement creating now-or-never decision points introduces complications that threaten to scatter focus across competing environmental demands."
+    "Make the first attempt at enduring the interval before confirmation of feared information bounce off jurisdiction changing with each stop. That turn keeps the location load-bearing instead of decorative.",
+    "Treat countdown clocks removing negotiation time as the moment the room rewrites the instructions for enduring the interval before confirmation of feared information. The scene needs the embarrassment or cost of being caught with the wrong tactic in hand.",
+    "Coherence comes from showing how vehicle movement creating now-or-never decision points keeps reordering priorities while enduring the interval before confirmation of feared information is still unfinished. That tightening keeps the action from reading like three interchangeable obstacles."
   ],
   "interaction_affordances": [
-    "Navigate authority when countdown clocks removing negotiation time redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of vehicle movement creating now-or-never decision points differently and therefore disagree about urgency.",
-    "Sustain trust when stranger density preventing private exchange gives every participant reason to suspect the others of serving private rather than shared interests."
+    "If everyone speaks as though standing were stable, countdown clocks removing negotiation time has not been written into the interaction. Readers should be able to infer the hierarchy without being told it in summary language.",
+    "Let the argument hinge on how characters interpret vehicle movement creating now-or-never decision points, not on generic stubbornness. That is how the scene avoids looking like subtype labels pasted onto a stock argument.",
+    "The moment to watch is where stranger density preventing private exchange turns shared purpose into parallel self-protection. Good scenes let mistrust emerge from incentive, not from arbitrary darkness."
   ],
   "continuity_risks": [
-    "Track what characters learn about jurisdiction changing with each stop\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how anticipatory dread distorts all other activity played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what countdown clocks removing negotiation time means for available options going forward."
+    "Make later chapters answer a simple question: who now understands jurisdiction changing with each stop, and who is still guessing? The scene should leave behind knowers, non-knowers, and people pretending to be one or the other.",
+    "A strong continuity note records the human alignment changes caused by anticipatory dread distorts all other activity, not just the event itself. That is why this field needs more than a ceremonial 'record the shift' gesture.",
+    "Write continuity as follow-through on countdown clocks removing negotiation time: what cannot be undone, unseen, unsaid, or unspent now? This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where transit hubs function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where enduring the interval before confirmation of feared information proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Flag scenes that admire transit hubs more than they use it. The setting has to touch action, not just camera angle.",
+    "A scene can hit the right subtype notes for enduring the interval before confirmation of feared information and still fail if the same beat would work unchanged in neutral space. If relocation costs only synonyms, the scene is still generic underneath.",
+    "Finally, distrust sensory detail that never bends choice, timing, trust, or consequence. This warning is meant to catch that mismatch."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route revision here when the scene treats transit hubs as a problem to be overcome rather than a condition to be navigated\u2014when characters defeat the environment rather than learning to operate within its logic.",
+    "downstream_use": "Enduring the interval before confirmation of feared information is being run on studio-floor logic when it ignores the actual logic of transit hubs; use this record then. What needs repair is the causal chain between environment and outcome.",
     "failure_if_ignored": "Without correction, this scene trains future drafting to underestimate transit hubs\u2014each time the environment fails to constrain, the next scene has less reason to try environmental integration.",
-    "repair_guidance": "Revise the scene's ending to carry forward what jurisdiction changing with each stop means for the next scene\u2014don't let characters exit without the environmental knowledge and constraint they've acquired becoming part of their operational reality."
+    "repair_guidance": "The easiest-looking beat often hides the defect; make that beat pay the price exacted by transit hubs. Only after that structural repair should you worry about polishing sentences."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "The prompt should produce output where the scene's physical arrangement\u2014who stands where, what's visible from where, what's audible\u2014is determined by jurisdiction changing with each stop rather than by dramatic convenience."
+      "guidance": "Jurisdiction changing with each stop or countdown clocks removing negotiation time should anchor prompt language that forbids generic success. The request should force the model to think in environmental verbs rather than scenic adjectives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record the environmental knowledge gap: what do characters still not know about jurisdiction changing with each stop that will matter later? Future scenes can exploit this residual ignorance without violating continuity."
+      "guidance": "What this scene taught, broke, exposed, and made harder to repeat is exactly what continuity checks need to preserve. That is how aftermath becomes something editors can actually verify."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Test the scene against the removal criterion: if you deleted all environmental language and the remaining action/dialogue still worked as a scene, the integration hasn't been achieved. Revise until removal breaks the logic."
+      "guidance": "The easiest portability point in the scene is usually where the defect is hiding, so target that point. This should help reviewers catch the defect before it hardens into later chapters."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-TRNS-BAD-NEWS-WAIT-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-TRNS-BAD-NEWS-WAIT-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

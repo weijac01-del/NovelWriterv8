@@ -25,24 +25,24 @@
     "sky light shifting as the only reliable time signal"
   ],
   "action_affordances": [
-    "Accomplish extracting or yielding admission through leverage rather than violence alone while isolation removing witness and rescue simultaneously constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when terrain dictating pace regardless of urgency forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while weather foreclosure eliminating options mid-scene introduces complications that threaten to scatter focus across competing environmental demands."
+    "Make the first attempt at extracting or yielding admission through leverage rather than violence alone bounce off isolation removing witness and rescue simultaneously. That is how the scene stops reading like a portable dramatic module.",
+    "Use terrain dictating pace regardless of urgency to break the plan mid-stride and make characters show how quickly they can reconfigure. This is the beat where the scene proves the place can change the method.",
+    "The environment should create a chain reaction through weather foreclosure eliminating options mid-scene, not just a pile of unrelated hassles. The scene should tighten, not sprawl, as this complication keeps making choices more expensive."
   ],
   "interaction_affordances": [
-    "Navigate authority when terrain dictating pace regardless of urgency redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of weather foreclosure eliminating options mid-scene differently and therefore disagree about urgency.",
-    "Sustain trust when supply limits creating zero-sum resource conflicts gives every participant reason to suspect the others of serving private rather than shared interests."
+    "The interaction turns truthful when terrain dictating pace regardless of urgency changes what counts as permission. Readers should be able to infer the hierarchy without being told it in summary language.",
+    "Use weather foreclosure eliminating options mid-scene to show why coordination fails even when everyone understands the stakes. It also gives the disagreement a distinct internal logic.",
+    "A convincing version lets supply limits creating zero-sum resource conflicts seed doubt before anyone openly lies. Readers should sense that everyone has a reason, however ugly, for keeping one hand on the exit."
   ],
   "continuity_risks": [
-    "Track what characters learn about isolation removing witness and rescue simultaneously\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how power asymmetry makes silence more expensive than speech played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what terrain dictating pace regardless of urgency means for available options going forward."
+    "Continuity breaks the moment a character behaves as though this scene taught nothing about isolation removing witness and rescue simultaneously. That memory can surface as competence, caution, or shame, but it cannot vanish.",
+    "Future interactions need to remember whether power asymmetry makes silence more expensive than speech redistributed loyalty, debt, embarrassment, or authority. This is how later scenes avoid sliding back into default settings.",
+    "Preserve the concrete leftovers tied to terrain dictating pace regardless of urgency: witnesses, damage, spent cover, altered access, or changed timing. Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where open terrain function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where extracting or yielding admission through leverage rather than violence alone proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "A pretty paragraph about open terrain is not enough if nobody has to make decisions through it. Descriptions earn their keep only by constraining what follows.",
+    "This record is not satisfied by subtype accuracy alone; extracting or yielding admission through leverage rather than violence alone has to be rewritten by open terrain. The scene should lose logic, not just flavor, if the setting disappears.",
+    "Operational silence after vivid description is a stronger warning sign than thin description by itself. Use it as a check against atmospheric overperformance."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This applies when the scene reads as finished but carries unacknowledged environmental debt. Characters may feel done, but isolation removing witness and rescue simultaneously ensures consequences that the draft has failed to register.",
+    "downstream_use": "If the scene reaches extracting or yielding admission through leverage rather than violence alone while sidestepping the real cost of open terrain, this record applies. It means the chapter is spending setting language without earning setting consequence.",
     "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that open terrain never actually constrain anything.",
-    "repair_guidance": "Find the longest passage without environmental reference and ask why. If the characters are truly operating in a space governed by isolation removing witness and rescue simultaneously, their attention to it shouldn't lapse for extended stretches."
+    "repair_guidance": "One pivotal choice should be traced backward until it visibly collides with isolation removing witness and rescue simultaneously or terrain dictating pace regardless of urgency. The scene is fixed when the environment can no longer be removed without rewriting outcomes."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Require the generation to demonstrate environmental memory: what happens in this scene under isolation removing witness and rescue simultaneously should produce consequences that future prompts can and should reference."
+      "guidance": "Extracting or yielding admission through leverage rather than violence alone should be requested in a way that lets the place intervene in action rather than merely decorate description. This is a direct guard against cosmetic setting mention."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track the scene's environmental footprint: what did characters change about open terrain that persists after they leave? The space carries their traces and those traces are available to future occupants or visitors."
+      "guidance": "A later chapter should be checkable line by line against notes that preserve what this scene changed. That is why this lane names social and logistical debts separately."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Flag moments where the scene generates emotion independently of the environment. Ideally, the emotional intensity should be inseparable from the environmental pressure\u2014one fueling the other rather than running in parallel."
+      "guidance": "The paragraph where the scene could still happen elsewhere is the paragraph editorial targeting should attack first. This lane exists to keep revision from mistaking atmosphere for structure."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-WILD-FORCED-CONFESSION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-WILD-FORCED-CONFESSION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

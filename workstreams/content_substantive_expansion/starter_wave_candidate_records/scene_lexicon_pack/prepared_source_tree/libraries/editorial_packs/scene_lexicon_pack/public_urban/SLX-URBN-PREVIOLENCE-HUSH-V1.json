@@ -25,24 +25,24 @@
     "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Accomplish the loaded stillness before physical aggression begins while crowd momentum overriding individual intent constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when noise requiring physical closeness for private exchange forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while exit routes depending on traffic and pedestrian flow introduces complications that threaten to scatter focus across competing environmental demands."
+    "Make the first attempt at the loaded stillness before physical aggression begins bounce off crowd momentum overriding individual intent. Otherwise the draft is staging subtype business in borrowed scenery.",
+    "The second action beat should turn on noise requiring physical closeness for private exchange: momentum is no good if the method no longer fits the space. A draft that skips this revision usually sounds as though the location was pasted in after the fact.",
+    "When pressure starts to scatter attention, make exit routes depending on traffic and pedestrian flow the thread that keeps the scene from dissolving. The payoff is a scene whose disorder still feels authored by place."
   ],
   "interaction_affordances": [
-    "Navigate authority when noise requiring physical closeness for private exchange redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of exit routes depending on traffic and pedestrian flow differently and therefore disagree about urgency.",
-    "Sustain trust when bystander phones recording without consent gives every participant reason to suspect the others of serving private rather than shared interests."
+    "If everyone speaks as though standing were stable, noise requiring physical closeness for private exchange has not been written into the interaction. Readers should be able to infer the hierarchy without being told it in summary language.",
+    "A strong exchange makes exit routes depending on traffic and pedestrian flow produce competing forms of responsibility rather than mere personality clash. If the scene still works after replacing the issue with generic urgency, it has not gone deep enough.",
+    "If suspicion appears without a visible link to bystander phones recording without consent, the scene is skipping its own social mechanics. The reader should be able to say exactly why trust costs more here than elsewhere."
   ],
   "continuity_risks": [
-    "Track what characters learn about crowd momentum overriding individual intent\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how tension builds in what is not said or moved played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what noise requiring physical closeness for private exchange means for available options going forward."
+    "The continuity burden here is epistemic: after this scene, not everyone knows the same thing about crowd momentum overriding individual intent. Later beats should reveal whether the lesson stuck, warped, or got deliberately suppressed.",
+    "A strong continuity note records the human alignment changes caused by tension builds in what is not said or moved, not just the event itself. Otherwise the scene becomes a dramatic sugar rush with no metabolic effect on the novel.",
+    "Hold onto the broken things, the observers, and the narrowed options that noise requiring physical closeness for private exchange puts into circulation. If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where the loaded stillness before physical aggression begins proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "If city streets can be reduced to d\u00e9cor without damaging the beat, the record has been missed. Strong detail without operational consequence is still underwritten scene work.",
+    "Do not accept an otherwise tense scene if the loaded stillness before physical aggression begins ignores the special pressures of city streets. If relocation costs only synonyms, the scene is still generic underneath.",
+    "Look for places where the environment is named, then forgotten as soon as plot starts moving. The repair path begins wherever consequence stops following attention."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "The diagnostic: does this scene acknowledge that the loaded stillness before physical aggression begins in city streets produces different consequences than the same action elsewhere? If the aftermath is generic, the environmental integration is incomplete.",
+    "downstream_use": "The loaded stillness before physical aggression begins is being run on studio-floor logic when it ignores the actual logic of city streets; use this record then. The fix has to target architecture, not merely add more description.",
     "failure_if_ignored": "If bypassed, the scene joins a pattern of environmental decoration that eventually makes the entire manuscript feel staged rather than inhabited\u2014surfaces without structural depth.",
-    "repair_guidance": "Test each character interaction against crowd momentum overriding individual intent: does the constraint shape who has power in this exchange? If not, the scene hasn't yet let the environment distribute its social effects."
+    "repair_guidance": "The scene's cleanest success usually shows where crowd momentum overriding individual intent or exit routes depending on traffic and pedestrian flow should have distorted the result. This should yield a different event, not a better-decorated copy of the old one."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Build the request to prevent atmospheric default: specify that every environmental detail in the output must have operational consequence\u2014decoration without function should be rejected."
+      "guidance": "City streets needs to appear in the request as a source of blocked tactics, altered timing, and costly workaround. The request should force the model to think in environmental verbs rather than scenic adjectives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Note what was communicated under environmental pressure versus what would have been communicated under relaxed conditions\u2014crowd momentum overriding individual intent distorts communication, and that distortion has persistent effects."
+      "guidance": "Who knows what now, who trusts whom less or more, and which options have closed should all be logged after this scene. Continuity only becomes real when the residue is concrete enough to test."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Verify that character competence at the loaded stillness before physical aggression begins is tested specifically by crowd momentum overriding individual intent\u2014not just by the subtype's generic difficulties. The environment should create a unique challenge that generic skill doesn't automatically solve."
+      "guidance": "Underwritten architecture, not broad prose mood, is what this guidance is trying to surface. The edit should alter event logic, not merely intensify local color."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-URBN-PREVIOLENCE-HUSH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-URBN-PREVIOLENCE-HUSH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

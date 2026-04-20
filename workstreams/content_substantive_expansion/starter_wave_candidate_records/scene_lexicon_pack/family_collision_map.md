@@ -1,25 +1,31 @@
-# Family Collision Map — Fifth Corrective Pass
+# Family Collision Map — Sixth Corrective Pass
 
-## Strongest Same-Family Pair
+## Merged-main reinspection
 
-| Pair | Shared Opener Fields | Shared Logic Fields |
-|------|---------------------|---------------------|
-| SLX-CERM-PREVIOLENCE-HUSH-V1 / SLX-CERM-SURVEILLANCE-HANDOFF-V1 | 1 | 0 |
+The current merged-main staging pack still showed same-family body-field scaffold reuse before this corrective pass.
 
-## Interpretation
+- Strongest same-family pair: `SLX-CERM-AFTERSHOCK-TRIAGE-V1` / `SLX-CERM-FORCED-CONFESSION-V1`
+- Shared normalized body-field skeletons: 9
+- Shared fields: action_affordances[1], action_affordances[2], interaction_affordances[0], interaction_affordances[1], interaction_affordances[2], continuity_risks[0], continuity_risks[2], cliche_or_taboo_signals[0], cliche_or_taboo_signals[2]
 
-With the coprime index distribution `(family_idx * 7 + subtype_idx * 3) % 20`, every record within a single family is guaranteed a different structural slot from its siblings. The maximum observed same-family opener collision is 1 field out of 8 tracked, indicating no systematic family-chassis reuse remains.
+That pair is not special because of its surface nouns. It exposed the merged chassis problem: shared action scaffolds, shared interaction scaffolds, shared continuity carry-forward scaffolds, and repeated cliche diagnostics inside one family.
 
-## Prior Pass Comparison
+## Revised staging result
 
-| Pass | Strongest Same-Family Shared Openers | Pattern |
-|------|--------------------------------------|---------|
-| PR #27 (inherited) | 8/8 | family-first chassis with subtype variable swapped |
-| Fourth corrective (e1c0d58) | 0/8 | unique opener prefixes masking slot-substituted bodies |
-| Fifth corrective (current) | 1/8 | genuinely different sentence architectures per record |
+- Strongest same-family pair after rewrite: none
+- Maximum shared normalized body-field skeletons across any same-family pair: 0
 
-## Eliminated Patterns
+The revised pack still allows finite editorial framings, but the current staging audit does not find any same-family pair reusing a normalized body-field scaffold across the targeted action, interaction, continuity, cliche, repair, or downstream-guidance fields.
 
-- `[family mechanic] [note\|warning\|pressure\|angle\|test] on/for [subtype]:` — eliminated (0 occurrences)
-- Family-first prose chassis with subtype obligations swapped — eliminated
-- Shared family-level closers across subtypes — eliminated
+## Named same-family exemplar
+
+`SLX-DOMP-URGENT-INSTRUCTION-V1` vs `SLX-DOMP-PUBLIC-MASKING-V1`
+
+- Merged main shared skeleton fields: cliche_or_taboo_signals[0], cliche_or_taboo_signals[2]
+- Revised shared skeleton fields: none
+
+## What changed
+
+- Removed the repeated family-level body recipes that reused the same action/action-revision/continuity logic with only subtype nouns swapped.
+- Reauthored the targeted body fields so records within one family no longer inherit the same hidden chassis.
+- Replaced opener-only reporting with normalized body-skeleton comparison so family-level reuse cannot hide behind different first clauses.

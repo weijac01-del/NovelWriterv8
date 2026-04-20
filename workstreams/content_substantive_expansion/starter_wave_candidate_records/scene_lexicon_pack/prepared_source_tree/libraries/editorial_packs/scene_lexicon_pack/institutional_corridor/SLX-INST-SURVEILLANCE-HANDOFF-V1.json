@@ -25,24 +25,24 @@
     "recycled air carrying institutional cleaning chemicals"
   ],
   "action_affordances": [
-    "Accomplish transferring observation responsibility without alerting the subject while logged movements creating audit trails constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when jurisdictional boundaries splitting authority mid-conversation forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while waiting time as bureaucratic weapon introduces complications that threaten to scatter focus across competing environmental demands."
+    "The useful move is not to overpower logged movements creating audit trails but to make transferring observation responsibility without alerting the subject travel through it. That is how the scene stops reading like a portable dramatic module.",
+    "Once the scene is moving, have jurisdictional boundaries splitting authority mid-conversation force a revision in method rather than a simple rise in volume. A draft that skips this revision usually sounds as though the location was pasted in after the fact.",
+    "Keep the sequence readable by tying every later complication back to waiting time as bureaucratic weapon. The payoff is a scene whose disorder still feels authored by place."
   ],
   "interaction_affordances": [
-    "Navigate authority when jurisdictional boundaries splitting authority mid-conversation redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of waiting time as bureaucratic weapon differently and therefore disagree about urgency.",
-    "Sustain trust when form-filling as gatekeeping ritual gives every participant reason to suspect the others of serving private rather than shared interests."
+    "A good draft shows people testing the limits created by jurisdictional boundaries splitting authority mid-conversation rather than simply obeying a static order. A truthful pecking order here is provisional and continually renegotiated.",
+    "A strong exchange makes waiting time as bureaucratic weapon produce competing forms of responsibility rather than mere personality clash. That complexity is harder to fake than louder dialogue.",
+    "If suspicion appears without a visible link to form-filling as gatekeeping ritual, the scene is skipping its own social mechanics. Once that incentive is visible, later fractures have somewhere honest to grow from."
   ],
   "continuity_risks": [
-    "Track what characters learn about logged movements creating audit trails\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how coordination gaps create vulnerability windows played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what jurisdictional boundaries splitting authority mid-conversation means for available options going forward."
+    "Knowledge gained about logged movements creating audit trails should become part of the cast map, not evaporate after the scene ends. This is more precise than a generic 'remember the scene' note.",
+    "Build the continuity note around the relationship geometry changed by coordination gaps create vulnerability windows. Editors should be able to point to later beats that pay this off or contradict it.",
+    "Continuity here is logistical as much as emotional; keep the downstream limits created by jurisdictional boundaries splitting authority mid-conversation. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where institutional buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where transferring observation responsibility without alerting the subject proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Call out versions where institutional buildings looks carefully observed yet never interferes with behavior. If the location could be swapped for another with no rewrite, stop the pass there.",
+    "Portability is the giveaway: transferring observation responsibility without alerting the subject should break or mutate if the location changes. A genuinely grounded scene becomes impossible to move whole.",
+    "Finally, distrust sensory detail that never bends choice, timing, trust, or consequence. Beautiful debris that never matters is still debris."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This catches scenes where the subtype mechanics work but the environmental specificity doesn't\u2014where transferring observation responsibility without alerting the subject is well-executed in generic space but hasn't yet become specific to institutional buildings.",
+    "downstream_use": "If transferring observation responsibility without alerting the subject survives as a clean dramatic engine after you mentally remove institutional buildings, flag the draft here. That is a structural defect, not a cosmetic one.",
     "failure_if_ignored": "Bypassing this allows the scene to achieve closure without environmental accounting\u2014wrapping up the character drama while leaving the spatial drama unresolved and unacknowledged.",
-    "repair_guidance": "Locate the scene's emotional climax and verify that logged movements creating audit trails is contributing to it\u2014not merely present during it. The environment should be co-creating the dramatic peak, not just witnessing it."
+    "repair_guidance": "Where institutional buildings was noticed but not obeyed, revision should work outward from that failed causal link. Only after that structural repair should you worry about polishing sentences."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Build the prompt around trade-offs: characters pursuing transferring observation responsibility without alerting the subject must sacrifice something specific because of logged movements creating audit trails. Require the output to name the sacrifice and show its consequences."
+      "guidance": "Institutional buildings should be understood through an attempted tactic, an interruption, and an adapted tactic tied to the space. This guidance is meant to survive noun swapping because it specifies causal structure."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Flag what was consumed or degraded: resources used, goodwill spent, cover stories burned. logged movements creating audit trails means these are not easily replenished\u2014future scenes must respect the depletion."
+      "guidance": "Literacy in logged movements creating audit trails, fallout from coordination gaps create vulnerability windows, and carry-forward under jurisdictional boundaries splitting authority mid-conversation are the minimum diagnostic bundle. That is how aftermath becomes something editors can actually verify."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Test whether characters acknowledge the constraint of logged movements creating audit trails through action rather than exposition. Show-don't-tell applies to environmental integration: characters should navigate it, not explain it."
+      "guidance": "Any vivid detail floating free of decision or aftermath should attract editorial attention immediately. If the targeted beat survives the rewrite unchanged, the diagnosis was too shallow."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-INST-SURVEILLANCE-HANDOFF-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-INST-SURVEILLANCE-HANDOFF-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

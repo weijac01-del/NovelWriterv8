@@ -25,24 +25,24 @@
     "recycled air carrying institutional cleaning chemicals"
   ],
   "action_affordances": [
-    "Accomplish offering comfort that conceals genuine danger from the recipient while jurisdictional boundaries splitting authority mid-conversation constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when waiting time as bureaucratic weapon forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while form-filling as gatekeeping ritual introduces complications that threaten to scatter focus across competing environmental demands."
+    "The honest version of offering comfort that conceals genuine danger from the recipient begins with characters discovering what jurisdictional boundaries splitting authority mid-conversation forbids. When the workaround finally appears, it should feel specific to this place's habits and limits.",
+    "Treat waiting time as bureaucratic weapon as the moment the room rewrites the instructions for offering comfort that conceals genuine danger from the recipient. A draft that skips this revision usually sounds as though the location was pasted in after the fact.",
+    "Coherence comes from showing how form-filling as gatekeeping ritual keeps reordering priorities while offering comfort that conceals genuine danger from the recipient is still unfinished. The payoff is a scene whose disorder still feels authored by place."
   ],
   "interaction_affordances": [
-    "Navigate authority when waiting time as bureaucratic weapon redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of form-filling as gatekeeping ritual differently and therefore disagree about urgency.",
-    "Sustain trust when logged movements creating audit trails gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Make authority legible through behavior: waiting time as bureaucratic weapon should decide who interrupts, who waits, and who risks overstepping. Otherwise the dialogue belongs to some abstract argument stage, not this location.",
+    "A strong exchange makes form-filling as gatekeeping ritual produce competing forms of responsibility rather than mere personality clash. That is how the scene avoids looking like subtype labels pasted onto a stock argument.",
+    "If suspicion appears without a visible link to logged movements creating audit trails, the scene is skipping its own social mechanics. Readers should sense that everyone has a reason, however ugly, for keeping one hand on the exit."
   ],
   "continuity_risks": [
-    "Track what characters learn about jurisdictional boundaries splitting authority mid-conversation\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how the gap between stated safety and actual risk widens visibly played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what waiting time as bureaucratic weapon means for available options going forward."
+    "Continuity breaks the moment a character behaves as though this scene taught nothing about jurisdictional boundaries splitting authority mid-conversation. Later beats should reveal whether the lesson stuck, warped, or got deliberately suppressed.",
+    "Build the continuity note around the relationship geometry changed by the gap between stated safety and actual risk widens visibly. The record is useful only if it helps spot those silent reversions.",
+    "Hold onto the broken things, the observers, and the narrowed options that waiting time as bureaucratic weapon puts into circulation. This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where institutional buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where offering comfort that conceals genuine danger from the recipient proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Call out versions where institutional buildings looks carefully observed yet never interferes with behavior. Descriptions earn their keep only by constraining what follows.",
+    "The draft is cheating if offering comfort that conceals genuine danger from the recipient reads as setting-agnostic with a few local nouns sprinkled over it. It separates true environmental integration from noun swap camouflage.",
+    "Finally, distrust sensory detail that never bends choice, timing, trust, or consequence. The draft should refuse to reward decorative precision on its own."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "The diagnostic: does this scene acknowledge that offering comfort that conceals genuine danger from the recipient in institutional buildings produces different consequences than the same action elsewhere? If the aftermath is generic, the environmental integration is incomplete.",
+    "downstream_use": "If offering comfort that conceals genuine danger from the recipient survives as a clean dramatic engine after you mentally remove institutional buildings, flag the draft here. What needs repair is the causal chain between environment and outcome.",
     "failure_if_ignored": "If bypassed, the scene joins a pattern of environmental decoration that eventually makes the entire manuscript feel staged rather than inhabited\u2014surfaces without structural depth.",
-    "repair_guidance": "Test each character interaction against jurisdictional boundaries splitting authority mid-conversation: does the constraint shape who has power in this exchange? If not, the scene hasn't yet let the environment distribute its social effects."
+    "repair_guidance": "One pivotal choice should be traced backward until it visibly collides with jurisdictional boundaries splitting authority mid-conversation or waiting time as bureaucratic weapon. Only after that structural repair should you worry about polishing sentences."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Build the request to prevent atmospheric default: specify that every environmental detail in the output must have operational consequence\u2014decoration without function should be rejected."
+      "guidance": "Institutional buildings needs to appear in the request as a source of blocked tactics, altered timing, and costly workaround. The output should become impossible to transplant without collapsing the action logic."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Note what was communicated under environmental pressure versus what would have been communicated under relaxed conditions\u2014jurisdictional boundaries splitting authority mid-conversation distorts communication, and that distortion has persistent effects."
+      "guidance": "Who read jurisdictional boundaries splitting authority mid-conversation, how the gap between stated safety and actual risk widens visibly landed, and what waiting time as bureaucratic weapon now governs make the aftermath auditable. That is how aftermath becomes something editors can actually verify."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Verify that character competence at offering comfort that conceals genuine danger from the recipient is tested specifically by jurisdictional boundaries splitting authority mid-conversation\u2014not just by the subtype's generic difficulties. The environment should create a unique challenge that generic skill doesn't automatically solve."
+      "guidance": "Underwritten architecture, not broad prose mood, is what this guidance is trying to surface. That makes the guidance much harder to satisfy with cosmetic patches."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-INST-FALSE-REASSURANCE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-INST-FALSE-REASSURANCE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

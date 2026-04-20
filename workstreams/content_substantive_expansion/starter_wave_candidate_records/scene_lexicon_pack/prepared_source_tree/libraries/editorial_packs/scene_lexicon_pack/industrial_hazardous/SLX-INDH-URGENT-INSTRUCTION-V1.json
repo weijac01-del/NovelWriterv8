@@ -25,24 +25,24 @@
     "warning klaxons competing with conversation at close range"
   ],
   "action_affordances": [
-    "Accomplish issuing time-critical commands that must survive misinterpretation while lockout procedures constraining movement constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when noise levels forcing physical proximity for communication forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while contamination zones creating hard boundaries introduces complications that threaten to scatter focus across competing environmental demands."
+    "Start by letting lockout procedures constraining movement spoil the obvious route to issuing time-critical commands that must survive misinterpretation. That turn keeps the location load-bearing instead of decorative.",
+    "The correction beat belongs to noise levels forcing physical proximity for communication; show what characters drop, salvage, or repurpose because of it. The best version makes the altered method feel narrower, stranger, and more revealing than the original one.",
+    "Anchor the later beats in contamination zones creating hard boundaries so escalation feels cumulative rather than random. If the beats could be rearranged freely, the complication is not yet governing the sequence."
   ],
   "interaction_affordances": [
-    "Navigate authority when noise levels forcing physical proximity for communication redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of contamination zones creating hard boundaries differently and therefore disagree about urgency.",
-    "Sustain trust when shift logs recording everything that happens on the floor gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Treat noise levels forcing physical proximity for communication as the social physics of the scene; characters who ignore it should immediately lose leverage. That is what keeps the exchange from sounding portable across settings.",
+    "When priorities split well, the reader can see why nobody gets to be simply unreasonable under contamination zones creating hard boundaries. The split should keep echoing after the line-level quarrel ends.",
+    "Write trust as something the environment taxes through shift logs recording everything that happens on the floor. That trace is what continuity will need later."
   ],
   "continuity_risks": [
-    "Track what characters learn about lockout procedures constraining movement\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how clarity degrades as urgency increases played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what noise levels forcing physical proximity for communication means for available options going forward."
+    "The draft owes later chapters a memory of who came away fluent in lockout procedures constraining movement. What matters is distribution of knowledge, not a vague aura of aftermath.",
+    "The aftermath of clarity degrades as urgency increases belongs in later scene behavior even when nobody names it aloud. Editors should be able to point to later beats that pay this off or contradict it.",
+    "Do not let the chapter close over the evidence trail attached to noise levels forcing physical proximity for communication. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where industrial sites function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where issuing time-critical commands that must survive misinterpretation proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "One taboo is environmental courtesy: writing industrial sites as though it politely stays out of the way. Use this as a hard veto on atmospheric hand-waving.",
+    "The subtype is underbuilt whenever issuing time-critical commands that must survive misinterpretation could be transplanted intact out of industrial sites. This standard keeps subtype tension tied to setting logic.",
+    "The prose goes false when it inventories environment without showing what those details force people to do differently. A record can be specific in vocabulary and still generic in architecture."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route here when the draft narrates issuing time-critical commands that must survive misinterpretation as a problem characters brought with them rather than a problem the environment actively creates or transforms. The setting should be cause, not just context.",
+    "downstream_use": "A scene whose emotional or plot result lands while the mechanics still look borrowed from generic space should be sent here. The draft has atmosphere, but not yet an environment-driven event model.",
     "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
-    "repair_guidance": "Find where the draft treats issuing time-critical commands that must survive misinterpretation as a character-driven problem and show how lockout procedures constraining movement makes it additionally (or primarily) a spatial problem. The character's will is necessary but insufficient\u2014the environment must be solved too."
+    "repair_guidance": "A generic tactic that ignores industrial sites should be removed and replaced with one negotiated through place. Extra sensory detail without this rewrite will simply hide the defect again."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Build the request around aftermath as well as action: the output should show what lockout procedures constraining movement means for the characters' options after this scene, not just during it. Require forward-looking consequence."
+      "guidance": "Industrial sites belongs in the prompt as a method problem, not a mood note; ask what it denies, offers, and forces characters to invent. Prompt success here is measured by altered behavior, not richer description."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track what was promised under environmental pressure: agreements made while constrained by lockout procedures constraining movement may be challenged once that constraint lifts\u2014continuity requires tracking which commitments were coerced."
+      "guidance": "Who read lockout procedures constraining movement, how clarity degrades as urgency increases landed, and what noise levels forcing physical proximity for communication now governs make the aftermath auditable. A vague emotional note is not enough for later contradiction checks."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Check that the scene's time structure reflects lockout procedures constraining movement: environmental constraints create their own rhythm, and the scene's pacing should demonstrate that rather than overriding it with generic dramatic timing."
+      "guidance": "Environment has turned ornamental wherever the beat stops answering to causation from place; target that beat. If the targeted beat survives the rewrite unchanged, the diagnosis was too shallow."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-INDH-URGENT-INSTRUCTION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-INDH-URGENT-INSTRUCTION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

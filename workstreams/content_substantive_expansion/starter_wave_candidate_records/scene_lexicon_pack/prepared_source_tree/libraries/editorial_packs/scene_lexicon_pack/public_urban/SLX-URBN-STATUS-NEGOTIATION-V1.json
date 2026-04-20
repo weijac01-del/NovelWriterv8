@@ -25,24 +25,24 @@
     "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Accomplish bargaining for position, access, or authority through display and concession while exit routes depending on traffic and pedestrian flow constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when bystander phones recording without consent forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while crowd momentum overriding individual intent introduces complications that threaten to scatter focus across competing environmental demands."
+    "In city streets, bargaining for position, access, or authority through display and concession should arrive through workaround rather than direct command because exit routes depending on traffic and pedestrian flow keeps editing the plan. Otherwise the draft is staging subtype business in borrowed scenery.",
+    "Treat bystander phones recording without consent as the moment the room rewrites the instructions for bargaining for position, access, or authority through display and concession. Readers should be able to point to the exact instant the place made the original method obsolete.",
+    "Coherence comes from showing how crowd momentum overriding individual intent keeps reordering priorities while bargaining for position, access, or authority through display and concession is still unfinished. Readers should be able to trace the escalation with a finger and see why each beat grows from the previous one."
   ],
   "interaction_affordances": [
-    "Navigate authority when bystander phones recording without consent redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of crowd momentum overriding individual intent differently and therefore disagree about urgency.",
-    "Sustain trust when noise requiring physical closeness for private exchange gives every participant reason to suspect the others of serving private rather than shared interests."
+    "The social beat starts where bystander phones recording without consent begins deciding whose certainty is usable and whose is dangerous. Let deference, defiance, and hesitation all answer to the same environmental rule.",
+    "The scene needs more than bickering: crowd momentum overriding individual intent should create real procedural disagreement. That is how the scene avoids looking like subtype labels pasted onto a stock argument.",
+    "The scene's trust problem is not abstract betrayal but the pressure pattern formed by noise requiring physical closeness for private exchange. The reader should be able to say exactly why trust costs more here than elsewhere."
   ],
   "continuity_risks": [
-    "Track what characters learn about exit routes depending on traffic and pedestrian flow\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how every gesture is simultaneously offer and threat played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what bystander phones recording without consent means for available options going forward."
+    "The continuity burden here is epistemic: after this scene, not everyone knows the same thing about exit routes depending on traffic and pedestrian flow. What matters is distribution of knowledge, not a vague aura of aftermath.",
+    "Map how every gesture is simultaneously offer and threat alters trust, leverage, and resentment across the cast. This is how later scenes avoid sliding back into default settings.",
+    "Do not let the chapter close over the evidence trail attached to bystander phones recording without consent. This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where bargaining for position, access, or authority through display and concession proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "The scene fails this check when city streets supplies image but no leverage, friction, or cost. Strong detail without operational consequence is still underwritten scene work.",
+    "Mark it false when bargaining for position, access, or authority through display and concession remains mechanically identical before and after you imagine stripping away city streets. Keep this taboo explicit because polished drafts often hide it well.",
+    "Finally, distrust sensory detail that never bends choice, timing, trust, or consequence. Constraint, not garnish, is the requirement."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "A draft belongs here when it achieves the right emotional intensity but hasn't earned environmental specificity. The diagnostic: does the resolution depend on something only city streets could provide or deny?",
+    "downstream_use": "City streets has dropped out of the mechanics if characters complete, attempt, or survive bargaining for position, access, or authority through display and concession without visible reshaping from place. What needs repair is the causal chain between environment and outcome.",
     "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
-    "repair_guidance": "Write one version where characters attempt bargaining for position, access, or authority through display and concession by their standard method, then show how exit routes depending on traffic and pedestrian flow redirects that attempt. The scene earns its specificity through demonstrated failure of the generic approach."
+    "repair_guidance": "The scene's cleanest success usually shows where exit routes depending on traffic and pedestrian flow or crowd momentum overriding individual intent should have distorted the result. Only after that structural repair should you worry about polishing sentences."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Build the prompt to require consequence: every action toward bargaining for position, access, or authority through display and concession must interact visibly with exit routes depending on traffic and pedestrian flow. Reject any output where the environment appears in description but disappears from decision-making."
+      "guidance": "Bargaining for position, access, or authority through display and concession should be prompted as a negotiation with location, and the request should name what city streets makes expensive. Use this to keep prompt shaping honest about what the record is actually for."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Flag the operational adaptations characters made under exit routes depending on traffic and pedestrian flow\u2014those workarounds become demonstrated capability or demonstrated failure that future scenes cannot ignore."
+      "guidance": "This scene's evidence trail, social rearrangement, and narrowed options belong in diagnostics together. That is how aftermath becomes something editors can actually verify."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Flag dialogue that ignores the speakers' physical circumstances. Characters in city streets under exit routes depending on traffic and pedestrian flow should never sound like they're speaking in an empty room\u2014the environment should be audible in their speech."
+      "guidance": "Environment has turned ornamental wherever the beat stops answering to causation from place; target that beat. This lane exists to keep revision from mistaking atmosphere for structure."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-URBN-STATUS-NEGOTIATION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-URBN-STATUS-NEGOTIATION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

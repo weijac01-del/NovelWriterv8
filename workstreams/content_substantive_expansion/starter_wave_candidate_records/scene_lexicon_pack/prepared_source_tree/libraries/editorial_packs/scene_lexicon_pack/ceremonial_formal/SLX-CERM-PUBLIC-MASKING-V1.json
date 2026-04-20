@@ -25,24 +25,24 @@
     "candlelight cutting vertical shadows across processional lines"
   ],
   "action_affordances": [
-    "Accomplish maintaining a social front while conducting covert operations beneath it while symbolic violations carrying legal weight constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when audience memory functioning as court record forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while witness hierarchy constraining who may speak introduces complications that threaten to scatter focus across competing environmental demands."
+    "The useful move is not to overpower symbolic violations carrying legal weight but to make maintaining a social front while conducting covert operations beneath it travel through it. A reader should feel the environment doing work, not posing for description.",
+    "A believable draft lets audience memory functioning as court record force substitution, not merely inconvenience. Readers should be able to point to the exact instant the place made the original method obsolete.",
+    "Use witness hierarchy constraining who may speak as the reason characters cannot solve one problem without feeding another. Readers should be able to trace the escalation with a finger and see why each beat grows from the previous one."
   ],
   "interaction_affordances": [
-    "Navigate authority when audience memory functioning as court record redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of witness hierarchy constraining who may speak differently and therefore disagree about urgency.",
-    "Sustain trust when protocol timing overriding urgency gives every participant reason to suspect the others of serving private rather than shared interests."
+    "A good draft shows people testing the limits created by audience memory functioning as court record rather than simply obeying a static order. A truthful pecking order here is provisional and continually renegotiated.",
+    "The scene needs more than bickering: witness hierarchy constraining who may speak should create real procedural disagreement. Let the environmental disagreement reshape alliances as well as tactics.",
+    "The scene's trust problem is not abstract betrayal but the pressure pattern formed by protocol timing overriding urgency. That keeps the relationship damage specific rather than melodramatically generic."
   ],
   "continuity_risks": [
-    "Track what characters learn about symbolic violations carrying legal weight\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how the cost of maintaining the mask keeps rising played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what audience memory functioning as court record means for available options going forward."
+    "Carry forward who learned the working rules of symbolic violations carrying legal weight and who stayed ignorant. That makes the risk actionable for editors instead of ceremonial.",
+    "Build the continuity note around the relationship geometry changed by the cost of maintaining the mask keeps rising. Call it a continuity issue whenever later dialogue assumes the old arrangement survived untouched.",
+    "The novel needs a carry-forward list for audience memory functioning as court record, otherwise the setting's costs evaporate. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where ritual halls function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where maintaining a social front while conducting covert operations beneath it proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "If ritual halls can be reduced to d\u00e9cor without damaging the beat, the record has been missed. That failure survives easily even in polished drafts.",
+    "One recurring cheat is generic execution of maintaining a social front while conducting covert operations beneath it followed by a decorative reminder that the scene is in ritual halls. A genuinely grounded scene becomes impossible to move whole.",
+    "Detail-only writing is still a defect; every notable environmental fact should cash out in decision, relation, or aftermath. When detail and action part ways, the scene is already weakening."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Flag when characters exit the scene without carrying environmental knowledge forward. What they learned about symbolic violations carrying legal weight during maintaining a social front while conducting covert operations beneath it should change their approach in future scenes\u2014if it doesn't, this record applies.",
+    "downstream_use": "If maintaining a social front while conducting covert operations beneath it survives as a clean dramatic engine after you mentally remove ritual halls, flag the draft here. This note exists so polished portability gets caught during revision.",
     "failure_if_ignored": "Ignoring this lets the draft treat maintaining a social front while conducting covert operations beneath it as a solved problem when ritual halls ensure it's perpetually unsolvable\u2014creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
-    "repair_guidance": "The fix is architectural: reorganize the scene so that symbolic violations carrying legal weight appears in the structure (what happens when, what's possible when, who can speak when) rather than only in the content (what characters think about)."
+    "repair_guidance": "The beat where maintaining a social front while conducting covert operations beneath it stops answering to ritual halls is the beat to rewrite first. The goal is to change what happens, not just how vividly the room is described."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Structure the generation so that characters fail at least once due to environmental miscalculation\u2014misreading symbolic violations carrying legal weight rather than lacking will or skill. The environment should be genuinely hard to read."
+      "guidance": "Ritual halls belongs in the prompt as a method problem, not a mood note; ask what it denies, offers, and forces characters to invent. This guidance is meant to survive noun swapping because it specifies causal structure."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track what the characters' response to symbolic violations carrying legal weight revealed about their priorities\u2014under pressure, true values surface, and those revelations cannot be retracted in later chapters."
+      "guidance": "A useful ledger entry records new knowledge about symbolic violations carrying legal weight, changed bonds from the cost of maintaining the mask keeps rising, and residue tied to audience memory functioning as court record. This guidance is supposed to survive paraphrase because it tracks state change, not wording."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Check that the scene accounts for the environment's effect on information flow: who can see what, who can hear what, who knows what because of symbolic violations carrying legal weight. These aren't just tactical details\u2014they're dramatic architecture."
+      "guidance": "The exact beat where maintaining a social front while conducting covert operations beneath it stops being a ritual halls problem and becomes a universal one is the beat to target. The important question is not whether the prose improved but whether the causality changed."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-CERM-PUBLIC-MASKING-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-CERM-PUBLIC-MASKING-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

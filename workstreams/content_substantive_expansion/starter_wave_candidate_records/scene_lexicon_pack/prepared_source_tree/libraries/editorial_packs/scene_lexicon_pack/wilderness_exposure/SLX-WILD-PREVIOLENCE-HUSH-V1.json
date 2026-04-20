@@ -25,24 +25,24 @@
     "sky light shifting as the only reliable time signal"
   ],
   "action_affordances": [
-    "Accomplish the loaded stillness before physical aggression begins while supply limits creating zero-sum resource conflicts constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when isolation removing witness and rescue simultaneously forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while terrain dictating pace regardless of urgency introduces complications that threaten to scatter focus across competing environmental demands."
+    "Put the blockage onstage early: supply limits creating zero-sum resource conflicts should get a vote before the loaded stillness before physical aggression begins looks possible. When the workaround finally appears, it should feel specific to this place's habits and limits.",
+    "Let isolation removing witness and rescue simultaneously invalidate the move that seemed smart one beat earlier. The best version makes the altered method feel narrower, stranger, and more revealing than the original one.",
+    "Let terrain dictating pace regardless of urgency braid together timing, movement, and emotional cost instead of treating them as separate lanes. If the beats could be rearranged freely, the complication is not yet governing the sequence."
   ],
   "interaction_affordances": [
-    "Navigate authority when isolation removing witness and rescue simultaneously redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of terrain dictating pace regardless of urgency differently and therefore disagree about urgency.",
-    "Sustain trust when weather foreclosure eliminating options mid-scene gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Build the conversation so isolation removing witness and rescue simultaneously quietly rearranges whose words carry weight. Every gain in voice ought to cost someone else silence, delay, or exposure.",
+    "When priorities split well, the reader can see why nobody gets to be simply unreasonable under terrain dictating pace regardless of urgency. The disagreement should survive paraphrase because its structure, not its wording, is different for each scene.",
+    "Write trust as something the environment taxes through weather foreclosure eliminating options mid-scene. Once that incentive is visible, later fractures have somewhere honest to grow from."
   ],
   "continuity_risks": [
-    "Track what characters learn about supply limits creating zero-sum resource conflicts\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how tension builds in what is not said or moved played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what isolation removing witness and rescue simultaneously means for available options going forward."
+    "Knowledge gained about supply limits creating zero-sum resource conflicts should become part of the cast map, not evaporate after the scene ends. What matters is distribution of knowledge, not a vague aura of aftermath.",
+    "The relationship ledger should show where tension builds in what is not said or moved made old habits impossible or newly tempting. The same characters cannot reassemble on default settings after this pressure pattern.",
+    "Do not let the chapter close over the evidence trail attached to isolation removing witness and rescue simultaneously. This is the anti-reset check for the chapter sequence that follows."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where open terrain function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where the loaded stillness before physical aggression begins proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Atmosphere-only treatment is still failure; open terrain must alter tactics, not merely color them. If the location could be swapped for another with no rewrite, stop the pass there.",
+    "Also reject the portable version of the loaded stillness before physical aggression begins: if the beat survives relocation to a generic room, the subtype has not been grounded. Anything less invites the same defect under a cleaner prose surface.",
+    "The line to watch is the one where observation and consequence detach from each other. That gap leaves the reader with attractive detail and no real pressure."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Flag when characters exit the scene without carrying environmental knowledge forward. What they learned about supply limits creating zero-sum resource conflicts during the loaded stillness before physical aggression begins should change their approach in future scenes\u2014if it doesn't, this record applies.",
+    "downstream_use": "Under-integrated scenes announce themselves when the loaded stillness before physical aggression begins is present and place-pressure is not; route those scenes here. Scenes in this state often look finished until a relocation test exposes them.",
     "failure_if_ignored": "Ignoring this lets the draft treat the loaded stillness before physical aggression begins as a solved problem when open terrain ensure it's perpetually unsolvable\u2014creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
-    "repair_guidance": "The fix is architectural: reorganize the scene so that supply limits creating zero-sum resource conflicts appears in the structure (what happens when, what's possible when, who can speak when) rather than only in the content (what characters think about)."
+    "repair_guidance": "Where open terrain was noticed but not obeyed, revision should work outward from that failed causal link. Use this guidance to stop surface polish from disguising the same broken logic."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Structure the generation so that characters fail at least once due to environmental miscalculation\u2014misreading supply limits creating zero-sum resource conflicts rather than lacking will or skill. The environment should be genuinely hard to read."
+      "guidance": "Open terrain belongs in the prompt as a method problem, not a mood note; ask what it denies, offers, and forces characters to invent. If the prompt can be reused unchanged in another family, it is too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track what the characters' response to supply limits creating zero-sum resource conflicts revealed about their priorities\u2014under pressure, true values surface, and those revelations cannot be retracted in later chapters."
+      "guidance": "What this scene taught, broke, exposed, and made harder to repeat is exactly what continuity checks need to preserve. A strong diagnostics note can be checked even by someone who has not read this exact wording before."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Check that the scene accounts for the environment's effect on information flow: who can see what, who can hear what, who knows what because of supply limits creating zero-sum resource conflicts. These aren't just tactical details\u2014they're dramatic architecture."
+      "guidance": "Environment has turned ornamental wherever the beat stops answering to causation from place; target that beat. A scene passes only when the edited beat now depends on place for its outcome."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-WILD-PREVIOLENCE-HUSH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-WILD-PREVIOLENCE-HUSH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

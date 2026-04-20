@@ -25,24 +25,24 @@
     "temperature precisely maintained to signal controlled environment"
   ],
   "action_affordances": [
-    "Accomplish bargaining for position, access, or authority through display and concession while courtesy masking aggression constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when staff as intelligence network forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while reputation damage outweighing physical harm introduces complications that threaten to scatter focus across competing environmental demands."
+    "Give bargaining for position, access, or authority through display and concession a false easy path, then let courtesy masking aggression expose why that path belongs to some other setting. What matters is not difficulty in the abstract but difficulty created by this exact environment.",
+    "Let staff as intelligence network invalidate the move that seemed smart one beat earlier. Good adaptation here should reveal character judgment, not just plot motion.",
+    "Let reputation damage outweighing physical harm braid together timing, movement, and emotional cost instead of treating them as separate lanes. Let characters feel trapped inside one logic, not three disconnected annoyances."
   ],
   "interaction_affordances": [
-    "Navigate authority when staff as intelligence network redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of reputation damage outweighing physical harm differently and therefore disagree about urgency.",
-    "Sustain trust when exit requiring permission rather than ability gives every participant reason to suspect the others of serving private rather than shared interests."
+    "If everyone speaks as though standing were stable, staff as intelligence network has not been written into the interaction. This is the spot where environment and relationship stop pretending to be separate systems.",
+    "Build the conflict so reputation damage outweighing physical harm divides attention, timing, and acceptable risk in different ways for different people. The disagreement should survive paraphrase because its structure, not its wording, is different for each scene.",
+    "Make exit requiring permission rather than ability alter what counts as a reassuring gesture; the usual signals should stop traveling cleanly. That keeps the relationship damage specific rather than melodramatically generic."
   ],
   "continuity_risks": [
-    "Track what characters learn about courtesy masking aggression\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how every gesture is simultaneously offer and threat played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what staff as intelligence network means for available options going forward."
+    "Carry forward who learned the working rules of courtesy masking aggression and who stayed ignorant. Later scenes should expose both impossible expertise and impossible innocence on this point.",
+    "Future interactions need to remember whether every gesture is simultaneously offer and threat redistributed loyalty, debt, embarrassment, or authority. Editors should be able to point to later beats that pay this off or contradict it.",
+    "The scene should leave material residue behind, and staff as intelligence network tells you which residue matters most. This is the anti-reset check for the chapter sequence that follows."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where luxury venues function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where bargaining for position, access, or authority through display and concession proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "One taboo is environmental courtesy: writing luxury venues as though it politely stays out of the way. That failure survives easily even in polished drafts.",
+    "Watch for portable competence: characters achieving bargaining for position, access, or authority through display and concession exactly as they would anywhere else. If relocation costs only synonyms, the scene is still generic underneath.",
+    "The line to watch is the one where observation and consequence detach from each other. Readers feel this as hollowness even when they cannot name the reason."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route here when the draft solves bargaining for position, access, or authority through display and concession once and the environment lets it stay solved. In luxury venues, courtesy masking aggression should mean that solutions degrade, get contested, or produce new problems\u2014nothing stays fixed.",
+    "downstream_use": "If the scene reaches bargaining for position, access, or authority through display and concession while sidestepping the real cost of luxury venues, this record applies. Scenes in this state often look finished until a relocation test exposes them.",
     "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
-    "repair_guidance": "Revise by adding one moment where bargaining for position, access, or authority through display and concession fails specifically because of courtesy masking aggression\u2014not because of character error or antagonist action, but because the environment itself denied a viable approach."
+    "repair_guidance": "The beat where bargaining for position, access, or authority through display and concession stops answering to luxury venues is the beat to rewrite first. Use this guidance to stop surface polish from disguising the same broken logic."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Frame the prompt so that every gesture is simultaneously offer and threat interacts with courtesy masking aggression to create a problem neither could produce alone. The output should demonstrate combination-specific difficulty, not generic stacking of problems."
+      "guidance": "The environmental problem should arrive first in the request, with bargaining for position, access, or authority through display and concession emerging inside it rather than floating above it. The request should force the model to think in environmental verbs rather than scenic adjectives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Log competence ratings revealed: how well did each character navigate courtesy masking aggression? Future scenes where the same constraint appears should reflect demonstrated rather than assumed capability."
+      "guidance": "Who read courtesy masking aggression, how every gesture is simultaneously offer and threat landed, and what staff as intelligence network now governs make the aftermath auditable. A strong diagnostics note can be checked even by someone who has not read this exact wording before."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Test the scene's sensory integration: are environmental details placed where they do operational work (informing decisions, revealing constraints) or where they do atmospheric work only? Convert atmospheric to operational."
+      "guidance": "Silent resets to default hierarchy, default tactic, or default trust logic are the stress points editorial review should probe. If the targeted beat survives the rewrite unchanged, the diagnosis was too shallow."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-LUXS-STATUS-NEGOTIATION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-LUXS-STATUS-NEGOTIATION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

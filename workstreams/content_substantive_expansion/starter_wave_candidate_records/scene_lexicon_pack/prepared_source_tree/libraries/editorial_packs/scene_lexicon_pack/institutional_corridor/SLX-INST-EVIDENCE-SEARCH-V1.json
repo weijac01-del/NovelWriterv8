@@ -25,24 +25,24 @@
     "recycled air carrying institutional cleaning chemicals"
   ],
   "action_affordances": [
-    "Accomplish locating, securing, or interpreting physical proof under time pressure while waiting time as bureaucratic weapon constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when form-filling as gatekeeping ritual forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while logged movements creating audit trails introduces complications that threaten to scatter focus across competing environmental demands."
+    "Start by letting waiting time as bureaucratic weapon spoil the obvious route to locating, securing, or interpreting physical proof under time pressure. That is how the scene stops reading like a portable dramatic module.",
+    "Build a hinge where form-filling as gatekeeping ritual strips away the tactic characters thought would carry them through. The scene needs the embarrassment or cost of being caught with the wrong tactic in hand.",
+    "Build the final stretch around what logged movements creating audit trails refuses to let characters postpone. That tightening keeps the action from reading like three interchangeable obstacles."
   ],
   "interaction_affordances": [
-    "Navigate authority when form-filling as gatekeeping ritual redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of logged movements creating audit trails differently and therefore disagree about urgency.",
-    "Sustain trust when jurisdictional boundaries splitting authority mid-conversation gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Status should shift because of form-filling as gatekeeping ritual, not because the draft announces who is in charge. That is what keeps the exchange from sounding portable across settings.",
+    "Let the argument hinge on how characters interpret logged movements creating audit trails, not on generic stubbornness. Real friction here comes from incompatible readings of the same pressure, not from random temper.",
+    "The moment to watch is where jurisdictional boundaries splitting authority mid-conversation turns shared purpose into parallel self-protection. Once that incentive is visible, later fractures have somewhere honest to grow from."
   ],
   "continuity_risks": [
-    "Track what characters learn about waiting time as bureaucratic weapon\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how each object found reframes what came before played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what form-filling as gatekeeping ritual means for available options going forward."
+    "Knowledge gained about waiting time as bureaucratic weapon should become part of the cast map, not evaporate after the scene ends. A truthful sequel will treat this lesson as part of the character ledger.",
+    "Track the relational afterimage of each object found reframes what came before rather than treating it as a self-contained dramatic flourish. Call it a continuity issue whenever later dialogue assumes the old arrangement survived untouched.",
+    "Ask what the world now remembers because of form-filling as gatekeeping ritual, then make later scenes live with that answer. Readers do not need a spreadsheet, but they do need evidence that the world kept score."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where institutional buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where locating, securing, or interpreting physical proof under time pressure proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "If institutional buildings can be reduced to d\u00e9cor without damaging the beat, the record has been missed. If the location could be swapped for another with no rewrite, stop the pass there.",
+    "Watch for portable competence: characters achieving locating, securing, or interpreting physical proof under time pressure exactly as they would anywhere else. That standard is stricter than 'mentions the setting' and needs to stay stricter.",
+    "Do not let the scene congratulate itself for noticing details it never uses. Readers feel this as hollowness even when they cannot name the reason."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send here when a draft achieves dramatic closure without environmental closure\u2014when the character problem is resolved but what waiting time as bureaucratic weapon means for the space and its future occupants hasn't been addressed.",
+    "downstream_use": "When locating, securing, or interpreting physical proof under time pressure lands on the page but the sequence still feels portable, route the draft here. In other words, the scene is succeeding for the wrong reasons.",
     "failure_if_ignored": "If ignored, future scenes cannot reliably build on this one because the environmental state was never honestly established\u2014creating gaps that only grow as the manuscript develops.",
-    "repair_guidance": "The revision path: take the scene's central conflict and trace backward to show how waiting time as bureaucratic weapon created or amplified it. If the conflict exists independently of the environment, the setting hasn't yet earned its role."
+    "repair_guidance": "Where institutional buildings was noticed but not obeyed, revision should work outward from that failed causal link. That standard is harsher than line editing and deliberately so."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Structure the request so that time itself is shaped by waiting time as bureaucratic weapon: the output should show how the environment's own rhythms determine when characters can act, not just what they can do."
+      "guidance": "Locating, securing, or interpreting physical proof under time pressure should fail once by generic means before the prompt allows a setting-specific solution. That keeps scene generation from defaulting to subtype-only muscle memory."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record what characters failed to notice about waiting time as bureaucratic weapon\u2014blind spots they demonstrated during this scene become vulnerabilities in future scenes when the same constraint reappears."
+      "guidance": "A useful ledger entry records new knowledge about waiting time as bureaucratic weapon, changed bonds from each object found reframes what came before, and residue tied to form-filling as gatekeeping ritual. Use it to prevent chapters from acting as though the scene taught, cost, and exposed nothing."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Check continuity of waiting time as bureaucratic weapon: if the constraint was active at the scene's start, verify it's either still active at the end or that its resolution is explicitly shown and costs something."
+      "guidance": "The moment the environment could be swapped out for a synonym without consequence is the moment to revise. The important question is not whether the prose improved but whether the causality changed."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-INST-EVIDENCE-SEARCH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-INST-EVIDENCE-SEARCH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

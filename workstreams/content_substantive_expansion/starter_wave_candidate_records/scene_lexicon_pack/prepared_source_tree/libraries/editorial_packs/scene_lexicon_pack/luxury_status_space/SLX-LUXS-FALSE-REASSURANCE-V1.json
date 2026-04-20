@@ -25,24 +25,24 @@
     "temperature precisely maintained to signal controlled environment"
   ],
   "action_affordances": [
-    "Accomplish offering comfort that conceals genuine danger from the recipient while courtesy masking aggression constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when staff as intelligence network forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while reputation damage outweighing physical harm introduces complications that threaten to scatter focus across competing environmental demands."
+    "Put the blockage onstage early: courtesy masking aggression should get a vote before offering comfort that conceals genuine danger from the recipient looks possible. What matters is not difficulty in the abstract but difficulty created by this exact environment.",
+    "The correction beat belongs to staff as intelligence network; show what characters drop, salvage, or repurpose because of it. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "Anchor the later beats in reputation damage outweighing physical harm so escalation feels cumulative rather than random. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
-    "Navigate authority when staff as intelligence network redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of reputation damage outweighing physical harm differently and therefore disagree about urgency.",
-    "Sustain trust when exit requiring permission rather than ability gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Build the conversation so staff as intelligence network quietly rearranges whose words carry weight. Every gain in voice ought to cost someone else silence, delay, or exposure.",
+    "Give each speaker a defensible reading of reputation damage outweighing physical harm and let those readings jam against each other. The split should keep echoing after the line-level quarrel ends.",
+    "Use exit requiring permission rather than ability to explain why even cooperative people start guarding information, posture, or timing. That keeps the relationship damage specific rather than melodramatically generic."
   ],
   "continuity_risks": [
-    "Track what characters learn about courtesy masking aggression\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how the gap between stated safety and actual risk widens visibly played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what staff as intelligence network means for available options going forward."
+    "Carry forward who learned the working rules of courtesy masking aggression and who stayed ignorant. The scene should leave behind knowers, non-knowers, and people pretending to be one or the other.",
+    "The relationship ledger should show where the gap between stated safety and actual risk widens visibly made old habits impossible or newly tempting. A changed alliance structure is one of the most portable-looking details unless continuity notes name it clearly.",
+    "Write continuity as follow-through on staff as intelligence network: what cannot be undone, unseen, unsaid, or unspent now? That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where luxury venues function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where offering comfort that conceals genuine danger from the recipient proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "A pretty paragraph about luxury venues is not enough if nobody has to make decisions through it. That failure survives easily even in polished drafts.",
+    "Portability is the giveaway: offering comfort that conceals genuine danger from the recipient should break or mutate if the location changes. Anything less invites the same defect under a cleaner prose surface.",
+    "The prose goes false when it inventories environment without showing what those details force people to do differently. Beautiful debris that never matters is still debris."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send drafts here when characters navigate offering comfort that conceals genuine danger from the recipient using only interpersonal skill without acknowledging that courtesy masking aggression shapes which interpersonal moves are even available in this space.",
+    "downstream_use": "Under-integrated scenes announce themselves when offering comfort that conceals genuine danger from the recipient is present and place-pressure is not; route those scenes here. The draft has atmosphere, but not yet an environment-driven event model.",
     "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
-    "repair_guidance": "At every point where characters succeed, ask what courtesy masking aggression would actually extract as cost. Easy success in luxury venues is implausible\u2014the repair introduces the real price the environment demands."
+    "repair_guidance": "The beat where offering comfort that conceals genuine danger from the recipient stops answering to luxury venues is the beat to rewrite first. Extra sensory detail without this rewrite will simply hide the defect again."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Require the generation to demonstrate why this scene couldn't happen elsewhere. The prompt should specify that standard subtype mechanics are insufficient\u2014courtesy masking aggression must transform the operation into something environment-specific."
+      "guidance": "Offering comfort that conceals genuine danger from the recipient should fail once by generic means before the prompt allows a setting-specific solution. If the prompt can be reused unchanged in another family, it is too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Note which options the environment permanently closed: paths contaminated, witnesses created, evidence distributed. These closures persist regardless of character intent."
+      "guidance": "This scene's evidence trail, social rearrangement, and narrowed options belong in diagnostics together. A vague emotional note is not enough for later contradiction checks."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Verify that character decisions reference courtesy masking aggression even when the decision isn't about the environment directly. In a well-integrated scene, the constraint shapes everything\u2014not just the moments explicitly about space."
+      "guidance": "The easiest portability point in the scene is usually where the defect is hiding, so target that point. An honest edit here usually creates new continuity residue as proof of change."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-LUXS-FALSE-REASSURANCE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-LUXS-FALSE-REASSURANCE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

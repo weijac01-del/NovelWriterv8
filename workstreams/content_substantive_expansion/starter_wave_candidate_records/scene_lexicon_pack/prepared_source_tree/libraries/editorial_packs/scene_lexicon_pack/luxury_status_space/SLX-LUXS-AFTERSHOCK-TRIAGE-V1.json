@@ -25,24 +25,24 @@
     "temperature precisely maintained to signal controlled environment"
   ],
   "action_affordances": [
-    "Accomplish sorting what can still be saved after the worst has already happened while exit requiring permission rather than ability constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when courtesy masking aggression forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while staff as intelligence network introduces complications that threaten to scatter focus across competing environmental demands."
+    "Write the scene so sorting what can still be saved after the worst has already happened has to borrow leverage from exit requiring permission rather than ability instead of defeating it cleanly. A reader should feel the environment doing work, not posing for description.",
+    "Treat courtesy masking aggression as the moment the room rewrites the instructions for sorting what can still be saved after the worst has already happened. This is the beat where the scene proves the place can change the method.",
+    "Coherence comes from showing how staff as intelligence network keeps reordering priorities while sorting what can still be saved after the worst has already happened is still unfinished. The scene should tighten, not sprawl, as this complication keeps making choices more expensive."
   ],
   "interaction_affordances": [
-    "Navigate authority when courtesy masking aggression redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of staff as intelligence network differently and therefore disagree about urgency.",
-    "Sustain trust when reputation damage outweighing physical harm gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Status should shift because of courtesy masking aggression, not because the draft announces who is in charge. The scene gets sharper when status moves through concrete permission rather than labels.",
+    "Use staff as intelligence network to show why coordination fails even when everyone understands the stakes. That is how the scene avoids looking like subtype labels pasted onto a stock argument.",
+    "A convincing version lets reputation damage outweighing physical harm seed doubt before anyone openly lies. Otherwise the interaction defaults to stock paranoia and loses its setting logic."
   ],
   "continuity_risks": [
-    "Track what characters learn about exit requiring permission rather than ability\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how triage forces visible ranking of losses played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what courtesy masking aggression means for available options going forward."
+    "Treat exit requiring permission rather than ability as something characters either now know how to read or have conspicuously failed to read. That memory can surface as competence, caution, or shame, but it cannot vanish.",
+    "The aftermath of triage forces visible ranking of losses belongs in later scene behavior even when nobody names it aloud. Even reconciliation has to move through the scar created here.",
+    "Preserve the concrete leftovers tied to courtesy masking aggression: witnesses, damage, spent cover, altered access, or changed timing. This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where luxury venues function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where sorting what can still be saved after the worst has already happened proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Beware of drafts that turn luxury venues into mood lighting for subtype business. Scenic fluency is not the same as structural fluency.",
+    "Do not accept an otherwise tense scene if sorting what can still be saved after the worst has already happened ignores the special pressures of luxury venues. That standard is stricter than 'mentions the setting' and needs to stay stricter.",
+    "If a sensory cue can be deleted without changing tactics or continuity, it was probably decorative filler. The repair path begins wherever consequence stops following attention."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This applies when the scene reads as finished but carries unacknowledged environmental debt. Characters may feel done, but exit requiring permission rather than ability ensures consequences that the draft has failed to register.",
+    "downstream_use": "A scene whose emotional or plot result lands while the mechanics still look borrowed from generic space should be sent here. What needs repair is the causal chain between environment and outcome.",
     "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that luxury venues never actually constrain anything.",
-    "repair_guidance": "Find the longest passage without environmental reference and ask why. If the characters are truly operating in a space governed by exit requiring permission rather than ability, their attention to it shouldn't lapse for extended stretches."
+    "repair_guidance": "At least one key decision needs to pass through exit requiring permission rather than ability, courtesy masking aggression, or courtesy masking aggression during repair. Successful repair usually produces new residue for continuity to track later."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Require the generation to demonstrate environmental memory: what happens in this scene under exit requiring permission rather than ability should produce consequences that future prompts can and should reference."
+      "guidance": "Sorting what can still be saved after the worst has already happened should be requested in a way that lets the place intervene in action rather than merely decorate description. That keeps scene generation from defaulting to subtype-only muscle memory."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track the scene's environmental footprint: what did characters change about luxury venues that persists after they leave? The space carries their traces and those traces are available to future occupants or visitors."
+      "guidance": "Exit requiring permission rather than ability, triage forces visible ranking of losses, and courtesy masking aggression should all survive into the continuity log for this scene. The goal is portable verification, not portable phrasing."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Flag moments where the scene generates emotion independently of the environment. Ideally, the emotional intensity should be inseparable from the environmental pressure\u2014one fueling the other rather than running in parallel."
+      "guidance": "The paragraph where the scene could still happen elsewhere is the paragraph editorial targeting should attack first. Use it to catch revisions that smooth the prose without changing the event logic."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-LUXS-AFTERSHOCK-TRIAGE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-LUXS-AFTERSHOCK-TRIAGE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

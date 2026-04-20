@@ -25,24 +25,24 @@
     "plaster dust drifting in any air movement near doorframes"
   ],
   "action_affordances": [
-    "Accomplish transferring observation responsibility without alerting the subject while sound carrying unpredictably through damaged walls constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when safe paths changing without warning forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while evidence degrading alongside the building introduces complications that threaten to scatter focus across competing environmental demands."
+    "Write the scene so transferring observation responsibility without alerting the subject has to borrow leverage from sound carrying unpredictably through damaged walls instead of defeating it cleanly. Success ought to look negotiated with the space, not imported from a neutral room.",
+    "Use safe paths changing without warning to break the plan mid-stride and make characters show how quickly they can reconfigure. Good adaptation here should reveal character judgment, not just plot motion.",
+    "The environment should create a chain reaction through evidence degrading alongside the building, not just a pile of unrelated hassles. Let characters feel trapped inside one logic, not three disconnected annoyances."
   ],
   "interaction_affordances": [
-    "Navigate authority when safe paths changing without warning redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of evidence degrading alongside the building differently and therefore disagree about urgency.",
-    "Sustain trust when occupants defending territory through knowledge of collapse zones gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Status should shift because of safe paths changing without warning, not because the draft announces who is in charge. The scene gets sharper when status moves through concrete permission rather than labels.",
+    "Build the conflict so evidence degrading alongside the building divides attention, timing, and acceptable risk in different ways for different people. It also gives the disagreement a distinct internal logic.",
+    "Make occupants defending territory through knowledge of collapse zones alter what counts as a reassuring gesture; the usual signals should stop traveling cleanly. The reader should be able to say exactly why trust costs more here than elsewhere."
   ],
   "continuity_risks": [
-    "Track what characters learn about sound carrying unpredictably through damaged walls\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how coordination gaps create vulnerability windows played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what safe paths changing without warning means for available options going forward."
+    "The continuity burden here is epistemic: after this scene, not everyone knows the same thing about sound carrying unpredictably through damaged walls. This is one of the places where setting-specific continuity becomes testable.",
+    "The aftermath of coordination gaps create vulnerability windows belongs in later scene behavior even when nobody names it aloud. That is why this field needs more than a ceremonial 'record the shift' gesture.",
+    "A later scene should be able to trip over the residue left by safe paths changing without warning. Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where condemned buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where transferring observation responsibility without alerting the subject proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Atmosphere-only treatment is still failure; condemned buildings must alter tactics, not merely color them. Strong detail without operational consequence is still underwritten scene work.",
+    "The draft is cheating if transferring observation responsibility without alerting the subject reads as setting-agnostic with a few local nouns sprinkled over it. That standard is stricter than 'mentions the setting' and needs to stay stricter.",
+    "Operational silence after vivid description is a stronger warning sign than thin description by itself. The draft should refuse to reward decorative precision on its own."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route revision here when transferring observation responsibility without alerting the subject proceeds by character willpower alone without acknowledging that sound carrying unpredictably through damaged walls makes willpower insufficient\u2014that the environment demands specific knowledge or adaptation beyond mere determination.",
+    "downstream_use": "A scene whose emotional or plot result lands while the mechanics still look borrowed from generic space should be sent here. It means the chapter is spending setting language without earning setting consequence.",
     "failure_if_ignored": "If skipped, the draft produces characters who treat transferring observation responsibility without alerting the subject as purely interpersonal when it's actually environmental\u2014missing the setting's contribution to both difficulty and consequence.",
-    "repair_guidance": "Rewrite the resolution so it depends on something only condemned buildings could provide or deny. If the resolution could work anywhere, it hasn't yet engaged this specific environment\u2014make the ending non-portable."
+    "repair_guidance": "The scene's cleanest success usually shows where sound carrying unpredictably through damaged walls or evidence degrading alongside the building should have distorted the result. The scene is fixed when the environment can no longer be removed without rewriting outcomes."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Frame the generation so that transferring observation responsibility without alerting the subject is not merely complicated by sound carrying unpredictably through damaged walls but fundamentally transformed by it\u2014the output should show a version of the subtype that could only exist in this specific setting."
+      "guidance": "Transferring observation responsibility without alerting the subject should be framed as an environmental bargain in which characters surrender time, cover, certainty, or status because of conditions specific to condemned buildings. That keeps scene generation from defaulting to subtype-only muscle memory."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track timing: how long were characters under sound carrying unpredictably through damaged walls? Duration of environmental exposure creates different consequences than brief contact\u2014fatigue, adaptation, and contamination all accumulate."
+      "guidance": "'Important scene happened' is too soft; diagnostics should preserve the changes in understanding, relationship, and access. That is why this lane names social and logistical debts separately."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Check that the scene's central conflict is environmental as well as interpersonal. sound carrying unpredictably through damaged walls should contribute to the difficulty, not merely coincide with it."
+      "guidance": "Dialogue, movement, and consequence all need to keep answering to condemned buildings past the opening description. This should help reviewers catch the defect before it hardens into later chapters."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-DECA-SURVEILLANCE-HANDOFF-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-DECA-SURVEILLANCE-HANDOFF-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

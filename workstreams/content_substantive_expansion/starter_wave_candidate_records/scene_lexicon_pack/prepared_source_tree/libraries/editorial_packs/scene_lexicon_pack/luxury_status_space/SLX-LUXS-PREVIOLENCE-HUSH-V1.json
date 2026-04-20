@@ -25,24 +25,24 @@
     "temperature precisely maintained to signal controlled environment"
   ],
   "action_affordances": [
-    "Accomplish the loaded stillness before physical aggression begins while reputation damage outweighing physical harm constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when exit requiring permission rather than ability forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while courtesy masking aggression introduces complications that threaten to scatter focus across competing environmental demands."
+    "Start by letting reputation damage outweighing physical harm spoil the obvious route to the loaded stillness before physical aggression begins. What matters is not difficulty in the abstract but difficulty created by this exact environment.",
+    "Once the scene is moving, have exit requiring permission rather than ability force a revision in method rather than a simple rise in volume. This is the beat where the scene proves the place can change the method.",
+    "Keep the sequence readable by tying every later complication back to courtesy masking aggression. The scene should tighten, not sprawl, as this complication keeps making choices more expensive."
   ],
   "interaction_affordances": [
-    "Navigate authority when exit requiring permission rather than ability redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of courtesy masking aggression differently and therefore disagree about urgency.",
-    "Sustain trust when staff as intelligence network gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Treat exit requiring permission rather than ability as the social physics of the scene; characters who ignore it should immediately lose leverage. That is what keeps the exchange from sounding portable across settings.",
+    "Use courtesy masking aggression to show why coordination fails even when everyone understands the stakes. That complexity is harder to fake than louder dialogue.",
+    "A convincing version lets staff as intelligence network seed doubt before anyone openly lies. That keeps the relationship damage specific rather than melodramatically generic."
   ],
   "continuity_risks": [
-    "Track what characters learn about reputation damage outweighing physical harm\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how tension builds in what is not said or moved played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what exit requiring permission rather than ability means for available options going forward."
+    "Carry forward who learned the working rules of reputation damage outweighing physical harm and who stayed ignorant. Ignore it and the story starts rewriting its own learning curve.",
+    "The aftermath of tension builds in what is not said or moved belongs in later scene behavior even when nobody names it aloud. That residue might be subtle, but it must be legible.",
+    "Save the practical consequences of exit requiring permission rather than ability, not just the feeling that something intense occurred. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where luxury venues function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where the loaded stillness before physical aggression begins proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Beware of drafts that turn luxury venues into mood lighting for subtype business. That failure survives easily even in polished drafts.",
+    "Also reject the portable version of the loaded stillness before physical aggression begins: if the beat survives relocation to a generic room, the subtype has not been grounded. This standard keeps subtype tension tied to setting logic.",
+    "If a sensory cue can be deleted without changing tactics or continuity, it was probably decorative filler. That gap leaves the reader with attractive detail and no real pressure."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Applicable when a scene in luxury venues resolves through methods that ignore the space entirely\u2014when characters could achieve the same outcome standing in an empty room. The repair forces environmental engagement.",
+    "downstream_use": "A scene whose emotional or plot result lands while the mechanics still look borrowed from generic space should be sent here. That is a structural defect, not a cosmetic one.",
     "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what luxury venues would actually do to its participants\u2014either understating damage or overstating recovery capacity.",
-    "repair_guidance": "Ask at each paragraph: is reputation damage outweighing physical harm still active? If a section reads as though the constraint has paused, either acknowledge why it paused (something changed) or restore its pressure (nothing changed, the draft just forgot)."
+    "repair_guidance": "The beat where the loaded stillness before physical aggression begins stops answering to luxury venues is the beat to rewrite first. Successful repair usually produces new residue for continuity to track later."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Request output where reputation damage outweighing physical harm creates at least one moment of genuine operational impossibility\u2014where characters face a problem that cannot be solved by standard means and must be solved by environmental means."
+      "guidance": "Reputation damage outweighing physical harm, exit requiring permission rather than ability, or courtesy masking aggression should be named in the prompt as the force that changes the workable method. Prompt success here is measured by altered behavior, not richer description."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record which characters were exposed to reputation damage outweighing physical harm for the first time versus which already understood it\u2014first-contact reactions versus competent navigation should remain consistent in future scenes."
+      "guidance": "New competence or ignorance, altered alliance map, and leftover practical limits should all be named in the continuity record. The goal is portable verification, not portable phrasing."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Verify the scene demonstrates environmental learning: characters should navigate reputation damage outweighing physical harm differently at the end than at the beginning. If they haven't adapted, either they're incompetent (show consequences) or the constraint isn't active enough."
+      "guidance": "Where the scene regains generic competence after briefly acknowledging the setting is where revision should concentrate. That is the fastest way to expose polished scenes that still rely on borrowed structure."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-LUXS-PREVIOLENCE-HUSH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-LUXS-PREVIOLENCE-HUSH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

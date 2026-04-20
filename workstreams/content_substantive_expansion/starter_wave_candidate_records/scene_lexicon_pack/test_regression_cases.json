@@ -1,104 +1,213 @@
 {
-  "test_version": "5.0",
-  "purpose": "regression cases verifying fifth corrective pass eliminated combinatoric grammar, operator rotation, generic closers, and stitched-field recipes",
+  "test_version": "6.0",
+  "purpose": "staging regression cases for the sixth corrective pass that target body-field chassis reuse rather than opener cosmetics",
   "cases": [
     {
       "id": "REGR-001",
-      "name": "operator_rotation_eliminated",
-      "description": "No tracked field should start with [word(s)] [note|warning|pressure|angle|test] [on|for] [word(s)]: as a structural label",
-      "method": "regex_scan",
-      "pattern": "^(\\w[\\w\\s]+ (?:note|warning|pressure|angle|test) (?:on|for) [\\w\\s]+):",
-      "expected_matches": 0,
-      "scope": "all 100 records, all tracked fields"
+      "name": "legacy_action_triad_family_absent",
+      "method": "prefix_family_scan",
+      "field": "action_affordances",
+      "forbidden_prefixes": [
+        "Accomplish ",
+        "Adapt operations when ",
+        "Maintain coherence while "
+      ],
+      "expected_matches": 0
     },
     {
       "id": "REGR-002",
-      "name": "generic_closers_eliminated",
-      "description": "No record should contain any of the blocklisted generic closers",
-      "method": "substring_scan",
-      "patterns": [
-        "That is the logic this record is trying to preserve",
-        "the scene earns this record if",
-        "a good fix writes",
-        "build the request around friction, not mood",
-        "the clean rewrite path is",
-        "earns its keep by"
+      "name": "legacy_interaction_triad_family_absent",
+      "method": "prefix_family_scan",
+      "field": "interaction_affordances",
+      "forbidden_prefixes": [
+        "Navigate authority when ",
+        "Manage competing priorities among people who ",
+        "Sustain trust when "
       ],
-      "expected_matches": 0,
-      "scope": "all 100 records, full text"
+      "expected_matches": 0
     },
     {
       "id": "REGR-003",
-      "name": "same_subtype_no_slot_substitution",
-      "description": "No same-subtype pair should share more than 2 opener fields",
-      "method": "pairwise_opener_comparison",
-      "grouping": "subtype",
-      "threshold": 2,
-      "scope": "all same-subtype pairs across families"
+      "name": "legacy_continuity_triad_family_absent",
+      "method": "prefix_family_scan",
+      "field": "continuity_risks",
+      "forbidden_prefixes": [
+        "Track what characters learn about ",
+        "Record which relationships shifted because of ",
+        "Preserve the consequences: "
+      ],
+      "expected_matches": 0
     },
     {
       "id": "REGR-004",
-      "name": "same_family_no_chassis_reuse",
-      "description": "No same-family pair should share more than 2 opener fields",
-      "method": "pairwise_opener_comparison",
-      "grouping": "scene_family",
-      "threshold": 2,
-      "scope": "all same-family pairs across subtypes"
+      "name": "normalized_body_skeleton_peak_below_or_equal_3",
+      "method": "normalized_skeleton_peak",
+      "tracked_fields": [
+        "action_affordances[0]",
+        "action_affordances[1]",
+        "action_affordances[2]",
+        "interaction_affordances[0]",
+        "interaction_affordances[1]",
+        "interaction_affordances[2]",
+        "continuity_risks[0]",
+        "continuity_risks[1]",
+        "continuity_risks[2]",
+        "cliche_or_taboo_signals[0]",
+        "cliche_or_taboo_signals[1]",
+        "cliche_or_taboo_signals[2]",
+        "repair_implication.downstream_use",
+        "repair_implication.repair_guidance",
+        "downstream_uses[0].guidance",
+        "downstream_uses[1].guidance",
+        "downstream_uses[2].guidance"
+      ],
+      "threshold": 3
     },
     {
       "id": "REGR-005",
-      "name": "opener_peaks_bounded",
-      "description": "No 5-word opener should appear in more than 15% of records",
-      "method": "frequency_analysis",
-      "word_count": 5,
-      "threshold_percentage": 15,
-      "scope": "all 100 records, all tracked fields"
+      "name": "same_family_body_scaffold_reuse_absent",
+      "method": "pairwise_normalized_skeleton_comparison",
+      "grouping": "scene_family",
+      "tracked_fields": [
+        "action_affordances[0]",
+        "action_affordances[1]",
+        "action_affordances[2]",
+        "interaction_affordances[0]",
+        "interaction_affordances[1]",
+        "interaction_affordances[2]",
+        "continuity_risks[0]",
+        "continuity_risks[1]",
+        "continuity_risks[2]",
+        "cliche_or_taboo_signals[0]",
+        "cliche_or_taboo_signals[1]",
+        "cliche_or_taboo_signals[2]",
+        "repair_implication.downstream_use",
+        "repair_implication.repair_guidance",
+        "downstream_uses[0].guidance",
+        "downstream_uses[1].guidance",
+        "downstream_uses[2].guidance"
+      ],
+      "max_shared_fields": 0
     },
     {
       "id": "REGR-006",
-      "name": "domp_urgent_vs_urbn_urgent_exemplar",
-      "description": "The named exemplar pair must not share normalized sentence logic",
-      "method": "exemplar_comparison",
+      "name": "same_subtype_body_scaffold_reuse_absent",
+      "method": "pairwise_normalized_skeleton_comparison",
+      "grouping": "subtype",
+      "tracked_fields": [
+        "action_affordances[0]",
+        "action_affordances[1]",
+        "action_affordances[2]",
+        "interaction_affordances[0]",
+        "interaction_affordances[1]",
+        "interaction_affordances[2]",
+        "continuity_risks[0]",
+        "continuity_risks[1]",
+        "continuity_risks[2]",
+        "cliche_or_taboo_signals[0]",
+        "cliche_or_taboo_signals[1]",
+        "cliche_or_taboo_signals[2]",
+        "repair_implication.downstream_use",
+        "repair_implication.repair_guidance",
+        "downstream_uses[0].guidance",
+        "downstream_uses[1].guidance",
+        "downstream_uses[2].guidance"
+      ],
+      "max_shared_fields": 0
+    },
+    {
+      "id": "REGR-007",
+      "name": "legacy_repair_macro_prefixes_absent",
+      "method": "prefix_family_scan",
+      "tracked_fields": [
+        "repair_implication.downstream_use",
+        "repair_implication.repair_guidance",
+        "downstream_uses[0].guidance",
+        "downstream_uses[1].guidance",
+        "downstream_uses[2].guidance"
+      ],
+      "forbidden_prefixes": [
+        "Route here when the draft",
+        "A draft belongs here when",
+        "This record applies when later",
+        "Write one version where characters",
+        "The repair targets moments of environmental amnesia",
+        "Find the longest passage without environmental reference",
+        "Build the prompt to require consequence",
+        "Structure the prompt to prevent generic resolution"
+      ],
+      "expected_matches": 0
+    },
+    {
+      "id": "REGR-008",
+      "name": "repair_and_downstream_skeleton_peak_equal_1",
+      "method": "normalized_skeleton_peak",
+      "tracked_fields": [
+        "repair_implication.downstream_use",
+        "repair_implication.repair_guidance",
+        "downstream_uses[0].guidance",
+        "downstream_uses[1].guidance",
+        "downstream_uses[2].guidance"
+      ],
+      "threshold": 1
+    },
+    {
+      "id": "REGR-009",
+      "name": "domp_urgent_vs_urbn_urgent_no_shared_body_skeletons",
+      "method": "exemplar_pair_normalized_skeleton_comparison",
       "records": [
         "SLX-DOMP-URGENT-INSTRUCTION-V1",
         "SLX-URBN-URGENT-INSTRUCTION-V1"
       ],
-      "fields_checked": [
-        "definition",
-        "narrative_function",
-        "baseline",
-        "dialogue_effect",
-        "pacing_effect"
+      "tracked_fields": [
+        "action_affordances[0]",
+        "action_affordances[1]",
+        "action_affordances[2]",
+        "interaction_affordances[0]",
+        "interaction_affordances[1]",
+        "interaction_affordances[2]",
+        "continuity_risks[0]",
+        "continuity_risks[1]",
+        "continuity_risks[2]",
+        "cliche_or_taboo_signals[0]",
+        "cliche_or_taboo_signals[1]",
+        "cliche_or_taboo_signals[2]",
+        "repair_implication.downstream_use",
+        "repair_implication.repair_guidance",
+        "downstream_uses[0].guidance",
+        "downstream_uses[1].guidance",
+        "downstream_uses[2].guidance"
       ],
-      "max_shared_openers": 0,
-      "max_shared_logic": 0
+      "max_shared_fields": 0
     },
     {
-      "id": "REGR-007",
-      "name": "domp_urgent_vs_domp_masking_exemplar",
-      "description": "The named same-family exemplar pair must not share family chassis",
-      "method": "exemplar_comparison",
+      "id": "REGR-010",
+      "name": "domp_urgent_vs_domp_masking_no_shared_body_skeletons",
+      "method": "exemplar_pair_normalized_skeleton_comparison",
       "records": [
         "SLX-DOMP-URGENT-INSTRUCTION-V1",
         "SLX-DOMP-PUBLIC-MASKING-V1"
       ],
-      "fields_checked": [
-        "definition",
-        "narrative_function",
-        "baseline",
-        "dialogue_effect",
-        "pacing_effect"
+      "tracked_fields": [
+        "action_affordances[0]",
+        "action_affordances[1]",
+        "action_affordances[2]",
+        "interaction_affordances[0]",
+        "interaction_affordances[1]",
+        "interaction_affordances[2]",
+        "continuity_risks[0]",
+        "continuity_risks[1]",
+        "continuity_risks[2]",
+        "cliche_or_taboo_signals[0]",
+        "cliche_or_taboo_signals[1]",
+        "cliche_or_taboo_signals[2]",
+        "repair_implication.downstream_use",
+        "repair_implication.repair_guidance",
+        "downstream_uses[0].guidance",
+        "downstream_uses[1].guidance",
+        "downstream_uses[2].guidance"
       ],
-      "max_shared_openers": 0,
-      "max_shared_logic": 0
-    },
-    {
-      "id": "REGR-008",
-      "name": "no_stitched_recipe",
-      "description": "Fields should not follow a recurring affordance+risk+closer 3-part recipe",
-      "method": "structural_recipe_detection",
-      "max_recipe_sharing_percentage": 20,
-      "scope": "all 100 records, tracked prose fields"
+      "max_shared_fields": 0
     }
   ]
 }

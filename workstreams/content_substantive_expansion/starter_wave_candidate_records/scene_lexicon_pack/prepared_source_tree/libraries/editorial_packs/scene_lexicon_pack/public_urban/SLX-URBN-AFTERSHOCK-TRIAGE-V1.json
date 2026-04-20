@@ -25,24 +25,24 @@
     "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Accomplish sorting what can still be saved after the worst has already happened while noise requiring physical closeness for private exchange constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when exit routes depending on traffic and pedestrian flow forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while bystander phones recording without consent introduces complications that threaten to scatter focus across competing environmental demands."
+    "Give sorting what can still be saved after the worst has already happened a false easy path, then let noise requiring physical closeness for private exchange expose why that path belongs to some other setting. Success ought to look negotiated with the space, not imported from a neutral room.",
+    "The correction beat belongs to exit routes depending on traffic and pedestrian flow; show what characters drop, salvage, or repurpose because of it. A draft that skips this revision usually sounds as though the location was pasted in after the fact.",
+    "Anchor the later beats in bystander phones recording without consent so escalation feels cumulative rather than random. The payoff is a scene whose disorder still feels authored by place."
   ],
   "interaction_affordances": [
-    "Navigate authority when exit routes depending on traffic and pedestrian flow redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of bystander phones recording without consent differently and therefore disagree about urgency.",
-    "Sustain trust when crowd momentum overriding individual intent gives every participant reason to suspect the others of serving private rather than shared interests."
+    "The interaction turns truthful when exit routes depending on traffic and pedestrian flow changes what counts as permission. This is the spot where environment and relationship stop pretending to be separate systems.",
+    "A strong exchange makes bystander phones recording without consent produce competing forms of responsibility rather than mere personality clash. The split should keep echoing after the line-level quarrel ends.",
+    "If suspicion appears without a visible link to crowd momentum overriding individual intent, the scene is skipping its own social mechanics. Even brief suspicion should leave a measurable trace on later choices."
   ],
   "continuity_risks": [
-    "Track what characters learn about noise requiring physical closeness for private exchange\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how triage forces visible ranking of losses played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what exit routes depending on traffic and pedestrian flow means for available options going forward."
+    "Future scenes need to remember the education delivered by noise requiring physical closeness for private exchange. This is more precise than a generic 'remember the scene' note.",
+    "A strong continuity note records the human alignment changes caused by triage forces visible ranking of losses, not just the event itself. Call it a continuity issue whenever later dialogue assumes the old arrangement survived untouched.",
+    "Continuity here is logistical as much as emotional; keep the downstream limits created by exit routes depending on traffic and pedestrian flow. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where sorting what can still be saved after the worst has already happened proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "If city streets can be reduced to d\u00e9cor without damaging the beat, the record has been missed. This warning matters even in otherwise polished prose.",
+    "Also reject the portable version of sorting what can still be saved after the worst has already happened: if the beat survives relocation to a generic room, the subtype has not been grounded. The scene should lose logic, not just flavor, if the setting disappears.",
+    "Look for places where the environment is named, then forgotten as soon as plot starts moving. That gap leaves the reader with attractive detail and no real pressure."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Flag for repair when the scene resolves its dramatic question (sorting what can still be saved after the worst has already happened) too smoothly\u2014when noise requiring physical closeness for private exchange hasn't visibly complicated, redirected, or extracted cost from the characters' approach.",
+    "downstream_use": "Sorting what can still be saved after the worst has already happened is being run on studio-floor logic when it ignores the actual logic of city streets; use this record then. The draft has atmosphere, but not yet an environment-driven event model.",
     "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility\u2014characters act as though city streets have no physics, no memory, no logic.",
-    "repair_guidance": "Find the scene's key decision and ask: would this choice exist if noise requiring physical closeness for private exchange weren't operative? If the answer is yes\u2014if the decision is independent of environment\u2014rewrite until the choice requires the setting."
+    "repair_guidance": "The paragraph that feels most transplantable is usually where city streets has gone silent; rewrite that paragraph. This should yield a different event, not a better-decorated copy of the old one."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Include noise requiring physical closeness for private exchange as active interference in the prompt rather than as atmospheric context. The distinction: 'scene in city streets' versus 'scene where noise requiring physical closeness for private exchange actively shapes which actions succeed and which fail.'"
+      "guidance": "City streets should be understood through an attempted tactic, an interruption, and an adapted tactic tied to the space. This is a direct guard against cosmetic setting mention."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record what the environment witnessed, stored, or exposed during this scene. noise requiring physical closeness for private exchange means the space has its own memory\u2014consequences exist independently of character recollection."
+      "guidance": "A useful ledger entry records new knowledge about noise requiring physical closeness for private exchange, changed bonds from triage forces visible ranking of losses, and residue tied to exit routes depending on traffic and pedestrian flow. Continuity only becomes real when the residue is concrete enough to test."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Check that the resolution depends on environmental specifics\u2014not just character determination. If willpower alone solves the scene, noise requiring physical closeness for private exchange hasn't been given its structural role."
+      "guidance": "Any vivid detail floating free of decision or aftermath should attract editorial attention immediately. The important question is not whether the prose improved but whether the causality changed."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-URBN-AFTERSHOCK-TRIAGE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-URBN-AFTERSHOCK-TRIAGE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

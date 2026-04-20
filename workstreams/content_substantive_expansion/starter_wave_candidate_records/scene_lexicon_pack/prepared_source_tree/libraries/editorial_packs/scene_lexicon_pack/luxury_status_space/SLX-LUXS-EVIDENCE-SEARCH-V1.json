@@ -25,24 +25,24 @@
     "temperature precisely maintained to signal controlled environment"
   ],
   "action_affordances": [
-    "Accomplish locating, securing, or interpreting physical proof under time pressure while staff as intelligence network constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when reputation damage outweighing physical harm forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while exit requiring permission rather than ability introduces complications that threaten to scatter focus across competing environmental demands."
+    "Make the first attempt at locating, securing, or interpreting physical proof under time pressure bounce off staff as intelligence network. A reader should feel the environment doing work, not posing for description.",
+    "Mid-scene adaptation should come from reputation damage outweighing physical harm, not from arbitrary extra chaos. Good adaptation here should reveal character judgment, not just plot motion.",
+    "To keep the action from fragmenting, make every attempted shortcut answer to exit requiring permission rather than ability. Let characters feel trapped inside one logic, not three disconnected annoyances."
   ],
   "interaction_affordances": [
-    "Navigate authority when reputation damage outweighing physical harm redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of exit requiring permission rather than ability differently and therefore disagree about urgency.",
-    "Sustain trust when courtesy masking aggression gives every participant reason to suspect the others of serving private rather than shared interests."
+    "The interaction turns truthful when reputation damage outweighing physical harm changes what counts as permission. Readers should be able to infer the hierarchy without being told it in summary language.",
+    "Build the conflict so exit requiring permission rather than ability divides attention, timing, and acceptable risk in different ways for different people. A good version leaves no neutral observer position inside the scene.",
+    "Make courtesy masking aggression alter what counts as a reassuring gesture; the usual signals should stop traveling cleanly. Otherwise the interaction defaults to stock paranoia and loses its setting logic."
   ],
   "continuity_risks": [
-    "Track what characters learn about staff as intelligence network\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how each object found reframes what came before played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what reputation damage outweighing physical harm means for available options going forward."
+    "Treat staff as intelligence network as something characters either now know how to read or have conspicuously failed to read. This is one of the places where setting-specific continuity becomes testable.",
+    "Future interactions need to remember whether each object found reframes what came before redistributed loyalty, debt, embarrassment, or authority. The record is useful only if it helps spot those silent reversions.",
+    "A later scene should be able to trip over the residue left by reputation damage outweighing physical harm. The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where luxury venues function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where locating, securing, or interpreting physical proof under time pressure proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "One taboo is environmental courtesy: writing luxury venues as though it politely stays out of the way. Scenic fluency is not the same as structural fluency.",
+    "Mark it false when locating, securing, or interpreting physical proof under time pressure remains mechanically identical before and after you imagine stripping away luxury venues. The scene should lose logic, not just flavor, if the setting disappears.",
+    "The line to watch is the one where observation and consequence detach from each other. Constraint, not garnish, is the requirement."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This record catches drafts where luxury venues appear in description but not in decision-making\u2014where the setting is decorative rather than structural. Send here when removing the environment from the prose changes nothing about the plot.",
+    "downstream_use": "If the scene reaches locating, securing, or interpreting physical proof under time pressure while sidestepping the real cost of luxury venues, this record applies. Use it whenever the scene's local nouns are richer than its local logic.",
     "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
-    "repair_guidance": "The editing test: remove all references to luxury venues. If the remaining scene still makes sense, the integration is insufficient. Revise until the setting is load-bearing rather than decorative."
+    "repair_guidance": "At least one key decision needs to pass through staff as intelligence network, reputation damage outweighing physical harm, or reputation damage outweighing physical harm during repair. Use this guidance to stop surface polish from disguising the same broken logic."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Frame the prompt as a problem: characters need to achieve locating, securing, or interpreting physical proof under time pressure, but staff as intelligence network makes their preferred method unavailable. Specify what's blocked and require the output to find the setting-specific alternative."
+      "guidance": "Locating, securing, or interpreting physical proof under time pressure should be framed as an environmental bargain in which characters surrender time, cover, certainty, or status because of conditions specific to luxury venues. This is a direct guard against cosmetic setting mention."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Log which relationships shifted because of environmental pressure: who demonstrated competence at navigating staff as intelligence network, who revealed ignorance, and how that redistribution of credibility persists."
+      "guidance": "Literacy in staff as intelligence network, fallout from each object found reframes what came before, and carry-forward under reputation damage outweighing physical harm are the minimum diagnostic bundle. A strong diagnostics note can be checked even by someone who has not read this exact wording before."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Test each scene beat against portability: if this moment could happen identically in a different setting, it hasn't yet engaged staff as intelligence network. Revise until transplantation would break the logic."
+      "guidance": "Dialogue, movement, and consequence all need to keep answering to luxury venues past the opening description. That makes the guidance much harder to satisfy with cosmetic patches."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-LUXS-EVIDENCE-SEARCH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-LUXS-EVIDENCE-SEARCH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

@@ -25,24 +25,24 @@
     "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Accomplish issuing time-critical commands that must survive misinterpretation while crowd momentum overriding individual intent constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when noise requiring physical closeness for private exchange forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while exit routes depending on traffic and pedestrian flow introduces complications that threaten to scatter focus across competing environmental demands."
+    "The honest version of issuing time-critical commands that must survive misinterpretation begins with characters discovering what crowd momentum overriding individual intent forbids. Otherwise the draft is staging subtype business in borrowed scenery.",
+    "Mid-scene adaptation should come from noise requiring physical closeness for private exchange, not from arbitrary extra chaos. The scene needs the embarrassment or cost of being caught with the wrong tactic in hand.",
+    "To keep the action from fragmenting, make every attempted shortcut answer to exit routes depending on traffic and pedestrian flow. That tightening keeps the action from reading like three interchangeable obstacles."
   ],
   "interaction_affordances": [
-    "Navigate authority when noise requiring physical closeness for private exchange redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of exit routes depending on traffic and pedestrian flow differently and therefore disagree about urgency.",
-    "Sustain trust when bystander phones recording without consent gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Make authority legible through behavior: noise requiring physical closeness for private exchange should decide who interrupts, who waits, and who risks overstepping. Otherwise the dialogue belongs to some abstract argument stage, not this location.",
+    "Let the argument hinge on how characters interpret exit routes depending on traffic and pedestrian flow, not on generic stubbornness. A good version leaves no neutral observer position inside the scene.",
+    "The moment to watch is where bystander phones recording without consent turns shared purpose into parallel self-protection. The reader should be able to say exactly why trust costs more here than elsewhere."
   ],
   "continuity_risks": [
-    "Track what characters learn about crowd momentum overriding individual intent\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how clarity degrades as urgency increases played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what noise requiring physical closeness for private exchange means for available options going forward."
+    "The continuity burden here is epistemic: after this scene, not everyone knows the same thing about crowd momentum overriding individual intent. The scene should leave behind knowers, non-knowers, and people pretending to be one or the other.",
+    "Build the continuity note around the relationship geometry changed by clarity degrades as urgency increases. Even reconciliation has to move through the scar created here.",
+    "Write continuity as follow-through on noise requiring physical closeness for private exchange: what cannot be undone, unseen, unsaid, or unspent now? The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where issuing time-critical commands that must survive misinterpretation proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Reject any draft that lets city streets sit in the frame like tasteful background art. Strong detail without operational consequence is still underwritten scene work.",
+    "This record is not satisfied by subtype accuracy alone; issuing time-critical commands that must survive misinterpretation has to be rewritten by city streets. It separates true environmental integration from noun swap camouflage.",
+    "Watch for decorative specificity: concrete detail with zero operational afterlife. Use it as a check against atmospheric overperformance."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This record applies when later chapters don't carry forward what city streets should have imposed during this scene. Send here when the environmental debt\u2014what crowd momentum overriding individual intent means for the future\u2014has been dropped.",
+    "downstream_use": "If issuing time-critical commands that must survive misinterpretation survives as a clean dramatic engine after you mentally remove city streets, flag the draft here. Use it whenever the scene's local nouns are richer than its local logic.",
     "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
-    "repair_guidance": "The repair targets moments of environmental amnesia\u2014where characters forget for a paragraph that crowd momentum overriding individual intent applies. Mark these moments and reintroduce the constraint's pressure, even if only through character awareness."
+    "repair_guidance": "The scene's cleanest success usually shows where crowd momentum overriding individual intent or exit routes depending on traffic and pedestrian flow should have distorted the result. If the revision leaves the same causal chain in place, the scene is still broken underneath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Structure the prompt to prevent generic resolution: specify that the scene's ending must depend on a feature unique to city streets. If the ending could work in any setting, the generation hasn't engaged the constraint."
+      "guidance": "Crowd momentum overriding individual intent or noise requiring physical closeness for private exchange should anchor prompt language that forbids generic success. The output should become impossible to transplant without collapsing the action logic."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Note the environmental evidence trail: what physical proof of this scene's events does crowd momentum overriding individual intent preserve? Future scenes that reference this one must acknowledge what the space remembers."
+      "guidance": "New competence or ignorance, altered alliance map, and leftover practical limits should all be named in the continuity record. These notes should make later scenes answerable to the consequences they inherited."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Flag any passage longer than a paragraph that contains no reference to crowd momentum overriding individual intent\u2014either the constraint has genuinely paused (explain why) or the draft has forgotten it (repair immediately)."
+      "guidance": "The easiest portability point in the scene is usually where the defect is hiding, so target that point. Use it to catch revisions that smooth the prose without changing the event logic."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-URBN-URGENT-INSTRUCTION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-URBN-URGENT-INSTRUCTION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

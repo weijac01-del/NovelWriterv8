@@ -25,24 +25,24 @@
     "darkness swallowing peripheral vision beyond torch radius"
   ],
   "action_affordances": [
-    "Accomplish extracting or yielding admission through leverage rather than violence alone while sound travel making stealth difficult in tunnels constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when light sources becoming dependency and vulnerability forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while maps and local knowledge determining survival introduces complications that threaten to scatter focus across competing environmental demands."
+    "If extracting or yielding admission through leverage rather than violence alone lands cleanly on first pass, the scene is being written too generously; sound travel making stealth difficult in tunnels should complicate the opening move. The beat earns itself only once the setting has made characters pay for their preferred method.",
+    "Treat light sources becoming dependency and vulnerability as the moment the room rewrites the instructions for extracting or yielding admission through leverage rather than violence alone. Good adaptation here should reveal character judgment, not just plot motion.",
+    "Coherence comes from showing how maps and local knowledge determining survival keeps reordering priorities while extracting or yielding admission through leverage rather than violence alone is still unfinished. Let characters feel trapped inside one logic, not three disconnected annoyances."
   ],
   "interaction_affordances": [
-    "Navigate authority when light sources becoming dependency and vulnerability redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of maps and local knowledge determining survival differently and therefore disagree about urgency.",
-    "Sustain trust when one exit creating power asymmetry gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Use light sources becoming dependency and vulnerability to make authority feel situational, contested, and costly. The conversation should feel policed by place before it feels policed by personality.",
+    "Build the conflict so maps and local knowledge determining survival divides attention, timing, and acceptable risk in different ways for different people. That is how the scene avoids looking like subtype labels pasted onto a stock argument.",
+    "Make one exit creating power asymmetry alter what counts as a reassuring gesture; the usual signals should stop traveling cleanly. The environment must be shaping the terms of faith, not merely hosting people who happen to distrust one another."
   ],
   "continuity_risks": [
-    "Track what characters learn about sound travel making stealth difficult in tunnels\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how power asymmetry makes silence more expensive than speech played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what light sources becoming dependency and vulnerability means for available options going forward."
+    "What changes here is not only emotion but literacy in sound travel making stealth difficult in tunnels. This is one of the places where setting-specific continuity becomes testable.",
+    "The relationship ledger should show where power asymmetry makes silence more expensive than speech made old habits impossible or newly tempting. Otherwise the scene becomes a dramatic sugar rush with no metabolic effect on the novel.",
+    "A later scene should be able to trip over the residue left by light sources becoming dependency and vulnerability. This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where underground passages function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where extracting or yielding admission through leverage rather than violence alone proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "The quickest false note is scenery treatment: underground passages described vividly but exerting no pressure on choice. The sentence-level beauty test is irrelevant if the space changes nothing.",
+    "This record is not satisfied by subtype accuracy alone; extracting or yielding admission through leverage rather than violence alone has to be rewritten by underground passages. That is the difference between local color and structural dependence.",
+    "If a sensory cue can be deleted without changing tactics or continuity, it was probably decorative filler. Use it as a check against atmospheric overperformance."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This record catches drafts where underground passages appear in description but not in decision-making\u2014where the setting is decorative rather than structural. Send here when removing the environment from the prose changes nothing about the plot.",
+    "downstream_use": "Under-integrated scenes announce themselves when extracting or yielding admission through leverage rather than violence alone is present and place-pressure is not; route those scenes here. What needs repair is the causal chain between environment and outcome.",
     "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
-    "repair_guidance": "The editing test: remove all references to underground passages. If the remaining scene still makes sense, the integration is insufficient. Revise until the setting is load-bearing rather than decorative."
+    "repair_guidance": "Sound travel making stealth difficult in tunnels or light sources becoming dependency and vulnerability marks the missed revision point; begin there. Successful repair usually produces new residue for continuity to track later."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Frame the prompt as a problem: characters need to achieve extracting or yielding admission through leverage rather than violence alone, but sound travel making stealth difficult in tunnels makes their preferred method unavailable. Specify what's blocked and require the output to find the setting-specific alternative."
+      "guidance": "Extracting or yielding admission through leverage rather than violence alone should be framed as an environmental bargain in which characters surrender time, cover, certainty, or status because of conditions specific to underground passages. A generation that ignores method change has failed even if its imagery is strong."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Log which relationships shifted because of environmental pressure: who demonstrated competence at navigating sound travel making stealth difficult in tunnels, who revealed ignorance, and how that redistribution of credibility persists."
+      "guidance": "A useful ledger entry records new knowledge about sound travel making stealth difficult in tunnels, changed bonds from power asymmetry makes silence more expensive than speech, and residue tied to light sources becoming dependency and vulnerability. The goal is portable verification, not portable phrasing."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Test each scene beat against portability: if this moment could happen identically in a different setting, it hasn't yet engaged sound travel making stealth difficult in tunnels. Revise until transplantation would break the logic."
+      "guidance": "Dialogue, movement, and consequence all need to keep answering to underground passages past the opening description. The edit should alter event logic, not merely intensify local color."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-SUBE-FORCED-CONFESSION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-SUBE-FORCED-CONFESSION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

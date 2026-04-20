@@ -1,43 +1,31 @@
-# Subtype Collision Map — Fifth Corrective Pass
+# Subtype Collision Map — Sixth Corrective Pass
 
-## Strongest Same-Subtype Pair
+## Merged-main reinspection
 
-| Pair | Shared Opener Fields | Shared Logic Fields |
-|------|---------------------|---------------------|
-| SLX-INST-AFTERSHOCK-TRIAGE-V1 / SLX-TRNS-AFTERSHOCK-TRIAGE-V1 | 1 | 0 |
+The current merged-main staging pack still showed same-subtype scaffold reuse across families before this corrective pass.
 
-## Interpretation
+- Strongest same-subtype pair: `SLX-CERM-FALSE-REASSURANCE-V1` / `SLX-TRNS-FALSE-REASSURANCE-V1`
+- Shared normalized body-field skeletons: 7
+- Shared fields: action_affordances[1], interaction_affordances[0], continuity_risks[1], continuity_risks[2], cliche_or_taboo_signals[0], cliche_or_taboo_signals[1], cliche_or_taboo_signals[2]
 
-With the coprime index distribution `(family_idx * 7 + subtype_idx * 3) % 20`, every record sharing a subtype across families is guaranteed a different structural slot. The maximum observed same-subtype opener collision is 1 field out of 8 tracked, confirming no systematic cross-family slot substitution remains.
+This was the slot-substitution defect the prior pass failed to remove: the subtype nouns changed, but the body-field program kept recurring across families.
 
-## Prior Pass Comparison
+## Revised staging result
 
-| Pass | Strongest Same-Subtype Shared Openers | Pattern |
-|------|---------------------------------------|---------|
-| PR #27 (inherited) | 8/8 | identical sentence shells with family terms swapped |
-| Fourth corrective (e1c0d58) | 0/8 | unique opener prefixes masking identical post-lead logic |
-| Fifth corrective (current) | 1/8 | genuinely different sentence architectures per record |
+- Strongest same-subtype pair after rewrite: none
+- Maximum shared normalized body-field skeletons across any same-subtype pair: 0
 
-## Eliminated Patterns
+The revised staging audit does not find any same-subtype pair reusing a normalized body scaffold in the targeted fields.
 
-- `[subtype] under/through/against [family mechanic]:` — eliminated (0 occurrences as field-opening label)
-- Cross-family sentence shells with family-specific inserts — eliminated
-- Shared subtype-level baseline/repair templates — eliminated
+## Named cross-family exemplar
 
-## Named Exemplar Verification
+`SLX-DOMP-URGENT-INSTRUCTION-V1` vs `SLX-URBN-URGENT-INSTRUCTION-V1`
 
-### domestic_private urgent-instruction vs public_urban urgent-instruction
+- Merged main shared skeleton fields: continuity_risks[1], cliche_or_taboo_signals[1], cliche_or_taboo_signals[2]
+- Revised shared skeleton fields: none
 
-These records now use completely different angles:
-- DOMP: fighting past the domestic register—people in kitchens resist military-style orders
-- URBN: words compete with traffic, get overheard by strangers, risk becoming viral clips
+## What changed
 
-No shared sentence architecture, no shared closer, no shared field-assembly recipe.
-
-### domestic_private urgent-instruction vs domestic_private public-masking
-
-These records now use completely different angles:
-- DOMP urgent-instruction: register resistance—domesticity contradicts emergency
-- DOMP public-masking: embedded deception—normalcy woven from real domesticity as infrastructure
-
-No family-first chassis with subtype text swapped in.
+- Removed the repeated subtype triad recipes from action, interaction, and continuity fields.
+- Reauthored cliche, repair, and downstream guidance so same-subtype pairs no longer ride the same sentence program with different family nouns.
+- Added same-subtype normalized skeleton comparison to the staging audit so noun substitution cannot masquerade as variety.

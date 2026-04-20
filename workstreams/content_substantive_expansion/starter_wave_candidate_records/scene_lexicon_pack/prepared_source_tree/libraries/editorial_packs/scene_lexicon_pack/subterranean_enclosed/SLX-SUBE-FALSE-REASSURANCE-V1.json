@@ -25,24 +25,24 @@
     "darkness swallowing peripheral vision beyond torch radius"
   ],
   "action_affordances": [
-    "Accomplish offering comfort that conceals genuine danger from the recipient while light sources becoming dependency and vulnerability constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when maps and local knowledge determining survival forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while one exit creating power asymmetry introduces complications that threaten to scatter focus across competing environmental demands."
+    "Give offering comfort that conceals genuine danger from the recipient a false easy path, then let light sources becoming dependency and vulnerability expose why that path belongs to some other setting. The place should appear as an accomplice, saboteur, or reluctant broker before it ever looks picturesque.",
+    "Build a hinge where maps and local knowledge determining survival strips away the tactic characters thought would carry them through. The best version makes the altered method feel narrower, stranger, and more revealing than the original one.",
+    "Build the final stretch around what one exit creating power asymmetry refuses to let characters postpone. If the beats could be rearranged freely, the complication is not yet governing the sequence."
   ],
   "interaction_affordances": [
-    "Navigate authority when maps and local knowledge determining survival redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of one exit creating power asymmetry differently and therefore disagree about urgency.",
-    "Sustain trust when sound travel making stealth difficult in tunnels gives every participant reason to suspect the others of serving private rather than shared interests."
+    "If everyone speaks as though standing were stable, maps and local knowledge determining survival has not been written into the interaction. This is the spot where environment and relationship stop pretending to be separate systems.",
+    "When priorities split well, the reader can see why nobody gets to be simply unreasonable under one exit creating power asymmetry. Real friction here comes from incompatible readings of the same pressure, not from random temper.",
+    "Write trust as something the environment taxes through sound travel making stealth difficult in tunnels. This is where the scene either earns its mistrust or falls into generic suspicion."
   ],
   "continuity_risks": [
-    "Track what characters learn about light sources becoming dependency and vulnerability\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how the gap between stated safety and actual risk widens visibly played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what maps and local knowledge determining survival means for available options going forward."
+    "Log the lesson around light sources becoming dependency and vulnerability as a durable capability gap, not a passing impression. What matters is distribution of knowledge, not a vague aura of aftermath.",
+    "Future interactions need to remember whether the gap between stated safety and actual risk widens visibly redistributed loyalty, debt, embarrassment, or authority. That residue might be subtle, but it must be legible.",
+    "Do not let the chapter close over the evidence trail attached to maps and local knowledge determining survival. Readers do not need a spreadsheet, but they do need evidence that the world kept score."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where underground passages function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where offering comfort that conceals genuine danger from the recipient proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Beware of drafts that turn underground passages into mood lighting for subtype business. Readers may enjoy the prose and still receive fake integration.",
+    "Portability is the giveaway: offering comfort that conceals genuine danger from the recipient should break or mutate if the location changes. If relocation costs only synonyms, the scene is still generic underneath.",
+    "A common cheat is to mention the space at paragraph openings and then write the next beats as if those details had no power. Beautiful debris that never matters is still debris."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Flag when characters exit the scene without carrying environmental knowledge forward. What they learned about light sources becoming dependency and vulnerability during offering comfort that conceals genuine danger from the recipient should change their approach in future scenes\u2014if it doesn't, this record applies.",
+    "downstream_use": "If the scene reaches offering comfort that conceals genuine danger from the recipient while sidestepping the real cost of underground passages, this record applies. In other words, the scene is succeeding for the wrong reasons.",
     "failure_if_ignored": "Ignoring this lets the draft treat offering comfort that conceals genuine danger from the recipient as a solved problem when underground passages ensure it's perpetually unsolvable\u2014creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
-    "repair_guidance": "The fix is architectural: reorganize the scene so that light sources becoming dependency and vulnerability appears in the structure (what happens when, what's possible when, who can speak when) rather than only in the content (what characters think about)."
+    "repair_guidance": "Offering comfort that conceals genuine danger from the recipient is being treated as universal wherever the draft stops shaping it through underground passages; start repair at that drift point. A repaired version should fail the relocation test immediately."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Structure the generation so that characters fail at least once due to environmental miscalculation\u2014misreading light sources becoming dependency and vulnerability rather than lacking will or skill. The environment should be genuinely hard to read."
+      "guidance": "Underground passages belongs in the prompt as a method problem, not a mood note; ask what it denies, offers, and forces characters to invent. The request should force the model to think in environmental verbs rather than scenic adjectives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track what the characters' response to light sources becoming dependency and vulnerability revealed about their priorities\u2014under pressure, true values surface, and those revelations cannot be retracted in later chapters."
+      "guidance": "New competence or ignorance, altered alliance map, and leftover practical limits should all be named in the continuity record. If the ledger cannot catch silent reset, it is too soft."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Check that the scene accounts for the environment's effect on information flow: who can see what, who can hear what, who knows what because of light sources becoming dependency and vulnerability. These aren't just tactical details\u2014they're dramatic architecture."
+      "guidance": "Environment has turned ornamental wherever the beat stops answering to causation from place; target that beat. That is the fastest way to expose polished scenes that still rely on borrowed structure."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-SUBE-FALSE-REASSURANCE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-SUBE-FALSE-REASSURANCE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

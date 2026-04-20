@@ -25,24 +25,24 @@
     "warning klaxons competing with conversation at close range"
   ],
   "action_affordances": [
-    "Accomplish offering comfort that conceals genuine danger from the recipient while contamination zones creating hard boundaries constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when shift logs recording everything that happens on the floor forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while lockout procedures constraining movement introduces complications that threaten to scatter focus across competing environmental demands."
+    "Treat offering comfort that conceals genuine danger from the recipient as a crooked task whose shape is set by contamination zones creating hard boundaries. That turn keeps the location load-bearing instead of decorative.",
+    "Let shift logs recording everything that happens on the floor invalidate the move that seemed smart one beat earlier. This is the beat where the scene proves the place can change the method.",
+    "Let lockout procedures constraining movement braid together timing, movement, and emotional cost instead of treating them as separate lanes. The scene should tighten, not sprawl, as this complication keeps making choices more expensive."
   ],
   "interaction_affordances": [
-    "Navigate authority when shift logs recording everything that happens on the floor redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of lockout procedures constraining movement differently and therefore disagree about urgency.",
-    "Sustain trust when noise levels forcing physical proximity for communication gives every participant reason to suspect the others of serving private rather than shared interests."
+    "The social beat starts where shift logs recording everything that happens on the floor begins deciding whose certainty is usable and whose is dangerous. The space should mediate credibility the same way it mediates movement.",
+    "Use lockout procedures constraining movement to show why coordination fails even when everyone understands the stakes. The disagreement should survive paraphrase because its structure, not its wording, is different for each scene.",
+    "A convincing version lets noise levels forcing physical proximity for communication seed doubt before anyone openly lies. That trace is what continuity will need later."
   ],
   "continuity_risks": [
-    "Track what characters learn about contamination zones creating hard boundaries\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how the gap between stated safety and actual risk widens visibly played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what shift logs recording everything that happens on the floor means for available options going forward."
+    "The draft owes later chapters a memory of who came away fluent in contamination zones creating hard boundaries. Ignore it and the story starts rewriting its own learning curve.",
+    "The key continuity question is which bond bent, hardened, or snapped because the gap between stated safety and actual risk widens visibly. Call it a continuity issue whenever later dialogue assumes the old arrangement survived untouched.",
+    "Save the practical consequences of shift logs recording everything that happens on the floor, not just the feeling that something intense occurred. This is the anti-reset check for the chapter sequence that follows."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where industrial sites function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where offering comfort that conceals genuine danger from the recipient proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "The quickest false note is scenery treatment: industrial sites described vividly but exerting no pressure on choice. Use this as a hard veto on atmospheric hand-waving.",
+    "Portability is the giveaway: offering comfort that conceals genuine danger from the recipient should break or mutate if the location changes. Keep this taboo explicit because polished drafts often hide it well.",
+    "The line to watch is the one where observation and consequence detach from each other. Beautiful debris that never matters is still debris."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Applicable when a scene in industrial sites resolves through methods that ignore the space entirely\u2014when characters could achieve the same outcome standing in an empty room. The repair forces environmental engagement.",
+    "downstream_use": "Subtype tension without environmental obligation is the handoff pattern this note is built for. Scenes in this state often look finished until a relocation test exposes them.",
     "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what industrial sites would actually do to its participants\u2014either understating damage or overstating recovery capacity.",
-    "repair_guidance": "Ask at each paragraph: is contamination zones creating hard boundaries still active? If a section reads as though the constraint has paused, either acknowledge why it paused (something changed) or restore its pressure (nothing changed, the draft just forgot)."
+    "repair_guidance": "A generic tactic that ignores industrial sites should be removed and replaced with one negotiated through place. Use this guidance to stop surface polish from disguising the same broken logic."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Request output where contamination zones creating hard boundaries creates at least one moment of genuine operational impossibility\u2014where characters face a problem that cannot be solved by standard means and must be solved by environmental means."
+      "guidance": "Contamination zones creating hard boundaries, shift logs recording everything that happens on the floor, or lockout procedures constraining movement should be named in the prompt as the force that changes the workable method. Use this to keep prompt shaping honest about what the record is actually for."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record which characters were exposed to contamination zones creating hard boundaries for the first time versus which already understood it\u2014first-contact reactions versus competent navigation should remain consistent in future scenes."
+      "guidance": "Who knows what now, who trusts whom less or more, and which options have closed should all be logged after this scene. A strong diagnostics note can be checked even by someone who has not read this exact wording before."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Verify the scene demonstrates environmental learning: characters should navigate contamination zones creating hard boundaries differently at the end than at the beginning. If they haven't adapted, either they're incompetent (show consequences) or the constraint isn't active enough."
+      "guidance": "Where the scene regains generic competence after briefly acknowledging the setting is where revision should concentrate. The important question is not whether the prose improved but whether the causality changed."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-INDH-FALSE-REASSURANCE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-INDH-FALSE-REASSURANCE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

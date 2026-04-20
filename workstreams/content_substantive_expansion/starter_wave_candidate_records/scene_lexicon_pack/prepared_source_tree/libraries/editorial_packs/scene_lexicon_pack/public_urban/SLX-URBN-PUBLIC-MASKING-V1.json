@@ -25,24 +25,24 @@
     "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Accomplish maintaining a social front while conducting covert operations beneath it while bystander phones recording without consent constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when crowd momentum overriding individual intent forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while noise requiring physical closeness for private exchange introduces complications that threaten to scatter focus across competing environmental demands."
+    "Put the blockage onstage early: bystander phones recording without consent should get a vote before maintaining a social front while conducting covert operations beneath it looks possible. Success ought to look negotiated with the space, not imported from a neutral room.",
+    "Build a hinge where crowd momentum overriding individual intent strips away the tactic characters thought would carry them through. That change is where the setting starts differentiating skill from wishful thinking.",
+    "Build the final stretch around what noise requiring physical closeness for private exchange refuses to let characters postpone. That through-line is what turns pressure into structure."
   ],
   "interaction_affordances": [
-    "Navigate authority when crowd momentum overriding individual intent redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of noise requiring physical closeness for private exchange differently and therefore disagree about urgency.",
-    "Sustain trust when exit routes depending on traffic and pedestrian flow gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Use crowd momentum overriding individual intent to make authority feel situational, contested, and costly. Every gain in voice ought to cost someone else silence, delay, or exposure.",
+    "Do not flatten disagreement into tone alone; use noise requiring physical closeness for private exchange to give each participant a different definition of the urgent thing. Real friction here comes from incompatible readings of the same pressure, not from random temper.",
+    "Trust should fray along the fault line created by exit routes depending on traffic and pedestrian flow; suspicion needs a setting-specific reason to grow. Even brief suspicion should leave a measurable trace on later choices."
   ],
   "continuity_risks": [
-    "Track what characters learn about bystander phones recording without consent\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how the cost of maintaining the mask keeps rising played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what crowd momentum overriding individual intent means for available options going forward."
+    "Future scenes need to remember the education delivered by bystander phones recording without consent. That memory can surface as competence, caution, or shame, but it cannot vanish.",
+    "Do not archive this scene as mood alone; record the social rearrangement produced by the cost of maintaining the mask keeps rising. Editors should be able to point to later beats that pay this off or contradict it.",
+    "Preserve the concrete leftovers tied to crowd momentum overriding individual intent: witnesses, damage, spent cover, altered access, or changed timing. Readers do not need a spreadsheet, but they do need evidence that the world kept score."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where maintaining a social front while conducting covert operations beneath it proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Call out versions where city streets looks carefully observed yet never interferes with behavior. This warning matters even in otherwise polished prose.",
+    "One recurring cheat is generic execution of maintaining a social front while conducting covert operations beneath it followed by a decorative reminder that the scene is in city streets. That is the difference between local color and structural dependence.",
+    "Do not let the scene congratulate itself for noticing details it never uses. When detail and action part ways, the scene is already weakening."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route revision here when characters accomplish maintaining a social front while conducting covert operations beneath it without visible environmental resistance\u2014when the draft achieves its subtype goal but could be transplanted to any setting without losing meaning.",
+    "downstream_use": "Once maintaining a social front while conducting covert operations beneath it reads plausibly in isolation and falsely in location, the draft belongs here. In other words, the scene is succeeding for the wrong reasons.",
     "failure_if_ignored": "Without this repair, the scene produces a portable beat that happens to be set in city streets\u2014structurally dishonest about what the location does to the action.",
-    "repair_guidance": "Identify where maintaining a social front while conducting covert operations beneath it proceeds without resistance from bystander phones recording without consent. At each such moment, insert the specific environmental complication that would actually arise\u2014what the space denies, delays, exposes, or transforms."
+    "repair_guidance": "The paragraph that feels most transplantable is usually where city streets has gone silent; rewrite that paragraph. That standard is harsher than line editing and deliberately so."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Structure the generation request so that bystander phones recording without consent appears as a constraint in the prompt itself, not merely in the setting description. Request output where characters must navigate the environmental difficulty, not just acknowledge it."
+      "guidance": "Bystander phones recording without consent, crowd momentum overriding individual intent, or noise requiring physical closeness for private exchange should be named in the prompt as the force that changes the workable method. A generation that ignores method change has failed even if its imagery is strong."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track what characters learned about bystander phones recording without consent during this scene\u2014that knowledge persists and cannot be un-learned in later chapters without creating a continuity gap."
+      "guidance": "Literacy in bystander phones recording without consent, fallout from the cost of maintaining the mask keeps rising, and carry-forward under crowd momentum overriding individual intent are the minimum diagnostic bundle. Use it to prevent chapters from acting as though the scene taught, cost, and exposed nothing."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Verify that every environmental detail in the scene has operational consequence\u2014no decorative mentions of city streets that don't shape character options or reader understanding."
+      "guidance": "The paragraph where the scene could still happen elsewhere is the paragraph editorial targeting should attack first. If the targeted beat survives the rewrite unchanged, the diagnosis was too shallow."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-URBN-PUBLIC-MASKING-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-URBN-PUBLIC-MASKING-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

@@ -25,24 +25,24 @@
     "candlelight cutting vertical shadows across processional lines"
   ],
   "action_affordances": [
-    "Accomplish issuing time-critical commands that must survive misinterpretation while audience memory functioning as court record constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when witness hierarchy constraining who may speak forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while protocol timing overriding urgency introduces complications that threaten to scatter focus across competing environmental demands."
+    "In ritual halls, issuing time-critical commands that must survive misinterpretation should arrive through workaround rather than direct command because audience memory functioning as court record keeps editing the plan. What matters is not difficulty in the abstract but difficulty created by this exact environment.",
+    "Use witness hierarchy constraining who may speak as a test of competence: who notices the shift fastest, and who keeps acting as though the first plan still exists? A draft that skips this revision usually sounds as though the location was pasted in after the fact.",
+    "The scene gains shape when protocol timing overriding urgency keeps turning partial fixes into fresh trouble. The payoff is a scene whose disorder still feels authored by place."
   ],
   "interaction_affordances": [
-    "Navigate authority when witness hierarchy constraining who may speak redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of protocol timing overriding urgency differently and therefore disagree about urgency.",
-    "Sustain trust when symbolic violations carrying legal weight gives every participant reason to suspect the others of serving private rather than shared interests."
+    "The social beat starts where witness hierarchy constraining who may speak begins deciding whose certainty is usable and whose is dangerous. Let deference, defiance, and hesitation all answer to the same environmental rule.",
+    "A strong exchange makes protocol timing overriding urgency produce competing forms of responsibility rather than mere personality clash. This gives the interaction architecture beyond who raises their voice first.",
+    "If suspicion appears without a visible link to symbolic violations carrying legal weight, the scene is skipping its own social mechanics. Otherwise the interaction defaults to stock paranoia and loses its setting logic."
   ],
   "continuity_risks": [
-    "Track what characters learn about audience memory functioning as court record\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how clarity degrades as urgency increases played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what witness hierarchy constraining who may speak means for available options going forward."
+    "Treat audience memory functioning as court record as something characters either now know how to read or have conspicuously failed to read. Later beats should reveal whether the lesson stuck, warped, or got deliberately suppressed.",
+    "Map how clarity degrades as urgency increases alters trust, leverage, and resentment across the cast. That is why this field needs more than a ceremonial 'record the shift' gesture.",
+    "Hold onto the broken things, the observers, and the narrowed options that witness hierarchy constraining who may speak puts into circulation. When the carry-forward list is missing, everything after the scene becomes suspiciously convenient."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where ritual halls function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where issuing time-critical commands that must survive misinterpretation proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Flag scenes that admire ritual halls more than they use it. Scenic fluency is not the same as structural fluency.",
+    "This record is not satisfied by subtype accuracy alone; issuing time-critical commands that must survive misinterpretation has to be rewritten by ritual halls. Keep this taboo explicit because polished drafts often hide it well.",
+    "Do not let the scene congratulate itself for noticing details it never uses. Use it as a check against atmospheric overperformance."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Flag revision when the scene's difficulty comes from character conflict alone, without environmental contribution. The repair reconnects the difficulty to audience memory functioning as court record\u2014makes the setting the scene's co-author.",
+    "downstream_use": "Ritual halls has dropped out of the mechanics if characters complete, attempt, or survive issuing time-critical commands that must survive misinterpretation without visible reshaping from place. That leaves the scene polished and still structurally false.",
     "failure_if_ignored": "Without this repair, the scene teaches the reader that ritual halls are decoration\u2014undermining every future scene that needs the reader to take environmental constraint seriously.",
-    "repair_guidance": "Revise by tracking physical causation: what can characters actually do given their position, their visibility, and the specific constraints of audience memory functioning as court record? Remove any action that requires the environment to be transparent."
+    "repair_guidance": "At least one key decision needs to pass through audience memory functioning as court record, witness hierarchy constraining who may speak, or witness hierarchy constraining who may speak during repair. That standard is harsher than line editing and deliberately so."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "The prompt must produce output where environmental constraint is audible in dialogue and visible in decision-making\u2014not just present in setting paragraphs. Specify that characters should reference audience memory functioning as court record through action, not exposition."
+      "guidance": "Ritual halls needs to appear in the request as a source of blocked tactics, altered timing, and costly workaround. Use this to keep prompt shaping honest about what the record is actually for."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Log the debts created: what does audience memory functioning as court record mean these characters now owe\u2014to the environment, to its other occupants, to the consequences they deferred? Future scenes must honor these debts."
+      "guidance": "What this scene taught, broke, exposed, and made harder to repeat is exactly what continuity checks need to preserve. Use it to prevent chapters from acting as though the scene taught, cost, and exposed nothing."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Verify that at least one character error in the scene is environmental rather than interpersonal\u2014someone misjudging audience memory functioning as court record rather than misjudging a person. The setting should create its own category of mistake."
+      "guidance": "Underwritten architecture, not broad prose mood, is what this guidance is trying to surface. This should help reviewers catch the defect before it hardens into later chapters."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-CERM-URGENT-INSTRUCTION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-CERM-URGENT-INSTRUCTION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

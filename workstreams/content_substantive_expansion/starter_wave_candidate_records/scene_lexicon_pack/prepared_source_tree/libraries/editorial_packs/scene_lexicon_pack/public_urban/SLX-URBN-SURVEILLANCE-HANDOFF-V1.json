@@ -25,24 +25,24 @@
     "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Accomplish transferring observation responsibility without alerting the subject while noise requiring physical closeness for private exchange constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when exit routes depending on traffic and pedestrian flow forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while bystander phones recording without consent introduces complications that threaten to scatter focus across competing environmental demands."
+    "Start by letting noise requiring physical closeness for private exchange spoil the obvious route to transferring observation responsibility without alerting the subject. Success ought to look negotiated with the space, not imported from a neutral room.",
+    "A believable draft lets exit routes depending on traffic and pedestrian flow force substitution, not merely inconvenience. That residue is what keeps the action from resetting to generic competence.",
+    "Use bystander phones recording without consent as the reason characters cannot solve one problem without feeding another. A strong version leaves no doubt about which environmental force kept the scene coherent."
   ],
   "interaction_affordances": [
-    "Navigate authority when exit routes depending on traffic and pedestrian flow redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of bystander phones recording without consent differently and therefore disagree about urgency.",
-    "Sustain trust when crowd momentum overriding individual intent gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Status should shift because of exit routes depending on traffic and pedestrian flow, not because the draft announces who is in charge. That is what keeps the exchange from sounding portable across settings.",
+    "Treat bystander phones recording without consent as the source of rival obligations, not just rival opinions. Let the environmental disagreement reshape alliances as well as tactics.",
+    "Show how crowd momentum overriding individual intent tempts each participant toward private insurance against collective failure. Even brief suspicion should leave a measurable trace on later choices."
   ],
   "continuity_risks": [
-    "Track what characters learn about noise requiring physical closeness for private exchange\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how coordination gaps create vulnerability windows played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what exit routes depending on traffic and pedestrian flow means for available options going forward."
+    "Future scenes need to remember the education delivered by noise requiring physical closeness for private exchange. This is one of the places where setting-specific continuity becomes testable.",
+    "Track the relational afterimage of coordination gaps create vulnerability windows rather than treating it as a self-contained dramatic flourish. The same characters cannot reassemble on default settings after this pressure pattern.",
+    "A later scene should be able to trip over the residue left by exit routes depending on traffic and pedestrian flow. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where transferring observation responsibility without alerting the subject proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Flag scenes that admire city streets more than they use it. This warning matters even in otherwise polished prose.",
+    "Portability is the giveaway: transferring observation responsibility without alerting the subject should break or mutate if the location changes. That standard is stricter than 'mentions the setting' and needs to stay stricter.",
+    "Detail-only writing is still a defect; every notable environmental fact should cash out in decision, relation, or aftermath. Beautiful debris that never matters is still debris."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "The downstream signal: characters act as though their standard approach to transferring observation responsibility without alerting the subject works here without modification. In reality, noise requiring physical closeness for private exchange should force adaptation\u2014drafts that skip that adaptation belong here.",
+    "downstream_use": "When transferring observation responsibility without alerting the subject lands on the page but the sequence still feels portable, route the draft here. This note exists so polished portability gets caught during revision.",
     "failure_if_ignored": "Skipping this produces a scene where competence at transferring observation responsibility without alerting the subject is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "Locate the moment where coordination gaps create vulnerability windows demands action and verify that noise requiring physical closeness for private exchange is visible in how that action is shaped. If characters respond to dramatic pressure without environmental awareness, that's the repair point."
+    "repair_guidance": "The paragraph that feels most transplantable is usually where city streets has gone silent; rewrite that paragraph. The goal is to change what happens, not just how vividly the room is described."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Frame the request around demonstrated failure: the prompt should require showing how a standard approach to transferring observation responsibility without alerting the subject breaks down in city streets before showing the adapted approach that works under noise requiring physical closeness for private exchange."
+      "guidance": "The environmental problem should arrive first in the request, with transferring observation responsibility without alerting the subject emerging inside it rather than floating above it. That keeps scene generation from defaulting to subtype-only muscle memory."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record what each character now knows about noise requiring physical closeness for private exchange that they didn't know before. This knowledge asymmetry shapes future interactions\u2014characters who were present know things absent ones don't."
+      "guidance": "'Important scene happened' is too soft; diagnostics should preserve the changes in understanding, relationship, and access. This guidance is supposed to survive paraphrase because it tracks state change, not wording."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Test the scene's ending: does it carry forward what noise requiring physical closeness for private exchange imposes? A scene that resolves its character drama while dropping its environmental obligations hasn't actually ended\u2014it's just stopped."
+      "guidance": "Dialogue, movement, and consequence all need to keep answering to city streets past the opening description. A scene passes only when the edited beat now depends on place for its outcome."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-URBN-SURVEILLANCE-HANDOFF-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-URBN-SURVEILLANCE-HANDOFF-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

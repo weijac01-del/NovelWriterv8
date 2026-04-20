@@ -25,24 +25,24 @@
     "darkness swallowing peripheral vision beyond torch radius"
   ],
   "action_affordances": [
-    "Accomplish bargaining for position, access, or authority through display and concession while light sources becoming dependency and vulnerability constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when maps and local knowledge determining survival forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while one exit creating power asymmetry introduces complications that threaten to scatter focus across competing environmental demands."
+    "The useful move is not to overpower light sources becoming dependency and vulnerability but to make bargaining for position, access, or authority through display and concession travel through it. The place should appear as an accomplice, saboteur, or reluctant broker before it ever looks picturesque.",
+    "The correction beat belongs to maps and local knowledge determining survival; show what characters drop, salvage, or repurpose because of it. This is the beat where the scene proves the place can change the method.",
+    "Anchor the later beats in one exit creating power asymmetry so escalation feels cumulative rather than random. The scene should tighten, not sprawl, as this complication keeps making choices more expensive."
   ],
   "interaction_affordances": [
-    "Navigate authority when maps and local knowledge determining survival redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of one exit creating power asymmetry differently and therefore disagree about urgency.",
-    "Sustain trust when sound travel making stealth difficult in tunnels gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Make authority legible through behavior: maps and local knowledge determining survival should decide who interrupts, who waits, and who risks overstepping. A truthful pecking order here is provisional and continually renegotiated.",
+    "Use one exit creating power asymmetry to show why coordination fails even when everyone understands the stakes. The split should keep echoing after the line-level quarrel ends.",
+    "A convincing version lets sound travel making stealth difficult in tunnels seed doubt before anyone openly lies. This is where the scene either earns its mistrust or falls into generic suspicion."
   ],
   "continuity_risks": [
-    "Track what characters learn about light sources becoming dependency and vulnerability\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how every gesture is simultaneously offer and threat played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what maps and local knowledge determining survival means for available options going forward."
+    "Log the lesson around light sources becoming dependency and vulnerability as a durable capability gap, not a passing impression. Ignore it and the story starts rewriting its own learning curve.",
+    "The story will ring false if every gesture is simultaneously offer and threat leaves no social residue beyond the page where it happened. The same characters cannot reassemble on default settings after this pressure pattern.",
+    "Save the practical consequences of maps and local knowledge determining survival, not just the feeling that something intense occurred. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where underground passages function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where bargaining for position, access, or authority through display and concession proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Atmosphere-only treatment is still failure; underground passages must alter tactics, not merely color them. Readers may enjoy the prose and still receive fake integration.",
+    "Watch for portable competence: characters achieving bargaining for position, access, or authority through display and concession exactly as they would anywhere else. It separates true environmental integration from noun swap camouflage.",
+    "The prose goes false when it inventories environment without showing what those details force people to do differently. Readers feel this as hollowness even when they cannot name the reason."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Applicable when a scene in underground passages resolves through methods that ignore the space entirely\u2014when characters could achieve the same outcome standing in an empty room. The repair forces environmental engagement.",
+    "downstream_use": "Bargaining for position, access, or authority through display and concession can work dramatically and still fail environmentally; that is the use case for this downstream note. The draft has atmosphere, but not yet an environment-driven event model.",
     "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what underground passages would actually do to its participants\u2014either understating damage or overstating recovery capacity.",
-    "repair_guidance": "Ask at each paragraph: is light sources becoming dependency and vulnerability still active? If a section reads as though the constraint has paused, either acknowledge why it paused (something changed) or restore its pressure (nothing changed, the draft just forgot)."
+    "repair_guidance": "Bargaining for position, access, or authority through display and concession is being treated as universal wherever the draft stops shaping it through underground passages; start repair at that drift point. Extra sensory detail without this rewrite will simply hide the defect again."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Request output where light sources becoming dependency and vulnerability creates at least one moment of genuine operational impossibility\u2014where characters face a problem that cannot be solved by standard means and must be solved by environmental means."
+      "guidance": "Light sources becoming dependency and vulnerability, maps and local knowledge determining survival, or one exit creating power asymmetry should be named in the prompt as the force that changes the workable method. The output should become impossible to transplant without collapsing the action logic."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record which characters were exposed to light sources becoming dependency and vulnerability for the first time versus which already understood it\u2014first-contact reactions versus competent navigation should remain consistent in future scenes."
+      "guidance": "What this scene taught, broke, exposed, and made harder to repeat is exactly what continuity checks need to preserve. A vague emotional note is not enough for later contradiction checks."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Verify the scene demonstrates environmental learning: characters should navigate light sources becoming dependency and vulnerability differently at the end than at the beginning. If they haven't adapted, either they're incompetent (show consequences) or the constraint isn't active enough."
+      "guidance": "Where the scene regains generic competence after briefly acknowledging the setting is where revision should concentrate. A scene passes only when the edited beat now depends on place for its outcome."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-SUBE-STATUS-NEGOTIATION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-SUBE-STATUS-NEGOTIATION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

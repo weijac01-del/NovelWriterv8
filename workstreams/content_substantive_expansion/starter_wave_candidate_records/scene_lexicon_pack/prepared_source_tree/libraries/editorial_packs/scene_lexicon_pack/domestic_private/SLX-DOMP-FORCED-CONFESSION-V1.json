@@ -25,24 +25,24 @@
     "photographs and personal objects encoding unspoken obligations"
   ],
   "action_affordances": [
-    "Accomplish extracting or yielding admission through leverage rather than violence alone while objects carrying emotional debt constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when tomorrow-morning consequence hanging over tonight's choices forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while room ownership determining who gets privacy introduces complications that threaten to scatter focus across competing environmental demands."
+    "Put the blockage onstage early: objects carrying emotional debt should get a vote before extracting or yielding admission through leverage rather than violence alone looks possible. The beat earns itself only once the setting has made characters pay for their preferred method.",
+    "Once the scene is moving, have tomorrow-morning consequence hanging over tonight's choices force a revision in method rather than a simple rise in volume. That residue is what keeps the action from resetting to generic competence.",
+    "Keep the sequence readable by tying every later complication back to room ownership determining who gets privacy. A strong version leaves no doubt about which environmental force kept the scene coherent."
   ],
   "interaction_affordances": [
-    "Navigate authority when tomorrow-morning consequence hanging over tonight's choices redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of room ownership determining who gets privacy differently and therefore disagree about urgency.",
-    "Sustain trust when caregiving duties interrupting at critical moments gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Use tomorrow-morning consequence hanging over tonight's choices to make authority feel situational, contested, and costly. Every gain in voice ought to cost someone else silence, delay, or exposure.",
+    "Treat room ownership determining who gets privacy as the source of rival obligations, not just rival opinions. That complexity is harder to fake than louder dialogue.",
+    "Show how caregiving duties interrupting at critical moments tempts each participant toward private insurance against collective failure. This is where the scene either earns its mistrust or falls into generic suspicion."
   ],
   "continuity_risks": [
-    "Track what characters learn about objects carrying emotional debt\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how power asymmetry makes silence more expensive than speech played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what tomorrow-morning consequence hanging over tonight's choices means for available options going forward."
+    "Log the lesson around objects carrying emotional debt as a durable capability gap, not a passing impression. This is one of the places where setting-specific continuity becomes testable.",
+    "Do not archive this scene as mood alone; record the social rearrangement produced by power asymmetry makes silence more expensive than speech. Call it a continuity issue whenever later dialogue assumes the old arrangement survived untouched.",
+    "A later scene should be able to trip over the residue left by tomorrow-morning consequence hanging over tonight's choices. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where homes function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where extracting or yielding admission through leverage rather than violence alone proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "If homes can be reduced to d\u00e9cor without damaging the beat, the record has been missed. Readers may enjoy the prose and still receive fake integration.",
+    "The subtype is underbuilt whenever extracting or yielding admission through leverage rather than violence alone could be transplanted intact out of homes. That is the difference between local color and structural dependence.",
+    "Finally, distrust sensory detail that never bends choice, timing, trust, or consequence. A record can be specific in vocabulary and still generic in architecture."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "The downstream signal: characters act as though their standard approach to extracting or yielding admission through leverage rather than violence alone works here without modification. In reality, objects carrying emotional debt should force adaptation\u2014drafts that skip that adaptation belong here.",
+    "downstream_use": "Once extracting or yielding admission through leverage rather than violence alone reads plausibly in isolation and falsely in location, the draft belongs here. That is a structural defect, not a cosmetic one.",
     "failure_if_ignored": "Skipping this produces a scene where competence at extracting or yielding admission through leverage rather than violence alone is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "Locate the moment where power asymmetry makes silence more expensive than speech demands action and verify that objects carrying emotional debt is visible in how that action is shaped. If characters respond to dramatic pressure without environmental awareness, that's the repair point."
+    "repair_guidance": "Extracting or yielding admission through leverage rather than violence alone is being treated as universal wherever the draft stops shaping it through homes; start repair at that drift point. Only after that structural repair should you worry about polishing sentences."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Frame the request around demonstrated failure: the prompt should require showing how a standard approach to extracting or yielding admission through leverage rather than violence alone breaks down in homes before showing the adapted approach that works under objects carrying emotional debt."
+      "guidance": "The environmental problem should arrive first in the request, with extracting or yielding admission through leverage rather than violence alone emerging inside it rather than floating above it. A generation that ignores method change has failed even if its imagery is strong."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record what each character now knows about objects carrying emotional debt that they didn't know before. This knowledge asymmetry shapes future interactions\u2014characters who were present know things absent ones don't."
+      "guidance": "A useful ledger entry records new knowledge about objects carrying emotional debt, changed bonds from power asymmetry makes silence more expensive than speech, and residue tied to tomorrow-morning consequence hanging over tonight's choices. That is how aftermath becomes something editors can actually verify."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Test the scene's ending: does it carry forward what objects carrying emotional debt imposes? A scene that resolves its character drama while dropping its environmental obligations hasn't actually ended\u2014it's just stopped."
+      "guidance": "Dialogue, movement, and consequence all need to keep answering to homes past the opening description. The important question is not whether the prose improved but whether the causality changed."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-DOMP-FORCED-CONFESSION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-DOMP-FORCED-CONFESSION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

@@ -25,24 +25,24 @@
     "candlelight cutting vertical shadows across processional lines"
   ],
   "action_affordances": [
-    "Accomplish transferring observation responsibility without alerting the subject while witness hierarchy constraining who may speak constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when protocol timing overriding urgency forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while symbolic violations carrying legal weight introduces complications that threaten to scatter focus across competing environmental demands."
+    "Put the blockage onstage early: witness hierarchy constraining who may speak should get a vote before transferring observation responsibility without alerting the subject looks possible. A reader should feel the environment doing work, not posing for description.",
+    "The correction beat belongs to protocol timing overriding urgency; show what characters drop, salvage, or repurpose because of it. The scene needs the embarrassment or cost of being caught with the wrong tactic in hand.",
+    "Anchor the later beats in symbolic violations carrying legal weight so escalation feels cumulative rather than random. That tightening keeps the action from reading like three interchangeable obstacles."
   ],
   "interaction_affordances": [
-    "Navigate authority when protocol timing overriding urgency redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of symbolic violations carrying legal weight differently and therefore disagree about urgency.",
-    "Sustain trust when audience memory functioning as court record gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Use protocol timing overriding urgency to make authority feel situational, contested, and costly. Every gain in voice ought to cost someone else silence, delay, or exposure.",
+    "Let the argument hinge on how characters interpret symbolic violations carrying legal weight, not on generic stubbornness. The split should keep echoing after the line-level quarrel ends.",
+    "The moment to watch is where audience memory functioning as court record turns shared purpose into parallel self-protection. That keeps the relationship damage specific rather than melodramatically generic."
   ],
   "continuity_risks": [
-    "Track what characters learn about witness hierarchy constraining who may speak\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how coordination gaps create vulnerability windows played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what protocol timing overriding urgency means for available options going forward."
+    "Carry forward who learned the working rules of witness hierarchy constraining who may speak and who stayed ignorant. A truthful sequel will treat this lesson as part of the character ledger.",
+    "Do not archive this scene as mood alone; record the social rearrangement produced by coordination gaps create vulnerability windows. A changed alliance structure is one of the most portable-looking details unless continuity notes name it clearly.",
+    "Ask what the world now remembers because of protocol timing overriding urgency, then make later scenes live with that answer. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where ritual halls function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where transferring observation responsibility without alerting the subject proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "The scene fails this check when ritual halls supplies image but no leverage, friction, or cost. That failure survives easily even in polished drafts.",
+    "Portability is the giveaway: transferring observation responsibility without alerting the subject should break or mutate if the location changes. That is the difference between local color and structural dependence.",
+    "Look for places where the environment is named, then forgotten as soon as plot starts moving. Beautiful debris that never matters is still debris."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send drafts here when characters navigate transferring observation responsibility without alerting the subject using only interpersonal skill without acknowledging that witness hierarchy constraining who may speak shapes which interpersonal moves are even available in this space.",
+    "downstream_use": "Once transferring observation responsibility without alerting the subject reads plausibly in isolation and falsely in location, the draft belongs here. The draft has atmosphere, but not yet an environment-driven event model.",
     "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
-    "repair_guidance": "At every point where characters succeed, ask what witness hierarchy constraining who may speak would actually extract as cost. Easy success in ritual halls is implausible\u2014the repair introduces the real price the environment demands."
+    "repair_guidance": "The beat where transferring observation responsibility without alerting the subject stops answering to ritual halls is the beat to rewrite first. This should yield a different event, not a better-decorated copy of the old one."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Require the generation to demonstrate why this scene couldn't happen elsewhere. The prompt should specify that standard subtype mechanics are insufficient\u2014witness hierarchy constraining who may speak must transform the operation into something environment-specific."
+      "guidance": "Transferring observation responsibility without alerting the subject should fail once by generic means before the prompt allows a setting-specific solution. A generation that ignores method change has failed even if its imagery is strong."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Note which options the environment permanently closed: paths contaminated, witnesses created, evidence distributed. These closures persist regardless of character intent."
+      "guidance": "A later chapter should be checkable line by line against notes that preserve what this scene changed. Continuity only becomes real when the residue is concrete enough to test."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Verify that character decisions reference witness hierarchy constraining who may speak even when the decision isn't about the environment directly. In a well-integrated scene, the constraint shapes everything\u2014not just the moments explicitly about space."
+      "guidance": "The moment the environment could be swapped out for a synonym without consequence is the moment to revise. An honest edit here usually creates new continuity residue as proof of change."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-CERM-SURVEILLANCE-HANDOFF-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-CERM-SURVEILLANCE-HANDOFF-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

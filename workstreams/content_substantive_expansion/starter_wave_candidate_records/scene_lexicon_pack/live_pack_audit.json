@@ -1,97 +1,259 @@
 {
-  "audit_version": "5.0",
-  "comparison_baseline": "e1c0d58 (fourth corrective pass)",
+  "audit_version": "6.0",
+  "comparison_baseline": "merged main fifth corrective pass",
   "total_records": 100,
-  "opener_peak_metrics": {
-    "method": "first 5 words of each tracked field across all 100 records",
-    "peaks": {
-      "definition": 4,
-      "narrative_function": 6,
-      "baseline": 6,
-      "dialogue_effect": 6,
-      "pacing_effect": 6,
-      "repair_downstream_use": 10,
-      "repair_guidance": 6,
-      "prompt_guidance": 11
+  "merged_main_reinspection": {
+    "max_5word_peak": 100,
+    "max_normalized_skeleton_peak": 100,
+    "repeated_triad_families": {
+      "action_affordances": {
+        "starter_hits": 300,
+        "legacy_programs": [
+          "Accomplish X while Y constrains available methods",
+          "Adapt operations when Y forces mid-action changes",
+          "Maintain coherence while Y introduces complications"
+        ]
+      },
+      "interaction_affordances": {
+        "starter_hits": 300,
+        "legacy_programs": [
+          "Navigate authority when Y redistributes standing",
+          "Manage competing priorities among people who read constraint Y differently",
+          "Sustain trust when Y gives every participant reason"
+        ]
+      },
+      "continuity_risks": {
+        "starter_hits": 300,
+        "legacy_programs": [
+          "Track what characters learn about Y",
+          "Record which relationships shifted because of how X played out here",
+          "Preserve the consequences: what broke, who witnessed, and what Y means going forward"
+        ]
+      }
     },
-    "max_peak": 11,
-    "unique_5word_openers_per_field": {
-      "definition": 93,
-      "narrative_function": 31,
-      "baseline": 20,
-      "dialogue_effect": 37,
-      "pacing_effect": 36,
-      "repair_downstream_use": 21,
-      "repair_guidance": 28,
-      "prompt_guidance": 27
+    "repeated_body_macros": {
+      "interaction_affordances[1]": {
+        "starter_peak": 100,
+        "starter_sample": "manage competing priorities among people",
+        "skeleton_peak": 17
+      },
+      "continuity_risks[0]": {
+        "starter_peak": 100,
+        "starter_sample": "track what characters learn about",
+        "skeleton_peak": 18
+      },
+      "continuity_risks[1]": {
+        "starter_peak": 100,
+        "starter_sample": "record which relationships shifted because",
+        "skeleton_peak": 10
+      },
+      "continuity_risks[2]": {
+        "starter_peak": 100,
+        "starter_sample": "preserve the consequences: what broke,",
+        "skeleton_peak": 17
+      },
+      "cliche_or_taboo_signals[2]": {
+        "starter_peak": 100,
+        "starter_sample": "watch for prose that mentions",
+        "skeleton_peak": 100
+      },
+      "repair_implication.downstream_use": {
+        "starter_peak": 10,
+        "starter_sample": "route here when the draft",
+        "skeleton_peak": 5
+      },
+      "repair_implication.repair_guidance": {
+        "starter_peak": 6,
+        "starter_sample": "write one version where characters",
+        "skeleton_peak": 5
+      },
+      "downstream_uses[0].guidance": {
+        "starter_peak": 11,
+        "starter_sample": "require the generation to demonstrate",
+        "skeleton_peak": 5
+      }
     },
-    "prior_pass_max_peak": 1,
-    "prior_pass_note": "Prior pass achieved 1 by prefixing unique family/subtype labels while keeping slot-substituted bodies; current pass achieves 4-11 with genuinely varied full-sentence architecture."
-  },
-  "combinatoric_grammar_detection": {
-    "operator_family_rotation": {
-      "patterns_searched": [
-        "note on",
-        "warning for",
-        "pressure on",
-        "angle on",
-        "test for"
+    "strongest_same_family_pair": {
+      "pair": [
+        "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
+        "SLX-CERM-FORCED-CONFESSION-V1"
       ],
-      "word_boundary_hits": "none",
-      "verdict": "no_operator_rotation_detected",
-      "note": "Any incidental substring matches (e.g. 'without warning forces') are natural prose, not operator-pattern reuse."
+      "shared_skeleton_fields": [
+        "action_affordances[1]",
+        "action_affordances[2]",
+        "interaction_affordances[0]",
+        "interaction_affordances[1]",
+        "interaction_affordances[2]",
+        "continuity_risks[0]",
+        "continuity_risks[2]",
+        "cliche_or_taboo_signals[0]",
+        "cliche_or_taboo_signals[2]"
+      ]
     },
-    "generic_closer_reuse": {
-      "patterns_searched": [
-        "That is the logic...",
-        "the scene earns...",
-        "a good fix writes...",
-        "build the request around...",
-        "the clean rewrite path...",
-        "earns its keep by..."
+    "strongest_same_subtype_pair": {
+      "pair": [
+        "SLX-CERM-FALSE-REASSURANCE-V1",
+        "SLX-TRNS-FALSE-REASSURANCE-V1"
       ],
-      "hits": "none",
-      "verdict": "eliminated"
+      "shared_skeleton_fields": [
+        "action_affordances[1]",
+        "interaction_affordances[0]",
+        "continuity_risks[1]",
+        "continuity_risks[2]",
+        "cliche_or_taboo_signals[0]",
+        "cliche_or_taboo_signals[1]",
+        "cliche_or_taboo_signals[2]"
+      ]
     },
-    "label_pattern_detection": {
-      "method": "regex for [words] [note|warning|pressure|angle|test] [on|for] [words]: at field start",
-      "hits_found": 0,
-      "verdict": "eliminated"
+    "named_exemplar_pairs": [
+      {
+        "pair": [
+          "SLX-DOMP-URGENT-INSTRUCTION-V1",
+          "SLX-URBN-URGENT-INSTRUCTION-V1"
+        ],
+        "shared_skeleton_fields": [
+          "continuity_risks[1]",
+          "cliche_or_taboo_signals[1]",
+          "cliche_or_taboo_signals[2]"
+        ]
+      },
+      {
+        "pair": [
+          "SLX-DOMP-URGENT-INSTRUCTION-V1",
+          "SLX-DOMP-PUBLIC-MASKING-V1"
+        ],
+        "shared_skeleton_fields": [
+          "cliche_or_taboo_signals[0]",
+          "cliche_or_taboo_signals[2]"
+        ]
+      }
+    ]
+  },
+  "revised_staging_pack": {
+    "max_5word_peak": 10,
+    "max_normalized_skeleton_peak": 3,
+    "same_family_max_shared_skeleton_fields": 0,
+    "same_subtype_max_shared_skeleton_fields": 0,
+    "legacy_triad_hits": {
+      "action_affordances": {
+        "count": 0,
+        "sample": []
+      },
+      "interaction_affordances": {
+        "count": 0,
+        "sample": []
+      },
+      "continuity_risks": {
+        "count": 0,
+        "sample": []
+      }
     },
-    "stitched_recipe_detection": {
-      "method": "check for recurring affordance+risk+closer 3-part patterns",
-      "verdict": "eliminated\u2014fields now use 20 distinct argumentative architectures combined with record-specific content"
-    }
+    "field_peaks": {
+      "action_affordances[0]": {
+        "starter_peak": 10,
+        "starter_sample": "the useful move is not",
+        "skeleton_peak": 1
+      },
+      "interaction_affordances[1]": {
+        "starter_peak": 10,
+        "starter_sample": "do not flatten disagreement into",
+        "skeleton_peak": 1
+      },
+      "continuity_risks[0]": {
+        "starter_peak": 10,
+        "starter_sample": "carry forward who learned the",
+        "skeleton_peak": 1
+      },
+      "cliche_or_taboo_signals[2]": {
+        "starter_peak": 10,
+        "starter_sample": "finally, distrust sensory detail that",
+        "skeleton_peak": 1
+      },
+      "repair_implication.downstream_use": {
+        "starter_peak": 10,
+        "starter_sample": "under-integrated scenes announce themselves when",
+        "skeleton_peak": 1
+      },
+      "repair_implication.repair_guidance": {
+        "starter_peak": 10,
+        "starter_sample": "at least one key decision",
+        "skeleton_peak": 1
+      },
+      "downstream_uses[0].guidance": {
+        "starter_peak": 10,
+        "starter_sample": "the environmental problem should arrive",
+        "skeleton_peak": 1
+      },
+      "downstream_uses[1].guidance": {
+        "starter_peak": 10,
+        "starter_sample": "who knows what now, who",
+        "skeleton_peak": 1
+      },
+      "downstream_uses[2].guidance": {
+        "starter_peak": 10,
+        "starter_sample": "the paragraph where the scene",
+        "skeleton_peak": 1
+      }
+    },
+    "strongest_same_family_pair": {
+      "pair": null,
+      "shared_skeleton_fields": []
+    },
+    "strongest_same_subtype_pair": {
+      "pair": null,
+      "shared_skeleton_fields": []
+    },
+    "named_exemplar_pairs": [
+      {
+        "pair": [
+          "SLX-DOMP-URGENT-INSTRUCTION-V1",
+          "SLX-URBN-URGENT-INSTRUCTION-V1"
+        ],
+        "shared_skeleton_fields": []
+      },
+      {
+        "pair": [
+          "SLX-DOMP-URGENT-INSTRUCTION-V1",
+          "SLX-DOMP-PUBLIC-MASKING-V1"
+        ],
+        "shared_skeleton_fields": []
+      }
+    ]
   },
-  "strongest_same_subtype_pair": {
-    "pair": [
-      "SLX-INST-AFTERSHOCK-TRIAGE-V1",
-      "SLX-TRNS-AFTERSHOCK-TRIAGE-V1"
+  "body_scaffold_detection": {
+    "tracked_fields": [
+      "action_affordances[0]",
+      "action_affordances[1]",
+      "action_affordances[2]",
+      "interaction_affordances[0]",
+      "interaction_affordances[1]",
+      "interaction_affordances[2]",
+      "continuity_risks[0]",
+      "continuity_risks[1]",
+      "continuity_risks[2]",
+      "cliche_or_taboo_signals[0]",
+      "cliche_or_taboo_signals[1]",
+      "cliche_or_taboo_signals[2]",
+      "repair_implication.downstream_use",
+      "repair_implication.repair_guidance",
+      "downstream_uses[0].guidance",
+      "downstream_uses[1].guidance",
+      "downstream_uses[2].guidance"
     ],
-    "shared_opener_fields": 1,
-    "shared_logic_fields": 0
+    "normalized_skeleton_method": "Lowercase each targeted string, preserve function words and punctuation, replace other lexical items with X/x placeholders, then compare signatures globally and within same-family / same-subtype pairs.",
+    "body_reuse_rules": [
+      "Explicitly scan for the merged-main action, interaction, and continuity triad starter families.",
+      "Measure five-word starter peaks, but treat them only as a secondary signal.",
+      "Measure normalized skeleton peaks across all targeted body fields so noun substitution cannot hide reuse.",
+      "Compare same-family and same-subtype pairs field-by-field using normalized skeleton signatures.",
+      "Apply the same skeleton logic to repair/downstream/editorial guidance fields so repeated imperative macros cannot pass through with new nouns."
+    ]
   },
-  "strongest_same_family_pair": {
-    "pair": [
-      "SLX-CERM-PREVIOLENCE-HUSH-V1",
-      "SLX-CERM-SURVEILLANCE-HANDOFF-V1"
-    ],
-    "shared_opener_fields": 1,
-    "shared_logic_fields": 0
-  },
-  "structural_diversity_assessment": {
-    "approach": "20 unique full-sentence architectures per field \u00d7 coprime index distribution guaranteeing no same-subtype and no same-family records share the same structure slot",
-    "result": "every same-subtype pair and every same-family pair gets a different structural approach for each tracked field",
-    "definition_unique_openers": 93,
-    "narrative_function_unique_openers": 31,
-    "overall_diversity_percentage": "20/100 = 20% minimum field-level opener uniqueness"
-  },
-  "pack_level_verdict": "combinatoric_grammar_eliminated_structural_diversity_achieved_human_review_still_required",
-  "notes": [
-    "Fifth corrective pass eliminated: rotating operator families, generic closers, stitched-field recipes, same-subtype slot substitution, and same-family chassis reuse.",
-    "Each record uses a unique angle derived from the specific intersection of its family environment and its subtype dramatic engine.",
-    "Field text is composed from 20 distinct sentence architectures distributed so no same-subtype or same-family pair shares a structure slot.",
-    "Opener peaks (4-11 at 5-word level) represent 89-96% uniqueness\u2014a fundamental structural change from prior passes where templates generated 80% repetition.",
-    "Human review remains required before promotion or integration: structural diversity is achieved but editorial quality judgment and prose refinement may still be needed."
+  "pack_level_verdict": "staging_only_full_pack_body_rewrite_complete_legacy_triads_removed_same_family_same_subtype_body_collisions_not_detected_by_current_audit_human_review_still_required",
+  "remaining_limitations": [
+    "The revised pack is still staging-only and has not been promoted, runtime-validated, or exercised by live code paths.",
+    "Five-word starter peaks still reach 10 in some fields because the rewrite keeps a finite set of editorial framings; the stronger control is the normalized body-skeleton audit, whose revised global peak is 3, whose repair/downstream guidance peak is 1, and whose same-family/same-subtype collision maxima are 0.",
+    "Human editorial review is still required for prose quality, factual judgment about scene craft claims, and downstream usefulness in prompt shaping or diagnostics.",
+    "Linked construct targets and support-strength values were not revalidated outside this staging-only corrective pass."
   ]
 }

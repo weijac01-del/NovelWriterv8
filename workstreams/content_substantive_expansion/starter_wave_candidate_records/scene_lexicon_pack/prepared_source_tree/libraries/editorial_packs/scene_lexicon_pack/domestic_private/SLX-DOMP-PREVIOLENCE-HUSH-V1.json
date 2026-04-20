@@ -25,24 +25,24 @@
     "photographs and personal objects encoding unspoken obligations"
   ],
   "action_affordances": [
-    "Accomplish the loaded stillness before physical aggression begins while caregiving duties interrupting at critical moments constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when objects carrying emotional debt forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while tomorrow-morning consequence hanging over tonight's choices introduces complications that threaten to scatter focus across competing environmental demands."
+    "In homes, the loaded stillness before physical aggression begins should arrive through workaround rather than direct command because caregiving duties interrupting at critical moments keeps editing the plan. The place should appear as an accomplice, saboteur, or reluctant broker before it ever looks picturesque.",
+    "Use objects carrying emotional debt to break the plan mid-stride and make characters show how quickly they can reconfigure. The scene needs the embarrassment or cost of being caught with the wrong tactic in hand.",
+    "The environment should create a chain reaction through tomorrow-morning consequence hanging over tonight's choices, not just a pile of unrelated hassles. That tightening keeps the action from reading like three interchangeable obstacles."
   ],
   "interaction_affordances": [
-    "Navigate authority when objects carrying emotional debt redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of tomorrow-morning consequence hanging over tonight's choices differently and therefore disagree about urgency.",
-    "Sustain trust when room ownership determining who gets privacy gives every participant reason to suspect the others of serving private rather than shared interests."
+    "The social beat starts where objects carrying emotional debt begins deciding whose certainty is usable and whose is dangerous. Let deference, defiance, and hesitation all answer to the same environmental rule.",
+    "Let the argument hinge on how characters interpret tomorrow-morning consequence hanging over tonight's choices, not on generic stubbornness. It also gives the disagreement a distinct internal logic.",
+    "The moment to watch is where room ownership determining who gets privacy turns shared purpose into parallel self-protection. The environment must be shaping the terms of faith, not merely hosting people who happen to distrust one another."
   ],
   "continuity_risks": [
-    "Track what characters learn about caregiving duties interrupting at critical moments\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how tension builds in what is not said or moved played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what objects carrying emotional debt means for available options going forward."
+    "What changes here is not only emotion but literacy in caregiving duties interrupting at critical moments. The scene should leave behind knowers, non-knowers, and people pretending to be one or the other.",
+    "Map how tension builds in what is not said or moved alters trust, leverage, and resentment across the cast. The record is useful only if it helps spot those silent reversions.",
+    "Write continuity as follow-through on objects carrying emotional debt: what cannot be undone, unseen, unsaid, or unspent now? Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where homes function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where the loaded stillness before physical aggression begins proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Call out versions where homes looks carefully observed yet never interferes with behavior. The sentence-level beauty test is irrelevant if the space changes nothing.",
+    "Do not accept an otherwise tense scene if the loaded stillness before physical aggression begins ignores the special pressures of homes. Keep this taboo explicit because polished drafts often hide it well.",
+    "Detail-only writing is still a defect; every notable environmental fact should cash out in decision, relation, or aftermath. The repair path begins wherever consequence stops following attention."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This record applies when later chapters don't carry forward what homes should have imposed during this scene. Send here when the environmental debt\u2014what caregiving duties interrupting at critical moments means for the future\u2014has been dropped.",
+    "downstream_use": "Homes has dropped out of the mechanics if characters complete, attempt, or survive the loaded stillness before physical aggression begins without visible reshaping from place. It means the chapter is spending setting language without earning setting consequence.",
     "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
-    "repair_guidance": "The repair targets moments of environmental amnesia\u2014where characters forget for a paragraph that caregiving duties interrupting at critical moments applies. Mark these moments and reintroduce the constraint's pressure, even if only through character awareness."
+    "repair_guidance": "Caregiving duties interrupting at critical moments or objects carrying emotional debt marks the missed revision point; begin there. The goal is to change what happens, not just how vividly the room is described."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Structure the prompt to prevent generic resolution: specify that the scene's ending must depend on a feature unique to homes. If the ending could work in any setting, the generation hasn't engaged the constraint."
+      "guidance": "Caregiving duties interrupting at critical moments or objects carrying emotional debt should anchor prompt language that forbids generic success. Use this to keep prompt shaping honest about what the record is actually for."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Note the environmental evidence trail: what physical proof of this scene's events does caregiving duties interrupting at critical moments preserve? Future scenes that reference this one must acknowledge what the space remembers."
+      "guidance": "Who read caregiving duties interrupting at critical moments, how tension builds in what is not said or moved landed, and what objects carrying emotional debt now governs make the aftermath auditable. This guidance is supposed to survive paraphrase because it tracks state change, not wording."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Flag any passage longer than a paragraph that contains no reference to caregiving duties interrupting at critical moments\u2014either the constraint has genuinely paused (explain why) or the draft has forgotten it (repair immediately)."
+      "guidance": "The easiest portability point in the scene is usually where the defect is hiding, so target that point. That makes the guidance much harder to satisfy with cosmetic patches."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-DOMP-PREVIOLENCE-HUSH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-DOMP-PREVIOLENCE-HUSH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

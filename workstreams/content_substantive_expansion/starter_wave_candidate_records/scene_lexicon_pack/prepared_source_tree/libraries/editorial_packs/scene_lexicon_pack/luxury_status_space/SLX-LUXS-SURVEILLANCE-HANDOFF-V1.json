@@ -25,24 +25,24 @@
     "temperature precisely maintained to signal controlled environment"
   ],
   "action_affordances": [
-    "Accomplish transferring observation responsibility without alerting the subject while exit requiring permission rather than ability constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when courtesy masking aggression forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while staff as intelligence network introduces complications that threaten to scatter focus across competing environmental demands."
+    "If transferring observation responsibility without alerting the subject lands cleanly on first pass, the scene is being written too generously; exit requiring permission rather than ability should complicate the opening move. A reader should feel the environment doing work, not posing for description.",
+    "The second action beat should turn on courtesy masking aggression: momentum is no good if the method no longer fits the space. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "When pressure starts to scatter attention, make staff as intelligence network the thread that keeps the scene from dissolving. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
-    "Navigate authority when courtesy masking aggression redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of staff as intelligence network differently and therefore disagree about urgency.",
-    "Sustain trust when reputation damage outweighing physical harm gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Use courtesy masking aggression to make authority feel situational, contested, and costly. The conversation should feel policed by place before it feels policed by personality.",
+    "Give each speaker a defensible reading of staff as intelligence network and let those readings jam against each other. If the scene still works after replacing the issue with generic urgency, it has not gone deep enough.",
+    "Use reputation damage outweighing physical harm to explain why even cooperative people start guarding information, posture, or timing. Otherwise the interaction defaults to stock paranoia and loses its setting logic."
   ],
   "continuity_risks": [
-    "Track what characters learn about exit requiring permission rather than ability\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how coordination gaps create vulnerability windows played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what courtesy masking aggression means for available options going forward."
+    "Treat exit requiring permission rather than ability as something characters either now know how to read or have conspicuously failed to read. A truthful sequel will treat this lesson as part of the character ledger.",
+    "The relationship ledger should show where coordination gaps create vulnerability windows made old habits impossible or newly tempting. This is how later scenes avoid sliding back into default settings.",
+    "Ask what the world now remembers because of courtesy masking aggression, then make later scenes live with that answer. If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where luxury venues function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where transferring observation responsibility without alerting the subject proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "A pretty paragraph about luxury venues is not enough if nobody has to make decisions through it. Scenic fluency is not the same as structural fluency.",
+    "The draft is cheating if transferring observation responsibility without alerting the subject reads as setting-agnostic with a few local nouns sprinkled over it. That is the difference between local color and structural dependence.",
+    "The prose goes false when it inventories environment without showing what those details force people to do differently. The draft should refuse to reward decorative precision on its own."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route revision here when the scene treats luxury venues as a problem to be overcome rather than a condition to be navigated\u2014when characters defeat the environment rather than learning to operate within its logic.",
+    "downstream_use": "Under-integrated scenes announce themselves when transferring observation responsibility without alerting the subject is present and place-pressure is not; route those scenes here. The fix has to target architecture, not merely add more description.",
     "failure_if_ignored": "Without correction, this scene trains future drafting to underestimate luxury venues\u2014each time the environment fails to constrain, the next scene has less reason to try environmental integration.",
-    "repair_guidance": "Revise the scene's ending to carry forward what exit requiring permission rather than ability means for the next scene\u2014don't let characters exit without the environmental knowledge and constraint they've acquired becoming part of their operational reality."
+    "repair_guidance": "At least one key decision needs to pass through exit requiring permission rather than ability, courtesy masking aggression, or courtesy masking aggression during repair. Extra sensory detail without this rewrite will simply hide the defect again."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "The prompt should produce output where the scene's physical arrangement\u2014who stands where, what's visible from where, what's audible\u2014is determined by exit requiring permission rather than ability rather than by dramatic convenience."
+      "guidance": "Exit requiring permission rather than ability or courtesy masking aggression should anchor prompt language that forbids generic success. A generation that ignores method change has failed even if its imagery is strong."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record the environmental knowledge gap: what do characters still not know about exit requiring permission rather than ability that will matter later? Future scenes can exploit this residual ignorance without violating continuity."
+      "guidance": "A later chapter should be checkable line by line against notes that preserve what this scene changed. A vague emotional note is not enough for later contradiction checks."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Test the scene against the removal criterion: if you deleted all environmental language and the remaining action/dialogue still worked as a scene, the integration hasn't been achieved. Revise until removal breaks the logic."
+      "guidance": "The moment the environment could be swapped out for a synonym without consequence is the moment to revise. This lane exists to keep revision from mistaking atmosphere for structure."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-LUXS-SURVEILLANCE-HANDOFF-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-LUXS-SURVEILLANCE-HANDOFF-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

@@ -25,24 +25,24 @@
     "darkness swallowing peripheral vision beyond torch radius"
   ],
   "action_affordances": [
-    "Accomplish issuing time-critical commands that must survive misinterpretation while one exit creating power asymmetry constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when sound travel making stealth difficult in tunnels forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while light sources becoming dependency and vulnerability introduces complications that threaten to scatter focus across competing environmental demands."
+    "Put the blockage onstage early: one exit creating power asymmetry should get a vote before issuing time-critical commands that must survive misinterpretation looks possible. The place should appear as an accomplice, saboteur, or reluctant broker before it ever looks picturesque.",
+    "Once the scene is moving, have sound travel making stealth difficult in tunnels force a revision in method rather than a simple rise in volume. Good adaptation here should reveal character judgment, not just plot motion.",
+    "Keep the sequence readable by tying every later complication back to light sources becoming dependency and vulnerability. Let characters feel trapped inside one logic, not three disconnected annoyances."
   ],
   "interaction_affordances": [
-    "Navigate authority when sound travel making stealth difficult in tunnels redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of light sources becoming dependency and vulnerability differently and therefore disagree about urgency.",
-    "Sustain trust when maps and local knowledge determining survival gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Build the conversation so sound travel making stealth difficult in tunnels quietly rearranges whose words carry weight. Every gain in voice ought to cost someone else silence, delay, or exposure.",
+    "Build the conflict so light sources becoming dependency and vulnerability divides attention, timing, and acceptable risk in different ways for different people. That complexity is harder to fake than louder dialogue.",
+    "Make maps and local knowledge determining survival alter what counts as a reassuring gesture; the usual signals should stop traveling cleanly. This is where the scene either earns its mistrust or falls into generic suspicion."
   ],
   "continuity_risks": [
-    "Track what characters learn about one exit creating power asymmetry\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how clarity degrades as urgency increases played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what sound travel making stealth difficult in tunnels means for available options going forward."
+    "Log the lesson around one exit creating power asymmetry as a durable capability gap, not a passing impression. Later scenes should expose both impossible expertise and impossible innocence on this point.",
+    "The relationship ledger should show where clarity degrades as urgency increases made old habits impossible or newly tempting. Call it a continuity issue whenever later dialogue assumes the old arrangement survived untouched.",
+    "The scene should leave material residue behind, and sound travel making stealth difficult in tunnels tells you which residue matters most. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where underground passages function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where issuing time-critical commands that must survive misinterpretation proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "The quickest false note is scenery treatment: underground passages described vividly but exerting no pressure on choice. Readers may enjoy the prose and still receive fake integration.",
+    "The subtype is underbuilt whenever issuing time-critical commands that must survive misinterpretation could be transplanted intact out of underground passages. Anything less invites the same defect under a cleaner prose surface.",
+    "If a sensory cue can be deleted without changing tactics or continuity, it was probably decorative filler. A record can be specific in vocabulary and still generic in architecture."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route here when the draft solves issuing time-critical commands that must survive misinterpretation once and the environment lets it stay solved. In underground passages, one exit creating power asymmetry should mean that solutions degrade, get contested, or produce new problems\u2014nothing stays fixed.",
+    "downstream_use": "Under-integrated scenes announce themselves when issuing time-critical commands that must survive misinterpretation is present and place-pressure is not; route those scenes here. That is a structural defect, not a cosmetic one.",
     "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
-    "repair_guidance": "Revise by adding one moment where issuing time-critical commands that must survive misinterpretation fails specifically because of one exit creating power asymmetry\u2014not because of character error or antagonist action, but because the environment itself denied a viable approach."
+    "repair_guidance": "Issuing time-critical commands that must survive misinterpretation is being treated as universal wherever the draft stops shaping it through underground passages; start repair at that drift point. Successful repair usually produces new residue for continuity to track later."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Frame the prompt so that clarity degrades as urgency increases interacts with one exit creating power asymmetry to create a problem neither could produce alone. The output should demonstrate combination-specific difficulty, not generic stacking of problems."
+      "guidance": "The environmental problem should arrive first in the request, with issuing time-critical commands that must survive misinterpretation emerging inside it rather than floating above it. If the prompt can be reused unchanged in another family, it is too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Log competence ratings revealed: how well did each character navigate one exit creating power asymmetry? Future scenes where the same constraint appears should reflect demonstrated rather than assumed capability."
+      "guidance": "Who knows what now, who trusts whom less or more, and which options have closed should all be logged after this scene. The goal is portable verification, not portable phrasing."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Test the scene's sensory integration: are environmental details placed where they do operational work (informing decisions, revealing constraints) or where they do atmospheric work only? Convert atmospheric to operational."
+      "guidance": "Silent resets to default hierarchy, default tactic, or default trust logic are the stress points editorial review should probe. The important question is not whether the prose improved but whether the causality changed."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-SUBE-URGENT-INSTRUCTION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-SUBE-URGENT-INSTRUCTION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

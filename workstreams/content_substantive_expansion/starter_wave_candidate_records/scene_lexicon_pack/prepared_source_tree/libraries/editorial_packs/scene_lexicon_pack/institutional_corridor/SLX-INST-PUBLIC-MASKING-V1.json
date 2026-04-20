@@ -25,24 +25,24 @@
     "recycled air carrying institutional cleaning chemicals"
   ],
   "action_affordances": [
-    "Accomplish maintaining a social front while conducting covert operations beneath it while waiting time as bureaucratic weapon constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when form-filling as gatekeeping ritual forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while logged movements creating audit trails introduces complications that threaten to scatter focus across competing environmental demands."
+    "Treat maintaining a social front while conducting covert operations beneath it as a crooked task whose shape is set by waiting time as bureaucratic weapon. That is how the scene stops reading like a portable dramatic module.",
+    "The correction beat belongs to form-filling as gatekeeping ritual; show what characters drop, salvage, or repurpose because of it. That residue is what keeps the action from resetting to generic competence.",
+    "Anchor the later beats in logged movements creating audit trails so escalation feels cumulative rather than random. A strong version leaves no doubt about which environmental force kept the scene coherent."
   ],
   "interaction_affordances": [
-    "Navigate authority when form-filling as gatekeeping ritual redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of logged movements creating audit trails differently and therefore disagree about urgency.",
-    "Sustain trust when jurisdictional boundaries splitting authority mid-conversation gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Let form-filling as gatekeeping ritual redraw rank in real time instead of leaving hierarchy fixed from the first line. The space should mediate credibility the same way it mediates movement.",
+    "Treat logged movements creating audit trails as the source of rival obligations, not just rival opinions. The split should keep echoing after the line-level quarrel ends.",
+    "Show how jurisdictional boundaries splitting authority mid-conversation tempts each participant toward private insurance against collective failure. Once that incentive is visible, later fractures have somewhere honest to grow from."
   ],
   "continuity_risks": [
-    "Track what characters learn about waiting time as bureaucratic weapon\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how the cost of maintaining the mask keeps rising played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what form-filling as gatekeeping ritual means for available options going forward."
+    "Knowledge gained about waiting time as bureaucratic weapon should become part of the cast map, not evaporate after the scene ends. This is one of the places where setting-specific continuity becomes testable.",
+    "Map how the cost of maintaining the mask keeps rising alters trust, leverage, and resentment across the cast. That residue might be subtle, but it must be legible.",
+    "A later scene should be able to trip over the residue left by form-filling as gatekeeping ritual. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where institutional buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where maintaining a social front while conducting covert operations beneath it proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Reject any draft that lets institutional buildings sit in the frame like tasteful background art. If the location could be swapped for another with no rewrite, stop the pass there.",
+    "One recurring cheat is generic execution of maintaining a social front while conducting covert operations beneath it followed by a decorative reminder that the scene is in institutional buildings. Editors can test this by imagined transplantation, and the scene should fail that test when it is truly grounded.",
+    "Look for places where the environment is named, then forgotten as soon as plot starts moving. When detail and action part ways, the scene is already weakening."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "The downstream signal: characters act as though their standard approach to maintaining a social front while conducting covert operations beneath it works here without modification. In reality, waiting time as bureaucratic weapon should force adaptation\u2014drafts that skip that adaptation belong here.",
+    "downstream_use": "Institutional buildings has dropped out of the mechanics if characters complete, attempt, or survive maintaining a social front while conducting covert operations beneath it without visible reshaping from place. The draft has atmosphere, but not yet an environment-driven event model.",
     "failure_if_ignored": "Skipping this produces a scene where competence at maintaining a social front while conducting covert operations beneath it is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "Locate the moment where the cost of maintaining the mask keeps rising demands action and verify that waiting time as bureaucratic weapon is visible in how that action is shaped. If characters respond to dramatic pressure without environmental awareness, that's the repair point."
+    "repair_guidance": "Where institutional buildings was noticed but not obeyed, revision should work outward from that failed causal link. This should yield a different event, not a better-decorated copy of the old one."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Frame the request around demonstrated failure: the prompt should require showing how a standard approach to maintaining a social front while conducting covert operations beneath it breaks down in institutional buildings before showing the adapted approach that works under waiting time as bureaucratic weapon."
+      "guidance": "The environmental problem should arrive first in the request, with maintaining a social front while conducting covert operations beneath it emerging inside it rather than floating above it. The resulting prose should read as though the environment kept rewriting the options."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record what each character now knows about waiting time as bureaucratic weapon that they didn't know before. This knowledge asymmetry shapes future interactions\u2014characters who were present know things absent ones don't."
+      "guidance": "Waiting time as bureaucratic weapon, the cost of maintaining the mask keeps rising, and form-filling as gatekeeping ritual should all survive into the continuity log for this scene. Continuity only becomes real when the residue is concrete enough to test."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Test the scene's ending: does it carry forward what waiting time as bureaucratic weapon imposes? A scene that resolves its character drama while dropping its environmental obligations hasn't actually ended\u2014it's just stopped."
+      "guidance": "Dialogue, movement, and consequence all need to keep answering to institutional buildings past the opening description. That is the fastest way to expose polished scenes that still rely on borrowed structure."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-INST-PUBLIC-MASKING-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-INST-PUBLIC-MASKING-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

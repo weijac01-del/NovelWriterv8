@@ -1,46 +1,55 @@
-# Integration Notes — Fifth Corrective Pass
+# Integration Notes — Sixth Corrective Pass
 
 ## Status
 
-**Staging-only.** Not integration-ready. Not promotion-ready.
+**Staging-only.** Not promotion-ready. Not integration-ready.
 
-## What This Pass Changed
+## What the merged-main reinspection found
 
-1. **Eliminated combinatoric grammar**: The pack no longer uses rotating operator families (`note on`, `warning for`, `pressure on`, `angle on`, `test for`) as field-opening labels.
+The previous merged staging pack still carried generator-like body-field reuse beyond opener rotation.
 
-2. **Eliminated generic closers**: Recurring editorial slogans ("That is the logic this record is trying to preserve", "a good fix writes", etc.) have been removed entirely.
+- Action triad family still present across all 100 records: `Accomplish … / Adapt operations when … / Maintain coherence while …`
+- Interaction triad family still present across all 100 records: `Navigate authority … / Manage competing priorities … / Sustain trust …`
+- Continuity triad family still present across all 100 records: `Track … / Record … / Preserve …`
+- `interaction_affordances[1]`, `continuity_risks[0]`, `continuity_risks[1]`, `continuity_risks[2]`, and `cliche_or_taboo_signals[2]` still showed merged-main starter peaks of 100
+- Same-family strongest pair shared 9 normalized body-field skeletons: `SLX-CERM-AFTERSHOCK-TRIAGE-V1` / `SLX-CERM-FORCED-CONFESSION-V1`
+- Same-subtype strongest pair shared 7 normalized body-field skeletons: `SLX-CERM-FALSE-REASSURANCE-V1` / `SLX-TRNS-FALSE-REASSURANCE-V1`
 
-3. **Eliminated stitched-field recipes**: Fields no longer follow a predictable structure of (affordance sentence + continuity-risk sentence + generic closer).
+## What this corrective pass changed
 
-4. **Broke same-subtype cross-family templates**: Records sharing a subtype across families now use genuinely different sentence architectures, not slot-substituted shells.
+1. Reauthored the targeted body fields in all 100 staged records:
+   - `action_affordances`
+   - `interaction_affordances`
+   - `continuity_risks`
+   - `cliche_or_taboo_signals`
+   - `repair_implication.downstream_use`
+   - `repair_implication.repair_guidance`
+   - `downstream_uses[].guidance`
+2. Removed the merged-main action, interaction, and continuity triad starter families.
+3. Broke the named exemplar collisions:
+   - `SLX-DOMP-URGENT-INSTRUCTION-V1` / `SLX-URBN-URGENT-INSTRUCTION-V1`
+   - `SLX-DOMP-URGENT-INSTRUCTION-V1` / `SLX-DOMP-PUBLIC-MASKING-V1`
+4. Replaced opener-led audit claims with normalized body-skeleton comparison, plus same-family and same-subtype collision checks.
+5. Rewrote manifest language so it reports material reduction in generator-like reuse without claiming promotion readiness or runtime proof.
 
-5. **Broke same-family cross-subtype templates**: Records within a family now use genuinely different approaches, not family-first chassis with subtype variables swapped.
+## Revised staged-audit outcome
 
-6. **Structural distribution guarantee**: A coprime index distribution ensures no same-subtype and no same-family pair can share the same structural slot.
+- Legacy triad hits: 0 / 0 / 0
+- Revised global five-word starter peak: 10
+- Revised global normalized skeleton peak: 3
+- Revised same-family shared-skeleton maximum: 0
+- Revised same-subtype shared-skeleton maximum: 0
 
-## What Still Requires Human Review Before Integration
+## What this pass still does **not** claim
 
-1. **Editorial quality**: Structural diversity is achieved but prose quality, naturalness, and editorial utility have not been independently assessed.
+- No claim that the pack is live, promoted, or runtime-validated
+- No claim that prose quality has been independently editorially approved
+- No claim that linked constructs or support-strength values were re-audited outside this staging pass
+- No claim that finite editorial framings have disappeared entirely across unrelated records; the claim is narrower and honest: the current staging audit no longer finds same-family or same-subtype body-scaffold reuse in the targeted fields
 
-2. **Content accuracy**: The specific claims each record makes about what its family-subtype combination demands have not been verified against external editorial expertise.
+## Blockers before any future integration work
 
-3. **Runtime fitness**: Whether the text in each field actually serves its downstream purpose (prompt shaping, continuity tracking, revision targeting) has not been tested in a live pipeline.
-
-4. **Linked construct validity**: The linked_constructs references point to records that may not yet exist in the runtime library.
-
-5. **Provenance trail**: All records carry provenance pointing to the corrective staging pass; promotion would require updating provenance to reflect integration review.
-
-## Integration Blockers
-
-- No integration should occur without human editorial review
-- No promotion should occur without runtime validation against the prompt engine
-- No live deployment should occur without linked_construct resolution
-- The validator specified in `validator_design.md` should be implemented and run as a pre-integration gate
-
-## Path Forward
-
-1. Human reviewer reads a representative sample (minimum: the 3 named exemplar files plus 5 random selections)
-2. Validator is implemented and run against the full pack
-3. Any editorial quality issues found are addressed
-4. Promotion manifest is updated with review evidence
-5. Records are promoted to live library paths
+- Human editorial sample review
+- Validator implementation outside this staging artifact set if runtime gating is desired
+- Runtime usefulness review against actual prompt/diagnostic consumers
+- Linked-construct resolution checks in the live library lanes

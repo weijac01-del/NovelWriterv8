@@ -25,24 +25,24 @@
     "plaster dust drifting in any air movement near doorframes"
   ],
   "action_affordances": [
-    "Accomplish bargaining for position, access, or authority through display and concession while safe paths changing without warning constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when evidence degrading alongside the building forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while occupants defending territory through knowledge of collapse zones introduces complications that threaten to scatter focus across competing environmental demands."
+    "Treat bargaining for position, access, or authority through display and concession as a crooked task whose shape is set by safe paths changing without warning. Otherwise the draft is staging subtype business in borrowed scenery.",
+    "Once the scene is moving, have evidence degrading alongside the building force a revision in method rather than a simple rise in volume. The best version makes the altered method feel narrower, stranger, and more revealing than the original one.",
+    "Keep the sequence readable by tying every later complication back to occupants defending territory through knowledge of collapse zones. If the beats could be rearranged freely, the complication is not yet governing the sequence."
   ],
   "interaction_affordances": [
-    "Navigate authority when evidence degrading alongside the building redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of occupants defending territory through knowledge of collapse zones differently and therefore disagree about urgency.",
-    "Sustain trust when sound carrying unpredictably through damaged walls gives every participant reason to suspect the others of serving private rather than shared interests."
+    "The social beat starts where evidence degrading alongside the building begins deciding whose certainty is usable and whose is dangerous. The space should mediate credibility the same way it mediates movement.",
+    "When priorities split well, the reader can see why nobody gets to be simply unreasonable under occupants defending territory through knowledge of collapse zones. That complexity is harder to fake than louder dialogue.",
+    "Write trust as something the environment taxes through sound carrying unpredictably through damaged walls. Even brief suspicion should leave a measurable trace on later choices."
   ],
   "continuity_risks": [
-    "Track what characters learn about safe paths changing without warning\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how every gesture is simultaneously offer and threat played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what evidence degrading alongside the building means for available options going forward."
+    "Future scenes need to remember the education delivered by safe paths changing without warning. What matters is distribution of knowledge, not a vague aura of aftermath.",
+    "The key continuity question is which bond bent, hardened, or snapped because every gesture is simultaneously offer and threat. A changed alliance structure is one of the most portable-looking details unless continuity notes name it clearly.",
+    "Do not let the chapter close over the evidence trail attached to evidence degrading alongside the building. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where condemned buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where bargaining for position, access, or authority through display and concession proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "A pretty paragraph about condemned buildings is not enough if nobody has to make decisions through it. This warning matters even in otherwise polished prose.",
+    "Watch for portable competence: characters achieving bargaining for position, access, or authority through display and concession exactly as they would anywhere else. Keep this taboo explicit because polished drafts often hide it well.",
+    "If a sensory cue can be deleted without changing tactics or continuity, it was probably decorative filler. Readers feel this as hollowness even when they cannot name the reason."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route here when the draft narrates bargaining for position, access, or authority through display and concession as a problem characters brought with them rather than a problem the environment actively creates or transforms. The setting should be cause, not just context.",
+    "downstream_use": "Subtype tension without environmental obligation is the handoff pattern this note is built for. That is a structural defect, not a cosmetic one.",
     "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
-    "repair_guidance": "Find where the draft treats bargaining for position, access, or authority through display and concession as a character-driven problem and show how safe paths changing without warning makes it additionally (or primarily) a spatial problem. The character's will is necessary but insufficient\u2014the environment must be solved too."
+    "repair_guidance": "The paragraph that feels most transplantable is usually where condemned buildings has gone silent; rewrite that paragraph. Successful repair usually produces new residue for continuity to track later."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Build the request around aftermath as well as action: the output should show what safe paths changing without warning means for the characters' options after this scene, not just during it. Require forward-looking consequence."
+      "guidance": "Condemned buildings belongs in the prompt as a method problem, not a mood note; ask what it denies, offers, and forces characters to invent. Use this to keep prompt shaping honest about what the record is actually for."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track what was promised under environmental pressure: agreements made while constrained by safe paths changing without warning may be challenged once that constraint lifts\u2014continuity requires tracking which commitments were coerced."
+      "guidance": "This scene's evidence trail, social rearrangement, and narrowed options belong in diagnostics together. The goal is portable verification, not portable phrasing."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Check that the scene's time structure reflects safe paths changing without warning: environmental constraints create their own rhythm, and the scene's pacing should demonstrate that rather than overriding it with generic dramatic timing."
+      "guidance": "Environment has turned ornamental wherever the beat stops answering to causation from place; target that beat. An honest edit here usually creates new continuity residue as proof of change."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-DECA-STATUS-NEGOTIATION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-DECA-STATUS-NEGOTIATION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

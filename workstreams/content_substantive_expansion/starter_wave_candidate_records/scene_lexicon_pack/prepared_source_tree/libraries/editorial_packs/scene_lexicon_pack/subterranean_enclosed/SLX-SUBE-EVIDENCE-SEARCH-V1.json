@@ -25,24 +25,24 @@
     "darkness swallowing peripheral vision beyond torch radius"
   ],
   "action_affordances": [
-    "Accomplish locating, securing, or interpreting physical proof under time pressure while maps and local knowledge determining survival constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when one exit creating power asymmetry forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while sound travel making stealth difficult in tunnels introduces complications that threaten to scatter focus across competing environmental demands."
+    "The honest version of locating, securing, or interpreting physical proof under time pressure begins with characters discovering what maps and local knowledge determining survival forbids. The beat earns itself only once the setting has made characters pay for their preferred method.",
+    "The second action beat should turn on one exit creating power asymmetry: momentum is no good if the method no longer fits the space. This is the beat where the scene proves the place can change the method.",
+    "When pressure starts to scatter attention, make sound travel making stealth difficult in tunnels the thread that keeps the scene from dissolving. The scene should tighten, not sprawl, as this complication keeps making choices more expensive."
   ],
   "interaction_affordances": [
-    "Navigate authority when one exit creating power asymmetry redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of sound travel making stealth difficult in tunnels differently and therefore disagree about urgency.",
-    "Sustain trust when light sources becoming dependency and vulnerability gives every participant reason to suspect the others of serving private rather than shared interests."
+    "A good draft shows people testing the limits created by one exit creating power asymmetry rather than simply obeying a static order. Otherwise the dialogue belongs to some abstract argument stage, not this location.",
+    "Use sound travel making stealth difficult in tunnels to show why coordination fails even when everyone understands the stakes. If the scene still works after replacing the issue with generic urgency, it has not gone deep enough.",
+    "A convincing version lets light sources becoming dependency and vulnerability seed doubt before anyone openly lies. The environment must be shaping the terms of faith, not merely hosting people who happen to distrust one another."
   ],
   "continuity_risks": [
-    "Track what characters learn about maps and local knowledge determining survival\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how each object found reframes what came before played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what one exit creating power asymmetry means for available options going forward."
+    "What changes here is not only emotion but literacy in maps and local knowledge determining survival. That memory can surface as competence, caution, or shame, but it cannot vanish.",
+    "The story will ring false if each object found reframes what came before leaves no social residue beyond the page where it happened. That is why this field needs more than a ceremonial 'record the shift' gesture.",
+    "Preserve the concrete leftovers tied to one exit creating power asymmetry: witnesses, damage, spent cover, altered access, or changed timing. If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where underground passages function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where locating, securing, or interpreting physical proof under time pressure proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Atmosphere-only treatment is still failure; underground passages must alter tactics, not merely color them. The sentence-level beauty test is irrelevant if the space changes nothing.",
+    "Mark it false when locating, securing, or interpreting physical proof under time pressure remains mechanically identical before and after you imagine stripping away underground passages. A genuinely grounded scene becomes impossible to move whole.",
+    "The prose goes false when it inventories environment without showing what those details force people to do differently. Constraint, not garnish, is the requirement."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This applies when the scene reads as finished but carries unacknowledged environmental debt. Characters may feel done, but maps and local knowledge determining survival ensures consequences that the draft has failed to register.",
+    "downstream_use": "Locating, securing, or interpreting physical proof under time pressure can work dramatically and still fail environmentally; that is the use case for this downstream note. The fix has to target architecture, not merely add more description.",
     "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that underground passages never actually constrain anything.",
-    "repair_guidance": "Find the longest passage without environmental reference and ask why. If the characters are truly operating in a space governed by maps and local knowledge determining survival, their attention to it shouldn't lapse for extended stretches."
+    "repair_guidance": "Maps and local knowledge determining survival or one exit creating power asymmetry marks the missed revision point; begin there. Extra sensory detail without this rewrite will simply hide the defect again."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Require the generation to demonstrate environmental memory: what happens in this scene under maps and local knowledge determining survival should produce consequences that future prompts can and should reference."
+      "guidance": "Locating, securing, or interpreting physical proof under time pressure should be requested in a way that lets the place intervene in action rather than merely decorate description. This guidance is meant to survive noun swapping because it specifies causal structure."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track the scene's environmental footprint: what did characters change about underground passages that persists after they leave? The space carries their traces and those traces are available to future occupants or visitors."
+      "guidance": "'Important scene happened' is too soft; diagnostics should preserve the changes in understanding, relationship, and access. A vague emotional note is not enough for later contradiction checks."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Flag moments where the scene generates emotion independently of the environment. Ideally, the emotional intensity should be inseparable from the environmental pressure\u2014one fueling the other rather than running in parallel."
+      "guidance": "The paragraph where the scene could still happen elsewhere is the paragraph editorial targeting should attack first. This should help reviewers catch the defect before it hardens into later chapters."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-SUBE-EVIDENCE-SEARCH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-SUBE-EVIDENCE-SEARCH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

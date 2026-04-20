@@ -25,24 +25,24 @@
     "crowd compression at doors creating forced physical contact"
   ],
   "action_affordances": [
-    "Accomplish issuing time-critical commands that must survive misinterpretation while jurisdiction changing with each stop constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when countdown clocks removing negotiation time forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while vehicle movement creating now-or-never decision points introduces complications that threaten to scatter focus across competing environmental demands."
+    "Write the scene so issuing time-critical commands that must survive misinterpretation has to borrow leverage from jurisdiction changing with each stop instead of defeating it cleanly. That turn keeps the location load-bearing instead of decorative.",
+    "The second action beat should turn on countdown clocks removing negotiation time: momentum is no good if the method no longer fits the space. Readers should be able to point to the exact instant the place made the original method obsolete.",
+    "When pressure starts to scatter attention, make vehicle movement creating now-or-never decision points the thread that keeps the scene from dissolving. Readers should be able to trace the escalation with a finger and see why each beat grows from the previous one."
   ],
   "interaction_affordances": [
-    "Navigate authority when countdown clocks removing negotiation time redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of vehicle movement creating now-or-never decision points differently and therefore disagree about urgency.",
-    "Sustain trust when stranger density preventing private exchange gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Treat countdown clocks removing negotiation time as the social physics of the scene; characters who ignore it should immediately lose leverage. The scene gets sharper when status moves through concrete permission rather than labels.",
+    "The scene needs more than bickering: vehicle movement creating now-or-never decision points should create real procedural disagreement. If the scene still works after replacing the issue with generic urgency, it has not gone deep enough.",
+    "The scene's trust problem is not abstract betrayal but the pressure pattern formed by stranger density preventing private exchange. Good scenes let mistrust emerge from incentive, not from arbitrary darkness."
   ],
   "continuity_risks": [
-    "Track what characters learn about jurisdiction changing with each stop\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how clarity degrades as urgency increases played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what countdown clocks removing negotiation time means for available options going forward."
+    "Make later chapters answer a simple question: who now understands jurisdiction changing with each stop, and who is still guessing? What matters is distribution of knowledge, not a vague aura of aftermath.",
+    "Track the relational afterimage of clarity degrades as urgency increases rather than treating it as a self-contained dramatic flourish. The record is useful only if it helps spot those silent reversions.",
+    "Do not let the chapter close over the evidence trail attached to countdown clocks removing negotiation time. If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where transit hubs function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where issuing time-critical commands that must survive misinterpretation proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Call out versions where transit hubs looks carefully observed yet never interferes with behavior. The setting has to touch action, not just camera angle.",
+    "This record is not satisfied by subtype accuracy alone; issuing time-critical commands that must survive misinterpretation has to be rewritten by transit hubs. This standard keeps subtype tension tied to setting logic.",
+    "Look for places where the environment is named, then forgotten as soon as plot starts moving. Use it as a check against atmospheric overperformance."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "A draft belongs here when it achieves the right emotional intensity but hasn't earned environmental specificity. The diagnostic: does the resolution depend on something only transit hubs could provide or deny?",
+    "downstream_use": "When issuing time-critical commands that must survive misinterpretation lands on the page but the sequence still feels portable, route the draft here. The fix has to target architecture, not merely add more description.",
     "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
-    "repair_guidance": "Write one version where characters attempt issuing time-critical commands that must survive misinterpretation by their standard method, then show how jurisdiction changing with each stop redirects that attempt. The scene earns its specificity through demonstrated failure of the generic approach."
+    "repair_guidance": "The easiest-looking beat often hides the defect; make that beat pay the price exacted by transit hubs. This should yield a different event, not a better-decorated copy of the old one."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Build the prompt to require consequence: every action toward issuing time-critical commands that must survive misinterpretation must interact visibly with jurisdiction changing with each stop. Reject any output where the environment appears in description but disappears from decision-making."
+      "guidance": "Issuing time-critical commands that must survive misinterpretation should be prompted as a negotiation with location, and the request should name what transit hubs makes expensive. Prompt success here is measured by altered behavior, not richer description."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Flag the operational adaptations characters made under jurisdiction changing with each stop\u2014those workarounds become demonstrated capability or demonstrated failure that future scenes cannot ignore."
+      "guidance": "Who read jurisdiction changing with each stop, how clarity degrades as urgency increases landed, and what countdown clocks removing negotiation time now governs make the aftermath auditable. Continuity only becomes real when the residue is concrete enough to test."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Flag dialogue that ignores the speakers' physical circumstances. Characters in transit hubs under jurisdiction changing with each stop should never sound like they're speaking in an empty room\u2014the environment should be audible in their speech."
+      "guidance": "Environment has turned ornamental wherever the beat stops answering to causation from place; target that beat. That makes the guidance much harder to satisfy with cosmetic patches."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-TRNS-URGENT-INSTRUCTION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-TRNS-URGENT-INSTRUCTION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

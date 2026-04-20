@@ -25,24 +25,24 @@
     "warning klaxons competing with conversation at close range"
   ],
   "action_affordances": [
-    "Accomplish locating, securing, or interpreting physical proof under time pressure while shift logs recording everything that happens on the floor constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when lockout procedures constraining movement forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while noise levels forcing physical proximity for communication introduces complications that threaten to scatter focus across competing environmental demands."
+    "If locating, securing, or interpreting physical proof under time pressure lands cleanly on first pass, the scene is being written too generously; shift logs recording everything that happens on the floor should complicate the opening move. Let the eventual solution carry fingerprints from the obstacle rather than erase it.",
+    "Use lockout procedures constraining movement to break the plan mid-stride and make characters show how quickly they can reconfigure. If nobody has to revise behavior, the environment is not yet exerting pressure.",
+    "The environment should create a chain reaction through noise levels forcing physical proximity for communication, not just a pile of unrelated hassles. This is where the setting proves it can coordinate chaos rather than merely decorate it."
   ],
   "interaction_affordances": [
-    "Navigate authority when lockout procedures constraining movement redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of noise levels forcing physical proximity for communication differently and therefore disagree about urgency.",
-    "Sustain trust when contamination zones creating hard boundaries gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Use lockout procedures constraining movement to make authority feel situational, contested, and costly. The conversation should feel policed by place before it feels policed by personality.",
+    "Competing priorities read best when noise levels forcing physical proximity for communication makes every person partially right and operationally incompatible. It also gives the disagreement a distinct internal logic.",
+    "Let contamination zones creating hard boundaries make generosity look risky, not merely difficult. Good scenes let mistrust emerge from incentive, not from arbitrary darkness."
   ],
   "continuity_risks": [
-    "Track what characters learn about shift logs recording everything that happens on the floor\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how each object found reframes what came before played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what lockout procedures constraining movement means for available options going forward."
+    "Make later chapters answer a simple question: who now understands shift logs recording everything that happens on the floor, and who is still guessing? This is more precise than a generic 'remember the scene' note.",
+    "The relationship ledger should show where each object found reframes what came before made old habits impossible or newly tempting. Even reconciliation has to move through the scar created here.",
+    "Continuity here is logistical as much as emotional; keep the downstream limits created by lockout procedures constraining movement. Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where industrial sites function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where locating, securing, or interpreting physical proof under time pressure proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Beware of drafts that turn industrial sites into mood lighting for subtype business. The setting has to touch action, not just camera angle.",
+    "Mark it false when locating, securing, or interpreting physical proof under time pressure remains mechanically identical before and after you imagine stripping away industrial sites. That is the difference between local color and structural dependence.",
+    "Operational silence after vivid description is a stronger warning sign than thin description by itself. Constraint, not garnish, is the requirement."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Flag revision when the scene's difficulty comes from character conflict alone, without environmental contribution. The repair reconnects the difficulty to shift logs recording everything that happens on the floor\u2014makes the setting the scene's co-author.",
+    "downstream_use": "Under-integrated scenes announce themselves when locating, securing, or interpreting physical proof under time pressure is present and place-pressure is not; route those scenes here. It means the chapter is spending setting language without earning setting consequence.",
     "failure_if_ignored": "Without this repair, the scene teaches the reader that industrial sites are decoration\u2014undermining every future scene that needs the reader to take environmental constraint seriously.",
-    "repair_guidance": "Revise by tracking physical causation: what can characters actually do given their position, their visibility, and the specific constraints of shift logs recording everything that happens on the floor? Remove any action that requires the environment to be transparent."
+    "repair_guidance": "The easiest-looking beat often hides the defect; make that beat pay the price exacted by industrial sites. The scene is fixed when the environment can no longer be removed without rewriting outcomes."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "The prompt must produce output where environmental constraint is audible in dialogue and visible in decision-making\u2014not just present in setting paragraphs. Specify that characters should reference shift logs recording everything that happens on the floor through action, not exposition."
+      "guidance": "Industrial sites needs to appear in the request as a source of blocked tactics, altered timing, and costly workaround. A generation that ignores method change has failed even if its imagery is strong."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Log the debts created: what does shift logs recording everything that happens on the floor mean these characters now owe\u2014to the environment, to its other occupants, to the consequences they deferred? Future scenes must honor these debts."
+      "guidance": "Shift logs recording everything that happens on the floor, each object found reframes what came before, and lockout procedures constraining movement should all survive into the continuity log for this scene. That is why this lane names social and logistical debts separately."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Verify that at least one character error in the scene is environmental rather than interpersonal\u2014someone misjudging shift logs recording everything that happens on the floor rather than misjudging a person. The setting should create its own category of mistake."
+      "guidance": "Any vivid detail floating free of decision or aftermath should attract editorial attention immediately. Use it to catch revisions that smooth the prose without changing the event logic."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-INDH-EVIDENCE-SEARCH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-INDH-EVIDENCE-SEARCH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

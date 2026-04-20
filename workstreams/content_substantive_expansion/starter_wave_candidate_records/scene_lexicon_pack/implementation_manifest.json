@@ -1,34 +1,41 @@
 {
-  "manifest_version": "5.0",
+  "manifest_version": "6.0",
   "package": "scene_lexicon_pack",
   "status": "staging_only",
   "record_count": 100,
-  "corrective_pass": "fifth",
-  "comparison_baseline": "e1c0d58 (fourth corrective pass)",
+  "corrective_pass": "sixth",
+  "comparison_baseline": "merged main fifth corrective pass",
   "structural_claims": {
-    "operator_rotation_eliminated": true,
-    "generic_closers_eliminated": true,
-    "stitched_field_recipes_eliminated": true,
-    "same_subtype_slot_substitution_eliminated": true,
-    "same_family_chassis_reuse_eliminated": true,
-    "structural_distribution_guaranteed": true
+    "merged_main_action_triad_family_present": true,
+    "merged_main_interaction_triad_family_present": true,
+    "merged_main_continuity_triad_family_present": true,
+    "revised_action_triad_family_removed": true,
+    "revised_interaction_triad_family_removed": true,
+    "revised_continuity_triad_family_removed": true,
+    "revised_same_subtype_body_scaffold_reuse_detected": false,
+    "revised_same_family_body_scaffold_reuse_detected": false,
+    "revised_repair_macro_skeleton_peak_below_two": true,
+    "generator_like_reuse_materially_reduced": true
   },
   "metrics": {
-    "max_opener_peak_5word": 11,
-    "max_same_subtype_shared_openers": 1,
-    "max_same_family_shared_openers": 1,
-    "operator_label_patterns_found": 0,
-    "generic_closer_matches": 0
+    "merged_main_max_5word_peak": 100,
+    "merged_main_max_skeleton_peak": 100,
+    "merged_main_same_subtype_shared_skeleton_fields_max": 7,
+    "merged_main_same_family_shared_skeleton_fields_max": 9,
+    "revised_max_5word_peak": 10,
+    "revised_max_skeleton_peak": 3,
+    "revised_same_subtype_shared_skeleton_fields_max": 0,
+    "revised_same_family_shared_skeleton_fields_max": 0
   },
   "remaining_limitations": [
-    "Opener peaks at 5-word level reach 11 (11%) for prompt_guidance and 10 (10%) for repair_downstream_use; these represent structural pool sharing at the 5-word prefix level but differentiate at 6+ words.",
-    "Structural diversity uses 20 distinct architectures per field\u2014genuinely different but finite; a larger pool would further reduce peaks.",
-    "Editorial quality, content accuracy, and runtime fitness have not been independently validated.",
-    "Linked construct targets may not exist in the live library yet."
+    "The revised pack is still staging-only and has not been promoted, runtime-validated, or exercised by live code paths.",
+    "Five-word starter peaks still reach 10 in some fields because the rewrite keeps a finite set of editorial framings; the stronger control is the normalized body-skeleton audit, whose revised global peak is 3, whose repair/downstream guidance peak is 1, and whose same-family/same-subtype collision maxima are 0.",
+    "Human editorial review is still required for prose quality, factual judgment about scene craft claims, and downstream usefulness in prompt shaping or diagnostics.",
+    "Linked construct targets and support-strength values were not revalidated outside this staging-only corrective pass."
   ],
   "promotion_readiness": false,
   "integration_readiness": false,
   "human_review_required": true,
   "validator_implementation_required": true,
-  "notes": "Fifth corrective pass broke the combinatoric grammar that was the primary remaining defect. The pack now uses genuinely varied sentence architectures rather than rotating among a small operator vocabulary. Peaks remain because the structural pool is finite (20 per field) but the distribution guarantees no same-subtype or same-family pair reuses a structure."
+  "notes": "This sixth corrective pass reauthored the targeted body fields across all 100 staged records, removed the merged-main action/interaction/continuity triad families, and replaced opener-only checks with normalized skeleton, same-family, same-subtype, and repair-macro collision reporting. It does not claim runtime readiness or full editorial perfection."
 }

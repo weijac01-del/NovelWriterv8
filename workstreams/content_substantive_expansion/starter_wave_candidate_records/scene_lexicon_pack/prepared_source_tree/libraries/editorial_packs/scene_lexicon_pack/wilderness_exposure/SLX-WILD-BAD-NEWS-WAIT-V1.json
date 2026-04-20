@@ -25,24 +25,24 @@
     "sky light shifting as the only reliable time signal"
   ],
   "action_affordances": [
-    "Accomplish enduring the interval before confirmation of feared information while supply limits creating zero-sum resource conflicts constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when isolation removing witness and rescue simultaneously forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while terrain dictating pace regardless of urgency introduces complications that threaten to scatter focus across competing environmental demands."
+    "Treat enduring the interval before confirmation of feared information as a crooked task whose shape is set by supply limits creating zero-sum resource conflicts. When the workaround finally appears, it should feel specific to this place's habits and limits.",
+    "The correction beat belongs to isolation removing witness and rescue simultaneously; show what characters drop, salvage, or repurpose because of it. Good adaptation here should reveal character judgment, not just plot motion.",
+    "Anchor the later beats in terrain dictating pace regardless of urgency so escalation feels cumulative rather than random. Let characters feel trapped inside one logic, not three disconnected annoyances."
   ],
   "interaction_affordances": [
-    "Navigate authority when isolation removing witness and rescue simultaneously redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of terrain dictating pace regardless of urgency differently and therefore disagree about urgency.",
-    "Sustain trust when weather foreclosure eliminating options mid-scene gives every participant reason to suspect the others of serving private rather than shared interests."
+    "The social beat starts where isolation removing witness and rescue simultaneously begins deciding whose certainty is usable and whose is dangerous. The space should mediate credibility the same way it mediates movement.",
+    "Build the conflict so terrain dictating pace regardless of urgency divides attention, timing, and acceptable risk in different ways for different people. The split should keep echoing after the line-level quarrel ends.",
+    "Make weather foreclosure eliminating options mid-scene alter what counts as a reassuring gesture; the usual signals should stop traveling cleanly. Once that incentive is visible, later fractures have somewhere honest to grow from."
   ],
   "continuity_risks": [
-    "Track what characters learn about supply limits creating zero-sum resource conflicts\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how anticipatory dread distorts all other activity played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what isolation removing witness and rescue simultaneously means for available options going forward."
+    "Knowledge gained about supply limits creating zero-sum resource conflicts should become part of the cast map, not evaporate after the scene ends. Later scenes should expose both impossible expertise and impossible innocence on this point.",
+    "The key continuity question is which bond bent, hardened, or snapped because anticipatory dread distorts all other activity. That residue might be subtle, but it must be legible.",
+    "The scene should leave material residue behind, and isolation removing witness and rescue simultaneously tells you which residue matters most. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where open terrain function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where enduring the interval before confirmation of feared information proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Beware of drafts that turn open terrain into mood lighting for subtype business. If the location could be swapped for another with no rewrite, stop the pass there.",
+    "One recurring cheat is generic execution of enduring the interval before confirmation of feared information followed by a decorative reminder that the scene is in open terrain. Keep this taboo explicit because polished drafts often hide it well.",
+    "The prose goes false when it inventories environment without showing what those details force people to do differently. When detail and action part ways, the scene is already weakening."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "The downstream signal: characters act as though their standard approach to enduring the interval before confirmation of feared information works here without modification. In reality, supply limits creating zero-sum resource conflicts should force adaptation\u2014drafts that skip that adaptation belong here.",
+    "downstream_use": "Subtype tension without environmental obligation is the handoff pattern this note is built for. The draft has atmosphere, but not yet an environment-driven event model.",
     "failure_if_ignored": "Skipping this produces a scene where competence at enduring the interval before confirmation of feared information is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "Locate the moment where anticipatory dread distorts all other activity demands action and verify that supply limits creating zero-sum resource conflicts is visible in how that action is shaped. If characters respond to dramatic pressure without environmental awareness, that's the repair point."
+    "repair_guidance": "Where open terrain was noticed but not obeyed, revision should work outward from that failed causal link. Extra sensory detail without this rewrite will simply hide the defect again."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Frame the request around demonstrated failure: the prompt should require showing how a standard approach to enduring the interval before confirmation of feared information breaks down in open terrain before showing the adapted approach that works under supply limits creating zero-sum resource conflicts."
+      "guidance": "The environmental problem should arrive first in the request, with enduring the interval before confirmation of feared information emerging inside it rather than floating above it. Use this to keep prompt shaping honest about what the record is actually for."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record what each character now knows about supply limits creating zero-sum resource conflicts that they didn't know before. This knowledge asymmetry shapes future interactions\u2014characters who were present know things absent ones don't."
+      "guidance": "New competence or ignorance, altered alliance map, and leftover practical limits should all be named in the continuity record. A vague emotional note is not enough for later contradiction checks."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Test the scene's ending: does it carry forward what supply limits creating zero-sum resource conflicts imposes? A scene that resolves its character drama while dropping its environmental obligations hasn't actually ended\u2014it's just stopped."
+      "guidance": "Silent resets to default hierarchy, default tactic, or default trust logic are the stress points editorial review should probe. That is the fastest way to expose polished scenes that still rely on borrowed structure."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-WILD-BAD-NEWS-WAIT-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-WILD-BAD-NEWS-WAIT-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

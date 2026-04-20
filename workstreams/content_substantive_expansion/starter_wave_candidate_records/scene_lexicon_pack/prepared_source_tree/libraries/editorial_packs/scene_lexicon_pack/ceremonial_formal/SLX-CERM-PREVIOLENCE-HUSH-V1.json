@@ -25,24 +25,24 @@
     "candlelight cutting vertical shadows across processional lines"
   ],
   "action_affordances": [
-    "Accomplish the loaded stillness before physical aggression begins while audience memory functioning as court record constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when witness hierarchy constraining who may speak forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while protocol timing overriding urgency introduces complications that threaten to scatter focus across competing environmental demands."
+    "Write the scene so the loaded stillness before physical aggression begins has to borrow leverage from audience memory functioning as court record instead of defeating it cleanly. What matters is not difficulty in the abstract but difficulty created by this exact environment.",
+    "Treat witness hierarchy constraining who may speak as the moment the room rewrites the instructions for the loaded stillness before physical aggression begins. That change is where the setting starts differentiating skill from wishful thinking.",
+    "Coherence comes from showing how protocol timing overriding urgency keeps reordering priorities while the loaded stillness before physical aggression begins is still unfinished. That through-line is what turns pressure into structure."
   ],
   "interaction_affordances": [
-    "Navigate authority when witness hierarchy constraining who may speak redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of protocol timing overriding urgency differently and therefore disagree about urgency.",
-    "Sustain trust when symbolic violations carrying legal weight gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Treat witness hierarchy constraining who may speak as the social physics of the scene; characters who ignore it should immediately lose leverage. The scene gets sharper when status moves through concrete permission rather than labels.",
+    "Do not flatten disagreement into tone alone; use protocol timing overriding urgency to give each participant a different definition of the urgent thing. That is how the scene avoids looking like subtype labels pasted onto a stock argument.",
+    "Trust should fray along the fault line created by symbolic violations carrying legal weight; suspicion needs a setting-specific reason to grow. Otherwise the interaction defaults to stock paranoia and loses its setting logic."
   ],
   "continuity_risks": [
-    "Track what characters learn about audience memory functioning as court record\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how tension builds in what is not said or moved played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what witness hierarchy constraining who may speak means for available options going forward."
+    "Treat audience memory functioning as court record as something characters either now know how to read or have conspicuously failed to read. Ignore it and the story starts rewriting its own learning curve.",
+    "Track the relational afterimage of tension builds in what is not said or moved rather than treating it as a self-contained dramatic flourish. Even reconciliation has to move through the scar created here.",
+    "Save the practical consequences of witness hierarchy constraining who may speak, not just the feeling that something intense occurred. This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where ritual halls function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where the loaded stillness before physical aggression begins proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Reject any draft that lets ritual halls sit in the frame like tasteful background art. Scenic fluency is not the same as structural fluency.",
+    "Do not accept an otherwise tense scene if the loaded stillness before physical aggression begins ignores the special pressures of ritual halls. This standard keeps subtype tension tied to setting logic.",
+    "Finally, distrust sensory detail that never bends choice, timing, trust, or consequence. The repair path begins wherever consequence stops following attention."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This applies when the scene reads as finished but carries unacknowledged environmental debt. Characters may feel done, but audience memory functioning as court record ensures consequences that the draft has failed to register.",
+    "downstream_use": "When the loaded stillness before physical aggression begins lands on the page but the sequence still feels portable, route the draft here. What needs repair is the causal chain between environment and outcome.",
     "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that ritual halls never actually constrain anything.",
-    "repair_guidance": "Find the longest passage without environmental reference and ask why. If the characters are truly operating in a space governed by audience memory functioning as court record, their attention to it shouldn't lapse for extended stretches."
+    "repair_guidance": "At least one key decision needs to pass through audience memory functioning as court record, witness hierarchy constraining who may speak, or witness hierarchy constraining who may speak during repair. Only after that structural repair should you worry about polishing sentences."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Require the generation to demonstrate environmental memory: what happens in this scene under audience memory functioning as court record should produce consequences that future prompts can and should reference."
+      "guidance": "The loaded stillness before physical aggression begins should be requested in a way that lets the place intervene in action rather than merely decorate description. Prompt success here is measured by altered behavior, not richer description."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track the scene's environmental footprint: what did characters change about ritual halls that persists after they leave? The space carries their traces and those traces are available to future occupants or visitors."
+      "guidance": "New competence or ignorance, altered alliance map, and leftover practical limits should all be named in the continuity record. That is how aftermath becomes something editors can actually verify."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Flag moments where the scene generates emotion independently of the environment. Ideally, the emotional intensity should be inseparable from the environmental pressure\u2014one fueling the other rather than running in parallel."
+      "guidance": "Where the scene regains generic competence after briefly acknowledging the setting is where revision should concentrate. Use it to catch revisions that smooth the prose without changing the event logic."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-CERM-PREVIOLENCE-HUSH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-CERM-PREVIOLENCE-HUSH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

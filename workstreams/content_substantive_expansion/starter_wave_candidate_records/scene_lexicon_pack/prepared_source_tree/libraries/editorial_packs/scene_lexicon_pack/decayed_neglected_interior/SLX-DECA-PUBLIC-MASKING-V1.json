@@ -25,24 +25,24 @@
     "plaster dust drifting in any air movement near doorframes"
   ],
   "action_affordances": [
-    "Accomplish maintaining a social front while conducting covert operations beneath it while evidence degrading alongside the building constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when occupants defending territory through knowledge of collapse zones forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while sound carrying unpredictably through damaged walls introduces complications that threaten to scatter focus across competing environmental demands."
+    "If maintaining a social front while conducting covert operations beneath it lands cleanly on first pass, the scene is being written too generously; evidence degrading alongside the building should complicate the opening move. Success ought to look negotiated with the space, not imported from a neutral room.",
+    "Use occupants defending territory through knowledge of collapse zones as a test of competence: who notices the shift fastest, and who keeps acting as though the first plan still exists? This is the beat where the scene proves the place can change the method.",
+    "The scene gains shape when sound carrying unpredictably through damaged walls keeps turning partial fixes into fresh trouble. The scene should tighten, not sprawl, as this complication keeps making choices more expensive."
   ],
   "interaction_affordances": [
-    "Navigate authority when occupants defending territory through knowledge of collapse zones redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of sound carrying unpredictably through damaged walls differently and therefore disagree about urgency.",
-    "Sustain trust when safe paths changing without warning gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Use occupants defending territory through knowledge of collapse zones to make authority feel situational, contested, and costly. The conversation should feel policed by place before it feels policed by personality.",
+    "Use sound carrying unpredictably through damaged walls to show why coordination fails even when everyone understands the stakes. This gives the interaction architecture beyond who raises their voice first.",
+    "A convincing version lets safe paths changing without warning seed doubt before anyone openly lies. The reader should be able to say exactly why trust costs more here than elsewhere."
   ],
   "continuity_risks": [
-    "Track what characters learn about evidence degrading alongside the building\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how the cost of maintaining the mask keeps rising played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what occupants defending territory through knowledge of collapse zones means for available options going forward."
+    "The continuity burden here is epistemic: after this scene, not everyone knows the same thing about evidence degrading alongside the building. That memory can surface as competence, caution, or shame, but it cannot vanish.",
+    "The relationship ledger should show where the cost of maintaining the mask keeps rising made old habits impossible or newly tempting. The record is useful only if it helps spot those silent reversions.",
+    "Preserve the concrete leftovers tied to occupants defending territory through knowledge of collapse zones: witnesses, damage, spent cover, altered access, or changed timing. When the carry-forward list is missing, everything after the scene becomes suspiciously convenient."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where condemned buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where maintaining a social front while conducting covert operations beneath it proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "One taboo is environmental courtesy: writing condemned buildings as though it politely stays out of the way. Strong detail without operational consequence is still underwritten scene work.",
+    "A scene can hit the right subtype notes for maintaining a social front while conducting covert operations beneath it and still fail if the same beat would work unchanged in neutral space. That is the difference between local color and structural dependence.",
+    "A common cheat is to mention the space at paragraph openings and then write the next beats as if those details had no power. This warning is meant to catch that mismatch."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This targets the specific failure where setting enters through the senses but exits before affecting choice. Route here when condemned buildings are well-described but operationally invisible.",
+    "downstream_use": "Under-integrated scenes announce themselves when maintaining a social front while conducting covert operations beneath it is present and place-pressure is not; route those scenes here. That leaves the scene polished and still structurally false.",
     "failure_if_ignored": "If ignored, the draft conflates emotional conviction with physical possibility\u2014characters achieve maintaining a social front while conducting covert operations beneath it through determination rather than through actually solving the environmental problem.",
-    "repair_guidance": "The fix: identify each line of dialogue that could happen anywhere and rewrite it so that evidence degrading alongside the building is audible in the speaker's constraints, timing, or word choice. Setting must enter through speech, not just description."
+    "repair_guidance": "The scene's cleanest success usually shows where evidence degrading alongside the building or sound carrying unpredictably through damaged walls should have distorted the result. A repaired version should fail the relocation test immediately."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Structure the prompt so that the cost of maintaining the mask keeps rising and evidence degrading alongside the building are both active constraints. The output should show characters managing both simultaneously\u2014neither can be solved independently without consequences from the other."
+      "guidance": "Maintaining a social front while conducting covert operations beneath it should be requested in a way that lets the place intervene in action rather than merely decorate description. A generation that ignores method change has failed even if its imagery is strong."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track the physical state of the environment after the scene: what changed, what was consumed, what was revealed. Future scenes in or near condemned buildings must account for these changes."
+      "guidance": "Literacy in evidence degrading alongside the building, fallout from the cost of maintaining the mask keeps rising, and carry-forward under occupants defending territory through knowledge of collapse zones are the minimum diagnostic bundle. If the ledger cannot catch silent reset, it is too soft."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Check that evidence degrading alongside the building appears in the scene's structure (what happens when, what's possible) rather than only in its decoration (what things look like). Structural integration is the standard; atmospheric inclusion is insufficient."
+      "guidance": "The paragraph where the scene could still happen elsewhere is the paragraph editorial targeting should attack first. That makes the guidance much harder to satisfy with cosmetic patches."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-DECA-PUBLIC-MASKING-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-DECA-PUBLIC-MASKING-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

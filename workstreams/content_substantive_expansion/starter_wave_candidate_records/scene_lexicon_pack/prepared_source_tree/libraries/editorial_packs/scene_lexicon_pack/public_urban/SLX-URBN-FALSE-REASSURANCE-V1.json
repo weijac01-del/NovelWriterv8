@@ -25,24 +25,24 @@
     "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Accomplish offering comfort that conceals genuine danger from the recipient while exit routes depending on traffic and pedestrian flow constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when bystander phones recording without consent forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while crowd momentum overriding individual intent introduces complications that threaten to scatter focus across competing environmental demands."
+    "Write the scene so offering comfort that conceals genuine danger from the recipient has to borrow leverage from exit routes depending on traffic and pedestrian flow instead of defeating it cleanly. Otherwise the draft is staging subtype business in borrowed scenery.",
+    "Use bystander phones recording without consent to break the plan mid-stride and make characters show how quickly they can reconfigure. That residue is what keeps the action from resetting to generic competence.",
+    "The environment should create a chain reaction through crowd momentum overriding individual intent, not just a pile of unrelated hassles. A strong version leaves no doubt about which environmental force kept the scene coherent."
   ],
   "interaction_affordances": [
-    "Navigate authority when bystander phones recording without consent redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of crowd momentum overriding individual intent differently and therefore disagree about urgency.",
-    "Sustain trust when noise requiring physical closeness for private exchange gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Treat bystander phones recording without consent as the social physics of the scene; characters who ignore it should immediately lose leverage. The scene gets sharper when status moves through concrete permission rather than labels.",
+    "Treat crowd momentum overriding individual intent as the source of rival obligations, not just rival opinions. It also gives the disagreement a distinct internal logic.",
+    "Show how noise requiring physical closeness for private exchange tempts each participant toward private insurance against collective failure. The reader should be able to say exactly why trust costs more here than elsewhere."
   ],
   "continuity_risks": [
-    "Track what characters learn about exit routes depending on traffic and pedestrian flow\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how the gap between stated safety and actual risk widens visibly played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what bystander phones recording without consent means for available options going forward."
+    "The continuity burden here is epistemic: after this scene, not everyone knows the same thing about exit routes depending on traffic and pedestrian flow. Later scenes should expose both impossible expertise and impossible innocence on this point.",
+    "Track the relational afterimage of the gap between stated safety and actual risk widens visibly rather than treating it as a self-contained dramatic flourish. That is why this field needs more than a ceremonial 'record the shift' gesture.",
+    "The scene should leave material residue behind, and bystander phones recording without consent tells you which residue matters most. Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where offering comfort that conceals genuine danger from the recipient proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Flag scenes that admire city streets more than they use it. Strong detail without operational consequence is still underwritten scene work.",
+    "The draft is cheating if offering comfort that conceals genuine danger from the recipient reads as setting-agnostic with a few local nouns sprinkled over it. This standard keeps subtype tension tied to setting logic.",
+    "Detail-only writing is still a defect; every notable environmental fact should cash out in decision, relation, or aftermath. The draft should refuse to reward decorative precision on its own."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route revision here when offering comfort that conceals genuine danger from the recipient proceeds by character willpower alone without acknowledging that exit routes depending on traffic and pedestrian flow makes willpower insufficient\u2014that the environment demands specific knowledge or adaptation beyond mere determination.",
+    "downstream_use": "When offering comfort that conceals genuine danger from the recipient lands on the page but the sequence still feels portable, route the draft here. It means the chapter is spending setting language without earning setting consequence.",
     "failure_if_ignored": "If skipped, the draft produces characters who treat offering comfort that conceals genuine danger from the recipient as purely interpersonal when it's actually environmental\u2014missing the setting's contribution to both difficulty and consequence.",
-    "repair_guidance": "Rewrite the resolution so it depends on something only city streets could provide or deny. If the resolution could work anywhere, it hasn't yet engaged this specific environment\u2014make the ending non-portable."
+    "repair_guidance": "The scene's cleanest success usually shows where exit routes depending on traffic and pedestrian flow or crowd momentum overriding individual intent should have distorted the result. The goal is to change what happens, not just how vividly the room is described."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Frame the generation so that offering comfort that conceals genuine danger from the recipient is not merely complicated by exit routes depending on traffic and pedestrian flow but fundamentally transformed by it\u2014the output should show a version of the subtype that could only exist in this specific setting."
+      "guidance": "Offering comfort that conceals genuine danger from the recipient should be framed as an environmental bargain in which characters surrender time, cover, certainty, or status because of conditions specific to city streets. Prompt success here is measured by altered behavior, not richer description."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track timing: how long were characters under exit routes depending on traffic and pedestrian flow? Duration of environmental exposure creates different consequences than brief contact\u2014fatigue, adaptation, and contamination all accumulate."
+      "guidance": "What this scene taught, broke, exposed, and made harder to repeat is exactly what continuity checks need to preserve. This guidance is supposed to survive paraphrase because it tracks state change, not wording."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Check that the scene's central conflict is environmental as well as interpersonal. exit routes depending on traffic and pedestrian flow should contribute to the difficulty, not merely coincide with it."
+      "guidance": "Silent resets to default hierarchy, default tactic, or default trust logic are the stress points editorial review should probe. This should help reviewers catch the defect before it hardens into later chapters."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-URBN-FALSE-REASSURANCE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-URBN-FALSE-REASSURANCE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

@@ -25,24 +25,24 @@
     "candlelight cutting vertical shadows across processional lines"
   ],
   "action_affordances": [
-    "Accomplish bargaining for position, access, or authority through display and concession while protocol timing overriding urgency constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when symbolic violations carrying legal weight forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while audience memory functioning as court record introduces complications that threaten to scatter focus across competing environmental demands."
+    "Make the first attempt at bargaining for position, access, or authority through display and concession bounce off protocol timing overriding urgency. What matters is not difficulty in the abstract but difficulty created by this exact environment.",
+    "Mid-scene adaptation should come from symbolic violations carrying legal weight, not from arbitrary extra chaos. That residue is what keeps the action from resetting to generic competence.",
+    "To keep the action from fragmenting, make every attempted shortcut answer to audience memory functioning as court record. A strong version leaves no doubt about which environmental force kept the scene coherent."
   ],
   "interaction_affordances": [
-    "Navigate authority when symbolic violations carrying legal weight redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of audience memory functioning as court record differently and therefore disagree about urgency.",
-    "Sustain trust when witness hierarchy constraining who may speak gives every participant reason to suspect the others of serving private rather than shared interests."
+    "If everyone speaks as though standing were stable, symbolic violations carrying legal weight has not been written into the interaction. Readers should be able to infer the hierarchy without being told it in summary language.",
+    "Treat audience memory functioning as court record as the source of rival obligations, not just rival opinions. A good version leaves no neutral observer position inside the scene.",
+    "Show how witness hierarchy constraining who may speak tempts each participant toward private insurance against collective failure. Otherwise the interaction defaults to stock paranoia and loses its setting logic."
   ],
   "continuity_risks": [
-    "Track what characters learn about protocol timing overriding urgency\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how every gesture is simultaneously offer and threat played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what symbolic violations carrying legal weight means for available options going forward."
+    "Treat protocol timing overriding urgency as something characters either now know how to read or have conspicuously failed to read. Later scenes should expose both impossible expertise and impossible innocence on this point.",
+    "A strong continuity note records the human alignment changes caused by every gesture is simultaneously offer and threat, not just the event itself. The record is useful only if it helps spot those silent reversions.",
+    "The scene should leave material residue behind, and symbolic violations carrying legal weight tells you which residue matters most. The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where ritual halls function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where bargaining for position, access, or authority through display and concession proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Call out versions where ritual halls looks carefully observed yet never interferes with behavior. Scenic fluency is not the same as structural fluency.",
+    "Mark it false when bargaining for position, access, or authority through display and concession remains mechanically identical before and after you imagine stripping away ritual halls. If relocation costs only synonyms, the scene is still generic underneath.",
+    "Watch for decorative specificity: concrete detail with zero operational afterlife. Constraint, not garnish, is the requirement."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This record catches drafts where ritual halls appear in description but not in decision-making\u2014where the setting is decorative rather than structural. Send here when removing the environment from the prose changes nothing about the plot.",
+    "downstream_use": "Bargaining for position, access, or authority through display and concession is being run on studio-floor logic when it ignores the actual logic of ritual halls; use this record then. Use it whenever the scene's local nouns are richer than its local logic.",
     "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
-    "repair_guidance": "The editing test: remove all references to ritual halls. If the remaining scene still makes sense, the integration is insufficient. Revise until the setting is load-bearing rather than decorative."
+    "repair_guidance": "At least one key decision needs to pass through protocol timing overriding urgency, symbolic violations carrying legal weight, or symbolic violations carrying legal weight during repair. If the revision leaves the same causal chain in place, the scene is still broken underneath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Frame the prompt as a problem: characters need to achieve bargaining for position, access, or authority through display and concession, but protocol timing overriding urgency makes their preferred method unavailable. Specify what's blocked and require the output to find the setting-specific alternative."
+      "guidance": "Bargaining for position, access, or authority through display and concession should be framed as an environmental bargain in which characters surrender time, cover, certainty, or status because of conditions specific to ritual halls. The request should force the model to think in environmental verbs rather than scenic adjectives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Log which relationships shifted because of environmental pressure: who demonstrated competence at navigating protocol timing overriding urgency, who revealed ignorance, and how that redistribution of credibility persists."
+      "guidance": "Who read protocol timing overriding urgency, how every gesture is simultaneously offer and threat landed, and what symbolic violations carrying legal weight now governs make the aftermath auditable. These notes should make later scenes answerable to the consequences they inherited."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Test each scene beat against portability: if this moment could happen identically in a different setting, it hasn't yet engaged protocol timing overriding urgency. Revise until transplantation would break the logic."
+      "guidance": "Silent resets to default hierarchy, default tactic, or default trust logic are the stress points editorial review should probe. That makes the guidance much harder to satisfy with cosmetic patches."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-CERM-STATUS-NEGOTIATION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-CERM-STATUS-NEGOTIATION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

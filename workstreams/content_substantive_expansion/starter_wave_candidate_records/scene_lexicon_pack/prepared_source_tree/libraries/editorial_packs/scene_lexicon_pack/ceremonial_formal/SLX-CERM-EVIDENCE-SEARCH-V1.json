@@ -25,24 +25,24 @@
     "candlelight cutting vertical shadows across processional lines"
   ],
   "action_affordances": [
-    "Accomplish locating, securing, or interpreting physical proof under time pressure while symbolic violations carrying legal weight constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when audience memory functioning as court record forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while witness hierarchy constraining who may speak introduces complications that threaten to scatter focus across competing environmental demands."
+    "Give locating, securing, or interpreting physical proof under time pressure a false easy path, then let symbolic violations carrying legal weight expose why that path belongs to some other setting. A reader should feel the environment doing work, not posing for description.",
+    "Let audience memory functioning as court record invalidate the move that seemed smart one beat earlier. That residue is what keeps the action from resetting to generic competence.",
+    "Let witness hierarchy constraining who may speak braid together timing, movement, and emotional cost instead of treating them as separate lanes. A strong version leaves no doubt about which environmental force kept the scene coherent."
   ],
   "interaction_affordances": [
-    "Navigate authority when audience memory functioning as court record redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of witness hierarchy constraining who may speak differently and therefore disagree about urgency.",
-    "Sustain trust when protocol timing overriding urgency gives every participant reason to suspect the others of serving private rather than shared interests."
+    "The interaction turns truthful when audience memory functioning as court record changes what counts as permission. This is the spot where environment and relationship stop pretending to be separate systems.",
+    "Treat witness hierarchy constraining who may speak as the source of rival obligations, not just rival opinions. The disagreement should survive paraphrase because its structure, not its wording, is different for each scene.",
+    "Show how protocol timing overriding urgency tempts each participant toward private insurance against collective failure. That keeps the relationship damage specific rather than melodramatically generic."
   ],
   "continuity_risks": [
-    "Track what characters learn about symbolic violations carrying legal weight\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how each object found reframes what came before played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what audience memory functioning as court record means for available options going forward."
+    "Carry forward who learned the working rules of symbolic violations carrying legal weight and who stayed ignorant. This is one of the places where setting-specific continuity becomes testable.",
+    "A strong continuity note records the human alignment changes caused by each object found reframes what came before, not just the event itself. Editors should be able to point to later beats that pay this off or contradict it.",
+    "A later scene should be able to trip over the residue left by audience memory functioning as court record. This is the anti-reset check for the chapter sequence that follows."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where ritual halls function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where locating, securing, or interpreting physical proof under time pressure proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Call out versions where ritual halls looks carefully observed yet never interferes with behavior. That failure survives easily even in polished drafts.",
+    "Watch for portable competence: characters achieving locating, securing, or interpreting physical proof under time pressure exactly as they would anywhere else. The scene should lose logic, not just flavor, if the setting disappears.",
+    "Watch for decorative specificity: concrete detail with zero operational afterlife. Readers feel this as hollowness even when they cannot name the reason."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "The downstream signal: characters act as though their standard approach to locating, securing, or interpreting physical proof under time pressure works here without modification. In reality, symbolic violations carrying legal weight should force adaptation\u2014drafts that skip that adaptation belong here.",
+    "downstream_use": "Locating, securing, or interpreting physical proof under time pressure is being run on studio-floor logic when it ignores the actual logic of ritual halls; use this record then. Scenes in this state often look finished until a relocation test exposes them.",
     "failure_if_ignored": "Skipping this produces a scene where competence at locating, securing, or interpreting physical proof under time pressure is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "Locate the moment where each object found reframes what came before demands action and verify that symbolic violations carrying legal weight is visible in how that action is shaped. If characters respond to dramatic pressure without environmental awareness, that's the repair point."
+    "repair_guidance": "The beat where locating, securing, or interpreting physical proof under time pressure stops answering to ritual halls is the beat to rewrite first. If the revision leaves the same causal chain in place, the scene is still broken underneath."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Frame the request around demonstrated failure: the prompt should require showing how a standard approach to locating, securing, or interpreting physical proof under time pressure breaks down in ritual halls before showing the adapted approach that works under symbolic violations carrying legal weight."
+      "guidance": "The environmental problem should arrive first in the request, with locating, securing, or interpreting physical proof under time pressure emerging inside it rather than floating above it. This is a direct guard against cosmetic setting mention."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record what each character now knows about symbolic violations carrying legal weight that they didn't know before. This knowledge asymmetry shapes future interactions\u2014characters who were present know things absent ones don't."
+      "guidance": "Literacy in symbolic violations carrying legal weight, fallout from each object found reframes what came before, and carry-forward under audience memory functioning as court record are the minimum diagnostic bundle. These notes should make later scenes answerable to the consequences they inherited."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Test the scene's ending: does it carry forward what symbolic violations carrying legal weight imposes? A scene that resolves its character drama while dropping its environmental obligations hasn't actually ended\u2014it's just stopped."
+      "guidance": "Dialogue, movement, and consequence all need to keep answering to ritual halls past the opening description. If the targeted beat survives the rewrite unchanged, the diagnosis was too shallow."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-CERM-EVIDENCE-SEARCH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-CERM-EVIDENCE-SEARCH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

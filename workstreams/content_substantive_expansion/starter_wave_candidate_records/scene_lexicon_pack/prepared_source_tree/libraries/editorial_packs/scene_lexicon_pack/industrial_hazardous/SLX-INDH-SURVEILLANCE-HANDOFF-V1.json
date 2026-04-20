@@ -25,24 +25,24 @@
     "warning klaxons competing with conversation at close range"
   ],
   "action_affordances": [
-    "Accomplish transferring observation responsibility without alerting the subject while noise levels forcing physical proximity for communication constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when contamination zones creating hard boundaries forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while shift logs recording everything that happens on the floor introduces complications that threaten to scatter focus across competing environmental demands."
+    "In industrial sites, transferring observation responsibility without alerting the subject should arrive through workaround rather than direct command because noise levels forcing physical proximity for communication keeps editing the plan. Let the eventual solution carry fingerprints from the obstacle rather than erase it.",
+    "Mid-scene adaptation should come from contamination zones creating hard boundaries, not from arbitrary extra chaos. This is the beat where the scene proves the place can change the method.",
+    "To keep the action from fragmenting, make every attempted shortcut answer to shift logs recording everything that happens on the floor. The scene should tighten, not sprawl, as this complication keeps making choices more expensive."
   ],
   "interaction_affordances": [
-    "Navigate authority when contamination zones creating hard boundaries redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of shift logs recording everything that happens on the floor differently and therefore disagree about urgency.",
-    "Sustain trust when lockout procedures constraining movement gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Let contamination zones creating hard boundaries redraw rank in real time instead of leaving hierarchy fixed from the first line. Let deference, defiance, and hesitation all answer to the same environmental rule.",
+    "Use shift logs recording everything that happens on the floor to show why coordination fails even when everyone understands the stakes. A good version leaves no neutral observer position inside the scene.",
+    "A convincing version lets lockout procedures constraining movement seed doubt before anyone openly lies. Good scenes let mistrust emerge from incentive, not from arbitrary darkness."
   ],
   "continuity_risks": [
-    "Track what characters learn about noise levels forcing physical proximity for communication\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how coordination gaps create vulnerability windows played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what contamination zones creating hard boundaries means for available options going forward."
+    "Make later chapters answer a simple question: who now understands noise levels forcing physical proximity for communication, and who is still guessing? That memory can surface as competence, caution, or shame, but it cannot vanish.",
+    "The key continuity question is which bond bent, hardened, or snapped because coordination gaps create vulnerability windows. Otherwise the scene becomes a dramatic sugar rush with no metabolic effect on the novel.",
+    "Preserve the concrete leftovers tied to contamination zones creating hard boundaries: witnesses, damage, spent cover, altered access, or changed timing. The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where industrial sites function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where transferring observation responsibility without alerting the subject proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "The quickest false note is scenery treatment: industrial sites described vividly but exerting no pressure on choice. The setting has to touch action, not just camera angle.",
+    "The draft is cheating if transferring observation responsibility without alerting the subject reads as setting-agnostic with a few local nouns sprinkled over it. Editors can test this by imagined transplantation, and the scene should fail that test when it is truly grounded.",
+    "The line to watch is the one where observation and consequence detach from each other. The draft should refuse to reward decorative precision on its own."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This targets the specific failure where setting enters through the senses but exits before affecting choice. Route here when industrial sites are well-described but operationally invisible.",
+    "downstream_use": "Subtype tension without environmental obligation is the handoff pattern this note is built for. Use it whenever the scene's local nouns are richer than its local logic.",
     "failure_if_ignored": "If ignored, the draft conflates emotional conviction with physical possibility\u2014characters achieve transferring observation responsibility without alerting the subject through determination rather than through actually solving the environmental problem.",
-    "repair_guidance": "The fix: identify each line of dialogue that could happen anywhere and rewrite it so that noise levels forcing physical proximity for communication is audible in the speaker's constraints, timing, or word choice. Setting must enter through speech, not just description."
+    "repair_guidance": "The easiest-looking beat often hides the defect; make that beat pay the price exacted by industrial sites. Use this guidance to stop surface polish from disguising the same broken logic."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Structure the prompt so that coordination gaps create vulnerability windows and noise levels forcing physical proximity for communication are both active constraints. The output should show characters managing both simultaneously\u2014neither can be solved independently without consequences from the other."
+      "guidance": "Transferring observation responsibility without alerting the subject should be requested in a way that lets the place intervene in action rather than merely decorate description. The resulting prose should read as though the environment kept rewriting the options."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track the physical state of the environment after the scene: what changed, what was consumed, what was revealed. Future scenes in or near industrial sites must account for these changes."
+      "guidance": "A useful ledger entry records new knowledge about noise levels forcing physical proximity for communication, changed bonds from coordination gaps create vulnerability windows, and residue tied to contamination zones creating hard boundaries. A strong diagnostics note can be checked even by someone who has not read this exact wording before."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Check that noise levels forcing physical proximity for communication appears in the scene's structure (what happens when, what's possible) rather than only in its decoration (what things look like). Structural integration is the standard; atmospheric inclusion is insufficient."
+      "guidance": "The paragraph where the scene could still happen elsewhere is the paragraph editorial targeting should attack first. The edit should alter event logic, not merely intensify local color."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-INDH-SURVEILLANCE-HANDOFF-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-INDH-SURVEILLANCE-HANDOFF-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

@@ -25,24 +25,24 @@
     "sky light shifting as the only reliable time signal"
   ],
   "action_affordances": [
-    "Accomplish sorting what can still be saved after the worst has already happened while isolation removing witness and rescue simultaneously constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when terrain dictating pace regardless of urgency forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while weather foreclosure eliminating options mid-scene introduces complications that threaten to scatter focus across competing environmental demands."
+    "If sorting what can still be saved after the worst has already happened lands cleanly on first pass, the scene is being written too generously; isolation removing witness and rescue simultaneously should complicate the opening move. That is how the scene stops reading like a portable dramatic module.",
+    "Mid-scene adaptation should come from terrain dictating pace regardless of urgency, not from arbitrary extra chaos. The best version makes the altered method feel narrower, stranger, and more revealing than the original one.",
+    "To keep the action from fragmenting, make every attempted shortcut answer to weather foreclosure eliminating options mid-scene. If the beats could be rearranged freely, the complication is not yet governing the sequence."
   ],
   "interaction_affordances": [
-    "Navigate authority when terrain dictating pace regardless of urgency redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of weather foreclosure eliminating options mid-scene differently and therefore disagree about urgency.",
-    "Sustain trust when supply limits creating zero-sum resource conflicts gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Use terrain dictating pace regardless of urgency to make authority feel situational, contested, and costly. The conversation should feel policed by place before it feels policed by personality.",
+    "When priorities split well, the reader can see why nobody gets to be simply unreasonable under weather foreclosure eliminating options mid-scene. A good version leaves no neutral observer position inside the scene.",
+    "Write trust as something the environment taxes through supply limits creating zero-sum resource conflicts. Readers should sense that everyone has a reason, however ugly, for keeping one hand on the exit."
   ],
   "continuity_risks": [
-    "Track what characters learn about isolation removing witness and rescue simultaneously\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how triage forces visible ranking of losses played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what terrain dictating pace regardless of urgency means for available options going forward."
+    "Continuity breaks the moment a character behaves as though this scene taught nothing about isolation removing witness and rescue simultaneously. That makes the risk actionable for editors instead of ceremonial.",
+    "The relationship ledger should show where triage forces visible ranking of losses made old habits impossible or newly tempting. That is why this field needs more than a ceremonial 'record the shift' gesture.",
+    "The novel needs a carry-forward list for terrain dictating pace regardless of urgency, otherwise the setting's costs evaporate. The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where open terrain function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where sorting what can still be saved after the worst has already happened proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Atmosphere-only treatment is still failure; open terrain must alter tactics, not merely color them. Descriptions earn their keep only by constraining what follows.",
+    "Do not accept an otherwise tense scene if sorting what can still be saved after the worst has already happened ignores the special pressures of open terrain. That is the difference between local color and structural dependence.",
+    "The line to watch is the one where observation and consequence detach from each other. The repair path begins wherever consequence stops following attention."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "A draft belongs here when it achieves the right emotional intensity but hasn't earned environmental specificity. The diagnostic: does the resolution depend on something only open terrain could provide or deny?",
+    "downstream_use": "Under-integrated scenes announce themselves when sorting what can still be saved after the worst has already happened is present and place-pressure is not; route those scenes here. Use it whenever the scene's local nouns are richer than its local logic.",
     "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
-    "repair_guidance": "Write one version where characters attempt sorting what can still be saved after the worst has already happened by their standard method, then show how isolation removing witness and rescue simultaneously redirects that attempt. The scene earns its specificity through demonstrated failure of the generic approach."
+    "repair_guidance": "One pivotal choice should be traced backward until it visibly collides with isolation removing witness and rescue simultaneously or terrain dictating pace regardless of urgency. Use this guidance to stop surface polish from disguising the same broken logic."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Build the prompt to require consequence: every action toward sorting what can still be saved after the worst has already happened must interact visibly with isolation removing witness and rescue simultaneously. Reject any output where the environment appears in description but disappears from decision-making."
+      "guidance": "Sorting what can still be saved after the worst has already happened should be prompted as a negotiation with location, and the request should name what open terrain makes expensive. A generation that ignores method change has failed even if its imagery is strong."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Flag the operational adaptations characters made under isolation removing witness and rescue simultaneously\u2014those workarounds become demonstrated capability or demonstrated failure that future scenes cannot ignore."
+      "guidance": "'Important scene happened' is too soft; diagnostics should preserve the changes in understanding, relationship, and access. A strong diagnostics note can be checked even by someone who has not read this exact wording before."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Flag dialogue that ignores the speakers' physical circumstances. Characters in open terrain under isolation removing witness and rescue simultaneously should never sound like they're speaking in an empty room\u2014the environment should be audible in their speech."
+      "guidance": "The exact beat where sorting what can still be saved after the worst has already happened stops being a open terrain problem and becomes a universal one is the beat to target. This should help reviewers catch the defect before it hardens into later chapters."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-WILD-AFTERSHOCK-TRIAGE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-WILD-AFTERSHOCK-TRIAGE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

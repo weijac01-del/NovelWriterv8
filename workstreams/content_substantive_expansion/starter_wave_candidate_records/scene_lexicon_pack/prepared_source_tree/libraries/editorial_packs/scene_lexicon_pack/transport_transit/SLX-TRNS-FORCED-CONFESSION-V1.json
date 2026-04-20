@@ -25,24 +25,24 @@
     "crowd compression at doors creating forced physical contact"
   ],
   "action_affordances": [
-    "Accomplish extracting or yielding admission through leverage rather than violence alone while countdown clocks removing negotiation time constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when vehicle movement creating now-or-never decision points forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while stranger density preventing private exchange introduces complications that threaten to scatter focus across competing environmental demands."
+    "Start by letting countdown clocks removing negotiation time spoil the obvious route to extracting or yielding admission through leverage rather than violence alone. Let the eventual solution carry fingerprints from the obstacle rather than erase it.",
+    "The correction beat belongs to vehicle movement creating now-or-never decision points; show what characters drop, salvage, or repurpose because of it. Readers should be able to point to the exact instant the place made the original method obsolete.",
+    "Anchor the later beats in stranger density preventing private exchange so escalation feels cumulative rather than random. Readers should be able to trace the escalation with a finger and see why each beat grows from the previous one."
   ],
   "interaction_affordances": [
-    "Navigate authority when vehicle movement creating now-or-never decision points redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of stranger density preventing private exchange differently and therefore disagree about urgency.",
-    "Sustain trust when jurisdiction changing with each stop gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Status should shift because of vehicle movement creating now-or-never decision points, not because the draft announces who is in charge. That is what keeps the exchange from sounding portable across settings.",
+    "The scene needs more than bickering: stranger density preventing private exchange should create real procedural disagreement. The split should keep echoing after the line-level quarrel ends.",
+    "The scene's trust problem is not abstract betrayal but the pressure pattern formed by jurisdiction changing with each stop. That trace is what continuity will need later."
   ],
   "continuity_risks": [
-    "Track what characters learn about countdown clocks removing negotiation time\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how power asymmetry makes silence more expensive than speech played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what vehicle movement creating now-or-never decision points means for available options going forward."
+    "The draft owes later chapters a memory of who came away fluent in countdown clocks removing negotiation time. That makes the risk actionable for editors instead of ceremonial.",
+    "Track the relational afterimage of power asymmetry makes silence more expensive than speech rather than treating it as a self-contained dramatic flourish. Editors should be able to point to later beats that pay this off or contradict it.",
+    "The novel needs a carry-forward list for vehicle movement creating now-or-never decision points, otherwise the setting's costs evaporate. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where transit hubs function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where extracting or yielding admission through leverage rather than violence alone proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Call out versions where transit hubs looks carefully observed yet never interferes with behavior. Use this as a hard veto on atmospheric hand-waving.",
+    "The subtype is underbuilt whenever extracting or yielding admission through leverage rather than violence alone could be transplanted intact out of transit hubs. That standard is stricter than 'mentions the setting' and needs to stay stricter.",
+    "Look for places where the environment is named, then forgotten as soon as plot starts moving. A record can be specific in vocabulary and still generic in architecture."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route here when the draft narrates extracting or yielding admission through leverage rather than violence alone as a problem characters brought with them rather than a problem the environment actively creates or transforms. The setting should be cause, not just context.",
+    "downstream_use": "When extracting or yielding admission through leverage rather than violence alone lands on the page but the sequence still feels portable, route the draft here. The draft has atmosphere, but not yet an environment-driven event model.",
     "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
-    "repair_guidance": "Find where the draft treats extracting or yielding admission through leverage rather than violence alone as a character-driven problem and show how countdown clocks removing negotiation time makes it additionally (or primarily) a spatial problem. The character's will is necessary but insufficient\u2014the environment must be solved too."
+    "repair_guidance": "A generic tactic that ignores transit hubs should be removed and replaced with one negotiated through place. This should yield a different event, not a better-decorated copy of the old one."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Build the request around aftermath as well as action: the output should show what countdown clocks removing negotiation time means for the characters' options after this scene, not just during it. Require forward-looking consequence."
+      "guidance": "Transit hubs belongs in the prompt as a method problem, not a mood note; ask what it denies, offers, and forces characters to invent. That keeps scene generation from defaulting to subtype-only muscle memory."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Track what was promised under environmental pressure: agreements made while constrained by countdown clocks removing negotiation time may be challenged once that constraint lifts\u2014continuity requires tracking which commitments were coerced."
+      "guidance": "Literacy in countdown clocks removing negotiation time, fallout from power asymmetry makes silence more expensive than speech, and carry-forward under vehicle movement creating now-or-never decision points are the minimum diagnostic bundle. Continuity only becomes real when the residue is concrete enough to test."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Check that the scene's time structure reflects countdown clocks removing negotiation time: environmental constraints create their own rhythm, and the scene's pacing should demonstrate that rather than overriding it with generic dramatic timing."
+      "guidance": "The exact beat where extracting or yielding admission through leverage rather than violence alone stops being a transit hubs problem and becomes a universal one is the beat to target. If the targeted beat survives the rewrite unchanged, the diagnosis was too shallow."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-TRNS-FORCED-CONFESSION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-TRNS-FORCED-CONFESSION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

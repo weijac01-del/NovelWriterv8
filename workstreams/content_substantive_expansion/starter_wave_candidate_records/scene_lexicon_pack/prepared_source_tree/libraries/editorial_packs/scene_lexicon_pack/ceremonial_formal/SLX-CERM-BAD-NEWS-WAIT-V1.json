@@ -25,24 +25,24 @@
     "candlelight cutting vertical shadows across processional lines"
   ],
   "action_affordances": [
-    "Accomplish enduring the interval before confirmation of feared information while audience memory functioning as court record constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when witness hierarchy constraining who may speak forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while protocol timing overriding urgency introduces complications that threaten to scatter focus across competing environmental demands."
+    "The honest version of enduring the interval before confirmation of feared information begins with characters discovering what audience memory functioning as court record forbids. What matters is not difficulty in the abstract but difficulty created by this exact environment.",
+    "Use witness hierarchy constraining who may speak to break the plan mid-stride and make characters show how quickly they can reconfigure. Readers should be able to point to the exact instant the place made the original method obsolete.",
+    "The environment should create a chain reaction through protocol timing overriding urgency, not just a pile of unrelated hassles. Readers should be able to trace the escalation with a finger and see why each beat grows from the previous one."
   ],
   "interaction_affordances": [
-    "Navigate authority when witness hierarchy constraining who may speak redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of protocol timing overriding urgency differently and therefore disagree about urgency.",
-    "Sustain trust when symbolic violations carrying legal weight gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Make authority legible through behavior: witness hierarchy constraining who may speak should decide who interrupts, who waits, and who risks overstepping. Otherwise the dialogue belongs to some abstract argument stage, not this location.",
+    "The scene needs more than bickering: protocol timing overriding urgency should create real procedural disagreement. It also gives the disagreement a distinct internal logic.",
+    "The scene's trust problem is not abstract betrayal but the pressure pattern formed by symbolic violations carrying legal weight. Otherwise the interaction defaults to stock paranoia and loses its setting logic."
   ],
   "continuity_risks": [
-    "Track what characters learn about audience memory functioning as court record\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how anticipatory dread distorts all other activity played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what witness hierarchy constraining who may speak means for available options going forward."
+    "Treat audience memory functioning as court record as something characters either now know how to read or have conspicuously failed to read. What matters is distribution of knowledge, not a vague aura of aftermath.",
+    "Build the continuity note around the relationship geometry changed by anticipatory dread distorts all other activity. Otherwise the scene becomes a dramatic sugar rush with no metabolic effect on the novel.",
+    "Do not let the chapter close over the evidence trail attached to witness hierarchy constraining who may speak. Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where ritual halls function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where enduring the interval before confirmation of feared information proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "If ritual halls can be reduced to d\u00e9cor without damaging the beat, the record has been missed. Scenic fluency is not the same as structural fluency.",
+    "A scene can hit the right subtype notes for enduring the interval before confirmation of feared information and still fail if the same beat would work unchanged in neutral space. It separates true environmental integration from noun swap camouflage.",
+    "Detail-only writing is still a defect; every notable environmental fact should cash out in decision, relation, or aftermath. This warning is meant to catch that mismatch."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "A draft belongs here when it achieves the right emotional intensity but hasn't earned environmental specificity. The diagnostic: does the resolution depend on something only ritual halls could provide or deny?",
+    "downstream_use": "If enduring the interval before confirmation of feared information survives as a clean dramatic engine after you mentally remove ritual halls, flag the draft here. It means the chapter is spending setting language without earning setting consequence.",
     "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
-    "repair_guidance": "Write one version where characters attempt enduring the interval before confirmation of feared information by their standard method, then show how audience memory functioning as court record redirects that attempt. The scene earns its specificity through demonstrated failure of the generic approach."
+    "repair_guidance": "At least one key decision needs to pass through audience memory functioning as court record, witness hierarchy constraining who may speak, or witness hierarchy constraining who may speak during repair. The goal is to change what happens, not just how vividly the room is described."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Build the prompt to require consequence: every action toward enduring the interval before confirmation of feared information must interact visibly with audience memory functioning as court record. Reject any output where the environment appears in description but disappears from decision-making."
+      "guidance": "Enduring the interval before confirmation of feared information should be prompted as a negotiation with location, and the request should name what ritual halls makes expensive. The output should become impossible to transplant without collapsing the action logic."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Flag the operational adaptations characters made under audience memory functioning as court record\u2014those workarounds become demonstrated capability or demonstrated failure that future scenes cannot ignore."
+      "guidance": "Who knows what now, who trusts whom less or more, and which options have closed should all be logged after this scene. This guidance is supposed to survive paraphrase because it tracks state change, not wording."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Flag dialogue that ignores the speakers' physical circumstances. Characters in ritual halls under audience memory functioning as court record should never sound like they're speaking in an empty room\u2014the environment should be audible in their speech."
+      "guidance": "Environment has turned ornamental wherever the beat stops answering to causation from place; target that beat. The edit should alter event logic, not merely intensify local color."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-CERM-BAD-NEWS-WAIT-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-CERM-BAD-NEWS-WAIT-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

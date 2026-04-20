@@ -25,24 +25,24 @@
     "temperature precisely maintained to signal controlled environment"
   ],
   "action_affordances": [
-    "Accomplish issuing time-critical commands that must survive misinterpretation while reputation damage outweighing physical harm constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when exit requiring permission rather than ability forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while courtesy masking aggression introduces complications that threaten to scatter focus across competing environmental demands."
+    "Treat issuing time-critical commands that must survive misinterpretation as a crooked task whose shape is set by reputation damage outweighing physical harm. What matters is not difficulty in the abstract but difficulty created by this exact environment.",
+    "Build a hinge where exit requiring permission rather than ability strips away the tactic characters thought would carry them through. If nobody has to revise behavior, the environment is not yet exerting pressure.",
+    "Build the final stretch around what courtesy masking aggression refuses to let characters postpone. This is where the setting proves it can coordinate chaos rather than merely decorate it."
   ],
   "interaction_affordances": [
-    "Navigate authority when exit requiring permission rather than ability redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of courtesy masking aggression differently and therefore disagree about urgency.",
-    "Sustain trust when staff as intelligence network gives every participant reason to suspect the others of serving private rather than shared interests."
+    "The social beat starts where exit requiring permission rather than ability begins deciding whose certainty is usable and whose is dangerous. The space should mediate credibility the same way it mediates movement.",
+    "Competing priorities read best when courtesy masking aggression makes every person partially right and operationally incompatible. Real friction here comes from incompatible readings of the same pressure, not from random temper.",
+    "Let staff as intelligence network make generosity look risky, not merely difficult. That keeps the relationship damage specific rather than melodramatically generic."
   ],
   "continuity_risks": [
-    "Track what characters learn about reputation damage outweighing physical harm\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how clarity degrades as urgency increases played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what exit requiring permission rather than ability means for available options going forward."
+    "Carry forward who learned the working rules of reputation damage outweighing physical harm and who stayed ignorant. Later beats should reveal whether the lesson stuck, warped, or got deliberately suppressed.",
+    "The key continuity question is which bond bent, hardened, or snapped because clarity degrades as urgency increases. The same characters cannot reassemble on default settings after this pressure pattern.",
+    "Hold onto the broken things, the observers, and the narrowed options that exit requiring permission rather than ability puts into circulation. Readers do not need a spreadsheet, but they do need evidence that the world kept score."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where luxury venues function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where issuing time-critical commands that must survive misinterpretation proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Atmosphere-only treatment is still failure; luxury venues must alter tactics, not merely color them. That failure survives easily even in polished drafts.",
+    "The subtype is underbuilt whenever issuing time-critical commands that must survive misinterpretation could be transplanted intact out of luxury venues. Keep this taboo explicit because polished drafts often hide it well.",
+    "A common cheat is to mention the space at paragraph openings and then write the next beats as if those details had no power. A record can be specific in vocabulary and still generic in architecture."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Flag for repair when the scene resolves its dramatic question (issuing time-critical commands that must survive misinterpretation) too smoothly\u2014when reputation damage outweighing physical harm hasn't visibly complicated, redirected, or extracted cost from the characters' approach.",
+    "downstream_use": "Subtype tension without environmental obligation is the handoff pattern this note is built for. In other words, the scene is succeeding for the wrong reasons.",
     "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility\u2014characters act as though luxury venues have no physics, no memory, no logic.",
-    "repair_guidance": "Find the scene's key decision and ask: would this choice exist if reputation damage outweighing physical harm weren't operative? If the answer is yes\u2014if the decision is independent of environment\u2014rewrite until the choice requires the setting."
+    "repair_guidance": "The beat where issuing time-critical commands that must survive misinterpretation stops answering to luxury venues is the beat to rewrite first. A repaired version should fail the relocation test immediately."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Include reputation damage outweighing physical harm as active interference in the prompt rather than as atmospheric context. The distinction: 'scene in luxury venues' versus 'scene where reputation damage outweighing physical harm actively shapes which actions succeed and which fail.'"
+      "guidance": "Luxury venues should be understood through an attempted tactic, an interruption, and an adapted tactic tied to the space. Use this to keep prompt shaping honest about what the record is actually for."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record what the environment witnessed, stored, or exposed during this scene. reputation damage outweighing physical harm means the space has its own memory\u2014consequences exist independently of character recollection."
+      "guidance": "What this scene taught, broke, exposed, and made harder to repeat is exactly what continuity checks need to preserve. If the ledger cannot catch silent reset, it is too soft."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Check that the resolution depends on environmental specifics\u2014not just character determination. If willpower alone solves the scene, reputation damage outweighing physical harm hasn't been given its structural role."
+      "guidance": "Underwritten architecture, not broad prose mood, is what this guidance is trying to surface. A scene passes only when the edited beat now depends on place for its outcome."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-LUXS-URGENT-INSTRUCTION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-LUXS-URGENT-INSTRUCTION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

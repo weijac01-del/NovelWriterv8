@@ -25,24 +25,24 @@
     "warning klaxons competing with conversation at close range"
   ],
   "action_affordances": [
-    "Accomplish enduring the interval before confirmation of feared information while lockout procedures constraining movement constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when noise levels forcing physical proximity for communication forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while contamination zones creating hard boundaries introduces complications that threaten to scatter focus across competing environmental demands."
+    "Give enduring the interval before confirmation of feared information a false easy path, then let lockout procedures constraining movement expose why that path belongs to some other setting. That turn keeps the location load-bearing instead of decorative.",
+    "Once the scene is moving, have noise levels forcing physical proximity for communication force a revision in method rather than a simple rise in volume. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "Keep the sequence readable by tying every later complication back to contamination zones creating hard boundaries. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
-    "Navigate authority when noise levels forcing physical proximity for communication redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of contamination zones creating hard boundaries differently and therefore disagree about urgency.",
-    "Sustain trust when shift logs recording everything that happens on the floor gives every participant reason to suspect the others of serving private rather than shared interests."
+    "If everyone speaks as though standing were stable, noise levels forcing physical proximity for communication has not been written into the interaction. This is the spot where environment and relationship stop pretending to be separate systems.",
+    "Give each speaker a defensible reading of contamination zones creating hard boundaries and let those readings jam against each other. That complexity is harder to fake than louder dialogue.",
+    "Use shift logs recording everything that happens on the floor to explain why even cooperative people start guarding information, posture, or timing. That trace is what continuity will need later."
   ],
   "continuity_risks": [
-    "Track what characters learn about lockout procedures constraining movement\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how anticipatory dread distorts all other activity played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what noise levels forcing physical proximity for communication means for available options going forward."
+    "The draft owes later chapters a memory of who came away fluent in lockout procedures constraining movement. The scene should leave behind knowers, non-knowers, and people pretending to be one or the other.",
+    "Future interactions need to remember whether anticipatory dread distorts all other activity redistributed loyalty, debt, embarrassment, or authority. The same characters cannot reassemble on default settings after this pressure pattern.",
+    "Write continuity as follow-through on noise levels forcing physical proximity for communication: what cannot be undone, unseen, unsaid, or unspent now? That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where industrial sites function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where enduring the interval before confirmation of feared information proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Atmosphere-only treatment is still failure; industrial sites must alter tactics, not merely color them. Use this as a hard veto on atmospheric hand-waving.",
+    "One recurring cheat is generic execution of enduring the interval before confirmation of feared information followed by a decorative reminder that the scene is in industrial sites. If relocation costs only synonyms, the scene is still generic underneath.",
+    "If a sensory cue can be deleted without changing tactics or continuity, it was probably decorative filler. When detail and action part ways, the scene is already weakening."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send drafts here when characters navigate enduring the interval before confirmation of feared information using only interpersonal skill without acknowledging that lockout procedures constraining movement shapes which interpersonal moves are even available in this space.",
+    "downstream_use": "If the scene reaches enduring the interval before confirmation of feared information while sidestepping the real cost of industrial sites, this record applies. That is a structural defect, not a cosmetic one.",
     "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
-    "repair_guidance": "At every point where characters succeed, ask what lockout procedures constraining movement would actually extract as cost. Easy success in industrial sites is implausible\u2014the repair introduces the real price the environment demands."
+    "repair_guidance": "A generic tactic that ignores industrial sites should be removed and replaced with one negotiated through place. Successful repair usually produces new residue for continuity to track later."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Require the generation to demonstrate why this scene couldn't happen elsewhere. The prompt should specify that standard subtype mechanics are insufficient\u2014lockout procedures constraining movement must transform the operation into something environment-specific."
+      "guidance": "Enduring the interval before confirmation of feared information should fail once by generic means before the prompt allows a setting-specific solution. The request should force the model to think in environmental verbs rather than scenic adjectives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Note which options the environment permanently closed: paths contaminated, witnesses created, evidence distributed. These closures persist regardless of character intent."
+      "guidance": "What this scene taught, broke, exposed, and made harder to repeat is exactly what continuity checks need to preserve. The goal is portable verification, not portable phrasing."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Verify that character decisions reference lockout procedures constraining movement even when the decision isn't about the environment directly. In a well-integrated scene, the constraint shapes everything\u2014not just the moments explicitly about space."
+      "guidance": "The easiest portability point in the scene is usually where the defect is hiding, so target that point. A scene passes only when the edited beat now depends on place for its outcome."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-INDH-BAD-NEWS-WAIT-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-INDH-BAD-NEWS-WAIT-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

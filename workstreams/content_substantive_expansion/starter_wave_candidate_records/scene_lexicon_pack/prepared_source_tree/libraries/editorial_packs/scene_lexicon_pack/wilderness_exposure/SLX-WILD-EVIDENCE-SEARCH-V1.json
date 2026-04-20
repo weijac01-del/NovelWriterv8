@@ -25,24 +25,24 @@
     "sky light shifting as the only reliable time signal"
   ],
   "action_affordances": [
-    "Accomplish locating, securing, or interpreting physical proof under time pressure while weather foreclosure eliminating options mid-scene constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when supply limits creating zero-sum resource conflicts forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while isolation removing witness and rescue simultaneously introduces complications that threaten to scatter focus across competing environmental demands."
+    "Write the scene so locating, securing, or interpreting physical proof under time pressure has to borrow leverage from weather foreclosure eliminating options mid-scene instead of defeating it cleanly. That is how the scene stops reading like a portable dramatic module.",
+    "Use supply limits creating zero-sum resource conflicts as a test of competence: who notices the shift fastest, and who keeps acting as though the first plan still exists? Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "The scene gains shape when isolation removing witness and rescue simultaneously keeps turning partial fixes into fresh trouble. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
-    "Navigate authority when supply limits creating zero-sum resource conflicts redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of isolation removing witness and rescue simultaneously differently and therefore disagree about urgency.",
-    "Sustain trust when terrain dictating pace regardless of urgency gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Status should shift because of supply limits creating zero-sum resource conflicts, not because the draft announces who is in charge. The scene gets sharper when status moves through concrete permission rather than labels.",
+    "Give each speaker a defensible reading of isolation removing witness and rescue simultaneously and let those readings jam against each other. This gives the interaction architecture beyond who raises their voice first.",
+    "Use terrain dictating pace regardless of urgency to explain why even cooperative people start guarding information, posture, or timing. Readers should sense that everyone has a reason, however ugly, for keeping one hand on the exit."
   ],
   "continuity_risks": [
-    "Track what characters learn about weather foreclosure eliminating options mid-scene\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how each object found reframes what came before played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what supply limits creating zero-sum resource conflicts means for available options going forward."
+    "Continuity breaks the moment a character behaves as though this scene taught nothing about weather foreclosure eliminating options mid-scene. A truthful sequel will treat this lesson as part of the character ledger.",
+    "The aftermath of each object found reframes what came before belongs in later scene behavior even when nobody names it aloud. Otherwise the scene becomes a dramatic sugar rush with no metabolic effect on the novel.",
+    "Ask what the world now remembers because of supply limits creating zero-sum resource conflicts, then make later scenes live with that answer. When the carry-forward list is missing, everything after the scene becomes suspiciously convenient."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where open terrain function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where locating, securing, or interpreting physical proof under time pressure proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "The quickest false note is scenery treatment: open terrain described vividly but exerting no pressure on choice. Descriptions earn their keep only by constraining what follows.",
+    "Mark it false when locating, securing, or interpreting physical proof under time pressure remains mechanically identical before and after you imagine stripping away open terrain. That standard is stricter than 'mentions the setting' and needs to stay stricter.",
+    "A common cheat is to mention the space at paragraph openings and then write the next beats as if those details had no power. Constraint, not garnish, is the requirement."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "This record applies when later chapters don't carry forward what open terrain should have imposed during this scene. Send here when the environmental debt\u2014what weather foreclosure eliminating options mid-scene means for the future\u2014has been dropped.",
+    "downstream_use": "A scene whose emotional or plot result lands while the mechanics still look borrowed from generic space should be sent here. That leaves the scene polished and still structurally false.",
     "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
-    "repair_guidance": "The repair targets moments of environmental amnesia\u2014where characters forget for a paragraph that weather foreclosure eliminating options mid-scene applies. Mark these moments and reintroduce the constraint's pressure, even if only through character awareness."
+    "repair_guidance": "One pivotal choice should be traced backward until it visibly collides with weather foreclosure eliminating options mid-scene or supply limits creating zero-sum resource conflicts. A repaired version should fail the relocation test immediately."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Structure the prompt to prevent generic resolution: specify that the scene's ending must depend on a feature unique to open terrain. If the ending could work in any setting, the generation hasn't engaged the constraint."
+      "guidance": "Weather foreclosure eliminating options mid-scene or supply limits creating zero-sum resource conflicts should anchor prompt language that forbids generic success. That keeps scene generation from defaulting to subtype-only muscle memory."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Note the environmental evidence trail: what physical proof of this scene's events does weather foreclosure eliminating options mid-scene preserve? Future scenes that reference this one must acknowledge what the space remembers."
+      "guidance": "A useful ledger entry records new knowledge about weather foreclosure eliminating options mid-scene, changed bonds from each object found reframes what came before, and residue tied to supply limits creating zero-sum resource conflicts. If the ledger cannot catch silent reset, it is too soft."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Flag any passage longer than a paragraph that contains no reference to weather foreclosure eliminating options mid-scene\u2014either the constraint has genuinely paused (explain why) or the draft has forgotten it (repair immediately)."
+      "guidance": "The moment the environment could be swapped out for a synonym without consequence is the moment to revise. The edit should alter event logic, not merely intensify local color."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-WILD-EVIDENCE-SEARCH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-WILD-EVIDENCE-SEARCH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

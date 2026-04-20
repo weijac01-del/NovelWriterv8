@@ -25,24 +25,24 @@
     "sky light shifting as the only reliable time signal"
   ],
   "action_affordances": [
-    "Accomplish issuing time-critical commands that must survive misinterpretation while supply limits creating zero-sum resource conflicts constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when isolation removing witness and rescue simultaneously forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while terrain dictating pace regardless of urgency introduces complications that threaten to scatter focus across competing environmental demands."
+    "Give issuing time-critical commands that must survive misinterpretation a false easy path, then let supply limits creating zero-sum resource conflicts expose why that path belongs to some other setting. When the workaround finally appears, it should feel specific to this place's habits and limits.",
+    "A believable draft lets isolation removing witness and rescue simultaneously force substitution, not merely inconvenience. This is the beat where the scene proves the place can change the method.",
+    "Use terrain dictating pace regardless of urgency as the reason characters cannot solve one problem without feeding another. The scene should tighten, not sprawl, as this complication keeps making choices more expensive."
   ],
   "interaction_affordances": [
-    "Navigate authority when isolation removing witness and rescue simultaneously redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of terrain dictating pace regardless of urgency differently and therefore disagree about urgency.",
-    "Sustain trust when weather foreclosure eliminating options mid-scene gives every participant reason to suspect the others of serving private rather than shared interests."
+    "If everyone speaks as though standing were stable, isolation removing witness and rescue simultaneously has not been written into the interaction. This is the spot where environment and relationship stop pretending to be separate systems.",
+    "Use terrain dictating pace regardless of urgency to show why coordination fails even when everyone understands the stakes. Let the environmental disagreement reshape alliances as well as tactics.",
+    "A convincing version lets weather foreclosure eliminating options mid-scene seed doubt before anyone openly lies. Once that incentive is visible, later fractures have somewhere honest to grow from."
   ],
   "continuity_risks": [
-    "Track what characters learn about supply limits creating zero-sum resource conflicts\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how clarity degrades as urgency increases played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what isolation removing witness and rescue simultaneously means for available options going forward."
+    "Knowledge gained about supply limits creating zero-sum resource conflicts should become part of the cast map, not evaporate after the scene ends. Ignore it and the story starts rewriting its own learning curve.",
+    "Future interactions need to remember whether clarity degrades as urgency increases redistributed loyalty, debt, embarrassment, or authority. A changed alliance structure is one of the most portable-looking details unless continuity notes name it clearly.",
+    "Save the practical consequences of isolation removing witness and rescue simultaneously, not just the feeling that something intense occurred. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where open terrain function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where issuing time-critical commands that must survive misinterpretation proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "A pretty paragraph about open terrain is not enough if nobody has to make decisions through it. If the location could be swapped for another with no rewrite, stop the pass there.",
+    "The subtype is underbuilt whenever issuing time-critical commands that must survive misinterpretation could be transplanted intact out of open terrain. If relocation costs only synonyms, the scene is still generic underneath.",
+    "Operational silence after vivid description is a stronger warning sign than thin description by itself. A record can be specific in vocabulary and still generic in architecture."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Applicable when a scene in open terrain resolves through methods that ignore the space entirely\u2014when characters could achieve the same outcome standing in an empty room. The repair forces environmental engagement.",
+    "downstream_use": "If the scene reaches issuing time-critical commands that must survive misinterpretation while sidestepping the real cost of open terrain, this record applies. This note exists so polished portability gets caught during revision.",
     "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what open terrain would actually do to its participants\u2014either understating damage or overstating recovery capacity.",
-    "repair_guidance": "Ask at each paragraph: is supply limits creating zero-sum resource conflicts still active? If a section reads as though the constraint has paused, either acknowledge why it paused (something changed) or restore its pressure (nothing changed, the draft just forgot)."
+    "repair_guidance": "Where open terrain was noticed but not obeyed, revision should work outward from that failed causal link. The scene is fixed when the environment can no longer be removed without rewriting outcomes."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Request output where supply limits creating zero-sum resource conflicts creates at least one moment of genuine operational impossibility\u2014where characters face a problem that cannot be solved by standard means and must be solved by environmental means."
+      "guidance": "Supply limits creating zero-sum resource conflicts, isolation removing witness and rescue simultaneously, or terrain dictating pace regardless of urgency should be named in the prompt as the force that changes the workable method. The request should force the model to think in environmental verbs rather than scenic adjectives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record which characters were exposed to supply limits creating zero-sum resource conflicts for the first time versus which already understood it\u2014first-contact reactions versus competent navigation should remain consistent in future scenes."
+      "guidance": "This scene's evidence trail, social rearrangement, and narrowed options belong in diagnostics together. That is why this lane names social and logistical debts separately."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Verify the scene demonstrates environmental learning: characters should navigate supply limits creating zero-sum resource conflicts differently at the end than at the beginning. If they haven't adapted, either they're incompetent (show consequences) or the constraint isn't active enough."
+      "guidance": "Where the scene regains generic competence after briefly acknowledging the setting is where revision should concentrate. An honest edit here usually creates new continuity residue as proof of change."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-WILD-URGENT-INSTRUCTION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-WILD-URGENT-INSTRUCTION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",

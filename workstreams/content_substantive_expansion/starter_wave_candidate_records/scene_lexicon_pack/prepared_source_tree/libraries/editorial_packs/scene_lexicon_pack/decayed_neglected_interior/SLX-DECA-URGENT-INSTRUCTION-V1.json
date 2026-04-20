@@ -25,24 +25,24 @@
     "plaster dust drifting in any air movement near doorframes"
   ],
   "action_affordances": [
-    "Accomplish issuing time-critical commands that must survive misinterpretation while occupants defending territory through knowledge of collapse zones constrains available methods\u2014the setting removes options that would exist elsewhere.",
-    "Adapt operations when sound carrying unpredictably through damaged walls forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
-    "Maintain coherence while safe paths changing without warning introduces complications that threaten to scatter focus across competing environmental demands."
+    "The useful move is not to overpower occupants defending territory through knowledge of collapse zones but to make issuing time-critical commands that must survive misinterpretation travel through it. Otherwise the draft is staging subtype business in borrowed scenery.",
+    "Let sound carrying unpredictably through damaged walls invalidate the move that seemed smart one beat earlier. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
+    "Let safe paths changing without warning braid together timing, movement, and emotional cost instead of treating them as separate lanes. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
   ],
   "interaction_affordances": [
-    "Navigate authority when sound carrying unpredictably through damaged walls redistributes standing\u2014the environment determines who has voice and who must defer.",
-    "Manage competing priorities among people who read the constraint of safe paths changing without warning differently and therefore disagree about urgency.",
-    "Sustain trust when evidence degrading alongside the building gives every participant reason to suspect the others of serving private rather than shared interests."
+    "Make authority legible through behavior: sound carrying unpredictably through damaged walls should decide who interrupts, who waits, and who risks overstepping. A truthful pecking order here is provisional and continually renegotiated.",
+    "Give each speaker a defensible reading of safe paths changing without warning and let those readings jam against each other. The disagreement should survive paraphrase because its structure, not its wording, is different for each scene.",
+    "Use evidence degrading alongside the building to explain why even cooperative people start guarding information, posture, or timing. Even brief suspicion should leave a measurable trace on later choices."
   ],
   "continuity_risks": [
-    "Track what characters learn about occupants defending territory through knowledge of collapse zones\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
-    "Record which relationships shifted because of how clarity degrades as urgency increases played out here\u2014future interactions that ignore this shift ring false.",
-    "Preserve the consequences: what broke, who witnessed, and what sound carrying unpredictably through damaged walls means for available options going forward."
+    "Future scenes need to remember the education delivered by occupants defending territory through knowledge of collapse zones. The scene should leave behind knowers, non-knowers, and people pretending to be one or the other.",
+    "The story will ring false if clarity degrades as urgency increases leaves no social residue beyond the page where it happened. That residue might be subtle, but it must be legible.",
+    "Write continuity as follow-through on sound carrying unpredictably through damaged walls: what cannot be undone, unseen, unsaid, or unspent now? This is the anti-reset check for the chapter sequence that follows."
   ],
   "cliche_or_taboo_signals": [
-    "Flag drafts where condemned buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
-    "Reject versions where issuing time-critical commands that must survive misinterpretation proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
-    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
+    "Beware of drafts that turn condemned buildings into mood lighting for subtype business. This warning matters even in otherwise polished prose.",
+    "The subtype is underbuilt whenever issuing time-critical commands that must survive misinterpretation could be transplanted intact out of condemned buildings. It separates true environmental integration from noun swap camouflage.",
+    "The line to watch is the one where observation and consequence detach from each other. A record can be specific in vocabulary and still generic in architecture."
   ],
   "linked_constructs": [
     {
@@ -59,34 +59,34 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send here when a draft achieves dramatic closure without environmental closure\u2014when the character problem is resolved but what occupants defending territory through knowledge of collapse zones means for the space and its future occupants hasn't been addressed.",
+    "downstream_use": "Issuing time-critical commands that must survive misinterpretation can work dramatically and still fail environmentally; that is the use case for this downstream note. Scenes in this state often look finished until a relocation test exposes them.",
     "failure_if_ignored": "If ignored, future scenes cannot reliably build on this one because the environmental state was never honestly established\u2014creating gaps that only grow as the manuscript develops.",
-    "repair_guidance": "The revision path: take the scene's central conflict and trace backward to show how occupants defending territory through knowledge of collapse zones created or amplified it. If the conflict exists independently of the environment, the setting hasn't yet earned its role."
+    "repair_guidance": "The paragraph that feels most transplantable is usually where condemned buildings has gone silent; rewrite that paragraph. Use this guidance to stop surface polish from disguising the same broken logic."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Structure the request so that time itself is shaped by occupants defending territory through knowledge of collapse zones: the output should show how the environment's own rhythms determine when characters can act, not just what they can do."
+      "guidance": "Issuing time-critical commands that must survive misinterpretation should fail once by generic means before the prompt allows a setting-specific solution. The output should become impossible to transplant without collapsing the action logic."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Record what characters failed to notice about occupants defending territory through knowledge of collapse zones\u2014blind spots they demonstrated during this scene become vulnerabilities in future scenes when the same constraint reappears."
+      "guidance": "New competence or ignorance, altered alliance map, and leftover practical limits should all be named in the continuity record. A strong diagnostics note can be checked even by someone who has not read this exact wording before."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Check continuity of occupants defending territory through knowledge of collapse zones: if the constraint was active at the scene's start, verify it's either still active at the end or that its resolution is explicitly shown and costs something."
+      "guidance": "The easiest portability point in the scene is usually where the defect is hiding, so target that point. That is the fastest way to expose polished scenes that still rely on borrowed structure."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Fifth corrective staging rewrite for SLX-DECA-URGENT-INSTRUCTION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
+    "notes": "Sixth corrective staging rewrite for SLX-DECA-URGENT-INSTRUCTION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
   },
   "genre_overlays": [
     "literary_realism",
