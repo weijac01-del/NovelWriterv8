@@ -40,9 +40,9 @@
     "A later scene should be able to trip over the residue left by safe paths changing without warning. Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "Atmosphere-only treatment is still failure; condemned buildings must alter tactics, not merely color them. Strong detail without operational consequence is still underwritten scene work.",
-    "The draft is cheating if transferring observation responsibility without alerting the subject reads as setting-agnostic with a few local nouns sprinkled over it. That standard is stricter than 'mentions the setting' and needs to stay stricter.",
-    "Operational silence after vivid description is a stronger warning sign than thin description by itself. The draft should refuse to reward decorative precision on its own."
+    "The first taboo is environmental courtesy: writing the scene as though air quality constraining how long anyone stays politely accommodates synchronizing coverage so the subject never sees a gap instead of forcing it onto a different path. A draft that inventories air quality constraining how long anyone stays but lets synchronizing coverage so the subject never sees a gap proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; synchronizing coverage so the subject never sees a gap must collide with air quality constraining how long anyone stays to produce something that could not exist in another family. A version where synchronizing coverage so the subject never sees a gap succeeds on universal dynamics while air quality constraining how long anyone stays provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when air quality constraining how long anyone stays is catalogued without those details forcing a different version of synchronizing coverage so the subject never sees a gap. If every reference to air quality constraining how long anyone stays could be deleted without changing the outcome of synchronizing coverage so the subject never sees a gap, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "A scene whose emotional or plot result lands while the mechanics still look borrowed from generic space should be sent here. It means the chapter is spending setting language without earning setting consequence.",
+    "downstream_use": "This scene routes to repair when synchronizing coverage so the subject never sees a gap produces its result without air quality constraining how long anyone stays having forced a different path than the default. Until air quality constraining how long anyone stays participates in the mechanics of synchronizing coverage so the subject never sees a gap rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "If skipped, the draft produces characters who treat transferring observation responsibility without alerting the subject as purely interpersonal when it's actually environmental\u2014missing the setting's contribution to both difficulty and consequence.",
-    "repair_guidance": "The scene's cleanest success usually shows where sound carrying unpredictably through damaged walls or evidence degrading alongside the building should have distorted the result. The scene is fixed when the environment can no longer be removed without rewriting outcomes."
+    "repair_guidance": "The repair begins by identifying the beat where synchronizing coverage so the subject never sees a gap could succeed without air quality constraining how long anyone stays and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing air quality constraining how long anyone stays from the scene should collapse the mechanics of synchronizing coverage so the subject never sees a gap\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Transferring observation responsibility without alerting the subject should be framed as an environmental bargain in which characters surrender time, cover, certainty, or status because of conditions specific to condemned buildings. That keeps scene generation from defaulting to subtype-only muscle memory."
+      "guidance": "When prompting scenes where synchronizing coverage so the subject never sees a gap meets air quality constraining how long anyone stays, the shaping instruction must specify how the environment changes the action's available tactics. If air quality constraining how long anyone stays can be dropped from the prompt without changing how synchronizing coverage so the subject never sees a gap plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "'Important scene happened' is too soft; diagnostics should preserve the changes in understanding, relationship, and access. That is why this lane names social and logistical debts separately."
+      "guidance": "Continuity notes for this record must capture how air quality constraining how long anyone stays reshaped the process of synchronizing coverage so the subject never sees a gap: what access changed, what knowledge shifted, what options closed. A note that strips out how air quality constraining how long anyone stays specifically altered synchronizing coverage so the subject never sees a gap cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Dialogue, movement, and consequence all need to keep answering to condemned buildings past the opening description. This should help reviewers catch the defect before it hardens into later chapters."
+      "guidance": "Editorial attention should focus on the paragraph where synchronizing coverage so the subject never sees a gap proceeds without air quality constraining how long anyone stays visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where air quality constraining how long anyone stays was described but did not alter how synchronizing coverage so the subject never sees a gap resolved."
     }
   ],
   "support_strength": "medium",

@@ -40,9 +40,9 @@
     "The novel needs a carry-forward list for vehicle movement creating now-or-never decision points, otherwise the setting's costs evaporate. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "Call out versions where transit hubs looks carefully observed yet never interferes with behavior. Use this as a hard veto on atmospheric hand-waving.",
-    "The subtype is underbuilt whenever extracting or yielding admission through leverage rather than violence alone could be transplanted intact out of transit hubs. That standard is stricter than 'mentions the setting' and needs to stay stricter.",
-    "Look for places where the environment is named, then forgotten as soon as plot starts moving. A record can be specific in vocabulary and still generic in architecture."
+    "The first taboo is environmental courtesy: writing the scene as though luggage creating encumbrance and identification risk politely accommodates recognizing when confession is offered strategically instead of forcing it onto a different path. A draft that inventories luggage creating encumbrance and identification risk but lets recognizing when confession is offered strategically proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; recognizing when confession is offered strategically must collide with luggage creating encumbrance and identification risk to produce something that could not exist in another family. A version where recognizing when confession is offered strategically succeeds on universal dynamics while luggage creating encumbrance and identification risk provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when luggage creating encumbrance and identification risk is catalogued without those details forcing a different version of recognizing when confession is offered strategically. If every reference to luggage creating encumbrance and identification risk could be deleted without changing the outcome of recognizing when confession is offered strategically, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "When extracting or yielding admission through leverage rather than violence alone lands on the page but the sequence still feels portable, route the draft here. The draft has atmosphere, but not yet an environment-driven event model.",
+    "downstream_use": "This scene routes to repair when recognizing when confession is offered strategically produces its result without luggage creating encumbrance and identification risk having forced a different path than the default. Until luggage creating encumbrance and identification risk participates in the mechanics of recognizing when confession is offered strategically rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
-    "repair_guidance": "A generic tactic that ignores transit hubs should be removed and replaced with one negotiated through place. This should yield a different event, not a better-decorated copy of the old one."
+    "repair_guidance": "The repair begins by identifying the beat where recognizing when confession is offered strategically could succeed without luggage creating encumbrance and identification risk and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing luggage creating encumbrance and identification risk from the scene should collapse the mechanics of recognizing when confession is offered strategically\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Transit hubs belongs in the prompt as a method problem, not a mood note; ask what it denies, offers, and forces characters to invent. That keeps scene generation from defaulting to subtype-only muscle memory."
+      "guidance": "When prompting scenes where recognizing when confession is offered strategically meets luggage creating encumbrance and identification risk, the shaping instruction must specify how the environment changes the action's available tactics. If luggage creating encumbrance and identification risk can be dropped from the prompt without changing how recognizing when confession is offered strategically plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Literacy in countdown clocks removing negotiation time, fallout from power asymmetry makes silence more expensive than speech, and carry-forward under vehicle movement creating now-or-never decision points are the minimum diagnostic bundle. Continuity only becomes real when the residue is concrete enough to test."
+      "guidance": "Continuity notes for this record must capture how luggage creating encumbrance and identification risk reshaped the process of recognizing when confession is offered strategically: what access changed, what knowledge shifted, what options closed. A note that strips out how luggage creating encumbrance and identification risk specifically altered recognizing when confession is offered strategically cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The exact beat where extracting or yielding admission through leverage rather than violence alone stops being a transit hubs problem and becomes a universal one is the beat to target. If the targeted beat survives the rewrite unchanged, the diagnosis was too shallow."
+      "guidance": "Editorial attention should focus on the paragraph where recognizing when confession is offered strategically proceeds without luggage creating encumbrance and identification risk visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where luggage creating encumbrance and identification risk was described but did not alter how recognizing when confession is offered strategically resolved."
     }
   ],
   "support_strength": "medium",

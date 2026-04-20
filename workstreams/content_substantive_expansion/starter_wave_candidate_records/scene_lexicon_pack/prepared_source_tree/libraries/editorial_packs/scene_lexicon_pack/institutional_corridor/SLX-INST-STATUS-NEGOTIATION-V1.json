@@ -40,9 +40,9 @@
     "Write continuity as follow-through on waiting time as bureaucratic weapon: what cannot be undone, unseen, unsaid, or unspent now? When the carry-forward list is missing, everything after the scene becomes suspiciously convenient."
   ],
   "cliche_or_taboo_signals": [
-    "If institutional buildings can be reduced to d\u00e9cor without damaging the beat, the record has been missed. Descriptions earn their keep only by constraining what follows.",
-    "Mark it false when bargaining for position, access, or authority through display and concession remains mechanically identical before and after you imagine stripping away institutional buildings. This standard keeps subtype tension tied to setting logic.",
-    "Do not let the scene congratulate itself for noticing details it never uses. Constraint, not garnish, is the requirement."
+    "The first taboo is environmental courtesy: writing the scene as though queue position establishing informal precedence politely accommodates timing concessions to look voluntary instead of forcing it onto a different path. A draft that inventories queue position establishing informal precedence but lets timing concessions to look voluntary proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; timing concessions to look voluntary must collide with queue position establishing informal precedence to produce something that could not exist in another family. A version where timing concessions to look voluntary succeeds on universal dynamics while queue position establishing informal precedence provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when queue position establishing informal precedence is catalogued without those details forcing a different version of timing concessions to look voluntary. If every reference to queue position establishing informal precedence could be deleted without changing the outcome of timing concessions to look voluntary, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "When bargaining for position, access, or authority through display and concession lands on the page but the sequence still feels portable, route the draft here. That leaves the scene polished and still structurally false.",
+    "downstream_use": "This scene routes to repair when timing concessions to look voluntary produces its result without queue position establishing informal precedence having forced a different path than the default. Until queue position establishing informal precedence participates in the mechanics of timing concessions to look voluntary rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
-    "repair_guidance": "One pivotal choice should be traced backward until it visibly collides with jurisdictional boundaries splitting authority mid-conversation or waiting time as bureaucratic weapon. That standard is harsher than line editing and deliberately so."
+    "repair_guidance": "The repair begins by identifying the beat where timing concessions to look voluntary could succeed without queue position establishing informal precedence and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing queue position establishing informal precedence from the scene should collapse the mechanics of timing concessions to look voluntary\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Jurisdictional boundaries splitting authority mid-conversation or waiting time as bureaucratic weapon should anchor prompt language that forbids generic success. Prompt success here is measured by altered behavior, not richer description."
+      "guidance": "When prompting scenes where timing concessions to look voluntary meets queue position establishing informal precedence, the shaping instruction must specify how the environment changes the action's available tactics. If queue position establishing informal precedence can be dropped from the prompt without changing how timing concessions to look voluntary plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Who knows what now, who trusts whom less or more, and which options have closed should all be logged after this scene. Use it to prevent chapters from acting as though the scene taught, cost, and exposed nothing."
+      "guidance": "Continuity notes for this record must capture how queue position establishing informal precedence reshaped the process of timing concessions to look voluntary: what access changed, what knowledge shifted, what options closed. A note that strips out how queue position establishing informal precedence specifically altered timing concessions to look voluntary cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The easiest portability point in the scene is usually where the defect is hiding, so target that point. The edit should alter event logic, not merely intensify local color."
+      "guidance": "Editorial attention should focus on the paragraph where timing concessions to look voluntary proceeds without queue position establishing informal precedence visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where queue position establishing informal precedence was described but did not alter how timing concessions to look voluntary resolved."
     }
   ],
   "support_strength": "medium",

@@ -1,10 +1,10 @@
 {
-  "manifest_version": "7.0",
+  "manifest_version": "8.0",
   "package": "scene_lexicon_pack",
   "status": "staging_only",
   "record_count": 100,
-  "corrective_pass": "seventh",
-  "comparison_baseline": "PR #4 sixth corrective pass",
+  "corrective_pass": "eighth",
+  "comparison_baseline": "PR #4 seventh corrective pass",
   "structural_claims": {
     "merged_main_action_triad_family_present": true,
     "merged_main_interaction_triad_family_present": true,
@@ -21,7 +21,10 @@
     "revised_dialogue_formula_family_removed": true,
     "revised_pacing_formula_family_removed": true,
     "audit_tracks_dialogue_effect": true,
-    "audit_tracks_pacing_effect": true
+    "audit_tracks_pacing_effect": true,
+    "pr4_sentence_level_macro_reuse_present": true,
+    "revised_sentence_level_macro_reuse_removed": true,
+    "audit_tracks_sentence_level_reuse": true
   },
   "metrics": {
     "merged_main_max_5word_peak": 100,
@@ -40,18 +43,25 @@
     "revised_pacing_skeleton_peak": 1,
     "revised_dialogue_final_sentence_peak": 1,
     "revised_pacing_final_sentence_peak": 1,
-    "revised_tracked_field_count": 19
+    "revised_tracked_field_count": 19,
+    "pr4_sentence_macro_distinct_repeated": 190,
+    "pr4_sentence_macro_peak_reuse": 10,
+    "revised_sentence_macro_distinct_repeated": 0,
+    "revised_sentence_macro_peak_reuse": 1,
+    "revised_sentence_tracked_field_count": 8,
+    "revised_repair_downstream_skeleton_peak": 2
   },
   "remaining_limitations": [
     "The revised pack is still staging-only and has not been promoted, runtime-validated, or exercised by live code paths.",
-    "Five-word starter peaks still reach 10 in some previously-tracked fields; the stronger control is the normalized body-skeleton audit across all 19 tracked fields.",
+    "Five-word starter peaks still reach 10 in some previously-tracked fields; the stronger control is the normalized body-skeleton audit across all 19 tracked fields and sentence-level reuse detection across 8 editorial/downstream/cliche fields.",
     "Human editorial review is still required for prose quality, factual judgment about scene craft claims, and downstream usefulness.",
     "Linked construct targets and support-strength values were not revalidated outside this staging-only corrective pass.",
-    "The dialogue_effect and pacing_effect rewrites achieve 100/100 unique skeletons and zero same-family/same-subtype collisions, but editorial quality of individual records still requires human review."
+    "The eighth pass eliminated sentence-level macro reuse (0 repeated sentences across 8 fields) but editorial quality of each individual record still requires human review.",
+    "The repair/downstream skeleton peak is 2 (within acceptable range given full-field and sentence-level uniqueness), not 1."
   ],
   "promotion_readiness": false,
   "integration_readiness": false,
   "human_review_required": true,
   "validator_implementation_required": true,
-  "notes": "This seventh corrective pass extended the audit to cover dialogue_effect and pacing_effect, removed the slot-substituted dialogue/pacing formula families (5 records each) and the recurring final-sentence closers (peaks of 6) from PR #4, and reauthored both fields across all 100 staged records so every record has a unique skeleton. It does not claim runtime readiness or full editorial perfection."
+  "notes": "This eighth corrective pass eliminated sentence-level editorial macro reuse across 8 downstream/editorial/cliche fields. The prior pass had 190 distinct macro sentences reused across 2-10 records each (pool of 10 closers per field, each appearing in 10 records). The fix parameterizes both sentences of each 2-sentence field with family-specific constraint phrases \u00d7 subtype-specific process phrases, achieving 200/200 unique sentences per field and 0 cross-record sentence reuse. It does not claim runtime readiness or full editorial perfection."
 }

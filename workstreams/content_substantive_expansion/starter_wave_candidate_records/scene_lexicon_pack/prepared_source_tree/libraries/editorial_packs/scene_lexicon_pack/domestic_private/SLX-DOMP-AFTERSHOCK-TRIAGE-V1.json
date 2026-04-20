@@ -40,9 +40,9 @@
     "Ask what the world now remembers because of tomorrow-morning consequence hanging over tonight's choices, then make later scenes live with that answer. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "Call out versions where homes looks carefully observed yet never interferes with behavior. Readers may enjoy the prose and still receive fake integration.",
-    "Also reject the portable version of sorting what can still be saved after the worst has already happened: if the beat survives relocation to a generic room, the subtype has not been grounded. Editors can test this by imagined transplantation, and the scene should fail that test when it is truly grounded.",
-    "Detail-only writing is still a defect; every notable environmental fact should cash out in decision, relation, or aftermath. That gap leaves the reader with attractive detail and no real pressure."
+    "The first taboo is environmental courtesy: writing the scene as though room ownership determining who gets privacy politely accommodates counting losses while further damage continues instead of forcing it onto a different path. A draft that inventories room ownership determining who gets privacy but lets counting losses while further damage continues proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; counting losses while further damage continues must collide with room ownership determining who gets privacy to produce something that could not exist in another family. A version where counting losses while further damage continues succeeds on universal dynamics while room ownership determining who gets privacy provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when room ownership determining who gets privacy is catalogued without those details forcing a different version of counting losses while further damage continues. If every reference to room ownership determining who gets privacy could be deleted without changing the outcome of counting losses while further damage continues, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Homes has dropped out of the mechanics if characters complete, attempt, or survive sorting what can still be saved after the worst has already happened without visible reshaping from place. This note exists so polished portability gets caught during revision.",
+    "downstream_use": "This scene routes to repair when counting losses while further damage continues produces its result without room ownership determining who gets privacy having forced a different path than the default. Until room ownership determining who gets privacy participates in the mechanics of counting losses while further damage continues rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "If ignored, future scenes cannot reliably build on this one because the environmental state was never honestly established\u2014creating gaps that only grow as the manuscript develops.",
-    "repair_guidance": "Sorting what can still be saved after the worst has already happened is being treated as universal wherever the draft stops shaping it through homes; start repair at that drift point. The goal is to change what happens, not just how vividly the room is described."
+    "repair_guidance": "The repair begins by identifying the beat where counting losses while further damage continues could succeed without room ownership determining who gets privacy and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing room ownership determining who gets privacy from the scene should collapse the mechanics of counting losses while further damage continues\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Sorting what can still be saved after the worst has already happened should fail once by generic means before the prompt allows a setting-specific solution. The resulting prose should read as though the environment kept rewriting the options."
+      "guidance": "When prompting scenes where counting losses while further damage continues meets room ownership determining who gets privacy, the shaping instruction must specify how the environment changes the action's available tactics. If room ownership determining who gets privacy can be dropped from the prompt without changing how counting losses while further damage continues plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Literacy in objects carrying emotional debt, fallout from triage forces visible ranking of losses, and carry-forward under tomorrow-morning consequence hanging over tonight's choices are the minimum diagnostic bundle. This guidance is supposed to survive paraphrase because it tracks state change, not wording."
+      "guidance": "Continuity notes for this record must capture how room ownership determining who gets privacy reshaped the process of counting losses while further damage continues: what access changed, what knowledge shifted, what options closed. A note that strips out how room ownership determining who gets privacy specifically altered counting losses while further damage continues cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The moment the environment could be swapped out for a synonym without consequence is the moment to revise. If the targeted beat survives the rewrite unchanged, the diagnosis was too shallow."
+      "guidance": "Editorial attention should focus on the paragraph where counting losses while further damage continues proceeds without room ownership determining who gets privacy visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where room ownership determining who gets privacy was described but did not alter how counting losses while further damage continues resolved."
     }
   ],
   "support_strength": "medium",

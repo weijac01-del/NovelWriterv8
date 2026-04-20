@@ -40,9 +40,9 @@
     "Continuity here is logistical as much as emotional; keep the downstream limits created by safe paths changing without warning. If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "The quickest false note is scenery treatment: condemned buildings described vividly but exerting no pressure on choice. Strong detail without operational consequence is still underwritten scene work.",
-    "Do not accept an otherwise tense scene if sorting what can still be saved after the worst has already happened ignores the special pressures of condemned buildings. The scene should lose logic, not just flavor, if the setting disappears.",
-    "The prose goes false when it inventories environment without showing what those details force people to do differently. The repair path begins wherever consequence stops following attention."
+    "The first taboo is environmental courtesy: writing the scene as though floor integrity limiting movement paths politely accommodates dividing finite resources among competing casualties instead of forcing it onto a different path. A draft that inventories floor integrity limiting movement paths but lets dividing finite resources among competing casualties proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; dividing finite resources among competing casualties must collide with floor integrity limiting movement paths to produce something that could not exist in another family. A version where dividing finite resources among competing casualties succeeds on universal dynamics while floor integrity limiting movement paths provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when floor integrity limiting movement paths is catalogued without those details forcing a different version of dividing finite resources among competing casualties. If every reference to floor integrity limiting movement paths could be deleted without changing the outcome of dividing finite resources among competing casualties, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "If the scene reaches sorting what can still be saved after the worst has already happened while sidestepping the real cost of condemned buildings, this record applies. The fix has to target architecture, not merely add more description.",
+    "downstream_use": "This scene routes to repair when dividing finite resources among competing casualties produces its result without floor integrity limiting movement paths having forced a different path than the default. Until floor integrity limiting movement paths participates in the mechanics of dividing finite resources among competing casualties rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Without this repair, the scene teaches the reader that condemned buildings are decoration\u2014undermining every future scene that needs the reader to take environmental constraint seriously.",
-    "repair_guidance": "The scene's cleanest success usually shows where sound carrying unpredictably through damaged walls or evidence degrading alongside the building should have distorted the result. Extra sensory detail without this rewrite will simply hide the defect again."
+    "repair_guidance": "The repair begins by identifying the beat where dividing finite resources among competing casualties could succeed without floor integrity limiting movement paths and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing floor integrity limiting movement paths from the scene should collapse the mechanics of dividing finite resources among competing casualties\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Condemned buildings needs to appear in the request as a source of blocked tactics, altered timing, and costly workaround. This is a direct guard against cosmetic setting mention."
+      "guidance": "When prompting scenes where dividing finite resources among competing casualties meets floor integrity limiting movement paths, the shaping instruction must specify how the environment changes the action's available tactics. If floor integrity limiting movement paths can be dropped from the prompt without changing how dividing finite resources among competing casualties plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "A useful ledger entry records new knowledge about sound carrying unpredictably through damaged walls, changed bonds from triage forces visible ranking of losses, and residue tied to safe paths changing without warning. A vague emotional note is not enough for later contradiction checks."
+      "guidance": "Continuity notes for this record must capture how floor integrity limiting movement paths reshaped the process of dividing finite resources among competing casualties: what access changed, what knowledge shifted, what options closed. A note that strips out how floor integrity limiting movement paths specifically altered dividing finite resources among competing casualties cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Any vivid detail floating free of decision or aftermath should attract editorial attention immediately. The edit should alter event logic, not merely intensify local color."
+      "guidance": "Editorial attention should focus on the paragraph where dividing finite resources among competing casualties proceeds without floor integrity limiting movement paths visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where floor integrity limiting movement paths was described but did not alter how dividing finite resources among competing casualties resolved."
     }
   ],
   "support_strength": "medium",

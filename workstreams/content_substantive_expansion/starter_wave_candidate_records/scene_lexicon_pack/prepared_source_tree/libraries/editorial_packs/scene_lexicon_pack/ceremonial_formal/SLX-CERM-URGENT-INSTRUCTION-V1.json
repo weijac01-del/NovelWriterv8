@@ -40,9 +40,9 @@
     "Hold onto the broken things, the observers, and the narrowed options that witness hierarchy constraining who may speak puts into circulation. When the carry-forward list is missing, everything after the scene becomes suspiciously convenient."
   ],
   "cliche_or_taboo_signals": [
-    "Flag scenes that admire ritual halls more than they use it. Scenic fluency is not the same as structural fluency.",
-    "This record is not satisfied by subtype accuracy alone; issuing time-critical commands that must survive misinterpretation has to be rewritten by ritual halls. Keep this taboo explicit because polished drafts often hide it well.",
-    "Do not let the scene congratulate itself for noticing details it never uses. Use it as a check against atmospheric overperformance."
+    "The first taboo is environmental courtesy: writing the scene as though sacred space rules forbidding direct confrontation politely accommodates compressing directives into minimum viable transmission instead of forcing it onto a different path. A draft that inventories sacred space rules forbidding direct confrontation but lets compressing directives into minimum viable transmission proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; compressing directives into minimum viable transmission must collide with sacred space rules forbidding direct confrontation to produce something that could not exist in another family. A version where compressing directives into minimum viable transmission succeeds on universal dynamics while sacred space rules forbidding direct confrontation provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when sacred space rules forbidding direct confrontation is catalogued without those details forcing a different version of compressing directives into minimum viable transmission. If every reference to sacred space rules forbidding direct confrontation could be deleted without changing the outcome of compressing directives into minimum viable transmission, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Ritual halls has dropped out of the mechanics if characters complete, attempt, or survive issuing time-critical commands that must survive misinterpretation without visible reshaping from place. That leaves the scene polished and still structurally false.",
+    "downstream_use": "This scene routes to repair when compressing directives into minimum viable transmission produces its result without sacred space rules forbidding direct confrontation having forced a different path than the default. Until sacred space rules forbidding direct confrontation participates in the mechanics of compressing directives into minimum viable transmission rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Without this repair, the scene teaches the reader that ritual halls are decoration\u2014undermining every future scene that needs the reader to take environmental constraint seriously.",
-    "repair_guidance": "At least one key decision needs to pass through audience memory functioning as court record, witness hierarchy constraining who may speak, or witness hierarchy constraining who may speak during repair. That standard is harsher than line editing and deliberately so."
+    "repair_guidance": "The repair begins by identifying the beat where compressing directives into minimum viable transmission could succeed without sacred space rules forbidding direct confrontation and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing sacred space rules forbidding direct confrontation from the scene should collapse the mechanics of compressing directives into minimum viable transmission\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Ritual halls needs to appear in the request as a source of blocked tactics, altered timing, and costly workaround. Use this to keep prompt shaping honest about what the record is actually for."
+      "guidance": "When prompting scenes where compressing directives into minimum viable transmission meets sacred space rules forbidding direct confrontation, the shaping instruction must specify how the environment changes the action's available tactics. If sacred space rules forbidding direct confrontation can be dropped from the prompt without changing how compressing directives into minimum viable transmission plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "What this scene taught, broke, exposed, and made harder to repeat is exactly what continuity checks need to preserve. Use it to prevent chapters from acting as though the scene taught, cost, and exposed nothing."
+      "guidance": "Continuity notes for this record must capture how sacred space rules forbidding direct confrontation reshaped the process of compressing directives into minimum viable transmission: what access changed, what knowledge shifted, what options closed. A note that strips out how sacred space rules forbidding direct confrontation specifically altered compressing directives into minimum viable transmission cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Underwritten architecture, not broad prose mood, is what this guidance is trying to surface. This should help reviewers catch the defect before it hardens into later chapters."
+      "guidance": "Editorial attention should focus on the paragraph where compressing directives into minimum viable transmission proceeds without sacred space rules forbidding direct confrontation visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where sacred space rules forbidding direct confrontation was described but did not alter how compressing directives into minimum viable transmission resolved."
     }
   ],
   "support_strength": "medium",

@@ -40,9 +40,9 @@
     "A later scene should be able to trip over the residue left by supply limits creating zero-sum resource conflicts. If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "Beware of drafts that turn open terrain into mood lighting for subtype business. Descriptions earn their keep only by constraining what follows.",
-    "A scene can hit the right subtype notes for maintaining a social front while conducting covert operations beneath it and still fail if the same beat would work unchanged in neutral space. Editors can test this by imagined transplantation, and the scene should fail that test when it is truly grounded.",
-    "The prose goes false when it inventories environment without showing what those details force people to do differently. This warning is meant to catch that mismatch."
+    "The first taboo is environmental courtesy: writing the scene as though maps and local knowledge determining survival politely accommodates identifying which observer threatens the front most instead of forcing it onto a different path. A draft that inventories maps and local knowledge determining survival but lets identifying which observer threatens the front most proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; identifying which observer threatens the front most must collide with maps and local knowledge determining survival to produce something that could not exist in another family. A version where identifying which observer threatens the front most succeeds on universal dynamics while maps and local knowledge determining survival provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when maps and local knowledge determining survival is catalogued without those details forcing a different version of identifying which observer threatens the front most. If every reference to maps and local knowledge determining survival could be deleted without changing the outcome of identifying which observer threatens the front most, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Subtype tension without environmental obligation is the handoff pattern this note is built for. The fix has to target architecture, not merely add more description.",
+    "downstream_use": "This scene routes to repair when identifying which observer threatens the front most produces its result without maps and local knowledge determining survival having forced a different path than the default. Until maps and local knowledge determining survival participates in the mechanics of identifying which observer threatens the front most rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
-    "repair_guidance": "One pivotal choice should be traced backward until it visibly collides with weather foreclosure eliminating options mid-scene or supply limits creating zero-sum resource conflicts. Extra sensory detail without this rewrite will simply hide the defect again."
+    "repair_guidance": "The repair begins by identifying the beat where identifying which observer threatens the front most could succeed without maps and local knowledge determining survival and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing maps and local knowledge determining survival from the scene should collapse the mechanics of identifying which observer threatens the front most\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Maintaining a social front while conducting covert operations beneath it should be framed as an environmental bargain in which characters surrender time, cover, certainty, or status because of conditions specific to open terrain. The resulting prose should read as though the environment kept rewriting the options."
+      "guidance": "When prompting scenes where identifying which observer threatens the front most meets maps and local knowledge determining survival, the shaping instruction must specify how the environment changes the action's available tactics. If maps and local knowledge determining survival can be dropped from the prompt without changing how identifying which observer threatens the front most plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Weather foreclosure eliminating options mid-scene, the cost of maintaining the mask keeps rising, and supply limits creating zero-sum resource conflicts should all survive into the continuity log for this scene. A vague emotional note is not enough for later contradiction checks."
+      "guidance": "Continuity notes for this record must capture how maps and local knowledge determining survival reshaped the process of identifying which observer threatens the front most: what access changed, what knowledge shifted, what options closed. A note that strips out how maps and local knowledge determining survival specifically altered identifying which observer threatens the front most cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Dialogue, movement, and consequence all need to keep answering to open terrain past the opening description. Use it to catch revisions that smooth the prose without changing the event logic."
+      "guidance": "Editorial attention should focus on the paragraph where identifying which observer threatens the front most proceeds without maps and local knowledge determining survival visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where maps and local knowledge determining survival was described but did not alter how identifying which observer threatens the front most resolved."
     }
   ],
   "support_strength": "medium",

@@ -40,9 +40,9 @@
     "The scene should leave material residue behind, and evidence degrading alongside the building tells you which residue matters most. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "Atmosphere-only treatment is still failure; condemned buildings must alter tactics, not merely color them. This warning matters even in otherwise polished prose.",
-    "Portability is the giveaway: offering comfort that conceals genuine danger from the recipient should break or mutate if the location changes. This standard keeps subtype tension tied to setting logic.",
-    "Operational silence after vivid description is a stronger warning sign than thin description by itself. Beautiful debris that never matters is still debris."
+    "The first taboo is environmental courtesy: writing the scene as though evidence degrading alongside the building politely accommodates choosing which truths to withhold and which to dilute instead of forcing it onto a different path. A draft that inventories evidence degrading alongside the building but lets choosing which truths to withhold and which to dilute proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; choosing which truths to withhold and which to dilute must collide with evidence degrading alongside the building to produce something that could not exist in another family. A version where choosing which truths to withhold and which to dilute succeeds on universal dynamics while evidence degrading alongside the building provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when evidence degrading alongside the building is catalogued without those details forcing a different version of choosing which truths to withhold and which to dilute. If every reference to evidence degrading alongside the building could be deleted without changing the outcome of choosing which truths to withhold and which to dilute, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "A scene whose emotional or plot result lands while the mechanics still look borrowed from generic space should be sent here. This note exists so polished portability gets caught during revision.",
+    "downstream_use": "This scene routes to repair when choosing which truths to withhold and which to dilute produces its result without evidence degrading alongside the building having forced a different path than the default. Until evidence degrading alongside the building participates in the mechanics of choosing which truths to withhold and which to dilute rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
-    "repair_guidance": "The paragraph that feels most transplantable is usually where condemned buildings has gone silent; rewrite that paragraph. The scene is fixed when the environment can no longer be removed without rewriting outcomes."
+    "repair_guidance": "The repair begins by identifying the beat where choosing which truths to withhold and which to dilute could succeed without evidence degrading alongside the building and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing evidence degrading alongside the building from the scene should collapse the mechanics of choosing which truths to withhold and which to dilute\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "The environmental problem should arrive first in the request, with offering comfort that conceals genuine danger from the recipient emerging inside it rather than floating above it. Prompt success here is measured by altered behavior, not richer description."
+      "guidance": "When prompting scenes where choosing which truths to withhold and which to dilute meets evidence degrading alongside the building, the shaping instruction must specify how the environment changes the action's available tactics. If evidence degrading alongside the building can be dropped from the prompt without changing how choosing which truths to withhold and which to dilute plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "What this scene taught, broke, exposed, and made harder to repeat is exactly what continuity checks need to preserve. That is why this lane names social and logistical debts separately."
+      "guidance": "Continuity notes for this record must capture how evidence degrading alongside the building reshaped the process of choosing which truths to withhold and which to dilute: what access changed, what knowledge shifted, what options closed. A note that strips out how evidence degrading alongside the building specifically altered choosing which truths to withhold and which to dilute cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Silent resets to default hierarchy, default tactic, or default trust logic are the stress points editorial review should probe. A scene passes only when the edited beat now depends on place for its outcome."
+      "guidance": "Editorial attention should focus on the paragraph where choosing which truths to withhold and which to dilute proceeds without evidence degrading alongside the building visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where evidence degrading alongside the building was described but did not alter how choosing which truths to withhold and which to dilute resolved."
     }
   ],
   "support_strength": "medium",

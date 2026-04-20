@@ -40,9 +40,9 @@
     "Ask what the world now remembers because of safe paths changing without warning, then make later scenes live with that answer. The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "Beware of drafts that turn condemned buildings into mood lighting for subtype business. Strong detail without operational consequence is still underwritten scene work.",
-    "This record is not satisfied by subtype accuracy alone; extracting or yielding admission through leverage rather than violence alone has to be rewritten by condemned buildings. A genuinely grounded scene becomes impossible to move whole.",
-    "The line to watch is the one where observation and consequence detach from each other. Use it as a check against atmospheric overperformance."
+    "The first taboo is environmental courtesy: writing the scene as though structural collapse foreclosing escape routes politely accommodates converting environmental pressure into psychological leverage instead of forcing it onto a different path. A draft that inventories structural collapse foreclosing escape routes but lets converting environmental pressure into psychological leverage proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; converting environmental pressure into psychological leverage must collide with structural collapse foreclosing escape routes to produce something that could not exist in another family. A version where converting environmental pressure into psychological leverage succeeds on universal dynamics while structural collapse foreclosing escape routes provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when structural collapse foreclosing escape routes is catalogued without those details forcing a different version of converting environmental pressure into psychological leverage. If every reference to structural collapse foreclosing escape routes could be deleted without changing the outcome of converting environmental pressure into psychological leverage, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Extracting or yielding admission through leverage rather than violence alone can work dramatically and still fail environmentally; that is the use case for this downstream note. Use it whenever the scene's local nouns are richer than its local logic.",
+    "downstream_use": "This scene routes to repair when converting environmental pressure into psychological leverage produces its result without structural collapse foreclosing escape routes having forced a different path than the default. Until structural collapse foreclosing escape routes participates in the mechanics of converting environmental pressure into psychological leverage rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Without correction, this scene trains future drafting to underestimate condemned buildings\u2014each time the environment fails to constrain, the next scene has less reason to try environmental integration.",
-    "repair_guidance": "The scene's cleanest success usually shows where sound carrying unpredictably through damaged walls or evidence degrading alongside the building should have distorted the result. Use this guidance to stop surface polish from disguising the same broken logic."
+    "repair_guidance": "The repair begins by identifying the beat where converting environmental pressure into psychological leverage could succeed without structural collapse foreclosing escape routes and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing structural collapse foreclosing escape routes from the scene should collapse the mechanics of converting environmental pressure into psychological leverage\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Sound carrying unpredictably through damaged walls or safe paths changing without warning should anchor prompt language that forbids generic success. This guidance is meant to survive noun swapping because it specifies causal structure."
+      "guidance": "When prompting scenes where converting environmental pressure into psychological leverage meets structural collapse foreclosing escape routes, the shaping instruction must specify how the environment changes the action's available tactics. If structural collapse foreclosing escape routes can be dropped from the prompt without changing how converting environmental pressure into psychological leverage plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Sound carrying unpredictably through damaged walls, power asymmetry makes silence more expensive than speech, and safe paths changing without warning should all survive into the continuity log for this scene. A strong diagnostics note can be checked even by someone who has not read this exact wording before."
+      "guidance": "Continuity notes for this record must capture how structural collapse foreclosing escape routes reshaped the process of converting environmental pressure into psychological leverage: what access changed, what knowledge shifted, what options closed. A note that strips out how structural collapse foreclosing escape routes specifically altered converting environmental pressure into psychological leverage cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The moment the environment could be swapped out for a synonym without consequence is the moment to revise. Use it to catch revisions that smooth the prose without changing the event logic."
+      "guidance": "Editorial attention should focus on the paragraph where converting environmental pressure into psychological leverage proceeds without structural collapse foreclosing escape routes visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where structural collapse foreclosing escape routes was described but did not alter how converting environmental pressure into psychological leverage resolved."
     }
   ],
   "support_strength": "medium",

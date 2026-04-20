@@ -40,9 +40,9 @@
     "Save the practical consequences of maps and local knowledge determining survival, not just the feeling that something intense occurred. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "Atmosphere-only treatment is still failure; underground passages must alter tactics, not merely color them. Readers may enjoy the prose and still receive fake integration.",
-    "Watch for portable competence: characters achieving bargaining for position, access, or authority through display and concession exactly as they would anywhere else. It separates true environmental integration from noun swap camouflage.",
-    "The prose goes false when it inventories environment without showing what those details force people to do differently. Readers feel this as hollowness even when they cannot name the reason."
+    "The first taboo is environmental courtesy: writing the scene as though supply caches creating territorial control points politely accommodates recognizing when a symbolic victory substitutes for a real one instead of forcing it onto a different path. A draft that inventories supply caches creating territorial control points but lets recognizing when a symbolic victory substitutes for a real one proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; recognizing when a symbolic victory substitutes for a real one must collide with supply caches creating territorial control points to produce something that could not exist in another family. A version where recognizing when a symbolic victory substitutes for a real one succeeds on universal dynamics while supply caches creating territorial control points provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when supply caches creating territorial control points is catalogued without those details forcing a different version of recognizing when a symbolic victory substitutes for a real one. If every reference to supply caches creating territorial control points could be deleted without changing the outcome of recognizing when a symbolic victory substitutes for a real one, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Bargaining for position, access, or authority through display and concession can work dramatically and still fail environmentally; that is the use case for this downstream note. The draft has atmosphere, but not yet an environment-driven event model.",
+    "downstream_use": "This scene routes to repair when recognizing when a symbolic victory substitutes for a real one produces its result without supply caches creating territorial control points having forced a different path than the default. Until supply caches creating territorial control points participates in the mechanics of recognizing when a symbolic victory substitutes for a real one rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what underground passages would actually do to its participants\u2014either understating damage or overstating recovery capacity.",
-    "repair_guidance": "Bargaining for position, access, or authority through display and concession is being treated as universal wherever the draft stops shaping it through underground passages; start repair at that drift point. Extra sensory detail without this rewrite will simply hide the defect again."
+    "repair_guidance": "The repair begins by identifying the beat where recognizing when a symbolic victory substitutes for a real one could succeed without supply caches creating territorial control points and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing supply caches creating territorial control points from the scene should collapse the mechanics of recognizing when a symbolic victory substitutes for a real one\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Light sources becoming dependency and vulnerability, maps and local knowledge determining survival, or one exit creating power asymmetry should be named in the prompt as the force that changes the workable method. The output should become impossible to transplant without collapsing the action logic."
+      "guidance": "When prompting scenes where recognizing when a symbolic victory substitutes for a real one meets supply caches creating territorial control points, the shaping instruction must specify how the environment changes the action's available tactics. If supply caches creating territorial control points can be dropped from the prompt without changing how recognizing when a symbolic victory substitutes for a real one plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "What this scene taught, broke, exposed, and made harder to repeat is exactly what continuity checks need to preserve. A vague emotional note is not enough for later contradiction checks."
+      "guidance": "Continuity notes for this record must capture how supply caches creating territorial control points reshaped the process of recognizing when a symbolic victory substitutes for a real one: what access changed, what knowledge shifted, what options closed. A note that strips out how supply caches creating territorial control points specifically altered recognizing when a symbolic victory substitutes for a real one cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Where the scene regains generic competence after briefly acknowledging the setting is where revision should concentrate. A scene passes only when the edited beat now depends on place for its outcome."
+      "guidance": "Editorial attention should focus on the paragraph where recognizing when a symbolic victory substitutes for a real one proceeds without supply caches creating territorial control points visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where supply caches creating territorial control points was described but did not alter how recognizing when a symbolic victory substitutes for a real one resolved."
     }
   ],
   "support_strength": "medium",

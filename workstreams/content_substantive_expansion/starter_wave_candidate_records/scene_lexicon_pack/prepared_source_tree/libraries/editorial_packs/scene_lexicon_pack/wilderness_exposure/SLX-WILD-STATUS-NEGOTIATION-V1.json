@@ -40,9 +40,9 @@
     "Write continuity as follow-through on weather foreclosure eliminating options mid-scene: what cannot be undone, unseen, unsaid, or unspent now? Readers do not need a spreadsheet, but they do need evidence that the world kept score."
   ],
   "cliche_or_taboo_signals": [
-    "The quickest false note is scenery treatment: open terrain described vividly but exerting no pressure on choice. If the location could be swapped for another with no rewrite, stop the pass there.",
-    "Watch for portable competence: characters achieving bargaining for position, access, or authority through display and concession exactly as they would anywhere else. This standard keeps subtype tension tied to setting logic.",
-    "A common cheat is to mention the space at paragraph openings and then write the next beats as if those details had no power. Readers feel this as hollowness even when they cannot name the reason."
+    "The first taboo is environmental courtesy: writing the scene as though signal coverage dropping at critical moments politely accommodates navigating the transition when power visibly shifts mid-exchange instead of forcing it onto a different path. A draft that inventories signal coverage dropping at critical moments but lets navigating the transition when power visibly shifts mid-exchange proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; navigating the transition when power visibly shifts mid-exchange must collide with signal coverage dropping at critical moments to produce something that could not exist in another family. A version where navigating the transition when power visibly shifts mid-exchange succeeds on universal dynamics while signal coverage dropping at critical moments provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when signal coverage dropping at critical moments is catalogued without those details forcing a different version of navigating the transition when power visibly shifts mid-exchange. If every reference to signal coverage dropping at critical moments could be deleted without changing the outcome of navigating the transition when power visibly shifts mid-exchange, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "A scene whose emotional or plot result lands while the mechanics still look borrowed from generic space should be sent here. In other words, the scene is succeeding for the wrong reasons.",
+    "downstream_use": "This scene routes to repair when navigating the transition when power visibly shifts mid-exchange produces its result without signal coverage dropping at critical moments having forced a different path than the default. Until signal coverage dropping at critical moments participates in the mechanics of navigating the transition when power visibly shifts mid-exchange rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
-    "repair_guidance": "Where open terrain was noticed but not obeyed, revision should work outward from that failed causal link. A repaired version should fail the relocation test immediately."
+    "repair_guidance": "The repair begins by identifying the beat where navigating the transition when power visibly shifts mid-exchange could succeed without signal coverage dropping at critical moments and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing signal coverage dropping at critical moments from the scene should collapse the mechanics of navigating the transition when power visibly shifts mid-exchange\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Bargaining for position, access, or authority through display and concession should fail once by generic means before the prompt allows a setting-specific solution. Prompt success here is measured by altered behavior, not richer description."
+      "guidance": "When prompting scenes where navigating the transition when power visibly shifts mid-exchange meets signal coverage dropping at critical moments, the shaping instruction must specify how the environment changes the action's available tactics. If signal coverage dropping at critical moments can be dropped from the prompt without changing how navigating the transition when power visibly shifts mid-exchange plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Who knows what now, who trusts whom less or more, and which options have closed should all be logged after this scene. If the ledger cannot catch silent reset, it is too soft."
+      "guidance": "Continuity notes for this record must capture how signal coverage dropping at critical moments reshaped the process of navigating the transition when power visibly shifts mid-exchange: what access changed, what knowledge shifted, what options closed. A note that strips out how signal coverage dropping at critical moments specifically altered navigating the transition when power visibly shifts mid-exchange cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The easiest portability point in the scene is usually where the defect is hiding, so target that point. The important question is not whether the prose improved but whether the causality changed."
+      "guidance": "Editorial attention should focus on the paragraph where navigating the transition when power visibly shifts mid-exchange proceeds without signal coverage dropping at critical moments visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where signal coverage dropping at critical moments was described but did not alter how navigating the transition when power visibly shifts mid-exchange resolved."
     }
   ],
   "support_strength": "medium",

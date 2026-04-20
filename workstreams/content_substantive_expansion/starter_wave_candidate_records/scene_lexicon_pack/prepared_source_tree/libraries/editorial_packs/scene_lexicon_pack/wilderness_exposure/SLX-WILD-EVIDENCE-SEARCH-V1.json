@@ -40,9 +40,9 @@
     "Ask what the world now remembers because of supply limits creating zero-sum resource conflicts, then make later scenes live with that answer. When the carry-forward list is missing, everything after the scene becomes suspiciously convenient."
   ],
   "cliche_or_taboo_signals": [
-    "The quickest false note is scenery treatment: open terrain described vividly but exerting no pressure on choice. Descriptions earn their keep only by constraining what follows.",
-    "Mark it false when locating, securing, or interpreting physical proof under time pressure remains mechanically identical before and after you imagine stripping away open terrain. That standard is stricter than 'mentions the setting' and needs to stay stricter.",
-    "A common cheat is to mention the space at paragraph openings and then write the next beats as if those details had no power. Constraint, not garnish, is the requirement."
+    "The first taboo is environmental courtesy: writing the scene as though terrain gradient controlling pursuit speed politely accommodates interpreting absence as evidence of concealment instead of forcing it onto a different path. A draft that inventories terrain gradient controlling pursuit speed but lets interpreting absence as evidence of concealment proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; interpreting absence as evidence of concealment must collide with terrain gradient controlling pursuit speed to produce something that could not exist in another family. A version where interpreting absence as evidence of concealment succeeds on universal dynamics while terrain gradient controlling pursuit speed provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when terrain gradient controlling pursuit speed is catalogued without those details forcing a different version of interpreting absence as evidence of concealment. If every reference to terrain gradient controlling pursuit speed could be deleted without changing the outcome of interpreting absence as evidence of concealment, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "A scene whose emotional or plot result lands while the mechanics still look borrowed from generic space should be sent here. That leaves the scene polished and still structurally false.",
+    "downstream_use": "This scene routes to repair when interpreting absence as evidence of concealment produces its result without terrain gradient controlling pursuit speed having forced a different path than the default. Until terrain gradient controlling pursuit speed participates in the mechanics of interpreting absence as evidence of concealment rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
-    "repair_guidance": "One pivotal choice should be traced backward until it visibly collides with weather foreclosure eliminating options mid-scene or supply limits creating zero-sum resource conflicts. A repaired version should fail the relocation test immediately."
+    "repair_guidance": "The repair begins by identifying the beat where interpreting absence as evidence of concealment could succeed without terrain gradient controlling pursuit speed and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing terrain gradient controlling pursuit speed from the scene should collapse the mechanics of interpreting absence as evidence of concealment\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Weather foreclosure eliminating options mid-scene or supply limits creating zero-sum resource conflicts should anchor prompt language that forbids generic success. That keeps scene generation from defaulting to subtype-only muscle memory."
+      "guidance": "When prompting scenes where interpreting absence as evidence of concealment meets terrain gradient controlling pursuit speed, the shaping instruction must specify how the environment changes the action's available tactics. If terrain gradient controlling pursuit speed can be dropped from the prompt without changing how interpreting absence as evidence of concealment plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "A useful ledger entry records new knowledge about weather foreclosure eliminating options mid-scene, changed bonds from each object found reframes what came before, and residue tied to supply limits creating zero-sum resource conflicts. If the ledger cannot catch silent reset, it is too soft."
+      "guidance": "Continuity notes for this record must capture how terrain gradient controlling pursuit speed reshaped the process of interpreting absence as evidence of concealment: what access changed, what knowledge shifted, what options closed. A note that strips out how terrain gradient controlling pursuit speed specifically altered interpreting absence as evidence of concealment cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The moment the environment could be swapped out for a synonym without consequence is the moment to revise. The edit should alter event logic, not merely intensify local color."
+      "guidance": "Editorial attention should focus on the paragraph where interpreting absence as evidence of concealment proceeds without terrain gradient controlling pursuit speed visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where terrain gradient controlling pursuit speed was described but did not alter how interpreting absence as evidence of concealment resolved."
     }
   ],
   "support_strength": "medium",

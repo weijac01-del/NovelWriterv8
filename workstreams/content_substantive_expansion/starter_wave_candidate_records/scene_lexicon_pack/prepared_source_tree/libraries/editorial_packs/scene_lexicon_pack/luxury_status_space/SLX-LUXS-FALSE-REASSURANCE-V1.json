@@ -40,9 +40,9 @@
     "Write continuity as follow-through on staff as intelligence network: what cannot be undone, unseen, unsaid, or unspent now? That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "A pretty paragraph about luxury venues is not enough if nobody has to make decisions through it. That failure survives easily even in polished drafts.",
-    "Portability is the giveaway: offering comfort that conceals genuine danger from the recipient should break or mutate if the location changes. Anything less invites the same defect under a cleaner prose surface.",
-    "The prose goes false when it inventories environment without showing what those details force people to do differently. Beautiful debris that never matters is still debris."
+    "The first taboo is environmental courtesy: writing the scene as though reservation systems controlling who occupies which space politely accommodates timing reassurance to preempt doubt rather than respond to it instead of forcing it onto a different path. A draft that inventories reservation systems controlling who occupies which space but lets timing reassurance to preempt doubt rather than respond to it proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; timing reassurance to preempt doubt rather than respond to it must collide with reservation systems controlling who occupies which space to produce something that could not exist in another family. A version where timing reassurance to preempt doubt rather than respond to it succeeds on universal dynamics while reservation systems controlling who occupies which space provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when reservation systems controlling who occupies which space is catalogued without those details forcing a different version of timing reassurance to preempt doubt rather than respond to it. If every reference to reservation systems controlling who occupies which space could be deleted without changing the outcome of timing reassurance to preempt doubt rather than respond to it, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Under-integrated scenes announce themselves when offering comfort that conceals genuine danger from the recipient is present and place-pressure is not; route those scenes here. The draft has atmosphere, but not yet an environment-driven event model.",
+    "downstream_use": "This scene routes to repair when timing reassurance to preempt doubt rather than respond to it produces its result without reservation systems controlling who occupies which space having forced a different path than the default. Until reservation systems controlling who occupies which space participates in the mechanics of timing reassurance to preempt doubt rather than respond to it rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
-    "repair_guidance": "The beat where offering comfort that conceals genuine danger from the recipient stops answering to luxury venues is the beat to rewrite first. Extra sensory detail without this rewrite will simply hide the defect again."
+    "repair_guidance": "The repair begins by identifying the beat where timing reassurance to preempt doubt rather than respond to it could succeed without reservation systems controlling who occupies which space and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing reservation systems controlling who occupies which space from the scene should collapse the mechanics of timing reassurance to preempt doubt rather than respond to it\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Offering comfort that conceals genuine danger from the recipient should fail once by generic means before the prompt allows a setting-specific solution. If the prompt can be reused unchanged in another family, it is too abstract."
+      "guidance": "When prompting scenes where timing reassurance to preempt doubt rather than respond to it meets reservation systems controlling who occupies which space, the shaping instruction must specify how the environment changes the action's available tactics. If reservation systems controlling who occupies which space can be dropped from the prompt without changing how timing reassurance to preempt doubt rather than respond to it plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "This scene's evidence trail, social rearrangement, and narrowed options belong in diagnostics together. A vague emotional note is not enough for later contradiction checks."
+      "guidance": "Continuity notes for this record must capture how reservation systems controlling who occupies which space reshaped the process of timing reassurance to preempt doubt rather than respond to it: what access changed, what knowledge shifted, what options closed. A note that strips out how reservation systems controlling who occupies which space specifically altered timing reassurance to preempt doubt rather than respond to it cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The easiest portability point in the scene is usually where the defect is hiding, so target that point. An honest edit here usually creates new continuity residue as proof of change."
+      "guidance": "Editorial attention should focus on the paragraph where timing reassurance to preempt doubt rather than respond to it proceeds without reservation systems controlling who occupies which space visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where reservation systems controlling who occupies which space was described but did not alter how timing reassurance to preempt doubt rather than respond to it resolved."
     }
   ],
   "support_strength": "medium",

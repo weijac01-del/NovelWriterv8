@@ -40,9 +40,9 @@
     "A later scene should be able to trip over the residue left by reputation damage outweighing physical harm. The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "One taboo is environmental courtesy: writing luxury venues as though it politely stays out of the way. Scenic fluency is not the same as structural fluency.",
-    "Mark it false when locating, securing, or interpreting physical proof under time pressure remains mechanically identical before and after you imagine stripping away luxury venues. The scene should lose logic, not just flavor, if the setting disappears.",
-    "The line to watch is the one where observation and consequence detach from each other. Constraint, not garnish, is the requirement."
+    "The first taboo is environmental courtesy: writing the scene as though dress codes enforcing visible class compliance politely accommodates deciding what to preserve and what to destroy before discovery instead of forcing it onto a different path. A draft that inventories dress codes enforcing visible class compliance but lets deciding what to preserve and what to destroy before discovery proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; deciding what to preserve and what to destroy before discovery must collide with dress codes enforcing visible class compliance to produce something that could not exist in another family. A version where deciding what to preserve and what to destroy before discovery succeeds on universal dynamics while dress codes enforcing visible class compliance provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when dress codes enforcing visible class compliance is catalogued without those details forcing a different version of deciding what to preserve and what to destroy before discovery. If every reference to dress codes enforcing visible class compliance could be deleted without changing the outcome of deciding what to preserve and what to destroy before discovery, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "If the scene reaches locating, securing, or interpreting physical proof under time pressure while sidestepping the real cost of luxury venues, this record applies. Use it whenever the scene's local nouns are richer than its local logic.",
+    "downstream_use": "This scene routes to repair when deciding what to preserve and what to destroy before discovery produces its result without dress codes enforcing visible class compliance having forced a different path than the default. Until dress codes enforcing visible class compliance participates in the mechanics of deciding what to preserve and what to destroy before discovery rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
-    "repair_guidance": "At least one key decision needs to pass through staff as intelligence network, reputation damage outweighing physical harm, or reputation damage outweighing physical harm during repair. Use this guidance to stop surface polish from disguising the same broken logic."
+    "repair_guidance": "The repair begins by identifying the beat where deciding what to preserve and what to destroy before discovery could succeed without dress codes enforcing visible class compliance and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing dress codes enforcing visible class compliance from the scene should collapse the mechanics of deciding what to preserve and what to destroy before discovery\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Locating, securing, or interpreting physical proof under time pressure should be framed as an environmental bargain in which characters surrender time, cover, certainty, or status because of conditions specific to luxury venues. This is a direct guard against cosmetic setting mention."
+      "guidance": "When prompting scenes where deciding what to preserve and what to destroy before discovery meets dress codes enforcing visible class compliance, the shaping instruction must specify how the environment changes the action's available tactics. If dress codes enforcing visible class compliance can be dropped from the prompt without changing how deciding what to preserve and what to destroy before discovery plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Literacy in staff as intelligence network, fallout from each object found reframes what came before, and carry-forward under reputation damage outweighing physical harm are the minimum diagnostic bundle. A strong diagnostics note can be checked even by someone who has not read this exact wording before."
+      "guidance": "Continuity notes for this record must capture how dress codes enforcing visible class compliance reshaped the process of deciding what to preserve and what to destroy before discovery: what access changed, what knowledge shifted, what options closed. A note that strips out how dress codes enforcing visible class compliance specifically altered deciding what to preserve and what to destroy before discovery cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Dialogue, movement, and consequence all need to keep answering to luxury venues past the opening description. That makes the guidance much harder to satisfy with cosmetic patches."
+      "guidance": "Editorial attention should focus on the paragraph where deciding what to preserve and what to destroy before discovery proceeds without dress codes enforcing visible class compliance visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where dress codes enforcing visible class compliance was described but did not alter how deciding what to preserve and what to destroy before discovery resolved."
     }
   ],
   "support_strength": "medium",

@@ -40,9 +40,9 @@
     "A later scene should be able to trip over the residue left by form-filling as gatekeeping ritual. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "Reject any draft that lets institutional buildings sit in the frame like tasteful background art. If the location could be swapped for another with no rewrite, stop the pass there.",
-    "One recurring cheat is generic execution of maintaining a social front while conducting covert operations beneath it followed by a decorative reminder that the scene is in institutional buildings. Editors can test this by imagined transplantation, and the scene should fail that test when it is truly grounded.",
-    "Look for places where the environment is named, then forgotten as soon as plot starts moving. When detail and action part ways, the scene is already weakening."
+    "The first taboo is environmental courtesy: writing the scene as though restricted zones creating leverage boundaries politely accommodates improvising cover stories when questioned instead of forcing it onto a different path. A draft that inventories restricted zones creating leverage boundaries but lets improvising cover stories when questioned proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; improvising cover stories when questioned must collide with restricted zones creating leverage boundaries to produce something that could not exist in another family. A version where improvising cover stories when questioned succeeds on universal dynamics while restricted zones creating leverage boundaries provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when restricted zones creating leverage boundaries is catalogued without those details forcing a different version of improvising cover stories when questioned. If every reference to restricted zones creating leverage boundaries could be deleted without changing the outcome of improvising cover stories when questioned, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Institutional buildings has dropped out of the mechanics if characters complete, attempt, or survive maintaining a social front while conducting covert operations beneath it without visible reshaping from place. The draft has atmosphere, but not yet an environment-driven event model.",
+    "downstream_use": "This scene routes to repair when improvising cover stories when questioned produces its result without restricted zones creating leverage boundaries having forced a different path than the default. Until restricted zones creating leverage boundaries participates in the mechanics of improvising cover stories when questioned rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Skipping this produces a scene where competence at maintaining a social front while conducting covert operations beneath it is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "Where institutional buildings was noticed but not obeyed, revision should work outward from that failed causal link. This should yield a different event, not a better-decorated copy of the old one."
+    "repair_guidance": "The repair begins by identifying the beat where improvising cover stories when questioned could succeed without restricted zones creating leverage boundaries and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing restricted zones creating leverage boundaries from the scene should collapse the mechanics of improvising cover stories when questioned\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "The environmental problem should arrive first in the request, with maintaining a social front while conducting covert operations beneath it emerging inside it rather than floating above it. The resulting prose should read as though the environment kept rewriting the options."
+      "guidance": "When prompting scenes where improvising cover stories when questioned meets restricted zones creating leverage boundaries, the shaping instruction must specify how the environment changes the action's available tactics. If restricted zones creating leverage boundaries can be dropped from the prompt without changing how improvising cover stories when questioned plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Waiting time as bureaucratic weapon, the cost of maintaining the mask keeps rising, and form-filling as gatekeeping ritual should all survive into the continuity log for this scene. Continuity only becomes real when the residue is concrete enough to test."
+      "guidance": "Continuity notes for this record must capture how restricted zones creating leverage boundaries reshaped the process of improvising cover stories when questioned: what access changed, what knowledge shifted, what options closed. A note that strips out how restricted zones creating leverage boundaries specifically altered improvising cover stories when questioned cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Dialogue, movement, and consequence all need to keep answering to institutional buildings past the opening description. That is the fastest way to expose polished scenes that still rely on borrowed structure."
+      "guidance": "Editorial attention should focus on the paragraph where improvising cover stories when questioned proceeds without restricted zones creating leverage boundaries visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where restricted zones creating leverage boundaries was described but did not alter how improvising cover stories when questioned resolved."
     }
   ],
   "support_strength": "medium",

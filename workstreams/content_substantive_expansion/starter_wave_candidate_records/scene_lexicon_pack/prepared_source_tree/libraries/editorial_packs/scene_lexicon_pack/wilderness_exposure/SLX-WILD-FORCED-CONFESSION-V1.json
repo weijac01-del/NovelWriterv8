@@ -40,9 +40,9 @@
     "Preserve the concrete leftovers tied to terrain dictating pace regardless of urgency: witnesses, damage, spent cover, altered access, or changed timing. Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "A pretty paragraph about open terrain is not enough if nobody has to make decisions through it. Descriptions earn their keep only by constraining what follows.",
-    "This record is not satisfied by subtype accuracy alone; extracting or yielding admission through leverage rather than violence alone has to be rewritten by open terrain. The scene should lose logic, not just flavor, if the setting disappears.",
-    "Operational silence after vivid description is a stronger warning sign than thin description by itself. Use it as a check against atmospheric overperformance."
+    "The first taboo is environmental courtesy: writing the scene as though nightfall imposing hard movement deadlines politely accommodates handling aftermath where the confessor lives with what was yielded instead of forcing it onto a different path. A draft that inventories nightfall imposing hard movement deadlines but lets handling aftermath where the confessor lives with what was yielded proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; handling aftermath where the confessor lives with what was yielded must collide with nightfall imposing hard movement deadlines to produce something that could not exist in another family. A version where handling aftermath where the confessor lives with what was yielded succeeds on universal dynamics while nightfall imposing hard movement deadlines provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when nightfall imposing hard movement deadlines is catalogued without those details forcing a different version of handling aftermath where the confessor lives with what was yielded. If every reference to nightfall imposing hard movement deadlines could be deleted without changing the outcome of handling aftermath where the confessor lives with what was yielded, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "If the scene reaches extracting or yielding admission through leverage rather than violence alone while sidestepping the real cost of open terrain, this record applies. It means the chapter is spending setting language without earning setting consequence.",
+    "downstream_use": "This scene routes to repair when handling aftermath where the confessor lives with what was yielded produces its result without nightfall imposing hard movement deadlines having forced a different path than the default. Until nightfall imposing hard movement deadlines participates in the mechanics of handling aftermath where the confessor lives with what was yielded rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that open terrain never actually constrain anything.",
-    "repair_guidance": "One pivotal choice should be traced backward until it visibly collides with isolation removing witness and rescue simultaneously or terrain dictating pace regardless of urgency. The scene is fixed when the environment can no longer be removed without rewriting outcomes."
+    "repair_guidance": "The repair begins by identifying the beat where handling aftermath where the confessor lives with what was yielded could succeed without nightfall imposing hard movement deadlines and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing nightfall imposing hard movement deadlines from the scene should collapse the mechanics of handling aftermath where the confessor lives with what was yielded\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Extracting or yielding admission through leverage rather than violence alone should be requested in a way that lets the place intervene in action rather than merely decorate description. This is a direct guard against cosmetic setting mention."
+      "guidance": "When prompting scenes where handling aftermath where the confessor lives with what was yielded meets nightfall imposing hard movement deadlines, the shaping instruction must specify how the environment changes the action's available tactics. If nightfall imposing hard movement deadlines can be dropped from the prompt without changing how handling aftermath where the confessor lives with what was yielded plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "A later chapter should be checkable line by line against notes that preserve what this scene changed. That is why this lane names social and logistical debts separately."
+      "guidance": "Continuity notes for this record must capture how nightfall imposing hard movement deadlines reshaped the process of handling aftermath where the confessor lives with what was yielded: what access changed, what knowledge shifted, what options closed. A note that strips out how nightfall imposing hard movement deadlines specifically altered handling aftermath where the confessor lives with what was yielded cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The paragraph where the scene could still happen elsewhere is the paragraph editorial targeting should attack first. This lane exists to keep revision from mistaking atmosphere for structure."
+      "guidance": "Editorial attention should focus on the paragraph where handling aftermath where the confessor lives with what was yielded proceeds without nightfall imposing hard movement deadlines visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where nightfall imposing hard movement deadlines was described but did not alter how handling aftermath where the confessor lives with what was yielded resolved."
     }
   ],
   "support_strength": "medium",

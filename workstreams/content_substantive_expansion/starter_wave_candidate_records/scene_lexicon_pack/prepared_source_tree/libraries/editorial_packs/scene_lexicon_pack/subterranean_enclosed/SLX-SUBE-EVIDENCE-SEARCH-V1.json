@@ -40,9 +40,9 @@
     "Preserve the concrete leftovers tied to one exit creating power asymmetry: witnesses, damage, spent cover, altered access, or changed timing. If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "Atmosphere-only treatment is still failure; underground passages must alter tactics, not merely color them. The sentence-level beauty test is irrelevant if the space changes nothing.",
-    "Mark it false when locating, securing, or interpreting physical proof under time pressure remains mechanically identical before and after you imagine stripping away underground passages. A genuinely grounded scene becomes impossible to move whole.",
-    "The prose goes false when it inventories environment without showing what those details force people to do differently. Constraint, not garnish, is the requirement."
+    "The first taboo is environmental courtesy: writing the scene as though flooding risk foreclosing lower passages politely accommodates working backward from consequence to reconstruct cause instead of forcing it onto a different path. A draft that inventories flooding risk foreclosing lower passages but lets working backward from consequence to reconstruct cause proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; working backward from consequence to reconstruct cause must collide with flooding risk foreclosing lower passages to produce something that could not exist in another family. A version where working backward from consequence to reconstruct cause succeeds on universal dynamics while flooding risk foreclosing lower passages provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when flooding risk foreclosing lower passages is catalogued without those details forcing a different version of working backward from consequence to reconstruct cause. If every reference to flooding risk foreclosing lower passages could be deleted without changing the outcome of working backward from consequence to reconstruct cause, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Locating, securing, or interpreting physical proof under time pressure can work dramatically and still fail environmentally; that is the use case for this downstream note. The fix has to target architecture, not merely add more description.",
+    "downstream_use": "This scene routes to repair when working backward from consequence to reconstruct cause produces its result without flooding risk foreclosing lower passages having forced a different path than the default. Until flooding risk foreclosing lower passages participates in the mechanics of working backward from consequence to reconstruct cause rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that underground passages never actually constrain anything.",
-    "repair_guidance": "Maps and local knowledge determining survival or one exit creating power asymmetry marks the missed revision point; begin there. Extra sensory detail without this rewrite will simply hide the defect again."
+    "repair_guidance": "The repair begins by identifying the beat where working backward from consequence to reconstruct cause could succeed without flooding risk foreclosing lower passages and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing flooding risk foreclosing lower passages from the scene should collapse the mechanics of working backward from consequence to reconstruct cause\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Locating, securing, or interpreting physical proof under time pressure should be requested in a way that lets the place intervene in action rather than merely decorate description. This guidance is meant to survive noun swapping because it specifies causal structure."
+      "guidance": "When prompting scenes where working backward from consequence to reconstruct cause meets flooding risk foreclosing lower passages, the shaping instruction must specify how the environment changes the action's available tactics. If flooding risk foreclosing lower passages can be dropped from the prompt without changing how working backward from consequence to reconstruct cause plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "'Important scene happened' is too soft; diagnostics should preserve the changes in understanding, relationship, and access. A vague emotional note is not enough for later contradiction checks."
+      "guidance": "Continuity notes for this record must capture how flooding risk foreclosing lower passages reshaped the process of working backward from consequence to reconstruct cause: what access changed, what knowledge shifted, what options closed. A note that strips out how flooding risk foreclosing lower passages specifically altered working backward from consequence to reconstruct cause cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The paragraph where the scene could still happen elsewhere is the paragraph editorial targeting should attack first. This should help reviewers catch the defect before it hardens into later chapters."
+      "guidance": "Editorial attention should focus on the paragraph where working backward from consequence to reconstruct cause proceeds without flooding risk foreclosing lower passages visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where flooding risk foreclosing lower passages was described but did not alter how working backward from consequence to reconstruct cause resolved."
     }
   ],
   "support_strength": "medium",

@@ -40,9 +40,9 @@
     "Save the practical consequences of stranger density preventing private exchange, not just the feeling that something intense occurred. The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "If transit hubs can be reduced to d\u00e9cor without damaging the beat, the record has been missed. The setting has to touch action, not just camera angle.",
-    "The draft is cheating if offering comfort that conceals genuine danger from the recipient reads as setting-agnostic with a few local nouns sprinkled over it. Keep this taboo explicit because polished drafts often hide it well.",
-    "Watch for decorative specificity: concrete detail with zero operational afterlife. The draft should refuse to reward decorative precision on its own."
+    "The first taboo is environmental courtesy: writing the scene as though ticketing barriers controlling who follows whom politely accommodates weighting short-term comfort against credibility cost instead of forcing it onto a different path. A draft that inventories ticketing barriers controlling who follows whom but lets weighting short-term comfort against credibility cost proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; weighting short-term comfort against credibility cost must collide with ticketing barriers controlling who follows whom to produce something that could not exist in another family. A version where weighting short-term comfort against credibility cost succeeds on universal dynamics while ticketing barriers controlling who follows whom provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when ticketing barriers controlling who follows whom is catalogued without those details forcing a different version of weighting short-term comfort against credibility cost. If every reference to ticketing barriers controlling who follows whom could be deleted without changing the outcome of weighting short-term comfort against credibility cost, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Transit hubs has dropped out of the mechanics if characters complete, attempt, or survive offering comfort that conceals genuine danger from the recipient without visible reshaping from place. Use it whenever the scene's local nouns are richer than its local logic.",
+    "downstream_use": "This scene routes to repair when weighting short-term comfort against credibility cost produces its result without ticketing barriers controlling who follows whom having forced a different path than the default. Until ticketing barriers controlling who follows whom participates in the mechanics of weighting short-term comfort against credibility cost rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "If ignored, the draft conflates emotional conviction with physical possibility\u2014characters achieve offering comfort that conceals genuine danger from the recipient through determination rather than through actually solving the environmental problem.",
-    "repair_guidance": "The easiest-looking beat often hides the defect; make that beat pay the price exacted by transit hubs. If the revision leaves the same causal chain in place, the scene is still broken underneath."
+    "repair_guidance": "The repair begins by identifying the beat where weighting short-term comfort against credibility cost could succeed without ticketing barriers controlling who follows whom and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing ticketing barriers controlling who follows whom from the scene should collapse the mechanics of weighting short-term comfort against credibility cost\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Offering comfort that conceals genuine danger from the recipient should be requested in a way that lets the place intervene in action rather than merely decorate description. Use this to keep prompt shaping honest about what the record is actually for."
+      "guidance": "When prompting scenes where weighting short-term comfort against credibility cost meets ticketing barriers controlling who follows whom, the shaping instruction must specify how the environment changes the action's available tactics. If ticketing barriers controlling who follows whom can be dropped from the prompt without changing how weighting short-term comfort against credibility cost plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Who knows what now, who trusts whom less or more, and which options have closed should all be logged after this scene. These notes should make later scenes answerable to the consequences they inherited."
+      "guidance": "Continuity notes for this record must capture how ticketing barriers controlling who follows whom reshaped the process of weighting short-term comfort against credibility cost: what access changed, what knowledge shifted, what options closed. A note that strips out how ticketing barriers controlling who follows whom specifically altered weighting short-term comfort against credibility cost cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Where the scene regains generic competence after briefly acknowledging the setting is where revision should concentrate. The edit should alter event logic, not merely intensify local color."
+      "guidance": "Editorial attention should focus on the paragraph where weighting short-term comfort against credibility cost proceeds without ticketing barriers controlling who follows whom visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where ticketing barriers controlling who follows whom was described but did not alter how weighting short-term comfort against credibility cost resolved."
     }
   ],
   "support_strength": "medium",

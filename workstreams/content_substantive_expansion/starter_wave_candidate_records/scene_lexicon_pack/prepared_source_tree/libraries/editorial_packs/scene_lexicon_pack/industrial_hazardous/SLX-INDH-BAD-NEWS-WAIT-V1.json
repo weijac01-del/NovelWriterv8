@@ -40,9 +40,9 @@
     "Write continuity as follow-through on noise levels forcing physical proximity for communication: what cannot be undone, unseen, unsaid, or unspent now? That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "Atmosphere-only treatment is still failure; industrial sites must alter tactics, not merely color them. Use this as a hard veto on atmospheric hand-waving.",
-    "One recurring cheat is generic execution of enduring the interval before confirmation of feared information followed by a decorative reminder that the scene is in industrial sites. If relocation costs only synonyms, the scene is still generic underneath.",
-    "If a sensory cue can be deleted without changing tactics or continuity, it was probably decorative filler. When detail and action part ways, the scene is already weakening."
+    "The first taboo is environmental courtesy: writing the scene as though safety protocols creating predictable movement patterns politely accommodates negotiating between denial and premature acceptance instead of forcing it onto a different path. A draft that inventories safety protocols creating predictable movement patterns but lets negotiating between denial and premature acceptance proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; negotiating between denial and premature acceptance must collide with safety protocols creating predictable movement patterns to produce something that could not exist in another family. A version where negotiating between denial and premature acceptance succeeds on universal dynamics while safety protocols creating predictable movement patterns provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when safety protocols creating predictable movement patterns is catalogued without those details forcing a different version of negotiating between denial and premature acceptance. If every reference to safety protocols creating predictable movement patterns could be deleted without changing the outcome of negotiating between denial and premature acceptance, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "If the scene reaches enduring the interval before confirmation of feared information while sidestepping the real cost of industrial sites, this record applies. That is a structural defect, not a cosmetic one.",
+    "downstream_use": "This scene routes to repair when negotiating between denial and premature acceptance produces its result without safety protocols creating predictable movement patterns having forced a different path than the default. Until safety protocols creating predictable movement patterns participates in the mechanics of negotiating between denial and premature acceptance rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
-    "repair_guidance": "A generic tactic that ignores industrial sites should be removed and replaced with one negotiated through place. Successful repair usually produces new residue for continuity to track later."
+    "repair_guidance": "The repair begins by identifying the beat where negotiating between denial and premature acceptance could succeed without safety protocols creating predictable movement patterns and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing safety protocols creating predictable movement patterns from the scene should collapse the mechanics of negotiating between denial and premature acceptance\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Enduring the interval before confirmation of feared information should fail once by generic means before the prompt allows a setting-specific solution. The request should force the model to think in environmental verbs rather than scenic adjectives."
+      "guidance": "When prompting scenes where negotiating between denial and premature acceptance meets safety protocols creating predictable movement patterns, the shaping instruction must specify how the environment changes the action's available tactics. If safety protocols creating predictable movement patterns can be dropped from the prompt without changing how negotiating between denial and premature acceptance plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "What this scene taught, broke, exposed, and made harder to repeat is exactly what continuity checks need to preserve. The goal is portable verification, not portable phrasing."
+      "guidance": "Continuity notes for this record must capture how safety protocols creating predictable movement patterns reshaped the process of negotiating between denial and premature acceptance: what access changed, what knowledge shifted, what options closed. A note that strips out how safety protocols creating predictable movement patterns specifically altered negotiating between denial and premature acceptance cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The easiest portability point in the scene is usually where the defect is hiding, so target that point. A scene passes only when the edited beat now depends on place for its outcome."
+      "guidance": "Editorial attention should focus on the paragraph where negotiating between denial and premature acceptance proceeds without safety protocols creating predictable movement patterns visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where safety protocols creating predictable movement patterns was described but did not alter how negotiating between denial and premature acceptance resolved."
     }
   ],
   "support_strength": "medium",

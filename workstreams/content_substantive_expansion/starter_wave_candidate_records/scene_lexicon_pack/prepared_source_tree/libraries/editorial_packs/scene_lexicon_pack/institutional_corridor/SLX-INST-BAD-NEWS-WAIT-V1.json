@@ -40,9 +40,9 @@
     "The scene should leave material residue behind, and logged movements creating audit trails tells you which residue matters most. If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "Reject any draft that lets institutional buildings sit in the frame like tasteful background art. Descriptions earn their keep only by constraining what follows.",
-    "A scene can hit the right subtype notes for enduring the interval before confirmation of feared information and still fail if the same beat would work unchanged in neutral space. Keep this taboo explicit because polished drafts often hide it well.",
-    "Look for places where the environment is named, then forgotten as soon as plot starts moving. This warning is meant to catch that mismatch."
+    "The first taboo is environmental courtesy: writing the scene as though form-filling as gatekeeping ritual politely accommodates constructing hypothetical timelines against each answer instead of forcing it onto a different path. A draft that inventories form-filling as gatekeeping ritual but lets constructing hypothetical timelines against each answer proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; constructing hypothetical timelines against each answer must collide with form-filling as gatekeeping ritual to produce something that could not exist in another family. A version where constructing hypothetical timelines against each answer succeeds on universal dynamics while form-filling as gatekeeping ritual provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when form-filling as gatekeeping ritual is catalogued without those details forcing a different version of constructing hypothetical timelines against each answer. If every reference to form-filling as gatekeeping ritual could be deleted without changing the outcome of constructing hypothetical timelines against each answer, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Institutional buildings has dropped out of the mechanics if characters complete, attempt, or survive enduring the interval before confirmation of feared information without visible reshaping from place. The fix has to target architecture, not merely add more description.",
+    "downstream_use": "This scene routes to repair when constructing hypothetical timelines against each answer produces its result without form-filling as gatekeeping ritual having forced a different path than the default. Until form-filling as gatekeeping ritual participates in the mechanics of constructing hypothetical timelines against each answer rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "If skipped, the draft produces characters who treat enduring the interval before confirmation of feared information as purely interpersonal when it's actually environmental\u2014missing the setting's contribution to both difficulty and consequence.",
-    "repair_guidance": "One pivotal choice should be traced backward until it visibly collides with form-filling as gatekeeping ritual or logged movements creating audit trails. This should yield a different event, not a better-decorated copy of the old one."
+    "repair_guidance": "The repair begins by identifying the beat where constructing hypothetical timelines against each answer could succeed without form-filling as gatekeeping ritual and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing form-filling as gatekeeping ritual from the scene should collapse the mechanics of constructing hypothetical timelines against each answer\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Enduring the interval before confirmation of feared information should be framed as an environmental bargain in which characters surrender time, cover, certainty, or status because of conditions specific to institutional buildings. Use this to keep prompt shaping honest about what the record is actually for."
+      "guidance": "When prompting scenes where constructing hypothetical timelines against each answer meets form-filling as gatekeeping ritual, the shaping instruction must specify how the environment changes the action's available tactics. If form-filling as gatekeeping ritual can be dropped from the prompt without changing how constructing hypothetical timelines against each answer plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "New competence or ignorance, altered alliance map, and leftover practical limits should all be named in the continuity record. Continuity only becomes real when the residue is concrete enough to test."
+      "guidance": "Continuity notes for this record must capture how form-filling as gatekeeping ritual reshaped the process of constructing hypothetical timelines against each answer: what access changed, what knowledge shifted, what options closed. A note that strips out how form-filling as gatekeeping ritual specifically altered constructing hypothetical timelines against each answer cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Silent resets to default hierarchy, default tactic, or default trust logic are the stress points editorial review should probe. Use it to catch revisions that smooth the prose without changing the event logic."
+      "guidance": "Editorial attention should focus on the paragraph where constructing hypothetical timelines against each answer proceeds without form-filling as gatekeeping ritual visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where form-filling as gatekeeping ritual was described but did not alter how constructing hypothetical timelines against each answer resolved."
     }
   ],
   "support_strength": "medium",

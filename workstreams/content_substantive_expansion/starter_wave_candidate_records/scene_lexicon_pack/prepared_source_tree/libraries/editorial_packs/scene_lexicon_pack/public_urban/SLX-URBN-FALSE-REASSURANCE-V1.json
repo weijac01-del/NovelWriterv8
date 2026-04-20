@@ -40,9 +40,9 @@
     "The scene should leave material residue behind, and bystander phones recording without consent tells you which residue matters most. Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "Flag scenes that admire city streets more than they use it. Strong detail without operational consequence is still underwritten scene work.",
-    "The draft is cheating if offering comfort that conceals genuine danger from the recipient reads as setting-agnostic with a few local nouns sprinkled over it. This standard keeps subtype tension tied to setting logic.",
-    "Detail-only writing is still a defect; every notable environmental fact should cash out in decision, relation, or aftermath. The draft should refuse to reward decorative precision on its own."
+    "The first taboo is environmental courtesy: writing the scene as though exit routes depending on traffic flow politely accommodates selecting which audience member gets the strongest lie instead of forcing it onto a different path. A draft that inventories exit routes depending on traffic flow but lets selecting which audience member gets the strongest lie proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; selecting which audience member gets the strongest lie must collide with exit routes depending on traffic flow to produce something that could not exist in another family. A version where selecting which audience member gets the strongest lie succeeds on universal dynamics while exit routes depending on traffic flow provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when exit routes depending on traffic flow is catalogued without those details forcing a different version of selecting which audience member gets the strongest lie. If every reference to exit routes depending on traffic flow could be deleted without changing the outcome of selecting which audience member gets the strongest lie, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "When offering comfort that conceals genuine danger from the recipient lands on the page but the sequence still feels portable, route the draft here. It means the chapter is spending setting language without earning setting consequence.",
+    "downstream_use": "This scene routes to repair when selecting which audience member gets the strongest lie produces its result without exit routes depending on traffic flow having forced a different path than the default. Until exit routes depending on traffic flow participates in the mechanics of selecting which audience member gets the strongest lie rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "If skipped, the draft produces characters who treat offering comfort that conceals genuine danger from the recipient as purely interpersonal when it's actually environmental\u2014missing the setting's contribution to both difficulty and consequence.",
-    "repair_guidance": "The scene's cleanest success usually shows where exit routes depending on traffic and pedestrian flow or crowd momentum overriding individual intent should have distorted the result. The goal is to change what happens, not just how vividly the room is described."
+    "repair_guidance": "The repair begins by identifying the beat where selecting which audience member gets the strongest lie could succeed without exit routes depending on traffic flow and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing exit routes depending on traffic flow from the scene should collapse the mechanics of selecting which audience member gets the strongest lie\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Offering comfort that conceals genuine danger from the recipient should be framed as an environmental bargain in which characters surrender time, cover, certainty, or status because of conditions specific to city streets. Prompt success here is measured by altered behavior, not richer description."
+      "guidance": "When prompting scenes where selecting which audience member gets the strongest lie meets exit routes depending on traffic flow, the shaping instruction must specify how the environment changes the action's available tactics. If exit routes depending on traffic flow can be dropped from the prompt without changing how selecting which audience member gets the strongest lie plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "What this scene taught, broke, exposed, and made harder to repeat is exactly what continuity checks need to preserve. This guidance is supposed to survive paraphrase because it tracks state change, not wording."
+      "guidance": "Continuity notes for this record must capture how exit routes depending on traffic flow reshaped the process of selecting which audience member gets the strongest lie: what access changed, what knowledge shifted, what options closed. A note that strips out how exit routes depending on traffic flow specifically altered selecting which audience member gets the strongest lie cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Silent resets to default hierarchy, default tactic, or default trust logic are the stress points editorial review should probe. This should help reviewers catch the defect before it hardens into later chapters."
+      "guidance": "Editorial attention should focus on the paragraph where selecting which audience member gets the strongest lie proceeds without exit routes depending on traffic flow visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where exit routes depending on traffic flow was described but did not alter how selecting which audience member gets the strongest lie resolved."
     }
   ],
   "support_strength": "medium",

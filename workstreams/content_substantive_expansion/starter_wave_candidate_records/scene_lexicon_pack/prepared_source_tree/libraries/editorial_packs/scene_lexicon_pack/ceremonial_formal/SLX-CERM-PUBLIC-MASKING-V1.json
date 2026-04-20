@@ -40,9 +40,9 @@
     "The novel needs a carry-forward list for audience memory functioning as court record, otherwise the setting's costs evaporate. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "If ritual halls can be reduced to d\u00e9cor without damaging the beat, the record has been missed. That failure survives easily even in polished drafts.",
-    "One recurring cheat is generic execution of maintaining a social front while conducting covert operations beneath it followed by a decorative reminder that the scene is in ritual halls. A genuinely grounded scene becomes impossible to move whole.",
-    "Detail-only writing is still a defect; every notable environmental fact should cash out in decision, relation, or aftermath. When detail and action part ways, the scene is already weakening."
+    "The first taboo is environmental courtesy: writing the scene as though formal address masking actual power relations politely accommodates sustaining a front that contradicts private knowledge instead of forcing it onto a different path. A draft that inventories formal address masking actual power relations but lets sustaining a front that contradicts private knowledge proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; sustaining a front that contradicts private knowledge must collide with formal address masking actual power relations to produce something that could not exist in another family. A version where sustaining a front that contradicts private knowledge succeeds on universal dynamics while formal address masking actual power relations provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when formal address masking actual power relations is catalogued without those details forcing a different version of sustaining a front that contradicts private knowledge. If every reference to formal address masking actual power relations could be deleted without changing the outcome of sustaining a front that contradicts private knowledge, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "If maintaining a social front while conducting covert operations beneath it survives as a clean dramatic engine after you mentally remove ritual halls, flag the draft here. This note exists so polished portability gets caught during revision.",
+    "downstream_use": "This scene routes to repair when sustaining a front that contradicts private knowledge produces its result without formal address masking actual power relations having forced a different path than the default. Until formal address masking actual power relations participates in the mechanics of sustaining a front that contradicts private knowledge rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Ignoring this lets the draft treat maintaining a social front while conducting covert operations beneath it as a solved problem when ritual halls ensure it's perpetually unsolvable\u2014creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
-    "repair_guidance": "The beat where maintaining a social front while conducting covert operations beneath it stops answering to ritual halls is the beat to rewrite first. The goal is to change what happens, not just how vividly the room is described."
+    "repair_guidance": "The repair begins by identifying the beat where sustaining a front that contradicts private knowledge could succeed without formal address masking actual power relations and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing formal address masking actual power relations from the scene should collapse the mechanics of sustaining a front that contradicts private knowledge\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Ritual halls belongs in the prompt as a method problem, not a mood note; ask what it denies, offers, and forces characters to invent. This guidance is meant to survive noun swapping because it specifies causal structure."
+      "guidance": "When prompting scenes where sustaining a front that contradicts private knowledge meets formal address masking actual power relations, the shaping instruction must specify how the environment changes the action's available tactics. If formal address masking actual power relations can be dropped from the prompt without changing how sustaining a front that contradicts private knowledge plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "A useful ledger entry records new knowledge about symbolic violations carrying legal weight, changed bonds from the cost of maintaining the mask keeps rising, and residue tied to audience memory functioning as court record. This guidance is supposed to survive paraphrase because it tracks state change, not wording."
+      "guidance": "Continuity notes for this record must capture how formal address masking actual power relations reshaped the process of sustaining a front that contradicts private knowledge: what access changed, what knowledge shifted, what options closed. A note that strips out how formal address masking actual power relations specifically altered sustaining a front that contradicts private knowledge cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The exact beat where maintaining a social front while conducting covert operations beneath it stops being a ritual halls problem and becomes a universal one is the beat to target. The important question is not whether the prose improved but whether the causality changed."
+      "guidance": "Editorial attention should focus on the paragraph where sustaining a front that contradicts private knowledge proceeds without formal address masking actual power relations visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where formal address masking actual power relations was described but did not alter how sustaining a front that contradicts private knowledge resolved."
     }
   ],
   "support_strength": "medium",

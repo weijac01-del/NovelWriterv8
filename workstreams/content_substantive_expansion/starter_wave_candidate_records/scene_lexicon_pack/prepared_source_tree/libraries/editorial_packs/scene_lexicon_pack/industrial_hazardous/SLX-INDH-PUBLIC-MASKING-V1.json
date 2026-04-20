@@ -40,9 +40,9 @@
     "Ask what the world now remembers because of lockout procedures constraining movement, then make later scenes live with that answer. This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "Atmosphere-only treatment is still failure; industrial sites must alter tactics, not merely color them. The setting has to touch action, not just camera angle.",
-    "A scene can hit the right subtype notes for maintaining a social front while conducting covert operations beneath it and still fail if the same beat would work unchanged in neutral space. The scene should lose logic, not just flavor, if the setting disappears.",
-    "If a sensory cue can be deleted without changing tactics or continuity, it was probably decorative filler. This warning is meant to catch that mismatch."
+    "The first taboo is environmental courtesy: writing the scene as though loading schedules determining who is where politely accommodates coordinating the performance across co-maskers in real time instead of forcing it onto a different path. A draft that inventories loading schedules determining who is where but lets coordinating the performance across co-maskers in real time proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; coordinating the performance across co-maskers in real time must collide with loading schedules determining who is where to produce something that could not exist in another family. A version where coordinating the performance across co-maskers in real time succeeds on universal dynamics while loading schedules determining who is where provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when loading schedules determining who is where is catalogued without those details forcing a different version of coordinating the performance across co-maskers in real time. If every reference to loading schedules determining who is where could be deleted without changing the outcome of coordinating the performance across co-maskers in real time, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "If the scene reaches maintaining a social front while conducting covert operations beneath it while sidestepping the real cost of industrial sites, this record applies. What needs repair is the causal chain between environment and outcome.",
+    "downstream_use": "This scene routes to repair when coordinating the performance across co-maskers in real time produces its result without loading schedules determining who is where having forced a different path than the default. Until loading schedules determining who is where participates in the mechanics of coordinating the performance across co-maskers in real time rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Without correction, this scene trains future drafting to underestimate industrial sites\u2014each time the environment fails to constrain, the next scene has less reason to try environmental integration.",
-    "repair_guidance": "The easiest-looking beat often hides the defect; make that beat pay the price exacted by industrial sites. Successful repair usually produces new residue for continuity to track later."
+    "repair_guidance": "The repair begins by identifying the beat where coordinating the performance across co-maskers in real time could succeed without loading schedules determining who is where and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing loading schedules determining who is where from the scene should collapse the mechanics of coordinating the performance across co-maskers in real time\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Shift logs recording everything that happens on the floor or lockout procedures constraining movement should anchor prompt language that forbids generic success. This is a direct guard against cosmetic setting mention."
+      "guidance": "When prompting scenes where coordinating the performance across co-maskers in real time meets loading schedules determining who is where, the shaping instruction must specify how the environment changes the action's available tactics. If loading schedules determining who is where can be dropped from the prompt without changing how coordinating the performance across co-maskers in real time plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "'Important scene happened' is too soft; diagnostics should preserve the changes in understanding, relationship, and access. The goal is portable verification, not portable phrasing."
+      "guidance": "Continuity notes for this record must capture how loading schedules determining who is where reshaped the process of coordinating the performance across co-maskers in real time: what access changed, what knowledge shifted, what options closed. A note that strips out how loading schedules determining who is where specifically altered coordinating the performance across co-maskers in real time cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The moment the environment could be swapped out for a synonym without consequence is the moment to revise. This should help reviewers catch the defect before it hardens into later chapters."
+      "guidance": "Editorial attention should focus on the paragraph where coordinating the performance across co-maskers in real time proceeds without loading schedules determining who is where visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where loading schedules determining who is where was described but did not alter how coordinating the performance across co-maskers in real time resolved."
     }
   ],
   "support_strength": "medium",

@@ -40,9 +40,9 @@
     "Preserve the concrete leftovers tied to crowd momentum overriding individual intent: witnesses, damage, spent cover, altered access, or changed timing. Readers do not need a spreadsheet, but they do need evidence that the world kept score."
   ],
   "cliche_or_taboo_signals": [
-    "Call out versions where city streets looks carefully observed yet never interferes with behavior. This warning matters even in otherwise polished prose.",
-    "One recurring cheat is generic execution of maintaining a social front while conducting covert operations beneath it followed by a decorative reminder that the scene is in city streets. That is the difference between local color and structural dependence.",
-    "Do not let the scene congratulate itself for noticing details it never uses. When detail and action part ways, the scene is already weakening."
+    "The first taboo is environmental courtesy: writing the scene as though transit schedules imposing hard departure deadlines politely accommodates performing normalcy while executing concealed operations instead of forcing it onto a different path. A draft that inventories transit schedules imposing hard departure deadlines but lets performing normalcy while executing concealed operations proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; performing normalcy while executing concealed operations must collide with transit schedules imposing hard departure deadlines to produce something that could not exist in another family. A version where performing normalcy while executing concealed operations succeeds on universal dynamics while transit schedules imposing hard departure deadlines provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when transit schedules imposing hard departure deadlines is catalogued without those details forcing a different version of performing normalcy while executing concealed operations. If every reference to transit schedules imposing hard departure deadlines could be deleted without changing the outcome of performing normalcy while executing concealed operations, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Once maintaining a social front while conducting covert operations beneath it reads plausibly in isolation and falsely in location, the draft belongs here. In other words, the scene is succeeding for the wrong reasons.",
+    "downstream_use": "This scene routes to repair when performing normalcy while executing concealed operations produces its result without transit schedules imposing hard departure deadlines having forced a different path than the default. Until transit schedules imposing hard departure deadlines participates in the mechanics of performing normalcy while executing concealed operations rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Without this repair, the scene produces a portable beat that happens to be set in city streets\u2014structurally dishonest about what the location does to the action.",
-    "repair_guidance": "The paragraph that feels most transplantable is usually where city streets has gone silent; rewrite that paragraph. That standard is harsher than line editing and deliberately so."
+    "repair_guidance": "The repair begins by identifying the beat where performing normalcy while executing concealed operations could succeed without transit schedules imposing hard departure deadlines and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing transit schedules imposing hard departure deadlines from the scene should collapse the mechanics of performing normalcy while executing concealed operations\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Bystander phones recording without consent, crowd momentum overriding individual intent, or noise requiring physical closeness for private exchange should be named in the prompt as the force that changes the workable method. A generation that ignores method change has failed even if its imagery is strong."
+      "guidance": "When prompting scenes where performing normalcy while executing concealed operations meets transit schedules imposing hard departure deadlines, the shaping instruction must specify how the environment changes the action's available tactics. If transit schedules imposing hard departure deadlines can be dropped from the prompt without changing how performing normalcy while executing concealed operations plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Literacy in bystander phones recording without consent, fallout from the cost of maintaining the mask keeps rising, and carry-forward under crowd momentum overriding individual intent are the minimum diagnostic bundle. Use it to prevent chapters from acting as though the scene taught, cost, and exposed nothing."
+      "guidance": "Continuity notes for this record must capture how transit schedules imposing hard departure deadlines reshaped the process of performing normalcy while executing concealed operations: what access changed, what knowledge shifted, what options closed. A note that strips out how transit schedules imposing hard departure deadlines specifically altered performing normalcy while executing concealed operations cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The paragraph where the scene could still happen elsewhere is the paragraph editorial targeting should attack first. If the targeted beat survives the rewrite unchanged, the diagnosis was too shallow."
+      "guidance": "Editorial attention should focus on the paragraph where performing normalcy while executing concealed operations proceeds without transit schedules imposing hard departure deadlines visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where transit schedules imposing hard departure deadlines was described but did not alter how performing normalcy while executing concealed operations resolved."
     }
   ],
   "support_strength": "medium",

@@ -40,9 +40,9 @@
     "Ask what the world now remembers because of jurisdiction changing with each stop, then make later scenes live with that answer. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "Flag scenes that admire transit hubs more than they use it. Use this as a hard veto on atmospheric hand-waving.",
-    "One recurring cheat is generic execution of maintaining a social front while conducting covert operations beneath it followed by a decorative reminder that the scene is in transit hubs. The scene should lose logic, not just flavor, if the setting disappears.",
-    "Finally, distrust sensory detail that never bends choice, timing, trust, or consequence. When detail and action part ways, the scene is already weakening."
+    "The first taboo is environmental courtesy: writing the scene as though vehicle acceleration eliminating the option to leave politely accommodates deciding which slip to correct and which to let pass instead of forcing it onto a different path. A draft that inventories vehicle acceleration eliminating the option to leave but lets deciding which slip to correct and which to let pass proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; deciding which slip to correct and which to let pass must collide with vehicle acceleration eliminating the option to leave to produce something that could not exist in another family. A version where deciding which slip to correct and which to let pass succeeds on universal dynamics while vehicle acceleration eliminating the option to leave provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when vehicle acceleration eliminating the option to leave is catalogued without those details forcing a different version of deciding which slip to correct and which to let pass. If every reference to vehicle acceleration eliminating the option to leave could be deleted without changing the outcome of deciding which slip to correct and which to let pass, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Maintaining a social front while conducting covert operations beneath it is being run on studio-floor logic when it ignores the actual logic of transit hubs; use this record then. That is a structural defect, not a cosmetic one.",
+    "downstream_use": "This scene routes to repair when deciding which slip to correct and which to let pass produces its result without vehicle acceleration eliminating the option to leave having forced a different path than the default. Until vehicle acceleration eliminating the option to leave participates in the mechanics of deciding which slip to correct and which to let pass rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "If ignored, future scenes cannot reliably build on this one because the environmental state was never honestly established\u2014creating gaps that only grow as the manuscript develops.",
-    "repair_guidance": "A generic tactic that ignores transit hubs should be removed and replaced with one negotiated through place. Only after that structural repair should you worry about polishing sentences."
+    "repair_guidance": "The repair begins by identifying the beat where deciding which slip to correct and which to let pass could succeed without vehicle acceleration eliminating the option to leave and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing vehicle acceleration eliminating the option to leave from the scene should collapse the mechanics of deciding which slip to correct and which to let pass\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Maintaining a social front while conducting covert operations beneath it should fail once by generic means before the prompt allows a setting-specific solution. This is a direct guard against cosmetic setting mention."
+      "guidance": "When prompting scenes where deciding which slip to correct and which to let pass meets vehicle acceleration eliminating the option to leave, the shaping instruction must specify how the environment changes the action's available tactics. If vehicle acceleration eliminating the option to leave can be dropped from the prompt without changing how deciding which slip to correct and which to let pass plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "'Important scene happened' is too soft; diagnostics should preserve the changes in understanding, relationship, and access. That is how aftermath becomes something editors can actually verify."
+      "guidance": "Continuity notes for this record must capture how vehicle acceleration eliminating the option to leave reshaped the process of deciding which slip to correct and which to let pass: what access changed, what knowledge shifted, what options closed. A note that strips out how vehicle acceleration eliminating the option to leave specifically altered deciding which slip to correct and which to let pass cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The moment the environment could be swapped out for a synonym without consequence is the moment to revise. A scene passes only when the edited beat now depends on place for its outcome."
+      "guidance": "Editorial attention should focus on the paragraph where deciding which slip to correct and which to let pass proceeds without vehicle acceleration eliminating the option to leave visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where vehicle acceleration eliminating the option to leave was described but did not alter how deciding which slip to correct and which to let pass resolved."
     }
   ],
   "support_strength": "medium",

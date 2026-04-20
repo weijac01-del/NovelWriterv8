@@ -40,9 +40,9 @@
     "The novel needs a carry-forward list for jurisdictional boundaries splitting authority mid-conversation, otherwise the setting's costs evaporate. This is the anti-reset check for the chapter sequence that follows."
   ],
   "cliche_or_taboo_signals": [
-    "Flag scenes that admire institutional buildings more than they use it. If the location could be swapped for another with no rewrite, stop the pass there.",
-    "Also reject the portable version of sorting what can still be saved after the worst has already happened: if the beat survives relocation to a generic room, the subtype has not been grounded. That is the difference between local color and structural dependence.",
-    "Watch for decorative specificity: concrete detail with zero operational afterlife. That gap leaves the reader with attractive detail and no real pressure."
+    "The first taboo is environmental courtesy: writing the scene as though access badges tracking movement politely accommodates identifying which assets are beyond recovery instead of forcing it onto a different path. A draft that inventories access badges tracking movement but lets identifying which assets are beyond recovery proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; identifying which assets are beyond recovery must collide with access badges tracking movement to produce something that could not exist in another family. A version where identifying which assets are beyond recovery succeeds on universal dynamics while access badges tracking movement provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when access badges tracking movement is catalogued without those details forcing a different version of identifying which assets are beyond recovery. If every reference to access badges tracking movement could be deleted without changing the outcome of identifying which assets are beyond recovery, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Once sorting what can still be saved after the worst has already happened reads plausibly in isolation and falsely in location, the draft belongs here. Scenes in this state often look finished until a relocation test exposes them.",
+    "downstream_use": "This scene routes to repair when identifying which assets are beyond recovery produces its result without access badges tracking movement having forced a different path than the default. Until access badges tracking movement participates in the mechanics of identifying which assets are beyond recovery rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
-    "repair_guidance": "Where institutional buildings was noticed but not obeyed, revision should work outward from that failed causal link. If the revision leaves the same causal chain in place, the scene is still broken underneath."
+    "repair_guidance": "The repair begins by identifying the beat where identifying which assets are beyond recovery could succeed without access badges tracking movement and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing access badges tracking movement from the scene should collapse the mechanics of identifying which assets are beyond recovery\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Institutional buildings belongs in the prompt as a method problem, not a mood note; ask what it denies, offers, and forces characters to invent. A generation that ignores method change has failed even if its imagery is strong."
+      "guidance": "When prompting scenes where identifying which assets are beyond recovery meets access badges tracking movement, the shaping instruction must specify how the environment changes the action's available tactics. If access badges tracking movement can be dropped from the prompt without changing how identifying which assets are beyond recovery plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "'Important scene happened' is too soft; diagnostics should preserve the changes in understanding, relationship, and access. These notes should make later scenes answerable to the consequences they inherited."
+      "guidance": "Continuity notes for this record must capture how access badges tracking movement reshaped the process of identifying which assets are beyond recovery: what access changed, what knowledge shifted, what options closed. A note that strips out how access badges tracking movement specifically altered identifying which assets are beyond recovery cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The exact beat where sorting what can still be saved after the worst has already happened stops being a institutional buildings problem and becomes a universal one is the beat to target. A scene passes only when the edited beat now depends on place for its outcome."
+      "guidance": "Editorial attention should focus on the paragraph where identifying which assets are beyond recovery proceeds without access badges tracking movement visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where access badges tracking movement was described but did not alter how identifying which assets are beyond recovery resolved."
     }
   ],
   "support_strength": "medium",

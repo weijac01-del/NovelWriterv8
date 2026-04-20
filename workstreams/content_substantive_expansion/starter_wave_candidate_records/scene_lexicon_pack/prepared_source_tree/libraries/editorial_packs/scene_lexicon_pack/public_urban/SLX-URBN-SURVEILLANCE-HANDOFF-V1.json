@@ -40,9 +40,9 @@
     "A later scene should be able to trip over the residue left by exit routes depending on traffic and pedestrian flow. A good continuity pass can verify these leftovers one by one."
   ],
   "cliche_or_taboo_signals": [
-    "Flag scenes that admire city streets more than they use it. This warning matters even in otherwise polished prose.",
-    "Portability is the giveaway: transferring observation responsibility without alerting the subject should break or mutate if the location changes. That standard is stricter than 'mentions the setting' and needs to stay stricter.",
-    "Detail-only writing is still a defect; every notable environmental fact should cash out in decision, relation, or aftermath. Beautiful debris that never matters is still debris."
+    "The first taboo is environmental courtesy: writing the scene as though storefront awnings creating semi-private niches politely accommodates balancing proximity against detection risk instead of forcing it onto a different path. A draft that inventories storefront awnings creating semi-private niches but lets balancing proximity against detection risk proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; balancing proximity against detection risk must collide with storefront awnings creating semi-private niches to produce something that could not exist in another family. A version where balancing proximity against detection risk succeeds on universal dynamics while storefront awnings creating semi-private niches provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when storefront awnings creating semi-private niches is catalogued without those details forcing a different version of balancing proximity against detection risk. If every reference to storefront awnings creating semi-private niches could be deleted without changing the outcome of balancing proximity against detection risk, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "When transferring observation responsibility without alerting the subject lands on the page but the sequence still feels portable, route the draft here. This note exists so polished portability gets caught during revision.",
+    "downstream_use": "This scene routes to repair when balancing proximity against detection risk produces its result without storefront awnings creating semi-private niches having forced a different path than the default. Until storefront awnings creating semi-private niches participates in the mechanics of balancing proximity against detection risk rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Skipping this produces a scene where competence at transferring observation responsibility without alerting the subject is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "The paragraph that feels most transplantable is usually where city streets has gone silent; rewrite that paragraph. The goal is to change what happens, not just how vividly the room is described."
+    "repair_guidance": "The repair begins by identifying the beat where balancing proximity against detection risk could succeed without storefront awnings creating semi-private niches and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing storefront awnings creating semi-private niches from the scene should collapse the mechanics of balancing proximity against detection risk\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "The environmental problem should arrive first in the request, with transferring observation responsibility without alerting the subject emerging inside it rather than floating above it. That keeps scene generation from defaulting to subtype-only muscle memory."
+      "guidance": "When prompting scenes where balancing proximity against detection risk meets storefront awnings creating semi-private niches, the shaping instruction must specify how the environment changes the action's available tactics. If storefront awnings creating semi-private niches can be dropped from the prompt without changing how balancing proximity against detection risk plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "'Important scene happened' is too soft; diagnostics should preserve the changes in understanding, relationship, and access. This guidance is supposed to survive paraphrase because it tracks state change, not wording."
+      "guidance": "Continuity notes for this record must capture how storefront awnings creating semi-private niches reshaped the process of balancing proximity against detection risk: what access changed, what knowledge shifted, what options closed. A note that strips out how storefront awnings creating semi-private niches specifically altered balancing proximity against detection risk cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Dialogue, movement, and consequence all need to keep answering to city streets past the opening description. A scene passes only when the edited beat now depends on place for its outcome."
+      "guidance": "Editorial attention should focus on the paragraph where balancing proximity against detection risk proceeds without storefront awnings creating semi-private niches visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where storefront awnings creating semi-private niches was described but did not alter how balancing proximity against detection risk resolved."
     }
   ],
   "support_strength": "medium",

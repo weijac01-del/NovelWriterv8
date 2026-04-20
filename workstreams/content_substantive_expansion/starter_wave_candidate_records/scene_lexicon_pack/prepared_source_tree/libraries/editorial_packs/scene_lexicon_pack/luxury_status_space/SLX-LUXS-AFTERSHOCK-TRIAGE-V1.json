@@ -40,9 +40,9 @@
     "Preserve the concrete leftovers tied to courtesy masking aggression: witnesses, damage, spent cover, altered access, or changed timing. This residue is also what makes revision guidance concrete instead of pious."
   ],
   "cliche_or_taboo_signals": [
-    "Beware of drafts that turn luxury venues into mood lighting for subtype business. Scenic fluency is not the same as structural fluency.",
-    "Do not accept an otherwise tense scene if sorting what can still be saved after the worst has already happened ignores the special pressures of luxury venues. That standard is stricter than 'mentions the setting' and needs to stay stricter.",
-    "If a sensory cue can be deleted without changing tactics or continuity, it was probably decorative filler. The repair path begins wherever consequence stops following attention."
+    "The first taboo is environmental courtesy: writing the scene as though price tags functioning as social gatekeeping politely accommodates sequencing rescue against secondary collapse risk instead of forcing it onto a different path. A draft that inventories price tags functioning as social gatekeeping but lets sequencing rescue against secondary collapse risk proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; sequencing rescue against secondary collapse risk must collide with price tags functioning as social gatekeeping to produce something that could not exist in another family. A version where sequencing rescue against secondary collapse risk succeeds on universal dynamics while price tags functioning as social gatekeeping provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when price tags functioning as social gatekeeping is catalogued without those details forcing a different version of sequencing rescue against secondary collapse risk. If every reference to price tags functioning as social gatekeeping could be deleted without changing the outcome of sequencing rescue against secondary collapse risk, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "A scene whose emotional or plot result lands while the mechanics still look borrowed from generic space should be sent here. What needs repair is the causal chain between environment and outcome.",
+    "downstream_use": "This scene routes to repair when sequencing rescue against secondary collapse risk produces its result without price tags functioning as social gatekeeping having forced a different path than the default. Until price tags functioning as social gatekeeping participates in the mechanics of sequencing rescue against secondary collapse risk rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that luxury venues never actually constrain anything.",
-    "repair_guidance": "At least one key decision needs to pass through exit requiring permission rather than ability, courtesy masking aggression, or courtesy masking aggression during repair. Successful repair usually produces new residue for continuity to track later."
+    "repair_guidance": "The repair begins by identifying the beat where sequencing rescue against secondary collapse risk could succeed without price tags functioning as social gatekeeping and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing price tags functioning as social gatekeeping from the scene should collapse the mechanics of sequencing rescue against secondary collapse risk\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Sorting what can still be saved after the worst has already happened should be requested in a way that lets the place intervene in action rather than merely decorate description. That keeps scene generation from defaulting to subtype-only muscle memory."
+      "guidance": "When prompting scenes where sequencing rescue against secondary collapse risk meets price tags functioning as social gatekeeping, the shaping instruction must specify how the environment changes the action's available tactics. If price tags functioning as social gatekeeping can be dropped from the prompt without changing how sequencing rescue against secondary collapse risk plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Exit requiring permission rather than ability, triage forces visible ranking of losses, and courtesy masking aggression should all survive into the continuity log for this scene. The goal is portable verification, not portable phrasing."
+      "guidance": "Continuity notes for this record must capture how price tags functioning as social gatekeeping reshaped the process of sequencing rescue against secondary collapse risk: what access changed, what knowledge shifted, what options closed. A note that strips out how price tags functioning as social gatekeeping specifically altered sequencing rescue against secondary collapse risk cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The paragraph where the scene could still happen elsewhere is the paragraph editorial targeting should attack first. Use it to catch revisions that smooth the prose without changing the event logic."
+      "guidance": "Editorial attention should focus on the paragraph where sequencing rescue against secondary collapse risk proceeds without price tags functioning as social gatekeeping visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where price tags functioning as social gatekeeping was described but did not alter how sequencing rescue against secondary collapse risk resolved."
     }
   ],
   "support_strength": "medium",

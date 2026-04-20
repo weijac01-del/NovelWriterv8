@@ -40,9 +40,9 @@
     "Write continuity as follow-through on noise requiring physical closeness for private exchange: what cannot be undone, unseen, unsaid, or unspent now? The field should make it difficult for a scene to vanish just because the chapter ended."
   ],
   "cliche_or_taboo_signals": [
-    "Reject any draft that lets city streets sit in the frame like tasteful background art. Strong detail without operational consequence is still underwritten scene work.",
-    "This record is not satisfied by subtype accuracy alone; issuing time-critical commands that must survive misinterpretation has to be rewritten by city streets. It separates true environmental integration from noun swap camouflage.",
-    "Watch for decorative specificity: concrete detail with zero operational afterlife. Use it as a check against atmospheric overperformance."
+    "The first taboo is environmental courtesy: writing the scene as though ambient social contracts regulating public behavior politely accommodates adapting delivery when the planned channel is compromised instead of forcing it onto a different path. A draft that inventories ambient social contracts regulating public behavior but lets adapting delivery when the planned channel is compromised proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; adapting delivery when the planned channel is compromised must collide with ambient social contracts regulating public behavior to produce something that could not exist in another family. A version where adapting delivery when the planned channel is compromised succeeds on universal dynamics while ambient social contracts regulating public behavior provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when ambient social contracts regulating public behavior is catalogued without those details forcing a different version of adapting delivery when the planned channel is compromised. If every reference to ambient social contracts regulating public behavior could be deleted without changing the outcome of adapting delivery when the planned channel is compromised, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "If issuing time-critical commands that must survive misinterpretation survives as a clean dramatic engine after you mentally remove city streets, flag the draft here. Use it whenever the scene's local nouns are richer than its local logic.",
+    "downstream_use": "This scene routes to repair when adapting delivery when the planned channel is compromised produces its result without ambient social contracts regulating public behavior having forced a different path than the default. Until ambient social contracts regulating public behavior participates in the mechanics of adapting delivery when the planned channel is compromised rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
-    "repair_guidance": "The scene's cleanest success usually shows where crowd momentum overriding individual intent or exit routes depending on traffic and pedestrian flow should have distorted the result. If the revision leaves the same causal chain in place, the scene is still broken underneath."
+    "repair_guidance": "The repair begins by identifying the beat where adapting delivery when the planned channel is compromised could succeed without ambient social contracts regulating public behavior and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing ambient social contracts regulating public behavior from the scene should collapse the mechanics of adapting delivery when the planned channel is compromised\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Crowd momentum overriding individual intent or noise requiring physical closeness for private exchange should anchor prompt language that forbids generic success. The output should become impossible to transplant without collapsing the action logic."
+      "guidance": "When prompting scenes where adapting delivery when the planned channel is compromised meets ambient social contracts regulating public behavior, the shaping instruction must specify how the environment changes the action's available tactics. If ambient social contracts regulating public behavior can be dropped from the prompt without changing how adapting delivery when the planned channel is compromised plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "New competence or ignorance, altered alliance map, and leftover practical limits should all be named in the continuity record. These notes should make later scenes answerable to the consequences they inherited."
+      "guidance": "Continuity notes for this record must capture how ambient social contracts regulating public behavior reshaped the process of adapting delivery when the planned channel is compromised: what access changed, what knowledge shifted, what options closed. A note that strips out how ambient social contracts regulating public behavior specifically altered adapting delivery when the planned channel is compromised cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The easiest portability point in the scene is usually where the defect is hiding, so target that point. Use it to catch revisions that smooth the prose without changing the event logic."
+      "guidance": "Editorial attention should focus on the paragraph where adapting delivery when the planned channel is compromised proceeds without ambient social contracts regulating public behavior visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where ambient social contracts regulating public behavior was described but did not alter how adapting delivery when the planned channel is compromised resolved."
     }
   ],
   "support_strength": "medium",

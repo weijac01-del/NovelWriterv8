@@ -40,9 +40,9 @@
     "The novel needs a carry-forward list for tomorrow-morning consequence hanging over tonight's choices, otherwise the setting's costs evaporate. Readers do not need a spreadsheet, but they do need evidence that the world kept score."
   ],
   "cliche_or_taboo_signals": [
-    "Reject any draft that lets homes sit in the frame like tasteful background art. Readers may enjoy the prose and still receive fake integration.",
-    "Portability is the giveaway: transferring observation responsibility without alerting the subject should break or mutate if the location changes. The scene should lose logic, not just flavor, if the setting disappears.",
-    "Do not let the scene congratulate itself for noticing details it never uses. Beautiful debris that never matters is still debris."
+    "The first taboo is environmental courtesy: writing the scene as though caregiving duties interrupting at critical moments politely accommodates using environmental features to mask the watcher transition instead of forcing it onto a different path. A draft that inventories caregiving duties interrupting at critical moments but lets using environmental features to mask the watcher transition proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; using environmental features to mask the watcher transition must collide with caregiving duties interrupting at critical moments to produce something that could not exist in another family. A version where using environmental features to mask the watcher transition succeeds on universal dynamics while caregiving duties interrupting at critical moments provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when caregiving duties interrupting at critical moments is catalogued without those details forcing a different version of using environmental features to mask the watcher transition. If every reference to caregiving duties interrupting at critical moments could be deleted without changing the outcome of using environmental features to mask the watcher transition, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Transferring observation responsibility without alerting the subject is being run on studio-floor logic when it ignores the actual logic of homes; use this record then. In other words, the scene is succeeding for the wrong reasons.",
+    "downstream_use": "This scene routes to repair when using environmental features to mask the watcher transition produces its result without caregiving duties interrupting at critical moments having forced a different path than the default. Until caregiving duties interrupting at critical moments participates in the mechanics of using environmental features to mask the watcher transition rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Ignoring this lets the draft treat transferring observation responsibility without alerting the subject as a solved problem when homes ensure it's perpetually unsolvable\u2014creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
-    "repair_guidance": "Transferring observation responsibility without alerting the subject is being treated as universal wherever the draft stops shaping it through homes; start repair at that drift point. That standard is harsher than line editing and deliberately so."
+    "repair_guidance": "The repair begins by identifying the beat where using environmental features to mask the watcher transition could succeed without caregiving duties interrupting at critical moments and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing caregiving duties interrupting at critical moments from the scene should collapse the mechanics of using environmental features to mask the watcher transition\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Homes belongs in the prompt as a method problem, not a mood note; ask what it denies, offers, and forces characters to invent. This is a direct guard against cosmetic setting mention."
+      "guidance": "When prompting scenes where using environmental features to mask the watcher transition meets caregiving duties interrupting at critical moments, the shaping instruction must specify how the environment changes the action's available tactics. If caregiving duties interrupting at critical moments can be dropped from the prompt without changing how using environmental features to mask the watcher transition plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Objects carrying emotional debt, coordination gaps create vulnerability windows, and tomorrow-morning consequence hanging over tonight's choices should all survive into the continuity log for this scene. Use it to prevent chapters from acting as though the scene taught, cost, and exposed nothing."
+      "guidance": "Continuity notes for this record must capture how caregiving duties interrupting at critical moments reshaped the process of using environmental features to mask the watcher transition: what access changed, what knowledge shifted, what options closed. A note that strips out how caregiving duties interrupting at critical moments specifically altered using environmental features to mask the watcher transition cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The exact beat where transferring observation responsibility without alerting the subject stops being a homes problem and becomes a universal one is the beat to target. That is the fastest way to expose polished scenes that still rely on borrowed structure."
+      "guidance": "Editorial attention should focus on the paragraph where using environmental features to mask the watcher transition proceeds without caregiving duties interrupting at critical moments visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where caregiving duties interrupting at critical moments was described but did not alter how using environmental features to mask the watcher transition resolved."
     }
   ],
   "support_strength": "medium",

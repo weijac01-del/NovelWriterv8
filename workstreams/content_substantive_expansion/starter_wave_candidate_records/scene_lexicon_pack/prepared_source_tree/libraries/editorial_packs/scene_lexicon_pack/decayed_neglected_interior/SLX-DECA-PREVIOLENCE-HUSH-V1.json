@@ -40,9 +40,9 @@
     "Hold onto the broken things, the observers, and the narrowed options that sound carrying unpredictably through damaged walls puts into circulation. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "The quickest false note is scenery treatment: condemned buildings described vividly but exerting no pressure on choice. This warning matters even in otherwise polished prose.",
-    "Also reject the portable version of the loaded stillness before physical aggression begins: if the beat survives relocation to a generic room, the subtype has not been grounded. If relocation costs only synonyms, the scene is still generic underneath.",
-    "The prose goes false when it inventories environment without showing what those details force people to do differently. That gap leaves the reader with attractive detail and no real pressure."
+    "The first taboo is environmental courtesy: writing the scene as though vermin and debris signaling room history politely accommodates deciding whether to defuse or prepare during remaining stillness instead of forcing it onto a different path. A draft that inventories vermin and debris signaling room history but lets deciding whether to defuse or prepare during remaining stillness proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; deciding whether to defuse or prepare during remaining stillness must collide with vermin and debris signaling room history to produce something that could not exist in another family. A version where deciding whether to defuse or prepare during remaining stillness succeeds on universal dynamics while vermin and debris signaling room history provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when vermin and debris signaling room history is catalogued without those details forcing a different version of deciding whether to defuse or prepare during remaining stillness. If every reference to vermin and debris signaling room history could be deleted without changing the outcome of deciding whether to defuse or prepare during remaining stillness, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "If the scene reaches the loaded stillness before physical aggression begins while sidestepping the real cost of condemned buildings, this record applies. The draft has atmosphere, but not yet an environment-driven event model.",
+    "downstream_use": "This scene routes to repair when deciding whether to defuse or prepare during remaining stillness produces its result without vermin and debris signaling room history having forced a different path than the default. Until vermin and debris signaling room history participates in the mechanics of deciding whether to defuse or prepare during remaining stillness rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility\u2014characters act as though condemned buildings have no physics, no memory, no logic.",
-    "repair_guidance": "The paragraph that feels most transplantable is usually where condemned buildings has gone silent; rewrite that paragraph. Extra sensory detail without this rewrite will simply hide the defect again."
+    "repair_guidance": "The repair begins by identifying the beat where deciding whether to defuse or prepare during remaining stillness could succeed without vermin and debris signaling room history and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing vermin and debris signaling room history from the scene should collapse the mechanics of deciding whether to defuse or prepare during remaining stillness\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Condemned buildings should be understood through an attempted tactic, an interruption, and an adapted tactic tied to the space. The request should force the model to think in environmental verbs rather than scenic adjectives."
+      "guidance": "When prompting scenes where deciding whether to defuse or prepare during remaining stillness meets vermin and debris signaling room history, the shaping instruction must specify how the environment changes the action's available tactics. If vermin and debris signaling room history can be dropped from the prompt without changing how deciding whether to defuse or prepare during remaining stillness plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Who knows what now, who trusts whom less or more, and which options have closed should all be logged after this scene. A vague emotional note is not enough for later contradiction checks."
+      "guidance": "Continuity notes for this record must capture how vermin and debris signaling room history reshaped the process of deciding whether to defuse or prepare during remaining stillness: what access changed, what knowledge shifted, what options closed. A note that strips out how vermin and debris signaling room history specifically altered deciding whether to defuse or prepare during remaining stillness cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Underwritten architecture, not broad prose mood, is what this guidance is trying to surface. The important question is not whether the prose improved but whether the causality changed."
+      "guidance": "Editorial attention should focus on the paragraph where deciding whether to defuse or prepare during remaining stillness proceeds without vermin and debris signaling room history visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where vermin and debris signaling room history was described but did not alter how deciding whether to defuse or prepare during remaining stillness resolved."
     }
   ],
   "support_strength": "medium",

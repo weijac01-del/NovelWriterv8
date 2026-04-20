@@ -40,9 +40,9 @@
     "A later scene should be able to trip over the residue left by contamination zones creating hard boundaries. When the carry-forward list is missing, everything after the scene becomes suspiciously convenient."
   ],
   "cliche_or_taboo_signals": [
-    "A pretty paragraph about industrial sites is not enough if nobody has to make decisions through it. The setting has to touch action, not just camera angle.",
-    "Do not accept an otherwise tense scene if sorting what can still be saved after the worst has already happened ignores the special pressures of industrial sites. A genuinely grounded scene becomes impossible to move whole.",
-    "A common cheat is to mention the space at paragraph openings and then write the next beats as if those details had no power. The repair path begins wherever consequence stops following attention."
+    "The first taboo is environmental courtesy: writing the scene as though machinery noise covering conversation politely accommodates establishing a triage perimeter before panic spreads instead of forcing it onto a different path. A draft that inventories machinery noise covering conversation but lets establishing a triage perimeter before panic spreads proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; establishing a triage perimeter before panic spreads must collide with machinery noise covering conversation to produce something that could not exist in another family. A version where establishing a triage perimeter before panic spreads succeeds on universal dynamics while machinery noise covering conversation provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when machinery noise covering conversation is catalogued without those details forcing a different version of establishing a triage perimeter before panic spreads. If every reference to machinery noise covering conversation could be deleted without changing the outcome of establishing a triage perimeter before panic spreads, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Sorting what can still be saved after the worst has already happened can work dramatically and still fail environmentally; that is the use case for this downstream note. That leaves the scene polished and still structurally false.",
+    "downstream_use": "This scene routes to repair when establishing a triage perimeter before panic spreads produces its result without machinery noise covering conversation having forced a different path than the default. Until machinery noise covering conversation participates in the mechanics of establishing a triage perimeter before panic spreads rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
-    "repair_guidance": "The easiest-looking beat often hides the defect; make that beat pay the price exacted by industrial sites. A repaired version should fail the relocation test immediately."
+    "repair_guidance": "The repair begins by identifying the beat where establishing a triage perimeter before panic spreads could succeed without machinery noise covering conversation and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing machinery noise covering conversation from the scene should collapse the mechanics of establishing a triage perimeter before panic spreads\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Sorting what can still be saved after the worst has already happened should be framed as an environmental bargain in which characters surrender time, cover, certainty, or status because of conditions specific to industrial sites. This guidance is meant to survive noun swapping because it specifies causal structure."
+      "guidance": "When prompting scenes where establishing a triage perimeter before panic spreads meets machinery noise covering conversation, the shaping instruction must specify how the environment changes the action's available tactics. If machinery noise covering conversation can be dropped from the prompt without changing how establishing a triage perimeter before panic spreads plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "A later chapter should be checkable line by line against notes that preserve what this scene changed. If the ledger cannot catch silent reset, it is too soft."
+      "guidance": "Continuity notes for this record must capture how machinery noise covering conversation reshaped the process of establishing a triage perimeter before panic spreads: what access changed, what knowledge shifted, what options closed. A note that strips out how machinery noise covering conversation specifically altered establishing a triage perimeter before panic spreads cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Dialogue, movement, and consequence all need to keep answering to industrial sites past the opening description. This lane exists to keep revision from mistaking atmosphere for structure."
+      "guidance": "Editorial attention should focus on the paragraph where establishing a triage perimeter before panic spreads proceeds without machinery noise covering conversation visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where machinery noise covering conversation was described but did not alter how establishing a triage perimeter before panic spreads resolved."
     }
   ],
   "support_strength": "medium",

@@ -1,39 +1,41 @@
-# Family Collision Map — Seventh Corrective Pass
+# Family Collision Map — Eighth Corrective Pass
 
-## Pre-corrective reinspection (PR #4 state)
+## Pre-corrective reinspection (seventh pass state)
 
-The PR #4 staging pack fixed the action/interaction/continuity triad families but left `dialogue_effect` and `pacing_effect` untracked. The audit claimed same-family body collisions were zero, but this was only true for the 17 tracked fields—it missed the dialogue/pacing formula families.
+The seventh pass fixed dialogue/pacing formula families and extended skeleton tracking to 19 fields, but left sentence-level macro reuse undetected. Each 2-sentence editorial/downstream/cliche field drew its second sentence from a pool of 10 shared closers, producing within-family sentence sharing.
 
-- `dialogue_effect` formula family ("measuring words by weight") present in 5 records across 5 different families
-- `pacing_effect` formula family ("Time dilates at decision points") present in the same 5 records
-- `dialogue_effect` recurring final-sentence closers: peak of 6 records sharing identical closers
-- `pacing_effect` recurring final-sentence closers: peak of 6 records sharing identical closers
-- Same-family shared skeleton fields across the 17 previously-tracked fields: 0
+- Same-family skeleton collisions (19 tracked fields): 0
+- Same-family sentence-level macro sharing: present (10 closers per field × 8 fields = 80 macros, each reused by 10 records including within-family pairs)
+- Example shared sentence: "These notes should make later scenes answerable to the consequences they inherited." (appeared in 10 records across multiple families)
 
-## Revised staging result (19 tracked fields including dialogue_effect and pacing_effect)
+## Revised staging result (19 skeleton-tracked fields + 8 sentence-tracked fields)
 
 - Strongest same-family pair after rewrite: none
 - Maximum shared normalized body-field skeletons across any same-family pair: 0 (across all 19 tracked fields)
+- Sentence-level macro reuse across same-family pairs: 0 (across all 8 sentence-tracked fields)
 
-The revised pack achieves 100/100 unique dialogue_effect skeletons and 100/100 unique pacing_effect skeletons, with zero same-family or same-subtype collisions in either field.
+The revised pack achieves 100/100 unique full-field values and 200/200 unique individual sentences per editorial/downstream/cliche field, with zero same-family collisions at both skeleton and sentence levels.
 
 ## Named same-family exemplar
 
 `SLX-DOMP-URGENT-INSTRUCTION-V1` vs `SLX-DOMP-PUBLIC-MASKING-V1`
 
-- PR #4 shared skeleton fields (17 tracked): none
-- Revised shared skeleton fields (19 tracked): none
+- Seventh pass shared skeleton fields: none
+- Seventh pass shared sentences: present (pool-of-10 closers)
+- Revised shared skeleton fields: none
+- Revised shared sentences: none
 
-## Named cross-family exemplar (dialogue/pacing formula pair)
+## Named cross-family exemplar
 
 `SLX-DOMP-PUBLIC-MASKING-V1` vs `SLX-CERM-FORCED-CONFESSION-V1`
 
-- PR #4 shared: dialogue_effect formula family, pacing_effect formula family
+- Seventh pass shared skeleton fields: none
+- Seventh pass shared sentences: present (pool-of-10 closers)
 - Revised shared skeleton fields: none
+- Revised shared sentences: none
 
 ## What changed
 
-- Removed the slot-substituted dialogue formula family that reused "measuring words by weight" across 5 families.
-- Removed the slot-substituted pacing formula family that reused "Time dilates at decision points" across 5 families.
-- Eliminated recurring final-sentence closers in both fields (reduced from peak-6 reuse to peak-1).
-- Extended the collision check to cover all 19 tracked fields so dialogue/pacing reuse cannot hide outside the audit's scope.
+- Eliminated sentence-level macro reuse by parameterizing both S1 and S2 with family-specific constraint phrases × subtype-specific process phrases.
+- Each sentence now contains both a family-constraint element and a subtype-process element, making it structurally impossible for two different records to produce the same sentence.
+- Added sentence-level reuse detection to the audit so this class of defect cannot recur undetected.

@@ -40,9 +40,9 @@
     "Write continuity as follow-through on objects carrying emotional debt: what cannot be undone, unseen, unsaid, or unspent now? Without it, the draft cashes the scene for intensity and refuses the bill."
   ],
   "cliche_or_taboo_signals": [
-    "Call out versions where homes looks carefully observed yet never interferes with behavior. The sentence-level beauty test is irrelevant if the space changes nothing.",
-    "Do not accept an otherwise tense scene if the loaded stillness before physical aggression begins ignores the special pressures of homes. Keep this taboo explicit because polished drafts often hide it well.",
-    "Detail-only writing is still a defect; every notable environmental fact should cash out in decision, relation, or aftermath. The repair path begins wherever consequence stops following attention."
+    "The first taboo is environmental courtesy: writing the scene as though next-morning consequence hanging over choices politely accommodates mapping physical positions against attack vectors instead of forcing it onto a different path. A draft that inventories next-morning consequence hanging over choices but lets mapping physical positions against attack vectors proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; mapping physical positions against attack vectors must collide with next-morning consequence hanging over choices to produce something that could not exist in another family. A version where mapping physical positions against attack vectors succeeds on universal dynamics while next-morning consequence hanging over choices provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when next-morning consequence hanging over choices is catalogued without those details forcing a different version of mapping physical positions against attack vectors. If every reference to next-morning consequence hanging over choices could be deleted without changing the outcome of mapping physical positions against attack vectors, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Homes has dropped out of the mechanics if characters complete, attempt, or survive the loaded stillness before physical aggression begins without visible reshaping from place. It means the chapter is spending setting language without earning setting consequence.",
+    "downstream_use": "This scene routes to repair when mapping physical positions against attack vectors produces its result without next-morning consequence hanging over choices having forced a different path than the default. Until next-morning consequence hanging over choices participates in the mechanics of mapping physical positions against attack vectors rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
-    "repair_guidance": "Caregiving duties interrupting at critical moments or objects carrying emotional debt marks the missed revision point; begin there. The goal is to change what happens, not just how vividly the room is described."
+    "repair_guidance": "The repair begins by identifying the beat where mapping physical positions against attack vectors could succeed without next-morning consequence hanging over choices and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing next-morning consequence hanging over choices from the scene should collapse the mechanics of mapping physical positions against attack vectors\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Caregiving duties interrupting at critical moments or objects carrying emotional debt should anchor prompt language that forbids generic success. Use this to keep prompt shaping honest about what the record is actually for."
+      "guidance": "When prompting scenes where mapping physical positions against attack vectors meets next-morning consequence hanging over choices, the shaping instruction must specify how the environment changes the action's available tactics. If next-morning consequence hanging over choices can be dropped from the prompt without changing how mapping physical positions against attack vectors plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Who read caregiving duties interrupting at critical moments, how tension builds in what is not said or moved landed, and what objects carrying emotional debt now governs make the aftermath auditable. This guidance is supposed to survive paraphrase because it tracks state change, not wording."
+      "guidance": "Continuity notes for this record must capture how next-morning consequence hanging over choices reshaped the process of mapping physical positions against attack vectors: what access changed, what knowledge shifted, what options closed. A note that strips out how next-morning consequence hanging over choices specifically altered mapping physical positions against attack vectors cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The easiest portability point in the scene is usually where the defect is hiding, so target that point. That makes the guidance much harder to satisfy with cosmetic patches."
+      "guidance": "Editorial attention should focus on the paragraph where mapping physical positions against attack vectors proceeds without next-morning consequence hanging over choices visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where next-morning consequence hanging over choices was described but did not alter how mapping physical positions against attack vectors resolved."
     }
   ],
   "support_strength": "medium",

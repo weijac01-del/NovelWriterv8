@@ -40,9 +40,9 @@
     "The scene should leave material residue behind, and sound travel making stealth difficult in tunnels tells you which residue matters most. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "The quickest false note is scenery treatment: underground passages described vividly but exerting no pressure on choice. Readers may enjoy the prose and still receive fake integration.",
-    "The subtype is underbuilt whenever issuing time-critical commands that must survive misinterpretation could be transplanted intact out of underground passages. Anything less invites the same defect under a cleaner prose surface.",
-    "If a sensory cue can be deleted without changing tactics or continuity, it was probably decorative filler. A record can be specific in vocabulary and still generic in architecture."
+    "The first taboo is environmental courtesy: writing the scene as though structural supports doubling as ambush positions politely accommodates verifying receipt without slowing transmission instead of forcing it onto a different path. A draft that inventories structural supports doubling as ambush positions but lets verifying receipt without slowing transmission proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; verifying receipt without slowing transmission must collide with structural supports doubling as ambush positions to produce something that could not exist in another family. A version where verifying receipt without slowing transmission succeeds on universal dynamics while structural supports doubling as ambush positions provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when structural supports doubling as ambush positions is catalogued without those details forcing a different version of verifying receipt without slowing transmission. If every reference to structural supports doubling as ambush positions could be deleted without changing the outcome of verifying receipt without slowing transmission, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Under-integrated scenes announce themselves when issuing time-critical commands that must survive misinterpretation is present and place-pressure is not; route those scenes here. That is a structural defect, not a cosmetic one.",
+    "downstream_use": "This scene routes to repair when verifying receipt without slowing transmission produces its result without structural supports doubling as ambush positions having forced a different path than the default. Until structural supports doubling as ambush positions participates in the mechanics of verifying receipt without slowing transmission rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
-    "repair_guidance": "Issuing time-critical commands that must survive misinterpretation is being treated as universal wherever the draft stops shaping it through underground passages; start repair at that drift point. Successful repair usually produces new residue for continuity to track later."
+    "repair_guidance": "The repair begins by identifying the beat where verifying receipt without slowing transmission could succeed without structural supports doubling as ambush positions and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing structural supports doubling as ambush positions from the scene should collapse the mechanics of verifying receipt without slowing transmission\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "The environmental problem should arrive first in the request, with issuing time-critical commands that must survive misinterpretation emerging inside it rather than floating above it. If the prompt can be reused unchanged in another family, it is too abstract."
+      "guidance": "When prompting scenes where verifying receipt without slowing transmission meets structural supports doubling as ambush positions, the shaping instruction must specify how the environment changes the action's available tactics. If structural supports doubling as ambush positions can be dropped from the prompt without changing how verifying receipt without slowing transmission plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Who knows what now, who trusts whom less or more, and which options have closed should all be logged after this scene. The goal is portable verification, not portable phrasing."
+      "guidance": "Continuity notes for this record must capture how structural supports doubling as ambush positions reshaped the process of verifying receipt without slowing transmission: what access changed, what knowledge shifted, what options closed. A note that strips out how structural supports doubling as ambush positions specifically altered verifying receipt without slowing transmission cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Silent resets to default hierarchy, default tactic, or default trust logic are the stress points editorial review should probe. The important question is not whether the prose improved but whether the causality changed."
+      "guidance": "Editorial attention should focus on the paragraph where verifying receipt without slowing transmission proceeds without structural supports doubling as ambush positions visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where structural supports doubling as ambush positions was described but did not alter how verifying receipt without slowing transmission resolved."
     }
   ],
   "support_strength": "medium",

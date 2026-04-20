@@ -40,9 +40,9 @@
     "Ask what the world now remembers because of exit routes depending on traffic and pedestrian flow, then make later scenes live with that answer. This is the anti-reset check for the chapter sequence that follows."
   ],
   "cliche_or_taboo_signals": [
-    "Reject any draft that lets city streets sit in the frame like tasteful background art. This warning matters even in otherwise polished prose.",
-    "The subtype is underbuilt whenever extracting or yielding admission through leverage rather than violence alone could be transplanted intact out of city streets. A genuinely grounded scene becomes impossible to move whole.",
-    "Watch for decorative specificity: concrete detail with zero operational afterlife. A record can be specific in vocabulary and still generic in architecture."
+    "The first taboo is environmental courtesy: writing the scene as though CCTV placement creating surveilled and blind zones politely accommodates managing witnesses to the extraction process instead of forcing it onto a different path. A draft that inventories CCTV placement creating surveilled and blind zones but lets managing witnesses to the extraction process proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; managing witnesses to the extraction process must collide with CCTV placement creating surveilled and blind zones to produce something that could not exist in another family. A version where managing witnesses to the extraction process succeeds on universal dynamics while CCTV placement creating surveilled and blind zones provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when CCTV placement creating surveilled and blind zones is catalogued without those details forcing a different version of managing witnesses to the extraction process. If every reference to CCTV placement creating surveilled and blind zones could be deleted without changing the outcome of managing witnesses to the extraction process, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "If extracting or yielding admission through leverage rather than violence alone survives as a clean dramatic engine after you mentally remove city streets, flag the draft here. Scenes in this state often look finished until a relocation test exposes them.",
+    "downstream_use": "This scene routes to repair when managing witnesses to the extraction process produces its result without CCTV placement creating surveilled and blind zones having forced a different path than the default. Until CCTV placement creating surveilled and blind zones participates in the mechanics of managing witnesses to the extraction process rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "If ignored, future scenes cannot reliably build on this one because the environmental state was never honestly established\u2014creating gaps that only grow as the manuscript develops.",
-    "repair_guidance": "The paragraph that feels most transplantable is usually where city streets has gone silent; rewrite that paragraph. If the revision leaves the same causal chain in place, the scene is still broken underneath."
+    "repair_guidance": "The repair begins by identifying the beat where managing witnesses to the extraction process could succeed without CCTV placement creating surveilled and blind zones and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing CCTV placement creating surveilled and blind zones from the scene should collapse the mechanics of managing witnesses to the extraction process\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Extracting or yielding admission through leverage rather than violence alone should fail once by generic means before the prompt allows a setting-specific solution. This guidance is meant to survive noun swapping because it specifies causal structure."
+      "guidance": "When prompting scenes where managing witnesses to the extraction process meets CCTV placement creating surveilled and blind zones, the shaping instruction must specify how the environment changes the action's available tactics. If CCTV placement creating surveilled and blind zones can be dropped from the prompt without changing how managing witnesses to the extraction process plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Noise requiring physical closeness for private exchange, power asymmetry makes silence more expensive than speech, and exit routes depending on traffic and pedestrian flow should all survive into the continuity log for this scene. These notes should make later scenes answerable to the consequences they inherited."
+      "guidance": "Continuity notes for this record must capture how CCTV placement creating surveilled and blind zones reshaped the process of managing witnesses to the extraction process: what access changed, what knowledge shifted, what options closed. A note that strips out how CCTV placement creating surveilled and blind zones specifically altered managing witnesses to the extraction process cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The moment the environment could be swapped out for a synonym without consequence is the moment to revise. That is the fastest way to expose polished scenes that still rely on borrowed structure."
+      "guidance": "Editorial attention should focus on the paragraph where managing witnesses to the extraction process proceeds without CCTV placement creating surveilled and blind zones visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where CCTV placement creating surveilled and blind zones was described but did not alter how managing witnesses to the extraction process resolved."
     }
   ],
   "support_strength": "medium",

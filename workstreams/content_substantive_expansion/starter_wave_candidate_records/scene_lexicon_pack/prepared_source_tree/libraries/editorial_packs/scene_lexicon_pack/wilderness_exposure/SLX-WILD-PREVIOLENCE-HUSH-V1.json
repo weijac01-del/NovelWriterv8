@@ -40,9 +40,9 @@
     "Do not let the chapter close over the evidence trail attached to isolation removing witness and rescue simultaneously. This is the anti-reset check for the chapter sequence that follows."
   ],
   "cliche_or_taboo_signals": [
-    "Atmosphere-only treatment is still failure; open terrain must alter tactics, not merely color them. If the location could be swapped for another with no rewrite, stop the pass there.",
-    "Also reject the portable version of the loaded stillness before physical aggression begins: if the beat survives relocation to a generic room, the subtype has not been grounded. Anything less invites the same defect under a cleaner prose surface.",
-    "The line to watch is the one where observation and consequence detach from each other. That gap leaves the reader with attractive detail and no real pressure."
+    "The first taboo is environmental courtesy: writing the scene as though animal sounds masking or revealing human presence politely accommodates allocating attention between visible and peripheral threats instead of forcing it onto a different path. A draft that inventories animal sounds masking or revealing human presence but lets allocating attention between visible and peripheral threats proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; allocating attention between visible and peripheral threats must collide with animal sounds masking or revealing human presence to produce something that could not exist in another family. A version where allocating attention between visible and peripheral threats succeeds on universal dynamics while animal sounds masking or revealing human presence provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when animal sounds masking or revealing human presence is catalogued without those details forcing a different version of allocating attention between visible and peripheral threats. If every reference to animal sounds masking or revealing human presence could be deleted without changing the outcome of allocating attention between visible and peripheral threats, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Under-integrated scenes announce themselves when the loaded stillness before physical aggression begins is present and place-pressure is not; route those scenes here. Scenes in this state often look finished until a relocation test exposes them.",
+    "downstream_use": "This scene routes to repair when allocating attention between visible and peripheral threats produces its result without animal sounds masking or revealing human presence having forced a different path than the default. Until animal sounds masking or revealing human presence participates in the mechanics of allocating attention between visible and peripheral threats rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Ignoring this lets the draft treat the loaded stillness before physical aggression begins as a solved problem when open terrain ensure it's perpetually unsolvable\u2014creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
-    "repair_guidance": "Where open terrain was noticed but not obeyed, revision should work outward from that failed causal link. Use this guidance to stop surface polish from disguising the same broken logic."
+    "repair_guidance": "The repair begins by identifying the beat where allocating attention between visible and peripheral threats could succeed without animal sounds masking or revealing human presence and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing animal sounds masking or revealing human presence from the scene should collapse the mechanics of allocating attention between visible and peripheral threats\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Open terrain belongs in the prompt as a method problem, not a mood note; ask what it denies, offers, and forces characters to invent. If the prompt can be reused unchanged in another family, it is too abstract."
+      "guidance": "When prompting scenes where allocating attention between visible and peripheral threats meets animal sounds masking or revealing human presence, the shaping instruction must specify how the environment changes the action's available tactics. If animal sounds masking or revealing human presence can be dropped from the prompt without changing how allocating attention between visible and peripheral threats plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "What this scene taught, broke, exposed, and made harder to repeat is exactly what continuity checks need to preserve. A strong diagnostics note can be checked even by someone who has not read this exact wording before."
+      "guidance": "Continuity notes for this record must capture how animal sounds masking or revealing human presence reshaped the process of allocating attention between visible and peripheral threats: what access changed, what knowledge shifted, what options closed. A note that strips out how animal sounds masking or revealing human presence specifically altered allocating attention between visible and peripheral threats cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Environment has turned ornamental wherever the beat stops answering to causation from place; target that beat. A scene passes only when the edited beat now depends on place for its outcome."
+      "guidance": "Editorial attention should focus on the paragraph where allocating attention between visible and peripheral threats proceeds without animal sounds masking or revealing human presence visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where animal sounds masking or revealing human presence was described but did not alter how allocating attention between visible and peripheral threats resolved."
     }
   ],
   "support_strength": "medium",

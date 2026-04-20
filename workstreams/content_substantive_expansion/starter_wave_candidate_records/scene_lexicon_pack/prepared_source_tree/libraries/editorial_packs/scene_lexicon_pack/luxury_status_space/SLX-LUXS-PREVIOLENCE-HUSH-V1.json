@@ -40,9 +40,9 @@
     "Save the practical consequences of exit requiring permission rather than ability, not just the feeling that something intense occurred. That list is what turns consequence into narrative memory."
   ],
   "cliche_or_taboo_signals": [
-    "Beware of drafts that turn luxury venues into mood lighting for subtype business. That failure survives easily even in polished drafts.",
-    "Also reject the portable version of the loaded stillness before physical aggression begins: if the beat survives relocation to a generic room, the subtype has not been grounded. This standard keeps subtype tension tied to setting logic.",
-    "If a sensory cue can be deleted without changing tactics or continuity, it was probably decorative filler. That gap leaves the reader with attractive detail and no real pressure."
+    "The first taboo is environmental courtesy: writing the scene as though ambient music designed to suppress confrontation politely accommodates managing breath and posture to avoid provoking the moment instead of forcing it onto a different path. A draft that inventories ambient music designed to suppress confrontation but lets managing breath and posture to avoid provoking the moment proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; managing breath and posture to avoid provoking the moment must collide with ambient music designed to suppress confrontation to produce something that could not exist in another family. A version where managing breath and posture to avoid provoking the moment succeeds on universal dynamics while ambient music designed to suppress confrontation provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when ambient music designed to suppress confrontation is catalogued without those details forcing a different version of managing breath and posture to avoid provoking the moment. If every reference to ambient music designed to suppress confrontation could be deleted without changing the outcome of managing breath and posture to avoid provoking the moment, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "A scene whose emotional or plot result lands while the mechanics still look borrowed from generic space should be sent here. That is a structural defect, not a cosmetic one.",
+    "downstream_use": "This scene routes to repair when managing breath and posture to avoid provoking the moment produces its result without ambient music designed to suppress confrontation having forced a different path than the default. Until ambient music designed to suppress confrontation participates in the mechanics of managing breath and posture to avoid provoking the moment rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what luxury venues would actually do to its participants\u2014either understating damage or overstating recovery capacity.",
-    "repair_guidance": "The beat where the loaded stillness before physical aggression begins stops answering to luxury venues is the beat to rewrite first. Successful repair usually produces new residue for continuity to track later."
+    "repair_guidance": "The repair begins by identifying the beat where managing breath and posture to avoid provoking the moment could succeed without ambient music designed to suppress confrontation and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing ambient music designed to suppress confrontation from the scene should collapse the mechanics of managing breath and posture to avoid provoking the moment\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Reputation damage outweighing physical harm, exit requiring permission rather than ability, or courtesy masking aggression should be named in the prompt as the force that changes the workable method. Prompt success here is measured by altered behavior, not richer description."
+      "guidance": "When prompting scenes where managing breath and posture to avoid provoking the moment meets ambient music designed to suppress confrontation, the shaping instruction must specify how the environment changes the action's available tactics. If ambient music designed to suppress confrontation can be dropped from the prompt without changing how managing breath and posture to avoid provoking the moment plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "New competence or ignorance, altered alliance map, and leftover practical limits should all be named in the continuity record. The goal is portable verification, not portable phrasing."
+      "guidance": "Continuity notes for this record must capture how ambient music designed to suppress confrontation reshaped the process of managing breath and posture to avoid provoking the moment: what access changed, what knowledge shifted, what options closed. A note that strips out how ambient music designed to suppress confrontation specifically altered managing breath and posture to avoid provoking the moment cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Where the scene regains generic competence after briefly acknowledging the setting is where revision should concentrate. That is the fastest way to expose polished scenes that still rely on borrowed structure."
+      "guidance": "Editorial attention should focus on the paragraph where managing breath and posture to avoid provoking the moment proceeds without ambient music designed to suppress confrontation visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where ambient music designed to suppress confrontation was described but did not alter how managing breath and posture to avoid provoking the moment resolved."
     }
   ],
   "support_strength": "medium",

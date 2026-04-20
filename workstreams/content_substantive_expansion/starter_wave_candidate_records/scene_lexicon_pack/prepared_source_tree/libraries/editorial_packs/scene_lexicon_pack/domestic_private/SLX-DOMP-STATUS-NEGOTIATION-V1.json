@@ -40,9 +40,9 @@
     "Save the practical consequences of room ownership determining who gets privacy, not just the feeling that something intense occurred. If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "Flag scenes that admire homes more than they use it. The sentence-level beauty test is irrelevant if the space changes nothing.",
-    "Mark it false when bargaining for position, access, or authority through display and concession remains mechanically identical before and after you imagine stripping away homes. It separates true environmental integration from noun swap camouflage.",
-    "Look for places where the environment is named, then forgotten as soon as plot starts moving. Constraint, not garnish, is the requirement."
+    "The first taboo is environmental courtesy: writing the scene as though personal objects weaponizable as emotional evidence politely accommodates converting environmental advantage into leverage instead of forcing it onto a different path. A draft that inventories personal objects weaponizable as emotional evidence but lets converting environmental advantage into leverage proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; converting environmental advantage into leverage must collide with personal objects weaponizable as emotional evidence to produce something that could not exist in another family. A version where converting environmental advantage into leverage succeeds on universal dynamics while personal objects weaponizable as emotional evidence provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when personal objects weaponizable as emotional evidence is catalogued without those details forcing a different version of converting environmental advantage into leverage. If every reference to personal objects weaponizable as emotional evidence could be deleted without changing the outcome of converting environmental advantage into leverage, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "If bargaining for position, access, or authority through display and concession survives as a clean dramatic engine after you mentally remove homes, flag the draft here. The fix has to target architecture, not merely add more description.",
+    "downstream_use": "This scene routes to repair when converting environmental advantage into leverage produces its result without personal objects weaponizable as emotional evidence having forced a different path than the default. Until personal objects weaponizable as emotional evidence participates in the mechanics of converting environmental advantage into leverage rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that homes never actually constrain anything.",
-    "repair_guidance": "Tomorrow-morning consequence hanging over tonight's choices or room ownership determining who gets privacy marks the missed revision point; begin there. This should yield a different event, not a better-decorated copy of the old one."
+    "repair_guidance": "The repair begins by identifying the beat where converting environmental advantage into leverage could succeed without personal objects weaponizable as emotional evidence and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing personal objects weaponizable as emotional evidence from the scene should collapse the mechanics of converting environmental advantage into leverage\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Bargaining for position, access, or authority through display and concession should be requested in a way that lets the place intervene in action rather than merely decorate description. The output should become impossible to transplant without collapsing the action logic."
+      "guidance": "When prompting scenes where converting environmental advantage into leverage meets personal objects weaponizable as emotional evidence, the shaping instruction must specify how the environment changes the action's available tactics. If personal objects weaponizable as emotional evidence can be dropped from the prompt without changing how converting environmental advantage into leverage plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "What this scene taught, broke, exposed, and made harder to repeat is exactly what continuity checks need to preserve. Continuity only becomes real when the residue is concrete enough to test."
+      "guidance": "Continuity notes for this record must capture how personal objects weaponizable as emotional evidence reshaped the process of converting environmental advantage into leverage: what access changed, what knowledge shifted, what options closed. A note that strips out how personal objects weaponizable as emotional evidence specifically altered converting environmental advantage into leverage cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Where the scene regains generic competence after briefly acknowledging the setting is where revision should concentrate. This should help reviewers catch the defect before it hardens into later chapters."
+      "guidance": "Editorial attention should focus on the paragraph where converting environmental advantage into leverage proceeds without personal objects weaponizable as emotional evidence visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where personal objects weaponizable as emotional evidence was described but did not alter how converting environmental advantage into leverage resolved."
     }
   ],
   "support_strength": "medium",

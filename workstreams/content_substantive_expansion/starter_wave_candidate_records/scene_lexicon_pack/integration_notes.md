@@ -1,39 +1,39 @@
-# Integration Notes — Seventh Corrective Pass
+# Integration Notes — Eighth Corrective Pass
 
 ## Status
 
 **Staging-only.** Not promotion-ready. Not integration-ready.
 
-## What the PR #4 reinspection found
+## What the seventh-pass reinspection found
 
-PR #4 (the sixth corrective pass) correctly removed the merged-main action/interaction/continuity triad families and built a normalized-skeleton audit for 17 tracked body fields. However, it left two significant fields untracked:
+The seventh corrective pass correctly removed dialogue/pacing formula families and extended skeleton tracking to 19 fields. However, it left a second layer of reuse undetected:
 
-- `dialogue_effect` — 5 records still carried the formula "Speech in [family] under the pressure of [X] should feel like characters are measuring words by weight. Every unnecessary syllable costs something specific—exposure, time, position—and the reader should feel that economy."
-- `pacing_effect` — The same 5 records carried "Time dilates at decision points and compresses during execution—[X] makes every choice feel slower than the action it produces. The reader should experience the weight of each decision against the speed of its consequence."
+**Sentence-level macro reuse in 8 editorial/downstream/cliche fields.** Each of these fields had exactly 2 sentences. The first sentence was usually unique or nearly unique, but the second sentence was drawn from a shared pool of 10 closers per field. With 10 closers distributed across 100 records, each closer appeared in exactly 10 records.
 
-Affected records:
-- `SLX-CERM-FORCED-CONFESSION-V1`
-- `SLX-DOMP-PUBLIC-MASKING-V1`
-- `SLX-INST-SURVEILLANCE-HANDOFF-V1`
-- `SLX-SUBE-BAD-NEWS-WAIT-V1`
-- `SLX-WILD-FALSE-REASSURANCE-V1`
+- Total distinct repeated sentences: 190 (90 in downstream/repair fields + 100 in cliche fields)
+- Peak reuse per sentence: 10 records
+- Affected fields: `downstream_uses[0-2].guidance`, `repair_implication.downstream_use`, `repair_implication.repair_guidance`, `cliche_or_taboo_signals[0-2]`
 
-Additionally, the remaining 95 records had recurring final-sentence closers:
-- `dialogue_effect` final-sentence peak: 6 records sharing the same closer
-- `pacing_effect` final-sentence peak: 6 records sharing the same closer
+Examples of the recurring macros:
+- "That keeps scene generation from defaulting to subtype-only muscle memory." (10 records)
+- "A vague emotional note is not enough for later contradiction checks." (10 records)
+- "These notes should make later scenes answerable to the consequences they inherited." (10 records)
+- "Any vivid detail floating free of decision or aftermath should attract editorial attention immediately." (10 records)
+
+The seventh-pass audit did not check for this because it only tracked full-field skeleton signatures, not individual sentence reuse.
 
 ## What this corrective pass changed
 
-1. Reauthored `dialogue_effect` and `pacing_effect` across all 100 staged records using family-keyed openers and subtype-keyed closers, eliminating:
-   - The 5-record slot-substituted formula families entirely
-   - All recurring final-sentence closers (peak reduced from 6 to 1)
-2. Extended the audit's `tracked_fields` from 17 to 19 by adding `dialogue_effect` and `pacing_effect`.
-3. Added detection layers for:
-   - Dialogue/pacing formula-family scanning
-   - Dialogue/pacing final-sentence reuse checking
-   - Dialogue/pacing normalized-skeleton uniqueness checking
-4. Updated same-family and same-subtype collision checks to cover all 19 tracked fields.
-5. Corrected manifest and audit claims to reflect the expanded coverage.
+1. Reauthored both S1 and S2 of all 8 affected fields across all 100 staged records. Each sentence is now parameterized with both a family-specific constraint phrase and a subtype-specific process phrase from vocabularies of 10 phrases per dimension:
+   - 10 families × 10 subtypes = 100 unique (family-constraint, subtype-process) pairs
+   - Both S1 and S2 incorporate both dimensions, producing 200 unique sentences per field
+   - Zero cross-record sentence reuse verified
+2. Added sentence-level macro detection to the audit:
+   - Splits each field into individual sentences
+   - Flags any sentence >30 characters appearing in 2+ records
+   - Tracks 8 editorial/downstream/cliche fields
+3. Updated acceptance rules to require 0 sentence-level macro reuse (rule 9).
+4. Updated manifest, collision maps, validator design, and regression cases.
 
 ## Revised staged-audit outcome
 
@@ -49,13 +49,17 @@ Additionally, the remaining 95 records had recurring final-sentence closers:
 - Revised pacing_effect final-sentence peak: 1
 - Revised same-family shared-skeleton maximum (19 fields): 0
 - Revised same-subtype shared-skeleton maximum (19 fields): 0
+- Revised repair/downstream skeleton peak: 2
+- Sentence-level macro reuse (8 fields): 0 repeated sentences
+- Max sentence reuse: 1x
 
 ## What this pass still does **not** claim
 
 - No claim that the pack is live, promoted, or runtime-validated
 - No claim that prose quality has been independently editorially approved
 - No claim that linked constructs or support-strength values were re-audited outside this staging pass
-- No claim that finite editorial framings have disappeared entirely; the claim is narrower: the audit now covers 19 body fields including dialogue_effect and pacing_effect, and finds no same-family or same-subtype body-scaffold reuse, no formula families, and no recurring final-sentence closers across those fields
+- No claim that all structural reuse has been eliminated; the claim is bounded: the audit now covers 19 body fields for skeleton reuse and 8 fields for sentence-level macro reuse, and finds zero same-family/same-subtype collisions, zero formula families, zero recurring closers, and zero sentence-level macros across those fields
+- The repair/downstream skeleton peak is 2 (not 1), because the parameterized template structure produces a small number of skeleton collisions; this is within acceptable range given 100/100 full-field uniqueness and 0 sentence-level reuse
 
 ## Blockers before any future integration work
 

@@ -40,9 +40,9 @@
     "Ask what the world now remembers because of courtesy masking aggression, then make later scenes live with that answer. If later chapters recover every option too neatly, come back here."
   ],
   "cliche_or_taboo_signals": [
-    "A pretty paragraph about luxury venues is not enough if nobody has to make decisions through it. Scenic fluency is not the same as structural fluency.",
-    "The draft is cheating if transferring observation responsibility without alerting the subject reads as setting-agnostic with a few local nouns sprinkled over it. That is the difference between local color and structural dependence.",
-    "The prose goes false when it inventories environment without showing what those details force people to do differently. The draft should refuse to reward decorative precision on its own."
+    "The first taboo is environmental courtesy: writing the scene as though reputation damage outweighing physical harm politely accommodates adapting the pattern when the subject changes behavior instead of forcing it onto a different path. A draft that inventories reputation damage outweighing physical harm but lets adapting the pattern when the subject changes behavior proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; adapting the pattern when the subject changes behavior must collide with reputation damage outweighing physical harm to produce something that could not exist in another family. A version where adapting the pattern when the subject changes behavior succeeds on universal dynamics while reputation damage outweighing physical harm provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when reputation damage outweighing physical harm is catalogued without those details forcing a different version of adapting the pattern when the subject changes behavior. If every reference to reputation damage outweighing physical harm could be deleted without changing the outcome of adapting the pattern when the subject changes behavior, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Under-integrated scenes announce themselves when transferring observation responsibility without alerting the subject is present and place-pressure is not; route those scenes here. The fix has to target architecture, not merely add more description.",
+    "downstream_use": "This scene routes to repair when adapting the pattern when the subject changes behavior produces its result without reputation damage outweighing physical harm having forced a different path than the default. Until reputation damage outweighing physical harm participates in the mechanics of adapting the pattern when the subject changes behavior rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Without correction, this scene trains future drafting to underestimate luxury venues\u2014each time the environment fails to constrain, the next scene has less reason to try environmental integration.",
-    "repair_guidance": "At least one key decision needs to pass through exit requiring permission rather than ability, courtesy masking aggression, or courtesy masking aggression during repair. Extra sensory detail without this rewrite will simply hide the defect again."
+    "repair_guidance": "The repair begins by identifying the beat where adapting the pattern when the subject changes behavior could succeed without reputation damage outweighing physical harm and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing reputation damage outweighing physical harm from the scene should collapse the mechanics of adapting the pattern when the subject changes behavior\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Exit requiring permission rather than ability or courtesy masking aggression should anchor prompt language that forbids generic success. A generation that ignores method change has failed even if its imagery is strong."
+      "guidance": "When prompting scenes where adapting the pattern when the subject changes behavior meets reputation damage outweighing physical harm, the shaping instruction must specify how the environment changes the action's available tactics. If reputation damage outweighing physical harm can be dropped from the prompt without changing how adapting the pattern when the subject changes behavior plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "A later chapter should be checkable line by line against notes that preserve what this scene changed. A vague emotional note is not enough for later contradiction checks."
+      "guidance": "Continuity notes for this record must capture how reputation damage outweighing physical harm reshaped the process of adapting the pattern when the subject changes behavior: what access changed, what knowledge shifted, what options closed. A note that strips out how reputation damage outweighing physical harm specifically altered adapting the pattern when the subject changes behavior cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The moment the environment could be swapped out for a synonym without consequence is the moment to revise. This lane exists to keep revision from mistaking atmosphere for structure."
+      "guidance": "Editorial attention should focus on the paragraph where adapting the pattern when the subject changes behavior proceeds without reputation damage outweighing physical harm visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where reputation damage outweighing physical harm was described but did not alter how adapting the pattern when the subject changes behavior resolved."
     }
   ],
   "support_strength": "medium",

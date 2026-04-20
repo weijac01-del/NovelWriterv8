@@ -40,9 +40,9 @@
     "Preserve the concrete leftovers tied to caregiving duties interrupting at critical moments: witnesses, damage, spent cover, altered access, or changed timing. That is how environmental consequence survives beyond descriptive mood."
   ],
   "cliche_or_taboo_signals": [
-    "Flag scenes that admire homes more than they use it. Readers may enjoy the prose and still receive fake integration.",
-    "Watch for portable competence: characters achieving locating, securing, or interpreting physical proof under time pressure exactly as they would anywhere else. A genuinely grounded scene becomes impossible to move whole.",
-    "Look for places where the environment is named, then forgotten as soon as plot starts moving. Readers feel this as hollowness even when they cannot name the reason."
+    "The first taboo is environmental courtesy: writing the scene as though children sleeping upstairs limiting volume politely accommodates protecting what is found while continuing the search instead of forcing it onto a different path. A draft that inventories children sleeping upstairs limiting volume but lets protecting what is found while continuing the search proceed generically has committed exactly the error this taboo targets.",
+    "This record is not satisfied by subtype accuracy alone; protecting what is found while continuing the search must collide with children sleeping upstairs limiting volume to produce something that could not exist in another family. A version where protecting what is found while continuing the search succeeds on universal dynamics while children sleeping upstairs limiting volume provides only vocabulary is the clich\u00e9 this signal catches.",
+    "The prose goes false specifically when children sleeping upstairs limiting volume is catalogued without those details forcing a different version of protecting what is found while continuing the search. If every reference to children sleeping upstairs limiting volume could be deleted without changing the outcome of protecting what is found while continuing the search, the scene was decorating rather than integrating."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "If locating, securing, or interpreting physical proof under time pressure survives as a clean dramatic engine after you mentally remove homes, flag the draft here. The draft has atmosphere, but not yet an environment-driven event model.",
+    "downstream_use": "This scene routes to repair when protecting what is found while continuing the search produces its result without children sleeping upstairs limiting volume having forced a different path than the default. Until children sleeping upstairs limiting volume participates in the mechanics of protecting what is found while continuing the search rather than merely surrounding it, the scene stays in the repair lane.",
     "failure_if_ignored": "Without this repair, the scene produces a portable beat that happens to be set in homes\u2014structurally dishonest about what the location does to the action.",
-    "repair_guidance": "Locating, securing, or interpreting physical proof under time pressure is being treated as universal wherever the draft stops shaping it through homes; start repair at that drift point. This should yield a different event, not a better-decorated copy of the old one."
+    "repair_guidance": "The repair begins by identifying the beat where protecting what is found while continuing the search could succeed without children sleeping upstairs limiting volume and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing children sleeping upstairs limiting volume from the scene should collapse the mechanics of protecting what is found while continuing the search\u2014that is the test of successful repair."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Room ownership determining who gets privacy, caregiving duties interrupting at critical moments, or objects carrying emotional debt should be named in the prompt as the force that changes the workable method. This guidance is meant to survive noun swapping because it specifies causal structure."
+      "guidance": "When prompting scenes where protecting what is found while continuing the search meets children sleeping upstairs limiting volume, the shaping instruction must specify how the environment changes the action's available tactics. If children sleeping upstairs limiting volume can be dropped from the prompt without changing how protecting what is found while continuing the search plays out, the instruction was too abstract."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "'Important scene happened' is too soft; diagnostics should preserve the changes in understanding, relationship, and access. Continuity only becomes real when the residue is concrete enough to test."
+      "guidance": "Continuity notes for this record must capture how children sleeping upstairs limiting volume reshaped the process of protecting what is found while continuing the search: what access changed, what knowledge shifted, what options closed. A note that strips out how children sleeping upstairs limiting volume specifically altered protecting what is found while continuing the search cannot serve as a downstream contradiction check."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "The paragraph where the scene could still happen elsewhere is the paragraph editorial targeting should attack first. A scene passes only when the edited beat now depends on place for its outcome."
+      "guidance": "Editorial attention should focus on the paragraph where protecting what is found while continuing the search proceeds without children sleeping upstairs limiting volume visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where children sleeping upstairs limiting volume was described but did not alter how protecting what is found while continuing the search resolved."
     }
   ],
   "support_strength": "medium",

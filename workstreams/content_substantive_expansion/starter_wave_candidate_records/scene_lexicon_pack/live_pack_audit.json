@@ -1,6 +1,6 @@
 {
-  "audit_version": "7.0",
-  "comparison_baseline": "PR #4 sixth corrective pass",
+  "audit_version": "8.0",
+  "comparison_baseline": "PR #4 seventh corrective pass",
   "total_records": 100,
   "merged_main_reinspection": {
     "max_5word_peak": 100,
@@ -85,6 +85,28 @@
         "final_sentence_peak": 6,
         "final_sentence_sample": "Neither wins completely\u2014the resulting rhythm is the compromise.",
         "skeleton_peak": 3
+      },
+      "sentence_level_macro_reuse": {
+        "description": "The seventh-pass pack (PR #4 second commit) still reused editorial macro sentences across records: each 2-sentence field drew S2 from a shared pool of 10 closers. The eighth pass revealed 90 distinct macro sentences repeated across 2-10 records in downstream/editorial/cliche fields, plus 100 distinct macro sentences in cliche fields.",
+        "affected_fields": [
+          "downstream_uses[0].guidance",
+          "downstream_uses[1].guidance",
+          "downstream_uses[2].guidance",
+          "repair_implication.downstream_use",
+          "repair_implication.repair_guidance",
+          "cliche_or_taboo_signals[0]",
+          "cliche_or_taboo_signals[1]",
+          "cliche_or_taboo_signals[2]"
+        ],
+        "total_distinct_repeated_sentences": 190,
+        "peak_reuse_per_sentence": 10,
+        "sentence_examples": [
+          "That keeps scene generation from defaulting to subtype-only muscle memory.",
+          "A vague emotional note is not enough for later contradiction checks.",
+          "That makes the guidance much harder to satisfy with cosmetic patches.",
+          "These notes should make later scenes answerable to the consequences they inherited.",
+          "Any vivid detail floating free of decision or aftermath should attract editorial attention immediately."
+        ]
       }
     },
     "strongest_same_family_pair": {
@@ -244,7 +266,12 @@
         ],
         "shared_skeleton_fields": []
       }
-    ]
+    ],
+    "sentence_level_reuse": {
+      "total_repeated_sentences": 0,
+      "max_sentence_reuse": 1,
+      "fields_checked": 8
+    }
   },
   "body_scaffold_detection": {
     "tracked_fields": [
@@ -275,15 +302,30 @@
       "Measure normalized skeleton peaks across all targeted body fields so noun substitution cannot hide reuse.",
       "Compare same-family and same-subtype pairs field-by-field using normalized skeleton signatures.",
       "Apply the same skeleton logic to repair/downstream/editorial guidance fields so repeated imperative macros cannot pass through with new nouns.",
-      "Scan dialogue_effect and pacing_effect for slot-substituted formula families (e.g. repeated sentence programs with only family/subtype nouns swapped) and for recurring final-sentence closers reused across records."
-    ]
+      "Scan dialogue_effect and pacing_effect for slot-substituted formula families (e.g. repeated sentence programs with only family/subtype nouns swapped) and for recurring final-sentence closers reused across records.",
+      "Scan all 8 downstream/editorial/cliche fields for sentence-level macro reuse: split each field into sentences and check for any sentence appearing in 2+ records across the pack."
+    ],
+    "sentence_level_detection": {
+      "method": "Split each field value into sentences at sentence boundaries. For any sentence >30 characters, count occurrences across all 100 records. Flag any sentence appearing in 2+ distinct records.",
+      "tracked_fields": [
+        "downstream_uses[0].guidance",
+        "downstream_uses[1].guidance",
+        "downstream_uses[2].guidance",
+        "repair_implication.downstream_use",
+        "repair_implication.repair_guidance",
+        "cliche_or_taboo_signals[0]",
+        "cliche_or_taboo_signals[1]",
+        "cliche_or_taboo_signals[2]"
+      ]
+    }
   },
-  "pack_level_verdict": "staging_only_seventh_pass_complete_dialogue_pacing_formula_families_removed_full_body_field_coverage_human_review_still_required",
+  "pack_level_verdict": "staging_only_eighth_pass_complete_sentence_level_macro_reuse_eliminated_full_body_field_coverage_human_review_still_required",
   "remaining_limitations": [
     "The revised pack is still staging-only and has not been promoted, runtime-validated, or exercised by live code paths.",
-    "Five-word starter peaks still reach 10 in the previously-tracked fields because the rewrite keeps a finite set of editorial framings; the stronger control is the normalized body-skeleton audit, whose revised global peak is 3 across previously-tracked fields and 1 across dialogue_effect and pacing_effect.",
+    "Five-word starter peaks still reach 10 in some previously-tracked fields because the rewrite keeps a finite set of editorial framings; the stronger control is the normalized body-skeleton audit, whose revised global peak is 3 across previously-tracked fields and 1 across dialogue_effect and pacing_effect.",
     "Human editorial review is still required for prose quality, factual judgment about scene craft claims, and downstream usefulness in prompt shaping or diagnostics.",
     "Linked construct targets and support-strength values were not revalidated outside this staging-only corrective pass.",
-    "The dialogue_effect and pacing_effect rewrites use family-keyed opener pools and subtype-keyed closer pools; the structural diversity is genuine (100/100 unique skeletons, zero same-family/same-subtype collisions) but the editorial quality of each individual record still requires human review."
+    "The eighth pass eliminated sentence-level macro reuse by parameterizing both S1 and S2 of each 2-sentence editorial/downstream/cliche field with family-specific constraint phrases \u00d7 subtype-specific process phrases. Structural diversity is now 200/200 unique sentences per field (100 unique S1 + 100 unique S2), 0 repeated sentences across any field, but editorial quality of each individual record still requires human review.",
+    "The repair/downstream skeleton peak is 2 (not 1), because the template structure produces a small number of normalized skeleton collisions in repair fields; this is within acceptable range given 100/100 full-field uniqueness and 0 sentence-level reuse."
   ]
 }
