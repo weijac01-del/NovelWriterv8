@@ -1,32 +1,32 @@
-# Subtype Collision Map — Eighth Corrective Pass
+# Subtype Collision Map — Foundation Baseline
 
-## Pre-corrective reinspection (seventh pass state)
+## Purpose
 
-The seventh pass fixed dialogue/pacing formula families and extended skeleton tracking to 19 fields, but left sentence-level macro reuse undetected. Same-subtype pairs shared pool-of-10 closer sentences across all 8 editorial/downstream/cliche fields.
+This map now defines cross-family subtype collision review obligations for the final rewrite PR.
 
-- Same-subtype skeleton collisions (19 tracked fields): 0
-- Same-subtype sentence-level macro sharing: present (each closer appeared in 10 records, so every same-subtype pair from different families shared closers)
-- Example: `SLX-DOMP-URGENT-INSTRUCTION-V1` and `SLX-URBN-URGENT-INSTRUCTION-V1` shared multiple second-sentence closers
+## Collision classes tracked
 
-## Revised staging result (19 skeleton-tracked fields + 8 sentence-tracked fields)
+1. Same-subtype clause-system collisions across families
+2. Same-subtype editorial macro stem collisions
+3. Same-subtype dialogue/pacing formula collisions
+4. Same-subtype residue corruption collisions
 
-- Strongest same-subtype pair after rewrite: none
-- Maximum shared normalized body-field skeletons across any same-subtype pair: 0 (across all 19 tracked fields)
-- Sentence-level macro reuse across same-subtype pairs: 0 (across all 8 sentence-tracked fields)
+## Current baseline concern
 
-The revised pack achieves unique sentences for all 100 records across all 8 sentence-tracked fields, with zero same-subtype collisions at both skeleton and sentence levels.
+Cross-family same-subtype pairs remain susceptible to portability writing: subtype logic is often preserved while family-specific causality is weakened. Macro-stem concentration in editorial/repair/downstream fields can mask this defect even when sentence uniqueness checks pass.
 
-## Named cross-family exemplar
+## Required same-subtype hotspot review set for final rewrite
 
-`SLX-DOMP-URGENT-INSTRUCTION-V1` vs `SLX-URBN-URGENT-INSTRUCTION-V1`
+For each subtype, review at least:
+- 2 highest-scoring cross-family clause-system collision pairs
+- 2 highest-scoring editorial-macro collision pairs
+- any residue-flagged records
 
-- Seventh pass shared skeleton fields: none
-- Seventh pass shared sentences: present (pool-of-10 closers)
-- Revised shared skeleton fields: none
-- Revised shared sentences: none
+Minimum sample volume for final rewrite merge: **20 same-subtype pair reviews total**.
 
-## What changed
+## Disposition policy
 
-- Eliminated sentence-level macro reuse by parameterizing both S1 and S2 with family-specific constraint phrases × subtype-specific process phrases.
-- Same-subtype pairs from different families now use different family-constraint vocabulary in every sentence, making sharing structurally impossible.
-- Added sentence-level reuse detection to the subtype collision check.
+- If pair differences are mainly vocabulary swaps with unchanged causal logic, rewrite is required.
+- If subtype guidance can be transplanted between families with minimal edits, rewrite is required.
+- If residue corruption appears in either side of a pair, pair is auto-fail until corrected.
+

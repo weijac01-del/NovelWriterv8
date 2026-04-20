@@ -1,0 +1,119 @@
+{
+  "inventory_version": "1.0",
+  "scope": "scene_lexicon_pack_staging_foundation",
+  "anti_pattern_families": [
+    {
+      "label": "AP-01-noun-swapped-mold",
+      "description": "Fixed sentence programs with noun-slot substitution create fake diversity.",
+      "example_records": [
+        "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
+        "SLX-CERM-FORCED-CONFESSION-V1",
+        "SLX-CERM-FALSE-REASSURANCE-V1",
+        "SLX-TRNS-FALSE-REASSURANCE-V1"
+      ],
+      "fields_affected": [
+        "action_affordances",
+        "interaction_affordances",
+        "continuity_risks",
+        "dialogue_effect",
+        "pacing_effect"
+      ],
+      "why_bad": "Maintains one latent logic while pretending pair-specific distinctness.",
+      "why_missed": "Earlier checks over-weighted string uniqueness and narrow prefix scans.",
+      "future_rule": "Clause signature recurrence + hotspot pair review."
+    },
+    {
+      "label": "AP-02-clause-system-mold",
+      "description": "Reusable clause flow survives prefix mutations and synonym swaps.",
+      "example_records": [
+        "legacy triad families from live_pack_audit.json"
+      ],
+      "fields_affected": [
+        "action_affordances",
+        "interaction_affordances",
+        "continuity_risks"
+      ],
+      "why_bad": "Generates global monoculture of reasoning.",
+      "why_missed": "Validator overfit to exact known starters.",
+      "future_rule": "Clause-tree normalization with cross-record recurrence thresholds."
+    },
+    {
+      "label": "AP-03-synthetic-codeword-scaffolding",
+      "description": "Synthetic tokens and pseudo-codeword systems used as uniqueness camouflage.",
+      "example_records": [
+        "observed across prior failed passes (documented history)"
+      ],
+      "fields_affected": [
+        "repair_implication",
+        "downstream_uses",
+        "cliche_or_taboo_signals"
+      ],
+      "why_bad": "Not usable for human editorial practice; audit-oriented content.",
+      "why_missed": "No register detector; novelty treated as diversity.",
+      "future_rule": "Scaffolding register detector + manual audit triggers."
+    },
+    {
+      "label": "AP-04-family-subtype-repetition-crutch",
+      "description": "Repeated [family subtype] editorial prompts used as macro scaffolds.",
+      "example_records": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ],
+      "fields_affected": [
+        "repair_implication",
+        "downstream_uses",
+        "cliche_or_taboo_signals"
+      ],
+      "why_bad": "Portable macro voice replaces pair-specific operational guidance.",
+      "why_missed": "Pattern list too literal and incomplete.",
+      "future_rule": "Phrase-family detection for scaffolding intros + recurrence ceilings."
+    },
+    {
+      "label": "AP-05-repeated-editorial-macro",
+      "description": "Global stems repeat even when full sentences are unique.",
+      "example_records": [
+        "The first taboo is...",
+        "This scene routes to repair...",
+        "Continuity notes for this record..."
+      ],
+      "fields_affected": [
+        "cliche_or_taboo_signals",
+        "repair_implication",
+        "downstream_uses"
+      ],
+      "why_bad": "Creates uniform editorial register and low substantive separation.",
+      "why_missed": "Sentence-level uniqueness cannot catch stem-level macro reuse.",
+      "future_rule": "Starter-program frequency ceilings per field."
+    },
+    {
+      "label": "AP-06-residue-corruption",
+      "description": "Truncated or malformed fragments contaminate authored content.",
+      "example_records": [
+        "A concrete signal here is if suspicion appears without a visible."
+      ],
+      "fields_affected": [
+        "cliche_or_taboo_signals",
+        "repair_implication",
+        "dialogue_effect",
+        "pacing_effect"
+      ],
+      "why_bad": "Semantic corruption and review ambiguity.",
+      "why_missed": "No sentence-integrity linting.",
+      "future_rule": "Fragment and malformed-tail lint checks."
+    },
+    {
+      "label": "AP-07-audit-gaming",
+      "description": "Successive rewrites target detectors rather than quality.",
+      "example_records": [
+        "Exact duplicate removal -> noun swaps -> sentence unique closers -> macro stem reuse"
+      ],
+      "fields_affected": [
+        "global"
+      ],
+      "why_bad": "Unstable quality and repeated regressions across passes.",
+      "why_missed": "Static test set and single-layer pass/fail framing.",
+      "future_rule": "Layered stack + rotating hotspot manual review + drift monitoring."
+    }
+  ]
+}

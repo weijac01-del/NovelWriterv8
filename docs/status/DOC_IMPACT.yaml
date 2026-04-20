@@ -3,14 +3,19 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Eighth corrective scene_lexicon_pack pass remained isolated to staging artifacts under workstreams/ and docs/status/DOC_IMPACT.yaml. It reauthored 8 editorial/downstream/cliche fields across all 100 staged records to eliminate sentence-level macro reuse (190 distinct recycled sentences found in the seventh pass), extended the audit to detect sentence-level macro reuse, and updated staging-only support documents. No live runtime, promoted outputs, tests, or contributor-truth docs were modified."
+justification: "Foundation PR is staging-only under the scene_lexicon_pack workstream. It adds authoring/validation basis artifacts (anti-pattern inventory, 100-pair brief matrix, gold exemplar subset, field authoring guide, validator redesign, durable regression basis, final rewrite plan) and keeps explicit non-readiness posture. No live runtime behavior, promoted content lanes, tests/, or contributor-truth authority docs were changed."
 related_code_paths:
   - docs/status/DOC_IMPACT.yaml
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.md
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.md
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/test_regression_cases.json
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/final_rewrite_execution_plan.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/live_pack_audit.json
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/integration_notes.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/family_collision_map.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/subtype_collision_map.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/integration_notes.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/test_regression_cases.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack/

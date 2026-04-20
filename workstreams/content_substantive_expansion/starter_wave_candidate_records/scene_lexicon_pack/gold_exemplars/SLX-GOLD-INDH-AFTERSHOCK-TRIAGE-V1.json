@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-GOLD-INDH-AFTERSHOCK-TRIAGE-V1",
+  "scene_family": "industrial_hazardous",
+  "subtype": "aftershock_triage",
+  "definition": "Triage after an industrial incident prioritizes containment before comfort.",
+  "environment_type": "plants, yards, and active hazard worksites",
+  "narrative_function": "Triage after an industrial incident prioritizes containment before comfort.",
+  "emotional_pressure_profile": {
+    "baseline": "Triage after an industrial incident prioritizes containment before comfort.",
+    "escalation_triggers": [
+      "Setting changes action by forcing lockout, venting, and zone control before treatment.",
+      "Track deferred rescues and technical debts created by safety-first sequencing."
+    ],
+    "release_valves": [
+      "Relief requires a concrete operational adaptation, not mere reassurance."
+    ]
+  },
+  "sensory_channels": [
+    "sound profile tied to control or exposure",
+    "material signals that indicate access and risk",
+    "body-language cues constrained by the setting"
+  ],
+  "action_affordances": [
+    "Setting changes action by forcing lockout, venting, and zone control before treatment.",
+    "Action should reveal what the setting permits, blocks, or prices.",
+    "Track deferred rescues and technical debts created by safety-first sequencing."
+  ],
+  "interaction_affordances": [
+    "Status and trust must be renegotiated through setting-specific constraints.",
+    "Dialogue should carry a surface message and a constrained operational subtext.",
+    "Conflict should move when environment rules move, not only when emotion spikes."
+  ],
+  "continuity_risks": [
+    "Track deferred rescues and technical debts created by safety-first sequencing.",
+    "Later chapters must inherit at least one unresolved operational debt from this scene.",
+    "Relationship change must tie to what the setting forced people to choose."
+  ],
+  "cliche_or_taboo_signals": [
+    "If triage helps everyone equally, hazard logic was ignored.",
+    "Do not let environment detail sit as decoration; each major detail must alter decision flow.",
+    "Avoid universalized coaching prose that can be pasted across family/subtype combinations."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-PLACEHOLDER-GOLD-LINK",
+      "relation": "interaction_pattern",
+      "rationale": "Exemplar anchors should cross-link to interaction-shape controls."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-PLACEHOLDER-GOLD-LINK",
+      "relation": "failure_repair",
+      "rationale": "Exemplar anchors should identify likely repair lane if under-integrated."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Route to repair when the scene outcome remains unchanged after removing the setting constraint language.",
+    "failure_if_ignored": "Subsequent scenes inherit false confidence and continuity drift about what the setting can enforce.",
+    "repair_guidance": "Rewrite the beat where outcome should hinge on setting mechanics; prove dependence by attempting a portability swap and failing it."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt must name the setting-specific constraint and require it to alter tactic choice."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics should verify that later scenes pay the operational debt introduced here."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revision should target the first beat where environment detail appears without changing decisions."
+    }
+  ],
+  "dialogue_effect": "Dialogue should expose how characters adapt language to setting-specific risk and audience structure.",
+  "pacing_effect": "Pacing should alternate between constrained setup and consequence bursts determined by setting mechanics.",
+  "support_strength": "high",
+  "provenance": {
+    "source": "foundation_pr_gold_exemplars",
+    "rights": "owned",
+    "method": "manual_authoring_for_final_rewrite_anchors",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.md"
+    ],
+    "notes": "Gold exemplar for foundation PR; not promoted runtime content."
+  }
+}

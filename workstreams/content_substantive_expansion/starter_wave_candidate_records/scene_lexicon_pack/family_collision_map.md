@@ -1,41 +1,34 @@
-# Family Collision Map — Eighth Corrective Pass
+# Family Collision Map — Foundation Baseline
 
-## Pre-corrective reinspection (seventh pass state)
+## Purpose
 
-The seventh pass fixed dialogue/pacing formula families and extended skeleton tracking to 19 fields, but left sentence-level macro reuse undetected. Each 2-sentence editorial/downstream/cliche field drew its second sentence from a pool of 10 shared closers, producing within-family sentence sharing.
+This map now serves as a **review planning artifact** for the final rewrite PR, not as a claim that collision risk is solved.
 
-- Same-family skeleton collisions (19 tracked fields): 0
-- Same-family sentence-level macro sharing: present (10 closers per field × 8 fields = 80 macros, each reused by 10 records including within-family pairs)
-- Example shared sentence: "These notes should make later scenes answerable to the consequences they inherited." (appeared in 10 records across multiple families)
+## Collision classes tracked
 
-## Revised staging result (19 skeleton-tracked fields + 8 sentence-tracked fields)
+1. Same-family clause-system collisions (core action/interaction/continuity fields)
+2. Same-family editorial macro stem collisions (`cliche_or_taboo_signals`, `repair_implication`, `downstream_uses`)
+3. Same-family dialogue/pacing formula collisions
+4. Same-family residue corruption collisions (fragment-like malformed outputs)
 
-- Strongest same-family pair after rewrite: none
-- Maximum shared normalized body-field skeletons across any same-family pair: 0 (across all 19 tracked fields)
-- Sentence-level macro reuse across same-family pairs: 0 (across all 8 sentence-tracked fields)
+## Current baseline concern
 
-The revised pack achieves 100/100 unique full-field values and 200/200 unique individual sentences per editorial/downstream/cliche field, with zero same-family collisions at both skeleton and sentence levels.
+Even where prior audits reported zero full-field skeleton collisions, current staged records still exhibit broad macro-stem concentration in editorial/repair/downstream fields (e.g., repeated openings such as "The first taboo is...", "This scene routes to repair...", and "Continuity notes for this record...").
 
-## Named same-family exemplar
+This means same-family lexical uniqueness alone is not a reliable safety signal.
 
-`SLX-DOMP-URGENT-INSTRUCTION-V1` vs `SLX-DOMP-PUBLIC-MASKING-V1`
+## Required same-family hotspot review set for final rewrite
 
-- Seventh pass shared skeleton fields: none
-- Seventh pass shared sentences: present (pool-of-10 closers)
-- Revised shared skeleton fields: none
-- Revised shared sentences: none
+For each family, review at least:
+- 2 records with highest clause-system similarity score
+- 2 records with highest editorial-macro similarity score
+- any record flagged for residue corruption
 
-## Named cross-family exemplar
+Minimum sample volume for final rewrite merge: **20 same-family pair reviews total**.
 
-`SLX-DOMP-PUBLIC-MASKING-V1` vs `SLX-CERM-FORCED-CONFESSION-V1`
+## Disposition policy
 
-- Seventh pass shared skeleton fields: none
-- Seventh pass shared sentences: present (pool-of-10 closers)
-- Revised shared skeleton fields: none
-- Revised shared sentences: none
+- Any hotspot pair that is only noun-substituted variation blocks acceptance.
+- Any hotspot pair with macro-register domination routes to rewrite.
+- Any unresolved residue/fragment finding routes to rewrite or manual hold.
 
-## What changed
-
-- Eliminated sentence-level macro reuse by parameterizing both S1 and S2 with family-specific constraint phrases × subtype-specific process phrases.
-- Each sentence now contains both a family-constraint element and a subtype-process element, making it structurally impossible for two different records to produce the same sentence.
-- Added sentence-level reuse detection to the audit so this class of defect cannot recur undetected.

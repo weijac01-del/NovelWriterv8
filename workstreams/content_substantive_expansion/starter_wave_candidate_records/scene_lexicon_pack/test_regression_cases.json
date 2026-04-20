@@ -1,37 +1,45 @@
 {
-  "test_version": "8.0",
-  "purpose": "staging regression cases for the eighth corrective pass that target body-field chassis reuse including dialogue_effect, pacing_effect, and sentence-level macro reuse in editorial/downstream/cliche fields",
+  "test_version": "9.0-foundation",
+  "purpose": "durable regression basis covering full failure-mode families across all known failed corrective passes",
+  "policy": {
+    "fail_open": true,
+    "on_unknown": "manual_review_required",
+    "notes": "Do not auto-pass when deterministic checks pass but heuristic risk remains high."
+  },
   "cases": [
     {
-      "id": "REGR-001",
-      "name": "legacy_action_triad_family_absent",
+      "id": "REG-001",
+      "failure_family": "noun_swapped_molds",
+      "name": "global_clause_signature_peak_below_threshold",
+      "method": "clause_signature_peak",
+      "tracked_fields": [
+        "action_affordances[0]",
+        "action_affordances[1]",
+        "action_affordances[2]",
+        "interaction_affordances[0]",
+        "interaction_affordances[1]",
+        "interaction_affordances[2]",
+        "continuity_risks[0]",
+        "continuity_risks[1]",
+        "continuity_risks[2]",
+        "dialogue_effect",
+        "pacing_effect"
+      ],
+      "threshold": 4
+    },
+    {
+      "id": "REG-002",
+      "failure_family": "clause_system_molds",
+      "name": "legacy_triad_programs_absent",
       "method": "prefix_family_scan",
-      "field": "action_affordances",
+      "tracked_fields": ["action_affordances", "interaction_affordances", "continuity_risks"],
       "forbidden_prefixes": [
         "Accomplish ",
         "Adapt operations when ",
-        "Maintain coherence while "
-      ],
-      "expected_matches": 0
-    },
-    {
-      "id": "REGR-002",
-      "name": "legacy_interaction_triad_family_absent",
-      "method": "prefix_family_scan",
-      "field": "interaction_affordances",
-      "forbidden_prefixes": [
+        "Maintain coherence while ",
         "Navigate authority when ",
         "Manage competing priorities among people who ",
-        "Sustain trust when "
-      ],
-      "expected_matches": 0
-    },
-    {
-      "id": "REGR-003",
-      "name": "legacy_continuity_triad_family_absent",
-      "method": "prefix_family_scan",
-      "field": "continuity_risks",
-      "forbidden_prefixes": [
+        "Sustain trust when ",
         "Track what characters learn about ",
         "Record which relationships shifted because of ",
         "Preserve the consequences: "
@@ -39,142 +47,55 @@
       "expected_matches": 0
     },
     {
-      "id": "REGR-004",
-      "name": "normalized_body_skeleton_peak_below_or_equal_3",
-      "method": "normalized_skeleton_peak",
+      "id": "REG-003",
+      "failure_family": "synthetic_codeword_scaffolding",
+      "name": "synthetic_token_register_absent",
+      "method": "token_register_scan",
       "tracked_fields": [
-        "action_affordances[0]",
-        "action_affordances[1]",
-        "action_affordances[2]",
-        "interaction_affordances[0]",
-        "interaction_affordances[1]",
-        "interaction_affordances[2]",
-        "continuity_risks[0]",
-        "continuity_risks[1]",
-        "continuity_risks[2]",
+        "definition",
+        "narrative_function",
         "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]",
         "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "dialogue_effect",
-        "pacing_effect"
+        "downstream_uses[0].guidance"
       ],
-      "threshold": 3
-    },
-    {
-      "id": "REGR-005",
-      "name": "same_family_body_scaffold_reuse_absent",
-      "method": "pairwise_normalized_skeleton_comparison",
-      "grouping": "scene_family",
-      "tracked_fields": [
-        "action_affordances[0]",
-        "action_affordances[1]",
-        "action_affordances[2]",
-        "interaction_affordances[0]",
-        "interaction_affordances[1]",
-        "interaction_affordances[2]",
-        "continuity_risks[0]",
-        "continuity_risks[1]",
-        "continuity_risks[2]",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "dialogue_effect",
-        "pacing_effect"
-      ],
-      "max_shared_fields": 0
-    },
-    {
-      "id": "REGR-006",
-      "name": "same_subtype_body_scaffold_reuse_absent",
-      "method": "pairwise_normalized_skeleton_comparison",
-      "grouping": "subtype",
-      "tracked_fields": [
-        "action_affordances[0]",
-        "action_affordances[1]",
-        "action_affordances[2]",
-        "interaction_affordances[0]",
-        "interaction_affordances[1]",
-        "interaction_affordances[2]",
-        "continuity_risks[0]",
-        "continuity_risks[1]",
-        "continuity_risks[2]",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "dialogue_effect",
-        "pacing_effect"
-      ],
-      "max_shared_fields": 0
-    },
-    {
-      "id": "REGR-007",
-      "name": "legacy_repair_macro_prefixes_absent",
-      "method": "prefix_family_scan",
-      "tracked_fields": [
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance"
-      ],
-      "forbidden_prefixes": [
-        "Route here when the draft",
-        "A draft belongs here when",
-        "This record applies when later",
-        "Write one version where characters",
-        "The repair targets moments of environmental amnesia",
-        "Find the longest passage without environmental reference",
-        "Build the prompt to require consequence",
-        "Structure the prompt to prevent generic resolution"
+      "forbidden_patterns": [
+        "CODEWORD_",
+        "SCF-[A-Z0-9]+",
+        "placeholder-token",
+        "macro_slot_[0-9]+"
       ],
       "expected_matches": 0
     },
     {
-      "id": "REGR-008",
-      "name": "repair_and_downstream_skeleton_peak_at_or_below_2",
-      "method": "normalized_skeleton_peak",
+      "id": "REG-004",
+      "failure_family": "family_subtype_repetition_crutch",
+      "name": "plain_english_crutch_intro_absent",
+      "method": "phrase_family_scan",
       "tracked_fields": [
+        "cliche_or_taboo_signals[0]",
+        "cliche_or_taboo_signals[1]",
+        "cliche_or_taboo_signals[2]",
         "repair_implication.downstream_use",
         "repair_implication.repair_guidance",
         "downstream_uses[0].guidance",
         "downstream_uses[1].guidance",
         "downstream_uses[2].guidance"
       ],
-      "threshold": 2
+      "forbidden_phrase_families": [
+        "Treat this [family subtype] record as unready if",
+        "For this [family subtype] revision",
+        "Flag any [family subtype] passage where",
+        "Use this [family subtype] entry to",
+        "Aim [family subtype] revision effort at"
+      ],
+      "expected_matches": 0
     },
     {
-      "id": "REGR-009",
-      "name": "domp_urgent_vs_urbn_urgent_no_shared_body_skeletons",
-      "method": "exemplar_pair_normalized_skeleton_comparison",
-      "records": [
-        "SLX-DOMP-URGENT-INSTRUCTION-V1",
-        "SLX-URBN-URGENT-INSTRUCTION-V1"
-      ],
+      "id": "REG-005",
+      "failure_family": "repeated_editorial_macro_programs",
+      "name": "macro_stem_recurrence_capped",
+      "method": "starter_program_peak",
       "tracked_fields": [
-        "action_affordances[0]",
-        "action_affordances[1]",
-        "action_affordances[2]",
-        "interaction_affordances[0]",
-        "interaction_affordances[1]",
-        "interaction_affordances[2]",
-        "continuity_risks[0]",
-        "continuity_risks[1]",
-        "continuity_risks[2]",
         "cliche_or_taboo_signals[0]",
         "cliche_or_taboo_signals[1]",
         "cliche_or_taboo_signals[2]",
@@ -182,30 +103,39 @@
         "repair_implication.repair_guidance",
         "downstream_uses[0].guidance",
         "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "dialogue_effect",
-        "pacing_effect"
+        "downstream_uses[2].guidance"
       ],
-      "max_shared_fields": 0
+      "starter_window_tokens": 5,
+      "threshold": 8
     },
     {
-      "id": "REGR-010",
-      "name": "domp_urgent_vs_domp_masking_no_shared_body_skeletons",
-      "method": "exemplar_pair_normalized_skeleton_comparison",
-      "records": [
-        "SLX-DOMP-URGENT-INSTRUCTION-V1",
-        "SLX-DOMP-PUBLIC-MASKING-V1"
-      ],
+      "id": "REG-006",
+      "failure_family": "residue_corruption",
+      "name": "fragment_tail_and_truncated_clause_absent",
+      "method": "residue_lint_scan",
       "tracked_fields": [
-        "action_affordances[0]",
-        "action_affordances[1]",
-        "action_affordances[2]",
-        "interaction_affordances[0]",
-        "interaction_affordances[1]",
-        "interaction_affordances[2]",
-        "continuity_risks[0]",
-        "continuity_risks[1]",
-        "continuity_risks[2]",
+        "definition",
+        "narrative_function",
+        "dialogue_effect",
+        "pacing_effect",
+        "cliche_or_taboo_signals[0]",
+        "cliche_or_taboo_signals[1]",
+        "cliche_or_taboo_signals[2]"
+      ],
+      "forbidden_tail_patterns": [
+        "without a visible\\.$",
+        "without a\\.$",
+        "because of the\\.$",
+        "A concrete signal here is if .*\\.$"
+      ],
+      "expected_matches": 0
+    },
+    {
+      "id": "REG-007",
+      "failure_family": "sentence_reuse",
+      "name": "exact_sentence_reuse_absent_high_risk_fields",
+      "method": "sentence_level_reuse_scan",
+      "tracked_fields": [
         "cliche_or_taboo_signals[0]",
         "cliche_or_taboo_signals[1]",
         "cliche_or_taboo_signals[2]",
@@ -213,199 +143,67 @@
         "repair_implication.repair_guidance",
         "downstream_uses[0].guidance",
         "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "dialogue_effect",
-        "pacing_effect"
+        "downstream_uses[2].guidance"
       ],
-      "max_shared_fields": 0
+      "min_sentence_length": 30,
+      "max_sentence_reuse": 1
     },
     {
-      "id": "REGR-011",
-      "name": "dialogue_effect_formula_family_absent",
+      "id": "REG-008",
+      "failure_family": "dialogue_pacing_formula",
+      "name": "dialogue_and_pacing_formula_families_absent",
       "method": "substring_scan",
-      "field": "dialogue_effect",
+      "tracked_fields": ["dialogue_effect", "pacing_effect"],
       "forbidden_substrings": [
         "measuring words by weight",
         "Every unnecessary syllable costs something specific",
-        "should feel like characters are measuring",
-        "the reader should feel that economy"
-      ],
-      "expected_matches": 0
-    },
-    {
-      "id": "REGR-012",
-      "name": "pacing_effect_formula_family_absent",
-      "method": "substring_scan",
-      "field": "pacing_effect",
-      "forbidden_substrings": [
         "Time dilates at decision points and compresses during execution",
-        "makes every choice feel slower than the action it produces",
         "The reader should experience the weight of each decision"
       ],
       "expected_matches": 0
     },
     {
-      "id": "REGR-013",
-      "name": "dialogue_effect_skeleton_peak_equal_1",
-      "method": "normalized_skeleton_peak",
-      "tracked_fields": [
-        "dialogue_effect"
+      "id": "REG-009",
+      "failure_family": "same_family_collision",
+      "name": "same_family_hotspot_pair_review_required",
+      "method": "pairwise_hotspot_review",
+      "grouping": "scene_family",
+      "minimum_pairs": 20,
+      "required_human_signoff": true
+    },
+    {
+      "id": "REG-010",
+      "failure_family": "same_subtype_collision",
+      "name": "same_subtype_hotspot_pair_review_required",
+      "method": "pairwise_hotspot_review",
+      "grouping": "subtype",
+      "minimum_pairs": 20,
+      "required_human_signoff": true
+    },
+    {
+      "id": "REG-011",
+      "failure_family": "global_mold_monoculture",
+      "name": "global_cross_record_mold_report_required",
+      "method": "global_mold_review",
+      "required_outputs": [
+        "validator_global_mold_report.md",
+        "validator_hotspot_pairs.json",
+        "validator_run_summary.json"
       ],
-      "threshold": 1
+      "required_human_signoff": true
     },
     {
-      "id": "REGR-014",
-      "name": "pacing_effect_skeleton_peak_equal_1",
-      "method": "normalized_skeleton_peak",
-      "tracked_fields": [
-        "pacing_effect"
+      "id": "REG-012",
+      "failure_family": "audit_gaming",
+      "name": "drift_detection_between_runs",
+      "method": "run_to_run_drift_check",
+      "metrics": [
+        "top_10_starter_programs",
+        "top_10_clause_signatures",
+        "residue_findings_count",
+        "scaffolding_register_ratio"
       ],
-      "threshold": 1
-    },
-    {
-      "id": "REGR-015",
-      "name": "dialogue_effect_final_sentence_peak_equal_1",
-      "method": "final_sentence_peak",
-      "field": "dialogue_effect",
-      "threshold": 1
-    },
-    {
-      "id": "REGR-016",
-      "name": "pacing_effect_final_sentence_peak_equal_1",
-      "method": "final_sentence_peak",
-      "field": "pacing_effect",
-      "threshold": 1
-    },
-    {
-      "id": "REGR-017",
-      "name": "domp_masking_vs_cerm_confession_no_shared_body_skeletons",
-      "method": "exemplar_pair_normalized_skeleton_comparison",
-      "records": [
-        "SLX-DOMP-PUBLIC-MASKING-V1",
-        "SLX-CERM-FORCED-CONFESSION-V1"
-      ],
-      "tracked_fields": [
-        "action_affordances[0]",
-        "action_affordances[1]",
-        "action_affordances[2]",
-        "interaction_affordances[0]",
-        "interaction_affordances[1]",
-        "interaction_affordances[2]",
-        "continuity_risks[0]",
-        "continuity_risks[1]",
-        "continuity_risks[2]",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "dialogue_effect",
-        "pacing_effect"
-      ],
-      "max_shared_fields": 0
-    },
-    {
-      "id": "REGR-018",
-      "name": "sentence_level_macro_reuse_absent",
-      "method": "sentence_level_reuse_scan",
-      "tracked_fields": [
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]"
-      ],
-      "min_sentence_length": 30,
-      "max_sentence_reuse": 1,
-      "description": "Split each field into individual sentences. No sentence >30 characters should appear in 2+ records."
-    },
-    {
-      "id": "REGR-019",
-      "name": "downstream_uses_0_full_field_uniqueness",
-      "method": "full_field_uniqueness",
-      "field": "downstream_uses[0].guidance",
-      "expected_unique": 100
-    },
-    {
-      "id": "REGR-020",
-      "name": "downstream_uses_1_full_field_uniqueness",
-      "method": "full_field_uniqueness",
-      "field": "downstream_uses[1].guidance",
-      "expected_unique": 100
-    },
-    {
-      "id": "REGR-021",
-      "name": "downstream_uses_2_full_field_uniqueness",
-      "method": "full_field_uniqueness",
-      "field": "downstream_uses[2].guidance",
-      "expected_unique": 100
-    },
-    {
-      "id": "REGR-022",
-      "name": "cliche_signals_full_field_uniqueness",
-      "method": "full_field_uniqueness",
-      "fields": [
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]"
-      ],
-      "expected_unique_per_field": 100
-    },
-    {
-      "id": "REGR-023",
-      "name": "repair_implication_full_field_uniqueness",
-      "method": "full_field_uniqueness",
-      "fields": [
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance"
-      ],
-      "expected_unique_per_field": 100
-    },
-    {
-      "id": "REGR-024",
-      "name": "domp_masking_vs_urbn_urgent_no_shared_sentences",
-      "method": "exemplar_pair_sentence_level_comparison",
-      "records": [
-        "SLX-DOMP-PUBLIC-MASKING-V1",
-        "SLX-URBN-URGENT-INSTRUCTION-V1"
-      ],
-      "tracked_fields": [
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]"
-      ],
-      "max_shared_sentences": 0
-    },
-    {
-      "id": "REGR-025",
-      "name": "domp_masking_vs_cerm_confession_no_shared_sentences",
-      "method": "exemplar_pair_sentence_level_comparison",
-      "records": [
-        "SLX-DOMP-PUBLIC-MASKING-V1",
-        "SLX-CERM-FORCED-CONFESSION-V1"
-      ],
-      "tracked_fields": [
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]"
-      ],
-      "max_shared_sentences": 0
+      "on_regression": "block_and_require_manual_review"
     }
   ]
 }

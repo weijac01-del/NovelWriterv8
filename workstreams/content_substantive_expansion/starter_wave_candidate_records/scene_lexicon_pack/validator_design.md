@@ -1,125 +1,120 @@
-# Validator Design — Eighth Corrective Pass
+# Validator Redesign — Foundation Stack for Final Scene-Lexicon Rewrite
 
 ## Purpose
 
-The staging audit targets body-field chassis reuse at two levels: (1) normalized body-skeleton reuse across 19 tracked fields, and (2) sentence-level macro reuse across 8 editorial/downstream/cliche fields. The seventh pass missed the second layer: each 2-sentence field drew its second sentence from a pool of 10 shared closers, producing 190 distinct macro sentences each reused across 2–10 records.
+This document replaces the narrow corrective-pass framing with a durable, mutation-resistant validator stack for the final rewrite PR.
 
-## Tracked fields
+This stack is for **staging quality control** and intentionally fails open to manual review when uncertain.
 
-### Skeleton-level tracking (19 fields)
+## Principles
 
-- `action_affordances[0..2]`
-- `interaction_affordances[0..2]`
-- `continuity_risks[0..2]`
-- `cliche_or_taboo_signals[0..2]`
-- `repair_implication.downstream_use`
-- `repair_implication.repair_guidance`
-- `downstream_uses[0..2].guidance`
-- `dialogue_effect`
-- `pacing_effect`
+1. **Layered detection, not single probes.**
+2. **Mutation-aware coverage.** Every detector class must have a sibling detector for paraphrase/mold evolution.
+3. **Fail-open semantics.** Unknown/uncertain outputs become `manual_review_required`, never implicit pass.
+4. **Per-field and global scoring.** Field-level passes cannot hide global mold monoculture.
 
-### Sentence-level tracking (8 fields)
+---
 
-- `downstream_uses[0].guidance`
-- `downstream_uses[1].guidance`
-- `downstream_uses[2].guidance`
-- `repair_implication.downstream_use`
-- `repair_implication.repair_guidance`
-- `cliche_or_taboo_signals[0]`
-- `cliche_or_taboo_signals[1]`
-- `cliche_or_taboo_signals[2]`
+## Layer map
 
-## Detection layers
+### L1. Contract and structure checks (deterministic)
+- JSON parse, required fields, field type checks, list lengths.
+- Supported use-case presence in `downstream_uses`.
+- Detect empty/near-empty strings and null-like placeholders.
 
-### 1. Legacy triad-family scan
-Flag any record that still starts the legacy body programs:
-- `Accomplish … / Adapt operations when … / Maintain coherence while …`
-- `Navigate authority when … / Manage competing priorities … / Sustain trust when …`
-- `Track what characters learn … / Record which relationships shifted … / Preserve the consequences …`
+### L2. Exact repeated sentence reuse (deterministic)
+- Sentence splitting on targeted narrative/editorial fields.
+- Count any sentence above configurable length threshold.
+- Flag if sentence appears in 2+ records where threshold is strict.
 
-### 2. Dialogue/pacing formula-family scan
-Flag any record whose `dialogue_effect` or `pacing_effect` still contains slot-substituted formula programs. The PR #4 formula families were:
-- dialogue: `Speech in [family] under the pressure of [X] should feel like characters are measuring words by weight…`
-- pacing: `Time dilates at decision points and compresses during execution—[X] makes every choice feel slower…`
+### L3. Clause-system detection (heuristic + deterministic features)
+- Normalize syntax signatures (function words, punctuation skeleton, dependency-shape proxy).
+- Detect recurring clause programs with lexical slot substitution.
+- Score by recurrence peaks within field and globally.
 
-Also flag recurring final-sentence closers reused across more than 1 record.
+### L4. Plain-English mold family detection (heuristic)
+- Phrase-family detector for scaffolding intros and editorial macro stems.
+- Includes canonical seed phrases and embedding-neighbor expansion.
+- Tracks recurrence for stems such as:
+  - "Treat this [family subtype] record as unready if..."
+  - "For this [family subtype] revision..."
+  - "Flag any [family subtype] passage where..."
+  - "Use this [family subtype] entry to..."
+  - "Aim [family subtype] revision effort at..."
 
-### 3. Sentence-level macro reuse scan (NEW in eighth pass)
-Split each of the 8 sentence-tracked fields into individual sentences at sentence boundaries. For any sentence >30 characters, count its occurrences across all 100 records. Flag any sentence appearing in 2+ distinct records.
+### L5. Family+subtype repetition crutch detection (deterministic)
+- Measure repeated co-occurrence patterns where `[scene_family, subtype]` labels anchor identical editorial sentence programs.
+- Penalize records where label substitution is the primary source of variance.
 
-This catches the class of defect where full-field strings look unique but individual sentences (especially closing macros) are drawn from a shared pool.
+### L6. Residue corruption detection (deterministic lint + heuristic)
+- Fragment-tail checks (dangling determiners/prepositions, clipped clauses).
+- Malformed punctuation/terminal checks.
+- “Prompt residue” signatures (meta-instruction leakage, abrupt template shards).
 
-The seventh pass had:
-- 190 distinct sentences reused across 2–10 records
-- Peak reuse: 10 records per sentence
-- Examples: "That keeps scene generation from defaulting to subtype-only muscle memory." (10 records), "Any vivid detail floating free of decision or aftermath should attract editorial attention immediately." (10 records)
+### L7. Scaffolding-register detection (heuristic)
+- Classify fields by register:
+  - authored scene-craft guidance
+  - editorial macro scaffolding
+  - synthetic/codeword residue
+- Trigger review when macro/scaffold register dominates a field family.
 
-### 4. Five-word starter peaks (secondary signal)
-Measure repeated first-five-word peaks per tracked field. Current peak across previously-tracked fields: 10. Dialogue/pacing peak: 2.
+### L8. Hotspot pair review (deterministic selection + manual review)
+- Always sample:
+  - top collision-score same-family pairs
+  - top collision-score same-subtype pairs
+  - top residue-lint and scaffolding-register outliers
+- Human reviewer confirms whether differences are causal vs lexical.
 
-### 5. Normalized body-skeleton signatures (primary signal)
-For each targeted string:
-1. lowercase
-2. preserve function words and punctuation
-3. replace other lexical items with `X` / `x` placeholders
-4. compare the resulting signature across the full pack
+### L9. Global cross-record mold review (deterministic + manual)
+- Build global mold index for all targeted fields.
+- Report top repeated starter programs, clause signatures, and register clusters.
+- Requires explicit human sign-off if macro dominance exceeds threshold.
 
-This catches sentence-program reuse after family nouns, subtype nouns, or constraint nouns have been swapped.
+---
 
-### 6. Same-family collision check
-Compare normalized skeletons pairwise for every same-family pair across all 19 tracked fields.
+## Deterministic vs heuristic check map
 
-- Pre-corrective maximum shared skeleton fields: 9
-- Revised maximum shared skeleton fields: 0
+## Deterministic checks
+- L1 contract/type checks
+- L2 exact sentence reuse
+- L5 family+subtype crutch recurrence counts
+- L6 base residue lint rules
+- pairwise/top-k selection logic in L8
 
-### 7. Same-subtype collision check
-Compare normalized skeletons pairwise for every same-subtype pair across all 19 tracked fields.
+## Heuristic checks
+- L3 clause-system recurrence scoring
+- L4 phrase-family/semantic-neighbor mold detection
+- L6 advanced corruption detection beyond strict lint
+- L7 scaffolding-register classifier
+- L9 global mold clustering interpretation
 
-- Pre-corrective maximum shared skeleton fields: 7
-- Revised maximum shared skeleton fields: 0
+Heuristic outputs **cannot auto-pass a pack**. They can only:
+- pass with low risk score, or
+- route to mandatory manual review when uncertain/high.
 
-### 8. Repair/editorial macro check
-Apply the same starter-peak and normalized-skeleton logic to:
-- `repair_implication.downstream_use`
-- `repair_implication.repair_guidance`
-- `downstream_uses[].guidance`
+---
 
-This prevents the audit from being satisfied by rotating imperative/editorial macros with new nouns.
+## Minimum acceptance for final rewrite PR
 
-### 9. Dialogue/pacing skeleton uniqueness check
-Apply the same normalized-skeleton logic to:
-- `dialogue_effect`
-- `pacing_effect`
+A staged pack can be considered foundation-valid only when all are true:
 
-This prevents the audit from being satisfied while these fields carry slot-substituted sentence programs or recurring final-sentence closers.
+1. L1 deterministic contract checks pass for all records.
+2. L2 repeated sentence reuse is within threshold (default strict: zero in high-risk fields).
+3. L3/L4 mold scores remain below configured ceilings, with no single clause/macro family dominating >10% of records per field unless explicitly justified.
+4. L5 detects no broad `[family subtype]` crutch programs.
+5. L6 flags no unreviewed residue corruption.
+6. L7 indicates authored register dominance in all high-risk fields.
+7. L8 hotspot sample review completed and logged.
+8. L9 global mold report reviewed; unresolved concerns block promotion claims.
 
-## Acceptance rules for this staging package
+---
 
-A revised staged pack passes this corrective audit only if:
-1. legacy action/interaction/continuity triad hits are all zero
-2. dialogue/pacing formula-family hits are all zero
-3. same-family maximum shared normalized skeleton fields is zero (across all 19 tracked fields)
-4. same-subtype maximum shared normalized skeleton fields is zero (across all 19 tracked fields)
-5. normalized skeleton peak across the previously-tracked fields stays at or below 3 records globally
-6. repair/downstream guidance fields do not exceed a normalized skeleton peak of 2
-7. dialogue_effect and pacing_effect do not exceed a normalized skeleton peak of 1
-8. dialogue_effect and pacing_effect final-sentence reuse does not exceed 1
-9. sentence-level macro reuse across the 8 sentence-tracked fields is zero (no sentence appears in 2+ records)
+## Output artifacts required from validator runs
 
-## Current staged result
+- `validator_run_summary.json` (machine-readable pass/fail and risk scores)
+- `validator_hotspot_pairs.json` (selected pairs + reasons)
+- `validator_global_mold_report.md` (human review artifact)
+- `validator_residue_findings.json` (all corruption lints and dispositions)
 
-- Legacy triad hits: 0 / 0 / 0
-- Dialogue formula hits: 0
-- Pacing formula hits: 0
-- Global normalized skeleton peak (previously-tracked fields): 3
-- Dialogue_effect normalized skeleton peak: 1
-- Pacing_effect normalized skeleton peak: 1
-- Dialogue_effect final-sentence peak: 1
-- Pacing_effect final-sentence peak: 1
-- Same-family shared-skeleton maximum (19 fields): 0
-- Same-subtype shared-skeleton maximum (19 fields): 0
-- Repair/downstream normalized skeleton peak: 2
-- Sentence-level macro reuse (8 fields): 0 repeated sentences
-- Max sentence reuse: 1x
+These are staging artifacts and must not be interpreted as runtime/promotion readiness by default.
 
-Human editorial review is still required; this validator only addresses structural reuse, not prose quality or runtime effectiveness.

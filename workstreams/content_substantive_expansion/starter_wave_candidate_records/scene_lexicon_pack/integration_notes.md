@@ -1,69 +1,44 @@
-# Integration Notes — Eighth Corrective Pass
+# Integration Notes — Foundation Authoring/Validation Basis Pass
 
 ## Status
 
-**Staging-only.** Not promotion-ready. Not integration-ready.
+**Staging-only. Not promotion-ready. Not integration-ready.**
 
-## What the seventh-pass reinspection found
+This pass does **not** attempt a final 100-record rewrite. It establishes the foundation artifacts required for a trustworthy final rewrite PR.
 
-The seventh corrective pass correctly removed dialogue/pacing formula families and extended skeleton tracking to 19 fields. However, it left a second layer of reuse undetected:
+## What this pass adds
 
-**Sentence-level macro reuse in 8 editorial/downstream/cliche fields.** Each of these fields had exactly 2 sentences. The first sentence was usually unique or nearly unique, but the second sentence was drawn from a shared pool of 10 closers per field. With 10 closers distributed across 100 records, each closer appeared in exactly 10 records.
+1. Pack-wide anti-pattern inventory (`anti_pattern_inventory.md` / `.json`)
+2. 100-record pair brief source-of-truth matrix (`pair_brief_matrix.json` + `.md`)
+3. Gold exemplar subset (`gold_exemplars/`, 12 records)
+4. Field-purpose authoring guide (`field_authoring_guide.md`)
+5. Durable validator redesign (`validator_design.md`)
+6. Durable regression basis redesign (`test_regression_cases.json`)
+7. Final rewrite execution plan (`final_rewrite_execution_plan.md`)
 
-- Total distinct repeated sentences: 190 (90 in downstream/repair fields + 100 in cliche fields)
-- Peak reuse per sentence: 10 records
-- Affected fields: `downstream_uses[0-2].guidance`, `repair_implication.downstream_use`, `repair_implication.repair_guidance`, `cliche_or_taboo_signals[0-2]`
+## Honest quality posture on current staged 100 records
 
-Examples of the recurring macros:
-- "That keeps scene generation from defaulting to subtype-only muscle memory." (10 records)
-- "A vague emotional note is not enough for later contradiction checks." (10 records)
-- "These notes should make later scenes answerable to the consequences they inherited." (10 records)
-- "Any vivid detail floating free of decision or aftermath should attract editorial attention immediately." (10 records)
+- The current staged pack remains **untrusted for promotion**.
+- Repeated corrective passes have shifted defect shape over time (noun-swapped molds, clause-system molds, synthetic scaffolding, editorial macro programs, residue contamination).
+- Current staged records still show macro-stem concentration in editorial/repair/downstream fields; this foundation pass documents and targets that defect class rather than claiming final resolution.
 
-The seventh-pass audit did not check for this because it only tracked full-field skeleton signatures, not individual sentence reuse.
+## What this pass does not claim
 
-## What this corrective pass changed
+- No claim that staged records are final-quality.
+- No claim of runtime or promotion readiness.
+- No claim that validator implementation exists in production gating.
+- No claim that all quality failures are auto-detectable without manual review.
 
-1. Reauthored both S1 and S2 of all 8 affected fields across all 100 staged records. Each sentence is now parameterized with both a family-specific constraint phrase and a subtype-specific process phrase from vocabularies of 10 phrases per dimension:
-   - 10 families × 10 subtypes = 100 unique (family-constraint, subtype-process) pairs
-   - Both S1 and S2 incorporate both dimensions, producing 200 unique sentences per field
-   - Zero cross-record sentence reuse verified
-2. Added sentence-level macro detection to the audit:
-   - Splits each field into individual sentences
-   - Flags any sentence >30 characters appearing in 2+ records
-   - Tracks 8 editorial/downstream/cliche fields
-3. Updated acceptance rules to require 0 sentence-level macro reuse (rule 9).
-4. Updated manifest, collision maps, validator design, and regression cases.
+## Required next step
 
-## Revised staged-audit outcome
+Execute the final rewrite PR using:
+- `pair_brief_matrix.json`
+- `anti_pattern_inventory.*`
+- `field_authoring_guide.md`
+- `gold_exemplars/**`
+- redesigned `validator_design.md`
+- redesigned `test_regression_cases.json`
+- `final_rewrite_execution_plan.md`
 
-- Legacy triad hits: 0 / 0 / 0
-- Dialogue formula hits: 0
-- Pacing formula hits: 0
-- Revised global five-word starter peak (previously-tracked fields): 10
-- Revised dialogue/pacing five-word starter peak: 2
-- Revised global normalized skeleton peak (previously-tracked fields): 3
-- Revised dialogue_effect normalized skeleton peak: 1
-- Revised pacing_effect normalized skeleton peak: 1
-- Revised dialogue_effect final-sentence peak: 1
-- Revised pacing_effect final-sentence peak: 1
-- Revised same-family shared-skeleton maximum (19 fields): 0
-- Revised same-subtype shared-skeleton maximum (19 fields): 0
-- Revised repair/downstream skeleton peak: 2
-- Sentence-level macro reuse (8 fields): 0 repeated sentences
-- Max sentence reuse: 1x
+Until that rewrite and review are complete, this package stays staging-only.
 
-## What this pass still does **not** claim
-
-- No claim that the pack is live, promoted, or runtime-validated
-- No claim that prose quality has been independently editorially approved
-- No claim that linked constructs or support-strength values were re-audited outside this staging pass
-- No claim that all structural reuse has been eliminated; the claim is bounded: the audit now covers 19 body fields for skeleton reuse and 8 fields for sentence-level macro reuse, and finds zero same-family/same-subtype collisions, zero formula families, zero recurring closers, and zero sentence-level macros across those fields
-- The repair/downstream skeleton peak is 2 (not 1), because the parameterized template structure produces a small number of skeleton collisions; this is within acceptable range given 100/100 full-field uniqueness and 0 sentence-level reuse
-
-## Blockers before any future integration work
-
-- Human editorial sample review
-- Validator implementation outside this staging artifact set if runtime gating is desired
-- Runtime usefulness review against actual prompt/diagnostic consumers
-- Linked-construct resolution checks in the live library lanes

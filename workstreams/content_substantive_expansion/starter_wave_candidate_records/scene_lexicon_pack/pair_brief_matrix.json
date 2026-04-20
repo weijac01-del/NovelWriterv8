@@ -1,0 +1,1807 @@
+{
+  "matrix_version": "1.0",
+  "purpose": "authoring source-of-truth for final scene-lexicon rewrite",
+  "record_count": 100,
+  "entries": [
+    {
+      "record_id": "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "aftershock_triage",
+      "environment_specific_causal_burden": "Ritual order constrains improvisation and open dissent.",
+      "setting_operational_change": "Protocol sequence and audience scrutiny punish breaches of role performance.",
+      "false_portability_risk": "Treating ceremony as costume only and skipping rule-bound turn order.",
+      "continuity_burden": "Track what was deferred, who was deprioritized, and what debt remains.",
+      "repair_burden": "Repair triage scenes that magically address every damage vector.",
+      "downstream_prompt_burden": "Prompt must force trade-offs between urgent needs under resource limits.",
+      "editorial_revision_burden": "Revise for explicit sacrifice decisions and deferred consequences.",
+      "cliche_taboo_warning": "Heroic omnipotence that solves all injuries/issues in one pass.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-CERM-BAD-NEWS-WAIT-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "bad_news_wait",
+      "environment_specific_causal_burden": "Ritual order constrains improvisation and open dissent.",
+      "setting_operational_change": "Protocol sequence and audience scrutiny punish breaches of role performance.",
+      "false_portability_risk": "Treating ceremony as costume only and skipping rule-bound turn order.",
+      "continuity_burden": "Track coping signals, pre-commitments, and misreads formed in the wait.",
+      "repair_burden": "Repair scenes where waiting is passive filler instead of active choice.",
+      "downstream_prompt_burden": "Prompt must include decision pressure during informational delay.",
+      "editorial_revision_burden": "Revise for micro-actions that reveal forecasted grief or denial.",
+      "cliche_taboo_warning": "Monologue-heavy waiting rooms with no decision consequences.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-CERM-EVIDENCE-SEARCH-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "evidence_search",
+      "environment_specific_causal_burden": "Ritual order constrains improvisation and open dissent.",
+      "setting_operational_change": "Protocol sequence and audience scrutiny punish breaches of role performance.",
+      "false_portability_risk": "Treating ceremony as costume only and skipping rule-bound turn order.",
+      "continuity_burden": "Track chain-of-custody, contamination risk, and interpretation drift.",
+      "repair_burden": "Repair searches that find convenient answers without procedural cost.",
+      "downstream_prompt_burden": "Prompt must enforce incomplete evidence and inference uncertainty.",
+      "editorial_revision_burden": "Revise for hypothesis updates driven by concrete finds.",
+      "cliche_taboo_warning": "Treasure-hunt convenience where clues appear fully legible and decisive.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-CERM-FALSE-REASSURANCE-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "false_reassurance",
+      "environment_specific_causal_burden": "Ritual order constrains improvisation and open dissent.",
+      "setting_operational_change": "Protocol sequence and audience scrutiny punish breaches of role performance.",
+      "false_portability_risk": "Treating ceremony as costume only and skipping rule-bound turn order.",
+      "continuity_burden": "Track who believed reassurance, who doubted it, and resulting exposure.",
+      "repair_burden": "Repair reassurance beats that soothe everyone without cost.",
+      "downstream_prompt_burden": "Prompt must embed mismatch between stated safety and actual risk.",
+      "editorial_revision_burden": "Revise for later contradiction when reassurances are tested.",
+      "cliche_taboo_warning": "Generic pep-talk cadence detached from concrete risk evidence.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-CERM-FORCED-CONFESSION-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "forced_confession",
+      "environment_specific_causal_burden": "Ritual order constrains improvisation and open dissent.",
+      "setting_operational_change": "Protocol sequence and audience scrutiny punish breaches of role performance.",
+      "false_portability_risk": "Treating ceremony as costume only and skipping rule-bound turn order.",
+      "continuity_burden": "Track downstream trust and retaliation after compelled reveal.",
+      "repair_burden": "Repair confessions that resolve tension instantly without fallout.",
+      "downstream_prompt_burden": "Prompt must encode coercive mechanism and constrained alternatives.",
+      "editorial_revision_burden": "Revise to keep agency partial: speech under duress, not free catharsis.",
+      "cliche_taboo_warning": "Clean therapeutic confession arcs that ignore coercion mechanics.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-CERM-PREVIOLENCE-HUSH-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "previolence_hush",
+      "environment_specific_causal_burden": "Ritual order constrains improvisation and open dissent.",
+      "setting_operational_change": "Protocol sequence and audience scrutiny punish breaches of role performance.",
+      "false_portability_risk": "Treating ceremony as costume only and skipping rule-bound turn order.",
+      "continuity_burden": "Track trigger thresholds and who recognizes or misses warning signs.",
+      "repair_burden": "Repair scenes that jump straight to violence without buildup logic.",
+      "downstream_prompt_burden": "Prompt must stage anticipation cues and aborted alternatives.",
+      "editorial_revision_burden": "Revise for escalating restraint signals rather than instant eruption.",
+      "cliche_taboo_warning": "Stylized stillness with no actionable threat geometry.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-CERM-PUBLIC-MASKING-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "public_masking",
+      "environment_specific_causal_burden": "Ritual order constrains improvisation and open dissent.",
+      "setting_operational_change": "Protocol sequence and audience scrutiny punish breaches of role performance.",
+      "false_portability_risk": "Treating ceremony as costume only and skipping rule-bound turn order.",
+      "continuity_burden": "Track slips between performed role and private intention across witnesses.",
+      "repair_burden": "Repair beats where mask never costs anything or never cracks.",
+      "downstream_prompt_burden": "Prompt must include audience management and covert objective conflict.",
+      "editorial_revision_burden": "Revise for double-address dialogue (surface line + private payload).",
+      "cliche_taboo_warning": "Generic lying scenes with no audience-specific performance logic.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-CERM-STATUS-NEGOTIATION-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "status_negotiation",
+      "environment_specific_causal_burden": "Ritual order constrains improvisation and open dissent.",
+      "setting_operational_change": "Protocol sequence and audience scrutiny punish breaches of role performance.",
+      "false_portability_risk": "Treating ceremony as costume only and skipping rule-bound turn order.",
+      "continuity_burden": "Track precedent-setting concessions and who can invoke them later.",
+      "repair_burden": "Repair negotiations that change tone without changing power terms.",
+      "downstream_prompt_burden": "Prompt must include symbolic moves and enforceable terms, not just emotion.",
+      "editorial_revision_burden": "Revise for leverage shifts tied to setting-specific signals.",
+      "cliche_taboo_warning": "Argument scenes mislabeled as status negotiation without tangible hierarchy change.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "surveillance_handoff",
+      "environment_specific_causal_burden": "Ritual order constrains improvisation and open dissent.",
+      "setting_operational_change": "Protocol sequence and audience scrutiny punish breaches of role performance.",
+      "false_portability_risk": "Treating ceremony as costume only and skipping rule-bound turn order.",
+      "continuity_burden": "Track blind windows, authority transfer, and interpretation mismatch.",
+      "repair_burden": "Repair handoffs written as frictionless baton passes.",
+      "downstream_prompt_burden": "Prompt must include coverage gaps and accountability transfer points.",
+      "editorial_revision_burden": "Revise for mistrust at the exact moment control changes hands.",
+      "cliche_taboo_warning": "Spy gloss where surveillance appears total and unerring.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-CERM-URGENT-INSTRUCTION-V1",
+      "scene_family": "ceremonial_formal",
+      "subtype": "urgent_instruction",
+      "environment_specific_causal_burden": "Ritual order constrains improvisation and open dissent.",
+      "setting_operational_change": "Protocol sequence and audience scrutiny punish breaches of role performance.",
+      "false_portability_risk": "Treating ceremony as costume only and skipping rule-bound turn order.",
+      "continuity_burden": "Track who heard what, who complied, and what misunderstanding compounds later.",
+      "repair_burden": "Repair directives that sounded clear but produced divergent execution.",
+      "downstream_prompt_burden": "Prompt must force command transmission failures and recovery moves.",
+      "editorial_revision_burden": "Revise for command intent versus received intent at each beat.",
+      "cliche_taboo_warning": "Barking orders without transmission friction or listener-specific reinterpretation.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "aftershock_triage",
+      "environment_specific_causal_burden": "Instability and scarcity interrupt plans with physical fragility.",
+      "setting_operational_change": "Unsafe infrastructure and improvised use of space restrict movement and trust.",
+      "false_portability_risk": "Treating decay as aesthetic mood only, not an operational constraint.",
+      "continuity_burden": "Track what was deferred, who was deprioritized, and what debt remains.",
+      "repair_burden": "Repair triage scenes that magically address every damage vector.",
+      "downstream_prompt_burden": "Prompt must force trade-offs between urgent needs under resource limits.",
+      "editorial_revision_burden": "Revise for explicit sacrifice decisions and deferred consequences.",
+      "cliche_taboo_warning": "Heroic omnipotence that solves all injuries/issues in one pass.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DECA-BAD-NEWS-WAIT-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "bad_news_wait",
+      "environment_specific_causal_burden": "Instability and scarcity interrupt plans with physical fragility.",
+      "setting_operational_change": "Unsafe infrastructure and improvised use of space restrict movement and trust.",
+      "false_portability_risk": "Treating decay as aesthetic mood only, not an operational constraint.",
+      "continuity_burden": "Track coping signals, pre-commitments, and misreads formed in the wait.",
+      "repair_burden": "Repair scenes where waiting is passive filler instead of active choice.",
+      "downstream_prompt_burden": "Prompt must include decision pressure during informational delay.",
+      "editorial_revision_burden": "Revise for micro-actions that reveal forecasted grief or denial.",
+      "cliche_taboo_warning": "Monologue-heavy waiting rooms with no decision consequences.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DECA-EVIDENCE-SEARCH-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "evidence_search",
+      "environment_specific_causal_burden": "Instability and scarcity interrupt plans with physical fragility.",
+      "setting_operational_change": "Unsafe infrastructure and improvised use of space restrict movement and trust.",
+      "false_portability_risk": "Treating decay as aesthetic mood only, not an operational constraint.",
+      "continuity_burden": "Track chain-of-custody, contamination risk, and interpretation drift.",
+      "repair_burden": "Repair searches that find convenient answers without procedural cost.",
+      "downstream_prompt_burden": "Prompt must enforce incomplete evidence and inference uncertainty.",
+      "editorial_revision_burden": "Revise for hypothesis updates driven by concrete finds.",
+      "cliche_taboo_warning": "Treasure-hunt convenience where clues appear fully legible and decisive.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DECA-FALSE-REASSURANCE-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "false_reassurance",
+      "environment_specific_causal_burden": "Instability and scarcity interrupt plans with physical fragility.",
+      "setting_operational_change": "Unsafe infrastructure and improvised use of space restrict movement and trust.",
+      "false_portability_risk": "Treating decay as aesthetic mood only, not an operational constraint.",
+      "continuity_burden": "Track who believed reassurance, who doubted it, and resulting exposure.",
+      "repair_burden": "Repair reassurance beats that soothe everyone without cost.",
+      "downstream_prompt_burden": "Prompt must embed mismatch between stated safety and actual risk.",
+      "editorial_revision_burden": "Revise for later contradiction when reassurances are tested.",
+      "cliche_taboo_warning": "Generic pep-talk cadence detached from concrete risk evidence.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DECA-FORCED-CONFESSION-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "forced_confession",
+      "environment_specific_causal_burden": "Instability and scarcity interrupt plans with physical fragility.",
+      "setting_operational_change": "Unsafe infrastructure and improvised use of space restrict movement and trust.",
+      "false_portability_risk": "Treating decay as aesthetic mood only, not an operational constraint.",
+      "continuity_burden": "Track downstream trust and retaliation after compelled reveal.",
+      "repair_burden": "Repair confessions that resolve tension instantly without fallout.",
+      "downstream_prompt_burden": "Prompt must encode coercive mechanism and constrained alternatives.",
+      "editorial_revision_burden": "Revise to keep agency partial: speech under duress, not free catharsis.",
+      "cliche_taboo_warning": "Clean therapeutic confession arcs that ignore coercion mechanics.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "previolence_hush",
+      "environment_specific_causal_burden": "Instability and scarcity interrupt plans with physical fragility.",
+      "setting_operational_change": "Unsafe infrastructure and improvised use of space restrict movement and trust.",
+      "false_portability_risk": "Treating decay as aesthetic mood only, not an operational constraint.",
+      "continuity_burden": "Track trigger thresholds and who recognizes or misses warning signs.",
+      "repair_burden": "Repair scenes that jump straight to violence without buildup logic.",
+      "downstream_prompt_burden": "Prompt must stage anticipation cues and aborted alternatives.",
+      "editorial_revision_burden": "Revise for escalating restraint signals rather than instant eruption.",
+      "cliche_taboo_warning": "Stylized stillness with no actionable threat geometry.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DECA-PUBLIC-MASKING-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "public_masking",
+      "environment_specific_causal_burden": "Instability and scarcity interrupt plans with physical fragility.",
+      "setting_operational_change": "Unsafe infrastructure and improvised use of space restrict movement and trust.",
+      "false_portability_risk": "Treating decay as aesthetic mood only, not an operational constraint.",
+      "continuity_burden": "Track slips between performed role and private intention across witnesses.",
+      "repair_burden": "Repair beats where mask never costs anything or never cracks.",
+      "downstream_prompt_burden": "Prompt must include audience management and covert objective conflict.",
+      "editorial_revision_burden": "Revise for double-address dialogue (surface line + private payload).",
+      "cliche_taboo_warning": "Generic lying scenes with no audience-specific performance logic.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DECA-STATUS-NEGOTIATION-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "status_negotiation",
+      "environment_specific_causal_burden": "Instability and scarcity interrupt plans with physical fragility.",
+      "setting_operational_change": "Unsafe infrastructure and improvised use of space restrict movement and trust.",
+      "false_portability_risk": "Treating decay as aesthetic mood only, not an operational constraint.",
+      "continuity_burden": "Track precedent-setting concessions and who can invoke them later.",
+      "repair_burden": "Repair negotiations that change tone without changing power terms.",
+      "downstream_prompt_burden": "Prompt must include symbolic moves and enforceable terms, not just emotion.",
+      "editorial_revision_burden": "Revise for leverage shifts tied to setting-specific signals.",
+      "cliche_taboo_warning": "Argument scenes mislabeled as status negotiation without tangible hierarchy change.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DECA-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "surveillance_handoff",
+      "environment_specific_causal_burden": "Instability and scarcity interrupt plans with physical fragility.",
+      "setting_operational_change": "Unsafe infrastructure and improvised use of space restrict movement and trust.",
+      "false_portability_risk": "Treating decay as aesthetic mood only, not an operational constraint.",
+      "continuity_burden": "Track blind windows, authority transfer, and interpretation mismatch.",
+      "repair_burden": "Repair handoffs written as frictionless baton passes.",
+      "downstream_prompt_burden": "Prompt must include coverage gaps and accountability transfer points.",
+      "editorial_revision_burden": "Revise for mistrust at the exact moment control changes hands.",
+      "cliche_taboo_warning": "Spy gloss where surveillance appears total and unerring.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DECA-URGENT-INSTRUCTION-V1",
+      "scene_family": "decayed_neglected_interior",
+      "subtype": "urgent_instruction",
+      "environment_specific_causal_burden": "Instability and scarcity interrupt plans with physical fragility.",
+      "setting_operational_change": "Unsafe infrastructure and improvised use of space restrict movement and trust.",
+      "false_portability_risk": "Treating decay as aesthetic mood only, not an operational constraint.",
+      "continuity_burden": "Track who heard what, who complied, and what misunderstanding compounds later.",
+      "repair_burden": "Repair directives that sounded clear but produced divergent execution.",
+      "downstream_prompt_burden": "Prompt must force command transmission failures and recovery moves.",
+      "editorial_revision_burden": "Revise for command intent versus received intent at each beat.",
+      "cliche_taboo_warning": "Barking orders without transmission friction or listener-specific reinterpretation.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DOMP-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "domestic_private",
+      "subtype": "aftershock_triage",
+      "environment_specific_causal_burden": "Intimacy and household routines interfere with clean tactical execution.",
+      "setting_operational_change": "Access, privacy, and emotional debt are controlled by domestic roles and shared history.",
+      "false_portability_risk": "Treating home as neutral backdrop rather than an actor that redistributes leverage.",
+      "continuity_burden": "Track what was deferred, who was deprioritized, and what debt remains.",
+      "repair_burden": "Repair triage scenes that magically address every damage vector.",
+      "downstream_prompt_burden": "Prompt must force trade-offs between urgent needs under resource limits.",
+      "editorial_revision_burden": "Revise for explicit sacrifice decisions and deferred consequences.",
+      "cliche_taboo_warning": "Heroic omnipotence that solves all injuries/issues in one pass.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DOMP-BAD-NEWS-WAIT-V1",
+      "scene_family": "domestic_private",
+      "subtype": "bad_news_wait",
+      "environment_specific_causal_burden": "Intimacy and household routines interfere with clean tactical execution.",
+      "setting_operational_change": "Access, privacy, and emotional debt are controlled by domestic roles and shared history.",
+      "false_portability_risk": "Treating home as neutral backdrop rather than an actor that redistributes leverage.",
+      "continuity_burden": "Track coping signals, pre-commitments, and misreads formed in the wait.",
+      "repair_burden": "Repair scenes where waiting is passive filler instead of active choice.",
+      "downstream_prompt_burden": "Prompt must include decision pressure during informational delay.",
+      "editorial_revision_burden": "Revise for micro-actions that reveal forecasted grief or denial.",
+      "cliche_taboo_warning": "Monologue-heavy waiting rooms with no decision consequences.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DOMP-EVIDENCE-SEARCH-V1",
+      "scene_family": "domestic_private",
+      "subtype": "evidence_search",
+      "environment_specific_causal_burden": "Intimacy and household routines interfere with clean tactical execution.",
+      "setting_operational_change": "Access, privacy, and emotional debt are controlled by domestic roles and shared history.",
+      "false_portability_risk": "Treating home as neutral backdrop rather than an actor that redistributes leverage.",
+      "continuity_burden": "Track chain-of-custody, contamination risk, and interpretation drift.",
+      "repair_burden": "Repair searches that find convenient answers without procedural cost.",
+      "downstream_prompt_burden": "Prompt must enforce incomplete evidence and inference uncertainty.",
+      "editorial_revision_burden": "Revise for hypothesis updates driven by concrete finds.",
+      "cliche_taboo_warning": "Treasure-hunt convenience where clues appear fully legible and decisive.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DOMP-FALSE-REASSURANCE-V1",
+      "scene_family": "domestic_private",
+      "subtype": "false_reassurance",
+      "environment_specific_causal_burden": "Intimacy and household routines interfere with clean tactical execution.",
+      "setting_operational_change": "Access, privacy, and emotional debt are controlled by domestic roles and shared history.",
+      "false_portability_risk": "Treating home as neutral backdrop rather than an actor that redistributes leverage.",
+      "continuity_burden": "Track who believed reassurance, who doubted it, and resulting exposure.",
+      "repair_burden": "Repair reassurance beats that soothe everyone without cost.",
+      "downstream_prompt_burden": "Prompt must embed mismatch between stated safety and actual risk.",
+      "editorial_revision_burden": "Revise for later contradiction when reassurances are tested.",
+      "cliche_taboo_warning": "Generic pep-talk cadence detached from concrete risk evidence.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DOMP-FORCED-CONFESSION-V1",
+      "scene_family": "domestic_private",
+      "subtype": "forced_confession",
+      "environment_specific_causal_burden": "Intimacy and household routines interfere with clean tactical execution.",
+      "setting_operational_change": "Access, privacy, and emotional debt are controlled by domestic roles and shared history.",
+      "false_portability_risk": "Treating home as neutral backdrop rather than an actor that redistributes leverage.",
+      "continuity_burden": "Track downstream trust and retaliation after compelled reveal.",
+      "repair_burden": "Repair confessions that resolve tension instantly without fallout.",
+      "downstream_prompt_burden": "Prompt must encode coercive mechanism and constrained alternatives.",
+      "editorial_revision_burden": "Revise to keep agency partial: speech under duress, not free catharsis.",
+      "cliche_taboo_warning": "Clean therapeutic confession arcs that ignore coercion mechanics.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
+      "scene_family": "domestic_private",
+      "subtype": "previolence_hush",
+      "environment_specific_causal_burden": "Intimacy and household routines interfere with clean tactical execution.",
+      "setting_operational_change": "Access, privacy, and emotional debt are controlled by domestic roles and shared history.",
+      "false_portability_risk": "Treating home as neutral backdrop rather than an actor that redistributes leverage.",
+      "continuity_burden": "Track trigger thresholds and who recognizes or misses warning signs.",
+      "repair_burden": "Repair scenes that jump straight to violence without buildup logic.",
+      "downstream_prompt_burden": "Prompt must stage anticipation cues and aborted alternatives.",
+      "editorial_revision_burden": "Revise for escalating restraint signals rather than instant eruption.",
+      "cliche_taboo_warning": "Stylized stillness with no actionable threat geometry.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DOMP-PUBLIC-MASKING-V1",
+      "scene_family": "domestic_private",
+      "subtype": "public_masking",
+      "environment_specific_causal_burden": "Intimacy and household routines interfere with clean tactical execution.",
+      "setting_operational_change": "Access, privacy, and emotional debt are controlled by domestic roles and shared history.",
+      "false_portability_risk": "Treating home as neutral backdrop rather than an actor that redistributes leverage.",
+      "continuity_burden": "Track slips between performed role and private intention across witnesses.",
+      "repair_burden": "Repair beats where mask never costs anything or never cracks.",
+      "downstream_prompt_burden": "Prompt must include audience management and covert objective conflict.",
+      "editorial_revision_burden": "Revise for double-address dialogue (surface line + private payload).",
+      "cliche_taboo_warning": "Generic lying scenes with no audience-specific performance logic.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DOMP-STATUS-NEGOTIATION-V1",
+      "scene_family": "domestic_private",
+      "subtype": "status_negotiation",
+      "environment_specific_causal_burden": "Intimacy and household routines interfere with clean tactical execution.",
+      "setting_operational_change": "Access, privacy, and emotional debt are controlled by domestic roles and shared history.",
+      "false_portability_risk": "Treating home as neutral backdrop rather than an actor that redistributes leverage.",
+      "continuity_burden": "Track precedent-setting concessions and who can invoke them later.",
+      "repair_burden": "Repair negotiations that change tone without changing power terms.",
+      "downstream_prompt_burden": "Prompt must include symbolic moves and enforceable terms, not just emotion.",
+      "editorial_revision_burden": "Revise for leverage shifts tied to setting-specific signals.",
+      "cliche_taboo_warning": "Argument scenes mislabeled as status negotiation without tangible hierarchy change.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "domestic_private",
+      "subtype": "surveillance_handoff",
+      "environment_specific_causal_burden": "Intimacy and household routines interfere with clean tactical execution.",
+      "setting_operational_change": "Access, privacy, and emotional debt are controlled by domestic roles and shared history.",
+      "false_portability_risk": "Treating home as neutral backdrop rather than an actor that redistributes leverage.",
+      "continuity_burden": "Track blind windows, authority transfer, and interpretation mismatch.",
+      "repair_burden": "Repair handoffs written as frictionless baton passes.",
+      "downstream_prompt_burden": "Prompt must include coverage gaps and accountability transfer points.",
+      "editorial_revision_burden": "Revise for mistrust at the exact moment control changes hands.",
+      "cliche_taboo_warning": "Spy gloss where surveillance appears total and unerring.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-DOMP-URGENT-INSTRUCTION-V1",
+      "scene_family": "domestic_private",
+      "subtype": "urgent_instruction",
+      "environment_specific_causal_burden": "Intimacy and household routines interfere with clean tactical execution.",
+      "setting_operational_change": "Access, privacy, and emotional debt are controlled by domestic roles and shared history.",
+      "false_portability_risk": "Treating home as neutral backdrop rather than an actor that redistributes leverage.",
+      "continuity_burden": "Track who heard what, who complied, and what misunderstanding compounds later.",
+      "repair_burden": "Repair directives that sounded clear but produced divergent execution.",
+      "downstream_prompt_burden": "Prompt must force command transmission failures and recovery moves.",
+      "editorial_revision_burden": "Revise for command intent versus received intent at each beat.",
+      "cliche_taboo_warning": "Barking orders without transmission friction or listener-specific reinterpretation.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INDH-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "aftershock_triage",
+      "environment_specific_causal_burden": "Safety risk and machine tempo impose non-negotiable procedure.",
+      "setting_operational_change": "Hazard controls, noise, and machine cycles alter communication and sequencing.",
+      "false_portability_risk": "Ignoring physical danger and allowing casual dialogue pacing in active hazard zones.",
+      "continuity_burden": "Track what was deferred, who was deprioritized, and what debt remains.",
+      "repair_burden": "Repair triage scenes that magically address every damage vector.",
+      "downstream_prompt_burden": "Prompt must force trade-offs between urgent needs under resource limits.",
+      "editorial_revision_burden": "Revise for explicit sacrifice decisions and deferred consequences.",
+      "cliche_taboo_warning": "Heroic omnipotence that solves all injuries/issues in one pass.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INDH-BAD-NEWS-WAIT-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "bad_news_wait",
+      "environment_specific_causal_burden": "Safety risk and machine tempo impose non-negotiable procedure.",
+      "setting_operational_change": "Hazard controls, noise, and machine cycles alter communication and sequencing.",
+      "false_portability_risk": "Ignoring physical danger and allowing casual dialogue pacing in active hazard zones.",
+      "continuity_burden": "Track coping signals, pre-commitments, and misreads formed in the wait.",
+      "repair_burden": "Repair scenes where waiting is passive filler instead of active choice.",
+      "downstream_prompt_burden": "Prompt must include decision pressure during informational delay.",
+      "editorial_revision_burden": "Revise for micro-actions that reveal forecasted grief or denial.",
+      "cliche_taboo_warning": "Monologue-heavy waiting rooms with no decision consequences.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INDH-EVIDENCE-SEARCH-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "evidence_search",
+      "environment_specific_causal_burden": "Safety risk and machine tempo impose non-negotiable procedure.",
+      "setting_operational_change": "Hazard controls, noise, and machine cycles alter communication and sequencing.",
+      "false_portability_risk": "Ignoring physical danger and allowing casual dialogue pacing in active hazard zones.",
+      "continuity_burden": "Track chain-of-custody, contamination risk, and interpretation drift.",
+      "repair_burden": "Repair searches that find convenient answers without procedural cost.",
+      "downstream_prompt_burden": "Prompt must enforce incomplete evidence and inference uncertainty.",
+      "editorial_revision_burden": "Revise for hypothesis updates driven by concrete finds.",
+      "cliche_taboo_warning": "Treasure-hunt convenience where clues appear fully legible and decisive.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INDH-FALSE-REASSURANCE-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "false_reassurance",
+      "environment_specific_causal_burden": "Safety risk and machine tempo impose non-negotiable procedure.",
+      "setting_operational_change": "Hazard controls, noise, and machine cycles alter communication and sequencing.",
+      "false_portability_risk": "Ignoring physical danger and allowing casual dialogue pacing in active hazard zones.",
+      "continuity_burden": "Track who believed reassurance, who doubted it, and resulting exposure.",
+      "repair_burden": "Repair reassurance beats that soothe everyone without cost.",
+      "downstream_prompt_burden": "Prompt must embed mismatch between stated safety and actual risk.",
+      "editorial_revision_burden": "Revise for later contradiction when reassurances are tested.",
+      "cliche_taboo_warning": "Generic pep-talk cadence detached from concrete risk evidence.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INDH-FORCED-CONFESSION-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "forced_confession",
+      "environment_specific_causal_burden": "Safety risk and machine tempo impose non-negotiable procedure.",
+      "setting_operational_change": "Hazard controls, noise, and machine cycles alter communication and sequencing.",
+      "false_portability_risk": "Ignoring physical danger and allowing casual dialogue pacing in active hazard zones.",
+      "continuity_burden": "Track downstream trust and retaliation after compelled reveal.",
+      "repair_burden": "Repair confessions that resolve tension instantly without fallout.",
+      "downstream_prompt_burden": "Prompt must encode coercive mechanism and constrained alternatives.",
+      "editorial_revision_burden": "Revise to keep agency partial: speech under duress, not free catharsis.",
+      "cliche_taboo_warning": "Clean therapeutic confession arcs that ignore coercion mechanics.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INDH-PREVIOLENCE-HUSH-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "previolence_hush",
+      "environment_specific_causal_burden": "Safety risk and machine tempo impose non-negotiable procedure.",
+      "setting_operational_change": "Hazard controls, noise, and machine cycles alter communication and sequencing.",
+      "false_portability_risk": "Ignoring physical danger and allowing casual dialogue pacing in active hazard zones.",
+      "continuity_burden": "Track trigger thresholds and who recognizes or misses warning signs.",
+      "repair_burden": "Repair scenes that jump straight to violence without buildup logic.",
+      "downstream_prompt_burden": "Prompt must stage anticipation cues and aborted alternatives.",
+      "editorial_revision_burden": "Revise for escalating restraint signals rather than instant eruption.",
+      "cliche_taboo_warning": "Stylized stillness with no actionable threat geometry.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INDH-PUBLIC-MASKING-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "public_masking",
+      "environment_specific_causal_burden": "Safety risk and machine tempo impose non-negotiable procedure.",
+      "setting_operational_change": "Hazard controls, noise, and machine cycles alter communication and sequencing.",
+      "false_portability_risk": "Ignoring physical danger and allowing casual dialogue pacing in active hazard zones.",
+      "continuity_burden": "Track slips between performed role and private intention across witnesses.",
+      "repair_burden": "Repair beats where mask never costs anything or never cracks.",
+      "downstream_prompt_burden": "Prompt must include audience management and covert objective conflict.",
+      "editorial_revision_burden": "Revise for double-address dialogue (surface line + private payload).",
+      "cliche_taboo_warning": "Generic lying scenes with no audience-specific performance logic.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INDH-STATUS-NEGOTIATION-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "status_negotiation",
+      "environment_specific_causal_burden": "Safety risk and machine tempo impose non-negotiable procedure.",
+      "setting_operational_change": "Hazard controls, noise, and machine cycles alter communication and sequencing.",
+      "false_portability_risk": "Ignoring physical danger and allowing casual dialogue pacing in active hazard zones.",
+      "continuity_burden": "Track precedent-setting concessions and who can invoke them later.",
+      "repair_burden": "Repair negotiations that change tone without changing power terms.",
+      "downstream_prompt_burden": "Prompt must include symbolic moves and enforceable terms, not just emotion.",
+      "editorial_revision_burden": "Revise for leverage shifts tied to setting-specific signals.",
+      "cliche_taboo_warning": "Argument scenes mislabeled as status negotiation without tangible hierarchy change.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INDH-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "surveillance_handoff",
+      "environment_specific_causal_burden": "Safety risk and machine tempo impose non-negotiable procedure.",
+      "setting_operational_change": "Hazard controls, noise, and machine cycles alter communication and sequencing.",
+      "false_portability_risk": "Ignoring physical danger and allowing casual dialogue pacing in active hazard zones.",
+      "continuity_burden": "Track blind windows, authority transfer, and interpretation mismatch.",
+      "repair_burden": "Repair handoffs written as frictionless baton passes.",
+      "downstream_prompt_burden": "Prompt must include coverage gaps and accountability transfer points.",
+      "editorial_revision_burden": "Revise for mistrust at the exact moment control changes hands.",
+      "cliche_taboo_warning": "Spy gloss where surveillance appears total and unerring.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
+      "scene_family": "industrial_hazardous",
+      "subtype": "urgent_instruction",
+      "environment_specific_causal_burden": "Safety risk and machine tempo impose non-negotiable procedure.",
+      "setting_operational_change": "Hazard controls, noise, and machine cycles alter communication and sequencing.",
+      "false_portability_risk": "Ignoring physical danger and allowing casual dialogue pacing in active hazard zones.",
+      "continuity_burden": "Track who heard what, who complied, and what misunderstanding compounds later.",
+      "repair_burden": "Repair directives that sounded clear but produced divergent execution.",
+      "downstream_prompt_burden": "Prompt must force command transmission failures and recovery moves.",
+      "editorial_revision_burden": "Revise for command intent versus received intent at each beat.",
+      "cliche_taboo_warning": "Barking orders without transmission friction or listener-specific reinterpretation.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INST-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "aftershock_triage",
+      "environment_specific_causal_burden": "Policy, liability, and gatekeeping slow or reroute action.",
+      "setting_operational_change": "Badge access, procedure, and witness visibility determine who can act or speak.",
+      "false_portability_risk": "Writing it like an empty hallway where rank and protocol do not matter.",
+      "continuity_burden": "Track what was deferred, who was deprioritized, and what debt remains.",
+      "repair_burden": "Repair triage scenes that magically address every damage vector.",
+      "downstream_prompt_burden": "Prompt must force trade-offs between urgent needs under resource limits.",
+      "editorial_revision_burden": "Revise for explicit sacrifice decisions and deferred consequences.",
+      "cliche_taboo_warning": "Heroic omnipotence that solves all injuries/issues in one pass.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "bad_news_wait",
+      "environment_specific_causal_burden": "Policy, liability, and gatekeeping slow or reroute action.",
+      "setting_operational_change": "Badge access, procedure, and witness visibility determine who can act or speak.",
+      "false_portability_risk": "Writing it like an empty hallway where rank and protocol do not matter.",
+      "continuity_burden": "Track coping signals, pre-commitments, and misreads formed in the wait.",
+      "repair_burden": "Repair scenes where waiting is passive filler instead of active choice.",
+      "downstream_prompt_burden": "Prompt must include decision pressure during informational delay.",
+      "editorial_revision_burden": "Revise for micro-actions that reveal forecasted grief or denial.",
+      "cliche_taboo_warning": "Monologue-heavy waiting rooms with no decision consequences.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INST-EVIDENCE-SEARCH-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "evidence_search",
+      "environment_specific_causal_burden": "Policy, liability, and gatekeeping slow or reroute action.",
+      "setting_operational_change": "Badge access, procedure, and witness visibility determine who can act or speak.",
+      "false_portability_risk": "Writing it like an empty hallway where rank and protocol do not matter.",
+      "continuity_burden": "Track chain-of-custody, contamination risk, and interpretation drift.",
+      "repair_burden": "Repair searches that find convenient answers without procedural cost.",
+      "downstream_prompt_burden": "Prompt must enforce incomplete evidence and inference uncertainty.",
+      "editorial_revision_burden": "Revise for hypothesis updates driven by concrete finds.",
+      "cliche_taboo_warning": "Treasure-hunt convenience where clues appear fully legible and decisive.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INST-FALSE-REASSURANCE-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "false_reassurance",
+      "environment_specific_causal_burden": "Policy, liability, and gatekeeping slow or reroute action.",
+      "setting_operational_change": "Badge access, procedure, and witness visibility determine who can act or speak.",
+      "false_portability_risk": "Writing it like an empty hallway where rank and protocol do not matter.",
+      "continuity_burden": "Track who believed reassurance, who doubted it, and resulting exposure.",
+      "repair_burden": "Repair reassurance beats that soothe everyone without cost.",
+      "downstream_prompt_burden": "Prompt must embed mismatch between stated safety and actual risk.",
+      "editorial_revision_burden": "Revise for later contradiction when reassurances are tested.",
+      "cliche_taboo_warning": "Generic pep-talk cadence detached from concrete risk evidence.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INST-FORCED-CONFESSION-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "forced_confession",
+      "environment_specific_causal_burden": "Policy, liability, and gatekeeping slow or reroute action.",
+      "setting_operational_change": "Badge access, procedure, and witness visibility determine who can act or speak.",
+      "false_portability_risk": "Writing it like an empty hallway where rank and protocol do not matter.",
+      "continuity_burden": "Track downstream trust and retaliation after compelled reveal.",
+      "repair_burden": "Repair confessions that resolve tension instantly without fallout.",
+      "downstream_prompt_burden": "Prompt must encode coercive mechanism and constrained alternatives.",
+      "editorial_revision_burden": "Revise to keep agency partial: speech under duress, not free catharsis.",
+      "cliche_taboo_warning": "Clean therapeutic confession arcs that ignore coercion mechanics.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INST-PREVIOLENCE-HUSH-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "previolence_hush",
+      "environment_specific_causal_burden": "Policy, liability, and gatekeeping slow or reroute action.",
+      "setting_operational_change": "Badge access, procedure, and witness visibility determine who can act or speak.",
+      "false_portability_risk": "Writing it like an empty hallway where rank and protocol do not matter.",
+      "continuity_burden": "Track trigger thresholds and who recognizes or misses warning signs.",
+      "repair_burden": "Repair scenes that jump straight to violence without buildup logic.",
+      "downstream_prompt_burden": "Prompt must stage anticipation cues and aborted alternatives.",
+      "editorial_revision_burden": "Revise for escalating restraint signals rather than instant eruption.",
+      "cliche_taboo_warning": "Stylized stillness with no actionable threat geometry.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INST-PUBLIC-MASKING-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "public_masking",
+      "environment_specific_causal_burden": "Policy, liability, and gatekeeping slow or reroute action.",
+      "setting_operational_change": "Badge access, procedure, and witness visibility determine who can act or speak.",
+      "false_portability_risk": "Writing it like an empty hallway where rank and protocol do not matter.",
+      "continuity_burden": "Track slips between performed role and private intention across witnesses.",
+      "repair_burden": "Repair beats where mask never costs anything or never cracks.",
+      "downstream_prompt_burden": "Prompt must include audience management and covert objective conflict.",
+      "editorial_revision_burden": "Revise for double-address dialogue (surface line + private payload).",
+      "cliche_taboo_warning": "Generic lying scenes with no audience-specific performance logic.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INST-STATUS-NEGOTIATION-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "status_negotiation",
+      "environment_specific_causal_burden": "Policy, liability, and gatekeeping slow or reroute action.",
+      "setting_operational_change": "Badge access, procedure, and witness visibility determine who can act or speak.",
+      "false_portability_risk": "Writing it like an empty hallway where rank and protocol do not matter.",
+      "continuity_burden": "Track precedent-setting concessions and who can invoke them later.",
+      "repair_burden": "Repair negotiations that change tone without changing power terms.",
+      "downstream_prompt_burden": "Prompt must include symbolic moves and enforceable terms, not just emotion.",
+      "editorial_revision_burden": "Revise for leverage shifts tied to setting-specific signals.",
+      "cliche_taboo_warning": "Argument scenes mislabeled as status negotiation without tangible hierarchy change.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INST-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "surveillance_handoff",
+      "environment_specific_causal_burden": "Policy, liability, and gatekeeping slow or reroute action.",
+      "setting_operational_change": "Badge access, procedure, and witness visibility determine who can act or speak.",
+      "false_portability_risk": "Writing it like an empty hallway where rank and protocol do not matter.",
+      "continuity_burden": "Track blind windows, authority transfer, and interpretation mismatch.",
+      "repair_burden": "Repair handoffs written as frictionless baton passes.",
+      "downstream_prompt_burden": "Prompt must include coverage gaps and accountability transfer points.",
+      "editorial_revision_burden": "Revise for mistrust at the exact moment control changes hands.",
+      "cliche_taboo_warning": "Spy gloss where surveillance appears total and unerring.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
+      "scene_family": "institutional_corridor",
+      "subtype": "urgent_instruction",
+      "environment_specific_causal_burden": "Policy, liability, and gatekeeping slow or reroute action.",
+      "setting_operational_change": "Badge access, procedure, and witness visibility determine who can act or speak.",
+      "false_portability_risk": "Writing it like an empty hallway where rank and protocol do not matter.",
+      "continuity_burden": "Track who heard what, who complied, and what misunderstanding compounds later.",
+      "repair_burden": "Repair directives that sounded clear but produced divergent execution.",
+      "downstream_prompt_burden": "Prompt must force command transmission failures and recovery moves.",
+      "editorial_revision_burden": "Revise for command intent versus received intent at each beat.",
+      "cliche_taboo_warning": "Barking orders without transmission friction or listener-specific reinterpretation.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-LUXS-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "aftershock_triage",
+      "environment_specific_causal_burden": "Status signaling changes what can be said directly.",
+      "setting_operational_change": "Etiquette, staff mediation, and class cues convert conflict into coded moves.",
+      "false_portability_risk": "Flattening setting to expensive d\u00e9cor with no social hierarchy consequences.",
+      "continuity_burden": "Track what was deferred, who was deprioritized, and what debt remains.",
+      "repair_burden": "Repair triage scenes that magically address every damage vector.",
+      "downstream_prompt_burden": "Prompt must force trade-offs between urgent needs under resource limits.",
+      "editorial_revision_burden": "Revise for explicit sacrifice decisions and deferred consequences.",
+      "cliche_taboo_warning": "Heroic omnipotence that solves all injuries/issues in one pass.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-LUXS-BAD-NEWS-WAIT-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "bad_news_wait",
+      "environment_specific_causal_burden": "Status signaling changes what can be said directly.",
+      "setting_operational_change": "Etiquette, staff mediation, and class cues convert conflict into coded moves.",
+      "false_portability_risk": "Flattening setting to expensive d\u00e9cor with no social hierarchy consequences.",
+      "continuity_burden": "Track coping signals, pre-commitments, and misreads formed in the wait.",
+      "repair_burden": "Repair scenes where waiting is passive filler instead of active choice.",
+      "downstream_prompt_burden": "Prompt must include decision pressure during informational delay.",
+      "editorial_revision_burden": "Revise for micro-actions that reveal forecasted grief or denial.",
+      "cliche_taboo_warning": "Monologue-heavy waiting rooms with no decision consequences.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-LUXS-EVIDENCE-SEARCH-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "evidence_search",
+      "environment_specific_causal_burden": "Status signaling changes what can be said directly.",
+      "setting_operational_change": "Etiquette, staff mediation, and class cues convert conflict into coded moves.",
+      "false_portability_risk": "Flattening setting to expensive d\u00e9cor with no social hierarchy consequences.",
+      "continuity_burden": "Track chain-of-custody, contamination risk, and interpretation drift.",
+      "repair_burden": "Repair searches that find convenient answers without procedural cost.",
+      "downstream_prompt_burden": "Prompt must enforce incomplete evidence and inference uncertainty.",
+      "editorial_revision_burden": "Revise for hypothesis updates driven by concrete finds.",
+      "cliche_taboo_warning": "Treasure-hunt convenience where clues appear fully legible and decisive.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-LUXS-FALSE-REASSURANCE-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "false_reassurance",
+      "environment_specific_causal_burden": "Status signaling changes what can be said directly.",
+      "setting_operational_change": "Etiquette, staff mediation, and class cues convert conflict into coded moves.",
+      "false_portability_risk": "Flattening setting to expensive d\u00e9cor with no social hierarchy consequences.",
+      "continuity_burden": "Track who believed reassurance, who doubted it, and resulting exposure.",
+      "repair_burden": "Repair reassurance beats that soothe everyone without cost.",
+      "downstream_prompt_burden": "Prompt must embed mismatch between stated safety and actual risk.",
+      "editorial_revision_burden": "Revise for later contradiction when reassurances are tested.",
+      "cliche_taboo_warning": "Generic pep-talk cadence detached from concrete risk evidence.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-LUXS-FORCED-CONFESSION-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "forced_confession",
+      "environment_specific_causal_burden": "Status signaling changes what can be said directly.",
+      "setting_operational_change": "Etiquette, staff mediation, and class cues convert conflict into coded moves.",
+      "false_portability_risk": "Flattening setting to expensive d\u00e9cor with no social hierarchy consequences.",
+      "continuity_burden": "Track downstream trust and retaliation after compelled reveal.",
+      "repair_burden": "Repair confessions that resolve tension instantly without fallout.",
+      "downstream_prompt_burden": "Prompt must encode coercive mechanism and constrained alternatives.",
+      "editorial_revision_burden": "Revise to keep agency partial: speech under duress, not free catharsis.",
+      "cliche_taboo_warning": "Clean therapeutic confession arcs that ignore coercion mechanics.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-LUXS-PREVIOLENCE-HUSH-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "previolence_hush",
+      "environment_specific_causal_burden": "Status signaling changes what can be said directly.",
+      "setting_operational_change": "Etiquette, staff mediation, and class cues convert conflict into coded moves.",
+      "false_portability_risk": "Flattening setting to expensive d\u00e9cor with no social hierarchy consequences.",
+      "continuity_burden": "Track trigger thresholds and who recognizes or misses warning signs.",
+      "repair_burden": "Repair scenes that jump straight to violence without buildup logic.",
+      "downstream_prompt_burden": "Prompt must stage anticipation cues and aborted alternatives.",
+      "editorial_revision_burden": "Revise for escalating restraint signals rather than instant eruption.",
+      "cliche_taboo_warning": "Stylized stillness with no actionable threat geometry.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-LUXS-PUBLIC-MASKING-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "public_masking",
+      "environment_specific_causal_burden": "Status signaling changes what can be said directly.",
+      "setting_operational_change": "Etiquette, staff mediation, and class cues convert conflict into coded moves.",
+      "false_portability_risk": "Flattening setting to expensive d\u00e9cor with no social hierarchy consequences.",
+      "continuity_burden": "Track slips between performed role and private intention across witnesses.",
+      "repair_burden": "Repair beats where mask never costs anything or never cracks.",
+      "downstream_prompt_burden": "Prompt must include audience management and covert objective conflict.",
+      "editorial_revision_burden": "Revise for double-address dialogue (surface line + private payload).",
+      "cliche_taboo_warning": "Generic lying scenes with no audience-specific performance logic.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "status_negotiation",
+      "environment_specific_causal_burden": "Status signaling changes what can be said directly.",
+      "setting_operational_change": "Etiquette, staff mediation, and class cues convert conflict into coded moves.",
+      "false_portability_risk": "Flattening setting to expensive d\u00e9cor with no social hierarchy consequences.",
+      "continuity_burden": "Track precedent-setting concessions and who can invoke them later.",
+      "repair_burden": "Repair negotiations that change tone without changing power terms.",
+      "downstream_prompt_burden": "Prompt must include symbolic moves and enforceable terms, not just emotion.",
+      "editorial_revision_burden": "Revise for leverage shifts tied to setting-specific signals.",
+      "cliche_taboo_warning": "Argument scenes mislabeled as status negotiation without tangible hierarchy change.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "surveillance_handoff",
+      "environment_specific_causal_burden": "Status signaling changes what can be said directly.",
+      "setting_operational_change": "Etiquette, staff mediation, and class cues convert conflict into coded moves.",
+      "false_portability_risk": "Flattening setting to expensive d\u00e9cor with no social hierarchy consequences.",
+      "continuity_burden": "Track blind windows, authority transfer, and interpretation mismatch.",
+      "repair_burden": "Repair handoffs written as frictionless baton passes.",
+      "downstream_prompt_burden": "Prompt must include coverage gaps and accountability transfer points.",
+      "editorial_revision_burden": "Revise for mistrust at the exact moment control changes hands.",
+      "cliche_taboo_warning": "Spy gloss where surveillance appears total and unerring.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-LUXS-URGENT-INSTRUCTION-V1",
+      "scene_family": "luxury_status_space",
+      "subtype": "urgent_instruction",
+      "environment_specific_causal_burden": "Status signaling changes what can be said directly.",
+      "setting_operational_change": "Etiquette, staff mediation, and class cues convert conflict into coded moves.",
+      "false_portability_risk": "Flattening setting to expensive d\u00e9cor with no social hierarchy consequences.",
+      "continuity_burden": "Track who heard what, who complied, and what misunderstanding compounds later.",
+      "repair_burden": "Repair directives that sounded clear but produced divergent execution.",
+      "downstream_prompt_burden": "Prompt must force command transmission failures and recovery moves.",
+      "editorial_revision_burden": "Revise for command intent versus received intent at each beat.",
+      "cliche_taboo_warning": "Barking orders without transmission friction or listener-specific reinterpretation.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-URBN-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "public_urban",
+      "subtype": "aftershock_triage",
+      "environment_specific_causal_burden": "Visibility and bystander dynamics produce reputational risk.",
+      "setting_operational_change": "Crowd flow, surveillance, and ambient noise alter concealment and timing.",
+      "false_portability_risk": "Ignoring public witness logic and writing private-scene behavior in open streets.",
+      "continuity_burden": "Track what was deferred, who was deprioritized, and what debt remains.",
+      "repair_burden": "Repair triage scenes that magically address every damage vector.",
+      "downstream_prompt_burden": "Prompt must force trade-offs between urgent needs under resource limits.",
+      "editorial_revision_burden": "Revise for explicit sacrifice decisions and deferred consequences.",
+      "cliche_taboo_warning": "Heroic omnipotence that solves all injuries/issues in one pass.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-URBN-BAD-NEWS-WAIT-V1",
+      "scene_family": "public_urban",
+      "subtype": "bad_news_wait",
+      "environment_specific_causal_burden": "Visibility and bystander dynamics produce reputational risk.",
+      "setting_operational_change": "Crowd flow, surveillance, and ambient noise alter concealment and timing.",
+      "false_portability_risk": "Ignoring public witness logic and writing private-scene behavior in open streets.",
+      "continuity_burden": "Track coping signals, pre-commitments, and misreads formed in the wait.",
+      "repair_burden": "Repair scenes where waiting is passive filler instead of active choice.",
+      "downstream_prompt_burden": "Prompt must include decision pressure during informational delay.",
+      "editorial_revision_burden": "Revise for micro-actions that reveal forecasted grief or denial.",
+      "cliche_taboo_warning": "Monologue-heavy waiting rooms with no decision consequences.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-URBN-EVIDENCE-SEARCH-V1",
+      "scene_family": "public_urban",
+      "subtype": "evidence_search",
+      "environment_specific_causal_burden": "Visibility and bystander dynamics produce reputational risk.",
+      "setting_operational_change": "Crowd flow, surveillance, and ambient noise alter concealment and timing.",
+      "false_portability_risk": "Ignoring public witness logic and writing private-scene behavior in open streets.",
+      "continuity_burden": "Track chain-of-custody, contamination risk, and interpretation drift.",
+      "repair_burden": "Repair searches that find convenient answers without procedural cost.",
+      "downstream_prompt_burden": "Prompt must enforce incomplete evidence and inference uncertainty.",
+      "editorial_revision_burden": "Revise for hypothesis updates driven by concrete finds.",
+      "cliche_taboo_warning": "Treasure-hunt convenience where clues appear fully legible and decisive.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-URBN-FALSE-REASSURANCE-V1",
+      "scene_family": "public_urban",
+      "subtype": "false_reassurance",
+      "environment_specific_causal_burden": "Visibility and bystander dynamics produce reputational risk.",
+      "setting_operational_change": "Crowd flow, surveillance, and ambient noise alter concealment and timing.",
+      "false_portability_risk": "Ignoring public witness logic and writing private-scene behavior in open streets.",
+      "continuity_burden": "Track who believed reassurance, who doubted it, and resulting exposure.",
+      "repair_burden": "Repair reassurance beats that soothe everyone without cost.",
+      "downstream_prompt_burden": "Prompt must embed mismatch between stated safety and actual risk.",
+      "editorial_revision_burden": "Revise for later contradiction when reassurances are tested.",
+      "cliche_taboo_warning": "Generic pep-talk cadence detached from concrete risk evidence.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-URBN-FORCED-CONFESSION-V1",
+      "scene_family": "public_urban",
+      "subtype": "forced_confession",
+      "environment_specific_causal_burden": "Visibility and bystander dynamics produce reputational risk.",
+      "setting_operational_change": "Crowd flow, surveillance, and ambient noise alter concealment and timing.",
+      "false_portability_risk": "Ignoring public witness logic and writing private-scene behavior in open streets.",
+      "continuity_burden": "Track downstream trust and retaliation after compelled reveal.",
+      "repair_burden": "Repair confessions that resolve tension instantly without fallout.",
+      "downstream_prompt_burden": "Prompt must encode coercive mechanism and constrained alternatives.",
+      "editorial_revision_burden": "Revise to keep agency partial: speech under duress, not free catharsis.",
+      "cliche_taboo_warning": "Clean therapeutic confession arcs that ignore coercion mechanics.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-URBN-PREVIOLENCE-HUSH-V1",
+      "scene_family": "public_urban",
+      "subtype": "previolence_hush",
+      "environment_specific_causal_burden": "Visibility and bystander dynamics produce reputational risk.",
+      "setting_operational_change": "Crowd flow, surveillance, and ambient noise alter concealment and timing.",
+      "false_portability_risk": "Ignoring public witness logic and writing private-scene behavior in open streets.",
+      "continuity_burden": "Track trigger thresholds and who recognizes or misses warning signs.",
+      "repair_burden": "Repair scenes that jump straight to violence without buildup logic.",
+      "downstream_prompt_burden": "Prompt must stage anticipation cues and aborted alternatives.",
+      "editorial_revision_burden": "Revise for escalating restraint signals rather than instant eruption.",
+      "cliche_taboo_warning": "Stylized stillness with no actionable threat geometry.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
+      "scene_family": "public_urban",
+      "subtype": "public_masking",
+      "environment_specific_causal_burden": "Visibility and bystander dynamics produce reputational risk.",
+      "setting_operational_change": "Crowd flow, surveillance, and ambient noise alter concealment and timing.",
+      "false_portability_risk": "Ignoring public witness logic and writing private-scene behavior in open streets.",
+      "continuity_burden": "Track slips between performed role and private intention across witnesses.",
+      "repair_burden": "Repair beats where mask never costs anything or never cracks.",
+      "downstream_prompt_burden": "Prompt must include audience management and covert objective conflict.",
+      "editorial_revision_burden": "Revise for double-address dialogue (surface line + private payload).",
+      "cliche_taboo_warning": "Generic lying scenes with no audience-specific performance logic.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-URBN-STATUS-NEGOTIATION-V1",
+      "scene_family": "public_urban",
+      "subtype": "status_negotiation",
+      "environment_specific_causal_burden": "Visibility and bystander dynamics produce reputational risk.",
+      "setting_operational_change": "Crowd flow, surveillance, and ambient noise alter concealment and timing.",
+      "false_portability_risk": "Ignoring public witness logic and writing private-scene behavior in open streets.",
+      "continuity_burden": "Track precedent-setting concessions and who can invoke them later.",
+      "repair_burden": "Repair negotiations that change tone without changing power terms.",
+      "downstream_prompt_burden": "Prompt must include symbolic moves and enforceable terms, not just emotion.",
+      "editorial_revision_burden": "Revise for leverage shifts tied to setting-specific signals.",
+      "cliche_taboo_warning": "Argument scenes mislabeled as status negotiation without tangible hierarchy change.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "public_urban",
+      "subtype": "surveillance_handoff",
+      "environment_specific_causal_burden": "Visibility and bystander dynamics produce reputational risk.",
+      "setting_operational_change": "Crowd flow, surveillance, and ambient noise alter concealment and timing.",
+      "false_portability_risk": "Ignoring public witness logic and writing private-scene behavior in open streets.",
+      "continuity_burden": "Track blind windows, authority transfer, and interpretation mismatch.",
+      "repair_burden": "Repair handoffs written as frictionless baton passes.",
+      "downstream_prompt_burden": "Prompt must include coverage gaps and accountability transfer points.",
+      "editorial_revision_burden": "Revise for mistrust at the exact moment control changes hands.",
+      "cliche_taboo_warning": "Spy gloss where surveillance appears total and unerring.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-URBN-URGENT-INSTRUCTION-V1",
+      "scene_family": "public_urban",
+      "subtype": "urgent_instruction",
+      "environment_specific_causal_burden": "Visibility and bystander dynamics produce reputational risk.",
+      "setting_operational_change": "Crowd flow, surveillance, and ambient noise alter concealment and timing.",
+      "false_portability_risk": "Ignoring public witness logic and writing private-scene behavior in open streets.",
+      "continuity_burden": "Track who heard what, who complied, and what misunderstanding compounds later.",
+      "repair_burden": "Repair directives that sounded clear but produced divergent execution.",
+      "downstream_prompt_burden": "Prompt must force command transmission failures and recovery moves.",
+      "editorial_revision_burden": "Revise for command intent versus received intent at each beat.",
+      "cliche_taboo_warning": "Barking orders without transmission friction or listener-specific reinterpretation.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-SUBE-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "aftershock_triage",
+      "environment_specific_causal_burden": "Confinement and low-visibility conditions magnify uncertainty.",
+      "setting_operational_change": "Narrow routes, air quality, and acoustic distortion shape pursuit and negotiation.",
+      "false_portability_risk": "Writing enclosed spaces as fully legible arenas with no navigation penalty.",
+      "continuity_burden": "Track what was deferred, who was deprioritized, and what debt remains.",
+      "repair_burden": "Repair triage scenes that magically address every damage vector.",
+      "downstream_prompt_burden": "Prompt must force trade-offs between urgent needs under resource limits.",
+      "editorial_revision_burden": "Revise for explicit sacrifice decisions and deferred consequences.",
+      "cliche_taboo_warning": "Heroic omnipotence that solves all injuries/issues in one pass.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-SUBE-BAD-NEWS-WAIT-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "bad_news_wait",
+      "environment_specific_causal_burden": "Confinement and low-visibility conditions magnify uncertainty.",
+      "setting_operational_change": "Narrow routes, air quality, and acoustic distortion shape pursuit and negotiation.",
+      "false_portability_risk": "Writing enclosed spaces as fully legible arenas with no navigation penalty.",
+      "continuity_burden": "Track coping signals, pre-commitments, and misreads formed in the wait.",
+      "repair_burden": "Repair scenes where waiting is passive filler instead of active choice.",
+      "downstream_prompt_burden": "Prompt must include decision pressure during informational delay.",
+      "editorial_revision_burden": "Revise for micro-actions that reveal forecasted grief or denial.",
+      "cliche_taboo_warning": "Monologue-heavy waiting rooms with no decision consequences.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-SUBE-EVIDENCE-SEARCH-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "evidence_search",
+      "environment_specific_causal_burden": "Confinement and low-visibility conditions magnify uncertainty.",
+      "setting_operational_change": "Narrow routes, air quality, and acoustic distortion shape pursuit and negotiation.",
+      "false_portability_risk": "Writing enclosed spaces as fully legible arenas with no navigation penalty.",
+      "continuity_burden": "Track chain-of-custody, contamination risk, and interpretation drift.",
+      "repair_burden": "Repair searches that find convenient answers without procedural cost.",
+      "downstream_prompt_burden": "Prompt must enforce incomplete evidence and inference uncertainty.",
+      "editorial_revision_burden": "Revise for hypothesis updates driven by concrete finds.",
+      "cliche_taboo_warning": "Treasure-hunt convenience where clues appear fully legible and decisive.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-SUBE-FALSE-REASSURANCE-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "false_reassurance",
+      "environment_specific_causal_burden": "Confinement and low-visibility conditions magnify uncertainty.",
+      "setting_operational_change": "Narrow routes, air quality, and acoustic distortion shape pursuit and negotiation.",
+      "false_portability_risk": "Writing enclosed spaces as fully legible arenas with no navigation penalty.",
+      "continuity_burden": "Track who believed reassurance, who doubted it, and resulting exposure.",
+      "repair_burden": "Repair reassurance beats that soothe everyone without cost.",
+      "downstream_prompt_burden": "Prompt must embed mismatch between stated safety and actual risk.",
+      "editorial_revision_burden": "Revise for later contradiction when reassurances are tested.",
+      "cliche_taboo_warning": "Generic pep-talk cadence detached from concrete risk evidence.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-SUBE-FORCED-CONFESSION-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "forced_confession",
+      "environment_specific_causal_burden": "Confinement and low-visibility conditions magnify uncertainty.",
+      "setting_operational_change": "Narrow routes, air quality, and acoustic distortion shape pursuit and negotiation.",
+      "false_portability_risk": "Writing enclosed spaces as fully legible arenas with no navigation penalty.",
+      "continuity_burden": "Track downstream trust and retaliation after compelled reveal.",
+      "repair_burden": "Repair confessions that resolve tension instantly without fallout.",
+      "downstream_prompt_burden": "Prompt must encode coercive mechanism and constrained alternatives.",
+      "editorial_revision_burden": "Revise to keep agency partial: speech under duress, not free catharsis.",
+      "cliche_taboo_warning": "Clean therapeutic confession arcs that ignore coercion mechanics.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-SUBE-PREVIOLENCE-HUSH-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "previolence_hush",
+      "environment_specific_causal_burden": "Confinement and low-visibility conditions magnify uncertainty.",
+      "setting_operational_change": "Narrow routes, air quality, and acoustic distortion shape pursuit and negotiation.",
+      "false_portability_risk": "Writing enclosed spaces as fully legible arenas with no navigation penalty.",
+      "continuity_burden": "Track trigger thresholds and who recognizes or misses warning signs.",
+      "repair_burden": "Repair scenes that jump straight to violence without buildup logic.",
+      "downstream_prompt_burden": "Prompt must stage anticipation cues and aborted alternatives.",
+      "editorial_revision_burden": "Revise for escalating restraint signals rather than instant eruption.",
+      "cliche_taboo_warning": "Stylized stillness with no actionable threat geometry.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-SUBE-PUBLIC-MASKING-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "public_masking",
+      "environment_specific_causal_burden": "Confinement and low-visibility conditions magnify uncertainty.",
+      "setting_operational_change": "Narrow routes, air quality, and acoustic distortion shape pursuit and negotiation.",
+      "false_portability_risk": "Writing enclosed spaces as fully legible arenas with no navigation penalty.",
+      "continuity_burden": "Track slips between performed role and private intention across witnesses.",
+      "repair_burden": "Repair beats where mask never costs anything or never cracks.",
+      "downstream_prompt_burden": "Prompt must include audience management and covert objective conflict.",
+      "editorial_revision_burden": "Revise for double-address dialogue (surface line + private payload).",
+      "cliche_taboo_warning": "Generic lying scenes with no audience-specific performance logic.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-SUBE-STATUS-NEGOTIATION-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "status_negotiation",
+      "environment_specific_causal_burden": "Confinement and low-visibility conditions magnify uncertainty.",
+      "setting_operational_change": "Narrow routes, air quality, and acoustic distortion shape pursuit and negotiation.",
+      "false_portability_risk": "Writing enclosed spaces as fully legible arenas with no navigation penalty.",
+      "continuity_burden": "Track precedent-setting concessions and who can invoke them later.",
+      "repair_burden": "Repair negotiations that change tone without changing power terms.",
+      "downstream_prompt_burden": "Prompt must include symbolic moves and enforceable terms, not just emotion.",
+      "editorial_revision_burden": "Revise for leverage shifts tied to setting-specific signals.",
+      "cliche_taboo_warning": "Argument scenes mislabeled as status negotiation without tangible hierarchy change.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-SUBE-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "surveillance_handoff",
+      "environment_specific_causal_burden": "Confinement and low-visibility conditions magnify uncertainty.",
+      "setting_operational_change": "Narrow routes, air quality, and acoustic distortion shape pursuit and negotiation.",
+      "false_portability_risk": "Writing enclosed spaces as fully legible arenas with no navigation penalty.",
+      "continuity_burden": "Track blind windows, authority transfer, and interpretation mismatch.",
+      "repair_burden": "Repair handoffs written as frictionless baton passes.",
+      "downstream_prompt_burden": "Prompt must include coverage gaps and accountability transfer points.",
+      "editorial_revision_burden": "Revise for mistrust at the exact moment control changes hands.",
+      "cliche_taboo_warning": "Spy gloss where surveillance appears total and unerring.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-SUBE-URGENT-INSTRUCTION-V1",
+      "scene_family": "subterranean_enclosed",
+      "subtype": "urgent_instruction",
+      "environment_specific_causal_burden": "Confinement and low-visibility conditions magnify uncertainty.",
+      "setting_operational_change": "Narrow routes, air quality, and acoustic distortion shape pursuit and negotiation.",
+      "false_portability_risk": "Writing enclosed spaces as fully legible arenas with no navigation penalty.",
+      "continuity_burden": "Track who heard what, who complied, and what misunderstanding compounds later.",
+      "repair_burden": "Repair directives that sounded clear but produced divergent execution.",
+      "downstream_prompt_burden": "Prompt must force command transmission failures and recovery moves.",
+      "editorial_revision_burden": "Revise for command intent versus received intent at each beat.",
+      "cliche_taboo_warning": "Barking orders without transmission friction or listener-specific reinterpretation.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-TRNS-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "transport_transit",
+      "subtype": "aftershock_triage",
+      "environment_specific_causal_burden": "Movement schedules and confinement force compressed decisions.",
+      "setting_operational_change": "Route timing, seat geometry, and chokepoints reshape confrontation options.",
+      "false_portability_risk": "Playing scenes as static rooms with no arrival/departure pressure.",
+      "continuity_burden": "Track what was deferred, who was deprioritized, and what debt remains.",
+      "repair_burden": "Repair triage scenes that magically address every damage vector.",
+      "downstream_prompt_burden": "Prompt must force trade-offs between urgent needs under resource limits.",
+      "editorial_revision_burden": "Revise for explicit sacrifice decisions and deferred consequences.",
+      "cliche_taboo_warning": "Heroic omnipotence that solves all injuries/issues in one pass.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-TRNS-BAD-NEWS-WAIT-V1",
+      "scene_family": "transport_transit",
+      "subtype": "bad_news_wait",
+      "environment_specific_causal_burden": "Movement schedules and confinement force compressed decisions.",
+      "setting_operational_change": "Route timing, seat geometry, and chokepoints reshape confrontation options.",
+      "false_portability_risk": "Playing scenes as static rooms with no arrival/departure pressure.",
+      "continuity_burden": "Track coping signals, pre-commitments, and misreads formed in the wait.",
+      "repair_burden": "Repair scenes where waiting is passive filler instead of active choice.",
+      "downstream_prompt_burden": "Prompt must include decision pressure during informational delay.",
+      "editorial_revision_burden": "Revise for micro-actions that reveal forecasted grief or denial.",
+      "cliche_taboo_warning": "Monologue-heavy waiting rooms with no decision consequences.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-TRNS-EVIDENCE-SEARCH-V1",
+      "scene_family": "transport_transit",
+      "subtype": "evidence_search",
+      "environment_specific_causal_burden": "Movement schedules and confinement force compressed decisions.",
+      "setting_operational_change": "Route timing, seat geometry, and chokepoints reshape confrontation options.",
+      "false_portability_risk": "Playing scenes as static rooms with no arrival/departure pressure.",
+      "continuity_burden": "Track chain-of-custody, contamination risk, and interpretation drift.",
+      "repair_burden": "Repair searches that find convenient answers without procedural cost.",
+      "downstream_prompt_burden": "Prompt must enforce incomplete evidence and inference uncertainty.",
+      "editorial_revision_burden": "Revise for hypothesis updates driven by concrete finds.",
+      "cliche_taboo_warning": "Treasure-hunt convenience where clues appear fully legible and decisive.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-TRNS-FALSE-REASSURANCE-V1",
+      "scene_family": "transport_transit",
+      "subtype": "false_reassurance",
+      "environment_specific_causal_burden": "Movement schedules and confinement force compressed decisions.",
+      "setting_operational_change": "Route timing, seat geometry, and chokepoints reshape confrontation options.",
+      "false_portability_risk": "Playing scenes as static rooms with no arrival/departure pressure.",
+      "continuity_burden": "Track who believed reassurance, who doubted it, and resulting exposure.",
+      "repair_burden": "Repair reassurance beats that soothe everyone without cost.",
+      "downstream_prompt_burden": "Prompt must embed mismatch between stated safety and actual risk.",
+      "editorial_revision_burden": "Revise for later contradiction when reassurances are tested.",
+      "cliche_taboo_warning": "Generic pep-talk cadence detached from concrete risk evidence.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-TRNS-FORCED-CONFESSION-V1",
+      "scene_family": "transport_transit",
+      "subtype": "forced_confession",
+      "environment_specific_causal_burden": "Movement schedules and confinement force compressed decisions.",
+      "setting_operational_change": "Route timing, seat geometry, and chokepoints reshape confrontation options.",
+      "false_portability_risk": "Playing scenes as static rooms with no arrival/departure pressure.",
+      "continuity_burden": "Track downstream trust and retaliation after compelled reveal.",
+      "repair_burden": "Repair confessions that resolve tension instantly without fallout.",
+      "downstream_prompt_burden": "Prompt must encode coercive mechanism and constrained alternatives.",
+      "editorial_revision_burden": "Revise to keep agency partial: speech under duress, not free catharsis.",
+      "cliche_taboo_warning": "Clean therapeutic confession arcs that ignore coercion mechanics.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-TRNS-PREVIOLENCE-HUSH-V1",
+      "scene_family": "transport_transit",
+      "subtype": "previolence_hush",
+      "environment_specific_causal_burden": "Movement schedules and confinement force compressed decisions.",
+      "setting_operational_change": "Route timing, seat geometry, and chokepoints reshape confrontation options.",
+      "false_portability_risk": "Playing scenes as static rooms with no arrival/departure pressure.",
+      "continuity_burden": "Track trigger thresholds and who recognizes or misses warning signs.",
+      "repair_burden": "Repair scenes that jump straight to violence without buildup logic.",
+      "downstream_prompt_burden": "Prompt must stage anticipation cues and aborted alternatives.",
+      "editorial_revision_burden": "Revise for escalating restraint signals rather than instant eruption.",
+      "cliche_taboo_warning": "Stylized stillness with no actionable threat geometry.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-TRNS-PUBLIC-MASKING-V1",
+      "scene_family": "transport_transit",
+      "subtype": "public_masking",
+      "environment_specific_causal_burden": "Movement schedules and confinement force compressed decisions.",
+      "setting_operational_change": "Route timing, seat geometry, and chokepoints reshape confrontation options.",
+      "false_portability_risk": "Playing scenes as static rooms with no arrival/departure pressure.",
+      "continuity_burden": "Track slips between performed role and private intention across witnesses.",
+      "repair_burden": "Repair beats where mask never costs anything or never cracks.",
+      "downstream_prompt_burden": "Prompt must include audience management and covert objective conflict.",
+      "editorial_revision_burden": "Revise for double-address dialogue (surface line + private payload).",
+      "cliche_taboo_warning": "Generic lying scenes with no audience-specific performance logic.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-TRNS-STATUS-NEGOTIATION-V1",
+      "scene_family": "transport_transit",
+      "subtype": "status_negotiation",
+      "environment_specific_causal_burden": "Movement schedules and confinement force compressed decisions.",
+      "setting_operational_change": "Route timing, seat geometry, and chokepoints reshape confrontation options.",
+      "false_portability_risk": "Playing scenes as static rooms with no arrival/departure pressure.",
+      "continuity_burden": "Track precedent-setting concessions and who can invoke them later.",
+      "repair_burden": "Repair negotiations that change tone without changing power terms.",
+      "downstream_prompt_burden": "Prompt must include symbolic moves and enforceable terms, not just emotion.",
+      "editorial_revision_burden": "Revise for leverage shifts tied to setting-specific signals.",
+      "cliche_taboo_warning": "Argument scenes mislabeled as status negotiation without tangible hierarchy change.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-TRNS-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "transport_transit",
+      "subtype": "surveillance_handoff",
+      "environment_specific_causal_burden": "Movement schedules and confinement force compressed decisions.",
+      "setting_operational_change": "Route timing, seat geometry, and chokepoints reshape confrontation options.",
+      "false_portability_risk": "Playing scenes as static rooms with no arrival/departure pressure.",
+      "continuity_burden": "Track blind windows, authority transfer, and interpretation mismatch.",
+      "repair_burden": "Repair handoffs written as frictionless baton passes.",
+      "downstream_prompt_burden": "Prompt must include coverage gaps and accountability transfer points.",
+      "editorial_revision_burden": "Revise for mistrust at the exact moment control changes hands.",
+      "cliche_taboo_warning": "Spy gloss where surveillance appears total and unerring.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-TRNS-URGENT-INSTRUCTION-V1",
+      "scene_family": "transport_transit",
+      "subtype": "urgent_instruction",
+      "environment_specific_causal_burden": "Movement schedules and confinement force compressed decisions.",
+      "setting_operational_change": "Route timing, seat geometry, and chokepoints reshape confrontation options.",
+      "false_portability_risk": "Playing scenes as static rooms with no arrival/departure pressure.",
+      "continuity_burden": "Track who heard what, who complied, and what misunderstanding compounds later.",
+      "repair_burden": "Repair directives that sounded clear but produced divergent execution.",
+      "downstream_prompt_burden": "Prompt must force command transmission failures and recovery moves.",
+      "editorial_revision_burden": "Revise for command intent versus received intent at each beat.",
+      "cliche_taboo_warning": "Barking orders without transmission friction or listener-specific reinterpretation.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-WILD-AFTERSHOCK-TRIAGE-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "aftershock_triage",
+      "environment_specific_causal_burden": "Exposure risk and distance from aid punish delay.",
+      "setting_operational_change": "Weather, terrain, and limited shelter force resource triage and route decisions.",
+      "false_portability_risk": "Writing wilderness as scenic wallpaper while characters act as if fully supplied.",
+      "continuity_burden": "Track what was deferred, who was deprioritized, and what debt remains.",
+      "repair_burden": "Repair triage scenes that magically address every damage vector.",
+      "downstream_prompt_burden": "Prompt must force trade-offs between urgent needs under resource limits.",
+      "editorial_revision_burden": "Revise for explicit sacrifice decisions and deferred consequences.",
+      "cliche_taboo_warning": "Heroic omnipotence that solves all injuries/issues in one pass.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-WILD-BAD-NEWS-WAIT-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "bad_news_wait",
+      "environment_specific_causal_burden": "Exposure risk and distance from aid punish delay.",
+      "setting_operational_change": "Weather, terrain, and limited shelter force resource triage and route decisions.",
+      "false_portability_risk": "Writing wilderness as scenic wallpaper while characters act as if fully supplied.",
+      "continuity_burden": "Track coping signals, pre-commitments, and misreads formed in the wait.",
+      "repair_burden": "Repair scenes where waiting is passive filler instead of active choice.",
+      "downstream_prompt_burden": "Prompt must include decision pressure during informational delay.",
+      "editorial_revision_burden": "Revise for micro-actions that reveal forecasted grief or denial.",
+      "cliche_taboo_warning": "Monologue-heavy waiting rooms with no decision consequences.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-WILD-EVIDENCE-SEARCH-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "evidence_search",
+      "environment_specific_causal_burden": "Exposure risk and distance from aid punish delay.",
+      "setting_operational_change": "Weather, terrain, and limited shelter force resource triage and route decisions.",
+      "false_portability_risk": "Writing wilderness as scenic wallpaper while characters act as if fully supplied.",
+      "continuity_burden": "Track chain-of-custody, contamination risk, and interpretation drift.",
+      "repair_burden": "Repair searches that find convenient answers without procedural cost.",
+      "downstream_prompt_burden": "Prompt must enforce incomplete evidence and inference uncertainty.",
+      "editorial_revision_burden": "Revise for hypothesis updates driven by concrete finds.",
+      "cliche_taboo_warning": "Treasure-hunt convenience where clues appear fully legible and decisive.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-WILD-FALSE-REASSURANCE-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "false_reassurance",
+      "environment_specific_causal_burden": "Exposure risk and distance from aid punish delay.",
+      "setting_operational_change": "Weather, terrain, and limited shelter force resource triage and route decisions.",
+      "false_portability_risk": "Writing wilderness as scenic wallpaper while characters act as if fully supplied.",
+      "continuity_burden": "Track who believed reassurance, who doubted it, and resulting exposure.",
+      "repair_burden": "Repair reassurance beats that soothe everyone without cost.",
+      "downstream_prompt_burden": "Prompt must embed mismatch between stated safety and actual risk.",
+      "editorial_revision_burden": "Revise for later contradiction when reassurances are tested.",
+      "cliche_taboo_warning": "Generic pep-talk cadence detached from concrete risk evidence.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-WILD-FORCED-CONFESSION-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "forced_confession",
+      "environment_specific_causal_burden": "Exposure risk and distance from aid punish delay.",
+      "setting_operational_change": "Weather, terrain, and limited shelter force resource triage and route decisions.",
+      "false_portability_risk": "Writing wilderness as scenic wallpaper while characters act as if fully supplied.",
+      "continuity_burden": "Track downstream trust and retaliation after compelled reveal.",
+      "repair_burden": "Repair confessions that resolve tension instantly without fallout.",
+      "downstream_prompt_burden": "Prompt must encode coercive mechanism and constrained alternatives.",
+      "editorial_revision_burden": "Revise to keep agency partial: speech under duress, not free catharsis.",
+      "cliche_taboo_warning": "Clean therapeutic confession arcs that ignore coercion mechanics.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-WILD-PREVIOLENCE-HUSH-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "previolence_hush",
+      "environment_specific_causal_burden": "Exposure risk and distance from aid punish delay.",
+      "setting_operational_change": "Weather, terrain, and limited shelter force resource triage and route decisions.",
+      "false_portability_risk": "Writing wilderness as scenic wallpaper while characters act as if fully supplied.",
+      "continuity_burden": "Track trigger thresholds and who recognizes or misses warning signs.",
+      "repair_burden": "Repair scenes that jump straight to violence without buildup logic.",
+      "downstream_prompt_burden": "Prompt must stage anticipation cues and aborted alternatives.",
+      "editorial_revision_burden": "Revise for escalating restraint signals rather than instant eruption.",
+      "cliche_taboo_warning": "Stylized stillness with no actionable threat geometry.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-WILD-PUBLIC-MASKING-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "public_masking",
+      "environment_specific_causal_burden": "Exposure risk and distance from aid punish delay.",
+      "setting_operational_change": "Weather, terrain, and limited shelter force resource triage and route decisions.",
+      "false_portability_risk": "Writing wilderness as scenic wallpaper while characters act as if fully supplied.",
+      "continuity_burden": "Track slips between performed role and private intention across witnesses.",
+      "repair_burden": "Repair beats where mask never costs anything or never cracks.",
+      "downstream_prompt_burden": "Prompt must include audience management and covert objective conflict.",
+      "editorial_revision_burden": "Revise for double-address dialogue (surface line + private payload).",
+      "cliche_taboo_warning": "Generic lying scenes with no audience-specific performance logic.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-WILD-STATUS-NEGOTIATION-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "status_negotiation",
+      "environment_specific_causal_burden": "Exposure risk and distance from aid punish delay.",
+      "setting_operational_change": "Weather, terrain, and limited shelter force resource triage and route decisions.",
+      "false_portability_risk": "Writing wilderness as scenic wallpaper while characters act as if fully supplied.",
+      "continuity_burden": "Track precedent-setting concessions and who can invoke them later.",
+      "repair_burden": "Repair negotiations that change tone without changing power terms.",
+      "downstream_prompt_burden": "Prompt must include symbolic moves and enforceable terms, not just emotion.",
+      "editorial_revision_burden": "Revise for leverage shifts tied to setting-specific signals.",
+      "cliche_taboo_warning": "Argument scenes mislabeled as status negotiation without tangible hierarchy change.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-WILD-SURVEILLANCE-HANDOFF-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "surveillance_handoff",
+      "environment_specific_causal_burden": "Exposure risk and distance from aid punish delay.",
+      "setting_operational_change": "Weather, terrain, and limited shelter force resource triage and route decisions.",
+      "false_portability_risk": "Writing wilderness as scenic wallpaper while characters act as if fully supplied.",
+      "continuity_burden": "Track blind windows, authority transfer, and interpretation mismatch.",
+      "repair_burden": "Repair handoffs written as frictionless baton passes.",
+      "downstream_prompt_burden": "Prompt must include coverage gaps and accountability transfer points.",
+      "editorial_revision_burden": "Revise for mistrust at the exact moment control changes hands.",
+      "cliche_taboo_warning": "Spy gloss where surveillance appears total and unerring.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    },
+    {
+      "record_id": "SLX-WILD-URGENT-INSTRUCTION-V1",
+      "scene_family": "wilderness_exposure",
+      "subtype": "urgent_instruction",
+      "environment_specific_causal_burden": "Exposure risk and distance from aid punish delay.",
+      "setting_operational_change": "Weather, terrain, and limited shelter force resource triage and route decisions.",
+      "false_portability_risk": "Writing wilderness as scenic wallpaper while characters act as if fully supplied.",
+      "continuity_burden": "Track who heard what, who complied, and what misunderstanding compounds later.",
+      "repair_burden": "Repair directives that sounded clear but produced divergent execution.",
+      "downstream_prompt_burden": "Prompt must force command transmission failures and recovery moves.",
+      "editorial_revision_burden": "Revise for command intent versus received intent at each beat.",
+      "cliche_taboo_warning": "Barking orders without transmission friction or listener-specific reinterpretation.",
+      "must_not_sound_like": [
+        "Treat this [family subtype] record as unready if...",
+        "For this [family subtype] revision...",
+        "Flag any [family subtype] passage where..."
+      ]
+    }
+  ]
+}
