@@ -98,6 +98,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "The environment should be audible in the dialogue\u2014not as described background but as active interference. shift logs recording everything that happens on the floor interrupts, muffles, redirects, or amplifies speech in ways that shape the conversation's outcome regardless of character intent.",
-  "pacing_effect": "The temporal structure should reflect how industrial sites process events\u2014some environments absorb quickly and forget; this one specifically uses lockout procedures constraining movement to ensure events persist, making the scene's pacing feel consequential rather than episodic."
+  "dialogue_effect": "Characters in active or decommissioned industrial sites with operational hazards speak in the gaps between machine cycles, shift changes, and alarm intervals\u2014timing is a physical constraint on exchange. Public-masking speech is a performance under observation: characters are simultaneously acting their cover and managing the real exchange underneath it.",
+  "pacing_effect": "The hazard clock of active or decommissioned industrial sites with operational hazards makes every hesitation visible\u2014characters who pause in the wrong moment reveal either courage or incompetence. The masking tempo makes every transition risky: moving between the public performance and the private operation requires a beat that belongs convincingly to both."
 }

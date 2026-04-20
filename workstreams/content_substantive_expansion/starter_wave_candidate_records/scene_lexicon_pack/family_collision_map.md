@@ -1,31 +1,39 @@
-# Family Collision Map — Sixth Corrective Pass
+# Family Collision Map — Seventh Corrective Pass
 
-## Merged-main reinspection
+## Pre-corrective reinspection (PR #4 state)
 
-The current merged-main staging pack still showed same-family body-field scaffold reuse before this corrective pass.
+The PR #4 staging pack fixed the action/interaction/continuity triad families but left `dialogue_effect` and `pacing_effect` untracked. The audit claimed same-family body collisions were zero, but this was only true for the 17 tracked fields—it missed the dialogue/pacing formula families.
 
-- Strongest same-family pair: `SLX-CERM-AFTERSHOCK-TRIAGE-V1` / `SLX-CERM-FORCED-CONFESSION-V1`
-- Shared normalized body-field skeletons: 9
-- Shared fields: action_affordances[1], action_affordances[2], interaction_affordances[0], interaction_affordances[1], interaction_affordances[2], continuity_risks[0], continuity_risks[2], cliche_or_taboo_signals[0], cliche_or_taboo_signals[2]
+- `dialogue_effect` formula family ("measuring words by weight") present in 5 records across 5 different families
+- `pacing_effect` formula family ("Time dilates at decision points") present in the same 5 records
+- `dialogue_effect` recurring final-sentence closers: peak of 6 records sharing identical closers
+- `pacing_effect` recurring final-sentence closers: peak of 6 records sharing identical closers
+- Same-family shared skeleton fields across the 17 previously-tracked fields: 0
 
-That pair is not special because of its surface nouns. It exposed the merged chassis problem: shared action scaffolds, shared interaction scaffolds, shared continuity carry-forward scaffolds, and repeated cliche diagnostics inside one family.
-
-## Revised staging result
+## Revised staging result (19 tracked fields including dialogue_effect and pacing_effect)
 
 - Strongest same-family pair after rewrite: none
-- Maximum shared normalized body-field skeletons across any same-family pair: 0
+- Maximum shared normalized body-field skeletons across any same-family pair: 0 (across all 19 tracked fields)
 
-The revised pack still allows finite editorial framings, but the current staging audit does not find any same-family pair reusing a normalized body-field scaffold across the targeted action, interaction, continuity, cliche, repair, or downstream-guidance fields.
+The revised pack achieves 100/100 unique dialogue_effect skeletons and 100/100 unique pacing_effect skeletons, with zero same-family or same-subtype collisions in either field.
 
 ## Named same-family exemplar
 
 `SLX-DOMP-URGENT-INSTRUCTION-V1` vs `SLX-DOMP-PUBLIC-MASKING-V1`
 
-- Merged main shared skeleton fields: cliche_or_taboo_signals[0], cliche_or_taboo_signals[2]
+- PR #4 shared skeleton fields (17 tracked): none
+- Revised shared skeleton fields (19 tracked): none
+
+## Named cross-family exemplar (dialogue/pacing formula pair)
+
+`SLX-DOMP-PUBLIC-MASKING-V1` vs `SLX-CERM-FORCED-CONFESSION-V1`
+
+- PR #4 shared: dialogue_effect formula family, pacing_effect formula family
 - Revised shared skeleton fields: none
 
 ## What changed
 
-- Removed the repeated family-level body recipes that reused the same action/action-revision/continuity logic with only subtype nouns swapped.
-- Reauthored the targeted body fields so records within one family no longer inherit the same hidden chassis.
-- Replaced opener-only reporting with normalized body-skeleton comparison so family-level reuse cannot hide behind different first clauses.
+- Removed the slot-substituted dialogue formula family that reused "measuring words by weight" across 5 families.
+- Removed the slot-substituted pacing formula family that reused "Time dilates at decision points" across 5 families.
+- Eliminated recurring final-sentence closers in both fields (reduced from peak-6 reuse to peak-1).
+- Extended the collision check to cover all 19 tracked fields so dialogue/pacing reuse cannot hide outside the audit's scope.

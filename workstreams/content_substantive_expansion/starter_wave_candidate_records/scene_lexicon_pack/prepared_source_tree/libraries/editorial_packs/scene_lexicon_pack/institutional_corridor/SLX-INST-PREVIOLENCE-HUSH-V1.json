@@ -98,6 +98,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "Let speech reveal competence or incompetence at reading the environment. Characters who understand form-filling as gatekeeping ritual speak differently from those who don't\u2014the gap should be audible before it's narrated.",
-  "pacing_effect": "The scene's rhythm should register as stop-start rather than smooth progression. logged movements creating audit trails creates intervals\u2014safe moments between dangerous ones\u2014and the pacing should make those intervals audible."
+  "dialogue_effect": "Characters in bureaucratic buildings with controlled access and jurisdictional boundaries manage two conversations at once: the exchange with the person in front of them and the exchange with the institution listening behind the wall. Quiet-before-violence dialogue is compressed: characters say in one sentence what would normally require a conversation, because the window for speech is closing.",
+  "pacing_effect": "Pacing in bureaucratic buildings with controlled access and jurisdictional boundaries is shaped by surveillance cycles: the building watches at regular intervals, and the gaps between those intervals are where action lives. Pre-violence pacing should feel like a countdown that does not announce its numbers\u2014characters sense the approach but cannot calibrate when it arrives."
 }

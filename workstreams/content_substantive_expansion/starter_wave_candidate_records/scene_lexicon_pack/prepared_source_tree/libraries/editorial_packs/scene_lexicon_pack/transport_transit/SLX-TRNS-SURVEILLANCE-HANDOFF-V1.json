@@ -98,6 +98,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "Speech in this configuration carries consequences the speakers didn't choose\u2014countdown clocks removing negotiation time means utterances are overheard, recorded, or interpreted by audiences the characters cannot control. Write dialogue as if every line has an unintended recipient.",
-  "pacing_effect": "The environment sets the metronome\u2014vehicle movement creating now-or-never decision points creates a rhythm that characters cannot override. Scenes paced against this external tempo feel forced; scenes paced with it feel inevitably tightening."
+  "dialogue_effect": "The moving register of stations, platforms, vehicles in motion, and boarding zones under schedule pressure means characters are literally being carried away from each conversation; what they say must land fast or not at all. In handoff scenes, verbal mistakes are not embarrassing, they are operationally lethal\u2014a single wrong word can blow the cover of everyone involved.",
+  "pacing_effect": "Schedule-bound tempo makes hesitation visible: characters in stations, platforms, vehicles in motion, and boarding zones under schedule pressure who wait too long miss the window the timetable briefly offered. Surveillance tempo creates a rhythm of anticipation: operatives are always pacing slightly ahead of the current moment, reading the target's next move before it happens."
 }

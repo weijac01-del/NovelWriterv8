@@ -1,6 +1,6 @@
 {
-  "test_version": "6.0",
-  "purpose": "staging regression cases for the sixth corrective pass that target body-field chassis reuse rather than opener cosmetics",
+  "test_version": "7.0",
+  "purpose": "staging regression cases for the seventh corrective pass that target body-field chassis reuse including dialogue_effect and pacing_effect",
   "cases": [
     {
       "id": "REGR-001",
@@ -59,7 +59,9 @@
         "repair_implication.repair_guidance",
         "downstream_uses[0].guidance",
         "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance"
+        "downstream_uses[2].guidance",
+        "dialogue_effect",
+        "pacing_effect"
       ],
       "threshold": 3
     },
@@ -85,7 +87,9 @@
         "repair_implication.repair_guidance",
         "downstream_uses[0].guidance",
         "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance"
+        "downstream_uses[2].guidance",
+        "dialogue_effect",
+        "pacing_effect"
       ],
       "max_shared_fields": 0
     },
@@ -111,7 +115,9 @@
         "repair_implication.repair_guidance",
         "downstream_uses[0].guidance",
         "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance"
+        "downstream_uses[2].guidance",
+        "dialogue_effect",
+        "pacing_effect"
       ],
       "max_shared_fields": 0
     },
@@ -176,7 +182,9 @@
         "repair_implication.repair_guidance",
         "downstream_uses[0].guidance",
         "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance"
+        "downstream_uses[2].guidance",
+        "dialogue_effect",
+        "pacing_effect"
       ],
       "max_shared_fields": 0
     },
@@ -205,7 +213,97 @@
         "repair_implication.repair_guidance",
         "downstream_uses[0].guidance",
         "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance"
+        "downstream_uses[2].guidance",
+        "dialogue_effect",
+        "pacing_effect"
+      ],
+      "max_shared_fields": 0
+    },
+    {
+      "id": "REGR-011",
+      "name": "dialogue_effect_formula_family_absent",
+      "method": "substring_scan",
+      "field": "dialogue_effect",
+      "forbidden_substrings": [
+        "measuring words by weight",
+        "Every unnecessary syllable costs something specific",
+        "should feel like characters are measuring",
+        "the reader should feel that economy"
+      ],
+      "expected_matches": 0
+    },
+    {
+      "id": "REGR-012",
+      "name": "pacing_effect_formula_family_absent",
+      "method": "substring_scan",
+      "field": "pacing_effect",
+      "forbidden_substrings": [
+        "Time dilates at decision points and compresses during execution",
+        "makes every choice feel slower than the action it produces",
+        "The reader should experience the weight of each decision"
+      ],
+      "expected_matches": 0
+    },
+    {
+      "id": "REGR-013",
+      "name": "dialogue_effect_skeleton_peak_equal_1",
+      "method": "normalized_skeleton_peak",
+      "tracked_fields": [
+        "dialogue_effect"
+      ],
+      "threshold": 1
+    },
+    {
+      "id": "REGR-014",
+      "name": "pacing_effect_skeleton_peak_equal_1",
+      "method": "normalized_skeleton_peak",
+      "tracked_fields": [
+        "pacing_effect"
+      ],
+      "threshold": 1
+    },
+    {
+      "id": "REGR-015",
+      "name": "dialogue_effect_final_sentence_peak_equal_1",
+      "method": "final_sentence_peak",
+      "field": "dialogue_effect",
+      "threshold": 1
+    },
+    {
+      "id": "REGR-016",
+      "name": "pacing_effect_final_sentence_peak_equal_1",
+      "method": "final_sentence_peak",
+      "field": "pacing_effect",
+      "threshold": 1
+    },
+    {
+      "id": "REGR-017",
+      "name": "domp_masking_vs_cerm_confession_no_shared_body_skeletons",
+      "method": "exemplar_pair_normalized_skeleton_comparison",
+      "records": [
+        "SLX-DOMP-PUBLIC-MASKING-V1",
+        "SLX-CERM-FORCED-CONFESSION-V1"
+      ],
+      "tracked_fields": [
+        "action_affordances[0]",
+        "action_affordances[1]",
+        "action_affordances[2]",
+        "interaction_affordances[0]",
+        "interaction_affordances[1]",
+        "interaction_affordances[2]",
+        "continuity_risks[0]",
+        "continuity_risks[1]",
+        "continuity_risks[2]",
+        "cliche_or_taboo_signals[0]",
+        "cliche_or_taboo_signals[1]",
+        "cliche_or_taboo_signals[2]",
+        "repair_implication.downstream_use",
+        "repair_implication.repair_guidance",
+        "downstream_uses[0].guidance",
+        "downstream_uses[1].guidance",
+        "downstream_uses[2].guidance",
+        "dialogue_effect",
+        "pacing_effect"
       ],
       "max_shared_fields": 0
     }

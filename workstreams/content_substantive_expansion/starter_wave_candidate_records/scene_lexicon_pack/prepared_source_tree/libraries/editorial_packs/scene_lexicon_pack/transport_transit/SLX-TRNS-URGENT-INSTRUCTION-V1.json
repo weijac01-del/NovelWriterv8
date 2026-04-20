@@ -98,6 +98,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "Let speech reveal competence or incompetence at reading the environment. Characters who understand jurisdiction changing with each stop speak differently from those who don't\u2014the gap should be audible before it's narrated.",
-  "pacing_effect": "The scene's rhythm should register as stop-start rather than smooth progression. countdown clocks removing negotiation time creates intervals\u2014safe moments between dangerous ones\u2014and the pacing should make those intervals audible."
+  "dialogue_effect": "Conversation in stations, platforms, vehicles in motion, and boarding zones under schedule pressure should feel like it is being edited by the schedule\u2014cut short, resumed, interrupted, and timed to the setting's own pulse. In urgent scenes, the most telling dialogue is the instruction that is questioned\u2014it reveals where trust, expertise, or authority has broken down.",
+  "pacing_effect": "The rhythm of stations, platforms, vehicles in motion, and boarding zones under schedule pressure should feel externally driven and countdown-shaped\u2014the scene accelerates toward a departure that will happen whether or not the characters are ready. Urgent-instruction pacing creates a rhythm of diminishing options: each executed command closes alternatives, and that narrowing is the scene's forward momentum."
 }

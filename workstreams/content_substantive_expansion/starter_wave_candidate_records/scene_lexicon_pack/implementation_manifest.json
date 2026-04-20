@@ -1,10 +1,10 @@
 {
-  "manifest_version": "6.0",
+  "manifest_version": "7.0",
   "package": "scene_lexicon_pack",
   "status": "staging_only",
   "record_count": 100,
-  "corrective_pass": "sixth",
-  "comparison_baseline": "merged main fifth corrective pass",
+  "corrective_pass": "seventh",
+  "comparison_baseline": "PR #4 sixth corrective pass",
   "structural_claims": {
     "merged_main_action_triad_family_present": true,
     "merged_main_interaction_triad_family_present": true,
@@ -15,7 +15,13 @@
     "revised_same_subtype_body_scaffold_reuse_detected": false,
     "revised_same_family_body_scaffold_reuse_detected": false,
     "revised_repair_macro_skeleton_peak_below_two": true,
-    "generator_like_reuse_materially_reduced": true
+    "generator_like_reuse_materially_reduced": true,
+    "pr4_dialogue_formula_family_present": true,
+    "pr4_pacing_formula_family_present": true,
+    "revised_dialogue_formula_family_removed": true,
+    "revised_pacing_formula_family_removed": true,
+    "audit_tracks_dialogue_effect": true,
+    "audit_tracks_pacing_effect": true
   },
   "metrics": {
     "merged_main_max_5word_peak": 100,
@@ -25,17 +31,27 @@
     "revised_max_5word_peak": 10,
     "revised_max_skeleton_peak": 3,
     "revised_same_subtype_shared_skeleton_fields_max": 0,
-    "revised_same_family_shared_skeleton_fields_max": 0
+    "revised_same_family_shared_skeleton_fields_max": 0,
+    "pr4_dialogue_formula_hits": 5,
+    "pr4_pacing_formula_hits": 5,
+    "pr4_dialogue_final_sentence_peak": 6,
+    "pr4_pacing_final_sentence_peak": 6,
+    "revised_dialogue_skeleton_peak": 1,
+    "revised_pacing_skeleton_peak": 1,
+    "revised_dialogue_final_sentence_peak": 1,
+    "revised_pacing_final_sentence_peak": 1,
+    "revised_tracked_field_count": 19
   },
   "remaining_limitations": [
     "The revised pack is still staging-only and has not been promoted, runtime-validated, or exercised by live code paths.",
-    "Five-word starter peaks still reach 10 in some fields because the rewrite keeps a finite set of editorial framings; the stronger control is the normalized body-skeleton audit, whose revised global peak is 3, whose repair/downstream guidance peak is 1, and whose same-family/same-subtype collision maxima are 0.",
-    "Human editorial review is still required for prose quality, factual judgment about scene craft claims, and downstream usefulness in prompt shaping or diagnostics.",
-    "Linked construct targets and support-strength values were not revalidated outside this staging-only corrective pass."
+    "Five-word starter peaks still reach 10 in some previously-tracked fields; the stronger control is the normalized body-skeleton audit across all 19 tracked fields.",
+    "Human editorial review is still required for prose quality, factual judgment about scene craft claims, and downstream usefulness.",
+    "Linked construct targets and support-strength values were not revalidated outside this staging-only corrective pass.",
+    "The dialogue_effect and pacing_effect rewrites achieve 100/100 unique skeletons and zero same-family/same-subtype collisions, but editorial quality of individual records still requires human review."
   ],
   "promotion_readiness": false,
   "integration_readiness": false,
   "human_review_required": true,
   "validator_implementation_required": true,
-  "notes": "This sixth corrective pass reauthored the targeted body fields across all 100 staged records, removed the merged-main action/interaction/continuity triad families, and replaced opener-only checks with normalized skeleton, same-family, same-subtype, and repair-macro collision reporting. It does not claim runtime readiness or full editorial perfection."
+  "notes": "This seventh corrective pass extended the audit to cover dialogue_effect and pacing_effect, removed the slot-substituted dialogue/pacing formula families (5 records each) and the recurring final-sentence closers (peaks of 6) from PR #4, and reauthored both fields across all 100 staged records so every record has a unique skeleton. It does not claim runtime readiness or full editorial perfection."
 }

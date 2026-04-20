@@ -98,6 +98,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "Characters here speak under compression\u2014noise levels forcing physical proximity for communication limits what can be said aloud, so subtext does the operational work. The reader should hear two conversations: the spoken one and the real one running beneath it.",
-  "pacing_effect": "Time here is environmental, not dramatic. contamination zones creating hard boundaries determines how long characters have, when pauses are safe, and when stillness becomes dangerous. Let the environment's clock govern the scene rather than emotional arc alone."
+  "dialogue_effect": "Industrial noise reshapes dialogue\u2014characters in active or decommissioned industrial sites with operational hazards must shout essentials and abandon nuance to the machinery. The triage register forces characters to prioritize communication the same way they prioritize casualties\u2014what matters most gets said first.",
+  "pacing_effect": "Industrial pacing is machine-set\u2014active or decommissioned industrial sites with operational hazards provides a tempo of shift changes, equipment cycles, and safety windows that characters must work inside. Post-crisis tempo separates the immediate response from the longer reckoning; the scene should feel the transition from emergency speed to assessment speed."
 }

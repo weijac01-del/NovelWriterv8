@@ -98,6 +98,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "The dialogue should make audible the distinction between characters who control the constraint of stranger density preventing private exchange and those controlled by it. Power here is visible in who gets to set the terms of exchange.",
-  "pacing_effect": "The scene's rhythm is determined by what jurisdiction changing with each stop allows characters to observe. Information arrives in environmental intervals\u2014gaps between noise, moments of visibility between obstructions\u2014and pacing should follow this episodic structure."
+  "dialogue_effect": "In stations, platforms, vehicles in motion, and boarding zones under schedule pressure, the background announcements and operational noise create a rhythm that dialogue must fit inside or be lost. In the masking scene, dialogue reveals competence through what is not said\u2014the best operators communicate essential information without ever breaking the social performance.",
+  "pacing_effect": "The transit clock of stations, platforms, vehicles in motion, and boarding zones under schedule pressure is mechanical and indifferent\u2014it does not wait for characters to finish, and that indifference creates the scene's primary tension. Masking tempo creates a rhythm of divided attention: characters must pace their cognitive resources between maintaining the surface and executing the hidden agenda."
 }

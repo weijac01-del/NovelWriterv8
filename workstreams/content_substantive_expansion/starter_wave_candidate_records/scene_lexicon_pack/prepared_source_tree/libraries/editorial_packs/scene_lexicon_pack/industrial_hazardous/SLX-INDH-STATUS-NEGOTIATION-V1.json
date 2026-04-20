@@ -98,6 +98,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "Dialogue should register the physical constraint of the environment. Characters in industrial sites where contamination zones creating hard boundaries applies cannot speak freely\u2014volume, timing, and register are all environmentally determined rather than character-chosen.",
-  "pacing_effect": "Pace through constraint: shift logs recording everything that happens on the floor creates natural acceleration (when the window is closing) and forced deceleration (when the environment blocks forward motion). Neither is character-chosen\u2014both are spatial."
+  "dialogue_effect": "In active or decommissioned industrial sites with operational hazards, the gap between what characters mean and what gets heard is widened by noise, distance, and protective equipment. Status speech reveals its stakes through rhythm: the person controlling the pace of the conversation is usually controlling the negotiation.",
+  "pacing_effect": "In active or decommissioned industrial sites with operational hazards, the gap between thinking and acting is measured in physical risk; the pacing should make that translation cost visible. The status register creates a tempo of assessment: characters pause to evaluate, advance to test, and retreat to regroup, and those cycles are the scene's rhythm."
 }

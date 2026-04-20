@@ -98,6 +98,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "Conversation in this scene should feel rationed. bystander phones recording without consent limits the available speaking time, speaking volume, or speaking privacy\u2014and characters who waste their limited allocation should feel the cost immediately.",
-  "pacing_effect": "Pacing here comes from the gap between character readiness and environmental permission. Characters may be ready to act, but crowd momentum overriding individual intent determines when action is possible\u2014the delay itself generates the scene's distinctive rhythm."
+  "dialogue_effect": "The public register of streets, markets, plazas, and mixed-use blocks with constant witness churn means every exchange could become evidence, rumor, or viral content\u2014characters speak under that awareness. Evidence speech is constrained by what can be proved versus what is merely suspected\u2014characters must manage the gap between belief and demonstration in every exchange.",
+  "pacing_effect": "In streets, markets, plazas, and mixed-use blocks with constant witness churn, pacing comes from exposure windows\u2014how long characters can remain in one spot before the crowd's attention makes staying dangerous. Search pacing is constrained by what the evidence requires: some findings demand immediate action, others demand patient analysis, and the scene must shift tempo accordingly."
 }

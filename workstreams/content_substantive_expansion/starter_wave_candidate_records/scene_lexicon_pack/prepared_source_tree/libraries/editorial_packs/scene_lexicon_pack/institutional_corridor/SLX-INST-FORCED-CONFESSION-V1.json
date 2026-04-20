@@ -98,6 +98,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "Speech in this configuration carries consequences the speakers didn't choose\u2014logged movements creating audit trails means utterances are overheard, recorded, or interpreted by audiences the characters cannot control. Write dialogue as if every line has an unintended recipient.",
-  "pacing_effect": "The environment sets the metronome\u2014jurisdictional boundaries splitting authority mid-conversation creates a rhythm that characters cannot override. Scenes paced against this external tempo feel forced; scenes paced with it feel inevitably tightening."
+  "dialogue_effect": "What makes speech in bureaucratic buildings with controlled access and jurisdictional boundaries distinctive is the institutional echo\u2014statements made here travel through systems, not just between people. Characters forced to speak reveal more in their hesitations than in their statements\u2014the dialogue should give equal weight to what is resisted and what is surrendered.",
+  "pacing_effect": "Institutional tempo creates a distinctive pressure: characters must act within administrative windows that close without warning. Confession pacing should feel asymmetric: the interrogator controls the tempo, and the confessor's attempts to set their own pace are themselves revealing."
 }

@@ -98,6 +98,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "The environment should be audible in the dialogue\u2014not as described background but as active interference. jurisdiction changing with each stop interrupts, muffles, redirects, or amplifies speech in ways that shape the conversation's outcome regardless of character intent.",
-  "pacing_effect": "The temporal structure should reflect how transit hubs process events\u2014some environments absorb quickly and forget; this one specifically uses countdown clocks removing negotiation time to ensure events persist, making the scene's pacing feel consequential rather than episodic."
+  "dialogue_effect": "In stations, platforms, vehicles in motion, and boarding zones under schedule pressure, speech is compressed by schedule: the window for exchange is set by arrival and departure, not by the speakers' needs. The wait strips dialogue of its usual forward motion\u2014characters circle, repeat, and stall because arriving at the point means arriving at the news.",
+  "pacing_effect": "The rhythm of stations, platforms, vehicles in motion, and boarding zones under schedule pressure is governed by arrival and departure: the scene has a hard endpoint that characters cannot negotiate. Bad-news pacing creates a rhythm of checking: characters repeatedly assess whether the moment has arrived, and each false alarm resets their composure."
 }

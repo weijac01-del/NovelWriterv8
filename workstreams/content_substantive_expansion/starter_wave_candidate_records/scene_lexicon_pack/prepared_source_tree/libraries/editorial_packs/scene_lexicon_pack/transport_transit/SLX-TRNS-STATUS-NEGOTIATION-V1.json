@@ -98,6 +98,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "Dialogue in this configuration operates on a timer. vehicle movement creating now-or-never decision points creates pressure to conclude before conditions change\u2014characters speak with the urgency of people who know their window for communication is narrowing.",
-  "pacing_effect": "Write the scene's movement as a series of committed steps rather than continuous flow. stranger density preventing private exchange means each forward move is irrevocable\u2014characters cannot retreat once they advance\u2014giving each beat the weight of permanence."
+  "dialogue_effect": "Transit dialogue is inherently incomplete\u2014characters in stations, platforms, vehicles in motion, and boarding zones under schedule pressure are always mid-journey, and their conversations reflect that unfinished quality. In status scenes, the most important dialogue is the offer that is rejected\u2014the rejection reveals the actual power structure more clearly than any acceptance would.",
+  "pacing_effect": "In stations, platforms, vehicles in motion, and boarding zones under schedule pressure, the gap between stops is a closed system: characters have exactly that long to act, and the next stop resets the board. Negotiation tempo creates a rhythm of revelation: each new piece of information changes the balance and therefore the speed at which both parties want to proceed."
 }

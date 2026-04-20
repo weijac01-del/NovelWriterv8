@@ -1,31 +1,31 @@
-# Subtype Collision Map — Sixth Corrective Pass
+# Subtype Collision Map — Seventh Corrective Pass
 
-## Merged-main reinspection
+## Pre-corrective reinspection (PR #4 state)
 
-The current merged-main staging pack still showed same-subtype scaffold reuse across families before this corrective pass.
+The PR #4 staging pack fixed the action/interaction/continuity triad families but left `dialogue_effect` and `pacing_effect` untracked. Five records sharing the same subtype with different families all carried identical dialogue/pacing formula programs.
 
-- Strongest same-subtype pair: `SLX-CERM-FALSE-REASSURANCE-V1` / `SLX-TRNS-FALSE-REASSURANCE-V1`
-- Shared normalized body-field skeletons: 7
-- Shared fields: action_affordances[1], interaction_affordances[0], continuity_risks[1], continuity_risks[2], cliche_or_taboo_signals[0], cliche_or_taboo_signals[1], cliche_or_taboo_signals[2]
+- `dialogue_effect` formula family present in 5 records, each from a different family
+- `pacing_effect` formula family present in the same 5 records
+- Recurring dialogue final-sentence closers: peak of 6 records reusing the same closer
+- Recurring pacing final-sentence closers: peak of 6 records reusing the same closer
+- Same-subtype shared skeleton fields across the 17 previously-tracked fields: 0
 
-This was the slot-substitution defect the prior pass failed to remove: the subtype nouns changed, but the body-field program kept recurring across families.
-
-## Revised staging result
+## Revised staging result (19 tracked fields including dialogue_effect and pacing_effect)
 
 - Strongest same-subtype pair after rewrite: none
-- Maximum shared normalized body-field skeletons across any same-subtype pair: 0
+- Maximum shared normalized body-field skeletons across any same-subtype pair: 0 (across all 19 tracked fields)
 
-The revised staging audit does not find any same-subtype pair reusing a normalized body scaffold in the targeted fields.
+The revised pack achieves unique dialogue_effect and pacing_effect skeletons for all 100 records, with zero same-subtype collisions.
 
 ## Named cross-family exemplar
 
 `SLX-DOMP-URGENT-INSTRUCTION-V1` vs `SLX-URBN-URGENT-INSTRUCTION-V1`
 
-- Merged main shared skeleton fields: continuity_risks[1], cliche_or_taboo_signals[1], cliche_or_taboo_signals[2]
-- Revised shared skeleton fields: none
+- PR #4 shared skeleton fields (17 tracked): none
+- Revised shared skeleton fields (19 tracked): none
 
 ## What changed
 
-- Removed the repeated subtype triad recipes from action, interaction, and continuity fields.
-- Reauthored cliche, repair, and downstream guidance so same-subtype pairs no longer ride the same sentence program with different family nouns.
-- Added same-subtype normalized skeleton comparison to the staging audit so noun substitution cannot masquerade as variety.
+- Removed the slot-substituted dialogue/pacing formula families that appeared across different families sharing the same subtype.
+- Eliminated recurring final-sentence closers that were reused across same-subtype pairs.
+- Extended the subtype collision check from 17 to 19 tracked fields so dialogue_effect and pacing_effect scaffold reuse cannot pass through undetected.

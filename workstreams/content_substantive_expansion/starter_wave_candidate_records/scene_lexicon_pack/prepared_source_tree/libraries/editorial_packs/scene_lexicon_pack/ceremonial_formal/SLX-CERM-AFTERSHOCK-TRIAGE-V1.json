@@ -98,6 +98,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "Speech in this configuration carries consequences the speakers didn't choose\u2014witness hierarchy constraining who may speak means utterances are overheard, recorded, or interpreted by audiences the characters cannot control. Write dialogue as if every line has an unintended recipient.",
-  "pacing_effect": "The environment sets the metronome\u2014protocol timing overriding urgency creates a rhythm that characters cannot override. Scenes paced against this external tempo feel forced; scenes paced with it feel inevitably tightening."
+  "dialogue_effect": "Ceremony strips dialogue of the safety of informality\u2014every word uttered in ritual halls, sanctioned gatherings, and protocol-bound assemblies arrives pre-weighted by the occasion. Under triage pressure, the order in which characters speak reveals who still has standing and who has lost it.",
+  "pacing_effect": "Ceremony imposes its own clock on the scene\u2014ritual halls, sanctioned gatherings, and protocol-bound assemblies determines when characters may act, and the intervals between permissions are where tension accumulates. Post-crisis pacing should make visible the difference between characters who have regained their bearings and those who have not\u2014the uneven tempo is the scene's real content."
 }

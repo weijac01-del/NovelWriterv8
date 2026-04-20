@@ -98,6 +98,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "The dialogue's architecture should mirror the environment's constraints. Short exchanges where form-filling as gatekeeping ritual demands brevity; indirect exchanges where it demands circumspection; desperate exchanges where it's about to remove the opportunity to speak entirely.",
-  "pacing_effect": "The scene's pace should feel externally governed\u2014characters experiencing it as imposed tempo rather than chosen speed. logged movements creating audit trails creates the constraint; anticipatory dread distorts all other activity creates the pressure against that constraint."
+  "dialogue_effect": "In bureaucratic buildings with controlled access and jurisdictional boundaries, every word is potentially documented; characters speak with the awareness that their dialogue may outlive the conversation. Under the weight of pending news, verbal exchange becomes a negotiation over who will be the one to say it, who will hear it first, and who gets to not know a little longer.",
+  "pacing_effect": "The pace of bureaucratic buildings with controlled access and jurisdictional boundaries is set by bureaucracy: approvals, shift changes, access windows, and processing delays all create the scene's rhythm. Characters waiting for feared news pace themselves differently: some fill time, some freeze, some busy themselves\u2014and that variation creates the scene's polyrhythm."
 }

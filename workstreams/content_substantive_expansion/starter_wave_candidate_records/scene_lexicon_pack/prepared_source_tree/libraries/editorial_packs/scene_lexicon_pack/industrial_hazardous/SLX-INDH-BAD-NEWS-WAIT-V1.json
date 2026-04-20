@@ -98,6 +98,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "Write dialogue as negotiation with the space itself. Characters are not just talking to each other but talking around lockout procedures constraining movement\u2014the constraint is an invisible third party in every exchange.",
-  "pacing_effect": "Let anticipatory dread distorts all other activity create the scene's forward pull while noise levels forcing physical proximity for communication creates resistance. The resulting pace is the friction between wanting to move faster and being unable to\u2014a tempo of constrained urgency."
+  "dialogue_effect": "In active or decommissioned industrial sites with operational hazards, speech competes with equipment; the environment actively interferes with communication, turning every exchange into a physical effort. Bad-news dialogue is shaped by anticipation\u2014characters are editing their speech in real time, preparing for the version of reality they do not yet know.",
+  "pacing_effect": "The rhythm of active or decommissioned industrial sites with operational hazards is operational: move-during-safe-windows, freeze-during-hazard-peaks, and the tension lives in the transitions between those states. The waiting tempo makes ordinary duration feel distorted: routine events (a phone ringing, a door opening) temporarily accelerate the scene before the wait reasserts itself."
 }

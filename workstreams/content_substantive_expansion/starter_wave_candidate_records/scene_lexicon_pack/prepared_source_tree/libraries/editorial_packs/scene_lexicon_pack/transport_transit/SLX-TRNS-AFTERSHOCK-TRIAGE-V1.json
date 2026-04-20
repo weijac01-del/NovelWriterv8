@@ -98,6 +98,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "Characters here speak with awareness of aftermath. countdown clocks removing negotiation time means today's conversation will be tomorrow's evidence, precedent, or weapon\u2014and that awareness should audibly shape every word choice.",
-  "pacing_effect": "Pacing should reveal the difference between perceived time and actual time. Under the influence of triage forces visible ranking of losses, characters experience time as distorted by vehicle movement creating now-or-never decision points\u2014and the prose should replicate rather than merely describe that distortion."
+  "dialogue_effect": "Transit dialogue is governed by the clock\u2014in stations, platforms, vehicles in motion, and boarding zones under schedule pressure, characters speak against a departure that will end the conversation whether they are ready or not. Triage speech reveals character hierarchy more honestly than any backstory could\u2014the crisis strips verbal performance down to operational reality.",
+  "pacing_effect": "Transit pacing is schedule-bound\u2014stations, platforms, vehicles in motion, and boarding zones under schedule pressure provides an immovable departure time that compresses every scene beat into the available window. The aftershock register makes every pause feel like a decision\u2014standing still is not resting, it is choosing what to address next."
 }

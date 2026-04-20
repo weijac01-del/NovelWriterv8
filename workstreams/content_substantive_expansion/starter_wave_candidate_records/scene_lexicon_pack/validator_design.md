@@ -1,18 +1,20 @@
-# Validator Design — Sixth Corrective Pass
+# Validator Design — Seventh Corrective Pass
 
 ## Purpose
 
-The staging audit now targets the actual remaining defect on merged main: body-field chassis reuse after noun substitution.
+The staging audit targets body-field chassis reuse after noun substitution, now extended to include `dialogue_effect` and `pacing_effect` which PR #4 left untracked.
 
-## Tracked fields
+## Tracked fields (19 total)
 
-- `action_affordances`
-- `interaction_affordances`
-- `continuity_risks`
-- `cliche_or_taboo_signals`
+- `action_affordances[0..2]`
+- `interaction_affordances[0..2]`
+- `continuity_risks[0..2]`
+- `cliche_or_taboo_signals[0..2]`
 - `repair_implication.downstream_use`
 - `repair_implication.repair_guidance`
-- `downstream_uses[].guidance`
+- `downstream_uses[0..2].guidance`
+- `dialogue_effect`
+- `pacing_effect`
 
 ## Detection layers
 
@@ -22,10 +24,17 @@ Flag any record that still starts the legacy body programs:
 - `Navigate authority when … / Manage competing priorities … / Sustain trust when …`
 - `Track what characters learn … / Record which relationships shifted … / Preserve the consequences …`
 
-### 2. Five-word starter peaks (secondary signal)
-Measure repeated first-five-word peaks per tracked field, but do not treat unique openers as proof of substance. This pass reduced the global peak from 100 on merged main to 10 in the revised staging pack.
+### 2. Dialogue/pacing formula-family scan
+Flag any record whose `dialogue_effect` or `pacing_effect` still contains slot-substituted formula programs. The PR #4 formula families were:
+- dialogue: `Speech in [family] under the pressure of [X] should feel like characters are measuring words by weight…`
+- pacing: `Time dilates at decision points and compresses during execution—[X] makes every choice feel slower…`
 
-### 3. Normalized body-skeleton signatures (primary signal)
+Also flag recurring final-sentence closers reused across more than 2 records.
+
+### 3. Five-word starter peaks (secondary signal)
+Measure repeated first-five-word peaks per tracked field, but do not treat unique openers as proof of substance. The current peak across previously-tracked fields is 10; the peak across dialogue_effect and pacing_effect is 2.
+
+### 4. Normalized body-skeleton signatures (primary signal)
 For each targeted string:
 1. lowercase
 2. preserve function words and punctuation
@@ -34,19 +43,19 @@ For each targeted string:
 
 This catches sentence-program reuse after family nouns, subtype nouns, or constraint nouns have been swapped.
 
-### 4. Same-family collision check
-Compare normalized skeletons pairwise for every same-family pair across all targeted fields.
+### 5. Same-family collision check
+Compare normalized skeletons pairwise for every same-family pair across all 19 tracked fields.
 
-- Merged-main maximum shared skeleton fields: 9
+- Pre-corrective maximum shared skeleton fields: 9
 - Revised maximum shared skeleton fields: 0
 
-### 5. Same-subtype collision check
-Compare normalized skeletons pairwise for every same-subtype pair across all targeted fields.
+### 6. Same-subtype collision check
+Compare normalized skeletons pairwise for every same-subtype pair across all 19 tracked fields.
 
-- Merged-main maximum shared skeleton fields: 7
+- Pre-corrective maximum shared skeleton fields: 7
 - Revised maximum shared skeleton fields: 0
 
-### 6. Repair/editorial macro check
+### 7. Repair/editorial macro check
 Apply the same starter-peak and normalized-skeleton logic to:
 - `repair_implication.downstream_use`
 - `repair_implication.repair_guidance`
@@ -54,21 +63,37 @@ Apply the same starter-peak and normalized-skeleton logic to:
 
 This prevents the audit from being satisfied by rotating imperative/editorial macros with new nouns.
 
+### 8. Dialogue/pacing skeleton uniqueness check
+Apply the same normalized-skeleton logic to:
+- `dialogue_effect`
+- `pacing_effect`
+
+This prevents the audit from being satisfied while these fields carry slot-substituted sentence programs or recurring final-sentence closers.
+
 ## Acceptance rules for this staging package
 
 A revised staged pack passes this corrective audit only if:
 1. legacy action/interaction/continuity triad hits are all zero
-2. same-family maximum shared normalized skeleton fields is zero
-3. same-subtype maximum shared normalized skeleton fields is zero
-4. normalized skeleton peak across the targeted fields stays at or below 3 records globally
-5. repair/downstream guidance fields do not exceed a normalized skeleton peak of 1
+2. dialogue/pacing formula-family hits are all zero
+3. same-family maximum shared normalized skeleton fields is zero (across all 19 tracked fields)
+4. same-subtype maximum shared normalized skeleton fields is zero (across all 19 tracked fields)
+5. normalized skeleton peak across the previously-tracked fields stays at or below 3 records globally
+6. repair/downstream guidance fields do not exceed a normalized skeleton peak of 1
+7. dialogue_effect and pacing_effect do not exceed a normalized skeleton peak of 1
+8. dialogue_effect and pacing_effect final-sentence reuse does not exceed 1
 
 ## Current staged result
 
 - Legacy triad hits: 0 / 0 / 0
-- Global normalized skeleton peak: 3
-- Same-family shared-skeleton maximum: 0
-- Same-subtype shared-skeleton maximum: 0
+- Dialogue formula hits: 0
+- Pacing formula hits: 0
+- Global normalized skeleton peak (previously-tracked fields): 3
+- Dialogue_effect normalized skeleton peak: 1
+- Pacing_effect normalized skeleton peak: 1
+- Dialogue_effect final-sentence peak: 1
+- Pacing_effect final-sentence peak: 1
+- Same-family shared-skeleton maximum (19 fields): 0
+- Same-subtype shared-skeleton maximum (19 fields): 0
 - Repair/downstream normalized skeleton peak: 1
 
 Human editorial review is still required; this validator only addresses structural reuse, not prose quality or runtime effectiveness.

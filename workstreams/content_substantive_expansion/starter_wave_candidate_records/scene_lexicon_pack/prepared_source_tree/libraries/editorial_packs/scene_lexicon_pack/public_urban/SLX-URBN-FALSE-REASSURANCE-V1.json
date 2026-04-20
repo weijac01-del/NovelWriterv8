@@ -98,6 +98,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "The dialogue's architecture should mirror the environment's constraints. Short exchanges where exit routes depending on traffic and pedestrian flow demands brevity; indirect exchanges where it demands circumspection; desperate exchanges where it's about to remove the opportunity to speak entirely.",
-  "pacing_effect": "The scene's pace should feel externally governed\u2014characters experiencing it as imposed tempo rather than chosen speed. bystander phones recording without consent creates the constraint; the gap between stated safety and actual risk widens visibly creates the pressure against that constraint."
+  "dialogue_effect": "Dialogue in streets, markets, plazas, and mixed-use blocks with constant witness churn is mobile: characters talk while walking, dodging, and scanning, and the movement reshapes what can be communicated. Characters who reassure falsely speak more carefully than those who reassure honestly\u2014the effort of maintaining the fiction is itself a tell.",
+  "pacing_effect": "Crowd rhythms and traffic patterns create a natural tempo\u2014in streets, markets, plazas, and mixed-use blocks with constant witness churn, the density of people on the street determines when movement is easy and when it is constrained. False-reassurance pacing is governed by information management: the tempo changes whenever new facts threaten to reach the person being shielded."
 }

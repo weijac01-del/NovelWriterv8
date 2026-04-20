@@ -98,6 +98,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "Conversation in this scene should feel rationed. countdown clocks removing negotiation time limits the available speaking time, speaking volume, or speaking privacy\u2014and characters who waste their limited allocation should feel the cost immediately.",
-  "pacing_effect": "Pacing here comes from the gap between character readiness and environmental permission. Characters may be ready to act, but vehicle movement creating now-or-never decision points determines when action is possible\u2014the delay itself generates the scene's distinctive rhythm."
+  "dialogue_effect": "What stations, platforms, vehicles in motion, and boarding zones under schedule pressure does to conversation is make it urgent by default\u2014the environment provides a deadline that characters cannot negotiate away. Forced dialogue strips characters of verbal autonomy: they speak not because they choose to but because the alternative costs more, and that calculus should be visible.",
+  "pacing_effect": "Transit tempo creates urgency through finality: once the vehicle moves, the current configuration of people and opportunities dissolves. Confession tempo creates a rhythm of approach-and-retreat: characters edge toward the central truth, pull back, and are pushed forward again by the interrogator's pressure."
 }

@@ -98,6 +98,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "The dialogue constraint: characters know that waiting time as bureaucratic weapon makes certain statements permanent in ways that other settings wouldn't. What's said here cannot be unsaid because the environment preserves it.",
-  "pacing_effect": "Structure time so that the longest beats are the most charged. form-filling as gatekeeping ritual means waiting is not neutral\u2014it accumulates cost\u2014so the scene's slowest moments should carry the highest pressure, not the fastest ones."
+  "dialogue_effect": "In bureaucratic buildings with controlled access and jurisdictional boundaries, silence is a bureaucratic tool\u2014withholding speech is as powerful as deploying it, and both carry procedural consequences. The mask changes what verbal mistakes cost: in private, a wrong word is correctable; in public, a wrong word is evidence.",
+  "pacing_effect": "The bureaucratic clock of bureaucratic buildings with controlled access and jurisdictional boundaries makes urgency feel procedural\u2014characters experience time pressure through forms, queues, and approval chains. Masking pacing should feel like sustained performance under variable load: some moments are easy to maintain, others require everything the character has."
 }

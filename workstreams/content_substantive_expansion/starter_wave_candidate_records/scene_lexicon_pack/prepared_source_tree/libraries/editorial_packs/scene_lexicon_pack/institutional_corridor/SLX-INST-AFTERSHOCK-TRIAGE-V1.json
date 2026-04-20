@@ -98,6 +98,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "Conversation in this scene should feel rationed. logged movements creating audit trails limits the available speaking time, speaking volume, or speaking privacy\u2014and characters who waste their limited allocation should feel the cost immediately.",
-  "pacing_effect": "Pacing here comes from the gap between character readiness and environmental permission. Characters may be ready to act, but jurisdictional boundaries splitting authority mid-conversation determines when action is possible\u2014the delay itself generates the scene's distinctive rhythm."
+  "dialogue_effect": "Institutional speech runs on dual registers\u2014the official transcript and the actual exchange happening behind it. Post-crisis speech carries the residue of the event; characters' vocabulary shifts, their sentence length contracts, and their tolerance for imprecision drops.",
+  "pacing_effect": "Institutional time is procedural\u2014bureaucratic buildings with controlled access and jurisdictional boundaries moves at the speed of authorization, and the scene's tension lives in the wait for permission. Triage pacing should register the difference between productive urgency and panic: one advances the scene, the other spins it."
 }

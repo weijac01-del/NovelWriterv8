@@ -98,6 +98,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "Dialogue here should demonstrate that characters are speaking to multiple audiences simultaneously\u2014the immediate listener and the environmental witness created by contamination zones creating hard boundaries. Lines must satisfy both or risk the consequences of one.",
-  "pacing_effect": "Let shift logs recording everything that happens on the floor create the scene's structural rhythm by alternating permission and denial\u2014moments where the environment opens briefly, then closes again. Characters must time their actions to these environmental windows."
+  "dialogue_effect": "The hazard profile of active or decommissioned industrial sites with operational hazards makes verbal miscommunication lethal; every instruction carries the weight of potential injury. False comfort in dialogue should create a shared fiction that both parties maintain\u2014the scene's tension comes from who breaks the fiction first and why.",
+  "pacing_effect": "Equipment cycles dictate the available windows\u2014in active or decommissioned industrial sites with operational hazards, characters can only act during safe intervals, and the hazard profile compresses the timeline between those windows. The reassurance register creates a tempo of maintenance: characters must keep the fiction running, and the effort of that maintenance accumulates as the scene progresses."
 }

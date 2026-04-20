@@ -98,6 +98,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "Speech here is strategic action, not expression. Every line either advances position within the constraint of noise levels forcing physical proximity for communication or loses ground. Characters who speak for emotional release rather than operational purpose should sound immediately wrong.",
-  "pacing_effect": "Pace this so the reader feels contamination zones creating hard boundaries as physical rhythm\u2014a beat imposed by the space that characters must sync with or suffer the consequences of ignoring. The environment is the conductor."
+  "dialogue_effect": "Dialogue under hazard pressure sounds different: clipped, directional, and loaded with the awareness that a misheard word has physical consequences. Handoff speech is constrained by what the target can overhear: characters must communicate essential information using only the verbal bandwidth the situation permits.",
+  "pacing_effect": "Industrial tempo alternates between enforced waiting and committed action\u2014active or decommissioned industrial sites with operational hazards does not permit the middle ground of cautious exploration. The handoff tempo makes timing the scene's primary constraint: too early and the transfer is exposed, too late and the target is lost."
 }
