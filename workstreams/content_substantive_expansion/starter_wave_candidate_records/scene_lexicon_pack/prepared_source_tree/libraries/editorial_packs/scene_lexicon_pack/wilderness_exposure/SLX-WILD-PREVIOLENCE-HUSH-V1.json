@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-PREVIOLENCE-HUSH-V1",
-  "definition": "Pre-violence silence in wilderness is the absence of human sound\u2014only wind, water, insects\u2014making the moment before aggression feel primordial and stripped of social rules. The record captures a situation where competence at the loaded stillness before physical aggression begins is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of open terrain.",
+  "definition": "In this pairing, previolence hush in wilderness exposure terrain only works when terrain, weather, and rescue latency dominate decision quality changes how characters make silence change the tactical geometry before violence begins; the hinge is how exposure clocks rewrite what is affordable.",
   "scene_family": "wilderness_exposure",
   "subtype": "previolence_hush",
-  "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
-  "narrative_function": "Relevant when a draft achieves the right subtype mechanics (tension builds in what is not said or moved) but those mechanics float free of their setting. The fix roots every dramatic escalation in a specific environmental cause.",
+  "environment_type": "ridge lines, forests, shorelines, canyons, and open ground where distance, weather, and terrain govern every move, configured for make silence change the tactical geometry before violence begins",
+  "narrative_function": "Use it when the chapter drifts toward stylized silence with no operational warning value in a version where an exposed setting written like comfortable indoor dialogue. The scene is only honest once resource triage outranks preference changes at least one irreversible choice and defeats the swap test 'relocate to controlled environment with immediate support access'.",
   "emotional_pressure_profile": {
-    "baseline": "Resting emotion here is the specific discomfort of expertise being insufficient. Characters may know how to handle tension builds in what is not said or moved, but supply limits creating zero-sum resource conflicts means their knowledge applies imperfectly\u2014the environment keeps introducing conditions they weren't trained for.",
+    "baseline": "Baseline pressure comes from terrain, weather, and rescue latency dominate decision quality; everyone enters knowing that survival arithmetic and make silence change the tactical geometry before violence begins will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "The first escalation is physical\u2014supply limits creating zero-sum resource conflicts manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
-      "Mid-scene, tension builds in what is not said or moved and isolation removing witness and rescue simultaneously together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
-      "Maximum pressure: terrain dictating pace regardless of urgency closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
+      "Pressure spikes when delay converts to exposure debt blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once communication/navigation uncertainty changes coordination exposes who actually understands wilderness exposure terrain and who has only been acting confident.",
+      "The ceiling arrives when resource triage outranks preference turns previolence hush into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Pressure drops when the worst-case scenario supply limits creating zero-sum resource conflicts threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
-      "Further release: characters discovering that supply limits creating zero-sum resource conflicts has already done its worst to them and anything remaining is residual rather than compounding."
+      "Relief becomes believable only after a character adapts to how exposure clocks rewrite what is affordable instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by make silence change the tactical geometry before violence begins and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "wind stripping words before they reach the listener",
-    "ground texture changing underfoot without path markers",
-    "sky light shifting as the only reliable time signal"
+    "animal sign revealing who reads the terrain",
+    "wind or water erasing speech",
+    "the concrete sign that how exposure clocks rewrite what is affordable has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Put the blockage onstage early: supply limits creating zero-sum resource conflicts should get a vote before the loaded stillness before physical aggression begins looks possible. When the workaround finally appears, it should feel specific to this place's habits and limits.",
-    "Let isolation removing witness and rescue simultaneously invalidate the move that seemed smart one beat earlier. The best version makes the altered method feel narrower, stranger, and more revealing than the original one.",
-    "Let terrain dictating pace regardless of urgency braid together timing, movement, and emotional cost instead of treating them as separate lanes. If the beats could be rearranged freely, the complication is not yet governing the sequence."
+    "The opening move should treat stillness as data instead of mood while survival arithmetic is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should show one reader of the hush being right and another dangerously wrong in a way that visibly answers communication/navigation uncertainty changes coordination rather than treating the setting as background color.",
+    "The decisive follow-through should store the missed warning as later vulnerability so that how exposure clocks rewrite what is affordable remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Build the conversation so isolation removing witness and rescue simultaneously quietly rearranges whose words carry weight. Every gain in voice ought to cost someone else silence, delay, or exposure.",
-    "When priorities split well, the reader can see why nobody gets to be simply unreasonable under terrain dictating pace regardless of urgency. The disagreement should survive paraphrase because its structure, not its wording, is different for each scene.",
-    "Write trust as something the environment taxes through weather foreclosure eliminating options mid-scene. Once that incentive is visible, later fractures have somewhere honest to grow from."
+    "Authority should move through terrain literacy and distance from rescue; characters need to move authority toward whoever notices the danger first instead of arguing as if any room would do.",
+    "The pressure point is how exposure clocks rewrite what is affordable, so people should use silence to split bluff from threat under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let trust crack between de-escalators and accelerants, because resource triage outranks preference makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Knowledge gained about supply limits creating zero-sum resource conflicts should become part of the cast map, not evaporate after the scene ends. What matters is distribution of knowledge, not a vague aura of aftermath.",
-    "The relationship ledger should show where tension builds in what is not said or moved made old habits impossible or newly tempting. The same characters cannot reassemble on default settings after this pressure pattern.",
-    "Do not let the chapter close over the evidence trail attached to isolation removing witness and rescue simultaneously. This is the anti-reset check for the chapter sequence that follows."
+    "Later chapters must keep the fact that later action must answer for who read the hush correctly; gear loss, exposure, and what the landscape now knows makes it impossible to treat this pair as self-contained.",
+    "The book should remember the ignored warning should shape future route choices and the specific debt named in Continuity debt: ignored warning creates targeted vulnerability later; specifically tied to how how exposure clocks rewrite what is affordable was resolved in-scene.",
+    "What cannot vanish afterward is that the first move after the hush must feel earned by this silence, especially once delay converts to exposure debt starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though animal sounds masking or revealing human presence politely accommodates allocating attention between visible and peripheral threats instead of forcing it onto a different path. A draft that inventories animal sounds masking or revealing human presence but lets allocating attention between visible and peripheral threats proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; allocating attention between visible and peripheral threats must collide with animal sounds masking or revealing human presence to produce something that could not exist in another family. A version where allocating attention between visible and peripheral threats succeeds on universal dynamics while animal sounds masking or revealing human presence provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when animal sounds masking or revealing human presence is catalogued without those details forcing a different version of allocating attention between visible and peripheral threats. If every reference to animal sounds masking or revealing human presence could be deleted without changing the outcome of allocating attention between visible and peripheral threats, the scene was decorating rather than integrating."
+    "Avoid stylized silence with no operational warning value in a version where an exposed setting written like comfortable indoor dialogue; that is what this pair sounds like when survival arithmetic never actually changes the scene.",
+    "Do not let the scene become a draft that passes the portability test in Apply swap 'relocate to controlled environment with immediate support access'. If delay converts to exposure debt and restraint cues must change actionable threat geometry remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: cinematic quiet that alters no choices plus an exposed setting written like comfortable indoor dialogue / Do not treat previolence_hush as solved before delay converts to exposure debt is dramatized / 'stylized silence with no operational warning value' with only wilderness_exposure nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when the loaded stillness before physical aggression begins operates within open terrain."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold how exposure clocks rewrite what is affordable without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in open terrain starts losing track of how tension builds in what is not said or moved."
+      "rationale": "Use this repair precedent when the draft drifts back toward stylized silence with no operational warning value in a version where an exposed setting written like comfortable indoor dialogue or drops the obligation in Downstream check for this pair: confirm threshold cues and failed de-escalation must be recorded and show how resource triage outranks preference altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when allocating attention between visible and peripheral threats produces its result without animal sounds masking or revealing human presence having forced a different path than the default. Until animal sounds masking or revealing human presence participates in the mechanics of allocating attention between visible and peripheral threats rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Ignoring this lets the draft treat the loaded stillness before physical aggression begins as a solved problem when open terrain ensure it's perpetually unsolvable\u2014creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
-    "repair_guidance": "The repair begins by identifying the beat where allocating attention between visible and peripheral threats could succeed without animal sounds masking or revealing human presence and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing animal sounds masking or revealing human presence from the scene should collapse the mechanics of allocating attention between visible and peripheral threats\u2014that is the test of successful repair."
+    "downstream_use": "Route to repair when the scene can still survive 'relocate to controlled environment with immediate support access' without changing its result; that means previolence hush never became load-bearing in wilderness exposure terrain.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: ignored warning creates targeted vulnerability later; specifically tied to how how exposure clocks rewrite what is affordable was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that communication/navigation uncertainty changes coordination while restraint cues must change actionable threat geometry is still presented as solved so that communication/navigation uncertainty changes coordination and how exposure clocks rewrite what is affordable change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where allocating attention between visible and peripheral threats meets animal sounds masking or revealing human presence, the shaping instruction must specify how the environment changes the action's available tactics. If animal sounds masking or revealing human presence can be dropped from the prompt without changing how allocating attention between visible and peripheral threats plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around make silence change the tactical geometry before violence begins, and require one failure triggered by delay converts to exposure debt plus one adaptation that only works because wilderness exposure terrain imposes how exposure clocks rewrite what is affordable."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how animal sounds masking or revealing human presence reshaped the process of allocating attention between visible and peripheral threats: what access changed, what knowledge shifted, what options closed. A note that strips out how animal sounds masking or revealing human presence specifically altered allocating attention between visible and peripheral threats cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm threshold cues and failed de-escalation must be recorded and show how resource triage outranks preference altered later decisions and prove that the later narrative still answers the debt created by later action must answer for who read the hush correctly."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where allocating attention between visible and peripheral threats proceeds without animal sounds masking or revealing human presence visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where animal sounds masking or revealing human presence was described but did not alter how allocating attention between visible and peripheral threats resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward stylized silence with no operational warning value in a version where an exposed setting written like comfortable indoor dialogue; the fix is not extra atmosphere but a concrete answer to how exposure clocks rewrite what is affordable inside wilderness exposure terrain."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-WILD-PREVIOLENCE-HUSH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-WILD-PREVIOLENCE-HUSH-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "Characters in open terrain, forests, mountains, and locations where weather and distance dominate speak across distances that the terrain sets, not distances they choose\u2014and that gap shapes what communication is possible. Characters in the pre-violence window reveal their training through speech: some go quiet, some go operational, some try negotiation, and the mix is diagnostic.",
-  "pacing_effect": "Pacing in open terrain, forests, mountains, and locations where weather and distance dominate is shaped by terrain: uphill slows everything, downhill accelerates risk, and flat ground is the only space where deliberation is affordable. The pre-violence scene should pace itself as a single extended inhale\u2014the exhale is the violence, and everything before it is the scene's real temporal architecture."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is stripped to what can survive fatigue, distance, and danger. In this pair, spoken words arrive late and therefore cost more, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that weather, daylight, and endurance\u2014not etiquette\u2014set the rhythm. time stretches around a handful of lethal seconds and then collapses, so the scene should feel as if how exposure clocks rewrite what is affordable is editing the stopwatch from beat to beat."
 }

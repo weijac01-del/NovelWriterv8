@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-STATUS-NEGOTIATION-V1",
-  "definition": "Negotiating status in wilderness means all surface credentials evaporate\u2014what matters is who can navigate, who can build shelter, who can ration\u2014and traditional hierarchies crumble or invert. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
+  "definition": "Here, status negotiation in wilderness exposure terrain only works when terrain, weather, and rescue latency dominate decision quality changes how characters move rank through a concession the setting can ratify; the hinge is how exposure clocks rewrite what is affordable.",
   "scene_family": "wilderness_exposure",
   "subtype": "status_negotiation",
-  "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
-  "narrative_function": "Useful when a scene achieves emotional intensity through every gesture is simultaneously offer and threat but hasn't earned environmental specificity. The gap between good drama and honest drama here is whether terrain dictating pace regardless of urgency appears in the logistics, not just the mood.",
+  "environment_type": "ridge lines, forests, shorelines, canyons, and open ground where distance, weather, and terrain govern every move, configured for move rank through a concession the setting can ratify",
+  "narrative_function": "This pair is for drafts where the chapter drifts toward heated argument with no hierarchy term change in a version where an exposed setting written like comfortable indoor dialogue. The scene is only honest once communication/navigation uncertainty changes coordination changes at least one irreversible choice and defeats the swap test 'relocate to controlled environment with immediate support access'.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional starting point is not calm but managed strain. Characters in open terrain under conditions where every gesture is simultaneously offer and threat apply are already spending cognitive resource on environmental navigation before the scene's own problem arrives.",
+    "baseline": "Before anyone commits, terrain, weather, and rescue latency dominate decision quality; everyone enters knowing that survival arithmetic and move rank through a concession the setting can ratify will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Escalation begins with a small failure\u2014an attempt to work around terrain dictating pace regardless of urgency that reveals the constraint is harder than estimated.",
-      "Pressure compounds when weather foreclosure eliminating options mid-scene turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
-      "Peak: every gesture is simultaneously offer and threat demands immediate action under conditions where supply limits creating zero-sum resource conflicts has made every available action carry unacceptable side effects."
+      "Pressure spikes when delay converts to exposure debt blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once communication/navigation uncertainty changes coordination exposes who actually understands wilderness exposure terrain and who has only been acting confident.",
+      "The ceiling arrives when resource triage outranks preference turns status negotiation into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "The scene opens when someone converts terrain dictating pace regardless of urgency from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
-      "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
+      "Relief becomes believable only after a character adapts to how exposure clocks rewrite what is affordable instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by move rank through a concession the setting can ratify and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "wind stripping words before they reach the listener",
-    "ground texture changing underfoot without path markers",
-    "sky light shifting as the only reliable time signal"
+    "uneven footing and brush noise",
+    "light or temperature dropping as a hard clock",
+    "the concrete sign that how exposure clocks rewrite what is affordable has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Start by letting terrain dictating pace regardless of urgency spoil the obvious route to bargaining for position, access, or authority through display and concession. When the workaround finally appears, it should feel specific to this place's habits and limits.",
-    "Build a hinge where weather foreclosure eliminating options mid-scene strips away the tactic characters thought would carry them through. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
-    "Build the final stretch around what supply limits creating zero-sum resource conflicts refuses to let characters postpone. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
+    "The opening move should trade something concrete rather than emotional heat while survival arithmetic is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should make the room decide what counts as proof of a new hierarchy in a way that visibly answers communication/navigation uncertainty changes coordination rather than treating the setting as background color.",
+    "The decisive follow-through should leave an artifact that later scenes can invoke or break so that how exposure clocks rewrite what is affordable remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Treat weather foreclosure eliminating options mid-scene as the social physics of the scene; characters who ignore it should immediately lose leverage. That is what keeps the exchange from sounding portable across settings.",
-    "Give each speaker a defensible reading of supply limits creating zero-sum resource conflicts and let those readings jam against each other. Real friction here comes from incompatible readings of the same pressure, not from random temper.",
-    "Use isolation removing witness and rescue simultaneously to explain why even cooperative people start guarding information, posture, or timing. Once that incentive is visible, later fractures have somewhere honest to grow from."
+    "Authority should move through terrain literacy and distance from rescue; characters need to give momentum to whoever can make concession expensive to retract instead of arguing as if any room would do.",
+    "The pressure point is how exposure clocks rewrite what is affordable, so people should treat politeness, threat, or procedure as separate bargaining currencies under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let the audience or system become part of the deal, because resource triage outranks preference makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Knowledge gained about terrain dictating pace regardless of urgency should become part of the cast map, not evaporate after the scene ends. The scene should leave behind knowers, non-knowers, and people pretending to be one or the other.",
-    "The aftermath of every gesture is simultaneously offer and threat belongs in later scene behavior even when nobody names it aloud. Call it a continuity issue whenever later dialogue assumes the old arrangement survived untouched.",
-    "Write continuity as follow-through on weather foreclosure eliminating options mid-scene: what cannot be undone, unseen, unsaid, or unspent now? Readers do not need a spreadsheet, but they do need evidence that the world kept score."
+    "Later chapters must keep the fact that later scenes must honor or violate the new terms explicitly; gear loss, exposure, and what the landscape now knows makes it impossible to treat this pair as self-contained.",
+    "The book should remember the concession artifact should keep resurfacing and the specific debt named in Continuity debt: new precedent hardens future bargaining asymmetry; specifically tied to how how exposure clocks rewrite what is affordable was resolved in-scene.",
+    "What cannot vanish afterward is that someone should keep testing whether the status shift was real, especially once delay converts to exposure debt starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though signal coverage dropping at critical moments politely accommodates navigating the transition when power visibly shifts mid-exchange instead of forcing it onto a different path. A draft that inventories signal coverage dropping at critical moments but lets navigating the transition when power visibly shifts mid-exchange proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; navigating the transition when power visibly shifts mid-exchange must collide with signal coverage dropping at critical moments to produce something that could not exist in another family. A version where navigating the transition when power visibly shifts mid-exchange succeeds on universal dynamics while signal coverage dropping at critical moments provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when signal coverage dropping at critical moments is catalogued without those details forcing a different version of navigating the transition when power visibly shifts mid-exchange. If every reference to signal coverage dropping at critical moments could be deleted without changing the outcome of navigating the transition when power visibly shifts mid-exchange, the scene was decorating rather than integrating."
+    "A bad version sounds like heated argument with no hierarchy term change in a version where an exposed setting written like comfortable indoor dialogue; that is what this pair sounds like when survival arithmetic never actually changes the scene.",
+    "Reject a draft that passes the portability test in Apply swap 'relocate to controlled environment with immediate support access'. If delay converts to exposure debt and rank shift requires enforceable concession artifact remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: tone shift mislabeled as status shift plus an exposed setting written like comfortable indoor dialogue / Do not treat status_negotiation as solved before delay converts to exposure debt is dramatized / 'heated argument with no hierarchy term change' with only wilderness_exposure nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when bargaining for position, access, or authority through display and concession operates within open terrain."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold how exposure clocks rewrite what is affordable without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in open terrain starts losing track of how every gesture is simultaneously offer and threat."
+      "rationale": "Use this repair precedent when the draft drifts back toward heated argument with no hierarchy term change in a version where an exposed setting written like comfortable indoor dialogue or drops the obligation in Downstream check for this pair: confirm concession artifact and invocation rights must be tracked and show how resource triage outranks preference altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when navigating the transition when power visibly shifts mid-exchange produces its result without signal coverage dropping at critical moments having forced a different path than the default. Until signal coverage dropping at critical moments participates in the mechanics of navigating the transition when power visibly shifts mid-exchange rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
-    "repair_guidance": "The repair begins by identifying the beat where navigating the transition when power visibly shifts mid-exchange could succeed without signal coverage dropping at critical moments and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing signal coverage dropping at critical moments from the scene should collapse the mechanics of navigating the transition when power visibly shifts mid-exchange\u2014that is the test of successful repair."
+    "downstream_use": "Treat it as broken when the scene can still survive 'relocate to controlled environment with immediate support access' without changing its result; that means status negotiation never became load-bearing in wilderness exposure terrain.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: new precedent hardens future bargaining asymmetry; specifically tied to how how exposure clocks rewrite what is affordable was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that communication/navigation uncertainty changes coordination while rank shift requires enforceable concession artifact is still presented as solved so that communication/navigation uncertainty changes coordination and how exposure clocks rewrite what is affordable change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where navigating the transition when power visibly shifts mid-exchange meets signal coverage dropping at critical moments, the shaping instruction must specify how the environment changes the action's available tactics. If signal coverage dropping at critical moments can be dropped from the prompt without changing how navigating the transition when power visibly shifts mid-exchange plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around move rank through a concession the setting can ratify, and require one failure triggered by delay converts to exposure debt plus one adaptation that only works because wilderness exposure terrain imposes how exposure clocks rewrite what is affordable."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how signal coverage dropping at critical moments reshaped the process of navigating the transition when power visibly shifts mid-exchange: what access changed, what knowledge shifted, what options closed. A note that strips out how signal coverage dropping at critical moments specifically altered navigating the transition when power visibly shifts mid-exchange cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm concession artifact and invocation rights must be tracked and show how resource triage outranks preference altered later decisions and prove that the later narrative still answers the debt created by later scenes must honor or violate the new terms explicitly."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where navigating the transition when power visibly shifts mid-exchange proceeds without signal coverage dropping at critical moments visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where signal coverage dropping at critical moments was described but did not alter how navigating the transition when power visibly shifts mid-exchange resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward heated argument with no hierarchy term change in a version where an exposed setting written like comfortable indoor dialogue; the fix is not extra atmosphere but a concrete answer to how exposure clocks rewrite what is affordable inside wilderness exposure terrain."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-WILD-STATUS-NEGOTIATION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-WILD-STATUS-NEGOTIATION-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "Wilderness dialogue should sound earned: characters who waste breath on inessential speech in open terrain, forests, mountains, and locations where weather and distance dominate are revealing a failure to read the situation. Status speech should feel like competitive calibration: both parties are adjusting their verbal position in real time based on what the other reveals.",
-  "pacing_effect": "In open terrain, forests, mountains, and locations where weather and distance dominate, the gap between resting and moving is a resource decision; every pause costs momentum, and every push costs energy. The negotiation scene should pace itself as a series of rounds, each with its own internal tempo and its own shift in the balance of power."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is stripped to what can survive fatigue, distance, and danger. In this pair, every concession line is phrased for future quotation, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that weather, daylight, and endurance\u2014not etiquette\u2014set the rhythm. the scene crawls while terms are set, then jumps when one side secures ratification, so the scene should feel as if how exposure clocks rewrite what is affordable is editing the stopwatch from beat to beat."
 }

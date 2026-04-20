@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-BAD-NEWS-WAIT-V1",
-  "definition": "Waiting for bad news at a station means departure boards keep offering escape you cannot take\u2014every train leaving is a life you're not living while you wait for the call. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what transit hubs will remember and enforce afterward.",
+  "definition": "This record treats bad news wait in transport-transit nodes only works when route clock and confined movement windows control escalation timing changes how characters make waiting itself expensive by forcing choices before certainty arrives; the hinge is what changes when the next stop arrives.",
   "scene_family": "transport_transit",
   "subtype": "bad_news_wait",
-  "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
-  "narrative_function": "This record exists for the revision moment when a reader could swap the setting and the scene would still work. That portability is the defect. The record's correction makes the scene depend on jurisdiction changing with each stop for its internal logic.",
+  "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure, configured for make waiting itself expensive by forcing choices before certainty arrives",
+  "narrative_function": "Reach for it if the chapter drifts toward atmosphere-only waiting with no consequential choices in a version where an off-route conversation where timing stakes stay unchanged. The scene is only honest once witness set rotates by route timing changes at least one irreversible choice and defeats the swap test 'freeze events in a static room without arrivals/departures'.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional floor is alert resignation\u2014characters accept that jurisdiction changing with each stop constrains them but haven't stopped looking for the moment when anticipatory dread distorts all other activity creates an opening. The baseline is patience under pressure, not comfort.",
+    "baseline": "Even before the first move, route clock and confined movement windows control escalation timing; everyone enters knowing that route clock and make waiting itself expensive by forcing choices before certainty arrives will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension rises through visibility\u2014what characters are doing becomes harder to conceal as jurisdiction changing with each stop keeps exposing their activity to unwanted observation.",
-      "Pressure increases when countdown clocks removing negotiation time means their exposure carries real-time consequences rather than deferred ones\u2014witnesses are acting on what they see.",
-      "The ceiling arrives when anticipatory dread distorts all other activity requires openly acknowledging what vehicle movement creating now-or-never decision points has already made obvious\u2014the gap between pretense and reality becomes unsustainable."
+      "Pressure spikes when choices become irreversible at stop thresholds blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once exit/interrupt options depend on carriage geometry exposes who actually understands transport-transit nodes and who has only been acting confident.",
+      "The ceiling arrives when witness set rotates by route timing turns bad news wait into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "The exhale comes from completing one piece of the problem well\u2014a small success that proves the constraint of jurisdiction changing with each stop doesn't make all success impossible, just harder.",
-      "Additional relief: a moment where the environment briefly cooperates, as if the constraint pauses, giving characters space to consolidate before it reasserts."
+      "Relief becomes believable only after a character adapts to what changes when the next stop arrives instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by make waiting itself expensive by forcing choices before certainty arrives and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "PA announcements fragmenting thought with countdown intervals",
-    "diesel fumes and brake dust coating taste at platform level",
-    "crowd compression at doors creating forced physical contact"
+    "crowd surges forcing tactical contact",
+    "departure boards rewriting urgency",
+    "the concrete sign that what changes when the next stop arrives has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Make the first attempt at enduring the interval before confirmation of feared information bounce off jurisdiction changing with each stop. That turn keeps the location load-bearing instead of decorative.",
-    "Treat countdown clocks removing negotiation time as the moment the room rewrites the instructions for enduring the interval before confirmation of feared information. The scene needs the embarrassment or cost of being caught with the wrong tactic in hand.",
-    "Coherence comes from showing how vehicle movement creating now-or-never decision points keeps reordering priorities while enduring the interval before confirmation of feared information is still unfinished. That tightening keeps the action from reading like three interchangeable obstacles."
+    "The opening move should commit to a course before the answer lands while route clock is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should spend waiting time to gain or lose leverage in a way that visibly answers exit/interrupt options depend on carriage geometry rather than treating the setting as background color.",
+    "The decisive follow-through should let one pre-news choice close a later option so that what changes when the next stop arrives remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "If everyone speaks as though standing were stable, countdown clocks removing negotiation time has not been written into the interaction. Readers should be able to infer the hierarchy without being told it in summary language.",
-    "Let the argument hinge on how characters interpret vehicle movement creating now-or-never decision points, not on generic stubbornness. That is how the scene avoids looking like subtype labels pasted onto a stock argument.",
-    "The moment to watch is where stranger density preventing private exchange turns shared purpose into parallel self-protection. Good scenes let mistrust emerge from incentive, not from arbitrary darkness."
+    "Authority should move through countdown pressure and contested movement; characters need to fill silence with bargaining, not decoration instead of arguing as if any room would do.",
+    "The pressure point is what changes when the next stop arrives, so people should show who can bear uncertainty without lying about it under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people tie relational damage to commitments made under incomplete knowledge, because witness set rotates by route timing makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Make later chapters answer a simple question: who now understands jurisdiction changing with each stop, and who is still guessing? The scene should leave behind knowers, non-knowers, and people pretending to be one or the other.",
-    "A strong continuity note records the human alignment changes caused by anticipatory dread distorts all other activity, not just the event itself. That is why this field needs more than a ceremonial 'record the shift' gesture.",
-    "Write continuity as follow-through on countdown clocks removing negotiation time: what cannot be undone, unseen, unsaid, or unspent now? This residue is also what makes revision guidance concrete instead of pious."
+    "Later chapters must keep the fact that later scenes must honor the promises made in ignorance; missed windows and custody of movement makes it impossible to treat this pair as self-contained.",
+    "The book should remember the waiting room choices should narrow later options and the specific debt named in Continuity debt: uncertainty commitments must be honored or broken later; specifically tied to how what changes when the next stop arrives was resolved in-scene.",
+    "What cannot vanish afterward is that somebody should still resent who chose for them in the fog, especially once choices become irreversible at stop thresholds starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though platform geometry constraining crowd flow politely accommodates translating anxiety symptoms into social performance instead of forcing it onto a different path. A draft that inventories platform geometry constraining crowd flow but lets translating anxiety symptoms into social performance proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; translating anxiety symptoms into social performance must collide with platform geometry constraining crowd flow to produce something that could not exist in another family. A version where translating anxiety symptoms into social performance succeeds on universal dynamics while platform geometry constraining crowd flow provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when platform geometry constraining crowd flow is catalogued without those details forcing a different version of translating anxiety symptoms into social performance. If every reference to platform geometry constraining crowd flow could be deleted without changing the outcome of translating anxiety symptoms into social performance, the scene was decorating rather than integrating."
+    "Do not let the scene become atmosphere-only waiting with no consequential choices in a version where an off-route conversation where timing stakes stay unchanged; that is what this pair sounds like when route clock never actually changes the scene.",
+    "A bad version sounds like a draft that passes the portability test in Apply swap 'freeze events in a static room without arrivals/departures'. If choices become irreversible at stop thresholds and decisions under informational lag must carry real cost remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: slow mood scene where waiting changes nothing plus an off-route conversation where timing stakes stay unchanged / Do not treat bad_news_wait as solved before choices become irreversible at stop thresholds is dramatized / 'atmosphere-only waiting with no consequential choices' with only transport_transit nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when enduring the interval before confirmation of feared information operates within transit hubs."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what changes when the next stop arrives without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in transit hubs starts losing track of how anticipatory dread distorts all other activity."
+      "rationale": "Use this repair precedent when the draft drifts back toward atmosphere-only waiting with no consequential choices in a version where an off-route conversation where timing stakes stay unchanged or drops the obligation in Downstream check for this pair: confirm pre-confirmation decisions must alter later options and show how witness set rotates by route timing altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when translating anxiety symptoms into social performance produces its result without platform geometry constraining crowd flow having forced a different path than the default. Until platform geometry constraining crowd flow participates in the mechanics of translating anxiety symptoms into social performance rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, this scene trains future drafting to underestimate transit hubs\u2014each time the environment fails to constrain, the next scene has less reason to try environmental integration.",
-    "repair_guidance": "The repair begins by identifying the beat where translating anxiety symptoms into social performance could succeed without platform geometry constraining crowd flow and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing platform geometry constraining crowd flow from the scene should collapse the mechanics of translating anxiety symptoms into social performance\u2014that is the test of successful repair."
+    "downstream_use": "The repair lane opens if the scene can still survive 'freeze events in a static room without arrivals/departures' without changing its result; that means bad news wait never became load-bearing in transport-transit nodes.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: uncertainty commitments must be honored or broken later; specifically tied to how what changes when the next stop arrives was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that exit/interrupt options depend on carriage geometry while decisions under informational lag must carry real cost is still presented as solved so that witness set rotates by route timing and what changes when the next stop arrives change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where translating anxiety symptoms into social performance meets platform geometry constraining crowd flow, the shaping instruction must specify how the environment changes the action's available tactics. If platform geometry constraining crowd flow can be dropped from the prompt without changing how translating anxiety symptoms into social performance plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around make waiting itself expensive by forcing choices before certainty arrives, and require one failure triggered by choices become irreversible at stop thresholds plus one adaptation that only works because transport-transit nodes imposes what changes when the next stop arrives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how platform geometry constraining crowd flow reshaped the process of translating anxiety symptoms into social performance: what access changed, what knowledge shifted, what options closed. A note that strips out how platform geometry constraining crowd flow specifically altered translating anxiety symptoms into social performance cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm pre-confirmation decisions must alter later options and show how witness set rotates by route timing altered later decisions and prove that the later narrative still answers the debt created by later scenes must honor the promises made in ignorance."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where translating anxiety symptoms into social performance proceeds without platform geometry constraining crowd flow visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where platform geometry constraining crowd flow was described but did not alter how translating anxiety symptoms into social performance resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward atmosphere-only waiting with no consequential choices in a version where an off-route conversation where timing stakes stay unchanged; the fix is not extra atmosphere but a concrete answer to what changes when the next stop arrives inside transport-transit nodes."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-TRNS-BAD-NEWS-WAIT-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-TRNS-BAD-NEWS-WAIT-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "In stations, platforms, vehicles in motion, and boarding zones under schedule pressure, speech is compressed by schedule: the window for exchange is set by arrival and departure, not by the speakers' needs. The wait strips dialogue of its usual forward motion\u2014characters circle, repeat, and stall because arriving at the point means arriving at the news.",
-  "pacing_effect": "The rhythm of stations, platforms, vehicles in motion, and boarding zones under schedule pressure is governed by arrival and departure: the scene has a hard endpoint that characters cannot negotiate. Bad-news pacing creates a rhythm of checking: characters repeatedly assess whether the moment has arrived, and each false alarm resets their composure."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is always half-broken by motion or schedule. In this pair, questions become tests of how much uncertainty each person can bear, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that beats accelerate toward departure and collapse after it is missed. the rhythm hovers, then jerks every time fresh information almost arrives but does not, so the scene should feel as if what changes when the next stop arrives is editing the stopwatch from beat to beat."
 }

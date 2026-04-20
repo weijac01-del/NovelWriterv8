@@ -3,16 +3,13 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Staging-only follow-up focused on matrix source-of-truth quality. This pass replaced subtype-leaking matrix payloads with explicit family_only/subtype_only/interaction_only layers, rewrote interaction_only fields across all 100 rows, redesigned markdown rendering to surface interaction payloads, and added validator/regression guards for subtype-template leakage. No live runtime behavior, promoted lanes, tests/, or contributor-truth authority docs were changed."
+justification: "Final staged rewrite completion for the scene_lexicon_pack staging package only. This pass rewrote staged source records and staging support artifacts without touching live runtime code, promoted runtime outputs, docs/CURRENT_STATE.md, or docs/content_pipeline.md."
 related_code_paths:
   - docs/status/DOC_IMPACT.yaml
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.md
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/live_pack_audit.json
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/final_rewrite_execution_plan.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/test_regression_cases.json
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/integration_notes.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/family_collision_map.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/subtype_collision_map.md
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/test_regression_cases.json
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack

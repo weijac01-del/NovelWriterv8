@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-FORCED-CONFESSION-V1",
-  "definition": "Extracting confession in wilderness uses isolation itself\u2014no witnesses, no rescue, no way to call for help\u2014making the confessor's options genuinely binary in a way no urban space achieves. Consequence here is environmental, not merely interpersonal\u2014what breaks, what's witnessed, and what the space remembers all outlast the characters' intentions.",
+  "definition": "What makes the pairing irreducible is that forced confession in wilderness exposure terrain only works when terrain, weather, and rescue latency dominate decision quality changes how characters extract speech by proving silence is the more expensive option; the hinge is how exposure clocks rewrite what is affordable.",
   "scene_family": "wilderness_exposure",
   "subtype": "forced_confession",
-  "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
-  "narrative_function": "The editorial test this record enables: can the scene's key decision be explained without reference to isolation removing witness and rescue simultaneously? If yes, the scene is underwritten. The record provides the correction vector toward environmental integration.",
+  "environment_type": "ridge lines, forests, shorelines, canyons, and open ground where distance, weather, and terrain govern every move, configured for extract speech by proving silence is the more expensive option",
+  "narrative_function": "It belongs in revision when the chapter drifts toward therapeutic release masquerading as coercion in a version where an exposed setting written like comfortable indoor dialogue. The scene is only honest once communication/navigation uncertainty changes coordination changes at least one irreversible choice and defeats the swap test 'relocate to controlled environment with immediate support access'.",
   "emotional_pressure_profile": {
-    "baseline": "Emotional baseline registers as over-awareness of surroundings. Characters in open terrain facing power asymmetry makes silence more expensive than speech cannot afford to forget that isolation removing witness and rescue simultaneously is active\u2014that forgetting would create the exact vulnerability the scene is built to explore.",
+    "baseline": "At rest the scene is already loaded because terrain, weather, and rescue latency dominate decision quality; everyone enters knowing that survival arithmetic and extract speech by proving silence is the more expensive option will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "The first ratchet tightens when isolation removing witness and rescue simultaneously produces an outcome nobody anticipated\u2014the environment surprises the characters with its own logic.",
-      "Mid-scene pressure comes from other people's responses to terrain dictating pace regardless of urgency\u2014the characters aren't the only ones adapting, and competing adaptations create new friction.",
-      "Maximum tension: the convergence of power asymmetry makes silence more expensive than speech and weather foreclosure eliminating options mid-scene creates a moment where inaction and action both carry permanent consequences."
+      "Pressure spikes when delay converts to exposure debt blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once communication/navigation uncertainty changes coordination exposes who actually understands wilderness exposure terrain and who has only been acting confident.",
+      "The ceiling arrives when resource triage outranks preference turns forced confession into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Tension eases through information\u2014learning something specific about isolation removing witness and rescue simultaneously that transforms it from unpredictable threat to manageable constraint.",
-      "The second release point: a moment of unexpected cooperation from the environment, however brief, that proves the situation isn't purely adversarial."
+      "Relief becomes believable only after a character adapts to how exposure clocks rewrite what is affordable instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by extract speech by proving silence is the more expensive option and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "wind stripping words before they reach the listener",
-    "ground texture changing underfoot without path markers",
-    "sky light shifting as the only reliable time signal"
+    "light or temperature dropping as a hard clock",
+    "animal sign revealing who reads the terrain",
+    "the concrete sign that how exposure clocks rewrite what is affordable has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Make the first attempt at extracting or yielding admission through leverage rather than violence alone bounce off isolation removing witness and rescue simultaneously. That is how the scene stops reading like a portable dramatic module.",
-    "Use terrain dictating pace regardless of urgency to break the plan mid-stride and make characters show how quickly they can reconfigure. This is the beat where the scene proves the place can change the method.",
-    "The environment should create a chain reaction through weather foreclosure eliminating options mid-scene, not just a pile of unrelated hassles. The scene should tighten, not sprawl, as this complication keeps making choices more expensive."
+    "The opening move should build leverage through the setting, not generic menace while survival arithmetic is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should make the admission alter a practical condition immediately in a way that visibly answers communication/navigation uncertainty changes coordination rather than treating the setting as background color.",
+    "The decisive follow-through should leave behind the concession structure that forced the confession so that how exposure clocks rewrite what is affordable remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "The interaction turns truthful when terrain dictating pace regardless of urgency changes what counts as permission. Readers should be able to infer the hierarchy without being told it in summary language.",
-    "Use weather foreclosure eliminating options mid-scene to show why coordination fails even when everyone understands the stakes. It also gives the disagreement a distinct internal logic.",
-    "A convincing version lets supply limits creating zero-sum resource conflicts seed doubt before anyone openly lies. Readers should sense that everyone has a reason, however ugly, for keeping one hand on the exit."
+    "Authority should move through terrain literacy and distance from rescue; characters need to give authority to whoever controls the few remaining alternatives instead of arguing as if any room would do.",
+    "The pressure point is how exposure clocks rewrite what is affordable, so people should treat the price of speaking as the real exchange under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people show what the listener reveals by how they formalize the admission, because resource triage outranks preference makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Continuity breaks the moment a character behaves as though this scene taught nothing about isolation removing witness and rescue simultaneously. That memory can surface as competence, caution, or shame, but it cannot vanish.",
-    "Future interactions need to remember whether power asymmetry makes silence more expensive than speech redistributed loyalty, debt, embarrassment, or authority. This is how later scenes avoid sliding back into default settings.",
-    "Preserve the concrete leftovers tied to terrain dictating pace regardless of urgency: witnesses, damage, spent cover, altered access, or changed timing. Without it, the draft cashes the scene for intensity and refuses the bill."
+    "Later chapters must keep the fact that the confession terms should become future leverage; gear loss, exposure, and what the landscape now knows makes it impossible to treat this pair as self-contained.",
+    "The book should remember the witness pattern around the confession must remain legible later and the specific debt named in Continuity debt: confession terms create repayable or weaponizable obligation; specifically tied to how how exposure clocks rewrite what is affordable was resolved in-scene.",
+    "What cannot vanish afterward is that silence after the confession should carry cost, not relief, especially once delay converts to exposure debt starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though nightfall imposing hard movement deadlines politely accommodates handling aftermath where the confessor lives with what was yielded instead of forcing it onto a different path. A draft that inventories nightfall imposing hard movement deadlines but lets handling aftermath where the confessor lives with what was yielded proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; handling aftermath where the confessor lives with what was yielded must collide with nightfall imposing hard movement deadlines to produce something that could not exist in another family. A version where handling aftermath where the confessor lives with what was yielded succeeds on universal dynamics while nightfall imposing hard movement deadlines provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when nightfall imposing hard movement deadlines is catalogued without those details forcing a different version of handling aftermath where the confessor lives with what was yielded. If every reference to nightfall imposing hard movement deadlines could be deleted without changing the outcome of handling aftermath where the confessor lives with what was yielded, the scene was decorating rather than integrating."
+    "The clich\u00e9 arrives when therapeutic release masquerading as coercion in a version where an exposed setting written like comfortable indoor dialogue; that is what this pair sounds like when survival arithmetic never actually changes the scene.",
+    "Avoid a draft that passes the portability test in Apply swap 'relocate to controlled environment with immediate support access'. If delay converts to exposure debt and speech is extracted by leverage under constrained alternatives remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: clean catharsis arc with no coercive afterlife plus an exposed setting written like comfortable indoor dialogue / Do not treat forced_confession as solved before delay converts to exposure debt is dramatized / 'therapeutic release masquerading as coercion' with only wilderness_exposure nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when extracting or yielding admission through leverage rather than violence alone operates within open terrain."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold how exposure clocks rewrite what is affordable without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in open terrain starts losing track of how power asymmetry makes silence more expensive than speech."
+      "rationale": "Use this repair precedent when the draft drifts back toward therapeutic release masquerading as coercion in a version where an exposed setting written like comfortable indoor dialogue or drops the obligation in Downstream check for this pair: confirm leverage source and concession exchange must be traceable and show how resource triage outranks preference altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when handling aftermath where the confessor lives with what was yielded produces its result without nightfall imposing hard movement deadlines having forced a different path than the default. Until nightfall imposing hard movement deadlines participates in the mechanics of handling aftermath where the confessor lives with what was yielded rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that open terrain never actually constrain anything.",
-    "repair_guidance": "The repair begins by identifying the beat where handling aftermath where the confessor lives with what was yielded could succeed without nightfall imposing hard movement deadlines and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing nightfall imposing hard movement deadlines from the scene should collapse the mechanics of handling aftermath where the confessor lives with what was yielded\u2014that is the test of successful repair."
+    "downstream_use": "Revision becomes mandatory when the scene can still survive 'relocate to controlled environment with immediate support access' without changing its result; that means forced confession never became load-bearing in wilderness exposure terrain.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: confession terms create repayable or weaponizable obligation; specifically tied to how how exposure clocks rewrite what is affordable was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that communication/navigation uncertainty changes coordination while speech is extracted by leverage under constrained alternatives is still presented as solved so that communication/navigation uncertainty changes coordination and how exposure clocks rewrite what is affordable change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where handling aftermath where the confessor lives with what was yielded meets nightfall imposing hard movement deadlines, the shaping instruction must specify how the environment changes the action's available tactics. If nightfall imposing hard movement deadlines can be dropped from the prompt without changing how handling aftermath where the confessor lives with what was yielded plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around extract speech by proving silence is the more expensive option, and require one failure triggered by delay converts to exposure debt plus one adaptation that only works because wilderness exposure terrain imposes how exposure clocks rewrite what is affordable."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how nightfall imposing hard movement deadlines reshaped the process of handling aftermath where the confessor lives with what was yielded: what access changed, what knowledge shifted, what options closed. A note that strips out how nightfall imposing hard movement deadlines specifically altered handling aftermath where the confessor lives with what was yielded cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm leverage source and concession exchange must be traceable and show how resource triage outranks preference altered later decisions and prove that the later narrative still answers the debt created by the confession terms should become future leverage."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where handling aftermath where the confessor lives with what was yielded proceeds without nightfall imposing hard movement deadlines visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where nightfall imposing hard movement deadlines was described but did not alter how handling aftermath where the confessor lives with what was yielded resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward therapeutic release masquerading as coercion in a version where an exposed setting written like comfortable indoor dialogue; the fix is not extra atmosphere but a concrete answer to how exposure clocks rewrite what is affordable inside wilderness exposure terrain."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-WILD-FORCED-CONFESSION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-WILD-FORCED-CONFESSION-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "What open terrain, forests, mountains, and locations where weather and distance dominate does to conversation is expose its scaffolding\u2014without social context to lean on, characters must say exactly what they mean. The confession register makes truth and coercion indistinguishable\u2014what is said under pressure may be accurate but is never freely given, and the scene should leave that ambiguity intact.",
-  "pacing_effect": "Wilderness tempo creates a distinctive weight: every minute spent on non-survival activity is a minute borrowed from the body's reserves. The confession scene should pace itself against the confessor's remaining defenses\u2014each one that falls changes the tempo of everything that follows."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is stripped to what can survive fatigue, distance, and danger. In this pair, every clause checks whether the leverage still holds, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that weather, daylight, and endurance\u2014not etiquette\u2014set the rhythm. the scene tightens around shrinking exits until one line commits everyone to a worse future, so the scene should feel as if how exposure clocks rewrite what is affordable is editing the stopwatch from beat to beat."
 }

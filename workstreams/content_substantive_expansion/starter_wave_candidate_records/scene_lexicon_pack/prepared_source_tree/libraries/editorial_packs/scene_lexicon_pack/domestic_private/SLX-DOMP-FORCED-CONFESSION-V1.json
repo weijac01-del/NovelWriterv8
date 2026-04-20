@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-FORCED-CONFESSION-V1",
-  "definition": "Extracting admission inside a shared home means leveraging everything from the shared mortgage to the children sleeping upstairs\u2014domestic knowledge becomes interrogation material. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014extracting or yielding admission through leverage rather than violence alone under conditions that make the standard approach impossible.",
+  "definition": "What makes the pairing irreducible is that forced confession in domestic-private rooms only works when kin hierarchy and household logistics override abstract role charts changes how characters extract speech by proving silence is the more expensive option; the hinge is who can overrule whom inside the home.",
   "scene_family": "domestic_private",
   "subtype": "forced_confession",
-  "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
-  "narrative_function": "This record answers the question: what does extracting or yielding admission through leverage rather than violence alone look like when objects carrying emotional debt is not atmosphere but operating constraint? A scene that correctly uses this record cannot be transplanted to another setting without rewriting all character decisions.",
+  "environment_type": "kitchens, bedrooms, stairwells, driveways, and other home spaces where intimacy and routine are tactical forces, configured for extract speech by proving silence is the more expensive option",
+  "narrative_function": "It belongs in revision when the chapter drifts toward therapeutic release masquerading as coercion in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs. The scene is only honest once obedience follows relationship rank, not formal plan order changes at least one irreversible choice and defeats the swap test 'transpose the scene into a neutral operations room with no family ties'.",
   "emotional_pressure_profile": {
-    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that power asymmetry makes silence more expensive than speech and simultaneously aware that objects carrying emotional debt limits their response options. The resulting baseline is vigilance without action\u2014expensive, exhausting, unsustainable.",
+    "baseline": "At rest the scene is already loaded because kin hierarchy and household logistics override abstract role charts; everyone enters knowing that household routine and extract speech by proving silence is the more expensive option will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about objects carrying emotional debt that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when power asymmetry makes silence more expensive than speech interacts with tomorrow-morning consequence hanging over tonight's choices to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
-      "The ceiling: room ownership determining who gets privacy removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
+      "Pressure spikes when obedience follows relationship rank, not formal plan order blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once privacy and room ownership change who can issue/receive instruction exposes who actually understands domestic-private rooms and who has only been acting confident.",
+      "The ceiling arrives when domestic memory debt alters response speed turns forced confession into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
-      "Another easing: discovering allies among people who already know how to navigate objects carrying emotional debt and are willing to share that knowledge."
+      "Relief becomes believable only after a character adapts to who can overrule whom inside the home instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by extract speech by proving silence is the more expensive option and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "cooking smells marking hour and habit",
-    "carpet absorbing the sound of cautious movement",
-    "photographs and personal objects encoding unspoken obligations"
+    "soft flooring hiding movement",
+    "appliance hum and thin walls",
+    "the concrete sign that who can overrule whom inside the home has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Put the blockage onstage early: objects carrying emotional debt should get a vote before extracting or yielding admission through leverage rather than violence alone looks possible. The beat earns itself only once the setting has made characters pay for their preferred method.",
-    "Once the scene is moving, have tomorrow-morning consequence hanging over tonight's choices force a revision in method rather than a simple rise in volume. That residue is what keeps the action from resetting to generic competence.",
-    "Keep the sequence readable by tying every later complication back to room ownership determining who gets privacy. A strong version leaves no doubt about which environmental force kept the scene coherent."
+    "The opening move should build leverage through the setting, not generic menace while household routine is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should make the admission alter a practical condition immediately in a way that visibly answers privacy and room ownership change who can issue/receive instruction rather than treating the setting as background color.",
+    "The decisive follow-through should leave behind the concession structure that forced the confession so that who can overrule whom inside the home remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Use tomorrow-morning consequence hanging over tonight's choices to make authority feel situational, contested, and costly. Every gain in voice ought to cost someone else silence, delay, or exposure.",
-    "Treat room ownership determining who gets privacy as the source of rival obligations, not just rival opinions. That complexity is harder to fake than louder dialogue.",
-    "Show how caregiving duties interrupting at critical moments tempts each participant toward private insurance against collective failure. This is where the scene either earns its mistrust or falls into generic suspicion."
+    "Authority should move through kin hierarchy and care labor; characters need to give authority to whoever controls the few remaining alternatives instead of arguing as if any room would do.",
+    "The pressure point is who can overrule whom inside the home, so people should treat the price of speaking as the real exchange under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people show what the listener reveals by how they formalize the admission, because domestic memory debt alters response speed makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Log the lesson around objects carrying emotional debt as a durable capability gap, not a passing impression. This is one of the places where setting-specific continuity becomes testable.",
-    "Do not archive this scene as mood alone; record the social rearrangement produced by power asymmetry makes silence more expensive than speech. Call it a continuity issue whenever later dialogue assumes the old arrangement survived untouched.",
-    "A later scene should be able to trip over the residue left by tomorrow-morning consequence hanging over tonight's choices. That list is what turns consequence into narrative memory."
+    "Later chapters must keep the fact that the confession terms should become future leverage; domestic memory and blame makes it impossible to treat this pair as self-contained.",
+    "The book should remember the witness pattern around the confession must remain legible later and the specific debt named in Continuity debt: confession terms create repayable or weaponizable obligation; specifically tied to how who can overrule whom inside the home was resolved in-scene.",
+    "What cannot vanish afterward is that silence after the confession should carry cost, not relief, especially once obedience follows relationship rank, not formal plan order starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though bedroom thresholds marking intimacy jurisdiction politely accommodates identifying which known truth forces the rest out instead of forcing it onto a different path. A draft that inventories bedroom thresholds marking intimacy jurisdiction but lets identifying which known truth forces the rest out proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; identifying which known truth forces the rest out must collide with bedroom thresholds marking intimacy jurisdiction to produce something that could not exist in another family. A version where identifying which known truth forces the rest out succeeds on universal dynamics while bedroom thresholds marking intimacy jurisdiction provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when bedroom thresholds marking intimacy jurisdiction is catalogued without those details forcing a different version of identifying which known truth forces the rest out. If every reference to bedroom thresholds marking intimacy jurisdiction could be deleted without changing the outcome of identifying which known truth forces the rest out, the scene was decorating rather than integrating."
+    "The clich\u00e9 arrives when therapeutic release masquerading as coercion in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs; that is what this pair sounds like when household routine never actually changes the scene.",
+    "Avoid a draft that passes the portability test in Apply swap 'transpose the scene into a neutral operations room with no family ties'. If obedience follows relationship rank, not formal plan order and speech is extracted by leverage under constrained alternatives remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: clean catharsis arc with no coercive afterlife plus a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs / Do not treat forced_confession as solved before obedience follows relationship rank, not formal plan order is dramatized / 'therapeutic release masquerading as coercion' with only domestic_private nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when extracting or yielding admission through leverage rather than violence alone operates within homes."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold who can overrule whom inside the home without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in homes starts losing track of how power asymmetry makes silence more expensive than speech."
+      "rationale": "Use this repair precedent when the draft drifts back toward therapeutic release masquerading as coercion in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs or drops the obligation in Downstream check for this pair: confirm leverage source and concession exchange must be traceable and show how domestic memory debt alters response speed altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when identifying which known truth forces the rest out produces its result without bedroom thresholds marking intimacy jurisdiction having forced a different path than the default. Until bedroom thresholds marking intimacy jurisdiction participates in the mechanics of identifying which known truth forces the rest out rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this produces a scene where competence at extracting or yielding admission through leverage rather than violence alone is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "The repair begins by identifying the beat where identifying which known truth forces the rest out could succeed without bedroom thresholds marking intimacy jurisdiction and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing bedroom thresholds marking intimacy jurisdiction from the scene should collapse the mechanics of identifying which known truth forces the rest out\u2014that is the test of successful repair."
+    "downstream_use": "Revision becomes mandatory when the scene can still survive 'transpose the scene into a neutral operations room with no family ties' without changing its result; that means forced confession never became load-bearing in domestic-private rooms.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: confession terms create repayable or weaponizable obligation; specifically tied to how who can overrule whom inside the home was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that privacy and room ownership change who can issue/receive instruction while speech is extracted by leverage under constrained alternatives is still presented as solved so that obedience follows relationship rank, not formal plan order and who can overrule whom inside the home change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where identifying which known truth forces the rest out meets bedroom thresholds marking intimacy jurisdiction, the shaping instruction must specify how the environment changes the action's available tactics. If bedroom thresholds marking intimacy jurisdiction can be dropped from the prompt without changing how identifying which known truth forces the rest out plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around extract speech by proving silence is the more expensive option, and require one failure triggered by obedience follows relationship rank, not formal plan order plus one adaptation that only works because domestic-private rooms imposes who can overrule whom inside the home."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how bedroom thresholds marking intimacy jurisdiction reshaped the process of identifying which known truth forces the rest out: what access changed, what knowledge shifted, what options closed. A note that strips out how bedroom thresholds marking intimacy jurisdiction specifically altered identifying which known truth forces the rest out cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm leverage source and concession exchange must be traceable and show how domestic memory debt alters response speed altered later decisions and prove that the later narrative still answers the debt created by the confession terms should become future leverage."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where identifying which known truth forces the rest out proceeds without bedroom thresholds marking intimacy jurisdiction visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where bedroom thresholds marking intimacy jurisdiction was described but did not alter how identifying which known truth forces the rest out resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward therapeutic release masquerading as coercion in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs; the fix is not extra atmosphere but a concrete answer to who can overrule whom inside the home inside domestic-private rooms."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-DOMP-FORCED-CONFESSION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-DOMP-FORCED-CONFESSION-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "What distinguishes dialogue in homes and private dwellings where routine and intimacy are logistical forces is the gap between what can be said when others are listening and what can be said when they are not. Forced speech carries the sound of resistance\u2014even when characters confess, the reluctance is audible in pacing, word choice, and what they still refuse to say.",
-  "pacing_effect": "Domestic tempo creates a specific friction: the speed of the emotional crisis versus the speed of the household routine that cannot be abandoned. Forced-confession pacing is shaped by the interrogator's patience: the tempo shifts depending on whether pressure is applied through speed or through deliberate, excruciating patience."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech slides between command, caretaking, and grievance. In this pair, every clause checks whether the leverage still holds, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that the house keeps interrupting the scene\u2019s preferred rhythm. the scene tightens around shrinking exits until one line commits everyone to a worse future, so the scene should feel as if who can overrule whom inside the home is editing the stopwatch from beat to beat."
 }

@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
-  "definition": "Triage after ritual failure means deciding which broken protocols can be salvaged before the witnesses' memory hardens into precedent. The dramatic specificity comes from how sorting what can still be saved after the worst has already happened must happen inside ritual halls\u2014the setting reshapes what counts as success, failure, and consequence.",
+  "definition": "In this pairing, aftershock triage in ceremonial-formal spaces only works when ritual sequence and witnessed legitimacy restrict improvisation changes how characters rank the unsaved openly enough that later scenes can inherit the order; the hinge is which participant can force action only because order legitimizes it.",
   "scene_family": "ceremonial_formal",
   "subtype": "aftershock_triage",
-  "environment_type": "ritual halls, sanctioned gatherings, and protocol-bound assemblies",
-  "narrative_function": "A draft needs this record when sorting what can still be saved after the worst has already happened reads as generic despite being set in ritual halls. The diagnostic question: does witness hierarchy constraining who may speak actually redirect any character decision, or does it only appear in description? If only description, this record's correction applies.",
+  "environment_type": "oath halls, funeral aisles, reception chambers, and protocol stages where legitimacy is performed in public, configured for rank the unsaved openly enough that later scenes can inherit the order",
+  "narrative_function": "Use it when the chapter drifts toward everyone helped immediately with no sacrifice ledger in a version where private-feeling confrontation with no ritual legitimacy pressure. The scene is only honest once turn order governs who can challenge whom changes at least one irreversible choice and defeats the swap test 'strip ceremony and observer legitimacy from the encounter'.",
   "emotional_pressure_profile": {
-    "baseline": "Even before the scene's central problem sharpens, characters are already navigating witness hierarchy constraining who may speak. This background pressure means the emotional floor is not neutral but loaded\u2014every interaction starts from a position of constrained freedom rather than open possibility.",
+    "baseline": "Baseline pressure comes from ritual sequence and witnessed legitimacy restrict improvisation; everyone enters knowing that protocol order and rank the unsaved openly enough that later scenes can inherit the order will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Pressure rises when witness hierarchy constraining who may speak stops being manageable background and starts actively interfering with the characters' primary objective.",
-      "The midpoint hardens when triage forces visible ranking of losses and protocol timing overriding urgency collide\u2014what characters could previously handle as separate problems fuses into a single impossible demand.",
-      "Ceiling arrives when symbolic violations carrying legal weight reveals accumulated cost that characters have been ignoring\u2014the bill comes due simultaneously with the primary crisis."
+      "Pressure spikes when turn order governs who can challenge whom blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once unsanctioned speech carries public breach cost exposes who actually understands ceremonial-formal spaces and who has only been acting confident.",
+      "The ceiling arrives when concessions become precedents under audience memory turns aftershock triage into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Tension drops when characters stop fighting witness hierarchy constraining who may speak and start incorporating it\u2014accepting the constraint paradoxically opens paths that resistance blocked.",
-      "A second release comes from honest naming\u2014characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
+      "Relief becomes believable only after a character adapts to which participant can force action only because order legitimizes it instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by rank the unsaved openly enough that later scenes can inherit the order and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "incense layered over sweat and cold stone",
-    "echoed footfalls on marble amplified by vaulted ceilings",
-    "candlelight cutting vertical shadows across processional lines"
+    "candlewax on polished stone",
+    "fabric whispers breaking silence",
+    "the concrete sign that which participant can force action only because order legitimizes it has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Start by letting witness hierarchy constraining who may speak spoil the obvious route to sorting what can still be saved after the worst has already happened. A reader should feel the environment doing work, not posing for description.",
-    "Once the scene is moving, have protocol timing overriding urgency force a revision in method rather than a simple rise in volume. That change is where the setting starts differentiating skill from wishful thinking.",
-    "Keep the sequence readable by tying every later complication back to symbolic violations carrying legal weight. That through-line is what turns pressure into structure."
+    "The opening move should choose what is deferred first while protocol order is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should salvage only what still changes the next hour in a way that visibly answers unsanctioned speech carries public breach cost rather than treating the setting as background color.",
+    "The decisive follow-through should show the cost ledger before the scene ends so that which participant can force action only because order legitimizes it remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Status should shift because of protocol timing overriding urgency, not because the draft announces who is in charge. That is what keeps the exchange from sounding portable across settings.",
-    "Do not flatten disagreement into tone alone; use symbolic violations carrying legal weight to give each participant a different definition of the urgent thing. That complexity is harder to fake than louder dialogue.",
-    "Trust should fray along the fault line created by audience memory functioning as court record; suspicion needs a setting-specific reason to grow. That keeps the relationship damage specific rather than melodramatically generic."
+    "Authority should move through witnessed legitimacy; characters need to argue over whose loss counts as survivable instead of arguing as if any room would do.",
+    "The pressure point is which participant can force action only because order legitimizes it, so people should test trust by naming the sacrifice aloud under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people shift authority to the person who can justify the next omission, because concessions become precedents under audience memory makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Carry forward who learned the working rules of witness hierarchy constraining who may speak and who stayed ignorant. That memory can surface as competence, caution, or shame, but it cannot vanish.",
-    "Track the relational afterimage of triage forces visible ranking of losses rather than treating it as a self-contained dramatic flourish. That residue might be subtle, but it must be legible.",
-    "Preserve the concrete leftovers tied to protocol timing overriding urgency: witnesses, damage, spent cover, altered access, or changed timing. That list is what turns consequence into narrative memory."
+    "Later chapters must keep the fact that the deferred person or priority cannot disappear from the book; public precedent makes it impossible to treat this pair as self-contained.",
+    "The book should remember the chosen order teaches somebody a brutal lesson about value and the specific debt named in Continuity debt: deprioritized need accumulates downstream cost; specifically tied to how which participant can force action only because order legitimizes it was resolved in-scene.",
+    "What cannot vanish afterward is that witnesses remember who was saved and who was not, especially once turn order governs who can challenge whom starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though protocol timing overriding urgency politely accommodates ranking who can still be saved instead of forcing it onto a different path. A draft that inventories protocol timing overriding urgency but lets ranking who can still be saved proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; ranking who can still be saved must collide with protocol timing overriding urgency to produce something that could not exist in another family. A version where ranking who can still be saved succeeds on universal dynamics while protocol timing overriding urgency provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when protocol timing overriding urgency is catalogued without those details forcing a different version of ranking who can still be saved. If every reference to protocol timing overriding urgency could be deleted without changing the outcome of ranking who can still be saved, the scene was decorating rather than integrating."
+    "Avoid everyone helped immediately with no sacrifice ledger in a version where private-feeling confrontation with no ritual legitimacy pressure; that is what this pair sounds like when protocol order never actually changes the scene.",
+    "Do not let the scene become a draft that passes the portability test in Apply swap 'strip ceremony and observer legitimacy from the encounter'. If turn order governs who can challenge whom and stabilization order must explicitly defer someone/something remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: heroic omnipotence that removes triage tradeoffs plus private-feeling confrontation with no ritual legitimacy pressure / Do not treat aftershock_triage as solved before turn order governs who can challenge whom is dramatized / 'everyone helped immediately with no sacrifice ledger' with only ceremonial_formal nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when sorting what can still be saved after the worst has already happened operates within ritual halls."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold which participant can force action only because order legitimizes it without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in ritual halls starts losing track of how triage forces visible ranking of losses."
+      "rationale": "Use this repair precedent when the draft drifts back toward everyone helped immediately with no sacrifice ledger in a version where private-feeling confrontation with no ritual legitimacy pressure or drops the obligation in Downstream check for this pair: confirm deferred queue and rationale must remain visible and show how concessions become precedents under audience memory altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when ranking who can still be saved produces its result without protocol timing overriding urgency having forced a different path than the default. Until protocol timing overriding urgency participates in the mechanics of ranking who can still be saved rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without this repair, the scene produces a portable beat that happens to be set in ritual halls\u2014structurally dishonest about what the location does to the action.",
-    "repair_guidance": "The repair begins by identifying the beat where ranking who can still be saved could succeed without protocol timing overriding urgency and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing protocol timing overriding urgency from the scene should collapse the mechanics of ranking who can still be saved\u2014that is the test of successful repair."
+    "downstream_use": "Route to repair when the scene can still survive 'strip ceremony and observer legitimacy from the encounter' without changing its result; that means aftershock triage never became load-bearing in ceremonial-formal spaces.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: deprioritized need accumulates downstream cost; specifically tied to how which participant can force action only because order legitimizes it was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that unsanctioned speech carries public breach cost while stabilization order must explicitly defer someone/something is still presented as solved so that unsanctioned speech carries public breach cost and which participant can force action only because order legitimizes it change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where ranking who can still be saved meets protocol timing overriding urgency, the shaping instruction must specify how the environment changes the action's available tactics. If protocol timing overriding urgency can be dropped from the prompt without changing how ranking who can still be saved plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around rank the unsaved openly enough that later scenes can inherit the order, and require one failure triggered by turn order governs who can challenge whom plus one adaptation that only works because ceremonial-formal spaces imposes which participant can force action only because order legitimizes it."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how protocol timing overriding urgency reshaped the process of ranking who can still be saved: what access changed, what knowledge shifted, what options closed. A note that strips out how protocol timing overriding urgency specifically altered ranking who can still be saved cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm deferred queue and rationale must remain visible and show how concessions become precedents under audience memory altered later decisions and prove that the later narrative still answers the debt created by the deferred person or priority cannot disappear from the book."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where ranking who can still be saved proceeds without protocol timing overriding urgency visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where protocol timing overriding urgency was described but did not alter how ranking who can still be saved resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward everyone helped immediately with no sacrifice ledger in a version where private-feeling confrontation with no ritual legitimacy pressure; the fix is not extra atmosphere but a concrete answer to which participant can force action only because order legitimizes it inside ceremonial-formal spaces."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-CERM-AFTERSHOCK-TRIAGE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-CERM-AFTERSHOCK-TRIAGE-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "Ceremony strips dialogue of the safety of informality\u2014every word uttered in ritual halls, sanctioned gatherings, and protocol-bound assemblies arrives pre-weighted by the occasion. Under triage pressure, the order in which characters speak reveals who still has standing and who has lost it.",
-  "pacing_effect": "Ceremony imposes its own clock on the scene\u2014ritual halls, sanctioned gatherings, and protocol-bound assemblies determines when characters may act, and the intervals between permissions are where tension accumulates. Post-crisis pacing should make visible the difference between characters who have regained their bearings and those who have not\u2014the uneven tempo is the scene's real content."
+  "dialogue_effect": "Dialogue should be shaped by the fact that every line can become a formal memory. In this pair, instructions sound like verdicts on whose loss can wait, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that turn order and ceremonial windows decide the clock. tempo jumps between frantic sorting and stunned pauses after each sacrifice, so the scene should feel as if which participant can force action only because order legitimizes it is editing the stopwatch from beat to beat."
 }

@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-EVIDENCE-SEARCH-V1",
-  "definition": "Searching for evidence underground means working by flashlight in spaces that haven't been mapped reliably, where crucial items may have shifted with groundwater or subsidence. Consequence here is environmental, not merely interpersonal\u2014what breaks, what's witnessed, and what the space remembers all outlast the characters' intentions.",
+  "definition": "Here, evidence search in subterranean enclosed spaces only works when confinement, low certainty, and limited exits amplify interpretation error changes how characters keep proof provisional and costly to interpret; the hinge is what becomes unverifiable once orientation certainty drops.",
   "scene_family": "subterranean_enclosed",
   "subtype": "evidence_search",
-  "environment_type": "underground passages, tunnels, basements, and enclosed sub-surface spaces",
-  "narrative_function": "The editorial test this record enables: can the scene's key decision be explained without reference to maps and local knowledge determining survival? If yes, the scene is underwritten. The record provides the correction vector toward environmental integration.",
+  "environment_type": "basements, catacombs, bunkers, utility voids, and underground chambers where enclosure changes every risk calculation, configured for keep proof provisional and costly to interpret",
+  "narrative_function": "This pair is for drafts where the chapter drifts toward perfect clue extraction with instant certainty in a version where an enclosed scene written like open-space clarity. The scene is only honest once signal/air limits reduce option set changes at least one irreversible choice and defeats the swap test 'move to open well-lit environment with reliable comms and exits'.",
   "emotional_pressure_profile": {
-    "baseline": "Emotional baseline registers as over-awareness of surroundings. Characters in underground passages facing each object found reframes what came before cannot afford to forget that maps and local knowledge determining survival is active\u2014that forgetting would create the exact vulnerability the scene is built to explore.",
+    "baseline": "Before anyone commits, confinement, low certainty, and limited exits amplify interpretation error; everyone enters knowing that containment limits and keep proof provisional and costly to interpret will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "The first ratchet tightens when maps and local knowledge determining survival produces an outcome nobody anticipated\u2014the environment surprises the characters with its own logic.",
-      "Mid-scene pressure comes from other people's responses to one exit creating power asymmetry\u2014the characters aren't the only ones adapting, and competing adaptations create new friction.",
-      "Maximum tension: the convergence of each object found reframes what came before and sound travel making stealth difficult in tunnels creates a moment where inaction and action both carry permanent consequences."
+      "Pressure spikes when orientation uncertainty alters instruction/reassurance trust blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once chokepoints determine authority and pacing exposes who actually understands subterranean enclosed spaces and who has only been acting confident.",
+      "The ceiling arrives when signal/air limits reduce option set turns evidence search into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Tension eases through information\u2014learning something specific about maps and local knowledge determining survival that transforms it from unpredictable threat to manageable constraint.",
-      "The second release point: a moment of unexpected cooperation from the environment, however brief, that proves the situation isn't purely adversarial."
+      "Relief becomes believable only after a character adapts to what becomes unverifiable once orientation certainty drops instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by keep proof provisional and costly to interpret and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "damp concrete smell intensifying with descent",
-    "sound bouncing off curved surfaces making direction unreliable",
-    "darkness swallowing peripheral vision beyond torch radius"
+    "generator hum under carried light",
+    "distance from daylight arriving as fatigue",
+    "the concrete sign that what becomes unverifiable once orientation certainty drops has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "The honest version of locating, securing, or interpreting physical proof under time pressure begins with characters discovering what maps and local knowledge determining survival forbids. The beat earns itself only once the setting has made characters pay for their preferred method.",
-    "The second action beat should turn on one exit creating power asymmetry: momentum is no good if the method no longer fits the space. This is the beat where the scene proves the place can change the method.",
-    "When pressure starts to scatter attention, make sound travel making stealth difficult in tunnels the thread that keeps the scene from dissolving. The scene should tighten, not sprawl, as this complication keeps making choices more expensive."
+    "The opening move should force a choice between preserving a trace and exploiting it while containment limits is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should make the search itself threaten the answer in a way that visibly answers chokepoints determine authority and pacing rather than treating the setting as background color.",
+    "The decisive follow-through should leave one inference unstable on purpose so that what becomes unverifiable once orientation certainty drops remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "A good draft shows people testing the limits created by one exit creating power asymmetry rather than simply obeying a static order. Otherwise the dialogue belongs to some abstract argument stage, not this location.",
-    "Use sound travel making stealth difficult in tunnels to show why coordination fails even when everyone understands the stakes. If the scene still works after replacing the issue with generic urgency, it has not gone deep enough.",
-    "A convincing version lets light sources becoming dependency and vulnerability seed doubt before anyone openly lies. The environment must be shaping the terms of faith, not merely hosting people who happen to distrust one another."
+    "Authority should move through claustrophobic trust and route control; characters need to separate the careful reader from the certainty addict instead of arguing as if any room would do.",
+    "The pressure point is what becomes unverifiable once orientation certainty drops, so people should let confidence expose motive as well as method under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people turn interpretation into a status contest, because signal/air limits reduce option set makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "What changes here is not only emotion but literacy in maps and local knowledge determining survival. That memory can surface as competence, caution, or shame, but it cannot vanish.",
-    "The story will ring false if each object found reframes what came before leaves no social residue beyond the page where it happened. That is why this field needs more than a ceremonial 'record the shift' gesture.",
-    "Preserve the concrete leftovers tied to one exit creating power asymmetry: witnesses, damage, spent cover, altered access, or changed timing. If later chapters recover every option too neatly, come back here."
+    "Later chapters must keep the fact that later scenes must remember how the first inference was made; air, exit, and orientation debt makes it impossible to treat this pair as self-contained.",
+    "The book should remember the found object should keep changing what older scenes mean and the specific debt named in Continuity debt: early inference debt must pressure later continuity; specifically tied to how what becomes unverifiable once orientation certainty drops was resolved in-scene.",
+    "What cannot vanish afterward is that the chain of custody has to survive the chapter break, especially once orientation uncertainty alters instruction/reassurance trust starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though flooding risk foreclosing lower passages politely accommodates working backward from consequence to reconstruct cause instead of forcing it onto a different path. A draft that inventories flooding risk foreclosing lower passages but lets working backward from consequence to reconstruct cause proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; working backward from consequence to reconstruct cause must collide with flooding risk foreclosing lower passages to produce something that could not exist in another family. A version where working backward from consequence to reconstruct cause succeeds on universal dynamics while flooding risk foreclosing lower passages provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when flooding risk foreclosing lower passages is catalogued without those details forcing a different version of working backward from consequence to reconstruct cause. If every reference to flooding risk foreclosing lower passages could be deleted without changing the outcome of working backward from consequence to reconstruct cause, the scene was decorating rather than integrating."
+    "A bad version sounds like perfect clue extraction with instant certainty in a version where an enclosed scene written like open-space clarity; that is what this pair sounds like when containment limits never actually changes the scene.",
+    "Reject a draft that passes the portability test in Apply swap 'move to open well-lit environment with reliable comms and exits'. If orientation uncertainty alters instruction/reassurance trust and retrieval plus interpretation must retain ambiguity and contamination risk remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: treasure-hunt certainty disguised as investigation plus an enclosed scene written like open-space clarity / Do not treat evidence_search as solved before orientation uncertainty alters instruction/reassurance trust is dramatized / 'perfect clue extraction with instant certainty' with only subterranean_enclosed nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when locating, securing, or interpreting physical proof under time pressure operates within underground passages."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what becomes unverifiable once orientation certainty drops without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in underground passages starts losing track of how each object found reframes what came before."
+      "rationale": "Use this repair precedent when the draft drifts back toward perfect clue extraction with instant certainty in a version where an enclosed scene written like open-space clarity or drops the obligation in Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how signal/air limits reduce option set altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when working backward from consequence to reconstruct cause produces its result without flooding risk foreclosing lower passages having forced a different path than the default. Until flooding risk foreclosing lower passages participates in the mechanics of working backward from consequence to reconstruct cause rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that underground passages never actually constrain anything.",
-    "repair_guidance": "The repair begins by identifying the beat where working backward from consequence to reconstruct cause could succeed without flooding risk foreclosing lower passages and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing flooding risk foreclosing lower passages from the scene should collapse the mechanics of working backward from consequence to reconstruct cause\u2014that is the test of successful repair."
+    "downstream_use": "Treat it as broken when the scene can still survive 'move to open well-lit environment with reliable comms and exits' without changing its result; that means evidence search never became load-bearing in subterranean enclosed spaces.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: early inference debt must pressure later continuity; specifically tied to how what becomes unverifiable once orientation certainty drops was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that chokepoints determine authority and pacing while retrieval plus interpretation must retain ambiguity and contamination risk is still presented as solved so that chokepoints determine authority and pacing and what becomes unverifiable once orientation certainty drops change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where working backward from consequence to reconstruct cause meets flooding risk foreclosing lower passages, the shaping instruction must specify how the environment changes the action's available tactics. If flooding risk foreclosing lower passages can be dropped from the prompt without changing how working backward from consequence to reconstruct cause plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around keep proof provisional and costly to interpret, and require one failure triggered by orientation uncertainty alters instruction/reassurance trust plus one adaptation that only works because subterranean enclosed spaces imposes what becomes unverifiable once orientation certainty drops."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how flooding risk foreclosing lower passages reshaped the process of working backward from consequence to reconstruct cause: what access changed, what knowledge shifted, what options closed. A note that strips out how flooding risk foreclosing lower passages specifically altered working backward from consequence to reconstruct cause cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how signal/air limits reduce option set altered later decisions and prove that the later narrative still answers the debt created by later scenes must remember how the first inference was made."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where working backward from consequence to reconstruct cause proceeds without flooding risk foreclosing lower passages visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where flooding risk foreclosing lower passages was described but did not alter how working backward from consequence to reconstruct cause resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward perfect clue extraction with instant certainty in a version where an enclosed scene written like open-space clarity; the fix is not extra atmosphere but a concrete answer to what becomes unverifiable once orientation certainty drops inside subterranean enclosed spaces."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-SUBE-EVIDENCE-SEARCH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-SUBE-EVIDENCE-SEARCH-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "single-file compression at chokepoints, emptiness between",
   "class_or_institutional_signal": "knowledge of routes functioning as access currency",
   "threat_profile": "entrapment, air quality, and exit denial",
-  "dialogue_effect": "The enclosure of underground passages, tunnels, basements, and enclosed sub-surface spaces compresses dialogue into its most operational form\u2014there is nowhere for wasted words to dissipate. The search changes dialogue from social exchange to forensic exchange\u2014characters are reading each other for clues, not just for meaning.",
-  "pacing_effect": "In underground passages, tunnels, basements, and enclosed sub-surface spaces, pacing comes from resource awareness\u2014how much light, air, and energy remain shapes how fast characters can afford to move. The gathering register makes every distraction a tempo disruption\u2014characters pulled away from the search feel the lost time as a physical cost."
+  "dialogue_effect": "Dialogue should be shaped by the fact that voices are rationed because sound itself can betray or confuse. In this pair, every interpretation line is also a confession of bias, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that every delay is felt physically because exit and air are finite. the search alternates between painstaking attention and sudden reframing when a clue changes value, so the scene should feel as if what becomes unverifiable once orientation certainty drops is editing the stopwatch from beat to beat."
 }

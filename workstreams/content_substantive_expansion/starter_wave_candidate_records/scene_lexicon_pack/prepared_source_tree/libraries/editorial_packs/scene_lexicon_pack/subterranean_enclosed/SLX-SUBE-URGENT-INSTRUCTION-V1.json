@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-URGENT-INSTRUCTION-V1",
-  "definition": "Issuing commands underground means sound behaves unpredictably\u2014echoes, dead spots, and the distortion of enclosed spaces can turn a clear order into dangerous ambiguity. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014issuing time-critical commands that must survive misinterpretation under conditions that make the standard approach impossible.",
+  "definition": "What makes the pairing irreducible is that urgent instruction in subterranean enclosed spaces only works when confinement, low certainty, and limited exits amplify interpretation error changes how characters make command relay fail or succeed according to who can translate the order under pressure; the hinge is what becomes unverifiable once orientation certainty drops.",
   "scene_family": "subterranean_enclosed",
   "subtype": "urgent_instruction",
-  "environment_type": "underground passages, tunnels, basements, and enclosed sub-surface spaces",
-  "narrative_function": "Diagnoses scenes where atmosphere is high but constraint is low. The distinction matters: a scene can feel like underground passages without actually being shaped by them. This record requires the shaping, not just the feeling.",
+  "environment_type": "basements, catacombs, bunkers, utility voids, and underground chambers where enclosure changes every risk calculation, configured for make command relay fail or succeed according to who can translate the order under pressure",
+  "narrative_function": "It belongs in revision when the chapter drifts toward single barked order aligns everyone instantly in a version where an enclosed scene written like open-space clarity. The scene is only honest once orientation uncertainty alters instruction/reassurance trust changes at least one irreversible choice and defeats the swap test 'move to open well-lit environment with reliable comms and exits'.",
   "emotional_pressure_profile": {
-    "baseline": "The starting state is contained impatience. Characters want clarity degrades as urgency increases resolved, but one exit creating power asymmetry dictates a pace that ignores their preferences. The resulting baseline is the friction of wanting to move faster than the environment allows.",
+    "baseline": "At rest the scene is already loaded because confinement, low certainty, and limited exits amplify interpretation error; everyone enters knowing that containment limits and make command relay fail or succeed according to who can translate the order under pressure will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about one exit creating power asymmetry that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when clarity degrades as urgency increases interacts with sound travel making stealth difficult in tunnels to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
-      "The ceiling: light sources becoming dependency and vulnerability removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
+      "Pressure spikes when orientation uncertainty alters instruction/reassurance trust blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once chokepoints determine authority and pacing exposes who actually understands subterranean enclosed spaces and who has only been acting confident.",
+      "The ceiling arrives when signal/air limits reduce option set turns urgent instruction into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
-      "Another easing: discovering allies among people who already know how to navigate one exit creating power asymmetry and are willing to share that knowledge."
+      "Relief becomes believable only after a character adapts to what becomes unverifiable once orientation certainty drops instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by make command relay fail or succeed according to who can translate the order under pressure and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "damp concrete smell intensifying with descent",
-    "sound bouncing off curved surfaces making direction unreliable",
-    "darkness swallowing peripheral vision beyond torch radius"
+    "drip echoes and blind corners",
+    "generator hum under carried light",
+    "the concrete sign that what becomes unverifiable once orientation certainty drops has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Put the blockage onstage early: one exit creating power asymmetry should get a vote before issuing time-critical commands that must survive misinterpretation looks possible. The place should appear as an accomplice, saboteur, or reluctant broker before it ever looks picturesque.",
-    "Once the scene is moving, have sound travel making stealth difficult in tunnels force a revision in method rather than a simple rise in volume. Good adaptation here should reveal character judgment, not just plot motion.",
-    "Keep the sequence readable by tying every later complication back to light sources becoming dependency and vulnerability. Let characters feel trapped inside one logic, not three disconnected annoyances."
+    "The opening move should split instruction into hearing, translation, and execution while containment limits is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should show where the space forces commands to change form in a way that visibly answers chokepoints determine authority and pacing rather than treating the setting as background color.",
+    "The decisive follow-through should preserve the misheard branch as later blame architecture so that what becomes unverifiable once orientation certainty drops remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Build the conversation so sound travel making stealth difficult in tunnels quietly rearranges whose words carry weight. Every gain in voice ought to cost someone else silence, delay, or exposure.",
-    "Build the conflict so light sources becoming dependency and vulnerability divides attention, timing, and acceptable risk in different ways for different people. That complexity is harder to fake than louder dialogue.",
-    "Make maps and local knowledge determining survival alter what counts as a reassuring gesture; the usual signals should stop traveling cleanly. This is where the scene either earns its mistrust or falls into generic suspicion."
+    "Authority should move through claustrophobic trust and route control; characters need to shift authority toward the best translator rather than the loudest speaker instead of arguing as if any room would do.",
+    "The pressure point is what becomes unverifiable once orientation certainty drops, so people should expose who admits confusion too late under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let compliance depend on whether the order fits the listener\u2019s local constraint, because signal/air limits reduce option set makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Log the lesson around one exit creating power asymmetry as a durable capability gap, not a passing impression. Later scenes should expose both impossible expertise and impossible innocence on this point.",
-    "The relationship ledger should show where clarity degrades as urgency increases made old habits impossible or newly tempting. Call it a continuity issue whenever later dialogue assumes the old arrangement survived untouched.",
-    "The scene should leave material residue behind, and sound travel making stealth difficult in tunnels tells you which residue matters most. That list is what turns consequence into narrative memory."
+    "Later chapters must keep the fact that future scenes must remember the misheard or delayed command; air, exit, and orientation debt makes it impossible to treat this pair as self-contained.",
+    "The book should remember the transmission chain should stay auditable and the specific debt named in Continuity debt: misheard command branch creates future blame path; specifically tied to how what becomes unverifiable once orientation certainty drops was resolved in-scene.",
+    "What cannot vanish afterward is that somebody should still be carrying blame for a command they half understood, especially once orientation uncertainty alters instruction/reassurance trust starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though structural supports doubling as ambush positions politely accommodates verifying receipt without slowing transmission instead of forcing it onto a different path. A draft that inventories structural supports doubling as ambush positions but lets verifying receipt without slowing transmission proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; verifying receipt without slowing transmission must collide with structural supports doubling as ambush positions to produce something that could not exist in another family. A version where verifying receipt without slowing transmission succeeds on universal dynamics while structural supports doubling as ambush positions provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when structural supports doubling as ambush positions is catalogued without those details forcing a different version of verifying receipt without slowing transmission. If every reference to structural supports doubling as ambush positions could be deleted without changing the outcome of verifying receipt without slowing transmission, the scene was decorating rather than integrating."
+    "The clich\u00e9 arrives when single barked order aligns everyone instantly in a version where an enclosed scene written like open-space clarity; that is what this pair sounds like when containment limits never actually changes the scene.",
+    "Avoid a draft that passes the portability test in Apply swap 'move to open well-lit environment with reliable comms and exits'. If orientation uncertainty alters instruction/reassurance trust and time-critical instruction must survive receiver-specific reinterpretation remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: military-bark fantasy with zero transmission friction plus an enclosed scene written like open-space clarity / Do not treat urgent_instruction as solved before orientation uncertainty alters instruction/reassurance trust is dramatized / 'single barked order aligns everyone instantly' with only subterranean_enclosed nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when issuing time-critical commands that must survive misinterpretation operates within underground passages."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what becomes unverifiable once orientation certainty drops without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in underground passages starts losing track of how clarity degrades as urgency increases."
+      "rationale": "Use this repair precedent when the draft drifts back toward single barked order aligns everyone instantly in a version where an enclosed scene written like open-space clarity or drops the obligation in Downstream check for this pair: confirm command transmission chain must remain auditable and show how signal/air limits reduce option set altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when verifying receipt without slowing transmission produces its result without structural supports doubling as ambush positions having forced a different path than the default. Until structural supports doubling as ambush positions participates in the mechanics of verifying receipt without slowing transmission rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
-    "repair_guidance": "The repair begins by identifying the beat where verifying receipt without slowing transmission could succeed without structural supports doubling as ambush positions and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing structural supports doubling as ambush positions from the scene should collapse the mechanics of verifying receipt without slowing transmission\u2014that is the test of successful repair."
+    "downstream_use": "Revision becomes mandatory when the scene can still survive 'move to open well-lit environment with reliable comms and exits' without changing its result; that means urgent instruction never became load-bearing in subterranean enclosed spaces.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: misheard command branch creates future blame path; specifically tied to how what becomes unverifiable once orientation certainty drops was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that chokepoints determine authority and pacing while time-critical instruction must survive receiver-specific reinterpretation is still presented as solved so that chokepoints determine authority and pacing and what becomes unverifiable once orientation certainty drops change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where verifying receipt without slowing transmission meets structural supports doubling as ambush positions, the shaping instruction must specify how the environment changes the action's available tactics. If structural supports doubling as ambush positions can be dropped from the prompt without changing how verifying receipt without slowing transmission plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around make command relay fail or succeed according to who can translate the order under pressure, and require one failure triggered by orientation uncertainty alters instruction/reassurance trust plus one adaptation that only works because subterranean enclosed spaces imposes what becomes unverifiable once orientation certainty drops."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how structural supports doubling as ambush positions reshaped the process of verifying receipt without slowing transmission: what access changed, what knowledge shifted, what options closed. A note that strips out how structural supports doubling as ambush positions specifically altered verifying receipt without slowing transmission cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm command transmission chain must remain auditable and show how signal/air limits reduce option set altered later decisions and prove that the later narrative still answers the debt created by future scenes must remember the misheard or delayed command."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where verifying receipt without slowing transmission proceeds without structural supports doubling as ambush positions visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where structural supports doubling as ambush positions was described but did not alter how verifying receipt without slowing transmission resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward single barked order aligns everyone instantly in a version where an enclosed scene written like open-space clarity; the fix is not extra atmosphere but a concrete answer to what becomes unverifiable once orientation certainty drops inside subterranean enclosed spaces."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-SUBE-URGENT-INSTRUCTION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-SUBE-URGENT-INSTRUCTION-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "single-file compression at chokepoints, emptiness between",
   "class_or_institutional_signal": "knowledge of routes functioning as access currency",
   "threat_profile": "entrapment, air quality, and exit denial",
-  "dialogue_effect": "Conversation in underground passages, tunnels, basements, and enclosed sub-surface spaces should feel physically constrained: the ceiling height, the passage width, and the air quality all shape how much speaking is possible. The instruction register makes volume and tone carry information: how something is said communicates urgency level, threat proximity, and time remaining.",
-  "pacing_effect": "The rhythm of underground passages, tunnels, basements, and enclosed sub-surface spaces should feel physically dictated\u2014ceiling height, air quality, and passage width all contribute to the tempo characters can sustain. The instruction tempo makes competence audible: characters who execute smoothly compress the tempo, and characters who fumble expand it."
+  "dialogue_effect": "Dialogue should be shaped by the fact that voices are rationed because sound itself can betray or confuse. In this pair, orders sound fast but not clean because each listener hears a different burden inside them, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that every delay is felt physically because exit and air are finite. the scene sprints through relay windows and then drags through the consequence of one misunderstood beat, so the scene should feel as if what becomes unverifiable once orientation certainty drops is editing the stopwatch from beat to beat."
 }

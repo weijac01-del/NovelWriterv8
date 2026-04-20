@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
-  "definition": "Maintaining a front on a public street means becoming just another pedestrian\u2014the city's anonymity is your cover, but anyone with a phone can blow it in seconds. The dramatic specificity comes from how maintaining a social front while conducting covert operations beneath it must happen inside city streets\u2014the setting reshapes what counts as success, failure, and consequence.",
+  "definition": "This record treats public masking in public urban zones only works when public witness and surveillance visibility reshape leverage changes how characters hide the real objective inside behavior the audience can accept; the hinge is who controls the narrative once others observe.",
   "scene_family": "public_urban",
   "subtype": "public_masking",
-  "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
-  "narrative_function": "A draft needs this record when maintaining a social front while conducting covert operations beneath it reads as generic despite being set in city streets. The diagnostic question: does bystander phones recording without consent actually redirect any character decision, or does it only appear in description? If only description, this record's correction applies.",
+  "environment_type": "streets, plazas, storefront edges, civic blocks, and transit-adjacent sidewalks where witnesses are plentiful and loyalty is thin, configured for hide the real objective inside behavior the audience can accept",
+  "narrative_function": "Reach for it if the chapter drifts toward cover story with no audience-dependent consequence in a version where a private-room power exchange with no audience spillover. The scene is only honest once evidence trails outlive the encounter changes at least one irreversible choice and defeats the swap test 'move scene to private sealed interior with no bystanders/cameras'.",
   "emotional_pressure_profile": {
-    "baseline": "Even before the scene's central problem sharpens, characters are already navigating bystander phones recording without consent. This background pressure means the emotional floor is not neutral but loaded\u2014every interaction starts from a position of constrained freedom rather than open possibility.",
+    "baseline": "Even before the first move, public witness and surveillance visibility reshape leverage; everyone enters knowing that territory and witness density and hide the real objective inside behavior the audience can accept will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Pressure rises when bystander phones recording without consent stops being manageable background and starts actively interfering with the characters' primary objective.",
-      "The midpoint hardens when the cost of maintaining the mask keeps rising and crowd momentum overriding individual intent collide\u2014what characters could previously handle as separate problems fuses into a single impossible demand.",
-      "Ceiling arrives when noise requiring physical closeness for private exchange reveals accumulated cost that characters have been ignoring\u2014the bill comes due simultaneously with the primary crisis."
+      "Pressure spikes when reputation cost alters concession value blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once performative reading of behavior changes tactic selection exposes who actually understands public urban zones and who has only been acting confident.",
+      "The ceiling arrives when evidence trails outlive the encounter turns public masking into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Tension drops when characters stop fighting bystander phones recording without consent and start incorporating it\u2014accepting the constraint paradoxically opens paths that resistance blocked.",
-      "A second release comes from honest naming\u2014characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
+      "Relief becomes believable only after a character adapts to who controls the narrative once others observe instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by hide the real objective inside behavior the audience can accept and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "engine noise and vendor calls layering a baseline that masks close conversation",
-    "phone cameras catching movement before intent is clear",
-    "pedestrian flow creating and dissolving cover in seconds"
+    "rain sheen or trash underfoot",
+    "crowd mood changing block by block",
+    "the concrete sign that who controls the narrative once others observe has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Put the blockage onstage early: bystander phones recording without consent should get a vote before maintaining a social front while conducting covert operations beneath it looks possible. Success ought to look negotiated with the space, not imported from a neutral room.",
-    "Build a hinge where crowd momentum overriding individual intent strips away the tactic characters thought would carry them through. That change is where the setting starts differentiating skill from wishful thinking.",
-    "Build the final stretch around what noise requiring physical closeness for private exchange refuses to let characters postpone. That through-line is what turns pressure into structure."
+    "The opening move should make concealment depend on audience logic while territory and witness density is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should carry the real signal in a harmless-looking move in a way that visibly answers performative reading of behavior changes tactic selection rather than treating the setting as background color.",
+    "The decisive follow-through should track exactly who bought the cover and who only pretended to so that who controls the narrative once others observe remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Use crowd momentum overriding individual intent to make authority feel situational, contested, and costly. Every gain in voice ought to cost someone else silence, delay, or exposure.",
-    "Do not flatten disagreement into tone alone; use noise requiring physical closeness for private exchange to give each participant a different definition of the urgent thing. Real friction here comes from incompatible readings of the same pressure, not from random temper.",
-    "Trust should fray along the fault line created by exit routes depending on traffic and pedestrian flow; suspicion needs a setting-specific reason to grow. Even brief suspicion should leave a measurable trace on later choices."
+    "Authority should move through opportunistic alliances; characters need to give power to the person who can satisfy the crowd and the hidden mission at once instead of arguing as if any room would do.",
+    "The pressure point is who controls the narrative once others observe, so people should let each participant run a public and private conversation simultaneously under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people tie relationship change to who had to perform against themselves, because evidence trails outlive the encounter makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Future scenes need to remember the education delivered by bystander phones recording without consent. That memory can surface as competence, caution, or shame, but it cannot vanish.",
-    "Do not archive this scene as mood alone; record the social rearrangement produced by the cost of maintaining the mask keeps rising. Editors should be able to point to later beats that pay this off or contradict it.",
-    "Preserve the concrete leftovers tied to crowd momentum overriding individual intent: witnesses, damage, spent cover, altered access, or changed timing. Readers do not need a spreadsheet, but they do need evidence that the world kept score."
+    "Later chapters must keep the fact that the cover story must remain testable later; public retellings and who owns the block afterward makes it impossible to treat this pair as self-contained.",
+    "The book should remember someone should owe someone else for keeping the mask intact and the specific debt named in Continuity debt: mask success/failure reassigns credibility later; specifically tied to how who controls the narrative once others observe was resolved in-scene.",
+    "What cannot vanish afterward is that future scenes must remember who publicly saw the wrong version, especially once reputation cost alters concession value starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though transit schedules imposing hard departure deadlines politely accommodates performing normalcy while executing concealed operations instead of forcing it onto a different path. A draft that inventories transit schedules imposing hard departure deadlines but lets performing normalcy while executing concealed operations proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; performing normalcy while executing concealed operations must collide with transit schedules imposing hard departure deadlines to produce something that could not exist in another family. A version where performing normalcy while executing concealed operations succeeds on universal dynamics while transit schedules imposing hard departure deadlines provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when transit schedules imposing hard departure deadlines is catalogued without those details forcing a different version of performing normalcy while executing concealed operations. If every reference to transit schedules imposing hard departure deadlines could be deleted without changing the outcome of performing normalcy while executing concealed operations, the scene was decorating rather than integrating."
+    "Do not let the scene become cover story with no audience-dependent consequence in a version where a private-room power exchange with no audience spillover; that is what this pair sounds like when territory and witness density never actually changes the scene.",
+    "A bad version sounds like a draft that passes the portability test in Apply swap 'move scene to private sealed interior with no bystanders/cameras'. If reputation cost alters concession value and surface-safe behavior must conceal operational intent remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: generic deception scene where everyone already knows the truth plus a private-room power exchange with no audience spillover / Do not treat public_masking as solved before reputation cost alters concession value is dramatized / 'cover story with no audience-dependent consequence' with only public_urban nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when maintaining a social front while conducting covert operations beneath it operates within city streets."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold who controls the narrative once others observe without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in city streets starts losing track of how the cost of maintaining the mask keeps rising."
+      "rationale": "Use this repair precedent when the draft drifts back toward cover story with no audience-dependent consequence in a version where a private-room power exchange with no audience spillover or drops the obligation in Downstream check for this pair: confirm public reading vs private intent divergence must be logged and show how evidence trails outlive the encounter altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when performing normalcy while executing concealed operations produces its result without transit schedules imposing hard departure deadlines having forced a different path than the default. Until transit schedules imposing hard departure deadlines participates in the mechanics of performing normalcy while executing concealed operations rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without this repair, the scene produces a portable beat that happens to be set in city streets\u2014structurally dishonest about what the location does to the action.",
-    "repair_guidance": "The repair begins by identifying the beat where performing normalcy while executing concealed operations could succeed without transit schedules imposing hard departure deadlines and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing transit schedules imposing hard departure deadlines from the scene should collapse the mechanics of performing normalcy while executing concealed operations\u2014that is the test of successful repair."
+    "downstream_use": "The repair lane opens if the scene can still survive 'move scene to private sealed interior with no bystanders/cameras' without changing its result; that means public masking never became load-bearing in public urban zones.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: mask success/failure reassigns credibility later; specifically tied to how who controls the narrative once others observe was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that performative reading of behavior changes tactic selection while surface-safe behavior must conceal operational intent is still presented as solved so that reputation cost alters concession value and who controls the narrative once others observe change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where performing normalcy while executing concealed operations meets transit schedules imposing hard departure deadlines, the shaping instruction must specify how the environment changes the action's available tactics. If transit schedules imposing hard departure deadlines can be dropped from the prompt without changing how performing normalcy while executing concealed operations plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around hide the real objective inside behavior the audience can accept, and require one failure triggered by reputation cost alters concession value plus one adaptation that only works because public urban zones imposes who controls the narrative once others observe."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how transit schedules imposing hard departure deadlines reshaped the process of performing normalcy while executing concealed operations: what access changed, what knowledge shifted, what options closed. A note that strips out how transit schedules imposing hard departure deadlines specifically altered performing normalcy while executing concealed operations cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm public reading vs private intent divergence must be logged and show how evidence trails outlive the encounter altered later decisions and prove that the later narrative still answers the debt created by the cover story must remain testable later."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where performing normalcy while executing concealed operations proceeds without transit schedules imposing hard departure deadlines visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where transit schedules imposing hard departure deadlines was described but did not alter how performing normalcy while executing concealed operations resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward cover story with no audience-dependent consequence in a version where a private-room power exchange with no audience spillover; the fix is not extra atmosphere but a concrete answer to who controls the narrative once others observe inside public urban zones."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-URBN-PUBLIC-MASKING-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-URBN-PUBLIC-MASKING-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "In streets, markets, plazas, and mixed-use blocks with constant witness churn, the background noise is not just ambiance\u2014it is an active participant that decides which words reach their intended target. Characters who mask well speak with economy: every unnecessary word increases the risk of the surface cracking.",
-  "pacing_effect": "The street clock of streets, markets, plazas, and mixed-use blocks with constant witness churn is continuous\u2014there is no intermission, no pause, and no moment when the setting stops presenting new variables. Public-masking pacing is governed by social obligation: the events of the cover story (a meal, a tour, a conversation) set the tempo that the covert activity must work inside."
+  "dialogue_effect": "Dialogue should be shaped by the fact that people talk with one ear on the crowd. In this pair, lines should mean one thing to bystanders and another to insiders, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that tempo follows crowd shifts, signal changes, and who can hold ground for one more minute. the scene moves in controlled beats that nearly stall whenever the mask almost slips, so the scene should feel as if who controls the narrative once others observe is editing the stopwatch from beat to beat."
 }

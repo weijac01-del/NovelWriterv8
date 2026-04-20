@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-AFTERSHOCK-TRIAGE-V1",
-  "definition": "Triage at a transit hub means the schedule keeps running\u2014trains don't wait for your casualties, and the crowd expecting the next departure complicates every rescue action. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014sorting what can still be saved after the worst has already happened under conditions that make the standard approach impossible.",
+  "definition": "In this pairing, aftershock triage in transport-transit nodes only works when route clock and confined movement windows control escalation timing changes how characters rank the unsaved openly enough that later scenes can inherit the order; the hinge is what changes when the next stop arrives.",
   "scene_family": "transport_transit",
   "subtype": "aftershock_triage",
-  "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
-  "narrative_function": "Diagnoses scenes where atmosphere is high but constraint is low. The distinction matters: a scene can feel like transit hubs without actually being shaped by them. This record requires the shaping, not just the feeling.",
+  "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure, configured for rank the unsaved openly enough that later scenes can inherit the order",
+  "narrative_function": "Use it when the chapter drifts toward everyone helped immediately with no sacrifice ledger in a version where an off-route conversation where timing stakes stay unchanged. The scene is only honest once exit/interrupt options depend on carriage geometry changes at least one irreversible choice and defeats the swap test 'freeze events in a static room without arrivals/departures'.",
   "emotional_pressure_profile": {
-    "baseline": "The starting state is contained impatience. Characters want triage forces visible ranking of losses resolved, but countdown clocks removing negotiation time dictates a pace that ignores their preferences. The resulting baseline is the friction of wanting to move faster than the environment allows.",
+    "baseline": "Baseline pressure comes from route clock and confined movement windows control escalation timing; everyone enters knowing that route clock and rank the unsaved openly enough that later scenes can inherit the order will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about countdown clocks removing negotiation time that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when triage forces visible ranking of losses interacts with vehicle movement creating now-or-never decision points to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
-      "The ceiling: stranger density preventing private exchange removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
+      "Pressure spikes when choices become irreversible at stop thresholds blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once exit/interrupt options depend on carriage geometry exposes who actually understands transport-transit nodes and who has only been acting confident.",
+      "The ceiling arrives when witness set rotates by route timing turns aftershock triage into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
-      "Another easing: discovering allies among people who already know how to navigate countdown clocks removing negotiation time and are willing to share that knowledge."
+      "Relief becomes believable only after a character adapts to what changes when the next stop arrives instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by rank the unsaved openly enough that later scenes can inherit the order and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "PA announcements fragmenting thought with countdown intervals",
-    "diesel fumes and brake dust coating taste at platform level",
-    "crowd compression at doors creating forced physical contact"
+    "ticket barriers deciding pursuit",
+    "crowd surges forcing tactical contact",
+    "the concrete sign that what changes when the next stop arrives has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "The useful move is not to overpower countdown clocks removing negotiation time but to make sorting what can still be saved after the worst has already happened travel through it. Let the eventual solution carry fingerprints from the obstacle rather than erase it.",
-    "Build a hinge where vehicle movement creating now-or-never decision points strips away the tactic characters thought would carry them through. That residue is what keeps the action from resetting to generic competence.",
-    "Build the final stretch around what stranger density preventing private exchange refuses to let characters postpone. A strong version leaves no doubt about which environmental force kept the scene coherent."
+    "The opening move should choose what is deferred first while route clock is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should salvage only what still changes the next hour in a way that visibly answers exit/interrupt options depend on carriage geometry rather than treating the setting as background color.",
+    "The decisive follow-through should show the cost ledger before the scene ends so that what changes when the next stop arrives remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "A good draft shows people testing the limits created by vehicle movement creating now-or-never decision points rather than simply obeying a static order. A truthful pecking order here is provisional and continually renegotiated.",
-    "Treat stranger density preventing private exchange as the source of rival obligations, not just rival opinions. Real friction here comes from incompatible readings of the same pressure, not from random temper.",
-    "Show how jurisdiction changing with each stop tempts each participant toward private insurance against collective failure. That trace is what continuity will need later."
+    "Authority should move through countdown pressure and contested movement; characters need to argue over whose loss counts as survivable instead of arguing as if any room would do.",
+    "The pressure point is what changes when the next stop arrives, so people should test trust by naming the sacrifice aloud under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people shift authority to the person who can justify the next omission, because witness set rotates by route timing makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "The draft owes later chapters a memory of who came away fluent in countdown clocks removing negotiation time. This is one of the places where setting-specific continuity becomes testable.",
-    "Build the continuity note around the relationship geometry changed by triage forces visible ranking of losses. A changed alliance structure is one of the most portable-looking details unless continuity notes name it clearly.",
-    "A later scene should be able to trip over the residue left by vehicle movement creating now-or-never decision points. Readers do not need a spreadsheet, but they do need evidence that the world kept score."
+    "Later chapters must keep the fact that the deferred person or priority cannot disappear from the book; missed windows and custody of movement makes it impossible to treat this pair as self-contained.",
+    "The book should remember the chosen order teaches somebody a brutal lesson about value and the specific debt named in Continuity debt: deprioritized need accumulates downstream cost; specifically tied to how what changes when the next stop arrives was resolved in-scene.",
+    "What cannot vanish afterward is that witnesses remember who was saved and who was not, especially once choices become irreversible at stop thresholds starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though departure countdowns compressing decision time politely accommodates improvising logistical support from wreckage instead of forcing it onto a different path. A draft that inventories departure countdowns compressing decision time but lets improvising logistical support from wreckage proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; improvising logistical support from wreckage must collide with departure countdowns compressing decision time to produce something that could not exist in another family. A version where improvising logistical support from wreckage succeeds on universal dynamics while departure countdowns compressing decision time provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when departure countdowns compressing decision time is catalogued without those details forcing a different version of improvising logistical support from wreckage. If every reference to departure countdowns compressing decision time could be deleted without changing the outcome of improvising logistical support from wreckage, the scene was decorating rather than integrating."
+    "Avoid everyone helped immediately with no sacrifice ledger in a version where an off-route conversation where timing stakes stay unchanged; that is what this pair sounds like when route clock never actually changes the scene.",
+    "Do not let the scene become a draft that passes the portability test in Apply swap 'freeze events in a static room without arrivals/departures'. If choices become irreversible at stop thresholds and stabilization order must explicitly defer someone/something remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: heroic omnipotence that removes triage tradeoffs plus an off-route conversation where timing stakes stay unchanged / Do not treat aftershock_triage as solved before choices become irreversible at stop thresholds is dramatized / 'everyone helped immediately with no sacrifice ledger' with only transport_transit nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when sorting what can still be saved after the worst has already happened operates within transit hubs."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what changes when the next stop arrives without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in transit hubs starts losing track of how triage forces visible ranking of losses."
+      "rationale": "Use this repair precedent when the draft drifts back toward everyone helped immediately with no sacrifice ledger in a version where an off-route conversation where timing stakes stay unchanged or drops the obligation in Downstream check for this pair: confirm deferred queue and rationale must remain visible and show how witness set rotates by route timing altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when improvising logistical support from wreckage produces its result without departure countdowns compressing decision time having forced a different path than the default. Until departure countdowns compressing decision time participates in the mechanics of improvising logistical support from wreckage rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
-    "repair_guidance": "The repair begins by identifying the beat where improvising logistical support from wreckage could succeed without departure countdowns compressing decision time and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing departure countdowns compressing decision time from the scene should collapse the mechanics of improvising logistical support from wreckage\u2014that is the test of successful repair."
+    "downstream_use": "Route to repair when the scene can still survive 'freeze events in a static room without arrivals/departures' without changing its result; that means aftershock triage never became load-bearing in transport-transit nodes.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: deprioritized need accumulates downstream cost; specifically tied to how what changes when the next stop arrives was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that exit/interrupt options depend on carriage geometry while stabilization order must explicitly defer someone/something is still presented as solved so that witness set rotates by route timing and what changes when the next stop arrives change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where improvising logistical support from wreckage meets departure countdowns compressing decision time, the shaping instruction must specify how the environment changes the action's available tactics. If departure countdowns compressing decision time can be dropped from the prompt without changing how improvising logistical support from wreckage plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around rank the unsaved openly enough that later scenes can inherit the order, and require one failure triggered by choices become irreversible at stop thresholds plus one adaptation that only works because transport-transit nodes imposes what changes when the next stop arrives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how departure countdowns compressing decision time reshaped the process of improvising logistical support from wreckage: what access changed, what knowledge shifted, what options closed. A note that strips out how departure countdowns compressing decision time specifically altered improvising logistical support from wreckage cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm deferred queue and rationale must remain visible and show how witness set rotates by route timing altered later decisions and prove that the later narrative still answers the debt created by the deferred person or priority cannot disappear from the book."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where improvising logistical support from wreckage proceeds without departure countdowns compressing decision time visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where departure countdowns compressing decision time was described but did not alter how improvising logistical support from wreckage resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward everyone helped immediately with no sacrifice ledger in a version where an off-route conversation where timing stakes stay unchanged; the fix is not extra atmosphere but a concrete answer to what changes when the next stop arrives inside transport-transit nodes."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-TRNS-AFTERSHOCK-TRIAGE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-TRNS-AFTERSHOCK-TRIAGE-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "Transit dialogue is governed by the clock\u2014in stations, platforms, vehicles in motion, and boarding zones under schedule pressure, characters speak against a departure that will end the conversation whether they are ready or not. Triage speech reveals character hierarchy more honestly than any backstory could\u2014the crisis strips verbal performance down to operational reality.",
-  "pacing_effect": "Transit pacing is schedule-bound\u2014stations, platforms, vehicles in motion, and boarding zones under schedule pressure provides an immovable departure time that compresses every scene beat into the available window. The aftershock register makes every pause feel like a decision\u2014standing still is not resting, it is choosing what to address next."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is always half-broken by motion or schedule. In this pair, instructions sound like verdicts on whose loss can wait, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that beats accelerate toward departure and collapse after it is missed. tempo jumps between frantic sorting and stunned pauses after each sacrifice, so the scene should feel as if what changes when the next stop arrives is editing the stopwatch from beat to beat."
 }

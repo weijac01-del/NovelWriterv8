@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-STATUS-NEGOTIATION-V1",
-  "definition": "Bargaining for position in a condemned building means your status claims are visibly mocked by the environment\u2014luxury words in a space that refuses to respect them. The record captures a situation where competence at bargaining for position, access, or authority through display and concession is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of condemned buildings.",
+  "definition": "Here, status negotiation in decayed-neglected interiors only works when structural fragility and service failure bound safe options changes how characters move rank through a concession the setting can ratify; the hinge is which option disappears first when infrastructure fails.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "status_negotiation",
-  "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
-  "narrative_function": "The function is corrective: it forces specificity into scenes that have achieved the right emotional temperature but haven't yet earned their address. Characters must solve bargaining for position, access, or authority through display and concession using tools and paths that only condemned buildings provide.",
+  "environment_type": "condemned rooms, abandoned wings, service tunnels, and failing interiors where infrastructure cannot be trusted, configured for move rank through a concession the setting can ratify",
+  "narrative_function": "This pair is for drafts where the chapter drifts toward heated argument with no hierarchy term change in a version where a cosmetically grim scene where all tactics still work cleanly. The scene is only honest once delays compound because tools/utilities fail changes at least one irreversible choice and defeats the swap test 'replace failing infrastructure with stable fully serviced interior'.",
   "emotional_pressure_profile": {
-    "baseline": "Start from a position where characters are already managing multiple low-grade demands: every gesture is simultaneously offer and threat requires attention, safe paths changing without warning requires adaptation, and neither offers the courtesy of waiting for the other to resolve.",
+    "baseline": "Before anyone commits, structural fragility and service failure bound safe options; everyone enters knowing that infrastructure failure and move rank through a concession the setting can ratify will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "The first escalation is physical\u2014safe paths changing without warning manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
-      "Mid-scene, every gesture is simultaneously offer and threat and evidence degrading alongside the building together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
-      "Maximum pressure: occupants defending territory through knowledge of collapse zones closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
+      "Pressure spikes when pathing and timing obey structural risk blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once visibility/retrieval reliability drops under decay exposes who actually understands decayed-neglected interiors and who has only been acting confident.",
+      "The ceiling arrives when delays compound because tools/utilities fail turns status negotiation into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Pressure drops when the worst-case scenario safe paths changing without warning threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
-      "Further release: characters discovering that safe paths changing without warning has already done its worst to them and anything remaining is residual rather than compounding."
+      "Relief becomes believable only after a character adapts to which option disappears first when infrastructure fails instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by move rank through a concession the setting can ratify and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "mold releasing spores when weight shifts a floorboard",
-    "water dripping from corroded pipes into unseen pools below",
-    "plaster dust drifting in any air movement near doorframes"
+    "lights that work only in bursts",
+    "flooring that complains under weight",
+    "the concrete sign that which option disappears first when infrastructure fails has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Treat bargaining for position, access, or authority through display and concession as a crooked task whose shape is set by safe paths changing without warning. Otherwise the draft is staging subtype business in borrowed scenery.",
-    "Once the scene is moving, have evidence degrading alongside the building force a revision in method rather than a simple rise in volume. The best version makes the altered method feel narrower, stranger, and more revealing than the original one.",
-    "Keep the sequence readable by tying every later complication back to occupants defending territory through knowledge of collapse zones. If the beats could be rearranged freely, the complication is not yet governing the sequence."
+    "The opening move should trade something concrete rather than emotional heat while infrastructure failure is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should make the room decide what counts as proof of a new hierarchy in a way that visibly answers visibility/retrieval reliability drops under decay rather than treating the setting as background color.",
+    "The decisive follow-through should leave an artifact that later scenes can invoke or break so that which option disappears first when infrastructure fails remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "The social beat starts where evidence degrading alongside the building begins deciding whose certainty is usable and whose is dangerous. The space should mediate credibility the same way it mediates movement.",
-    "When priorities split well, the reader can see why nobody gets to be simply unreasonable under occupants defending territory through knowledge of collapse zones. That complexity is harder to fake than louder dialogue.",
-    "Write trust as something the environment taxes through sound carrying unpredictably through damaged walls. Even brief suspicion should leave a measurable trace on later choices."
+    "Authority should move through who trusts the room enough to act; characters need to give momentum to whoever can make concession expensive to retract instead of arguing as if any room would do.",
+    "The pressure point is which option disappears first when infrastructure fails, so people should treat politeness, threat, or procedure as separate bargaining currencies under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let the audience or system become part of the deal, because delays compound because tools/utilities fail makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Future scenes need to remember the education delivered by safe paths changing without warning. What matters is distribution of knowledge, not a vague aura of aftermath.",
-    "The key continuity question is which bond bent, hardened, or snapped because every gesture is simultaneously offer and threat. A changed alliance structure is one of the most portable-looking details unless continuity notes name it clearly.",
-    "Do not let the chapter close over the evidence trail attached to evidence degrading alongside the building. That list is what turns consequence into narrative memory."
+    "Later chapters must keep the fact that later scenes must honor or violate the new terms explicitly; damage and access loss makes it impossible to treat this pair as self-contained.",
+    "The book should remember the concession artifact should keep resurfacing and the specific debt named in Continuity debt: new precedent hardens future bargaining asymmetry; specifically tied to how which option disappears first when infrastructure fails was resolved in-scene.",
+    "What cannot vanish afterward is that someone should keep testing whether the status shift was real, especially once pathing and timing obey structural risk starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though broken sightlines hiding and revealing randomly politely accommodates reading hierarchy shifts through proxy signals instead of forcing it onto a different path. A draft that inventories broken sightlines hiding and revealing randomly but lets reading hierarchy shifts through proxy signals proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; reading hierarchy shifts through proxy signals must collide with broken sightlines hiding and revealing randomly to produce something that could not exist in another family. A version where reading hierarchy shifts through proxy signals succeeds on universal dynamics while broken sightlines hiding and revealing randomly provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when broken sightlines hiding and revealing randomly is catalogued without those details forcing a different version of reading hierarchy shifts through proxy signals. If every reference to broken sightlines hiding and revealing randomly could be deleted without changing the outcome of reading hierarchy shifts through proxy signals, the scene was decorating rather than integrating."
+    "A bad version sounds like heated argument with no hierarchy term change in a version where a cosmetically grim scene where all tactics still work cleanly; that is what this pair sounds like when infrastructure failure never actually changes the scene.",
+    "Reject a draft that passes the portability test in Apply swap 'replace failing infrastructure with stable fully serviced interior'. If pathing and timing obey structural risk and rank shift requires enforceable concession artifact remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: tone shift mislabeled as status shift plus a cosmetically grim scene where all tactics still work cleanly / Do not treat status_negotiation as solved before pathing and timing obey structural risk is dramatized / 'heated argument with no hierarchy term change' with only decayed_neglected_interior nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when bargaining for position, access, or authority through display and concession operates within condemned buildings."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold which option disappears first when infrastructure fails without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in condemned buildings starts losing track of how every gesture is simultaneously offer and threat."
+      "rationale": "Use this repair precedent when the draft drifts back toward heated argument with no hierarchy term change in a version where a cosmetically grim scene where all tactics still work cleanly or drops the obligation in Downstream check for this pair: confirm concession artifact and invocation rights must be tracked and show how delays compound because tools/utilities fail altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when reading hierarchy shifts through proxy signals produces its result without broken sightlines hiding and revealing randomly having forced a different path than the default. Until broken sightlines hiding and revealing randomly participates in the mechanics of reading hierarchy shifts through proxy signals rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
-    "repair_guidance": "The repair begins by identifying the beat where reading hierarchy shifts through proxy signals could succeed without broken sightlines hiding and revealing randomly and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing broken sightlines hiding and revealing randomly from the scene should collapse the mechanics of reading hierarchy shifts through proxy signals\u2014that is the test of successful repair."
+    "downstream_use": "Treat it as broken when the scene can still survive 'replace failing infrastructure with stable fully serviced interior' without changing its result; that means status negotiation never became load-bearing in decayed-neglected interiors.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: new precedent hardens future bargaining asymmetry; specifically tied to how which option disappears first when infrastructure fails was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that visibility/retrieval reliability drops under decay while rank shift requires enforceable concession artifact is still presented as solved so that delays compound because tools/utilities fail and which option disappears first when infrastructure fails change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where reading hierarchy shifts through proxy signals meets broken sightlines hiding and revealing randomly, the shaping instruction must specify how the environment changes the action's available tactics. If broken sightlines hiding and revealing randomly can be dropped from the prompt without changing how reading hierarchy shifts through proxy signals plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around move rank through a concession the setting can ratify, and require one failure triggered by pathing and timing obey structural risk plus one adaptation that only works because decayed-neglected interiors imposes which option disappears first when infrastructure fails."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how broken sightlines hiding and revealing randomly reshaped the process of reading hierarchy shifts through proxy signals: what access changed, what knowledge shifted, what options closed. A note that strips out how broken sightlines hiding and revealing randomly specifically altered reading hierarchy shifts through proxy signals cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm concession artifact and invocation rights must be tracked and show how delays compound because tools/utilities fail altered later decisions and prove that the later narrative still answers the debt created by later scenes must honor or violate the new terms explicitly."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where reading hierarchy shifts through proxy signals proceeds without broken sightlines hiding and revealing randomly visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where broken sightlines hiding and revealing randomly was described but did not alter how reading hierarchy shifts through proxy signals resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward heated argument with no hierarchy term change in a version where a cosmetically grim scene where all tactics still work cleanly; the fix is not extra atmosphere but a concrete answer to which option disappears first when infrastructure fails inside decayed-neglected interiors."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-DECA-STATUS-NEGOTIATION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-DECA-STATUS-NEGOTIATION-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "Crumbling surroundings make verbal contracts fragile\u2014characters must compensate with directness because the setting offers no enforcement. The negotiation register makes verbal generosity tactical: a kind word is an opening bid, a compliment is a positioning move, and an apology is a concession.",
-  "pacing_effect": "In abandoned structures, condemned buildings, and neglect-degraded interiors, acceleration is risky and deceleration is forced\u2014the setting creates a tempo of reluctant forward motion. The negotiation creates a rhythm of offer-and-response: each move requires a counter-move, and the tempo of those exchanges reveals who is pressing and who is buying time."
+  "dialogue_effect": "Dialogue should be shaped by the fact that the building interrupts every clean exchange. In this pair, every concession line is phrased for future quotation, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that progress stalls whenever another route or tool fails. the scene crawls while terms are set, then jumps when one side secures ratification, so the scene should feel as if which option disappears first when infrastructure fails is editing the stopwatch from beat to beat."
 }

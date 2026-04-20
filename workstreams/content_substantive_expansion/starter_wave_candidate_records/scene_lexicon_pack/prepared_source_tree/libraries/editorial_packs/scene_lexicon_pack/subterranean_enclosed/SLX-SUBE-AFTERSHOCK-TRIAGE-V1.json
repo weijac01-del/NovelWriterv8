@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-AFTERSHOCK-TRIAGE-V1",
-  "definition": "Triage underground means limited stretcher width, no helicopter evacuation, and air supply that may already be compromised\u2014every minute of treatment costs breathable minutes. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what underground passages will remember and enforce afterward.",
+  "definition": "In this pairing, aftershock triage in subterranean enclosed spaces only works when confinement, low certainty, and limited exits amplify interpretation error changes how characters rank the unsaved openly enough that later scenes can inherit the order; the hinge is what becomes unverifiable once orientation certainty drops.",
   "scene_family": "subterranean_enclosed",
   "subtype": "aftershock_triage",
-  "environment_type": "underground passages, tunnels, basements, and enclosed sub-surface spaces",
-  "narrative_function": "Targets scenes where the setting enters through sense detail but exits before decision-making begins. A scene governed by this record lets sound travel making stealth difficult in tunnels shape not just what characters notice but what they decide and what options they lose.",
+  "environment_type": "basements, catacombs, bunkers, utility voids, and underground chambers where enclosure changes every risk calculation, configured for rank the unsaved openly enough that later scenes can inherit the order",
+  "narrative_function": "Use it when the chapter drifts toward everyone helped immediately with no sacrifice ledger in a version where an enclosed scene written like open-space clarity. The scene is only honest once orientation uncertainty alters instruction/reassurance trust changes at least one irreversible choice and defeats the swap test 'move to open well-lit environment with reliable comms and exits'.",
   "emotional_pressure_profile": {
-    "baseline": "The resting pressure comes from awareness\u2014characters in underground passages know that sound travel making stealth difficult in tunnels means consequences arrive faster and depart slower than they would elsewhere. Every decision carries amplified weight before it's even made.",
+    "baseline": "Baseline pressure comes from confinement, low certainty, and limited exits amplify interpretation error; everyone enters knowing that containment limits and rank the unsaved openly enough that later scenes can inherit the order will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension rises through visibility\u2014what characters are doing becomes harder to conceal as sound travel making stealth difficult in tunnels keeps exposing their activity to unwanted observation.",
-      "Pressure increases when light sources becoming dependency and vulnerability means their exposure carries real-time consequences rather than deferred ones\u2014witnesses are acting on what they see.",
-      "The ceiling arrives when triage forces visible ranking of losses requires openly acknowledging what maps and local knowledge determining survival has already made obvious\u2014the gap between pretense and reality becomes unsustainable."
+      "Pressure spikes when orientation uncertainty alters instruction/reassurance trust blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once chokepoints determine authority and pacing exposes who actually understands subterranean enclosed spaces and who has only been acting confident.",
+      "The ceiling arrives when signal/air limits reduce option set turns aftershock triage into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "The exhale comes from completing one piece of the problem well\u2014a small success that proves the constraint of sound travel making stealth difficult in tunnels doesn't make all success impossible, just harder.",
-      "Additional relief: a moment where the environment briefly cooperates, as if the constraint pauses, giving characters space to consolidate before it reasserts."
+      "Relief becomes believable only after a character adapts to what becomes unverifiable once orientation certainty drops instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by rank the unsaved openly enough that later scenes can inherit the order and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "damp concrete smell intensifying with descent",
-    "sound bouncing off curved surfaces making direction unreliable",
-    "darkness swallowing peripheral vision beyond torch radius"
+    "stale air and mineral damp",
+    "drip echoes and blind corners",
+    "the concrete sign that what becomes unverifiable once orientation certainty drops has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "In underground passages, sorting what can still be saved after the worst has already happened should arrive through workaround rather than direct command because sound travel making stealth difficult in tunnels keeps editing the plan. The beat earns itself only once the setting has made characters pay for their preferred method.",
-    "Use light sources becoming dependency and vulnerability to break the plan mid-stride and make characters show how quickly they can reconfigure. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
-    "The environment should create a chain reaction through maps and local knowledge determining survival, not just a pile of unrelated hassles. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
+    "The opening move should choose what is deferred first while containment limits is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should salvage only what still changes the next hour in a way that visibly answers chokepoints determine authority and pacing rather than treating the setting as background color.",
+    "The decisive follow-through should show the cost ledger before the scene ends so that what becomes unverifiable once orientation certainty drops remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Let light sources becoming dependency and vulnerability redraw rank in real time instead of leaving hierarchy fixed from the first line. Let deference, defiance, and hesitation all answer to the same environmental rule.",
-    "Give each speaker a defensible reading of maps and local knowledge determining survival and let those readings jam against each other. It also gives the disagreement a distinct internal logic.",
-    "Use one exit creating power asymmetry to explain why even cooperative people start guarding information, posture, or timing. The environment must be shaping the terms of faith, not merely hosting people who happen to distrust one another."
+    "Authority should move through claustrophobic trust and route control; characters need to argue over whose loss counts as survivable instead of arguing as if any room would do.",
+    "The pressure point is what becomes unverifiable once orientation certainty drops, so people should test trust by naming the sacrifice aloud under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people shift authority to the person who can justify the next omission, because signal/air limits reduce option set makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "What changes here is not only emotion but literacy in sound travel making stealth difficult in tunnels. A truthful sequel will treat this lesson as part of the character ledger.",
-    "The key continuity question is which bond bent, hardened, or snapped because triage forces visible ranking of losses. The record is useful only if it helps spot those silent reversions.",
-    "Ask what the world now remembers because of light sources becoming dependency and vulnerability, then make later scenes live with that answer. Without it, the draft cashes the scene for intensity and refuses the bill."
+    "Later chapters must keep the fact that the deferred person or priority cannot disappear from the book; air, exit, and orientation debt makes it impossible to treat this pair as self-contained.",
+    "The book should remember the chosen order teaches somebody a brutal lesson about value and the specific debt named in Continuity debt: deprioritized need accumulates downstream cost; specifically tied to how what becomes unverifiable once orientation certainty drops was resolved in-scene.",
+    "What cannot vanish afterward is that witnesses remember who was saved and who was not, especially once orientation uncertainty alters instruction/reassurance trust starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though single-exit geometry turning retreat into trap politely accommodates triaging emotional fallout alongside material damage instead of forcing it onto a different path. A draft that inventories single-exit geometry turning retreat into trap but lets triaging emotional fallout alongside material damage proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; triaging emotional fallout alongside material damage must collide with single-exit geometry turning retreat into trap to produce something that could not exist in another family. A version where triaging emotional fallout alongside material damage succeeds on universal dynamics while single-exit geometry turning retreat into trap provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when single-exit geometry turning retreat into trap is catalogued without those details forcing a different version of triaging emotional fallout alongside material damage. If every reference to single-exit geometry turning retreat into trap could be deleted without changing the outcome of triaging emotional fallout alongside material damage, the scene was decorating rather than integrating."
+    "Avoid everyone helped immediately with no sacrifice ledger in a version where an enclosed scene written like open-space clarity; that is what this pair sounds like when containment limits never actually changes the scene.",
+    "Do not let the scene become a draft that passes the portability test in Apply swap 'move to open well-lit environment with reliable comms and exits'. If orientation uncertainty alters instruction/reassurance trust and stabilization order must explicitly defer someone/something remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: heroic omnipotence that removes triage tradeoffs plus an enclosed scene written like open-space clarity / Do not treat aftershock_triage as solved before orientation uncertainty alters instruction/reassurance trust is dramatized / 'everyone helped immediately with no sacrifice ledger' with only subterranean_enclosed nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when sorting what can still be saved after the worst has already happened operates within underground passages."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what becomes unverifiable once orientation certainty drops without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in underground passages starts losing track of how triage forces visible ranking of losses."
+      "rationale": "Use this repair precedent when the draft drifts back toward everyone helped immediately with no sacrifice ledger in a version where an enclosed scene written like open-space clarity or drops the obligation in Downstream check for this pair: confirm deferred queue and rationale must remain visible and show how signal/air limits reduce option set altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when triaging emotional fallout alongside material damage produces its result without single-exit geometry turning retreat into trap having forced a different path than the default. Until single-exit geometry turning retreat into trap participates in the mechanics of triaging emotional fallout alongside material damage rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
-    "repair_guidance": "The repair begins by identifying the beat where triaging emotional fallout alongside material damage could succeed without single-exit geometry turning retreat into trap and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing single-exit geometry turning retreat into trap from the scene should collapse the mechanics of triaging emotional fallout alongside material damage\u2014that is the test of successful repair."
+    "downstream_use": "Route to repair when the scene can still survive 'move to open well-lit environment with reliable comms and exits' without changing its result; that means aftershock triage never became load-bearing in subterranean enclosed spaces.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: deprioritized need accumulates downstream cost; specifically tied to how what becomes unverifiable once orientation certainty drops was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that chokepoints determine authority and pacing while stabilization order must explicitly defer someone/something is still presented as solved so that chokepoints determine authority and pacing and what becomes unverifiable once orientation certainty drops change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where triaging emotional fallout alongside material damage meets single-exit geometry turning retreat into trap, the shaping instruction must specify how the environment changes the action's available tactics. If single-exit geometry turning retreat into trap can be dropped from the prompt without changing how triaging emotional fallout alongside material damage plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around rank the unsaved openly enough that later scenes can inherit the order, and require one failure triggered by orientation uncertainty alters instruction/reassurance trust plus one adaptation that only works because subterranean enclosed spaces imposes what becomes unverifiable once orientation certainty drops."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how single-exit geometry turning retreat into trap reshaped the process of triaging emotional fallout alongside material damage: what access changed, what knowledge shifted, what options closed. A note that strips out how single-exit geometry turning retreat into trap specifically altered triaging emotional fallout alongside material damage cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm deferred queue and rationale must remain visible and show how signal/air limits reduce option set altered later decisions and prove that the later narrative still answers the debt created by the deferred person or priority cannot disappear from the book."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where triaging emotional fallout alongside material damage proceeds without single-exit geometry turning retreat into trap visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where single-exit geometry turning retreat into trap was described but did not alter how triaging emotional fallout alongside material damage resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward everyone helped immediately with no sacrifice ledger in a version where an enclosed scene written like open-space clarity; the fix is not extra atmosphere but a concrete answer to what becomes unverifiable once orientation certainty drops inside subterranean enclosed spaces."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-SUBE-AFTERSHOCK-TRIAGE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-SUBE-AFTERSHOCK-TRIAGE-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "single-file compression at chokepoints, emptiness between",
   "class_or_institutional_signal": "knowledge of routes functioning as access currency",
   "threat_profile": "entrapment, air quality, and exit denial",
-  "dialogue_effect": "Underground acoustics transform dialogue\u2014in underground passages, tunnels, basements, and enclosed sub-surface spaces, whispers carry and shouts distort, forcing characters to recalibrate every verbal exchange. The aftershock register makes every pronoun political: who is 'we' and who is 'they' shifts with each new piece of damage assessment.",
-  "pacing_effect": "Underground pacing is constrained by passage\u2014underground passages, tunnels, basements, and enclosed sub-surface spaces creates a tempo of bottlenecks, dead ends, and one-way routes that force single-file decision-making. Triage tempo is governed by what the situation reveals: the pace of the scene is the pace of characters learning how bad things actually are."
+  "dialogue_effect": "Dialogue should be shaped by the fact that voices are rationed because sound itself can betray or confuse. In this pair, instructions sound like verdicts on whose loss can wait, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that every delay is felt physically because exit and air are finite. tempo jumps between frantic sorting and stunned pauses after each sacrifice, so the scene should feel as if what becomes unverifiable once orientation certainty drops is editing the stopwatch from beat to beat."
 }

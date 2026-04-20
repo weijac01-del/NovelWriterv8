@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-PREVIOLENCE-HUSH-V1",
-  "definition": "Pre-violence silence underground is absolute in a way surface silence never achieves\u2014no wind, no traffic, no birds\u2014just breathing and the sound of someone deciding. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
+  "definition": "In this pairing, previolence hush in subterranean enclosed spaces only works when confinement, low certainty, and limited exits amplify interpretation error changes how characters make silence change the tactical geometry before violence begins; the hinge is what becomes unverifiable once orientation certainty drops.",
   "scene_family": "subterranean_enclosed",
   "subtype": "previolence_hush",
-  "environment_type": "underground passages, tunnels, basements, and enclosed sub-surface spaces",
-  "narrative_function": "Useful when a scene achieves emotional intensity through tension builds in what is not said or moved but hasn't earned environmental specificity. The gap between good drama and honest drama here is whether one exit creating power asymmetry appears in the logistics, not just the mood.",
+  "environment_type": "basements, catacombs, bunkers, utility voids, and underground chambers where enclosure changes every risk calculation, configured for make silence change the tactical geometry before violence begins",
+  "narrative_function": "Use it when the chapter drifts toward stylized silence with no operational warning value in a version where an enclosed scene written like open-space clarity. The scene is only honest once signal/air limits reduce option set changes at least one irreversible choice and defeats the swap test 'move to open well-lit environment with reliable comms and exits'.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional starting point is not calm but managed strain. Characters in underground passages under conditions where tension builds in what is not said or moved apply are already spending cognitive resource on environmental navigation before the scene's own problem arrives.",
+    "baseline": "Baseline pressure comes from confinement, low certainty, and limited exits amplify interpretation error; everyone enters knowing that containment limits and make silence change the tactical geometry before violence begins will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Escalation begins with a small failure\u2014an attempt to work around one exit creating power asymmetry that reveals the constraint is harder than estimated.",
-      "Pressure compounds when sound travel making stealth difficult in tunnels turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
-      "Peak: tension builds in what is not said or moved demands immediate action under conditions where light sources becoming dependency and vulnerability has made every available action carry unacceptable side effects."
+      "Pressure spikes when orientation uncertainty alters instruction/reassurance trust blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once chokepoints determine authority and pacing exposes who actually understands subterranean enclosed spaces and who has only been acting confident.",
+      "The ceiling arrives when signal/air limits reduce option set turns previolence hush into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "The scene opens when someone converts one exit creating power asymmetry from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
-      "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
+      "Relief becomes believable only after a character adapts to what becomes unverifiable once orientation certainty drops instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by make silence change the tactical geometry before violence begins and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "damp concrete smell intensifying with descent",
-    "sound bouncing off curved surfaces making direction unreliable",
-    "darkness swallowing peripheral vision beyond torch radius"
+    "drip echoes and blind corners",
+    "generator hum under carried light",
+    "the concrete sign that what becomes unverifiable once orientation certainty drops has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Treat the loaded stillness before physical aggression begins as a crooked task whose shape is set by one exit creating power asymmetry. The place should appear as an accomplice, saboteur, or reluctant broker before it ever looks picturesque.",
-    "A believable draft lets sound travel making stealth difficult in tunnels force substitution, not merely inconvenience. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
-    "Use light sources becoming dependency and vulnerability as the reason characters cannot solve one problem without feeding another. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
+    "The opening move should treat stillness as data instead of mood while containment limits is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should show one reader of the hush being right and another dangerously wrong in a way that visibly answers chokepoints determine authority and pacing rather than treating the setting as background color.",
+    "The decisive follow-through should store the missed warning as later vulnerability so that what becomes unverifiable once orientation certainty drops remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "The social beat starts where sound travel making stealth difficult in tunnels begins deciding whose certainty is usable and whose is dangerous. The space should mediate credibility the same way it mediates movement.",
-    "Give each speaker a defensible reading of light sources becoming dependency and vulnerability and let those readings jam against each other. Let the environmental disagreement reshape alliances as well as tactics.",
-    "Use maps and local knowledge determining survival to explain why even cooperative people start guarding information, posture, or timing. This is where the scene either earns its mistrust or falls into generic suspicion."
+    "Authority should move through claustrophobic trust and route control; characters need to move authority toward whoever notices the danger first instead of arguing as if any room would do.",
+    "The pressure point is what becomes unverifiable once orientation certainty drops, so people should use silence to split bluff from threat under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let trust crack between de-escalators and accelerants, because signal/air limits reduce option set makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Log the lesson around one exit creating power asymmetry as a durable capability gap, not a passing impression. The scene should leave behind knowers, non-knowers, and people pretending to be one or the other.",
-    "The key continuity question is which bond bent, hardened, or snapped because tension builds in what is not said or moved. Editors should be able to point to later beats that pay this off or contradict it.",
-    "Write continuity as follow-through on sound travel making stealth difficult in tunnels: what cannot be undone, unseen, unsaid, or unspent now? A good continuity pass can verify these leftovers one by one."
+    "Later chapters must keep the fact that later action must answer for who read the hush correctly; air, exit, and orientation debt makes it impossible to treat this pair as self-contained.",
+    "The book should remember the ignored warning should shape future route choices and the specific debt named in Continuity debt: ignored warning creates targeted vulnerability later; specifically tied to how what becomes unverifiable once orientation certainty drops was resolved in-scene.",
+    "What cannot vanish afterward is that the first move after the hush must feel earned by this silence, especially once orientation uncertainty alters instruction/reassurance trust starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though ceiling height constraining posture politely accommodates weighing the cost of striking first against absorbing the blow instead of forcing it onto a different path. A draft that inventories ceiling height constraining posture but lets weighing the cost of striking first against absorbing the blow proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; weighing the cost of striking first against absorbing the blow must collide with ceiling height constraining posture to produce something that could not exist in another family. A version where weighing the cost of striking first against absorbing the blow succeeds on universal dynamics while ceiling height constraining posture provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when ceiling height constraining posture is catalogued without those details forcing a different version of weighing the cost of striking first against absorbing the blow. If every reference to ceiling height constraining posture could be deleted without changing the outcome of weighing the cost of striking first against absorbing the blow, the scene was decorating rather than integrating."
+    "Avoid stylized silence with no operational warning value in a version where an enclosed scene written like open-space clarity; that is what this pair sounds like when containment limits never actually changes the scene.",
+    "Do not let the scene become a draft that passes the portability test in Apply swap 'move to open well-lit environment with reliable comms and exits'. If orientation uncertainty alters instruction/reassurance trust and restraint cues must change actionable threat geometry remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: cinematic quiet that alters no choices plus an enclosed scene written like open-space clarity / Do not treat previolence_hush as solved before orientation uncertainty alters instruction/reassurance trust is dramatized / 'stylized silence with no operational warning value' with only subterranean_enclosed nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when the loaded stillness before physical aggression begins operates within underground passages."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what becomes unverifiable once orientation certainty drops without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in underground passages starts losing track of how tension builds in what is not said or moved."
+      "rationale": "Use this repair precedent when the draft drifts back toward stylized silence with no operational warning value in a version where an enclosed scene written like open-space clarity or drops the obligation in Downstream check for this pair: confirm threshold cues and failed de-escalation must be recorded and show how signal/air limits reduce option set altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when weighing the cost of striking first against absorbing the blow produces its result without ceiling height constraining posture having forced a different path than the default. Until ceiling height constraining posture participates in the mechanics of weighing the cost of striking first against absorbing the blow rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
-    "repair_guidance": "The repair begins by identifying the beat where weighing the cost of striking first against absorbing the blow could succeed without ceiling height constraining posture and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing ceiling height constraining posture from the scene should collapse the mechanics of weighing the cost of striking first against absorbing the blow\u2014that is the test of successful repair."
+    "downstream_use": "Route to repair when the scene can still survive 'move to open well-lit environment with reliable comms and exits' without changing its result; that means previolence hush never became load-bearing in subterranean enclosed spaces.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: ignored warning creates targeted vulnerability later; specifically tied to how what becomes unverifiable once orientation certainty drops was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that chokepoints determine authority and pacing while restraint cues must change actionable threat geometry is still presented as solved so that chokepoints determine authority and pacing and what becomes unverifiable once orientation certainty drops change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where weighing the cost of striking first against absorbing the blow meets ceiling height constraining posture, the shaping instruction must specify how the environment changes the action's available tactics. If ceiling height constraining posture can be dropped from the prompt without changing how weighing the cost of striking first against absorbing the blow plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around make silence change the tactical geometry before violence begins, and require one failure triggered by orientation uncertainty alters instruction/reassurance trust plus one adaptation that only works because subterranean enclosed spaces imposes what becomes unverifiable once orientation certainty drops."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how ceiling height constraining posture reshaped the process of weighing the cost of striking first against absorbing the blow: what access changed, what knowledge shifted, what options closed. A note that strips out how ceiling height constraining posture specifically altered weighing the cost of striking first against absorbing the blow cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm threshold cues and failed de-escalation must be recorded and show how signal/air limits reduce option set altered later decisions and prove that the later narrative still answers the debt created by later action must answer for who read the hush correctly."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where weighing the cost of striking first against absorbing the blow proceeds without ceiling height constraining posture visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where ceiling height constraining posture was described but did not alter how weighing the cost of striking first against absorbing the blow resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward stylized silence with no operational warning value in a version where an enclosed scene written like open-space clarity; the fix is not extra atmosphere but a concrete answer to what becomes unverifiable once orientation certainty drops inside subterranean enclosed spaces."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-SUBE-PREVIOLENCE-HUSH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-SUBE-PREVIOLENCE-HUSH-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "single-file compression at chokepoints, emptiness between",
   "class_or_institutional_signal": "knowledge of routes functioning as access currency",
   "threat_profile": "entrapment, air quality, and exit denial",
-  "dialogue_effect": "Characters in underground passages, tunnels, basements, and enclosed sub-surface spaces must manage the physics of speech itself: volume, direction, and timing are all constrained by the tunnel's own behavior. Pre-violence speech carries the weight of consequence: what is said in this window cannot be taken back, explained away, or reframed once the action begins.",
-  "pacing_effect": "Pacing in underground passages, tunnels, basements, and enclosed sub-surface spaces is shaped by sound: echoes create false urgency, silence creates false safety, and the accurate reading of either determines the real tempo. The hush register makes any break in the pattern feel like detonation: the pacing should make the reader feel the difference between before and after, even before the violence occurs."
+  "dialogue_effect": "Dialogue should be shaped by the fact that voices are rationed because sound itself can betray or confuse. In this pair, spoken words arrive late and therefore cost more, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that every delay is felt physically because exit and air are finite. time stretches around a handful of lethal seconds and then collapses, so the scene should feel as if what becomes unverifiable once orientation certainty drops is editing the stopwatch from beat to beat."
 }

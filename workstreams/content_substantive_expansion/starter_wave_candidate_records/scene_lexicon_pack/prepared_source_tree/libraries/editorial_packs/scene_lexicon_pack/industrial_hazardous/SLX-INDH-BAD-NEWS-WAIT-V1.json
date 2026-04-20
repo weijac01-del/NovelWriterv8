@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-BAD-NEWS-WAIT-V1",
-  "definition": "Waiting for test results on a factory floor means the machines keep running regardless\u2014the noise and rhythm of production create an obscene counterpoint to dread. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
+  "definition": "This record treats bad news wait in industrial-hazardous sites only works when hazard procedure and machine tempo force sequencing discipline changes how characters make waiting itself expensive by forcing choices before certainty arrives; the hinge is which safety step cannot be skipped without cascade cost.",
   "scene_family": "industrial_hazardous",
   "subtype": "bad_news_wait",
-  "environment_type": "active or decommissioned industrial sites with operational hazards",
-  "narrative_function": "Useful when a scene achieves emotional intensity through anticipatory dread distorts all other activity but hasn't earned environmental specificity. The gap between good drama and honest drama here is whether lockout procedures constraining movement appears in the logistics, not just the mood.",
+  "environment_type": "plants, refineries, loading bays, fabrication floors, and high-risk work zones where procedure and hazard compete, configured for make waiting itself expensive by forcing choices before certainty arrives",
+  "narrative_function": "Reach for it if the chapter drifts toward atmosphere-only waiting with no consequential choices in a version where casual improvisation that somehow preserves safe outcomes. The scene is only honest once positioning and speech adapt to noise/risk envelope changes at least one irreversible choice and defeats the swap test 'remove active hazard controls and machine-cycle constraints'.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional starting point is not calm but managed strain. Characters in industrial sites under conditions where anticipatory dread distorts all other activity apply are already spending cognitive resource on environmental navigation before the scene's own problem arrives.",
+    "baseline": "Even before the first move, hazard procedure and machine tempo force sequencing discipline; everyone enters knowing that safety procedure and make waiting itself expensive by forcing choices before certainty arrives will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Escalation begins with a small failure\u2014an attempt to work around lockout procedures constraining movement that reveals the constraint is harder than estimated.",
-      "Pressure compounds when noise levels forcing physical proximity for communication turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
-      "Peak: anticipatory dread distorts all other activity demands immediate action under conditions where contamination zones creating hard boundaries has made every available action carry unacceptable side effects."
+      "Pressure spikes when order-of-operations is safety critical blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once positioning and speech adapt to noise/risk envelope exposes who actually understands industrial-hazardous sites and who has only been acting confident.",
+      "The ceiling arrives when improvisation penalties are immediate and physical turns bad news wait into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "The scene opens when someone converts lockout procedures constraining movement from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
-      "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
+      "Relief becomes believable only after a character adapts to which safety step cannot be skipped without cascade cost instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by make waiting itself expensive by forcing choices before certainty arrives and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "machine vibration felt through boot soles before heard",
-    "chemical tang sharpening with proximity to vents",
-    "warning klaxons competing with conversation at close range"
+    "catwalk echoes revealing distance",
+    "alarm tones under machine vibration",
+    "the concrete sign that which safety step cannot be skipped without cascade cost has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Give enduring the interval before confirmation of feared information a false easy path, then let lockout procedures constraining movement expose why that path belongs to some other setting. That turn keeps the location load-bearing instead of decorative.",
-    "Once the scene is moving, have noise levels forcing physical proximity for communication force a revision in method rather than a simple rise in volume. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
-    "Keep the sequence readable by tying every later complication back to contamination zones creating hard boundaries. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
+    "The opening move should commit to a course before the answer lands while safety procedure is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should spend waiting time to gain or lose leverage in a way that visibly answers positioning and speech adapt to noise/risk envelope rather than treating the setting as background color.",
+    "The decisive follow-through should let one pre-news choice close a later option so that which safety step cannot be skipped without cascade cost remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "If everyone speaks as though standing were stable, noise levels forcing physical proximity for communication has not been written into the interaction. This is the spot where environment and relationship stop pretending to be separate systems.",
-    "Give each speaker a defensible reading of contamination zones creating hard boundaries and let those readings jam against each other. That complexity is harder to fake than louder dialogue.",
-    "Use shift logs recording everything that happens on the floor to explain why even cooperative people start guarding information, posture, or timing. That trace is what continuity will need later."
+    "Authority should move through permit authority and bodily risk; characters need to fill silence with bargaining, not decoration instead of arguing as if any room would do.",
+    "The pressure point is which safety step cannot be skipped without cascade cost, so people should show who can bear uncertainty without lying about it under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people tie relational damage to commitments made under incomplete knowledge, because improvisation penalties are immediate and physical makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "The draft owes later chapters a memory of who came away fluent in lockout procedures constraining movement. The scene should leave behind knowers, non-knowers, and people pretending to be one or the other.",
-    "Future interactions need to remember whether anticipatory dread distorts all other activity redistributed loyalty, debt, embarrassment, or authority. The same characters cannot reassemble on default settings after this pressure pattern.",
-    "Write continuity as follow-through on noise levels forcing physical proximity for communication: what cannot be undone, unseen, unsaid, or unspent now? That list is what turns consequence into narrative memory."
+    "Later chapters must keep the fact that later scenes must honor the promises made in ignorance; injury exposure and shutdown consequences makes it impossible to treat this pair as self-contained.",
+    "The book should remember the waiting room choices should narrow later options and the specific debt named in Continuity debt: uncertainty commitments must be honored or broken later; specifically tied to how which safety step cannot be skipped without cascade cost was resolved in-scene.",
+    "What cannot vanish afterward is that somebody should still resent who chose for them in the fog, especially once order-of-operations is safety critical starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though safety protocols creating predictable movement patterns politely accommodates negotiating between denial and premature acceptance instead of forcing it onto a different path. A draft that inventories safety protocols creating predictable movement patterns but lets negotiating between denial and premature acceptance proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; negotiating between denial and premature acceptance must collide with safety protocols creating predictable movement patterns to produce something that could not exist in another family. A version where negotiating between denial and premature acceptance succeeds on universal dynamics while safety protocols creating predictable movement patterns provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when safety protocols creating predictable movement patterns is catalogued without those details forcing a different version of negotiating between denial and premature acceptance. If every reference to safety protocols creating predictable movement patterns could be deleted without changing the outcome of negotiating between denial and premature acceptance, the scene was decorating rather than integrating."
+    "Do not let the scene become atmosphere-only waiting with no consequential choices in a version where casual improvisation that somehow preserves safe outcomes; that is what this pair sounds like when safety procedure never actually changes the scene.",
+    "A bad version sounds like a draft that passes the portability test in Apply swap 'remove active hazard controls and machine-cycle constraints'. If order-of-operations is safety critical and decisions under informational lag must carry real cost remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: slow mood scene where waiting changes nothing plus casual improvisation that somehow preserves safe outcomes / Do not treat bad_news_wait as solved before order-of-operations is safety critical is dramatized / 'atmosphere-only waiting with no consequential choices' with only industrial_hazardous nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when enduring the interval before confirmation of feared information operates within industrial sites."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold which safety step cannot be skipped without cascade cost without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in industrial sites starts losing track of how anticipatory dread distorts all other activity."
+      "rationale": "Use this repair precedent when the draft drifts back toward atmosphere-only waiting with no consequential choices in a version where casual improvisation that somehow preserves safe outcomes or drops the obligation in Downstream check for this pair: confirm pre-confirmation decisions must alter later options and show how improvisation penalties are immediate and physical altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when negotiating between denial and premature acceptance produces its result without safety protocols creating predictable movement patterns having forced a different path than the default. Until safety protocols creating predictable movement patterns participates in the mechanics of negotiating between denial and premature acceptance rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
-    "repair_guidance": "The repair begins by identifying the beat where negotiating between denial and premature acceptance could succeed without safety protocols creating predictable movement patterns and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing safety protocols creating predictable movement patterns from the scene should collapse the mechanics of negotiating between denial and premature acceptance\u2014that is the test of successful repair."
+    "downstream_use": "The repair lane opens if the scene can still survive 'remove active hazard controls and machine-cycle constraints' without changing its result; that means bad news wait never became load-bearing in industrial-hazardous sites.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: uncertainty commitments must be honored or broken later; specifically tied to how which safety step cannot be skipped without cascade cost was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that positioning and speech adapt to noise/risk envelope while decisions under informational lag must carry real cost is still presented as solved so that positioning and speech adapt to noise/risk envelope and which safety step cannot be skipped without cascade cost change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where negotiating between denial and premature acceptance meets safety protocols creating predictable movement patterns, the shaping instruction must specify how the environment changes the action's available tactics. If safety protocols creating predictable movement patterns can be dropped from the prompt without changing how negotiating between denial and premature acceptance plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around make waiting itself expensive by forcing choices before certainty arrives, and require one failure triggered by order-of-operations is safety critical plus one adaptation that only works because industrial-hazardous sites imposes which safety step cannot be skipped without cascade cost."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how safety protocols creating predictable movement patterns reshaped the process of negotiating between denial and premature acceptance: what access changed, what knowledge shifted, what options closed. A note that strips out how safety protocols creating predictable movement patterns specifically altered negotiating between denial and premature acceptance cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm pre-confirmation decisions must alter later options and show how improvisation penalties are immediate and physical altered later decisions and prove that the later narrative still answers the debt created by later scenes must honor the promises made in ignorance."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where negotiating between denial and premature acceptance proceeds without safety protocols creating predictable movement patterns visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where safety protocols creating predictable movement patterns was described but did not alter how negotiating between denial and premature acceptance resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward atmosphere-only waiting with no consequential choices in a version where casual improvisation that somehow preserves safe outcomes; the fix is not extra atmosphere but a concrete answer to which safety step cannot be skipped without cascade cost inside industrial-hazardous sites."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-INDH-BAD-NEWS-WAIT-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-INDH-BAD-NEWS-WAIT-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
   "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
   "threat_profile": "equipment failure cascading faster than human decision-making",
-  "dialogue_effect": "In active or decommissioned industrial sites with operational hazards, speech competes with equipment; the environment actively interferes with communication, turning every exchange into a physical effort. Bad-news dialogue is shaped by anticipation\u2014characters are editing their speech in real time, preparing for the version of reality they do not yet know.",
-  "pacing_effect": "The rhythm of active or decommissioned industrial sites with operational hazards is operational: move-during-safe-windows, freeze-during-hazard-peaks, and the tension lives in the transitions between those states. The waiting tempo makes ordinary duration feel distorted: routine events (a phone ringing, a door opening) temporarily accelerate the scene before the wait reasserts itself."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is clipped because assumptions can maim. In this pair, questions become tests of how much uncertainty each person can bear, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that hazard windows and shutdown clocks own the tempo. the rhythm hovers, then jerks every time fresh information almost arrives but does not, so the scene should feel as if which safety step cannot be skipped without cascade cost is editing the stopwatch from beat to beat."
 }

@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-FALSE-REASSURANCE-V1",
-  "definition": "False reassurance at a station exploits countdown psychology\u2014people who believe they're about to board will accept almost any claim rather than miss their connection. Consequence here is environmental, not merely interpersonal\u2014what breaks, what's witnessed, and what the space remembers all outlast the characters' intentions.",
+  "definition": "The scene becomes specific when false reassurance in transport-transit nodes only works when route clock and confined movement windows control escalation timing changes how characters buy time with a lie that can be disproved by the setting; the hinge is what changes when the next stop arrives.",
   "scene_family": "transport_transit",
   "subtype": "false_reassurance",
-  "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
-  "narrative_function": "Deploy when the draft treats transit hubs as interchangeable with any other setting. The correction forces the writer to demonstrate\u2014through character constraint, not description\u2014why this specific environment makes offering comfort that conceals genuine danger from the recipient harder in a unique way.",
+  "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure, configured for buy time with a lie that can be disproved by the setting",
+  "narrative_function": "Bring this record in when the chapter drifts toward pep-talk reassurance with no contradiction cost in a version where an off-route conversation where timing stakes stay unchanged. The scene is only honest once exit/interrupt options depend on carriage geometry changes at least one irreversible choice and defeats the swap test 'freeze events in a static room without arrivals/departures'.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline tension here comes from the mismatch between what characters want to do and what vehicle movement creating now-or-never decision points allows them to do. This isn't conflict yet\u2014it's the friction that makes eventual conflict feel inevitable rather than manufactured.",
+    "baseline": "The room starts tilted because route clock and confined movement windows control escalation timing; everyone enters knowing that route clock and buy time with a lie that can be disproved by the setting will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "The first ratchet tightens when vehicle movement creating now-or-never decision points produces an outcome nobody anticipated\u2014the environment surprises the characters with its own logic.",
-      "Mid-scene pressure comes from other people's responses to stranger density preventing private exchange\u2014the characters aren't the only ones adapting, and competing adaptations create new friction.",
-      "Maximum tension: the convergence of the gap between stated safety and actual risk widens visibly and jurisdiction changing with each stop creates a moment where inaction and action both carry permanent consequences."
+      "Pressure spikes when choices become irreversible at stop thresholds blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once exit/interrupt options depend on carriage geometry exposes who actually understands transport-transit nodes and who has only been acting confident.",
+      "The ceiling arrives when witness set rotates by route timing turns false reassurance into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Tension eases through information\u2014learning something specific about vehicle movement creating now-or-never decision points that transforms it from unpredictable threat to manageable constraint.",
-      "The second release point: a moment of unexpected cooperation from the environment, however brief, that proves the situation isn't purely adversarial."
+      "Relief becomes believable only after a character adapts to what changes when the next stop arrives instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by buy time with a lie that can be disproved by the setting and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "PA announcements fragmenting thought with countdown intervals",
-    "diesel fumes and brake dust coating taste at platform level",
-    "crowd compression at doors creating forced physical contact"
+    "brake dust and damp coats",
+    "ticket barriers deciding pursuit",
+    "the concrete sign that what changes when the next stop arrives has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "In transit hubs, offering comfort that conceals genuine danger from the recipient should arrive through workaround rather than direct command because vehicle movement creating now-or-never decision points keeps editing the plan. That turn keeps the location load-bearing instead of decorative.",
-    "Mid-scene adaptation should come from stranger density preventing private exchange, not from arbitrary extra chaos. That change is where the setting starts differentiating skill from wishful thinking.",
-    "To keep the action from fragmenting, make every attempted shortcut answer to jurisdiction changing with each stop. That through-line is what turns pressure into structure."
+    "The opening move should stage comfort as an operational delay while route clock is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should show why the recipient cannot check the claim cleanly in a way that visibly answers exit/interrupt options depend on carriage geometry rather than treating the setting as background color.",
+    "The decisive follow-through should record the lost time and credibility when truth catches up so that what changes when the next stop arrives remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "The social beat starts where stranger density preventing private exchange begins deciding whose certainty is usable and whose is dangerous. Let deference, defiance, and hesitation all answer to the same environmental rule.",
-    "Do not flatten disagreement into tone alone; use jurisdiction changing with each stop to give each participant a different definition of the urgent thing. A good version leaves no neutral observer position inside the scene.",
-    "Trust should fray along the fault line created by countdown clocks removing negotiation time; suspicion needs a setting-specific reason to grow. Good scenes let mistrust emerge from incentive, not from arbitrary darkness."
+    "Authority should move through countdown pressure and contested movement; characters need to shift power toward the person who can weaponize calm instead of arguing as if any room would do.",
+    "The pressure point is what changes when the next stop arrives, so people should force bystanders to choose whether to protect order or truth under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people track who noticed the contradiction first and stayed quiet, because witness set rotates by route timing makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Make later chapters answer a simple question: who now understands vehicle movement creating now-or-never decision points, and who is still guessing? Ignore it and the story starts rewriting its own learning curve.",
-    "Map how the gap between stated safety and actual risk widens visibly alters trust, leverage, and resentment across the cast. Otherwise the scene becomes a dramatic sugar rush with no metabolic effect on the novel.",
-    "Save the practical consequences of stranger density preventing private exchange, not just the feeling that something intense occurred. The field should make it difficult for a scene to vanish just because the chapter ended."
+    "Later chapters must keep the fact that later scenes must remember who trusted the lie; missed windows and custody of movement makes it impossible to treat this pair as self-contained.",
+    "The book should remember the disproved comfort should reappear as a blame path and the specific debt named in Continuity debt: trust placed in reassurance creates exposure liability; specifically tied to how what changes when the next stop arrives was resolved in-scene.",
+    "What cannot vanish afterward is that the cost of delay must outlive the chapter, especially once choices become irreversible at stop thresholds starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though ticketing barriers controlling who follows whom politely accommodates weighting short-term comfort against credibility cost instead of forcing it onto a different path. A draft that inventories ticketing barriers controlling who follows whom but lets weighting short-term comfort against credibility cost proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; weighting short-term comfort against credibility cost must collide with ticketing barriers controlling who follows whom to produce something that could not exist in another family. A version where weighting short-term comfort against credibility cost succeeds on universal dynamics while ticketing barriers controlling who follows whom provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when ticketing barriers controlling who follows whom is catalogued without those details forcing a different version of weighting short-term comfort against credibility cost. If every reference to ticketing barriers controlling who follows whom could be deleted without changing the outcome of weighting short-term comfort against credibility cost, the scene was decorating rather than integrating."
+    "Reject pep-talk reassurance with no contradiction cost in a version where an off-route conversation where timing stakes stay unchanged; that is what this pair sounds like when route clock never actually changes the scene.",
+    "The clich\u00e9 arrives when a draft that passes the portability test in Apply swap 'freeze events in a static room without arrivals/departures'. If choices become irreversible at stop thresholds and safety claim must conflict with evidence and delay protective action remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: comfort line that cannot be falsified plus an off-route conversation where timing stakes stay unchanged / Do not treat false_reassurance as solved before choices become irreversible at stop thresholds is dramatized / 'pep-talk reassurance with no contradiction cost' with only transport_transit nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when offering comfort that conceals genuine danger from the recipient operates within transit hubs."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what changes when the next stop arrives without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in transit hubs starts losing track of how the gap between stated safety and actual risk widens visibly."
+      "rationale": "Use this repair precedent when the draft drifts back toward pep-talk reassurance with no contradiction cost in a version where an off-route conversation where timing stakes stay unchanged or drops the obligation in Downstream check for this pair: confirm reassurance claim must be testable against later evidence and show how witness set rotates by route timing altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when weighting short-term comfort against credibility cost produces its result without ticketing barriers controlling who follows whom having forced a different path than the default. Until ticketing barriers controlling who follows whom participates in the mechanics of weighting short-term comfort against credibility cost rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If ignored, the draft conflates emotional conviction with physical possibility\u2014characters achieve offering comfort that conceals genuine danger from the recipient through determination rather than through actually solving the environmental problem.",
-    "repair_guidance": "The repair begins by identifying the beat where weighting short-term comfort against credibility cost could succeed without ticketing barriers controlling who follows whom and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing ticketing barriers controlling who follows whom from the scene should collapse the mechanics of weighting short-term comfort against credibility cost\u2014that is the test of successful repair."
+    "downstream_use": "Send the draft back when the scene can still survive 'freeze events in a static room without arrivals/departures' without changing its result; that means false reassurance never became load-bearing in transport-transit nodes.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: trust placed in reassurance creates exposure liability; specifically tied to how what changes when the next stop arrives was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that exit/interrupt options depend on carriage geometry while safety claim must conflict with evidence and delay protective action is still presented as solved so that witness set rotates by route timing and what changes when the next stop arrives change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where weighting short-term comfort against credibility cost meets ticketing barriers controlling who follows whom, the shaping instruction must specify how the environment changes the action's available tactics. If ticketing barriers controlling who follows whom can be dropped from the prompt without changing how weighting short-term comfort against credibility cost plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around buy time with a lie that can be disproved by the setting, and require one failure triggered by choices become irreversible at stop thresholds plus one adaptation that only works because transport-transit nodes imposes what changes when the next stop arrives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how ticketing barriers controlling who follows whom reshaped the process of weighting short-term comfort against credibility cost: what access changed, what knowledge shifted, what options closed. A note that strips out how ticketing barriers controlling who follows whom specifically altered weighting short-term comfort against credibility cost cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm reassurance claim must be testable against later evidence and show how witness set rotates by route timing altered later decisions and prove that the later narrative still answers the debt created by later scenes must remember who trusted the lie."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where weighting short-term comfort against credibility cost proceeds without ticketing barriers controlling who follows whom visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where ticketing barriers controlling who follows whom was described but did not alter how weighting short-term comfort against credibility cost resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward pep-talk reassurance with no contradiction cost in a version where an off-route conversation where timing stakes stay unchanged; the fix is not extra atmosphere but a concrete answer to what changes when the next stop arrives inside transport-transit nodes."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-TRNS-FALSE-REASSURANCE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-TRNS-FALSE-REASSURANCE-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "Dialogue in stations, platforms, vehicles in motion, and boarding zones under schedule pressure runs on borrowed time: every exchange is shaped by the awareness that the setting is about to change. In this register, the most dangerous dialogue move is sincerity\u2014a character who stops performing comfort forces everyone else to stop too.",
-  "pacing_effect": "Departure schedules create the hard deadline\u2014in stations, platforms, vehicles in motion, and boarding zones under schedule pressure, the next arrival or departure functions as a structural endpoint that cannot be negotiated. False-comfort tempo creates a rhythm of repair: characters repeatedly patch the story, smooth the contradictions, and redirect the conversation before it reaches the truth."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is always half-broken by motion or schedule. In this pair, comfort lines should sound just a shade smoother than the room deserves, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that beats accelerate toward departure and collapse after it is missed. the beat runs on borrowed time until contradiction snaps it shut, so the scene should feel as if what changes when the next stop arrives is editing the stopwatch from beat to beat."
 }

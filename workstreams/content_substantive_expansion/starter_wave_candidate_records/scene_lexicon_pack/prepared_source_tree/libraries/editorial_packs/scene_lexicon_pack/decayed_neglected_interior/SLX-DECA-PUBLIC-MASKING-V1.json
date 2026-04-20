@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-PUBLIC-MASKING-V1",
-  "definition": "Maintaining appearances in a ruined space is inherently absurd\u2014the pretense of normalcy against visible decay creates its own dark comedy and tension. Consequence here is environmental, not merely interpersonal\u2014what breaks, what's witnessed, and what the space remembers all outlast the characters' intentions.",
+  "definition": "This record treats public masking in decayed-neglected interiors only works when structural fragility and service failure bound safe options changes how characters hide the real objective inside behavior the audience can accept; the hinge is which option disappears first when infrastructure fails.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "public_masking",
-  "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
-  "narrative_function": "Deploy when the draft treats condemned buildings as interchangeable with any other setting. The correction forces the writer to demonstrate\u2014through character constraint, not description\u2014why this specific environment makes maintaining a social front while conducting covert operations beneath it harder in a unique way.",
+  "environment_type": "condemned rooms, abandoned wings, service tunnels, and failing interiors where infrastructure cannot be trusted, configured for hide the real objective inside behavior the audience can accept",
+  "narrative_function": "Reach for it if the chapter drifts toward cover story with no audience-dependent consequence in a version where a cosmetically grim scene where all tactics still work cleanly. The scene is only honest once visibility/retrieval reliability drops under decay changes at least one irreversible choice and defeats the swap test 'replace failing infrastructure with stable fully serviced interior'.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline tension here comes from the mismatch between what characters want to do and what evidence degrading alongside the building allows them to do. This isn't conflict yet\u2014it's the friction that makes eventual conflict feel inevitable rather than manufactured.",
+    "baseline": "Even before the first move, structural fragility and service failure bound safe options; everyone enters knowing that infrastructure failure and hide the real objective inside behavior the audience can accept will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "The first ratchet tightens when evidence degrading alongside the building produces an outcome nobody anticipated\u2014the environment surprises the characters with its own logic.",
-      "Mid-scene pressure comes from other people's responses to occupants defending territory through knowledge of collapse zones\u2014the characters aren't the only ones adapting, and competing adaptations create new friction.",
-      "Maximum tension: the convergence of the cost of maintaining the mask keeps rising and sound carrying unpredictably through damaged walls creates a moment where inaction and action both carry permanent consequences."
+      "Pressure spikes when pathing and timing obey structural risk blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once visibility/retrieval reliability drops under decay exposes who actually understands decayed-neglected interiors and who has only been acting confident.",
+      "The ceiling arrives when delays compound because tools/utilities fail turns public masking into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Tension eases through information\u2014learning something specific about evidence degrading alongside the building that transforms it from unpredictable threat to manageable constraint.",
-      "The second release point: a moment of unexpected cooperation from the environment, however brief, that proves the situation isn't purely adversarial."
+      "Relief becomes believable only after a character adapts to which option disappears first when infrastructure fails instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by hide the real objective inside behavior the audience can accept and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "mold releasing spores when weight shifts a floorboard",
-    "water dripping from corroded pipes into unseen pools below",
-    "plaster dust drifting in any air movement near doorframes"
+    "wet plaster and rust dust",
+    "lights that work only in bursts",
+    "the concrete sign that which option disappears first when infrastructure fails has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "If maintaining a social front while conducting covert operations beneath it lands cleanly on first pass, the scene is being written too generously; evidence degrading alongside the building should complicate the opening move. Success ought to look negotiated with the space, not imported from a neutral room.",
-    "Use occupants defending territory through knowledge of collapse zones as a test of competence: who notices the shift fastest, and who keeps acting as though the first plan still exists? This is the beat where the scene proves the place can change the method.",
-    "The scene gains shape when sound carrying unpredictably through damaged walls keeps turning partial fixes into fresh trouble. The scene should tighten, not sprawl, as this complication keeps making choices more expensive."
+    "The opening move should make concealment depend on audience logic while infrastructure failure is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should carry the real signal in a harmless-looking move in a way that visibly answers visibility/retrieval reliability drops under decay rather than treating the setting as background color.",
+    "The decisive follow-through should track exactly who bought the cover and who only pretended to so that which option disappears first when infrastructure fails remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Use occupants defending territory through knowledge of collapse zones to make authority feel situational, contested, and costly. The conversation should feel policed by place before it feels policed by personality.",
-    "Use sound carrying unpredictably through damaged walls to show why coordination fails even when everyone understands the stakes. This gives the interaction architecture beyond who raises their voice first.",
-    "A convincing version lets safe paths changing without warning seed doubt before anyone openly lies. The reader should be able to say exactly why trust costs more here than elsewhere."
+    "Authority should move through who trusts the room enough to act; characters need to give power to the person who can satisfy the crowd and the hidden mission at once instead of arguing as if any room would do.",
+    "The pressure point is which option disappears first when infrastructure fails, so people should let each participant run a public and private conversation simultaneously under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people tie relationship change to who had to perform against themselves, because delays compound because tools/utilities fail makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "The continuity burden here is epistemic: after this scene, not everyone knows the same thing about evidence degrading alongside the building. That memory can surface as competence, caution, or shame, but it cannot vanish.",
-    "The relationship ledger should show where the cost of maintaining the mask keeps rising made old habits impossible or newly tempting. The record is useful only if it helps spot those silent reversions.",
-    "Preserve the concrete leftovers tied to occupants defending territory through knowledge of collapse zones: witnesses, damage, spent cover, altered access, or changed timing. When the carry-forward list is missing, everything after the scene becomes suspiciously convenient."
+    "Later chapters must keep the fact that the cover story must remain testable later; damage and access loss makes it impossible to treat this pair as self-contained.",
+    "The book should remember someone should owe someone else for keeping the mask intact and the specific debt named in Continuity debt: mask success/failure reassigns credibility later; specifically tied to how which option disappears first when infrastructure fails was resolved in-scene.",
+    "What cannot vanish afterward is that future scenes must remember who publicly saw the wrong version, especially once pathing and timing obey structural risk starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though water damage altering which surfaces hold weight politely accommodates routing actual business beneath visible performance instead of forcing it onto a different path. A draft that inventories water damage altering which surfaces hold weight but lets routing actual business beneath visible performance proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; routing actual business beneath visible performance must collide with water damage altering which surfaces hold weight to produce something that could not exist in another family. A version where routing actual business beneath visible performance succeeds on universal dynamics while water damage altering which surfaces hold weight provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when water damage altering which surfaces hold weight is catalogued without those details forcing a different version of routing actual business beneath visible performance. If every reference to water damage altering which surfaces hold weight could be deleted without changing the outcome of routing actual business beneath visible performance, the scene was decorating rather than integrating."
+    "Do not let the scene become cover story with no audience-dependent consequence in a version where a cosmetically grim scene where all tactics still work cleanly; that is what this pair sounds like when infrastructure failure never actually changes the scene.",
+    "A bad version sounds like a draft that passes the portability test in Apply swap 'replace failing infrastructure with stable fully serviced interior'. If pathing and timing obey structural risk and surface-safe behavior must conceal operational intent remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: generic deception scene where everyone already knows the truth plus a cosmetically grim scene where all tactics still work cleanly / Do not treat public_masking as solved before pathing and timing obey structural risk is dramatized / 'cover story with no audience-dependent consequence' with only decayed_neglected_interior nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when maintaining a social front while conducting covert operations beneath it operates within condemned buildings."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold which option disappears first when infrastructure fails without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in condemned buildings starts losing track of how the cost of maintaining the mask keeps rising."
+      "rationale": "Use this repair precedent when the draft drifts back toward cover story with no audience-dependent consequence in a version where a cosmetically grim scene where all tactics still work cleanly or drops the obligation in Downstream check for this pair: confirm public reading vs private intent divergence must be logged and show how delays compound because tools/utilities fail altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when routing actual business beneath visible performance produces its result without water damage altering which surfaces hold weight having forced a different path than the default. Until water damage altering which surfaces hold weight participates in the mechanics of routing actual business beneath visible performance rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If ignored, the draft conflates emotional conviction with physical possibility\u2014characters achieve maintaining a social front while conducting covert operations beneath it through determination rather than through actually solving the environmental problem.",
-    "repair_guidance": "The repair begins by identifying the beat where routing actual business beneath visible performance could succeed without water damage altering which surfaces hold weight and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing water damage altering which surfaces hold weight from the scene should collapse the mechanics of routing actual business beneath visible performance\u2014that is the test of successful repair."
+    "downstream_use": "The repair lane opens if the scene can still survive 'replace failing infrastructure with stable fully serviced interior' without changing its result; that means public masking never became load-bearing in decayed-neglected interiors.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: mask success/failure reassigns credibility later; specifically tied to how which option disappears first when infrastructure fails was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that visibility/retrieval reliability drops under decay while surface-safe behavior must conceal operational intent is still presented as solved so that delays compound because tools/utilities fail and which option disappears first when infrastructure fails change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where routing actual business beneath visible performance meets water damage altering which surfaces hold weight, the shaping instruction must specify how the environment changes the action's available tactics. If water damage altering which surfaces hold weight can be dropped from the prompt without changing how routing actual business beneath visible performance plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around hide the real objective inside behavior the audience can accept, and require one failure triggered by pathing and timing obey structural risk plus one adaptation that only works because decayed-neglected interiors imposes which option disappears first when infrastructure fails."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how water damage altering which surfaces hold weight reshaped the process of routing actual business beneath visible performance: what access changed, what knowledge shifted, what options closed. A note that strips out how water damage altering which surfaces hold weight specifically altered routing actual business beneath visible performance cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm public reading vs private intent divergence must be logged and show how delays compound because tools/utilities fail altered later decisions and prove that the later narrative still answers the debt created by the cover story must remain testable later."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where routing actual business beneath visible performance proceeds without water damage altering which surfaces hold weight visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where water damage altering which surfaces hold weight was described but did not alter how routing actual business beneath visible performance resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward cover story with no audience-dependent consequence in a version where a cosmetically grim scene where all tactics still work cleanly; the fix is not extra atmosphere but a concrete answer to which option disappears first when infrastructure fails inside decayed-neglected interiors."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-DECA-PUBLIC-MASKING-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-DECA-PUBLIC-MASKING-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "What abandoned structures, condemned buildings, and neglect-degraded interiors does to speech is remove the cushion; there is no institutional surface to absorb harsh truths. The masking register makes every slip potentially catastrophic: one unguarded word can expose the operation that the social surface is designed to conceal.",
-  "pacing_effect": "The decayed clock of abandoned structures, condemned buildings, and neglect-degraded interiors runs on material failure: timelines shift when a route collapses, a wall gives way, or a shortcut proves impassable. The masking register creates a tempo of double time: the visible pace of the social performance and the invisible pace of the concealed activity running underneath."
+  "dialogue_effect": "Dialogue should be shaped by the fact that the building interrupts every clean exchange. In this pair, lines should mean one thing to bystanders and another to insiders, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that progress stalls whenever another route or tool fails. the scene moves in controlled beats that nearly stall whenever the mask almost slips, so the scene should feel as if which option disappears first when infrastructure fails is editing the stopwatch from beat to beat."
 }

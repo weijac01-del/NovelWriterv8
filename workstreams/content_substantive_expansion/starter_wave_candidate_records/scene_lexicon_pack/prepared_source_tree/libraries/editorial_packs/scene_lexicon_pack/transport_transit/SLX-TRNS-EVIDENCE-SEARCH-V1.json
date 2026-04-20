@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-EVIDENCE-SEARCH-V1",
-  "definition": "Searching for evidence at a transit hub means working against the cleaning schedule, the crowd's feet, and the fact that in thirty minutes this platform will carry a completely different population. The scene exists to demonstrate that locating, securing, or interpreting physical proof under time pressure takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
+  "definition": "Here, evidence search in transport-transit nodes only works when route clock and confined movement windows control escalation timing changes how characters keep proof provisional and costly to interpret; the hinge is what changes when the next stop arrives.",
   "scene_family": "transport_transit",
   "subtype": "evidence_search",
-  "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
-  "narrative_function": "This targets the specific failure where each object found reframes what came before operates independently of setting. In a correctly written version, stranger density preventing private exchange doesn't merely complicate\u2014it determines which approaches are even available and which are foreclosed.",
+  "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure, configured for keep proof provisional and costly to interpret",
+  "narrative_function": "This pair is for drafts where the chapter drifts toward perfect clue extraction with instant certainty in a version where an off-route conversation where timing stakes stay unchanged. The scene is only honest once choices become irreversible at stop thresholds changes at least one irreversible choice and defeats the swap test 'freeze events in a static room without arrivals/departures'.",
   "emotional_pressure_profile": {
-    "baseline": "Ground-level emotion registers as divided attention\u2014characters must simultaneously track each object found reframes what came before and manage the ongoing constraint of stranger density preventing private exchange. Neither can be ignored, and neither pauses while they address the other.",
+    "baseline": "Before anyone commits, route clock and confined movement windows control escalation timing; everyone enters knowing that route clock and keep proof provisional and costly to interpret will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension increases through accumulation\u2014stranger density preventing private exchange doesn't spike but steadily narrows the available options until characters notice how little room remains.",
-      "The scene tips when characters try to address each object found reframes what came before and discover that jurisdiction changing with each stop has been quietly removing their fallback positions.",
-      "Maximum pressure arrives not from a dramatic event but from the recognition that countdown clocks removing negotiation time has made their original plan impossible without announcing the change."
+      "Pressure spikes when choices become irreversible at stop thresholds blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once exit/interrupt options depend on carriage geometry exposes who actually understands transport-transit nodes and who has only been acting confident.",
+      "The ceiling arrives when witness set rotates by route timing turns evidence search into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
-      "The second easing point: discovering that stranger density preventing private exchange has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
+      "Relief becomes believable only after a character adapts to what changes when the next stop arrives instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by keep proof provisional and costly to interpret and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "PA announcements fragmenting thought with countdown intervals",
-    "diesel fumes and brake dust coating taste at platform level",
-    "crowd compression at doors creating forced physical contact"
+    "departure boards rewriting urgency",
+    "brake dust and damp coats",
+    "the concrete sign that what changes when the next stop arrives has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Put the blockage onstage early: stranger density preventing private exchange should get a vote before locating, securing, or interpreting physical proof under time pressure looks possible. Let the eventual solution carry fingerprints from the obstacle rather than erase it.",
-    "A believable draft lets jurisdiction changing with each stop force substitution, not merely inconvenience. A draft that skips this revision usually sounds as though the location was pasted in after the fact.",
-    "Use countdown clocks removing negotiation time as the reason characters cannot solve one problem without feeding another. The payoff is a scene whose disorder still feels authored by place."
+    "The opening move should force a choice between preserving a trace and exploiting it while route clock is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should make the search itself threaten the answer in a way that visibly answers exit/interrupt options depend on carriage geometry rather than treating the setting as background color.",
+    "The decisive follow-through should leave one inference unstable on purpose so that what changes when the next stop arrives remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Use jurisdiction changing with each stop to make authority feel situational, contested, and costly. Every gain in voice ought to cost someone else silence, delay, or exposure.",
-    "A strong exchange makes countdown clocks removing negotiation time produce competing forms of responsibility rather than mere personality clash. Let the environmental disagreement reshape alliances as well as tactics.",
-    "If suspicion appears without a visible link to vehicle movement creating now-or-never decision points, the scene is skipping its own social mechanics. That trace is what continuity will need later."
+    "Authority should move through countdown pressure and contested movement; characters need to separate the careful reader from the certainty addict instead of arguing as if any room would do.",
+    "The pressure point is what changes when the next stop arrives, so people should let confidence expose motive as well as method under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people turn interpretation into a status contest, because witness set rotates by route timing makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "The draft owes later chapters a memory of who came away fluent in stranger density preventing private exchange. This is more precise than a generic 'remember the scene' note.",
-    "Do not archive this scene as mood alone; record the social rearrangement produced by each object found reframes what came before. That residue might be subtle, but it must be legible.",
-    "Continuity here is logistical as much as emotional; keep the downstream limits created by jurisdiction changing with each stop. A good continuity pass can verify these leftovers one by one."
+    "Later chapters must keep the fact that later scenes must remember how the first inference was made; missed windows and custody of movement makes it impossible to treat this pair as self-contained.",
+    "The book should remember the found object should keep changing what older scenes mean and the specific debt named in Continuity debt: early inference debt must pressure later continuity; specifically tied to how what changes when the next stop arrives was resolved in-scene.",
+    "What cannot vanish afterward is that the chain of custody has to survive the chapter break, especially once choices become irreversible at stop thresholds starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though announcement systems providing or withholding timing politely accommodates balancing thoroughness against the risk of discovery instead of forcing it onto a different path. A draft that inventories announcement systems providing or withholding timing but lets balancing thoroughness against the risk of discovery proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; balancing thoroughness against the risk of discovery must collide with announcement systems providing or withholding timing to produce something that could not exist in another family. A version where balancing thoroughness against the risk of discovery succeeds on universal dynamics while announcement systems providing or withholding timing provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when announcement systems providing or withholding timing is catalogued without those details forcing a different version of balancing thoroughness against the risk of discovery. If every reference to announcement systems providing or withholding timing could be deleted without changing the outcome of balancing thoroughness against the risk of discovery, the scene was decorating rather than integrating."
+    "A bad version sounds like perfect clue extraction with instant certainty in a version where an off-route conversation where timing stakes stay unchanged; that is what this pair sounds like when route clock never actually changes the scene.",
+    "Reject a draft that passes the portability test in Apply swap 'freeze events in a static room without arrivals/departures'. If choices become irreversible at stop thresholds and retrieval plus interpretation must retain ambiguity and contamination risk remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: treasure-hunt certainty disguised as investigation plus an off-route conversation where timing stakes stay unchanged / Do not treat evidence_search as solved before choices become irreversible at stop thresholds is dramatized / 'perfect clue extraction with instant certainty' with only transport_transit nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when locating, securing, or interpreting physical proof under time pressure operates within transit hubs."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what changes when the next stop arrives without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in transit hubs starts losing track of how each object found reframes what came before."
+      "rationale": "Use this repair precedent when the draft drifts back toward perfect clue extraction with instant certainty in a version where an off-route conversation where timing stakes stay unchanged or drops the obligation in Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how witness set rotates by route timing altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when balancing thoroughness against the risk of discovery produces its result without announcement systems providing or withholding timing having forced a different path than the default. Until announcement systems providing or withholding timing participates in the mechanics of balancing thoroughness against the risk of discovery rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility\u2014characters act as though transit hubs have no physics, no memory, no logic.",
-    "repair_guidance": "The repair begins by identifying the beat where balancing thoroughness against the risk of discovery could succeed without announcement systems providing or withholding timing and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing announcement systems providing or withholding timing from the scene should collapse the mechanics of balancing thoroughness against the risk of discovery\u2014that is the test of successful repair."
+    "downstream_use": "Treat it as broken when the scene can still survive 'freeze events in a static room without arrivals/departures' without changing its result; that means evidence search never became load-bearing in transport-transit nodes.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: early inference debt must pressure later continuity; specifically tied to how what changes when the next stop arrives was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that exit/interrupt options depend on carriage geometry while retrieval plus interpretation must retain ambiguity and contamination risk is still presented as solved so that witness set rotates by route timing and what changes when the next stop arrives change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where balancing thoroughness against the risk of discovery meets announcement systems providing or withholding timing, the shaping instruction must specify how the environment changes the action's available tactics. If announcement systems providing or withholding timing can be dropped from the prompt without changing how balancing thoroughness against the risk of discovery plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around keep proof provisional and costly to interpret, and require one failure triggered by choices become irreversible at stop thresholds plus one adaptation that only works because transport-transit nodes imposes what changes when the next stop arrives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how announcement systems providing or withholding timing reshaped the process of balancing thoroughness against the risk of discovery: what access changed, what knowledge shifted, what options closed. A note that strips out how announcement systems providing or withholding timing specifically altered balancing thoroughness against the risk of discovery cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how witness set rotates by route timing altered later decisions and prove that the later narrative still answers the debt created by later scenes must remember how the first inference was made."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where balancing thoroughness against the risk of discovery proceeds without announcement systems providing or withholding timing visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where announcement systems providing or withholding timing was described but did not alter how balancing thoroughness against the risk of discovery resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward perfect clue extraction with instant certainty in a version where an off-route conversation where timing stakes stay unchanged; the fix is not extra atmosphere but a concrete answer to what changes when the next stop arrives inside transport-transit nodes."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-TRNS-EVIDENCE-SEARCH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-TRNS-EVIDENCE-SEARCH-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "The transience of stations, platforms, vehicles in motion, and boarding zones under schedule pressure gives dialogue a one-shot quality\u2014what is not said before the doors close may never be said. In the evidence register, repetition is not a verbal tic but a verification strategy\u2014characters ask the same question differently to test consistency.",
-  "pacing_effect": "In stations, platforms, vehicles in motion, and boarding zones under schedule pressure, pacing comes from the countdown\u2014how many stops remain, how many minutes until the connection, how long before the platform empties. Evidence search tempo should feel progressive: the scene moves forward because discovery is forward motion, and each find changes the velocity."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is always half-broken by motion or schedule. In this pair, every interpretation line is also a confession of bias, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that beats accelerate toward departure and collapse after it is missed. the search alternates between painstaking attention and sudden reframing when a clue changes value, so the scene should feel as if what changes when the next stop arrives is editing the stopwatch from beat to beat."
 }

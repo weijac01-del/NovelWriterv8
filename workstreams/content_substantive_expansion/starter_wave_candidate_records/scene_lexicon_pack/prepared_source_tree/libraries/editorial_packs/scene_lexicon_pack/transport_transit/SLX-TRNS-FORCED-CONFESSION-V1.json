@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-FORCED-CONFESSION-V1",
-  "definition": "Extracting confession at a transit hub uses the departure clock\u2014you have until the train arrives to talk, and boarding that train without talking means being followed to the next stop. The record captures a situation where competence at extracting or yielding admission through leverage rather than violence alone is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of transit hubs.",
+  "definition": "What makes the pairing irreducible is that forced confession in transport-transit nodes only works when route clock and confined movement windows control escalation timing changes how characters extract speech by proving silence is the more expensive option; the hinge is what changes when the next stop arrives.",
   "scene_family": "transport_transit",
   "subtype": "forced_confession",
-  "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
-  "narrative_function": "The function is corrective: it forces specificity into scenes that have achieved the right emotional temperature but haven't yet earned their address. Characters must solve extracting or yielding admission through leverage rather than violence alone using tools and paths that only transit hubs provide.",
+  "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure, configured for extract speech by proving silence is the more expensive option",
+  "narrative_function": "It belongs in revision when the chapter drifts toward therapeutic release masquerading as coercion in a version where an off-route conversation where timing stakes stay unchanged. The scene is only honest once witness set rotates by route timing changes at least one irreversible choice and defeats the swap test 'freeze events in a static room without arrivals/departures'.",
   "emotional_pressure_profile": {
-    "baseline": "Start from a position where characters are already managing multiple low-grade demands: power asymmetry makes silence more expensive than speech requires attention, countdown clocks removing negotiation time requires adaptation, and neither offers the courtesy of waiting for the other to resolve.",
+    "baseline": "At rest the scene is already loaded because route clock and confined movement windows control escalation timing; everyone enters knowing that route clock and extract speech by proving silence is the more expensive option will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "The first escalation is physical\u2014countdown clocks removing negotiation time manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
-      "Mid-scene, power asymmetry makes silence more expensive than speech and vehicle movement creating now-or-never decision points together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
-      "Maximum pressure: stranger density preventing private exchange closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
+      "Pressure spikes when choices become irreversible at stop thresholds blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once exit/interrupt options depend on carriage geometry exposes who actually understands transport-transit nodes and who has only been acting confident.",
+      "The ceiling arrives when witness set rotates by route timing turns forced confession into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Pressure drops when the worst-case scenario countdown clocks removing negotiation time threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
-      "Further release: characters discovering that countdown clocks removing negotiation time has already done its worst to them and anything remaining is residual rather than compounding."
+      "Relief becomes believable only after a character adapts to what changes when the next stop arrives instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by extract speech by proving silence is the more expensive option and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "PA announcements fragmenting thought with countdown intervals",
-    "diesel fumes and brake dust coating taste at platform level",
-    "crowd compression at doors creating forced physical contact"
+    "ticket barriers deciding pursuit",
+    "crowd surges forcing tactical contact",
+    "the concrete sign that what changes when the next stop arrives has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Start by letting countdown clocks removing negotiation time spoil the obvious route to extracting or yielding admission through leverage rather than violence alone. Let the eventual solution carry fingerprints from the obstacle rather than erase it.",
-    "The correction beat belongs to vehicle movement creating now-or-never decision points; show what characters drop, salvage, or repurpose because of it. Readers should be able to point to the exact instant the place made the original method obsolete.",
-    "Anchor the later beats in stranger density preventing private exchange so escalation feels cumulative rather than random. Readers should be able to trace the escalation with a finger and see why each beat grows from the previous one."
+    "The opening move should build leverage through the setting, not generic menace while route clock is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should make the admission alter a practical condition immediately in a way that visibly answers exit/interrupt options depend on carriage geometry rather than treating the setting as background color.",
+    "The decisive follow-through should leave behind the concession structure that forced the confession so that what changes when the next stop arrives remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Status should shift because of vehicle movement creating now-or-never decision points, not because the draft announces who is in charge. That is what keeps the exchange from sounding portable across settings.",
-    "The scene needs more than bickering: stranger density preventing private exchange should create real procedural disagreement. The split should keep echoing after the line-level quarrel ends.",
-    "The scene's trust problem is not abstract betrayal but the pressure pattern formed by jurisdiction changing with each stop. That trace is what continuity will need later."
+    "Authority should move through countdown pressure and contested movement; characters need to give authority to whoever controls the few remaining alternatives instead of arguing as if any room would do.",
+    "The pressure point is what changes when the next stop arrives, so people should treat the price of speaking as the real exchange under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people show what the listener reveals by how they formalize the admission, because witness set rotates by route timing makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "The draft owes later chapters a memory of who came away fluent in countdown clocks removing negotiation time. That makes the risk actionable for editors instead of ceremonial.",
-    "Track the relational afterimage of power asymmetry makes silence more expensive than speech rather than treating it as a self-contained dramatic flourish. Editors should be able to point to later beats that pay this off or contradict it.",
-    "The novel needs a carry-forward list for vehicle movement creating now-or-never decision points, otherwise the setting's costs evaporate. That is how environmental consequence survives beyond descriptive mood."
+    "Later chapters must keep the fact that the confession terms should become future leverage; missed windows and custody of movement makes it impossible to treat this pair as self-contained.",
+    "The book should remember the witness pattern around the confession must remain legible later and the specific debt named in Continuity debt: confession terms create repayable or weaponizable obligation; specifically tied to how what changes when the next stop arrives was resolved in-scene.",
+    "What cannot vanish afterward is that silence after the confession should carry cost, not relief, especially once choices become irreversible at stop thresholds starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though luggage creating encumbrance and identification risk politely accommodates recognizing when confession is offered strategically instead of forcing it onto a different path. A draft that inventories luggage creating encumbrance and identification risk but lets recognizing when confession is offered strategically proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; recognizing when confession is offered strategically must collide with luggage creating encumbrance and identification risk to produce something that could not exist in another family. A version where recognizing when confession is offered strategically succeeds on universal dynamics while luggage creating encumbrance and identification risk provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when luggage creating encumbrance and identification risk is catalogued without those details forcing a different version of recognizing when confession is offered strategically. If every reference to luggage creating encumbrance and identification risk could be deleted without changing the outcome of recognizing when confession is offered strategically, the scene was decorating rather than integrating."
+    "The clich\u00e9 arrives when therapeutic release masquerading as coercion in a version where an off-route conversation where timing stakes stay unchanged; that is what this pair sounds like when route clock never actually changes the scene.",
+    "Avoid a draft that passes the portability test in Apply swap 'freeze events in a static room without arrivals/departures'. If choices become irreversible at stop thresholds and speech is extracted by leverage under constrained alternatives remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: clean catharsis arc with no coercive afterlife plus an off-route conversation where timing stakes stay unchanged / Do not treat forced_confession as solved before choices become irreversible at stop thresholds is dramatized / 'therapeutic release masquerading as coercion' with only transport_transit nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when extracting or yielding admission through leverage rather than violence alone operates within transit hubs."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what changes when the next stop arrives without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in transit hubs starts losing track of how power asymmetry makes silence more expensive than speech."
+      "rationale": "Use this repair precedent when the draft drifts back toward therapeutic release masquerading as coercion in a version where an off-route conversation where timing stakes stay unchanged or drops the obligation in Downstream check for this pair: confirm leverage source and concession exchange must be traceable and show how witness set rotates by route timing altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when recognizing when confession is offered strategically produces its result without luggage creating encumbrance and identification risk having forced a different path than the default. Until luggage creating encumbrance and identification risk participates in the mechanics of recognizing when confession is offered strategically rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
-    "repair_guidance": "The repair begins by identifying the beat where recognizing when confession is offered strategically could succeed without luggage creating encumbrance and identification risk and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing luggage creating encumbrance and identification risk from the scene should collapse the mechanics of recognizing when confession is offered strategically\u2014that is the test of successful repair."
+    "downstream_use": "Revision becomes mandatory when the scene can still survive 'freeze events in a static room without arrivals/departures' without changing its result; that means forced confession never became load-bearing in transport-transit nodes.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: confession terms create repayable or weaponizable obligation; specifically tied to how what changes when the next stop arrives was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that exit/interrupt options depend on carriage geometry while speech is extracted by leverage under constrained alternatives is still presented as solved so that witness set rotates by route timing and what changes when the next stop arrives change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where recognizing when confession is offered strategically meets luggage creating encumbrance and identification risk, the shaping instruction must specify how the environment changes the action's available tactics. If luggage creating encumbrance and identification risk can be dropped from the prompt without changing how recognizing when confession is offered strategically plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around extract speech by proving silence is the more expensive option, and require one failure triggered by choices become irreversible at stop thresholds plus one adaptation that only works because transport-transit nodes imposes what changes when the next stop arrives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how luggage creating encumbrance and identification risk reshaped the process of recognizing when confession is offered strategically: what access changed, what knowledge shifted, what options closed. A note that strips out how luggage creating encumbrance and identification risk specifically altered recognizing when confession is offered strategically cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm leverage source and concession exchange must be traceable and show how witness set rotates by route timing altered later decisions and prove that the later narrative still answers the debt created by the confession terms should become future leverage."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where recognizing when confession is offered strategically proceeds without luggage creating encumbrance and identification risk visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where luggage creating encumbrance and identification risk was described but did not alter how recognizing when confession is offered strategically resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward therapeutic release masquerading as coercion in a version where an off-route conversation where timing stakes stay unchanged; the fix is not extra atmosphere but a concrete answer to what changes when the next stop arrives inside transport-transit nodes."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-TRNS-FORCED-CONFESSION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-TRNS-FORCED-CONFESSION-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "What stations, platforms, vehicles in motion, and boarding zones under schedule pressure does to conversation is make it urgent by default\u2014the environment provides a deadline that characters cannot negotiate away. Forced dialogue strips characters of verbal autonomy: they speak not because they choose to but because the alternative costs more, and that calculus should be visible.",
-  "pacing_effect": "Transit tempo creates urgency through finality: once the vehicle moves, the current configuration of people and opportunities dissolves. Confession tempo creates a rhythm of approach-and-retreat: characters edge toward the central truth, pull back, and are pushed forward again by the interrogator's pressure."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is always half-broken by motion or schedule. In this pair, every clause checks whether the leverage still holds, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that beats accelerate toward departure and collapse after it is missed. the scene tightens around shrinking exits until one line commits everyone to a worse future, so the scene should feel as if what changes when the next stop arrives is editing the stopwatch from beat to beat."
 }

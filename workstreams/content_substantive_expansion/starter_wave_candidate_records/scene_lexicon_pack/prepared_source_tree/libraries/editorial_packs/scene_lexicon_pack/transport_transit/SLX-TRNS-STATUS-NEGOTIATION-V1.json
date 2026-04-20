@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-STATUS-NEGOTIATION-V1",
-  "definition": "Status bargaining at a station means the clock levels everyone\u2014the CEO and the cleaner both miss the train at the same speed, and departure doesn't negotiate. Without this specific environmental pressure, bargaining for position, access, or authority through display and concession would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
+  "definition": "Here, status negotiation in transport-transit nodes only works when route clock and confined movement windows control escalation timing changes how characters move rank through a concession the setting can ratify; the hinge is what changes when the next stop arrives.",
   "scene_family": "transport_transit",
   "subtype": "status_negotiation",
-  "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
-  "narrative_function": "Applies when bargaining for position, access, or authority through display and concession resolves too cleanly\u2014when characters achieve their goal without the environment imposing visible costs. The correction forces at least one moment where vehicle movement creating now-or-never decision points denies the straightforward path.",
+  "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure, configured for move rank through a concession the setting can ratify",
+  "narrative_function": "This pair is for drafts where the chapter drifts toward heated argument with no hierarchy term change in a version where an off-route conversation where timing stakes stay unchanged. The scene is only honest once witness set rotates by route timing changes at least one irreversible choice and defeats the swap test 'freeze events in a static room without arrivals/departures'.",
   "emotional_pressure_profile": {
-    "baseline": "Before anything dramatic happens, characters already occupy an environment that requires constant small adjustments. vehicle movement creating now-or-never decision points is the underlying rhythm they must match before they can address every gesture is simultaneously offer and threat on their own terms.",
+    "baseline": "Before anyone commits, route clock and confined movement windows control escalation timing; everyone enters knowing that route clock and move rank through a concession the setting can ratify will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Pressure starts interpersonally\u2014disagreement about how to navigate vehicle movement creating now-or-never decision points reveals deeper conflicts about priority and method.",
-      "The scene's midpoint arrives when stranger density preventing private exchange vindicates one character's assessment and punishes another's, creating operational hierarchy from proven competence.",
-      "Peak escalation: every gesture is simultaneously offer and threat forces a decision that jurisdiction changing with each stop ensures will be remembered and judged, making the stakes simultaneously immediate and permanent."
+      "Pressure spikes when choices become irreversible at stop thresholds blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once exit/interrupt options depend on carriage geometry exposes who actually understands transport-transit nodes and who has only been acting confident.",
+      "The ceiling arrives when witness set rotates by route timing turns status negotiation into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "The scene breathes when characters acknowledge what they cannot control about vehicle movement creating now-or-never decision points and redirect all remaining energy toward what they can. Acceptance is the release.",
-      "Secondary relief: a physical shift\u2014moving to a different position relative to the constraint\u2014that reveals options invisible from the previous vantage."
+      "Relief becomes believable only after a character adapts to what changes when the next stop arrives instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by move rank through a concession the setting can ratify and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "PA announcements fragmenting thought with countdown intervals",
-    "diesel fumes and brake dust coating taste at platform level",
-    "crowd compression at doors creating forced physical contact"
+    "brake dust and damp coats",
+    "ticket barriers deciding pursuit",
+    "the concrete sign that what changes when the next stop arrives has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "If bargaining for position, access, or authority through display and concession lands cleanly on first pass, the scene is being written too generously; vehicle movement creating now-or-never decision points should complicate the opening move. That turn keeps the location load-bearing instead of decorative.",
-    "Use stranger density preventing private exchange to break the plan mid-stride and make characters show how quickly they can reconfigure. A draft that skips this revision usually sounds as though the location was pasted in after the fact.",
-    "The environment should create a chain reaction through jurisdiction changing with each stop, not just a pile of unrelated hassles. The payoff is a scene whose disorder still feels authored by place."
+    "The opening move should trade something concrete rather than emotional heat while route clock is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should make the room decide what counts as proof of a new hierarchy in a way that visibly answers exit/interrupt options depend on carriage geometry rather than treating the setting as background color.",
+    "The decisive follow-through should leave an artifact that later scenes can invoke or break so that what changes when the next stop arrives remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Build the conversation so stranger density preventing private exchange quietly rearranges whose words carry weight. The conversation should feel policed by place before it feels policed by personality.",
-    "A strong exchange makes jurisdiction changing with each stop produce competing forms of responsibility rather than mere personality clash. It also gives the disagreement a distinct internal logic.",
-    "If suspicion appears without a visible link to countdown clocks removing negotiation time, the scene is skipping its own social mechanics. Good scenes let mistrust emerge from incentive, not from arbitrary darkness."
+    "Authority should move through countdown pressure and contested movement; characters need to give momentum to whoever can make concession expensive to retract instead of arguing as if any room would do.",
+    "The pressure point is what changes when the next stop arrives, so people should treat politeness, threat, or procedure as separate bargaining currencies under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let the audience or system become part of the deal, because witness set rotates by route timing makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Make later chapters answer a simple question: who now understands vehicle movement creating now-or-never decision points, and who is still guessing? Later beats should reveal whether the lesson stuck, warped, or got deliberately suppressed.",
-    "Do not archive this scene as mood alone; record the social rearrangement produced by every gesture is simultaneously offer and threat. Even reconciliation has to move through the scar created here.",
-    "Hold onto the broken things, the observers, and the narrowed options that stranger density preventing private exchange puts into circulation. Without it, the draft cashes the scene for intensity and refuses the bill."
+    "Later chapters must keep the fact that later scenes must honor or violate the new terms explicitly; missed windows and custody of movement makes it impossible to treat this pair as self-contained.",
+    "The book should remember the concession artifact should keep resurfacing and the specific debt named in Continuity debt: new precedent hardens future bargaining asymmetry; specifically tied to how what changes when the next stop arrives was resolved in-scene.",
+    "What cannot vanish afterward is that someone should keep testing whether the status shift was real, especially once choices become irreversible at stop thresholds starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though connection windows turning delays into failures politely accommodates protecting face while yielding substantive ground instead of forcing it onto a different path. A draft that inventories connection windows turning delays into failures but lets protecting face while yielding substantive ground proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; protecting face while yielding substantive ground must collide with connection windows turning delays into failures to produce something that could not exist in another family. A version where protecting face while yielding substantive ground succeeds on universal dynamics while connection windows turning delays into failures provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when connection windows turning delays into failures is catalogued without those details forcing a different version of protecting face while yielding substantive ground. If every reference to connection windows turning delays into failures could be deleted without changing the outcome of protecting face while yielding substantive ground, the scene was decorating rather than integrating."
+    "A bad version sounds like heated argument with no hierarchy term change in a version where an off-route conversation where timing stakes stay unchanged; that is what this pair sounds like when route clock never actually changes the scene.",
+    "Reject a draft that passes the portability test in Apply swap 'freeze events in a static room without arrivals/departures'. If choices become irreversible at stop thresholds and rank shift requires enforceable concession artifact remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: tone shift mislabeled as status shift plus an off-route conversation where timing stakes stay unchanged / Do not treat status_negotiation as solved before choices become irreversible at stop thresholds is dramatized / 'heated argument with no hierarchy term change' with only transport_transit nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when bargaining for position, access, or authority through display and concession operates within transit hubs."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what changes when the next stop arrives without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in transit hubs starts losing track of how every gesture is simultaneously offer and threat."
+      "rationale": "Use this repair precedent when the draft drifts back toward heated argument with no hierarchy term change in a version where an off-route conversation where timing stakes stay unchanged or drops the obligation in Downstream check for this pair: confirm concession artifact and invocation rights must be tracked and show how witness set rotates by route timing altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when protecting face while yielding substantive ground produces its result without connection windows turning delays into failures having forced a different path than the default. Until connection windows turning delays into failures participates in the mechanics of protecting face while yielding substantive ground rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If bypassed, the scene joins a pattern of environmental decoration that eventually makes the entire manuscript feel staged rather than inhabited\u2014surfaces without structural depth.",
-    "repair_guidance": "The repair begins by identifying the beat where protecting face while yielding substantive ground could succeed without connection windows turning delays into failures and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing connection windows turning delays into failures from the scene should collapse the mechanics of protecting face while yielding substantive ground\u2014that is the test of successful repair."
+    "downstream_use": "Treat it as broken when the scene can still survive 'freeze events in a static room without arrivals/departures' without changing its result; that means status negotiation never became load-bearing in transport-transit nodes.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: new precedent hardens future bargaining asymmetry; specifically tied to how what changes when the next stop arrives was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that exit/interrupt options depend on carriage geometry while rank shift requires enforceable concession artifact is still presented as solved so that witness set rotates by route timing and what changes when the next stop arrives change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where protecting face while yielding substantive ground meets connection windows turning delays into failures, the shaping instruction must specify how the environment changes the action's available tactics. If connection windows turning delays into failures can be dropped from the prompt without changing how protecting face while yielding substantive ground plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around move rank through a concession the setting can ratify, and require one failure triggered by choices become irreversible at stop thresholds plus one adaptation that only works because transport-transit nodes imposes what changes when the next stop arrives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how connection windows turning delays into failures reshaped the process of protecting face while yielding substantive ground: what access changed, what knowledge shifted, what options closed. A note that strips out how connection windows turning delays into failures specifically altered protecting face while yielding substantive ground cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm concession artifact and invocation rights must be tracked and show how witness set rotates by route timing altered later decisions and prove that the later narrative still answers the debt created by later scenes must honor or violate the new terms explicitly."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where protecting face while yielding substantive ground proceeds without connection windows turning delays into failures visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where connection windows turning delays into failures was described but did not alter how protecting face while yielding substantive ground resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward heated argument with no hierarchy term change in a version where an off-route conversation where timing stakes stay unchanged; the fix is not extra atmosphere but a concrete answer to what changes when the next stop arrives inside transport-transit nodes."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-TRNS-STATUS-NEGOTIATION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-TRNS-STATUS-NEGOTIATION-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "Transit dialogue is inherently incomplete\u2014characters in stations, platforms, vehicles in motion, and boarding zones under schedule pressure are always mid-journey, and their conversations reflect that unfinished quality. In status scenes, the most important dialogue is the offer that is rejected\u2014the rejection reveals the actual power structure more clearly than any acceptance would.",
-  "pacing_effect": "In stations, platforms, vehicles in motion, and boarding zones under schedule pressure, the gap between stops is a closed system: characters have exactly that long to act, and the next stop resets the board. Negotiation tempo creates a rhythm of revelation: each new piece of information changes the balance and therefore the speed at which both parties want to proceed."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is always half-broken by motion or schedule. In this pair, every concession line is phrased for future quotation, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that beats accelerate toward departure and collapse after it is missed. the scene crawls while terms are set, then jumps when one side secures ratification, so the scene should feel as if what changes when the next stop arrives is editing the stopwatch from beat to beat."
 }

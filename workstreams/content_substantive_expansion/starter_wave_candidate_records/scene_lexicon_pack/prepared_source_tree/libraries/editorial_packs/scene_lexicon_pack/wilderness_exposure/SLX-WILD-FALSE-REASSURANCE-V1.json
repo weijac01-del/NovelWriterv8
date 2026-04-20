@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-FALSE-REASSURANCE-V1",
-  "definition": "False reassurance in wilderness is potentially lethal\u2014telling someone the weather will hold, the trail is safe, or help is close when none of those are true can kill through misdirected confidence. The scene exists to demonstrate that offering comfort that conceals genuine danger from the recipient takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
+  "definition": "The scene becomes specific when false reassurance in wilderness exposure terrain only works when terrain, weather, and rescue latency dominate decision quality changes how characters buy time with a lie that can be disproved by the setting; the hinge is how exposure clocks rewrite what is affordable.",
   "scene_family": "wilderness_exposure",
   "subtype": "false_reassurance",
-  "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
-  "narrative_function": "Useful for scenes where the gap between stated safety and actual risk widens visibly generates sufficient dramatic tension but the tension is portable. This record's job is to anchor that tension to the specific mechanics of open terrain\u2014to make the drama non-transferable.",
+  "environment_type": "ridge lines, forests, shorelines, canyons, and open ground where distance, weather, and terrain govern every move, configured for buy time with a lie that can be disproved by the setting",
+  "narrative_function": "Bring this record in when the chapter drifts toward pep-talk reassurance with no contradiction cost in a version where an exposed setting written like comfortable indoor dialogue. The scene is only honest once delay converts to exposure debt changes at least one irreversible choice and defeats the swap test 'relocate to controlled environment with immediate support access'.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline here is the cost of appearing normal while managing abnormal strain. Characters face both the gap between stated safety and actual risk widens visibly and terrain dictating pace regardless of urgency, and the combination creates a resting state where composure itself requires effort.",
+    "baseline": "The room starts tilted because terrain, weather, and rescue latency dominate decision quality; everyone enters knowing that survival arithmetic and buy time with a lie that can be disproved by the setting will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension increases through accumulation\u2014terrain dictating pace regardless of urgency doesn't spike but steadily narrows the available options until characters notice how little room remains.",
-      "The scene tips when characters try to address the gap between stated safety and actual risk widens visibly and discover that weather foreclosure eliminating options mid-scene has been quietly removing their fallback positions.",
-      "Maximum pressure arrives not from a dramatic event but from the recognition that supply limits creating zero-sum resource conflicts has made their original plan impossible without announcing the change."
+      "Pressure spikes when delay converts to exposure debt blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once communication/navigation uncertainty changes coordination exposes who actually understands wilderness exposure terrain and who has only been acting confident.",
+      "The ceiling arrives when resource triage outranks preference turns false reassurance into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
-      "The second easing point: discovering that terrain dictating pace regardless of urgency has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
+      "Relief becomes believable only after a character adapts to how exposure clocks rewrite what is affordable instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by buy time with a lie that can be disproved by the setting and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "wind stripping words before they reach the listener",
-    "ground texture changing underfoot without path markers",
-    "sky light shifting as the only reliable time signal"
+    "uneven footing and brush noise",
+    "light or temperature dropping as a hard clock",
+    "the concrete sign that how exposure clocks rewrite what is affordable has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "The useful move is not to overpower terrain dictating pace regardless of urgency but to make offering comfort that conceals genuine danger from the recipient travel through it. When the workaround finally appears, it should feel specific to this place's habits and limits.",
-    "Once the scene is moving, have weather foreclosure eliminating options mid-scene force a revision in method rather than a simple rise in volume. If nobody has to revise behavior, the environment is not yet exerting pressure.",
-    "Keep the sequence readable by tying every later complication back to supply limits creating zero-sum resource conflicts. This is where the setting proves it can coordinate chaos rather than merely decorate it."
+    "The opening move should stage comfort as an operational delay while survival arithmetic is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should show why the recipient cannot check the claim cleanly in a way that visibly answers communication/navigation uncertainty changes coordination rather than treating the setting as background color.",
+    "The decisive follow-through should record the lost time and credibility when truth catches up so that how exposure clocks rewrite what is affordable remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Make authority legible through behavior: weather foreclosure eliminating options mid-scene should decide who interrupts, who waits, and who risks overstepping. A truthful pecking order here is provisional and continually renegotiated.",
-    "Competing priorities read best when supply limits creating zero-sum resource conflicts makes every person partially right and operationally incompatible. That complexity is harder to fake than louder dialogue.",
-    "Let isolation removing witness and rescue simultaneously make generosity look risky, not merely difficult. Once that incentive is visible, later fractures have somewhere honest to grow from."
+    "Authority should move through terrain literacy and distance from rescue; characters need to shift power toward the person who can weaponize calm instead of arguing as if any room would do.",
+    "The pressure point is how exposure clocks rewrite what is affordable, so people should force bystanders to choose whether to protect order or truth under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people track who noticed the contradiction first and stayed quiet, because resource triage outranks preference makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Knowledge gained about terrain dictating pace regardless of urgency should become part of the cast map, not evaporate after the scene ends. Later beats should reveal whether the lesson stuck, warped, or got deliberately suppressed.",
-    "The story will ring false if the gap between stated safety and actual risk widens visibly leaves no social residue beyond the page where it happened. Editors should be able to point to later beats that pay this off or contradict it.",
-    "Hold onto the broken things, the observers, and the narrowed options that weather foreclosure eliminating options mid-scene puts into circulation. That list is what turns consequence into narrative memory."
+    "Later chapters must keep the fact that later scenes must remember who trusted the lie; gear loss, exposure, and what the landscape now knows makes it impossible to treat this pair as self-contained.",
+    "The book should remember the disproved comfort should reappear as a blame path and the specific debt named in Continuity debt: trust placed in reassurance creates exposure liability; specifically tied to how how exposure clocks rewrite what is affordable was resolved in-scene.",
+    "What cannot vanish afterward is that the cost of delay must outlive the chapter, especially once delay converts to exposure debt starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though water sources creating forced congregation points politely accommodates performing confidence through voice control and selective disclosure instead of forcing it onto a different path. A draft that inventories water sources creating forced congregation points but lets performing confidence through voice control and selective disclosure proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; performing confidence through voice control and selective disclosure must collide with water sources creating forced congregation points to produce something that could not exist in another family. A version where performing confidence through voice control and selective disclosure succeeds on universal dynamics while water sources creating forced congregation points provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when water sources creating forced congregation points is catalogued without those details forcing a different version of performing confidence through voice control and selective disclosure. If every reference to water sources creating forced congregation points could be deleted without changing the outcome of performing confidence through voice control and selective disclosure, the scene was decorating rather than integrating."
+    "Reject pep-talk reassurance with no contradiction cost in a version where an exposed setting written like comfortable indoor dialogue; that is what this pair sounds like when survival arithmetic never actually changes the scene.",
+    "The clich\u00e9 arrives when a draft that passes the portability test in Apply swap 'relocate to controlled environment with immediate support access'. If delay converts to exposure debt and safety claim must conflict with evidence and delay protective action remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: comfort line that cannot be falsified plus an exposed setting written like comfortable indoor dialogue / Do not treat false_reassurance as solved before delay converts to exposure debt is dramatized / 'pep-talk reassurance with no contradiction cost' with only wilderness_exposure nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when offering comfort that conceals genuine danger from the recipient operates within open terrain."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold how exposure clocks rewrite what is affordable without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in open terrain starts losing track of how the gap between stated safety and actual risk widens visibly."
+      "rationale": "Use this repair precedent when the draft drifts back toward pep-talk reassurance with no contradiction cost in a version where an exposed setting written like comfortable indoor dialogue or drops the obligation in Downstream check for this pair: confirm reassurance claim must be testable against later evidence and show how resource triage outranks preference altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when performing confidence through voice control and selective disclosure produces its result without water sources creating forced congregation points having forced a different path than the default. Until water sources creating forced congregation points participates in the mechanics of performing confidence through voice control and selective disclosure rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Bypassing this allows the scene to achieve closure without environmental accounting\u2014wrapping up the character drama while leaving the spatial drama unresolved and unacknowledged.",
-    "repair_guidance": "The repair begins by identifying the beat where performing confidence through voice control and selective disclosure could succeed without water sources creating forced congregation points and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing water sources creating forced congregation points from the scene should collapse the mechanics of performing confidence through voice control and selective disclosure\u2014that is the test of successful repair."
+    "downstream_use": "Send the draft back when the scene can still survive 'relocate to controlled environment with immediate support access' without changing its result; that means false reassurance never became load-bearing in wilderness exposure terrain.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: trust placed in reassurance creates exposure liability; specifically tied to how how exposure clocks rewrite what is affordable was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that communication/navigation uncertainty changes coordination while safety claim must conflict with evidence and delay protective action is still presented as solved so that communication/navigation uncertainty changes coordination and how exposure clocks rewrite what is affordable change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where performing confidence through voice control and selective disclosure meets water sources creating forced congregation points, the shaping instruction must specify how the environment changes the action's available tactics. If water sources creating forced congregation points can be dropped from the prompt without changing how performing confidence through voice control and selective disclosure plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around buy time with a lie that can be disproved by the setting, and require one failure triggered by delay converts to exposure debt plus one adaptation that only works because wilderness exposure terrain imposes how exposure clocks rewrite what is affordable."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how water sources creating forced congregation points reshaped the process of performing confidence through voice control and selective disclosure: what access changed, what knowledge shifted, what options closed. A note that strips out how water sources creating forced congregation points specifically altered performing confidence through voice control and selective disclosure cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm reassurance claim must be testable against later evidence and show how resource triage outranks preference altered later decisions and prove that the later narrative still answers the debt created by later scenes must remember who trusted the lie."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where performing confidence through voice control and selective disclosure proceeds without water sources creating forced congregation points visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where water sources creating forced congregation points was described but did not alter how performing confidence through voice control and selective disclosure resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward pep-talk reassurance with no contradiction cost in a version where an exposed setting written like comfortable indoor dialogue; the fix is not extra atmosphere but a concrete answer to how exposure clocks rewrite what is affordable inside wilderness exposure terrain."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-WILD-FALSE-REASSURANCE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-WILD-FALSE-REASSURANCE-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "Dialogue in open terrain, forests, mountains, and locations where weather and distance dominate is shaped by energy economy: talking costs calories, breath, and time that might be needed for staying alive. False reassurance dialogue should feel fragile: one wrong word, one honest pause, one unguarded expression can collapse the verbal surface the characters have constructed.",
-  "pacing_effect": "Weather and daylight create the tempo the scene must obey\u2014in open terrain, forests, mountains, and locations where weather and distance dominate, natural conditions determine when action is possible and when exposure forces characters to stop. The reassurance scene should pace itself against the erosion of the fiction\u2014the truth is arriving at its own speed, and the characters can slow it but cannot stop it."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is stripped to what can survive fatigue, distance, and danger. In this pair, comfort lines should sound just a shade smoother than the room deserves, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that weather, daylight, and endurance\u2014not etiquette\u2014set the rhythm. the beat runs on borrowed time until contradiction snaps it shut, so the scene should feel as if how exposure clocks rewrite what is affordable is editing the stopwatch from beat to beat."
 }

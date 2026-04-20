@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Handing off surveillance in a decaying building means your sightlines keep changing as walls shift and ceilings sag\u2014the observation infrastructure itself is unreliable. What makes this irreducible to genre: transferring observation responsibility without alerting the subject cannot proceed by its standard logic here because condemned buildings impose constraints that redirect the entire operation.",
+  "definition": "The scene becomes specific when surveillance handoff in decayed-neglected interiors only works when structural fragility and service failure bound safe options changes how characters treat transfer of watch or custody as the scene\u2019s main danger; the hinge is which option disappears first when infrastructure fails.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "surveillance_handoff",
-  "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
-  "narrative_function": "Applicable when characters discuss their situation without reference to sound carrying unpredictably through damaged walls. Disembodied decision-making is the primary symptom this record corrects\u2014if characters can plan without acknowledging the space, the scene hasn't engaged its setting.",
+  "environment_type": "condemned rooms, abandoned wings, service tunnels, and failing interiors where infrastructure cannot be trusted, configured for treat transfer of watch or custody as the scene\u2019s main danger",
+  "narrative_function": "Bring this record in when the chapter drifts toward frictionless handoff with uninterrupted certainty in a version where a cosmetically grim scene where all tactics still work cleanly. The scene is only honest once pathing and timing obey structural risk changes at least one irreversible choice and defeats the swap test 'replace failing infrastructure with stable fully serviced interior'.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional default is constrained alertness\u2014not panic, not calm, but the sustained low-grade expenditure of monitoring sound carrying unpredictably through damaged walls while knowing that coordination gaps create vulnerability windows is building toward a demand.",
+    "baseline": "The room starts tilted because structural fragility and service failure bound safe options; everyone enters knowing that infrastructure failure and treat transfer of watch or custody as the scene\u2019s main danger will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "First escalation: a constraint that was predictable (sound carrying unpredictably through damaged walls) changes its pattern without warning.",
-      "Second escalation: coordination gaps create vulnerability windows demands a response at exactly the moment safe paths changing without warning denies the characters their preferred method.",
-      "Peak: the environment's memory (evidence degrading alongside the building) produces consequences that make the characters' previous choices look worse in retrospect."
+      "Pressure spikes when pathing and timing obey structural risk blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once visibility/retrieval reliability drops under decay exposes who actually understands decayed-neglected interiors and who has only been acting confident.",
+      "The ceiling arrives when delays compound because tools/utilities fail turns surveillance handoff into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "The scene exhales when someone demonstrates competence at navigating the environment's constraint\u2014showing that sound carrying unpredictably through damaged walls can be worked with, not just endured.",
-      "Additional relief arrives through precision: a well-timed action that threads the narrow gap the environment still leaves open."
+      "Relief becomes believable only after a character adapts to which option disappears first when infrastructure fails instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by treat transfer of watch or custody as the scene\u2019s main danger and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "mold releasing spores when weight shifts a floorboard",
-    "water dripping from corroded pipes into unseen pools below",
-    "plaster dust drifting in any air movement near doorframes"
+    "flooring that complains under weight",
+    "pipes or wiring stealing attention",
+    "the concrete sign that which option disappears first when infrastructure fails has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Write the scene so transferring observation responsibility without alerting the subject has to borrow leverage from sound carrying unpredictably through damaged walls instead of defeating it cleanly. Success ought to look negotiated with the space, not imported from a neutral room.",
-    "Use safe paths changing without warning to break the plan mid-stride and make characters show how quickly they can reconfigure. Good adaptation here should reveal character judgment, not just plot motion.",
-    "The environment should create a chain reaction through evidence degrading alongside the building, not just a pile of unrelated hassles. Let characters feel trapped inside one logic, not three disconnected annoyances."
+    "The opening move should force a choice between preserving coverage, speed, or deniability while infrastructure failure is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should mark the blind window as a real event, not a footnote in a way that visibly answers visibility/retrieval reliability drops under decay rather than treating the setting as background color.",
+    "The decisive follow-through should carry the custody gap into later blame or tampering disputes so that which option disappears first when infrastructure fails remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Status should shift because of safe paths changing without warning, not because the draft announces who is in charge. The scene gets sharper when status moves through concrete permission rather than labels.",
-    "Build the conflict so evidence degrading alongside the building divides attention, timing, and acceptable risk in different ways for different people. It also gives the disagreement a distinct internal logic.",
-    "Make occupants defending territory through knowledge of collapse zones alter what counts as a reassuring gesture; the usual signals should stop traveling cleanly. The reader should be able to say exactly why trust costs more here than elsewhere."
+    "Authority should move through who trusts the room enough to act; characters need to move authority to whoever best names the cost of the unseen interval instead of arguing as if any room would do.",
+    "The pressure point is which option disappears first when infrastructure fails, so people should let each participant frame the handoff as responsible, compromised, or opportunistic under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people attach trust damage to the logging, not only to the people, because delays compound because tools/utilities fail makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "The continuity burden here is epistemic: after this scene, not everyone knows the same thing about sound carrying unpredictably through damaged walls. This is one of the places where setting-specific continuity becomes testable.",
-    "The aftermath of coordination gaps create vulnerability windows belongs in later scene behavior even when nobody names it aloud. That is why this field needs more than a ceremonial 'record the shift' gesture.",
-    "A later scene should be able to trip over the residue left by safe paths changing without warning. Without it, the draft cashes the scene for intensity and refuses the bill."
+    "Later chapters must keep the fact that later scenes must still be arguing about the gap; damage and access loss makes it impossible to treat this pair as self-contained.",
+    "The book should remember somebody should own the handoff even if nobody wants to and the specific debt named in Continuity debt: unseen interval ownership drives future dispute; specifically tied to how which option disappears first when infrastructure fails was resolved in-scene.",
+    "What cannot vanish afterward is that what was missed or falsified must stay materially checkable, especially once pathing and timing obey structural risk starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though air quality constraining how long anyone stays politely accommodates synchronizing coverage so the subject never sees a gap instead of forcing it onto a different path. A draft that inventories air quality constraining how long anyone stays but lets synchronizing coverage so the subject never sees a gap proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; synchronizing coverage so the subject never sees a gap must collide with air quality constraining how long anyone stays to produce something that could not exist in another family. A version where synchronizing coverage so the subject never sees a gap succeeds on universal dynamics while air quality constraining how long anyone stays provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when air quality constraining how long anyone stays is catalogued without those details forcing a different version of synchronizing coverage so the subject never sees a gap. If every reference to air quality constraining how long anyone stays could be deleted without changing the outcome of synchronizing coverage so the subject never sees a gap, the scene was decorating rather than integrating."
+    "Reject frictionless handoff with uninterrupted certainty in a version where a cosmetically grim scene where all tactics still work cleanly; that is what this pair sounds like when infrastructure failure never actually changes the scene.",
+    "The clich\u00e9 arrives when a draft that passes the portability test in Apply swap 'replace failing infrastructure with stable fully serviced interior'. If pathing and timing obey structural risk and observation control transfer must own blind-window risk remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: all-seeing surveillance myth with no transfer friction plus a cosmetically grim scene where all tactics still work cleanly / Do not treat surveillance_handoff as solved before pathing and timing obey structural risk is dramatized / 'frictionless handoff with uninterrupted certainty' with only decayed_neglected_interior nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when transferring observation responsibility without alerting the subject operates within condemned buildings."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold which option disappears first when infrastructure fails without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in condemned buildings starts losing track of how coordination gaps create vulnerability windows."
+      "rationale": "Use this repair precedent when the draft drifts back toward frictionless handoff with uninterrupted certainty in a version where a cosmetically grim scene where all tactics still work cleanly or drops the obligation in Downstream check for this pair: confirm custody timeline and gap interpretation must be preserved and show how delays compound because tools/utilities fail altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when synchronizing coverage so the subject never sees a gap produces its result without air quality constraining how long anyone stays having forced a different path than the default. Until air quality constraining how long anyone stays participates in the mechanics of synchronizing coverage so the subject never sees a gap rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If skipped, the draft produces characters who treat transferring observation responsibility without alerting the subject as purely interpersonal when it's actually environmental\u2014missing the setting's contribution to both difficulty and consequence.",
-    "repair_guidance": "The repair begins by identifying the beat where synchronizing coverage so the subject never sees a gap could succeed without air quality constraining how long anyone stays and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing air quality constraining how long anyone stays from the scene should collapse the mechanics of synchronizing coverage so the subject never sees a gap\u2014that is the test of successful repair."
+    "downstream_use": "Send the draft back when the scene can still survive 'replace failing infrastructure with stable fully serviced interior' without changing its result; that means surveillance handoff never became load-bearing in decayed-neglected interiors.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: unseen interval ownership drives future dispute; specifically tied to how which option disappears first when infrastructure fails was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that visibility/retrieval reliability drops under decay while observation control transfer must own blind-window risk is still presented as solved so that delays compound because tools/utilities fail and which option disappears first when infrastructure fails change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where synchronizing coverage so the subject never sees a gap meets air quality constraining how long anyone stays, the shaping instruction must specify how the environment changes the action's available tactics. If air quality constraining how long anyone stays can be dropped from the prompt without changing how synchronizing coverage so the subject never sees a gap plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around treat transfer of watch or custody as the scene\u2019s main danger, and require one failure triggered by pathing and timing obey structural risk plus one adaptation that only works because decayed-neglected interiors imposes which option disappears first when infrastructure fails."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how air quality constraining how long anyone stays reshaped the process of synchronizing coverage so the subject never sees a gap: what access changed, what knowledge shifted, what options closed. A note that strips out how air quality constraining how long anyone stays specifically altered synchronizing coverage so the subject never sees a gap cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm custody timeline and gap interpretation must be preserved and show how delays compound because tools/utilities fail altered later decisions and prove that the later narrative still answers the debt created by later scenes must still be arguing about the gap."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where synchronizing coverage so the subject never sees a gap proceeds without air quality constraining how long anyone stays visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where air quality constraining how long anyone stays was described but did not alter how synchronizing coverage so the subject never sees a gap resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward frictionless handoff with uninterrupted certainty in a version where a cosmetically grim scene where all tactics still work cleanly; the fix is not extra atmosphere but a concrete answer to which option disappears first when infrastructure fails inside decayed-neglected interiors."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-DECA-SURVEILLANCE-HANDOFF-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-DECA-SURVEILLANCE-HANDOFF-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "In abandoned structures, condemned buildings, and neglect-degraded interiors, dialogue carries the weight of abandonment; what is said here feels both more private and more exposed. The surveillance register makes every casual-sounding exchange a choreographed operation\u2014the ease of the surface is inversely proportional to the complexity underneath.",
-  "pacing_effect": "Ruined spaces pace themselves: abandoned structures, condemned buildings, and neglect-degraded interiors creates natural stopping points where characters must reassess before continuing. The surveillance register creates a rhythm of watch-and-transfer: the scene's tempo shifts at the handoff point, where maximum coordination must look like coincidence."
+  "dialogue_effect": "Dialogue should be shaped by the fact that the building interrupts every clean exchange. In this pair, clarifications sound like defense briefs because the chain of custody is already under attack, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that progress stalls whenever another route or tool fails. tempo is ruled by overlap windows and the delay before anyone realizes what was missed, so the scene should feel as if which option disappears first when infrastructure fails is editing the stopwatch from beat to beat."
 }

@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-  "definition": "Waiting for bad news in an institutional building means sitting in waiting rooms designed to manage exactly this emotion\u2014the architecture of dread is purpose-built. What makes this irreducible to genre: enduring the interval before confirmation of feared information cannot proceed by its standard logic here because institutional buildings impose constraints that redirect the entire operation.",
+  "definition": "This record treats bad news wait in institutional corridors only works when policy traceability and boundary access control govern speakable action changes how characters make waiting itself expensive by forcing choices before certainty arrives; the hinge is what can be said for record versus what must be implied.",
   "scene_family": "institutional_corridor",
   "subtype": "bad_news_wait",
-  "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
-  "narrative_function": "Applicable when characters discuss their situation without reference to form-filling as gatekeeping ritual. Disembodied decision-making is the primary symptom this record corrects\u2014if characters can plan without acknowledging the space, the scene hasn't engaged its setting.",
+  "environment_type": "hospital passages, courthouse back halls, checkpoint lanes, and administrative corridors where status rides on access, configured for make waiting itself expensive by forcing choices before certainty arrives",
+  "narrative_function": "Reach for it if the chapter drifts toward atmosphere-only waiting with no consequential choices in a version where a direct-speech hallway argument with no policy or logging consequences. The scene is only honest once noncompliant action leaves auditable residue changes at least one irreversible choice and defeats the swap test 'remove documentation, observer liability, and boundary gates'.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional default is constrained alertness\u2014not panic, not calm, but the sustained low-grade expenditure of monitoring form-filling as gatekeeping ritual while knowing that anticipatory dread distorts all other activity is building toward a demand.",
+    "baseline": "Even before the first move, policy traceability and boundary access control govern speakable action; everyone enters knowing that access control and make waiting itself expensive by forcing choices before certainty arrives will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "First escalation: a constraint that was predictable (form-filling as gatekeeping ritual) changes its pattern without warning.",
-      "Second escalation: anticipatory dread distorts all other activity demands a response at exactly the moment logged movements creating audit trails denies the characters their preferred method.",
-      "Peak: the environment's memory (jurisdictional boundaries splitting authority mid-conversation) produces consequences that make the characters' previous choices look worse in retrospect."
+      "Pressure spikes when language must survive record scrutiny blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once movement depends on access authorization exposes who actually understands institutional corridors and who has only been acting confident.",
+      "The ceiling arrives when noncompliant action leaves auditable residue turns bad news wait into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "The scene exhales when someone demonstrates competence at navigating the environment's constraint\u2014showing that form-filling as gatekeeping ritual can be worked with, not just endured.",
-      "Additional relief arrives through precision: a well-timed action that threads the narrow gap the environment still leaves open."
+      "Relief becomes believable only after a character adapts to what can be said for record versus what must be implied instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by make waiting itself expensive by forcing choices before certainty arrives and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "fluorescent buzz and linoleum echo flattening emotional register",
-    "ID badge clicks at checkpoints punctuating movement rhythm",
-    "recycled air carrying institutional cleaning chemicals"
+    "badge readers and door seals",
+    "sanitizer or paper dust",
+    "the concrete sign that what can be said for record versus what must be implied has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "In institutional buildings, enduring the interval before confirmation of feared information should arrive through workaround rather than direct command because form-filling as gatekeeping ritual keeps editing the plan. When the workaround finally appears, it should feel specific to this place's habits and limits.",
-    "The second action beat should turn on logged movements creating audit trails: momentum is no good if the method no longer fits the space. That residue is what keeps the action from resetting to generic competence.",
-    "When pressure starts to scatter attention, make jurisdictional boundaries splitting authority mid-conversation the thread that keeps the scene from dissolving. A strong version leaves no doubt about which environmental force kept the scene coherent."
+    "The opening move should commit to a course before the answer lands while access control is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should spend waiting time to gain or lose leverage in a way that visibly answers movement depends on access authorization rather than treating the setting as background color.",
+    "The decisive follow-through should let one pre-news choice close a later option so that what can be said for record versus what must be implied remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "The social beat starts where logged movements creating audit trails begins deciding whose certainty is usable and whose is dangerous. Let deference, defiance, and hesitation all answer to the same environmental rule.",
-    "Treat jurisdictional boundaries splitting authority mid-conversation as the source of rival obligations, not just rival opinions. If the scene still works after replacing the issue with generic urgency, it has not gone deep enough.",
-    "Show how waiting time as bureaucratic weapon tempts each participant toward private insurance against collective failure. Readers should sense that everyone has a reason, however ugly, for keeping one hand on the exit."
+    "Authority should move through procedural delay; characters need to fill silence with bargaining, not decoration instead of arguing as if any room would do.",
+    "The pressure point is what can be said for record versus what must be implied, so people should show who can bear uncertainty without lying about it under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people tie relational damage to commitments made under incomplete knowledge, because noncompliant action leaves auditable residue makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Continuity breaks the moment a character behaves as though this scene taught nothing about form-filling as gatekeeping ritual. Later scenes should expose both impossible expertise and impossible innocence on this point.",
-    "Map how anticipatory dread distorts all other activity alters trust, leverage, and resentment across the cast. Even reconciliation has to move through the scar created here.",
-    "The scene should leave material residue behind, and logged movements creating audit trails tells you which residue matters most. If later chapters recover every option too neatly, come back here."
+    "Later chapters must keep the fact that later scenes must honor the promises made in ignorance; records, witnesses, and queue memory makes it impossible to treat this pair as self-contained.",
+    "The book should remember the waiting room choices should narrow later options and the specific debt named in Continuity debt: uncertainty commitments must be honored or broken later; specifically tied to how what can be said for record versus what must be implied was resolved in-scene.",
+    "What cannot vanish afterward is that somebody should still resent who chose for them in the fog, especially once language must survive record scrutiny starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though form-filling as gatekeeping ritual politely accommodates constructing hypothetical timelines against each answer instead of forcing it onto a different path. A draft that inventories form-filling as gatekeeping ritual but lets constructing hypothetical timelines against each answer proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; constructing hypothetical timelines against each answer must collide with form-filling as gatekeeping ritual to produce something that could not exist in another family. A version where constructing hypothetical timelines against each answer succeeds on universal dynamics while form-filling as gatekeeping ritual provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when form-filling as gatekeeping ritual is catalogued without those details forcing a different version of constructing hypothetical timelines against each answer. If every reference to form-filling as gatekeeping ritual could be deleted without changing the outcome of constructing hypothetical timelines against each answer, the scene was decorating rather than integrating."
+    "Do not let the scene become atmosphere-only waiting with no consequential choices in a version where a direct-speech hallway argument with no policy or logging consequences; that is what this pair sounds like when access control never actually changes the scene.",
+    "A bad version sounds like a draft that passes the portability test in Apply swap 'remove documentation, observer liability, and boundary gates'. If language must survive record scrutiny and decisions under informational lag must carry real cost remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: slow mood scene where waiting changes nothing plus a direct-speech hallway argument with no policy or logging consequences / Do not treat bad_news_wait as solved before language must survive record scrutiny is dramatized / 'atmosphere-only waiting with no consequential choices' with only institutional_corridor nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when enduring the interval before confirmation of feared information operates within institutional buildings."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what can be said for record versus what must be implied without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in institutional buildings starts losing track of how anticipatory dread distorts all other activity."
+      "rationale": "Use this repair precedent when the draft drifts back toward atmosphere-only waiting with no consequential choices in a version where a direct-speech hallway argument with no policy or logging consequences or drops the obligation in Downstream check for this pair: confirm pre-confirmation decisions must alter later options and show how noncompliant action leaves auditable residue altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when constructing hypothetical timelines against each answer produces its result without form-filling as gatekeeping ritual having forced a different path than the default. Until form-filling as gatekeeping ritual participates in the mechanics of constructing hypothetical timelines against each answer rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If skipped, the draft produces characters who treat enduring the interval before confirmation of feared information as purely interpersonal when it's actually environmental\u2014missing the setting's contribution to both difficulty and consequence.",
-    "repair_guidance": "The repair begins by identifying the beat where constructing hypothetical timelines against each answer could succeed without form-filling as gatekeeping ritual and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing form-filling as gatekeeping ritual from the scene should collapse the mechanics of constructing hypothetical timelines against each answer\u2014that is the test of successful repair."
+    "downstream_use": "The repair lane opens if the scene can still survive 'remove documentation, observer liability, and boundary gates' without changing its result; that means bad news wait never became load-bearing in institutional corridors.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: uncertainty commitments must be honored or broken later; specifically tied to how what can be said for record versus what must be implied was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that movement depends on access authorization while decisions under informational lag must carry real cost is still presented as solved so that noncompliant action leaves auditable residue and what can be said for record versus what must be implied change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where constructing hypothetical timelines against each answer meets form-filling as gatekeeping ritual, the shaping instruction must specify how the environment changes the action's available tactics. If form-filling as gatekeeping ritual can be dropped from the prompt without changing how constructing hypothetical timelines against each answer plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around make waiting itself expensive by forcing choices before certainty arrives, and require one failure triggered by language must survive record scrutiny plus one adaptation that only works because institutional corridors imposes what can be said for record versus what must be implied."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how form-filling as gatekeeping ritual reshaped the process of constructing hypothetical timelines against each answer: what access changed, what knowledge shifted, what options closed. A note that strips out how form-filling as gatekeeping ritual specifically altered constructing hypothetical timelines against each answer cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm pre-confirmation decisions must alter later options and show how noncompliant action leaves auditable residue altered later decisions and prove that the later narrative still answers the debt created by later scenes must honor the promises made in ignorance."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where constructing hypothetical timelines against each answer proceeds without form-filling as gatekeeping ritual visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where form-filling as gatekeeping ritual was described but did not alter how constructing hypothetical timelines against each answer resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward atmosphere-only waiting with no consequential choices in a version where a direct-speech hallway argument with no policy or logging consequences; the fix is not extra atmosphere but a concrete answer to what can be said for record versus what must be implied inside institutional corridors."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-INST-BAD-NEWS-WAIT-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-INST-BAD-NEWS-WAIT-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "In bureaucratic buildings with controlled access and jurisdictional boundaries, every word is potentially documented; characters speak with the awareness that their dialogue may outlive the conversation. Under the weight of pending news, verbal exchange becomes a negotiation over who will be the one to say it, who will hear it first, and who gets to not know a little longer.",
-  "pacing_effect": "The pace of bureaucratic buildings with controlled access and jurisdictional boundaries is set by bureaucracy: approvals, shift changes, access windows, and processing delays all create the scene's rhythm. Characters waiting for feared news pace themselves differently: some fill time, some freeze, some busy themselves\u2014and that variation creates the scene's polyrhythm."
+  "dialogue_effect": "Dialogue should be shaped by the fact that language risks becoming a file note. In this pair, questions become tests of how much uncertainty each person can bear, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that the scene surges at openings in the system and drags when process reasserts itself. the rhythm hovers, then jerks every time fresh information almost arrives but does not, so the scene should feel as if what can be said for record versus what must be implied is editing the stopwatch from beat to beat."
 }

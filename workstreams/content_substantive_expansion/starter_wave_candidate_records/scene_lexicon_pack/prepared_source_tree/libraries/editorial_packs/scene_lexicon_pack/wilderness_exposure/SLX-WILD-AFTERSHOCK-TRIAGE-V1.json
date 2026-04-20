@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-AFTERSHOCK-TRIAGE-V1",
-  "definition": "Triage in wilderness means no ambulance is coming\u2014the group must carry its own wounded, and every triage decision is also a logistics calculation about weight, distance, and weather window. Strip the environment away and the remaining action is unrecognizable\u2014proof that open terrain aren't decoration but the scene's actual dramatic engine.",
+  "definition": "In this pairing, aftershock triage in wilderness exposure terrain only works when terrain, weather, and rescue latency dominate decision quality changes how characters rank the unsaved openly enough that later scenes can inherit the order; the hinge is how exposure clocks rewrite what is affordable.",
   "scene_family": "wilderness_exposure",
   "subtype": "aftershock_triage",
-  "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
-  "narrative_function": "The record is diagnostic: it identifies scenes where removing open terrain from the text would change nothing about the characters' decisions. If that test passes\u2014if the setting is removable\u2014the scene needs this record's correction.",
+  "environment_type": "ridge lines, forests, shorelines, canyons, and open ground where distance, weather, and terrain govern every move, configured for rank the unsaved openly enough that later scenes can inherit the order",
+  "narrative_function": "Use it when the chapter drifts toward everyone helped immediately with no sacrifice ledger in a version where an exposed setting written like comfortable indoor dialogue. The scene is only honest once delay converts to exposure debt changes at least one irreversible choice and defeats the swap test 'relocate to controlled environment with immediate support access'.",
   "emotional_pressure_profile": {
-    "baseline": "Before escalation, the scene's emotional character is watchful compression. isolation removing witness and rescue simultaneously creates a baseline where every available action has been pre-filtered by the environment\u2014characters don't face open choices but constrained ones, and they know it.",
+    "baseline": "Baseline pressure comes from terrain, weather, and rescue latency dominate decision quality; everyone enters knowing that survival arithmetic and rank the unsaved openly enough that later scenes can inherit the order will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Early pressure comes from time\u2014isolation removing witness and rescue simultaneously creates a deadline that characters didn't expect to matter this much.",
-      "Mid-scene, triage forces visible ranking of losses transforms from background condition to active antagonist when terrain dictating pace regardless of urgency removes the buffer the characters were relying on.",
-      "The top of the escalation arc: characters realize that weather foreclosure eliminating options mid-scene means their window for action has been closing since the scene began."
+      "Pressure spikes when delay converts to exposure debt blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once communication/navigation uncertainty changes coordination exposes who actually understands wilderness exposure terrain and who has only been acting confident.",
+      "The ceiling arrives when resource triage outranks preference turns aftershock triage into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Pressure releases when characters find the specific move the environment hasn't blocked\u2014the one path through isolation removing witness and rescue simultaneously that the constraint's logic actually permits.",
-      "Another release: delegation that matches capability to constraint, putting the right person in front of the right environmental challenge."
+      "Relief becomes believable only after a character adapts to how exposure clocks rewrite what is affordable instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by rank the unsaved openly enough that later scenes can inherit the order and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "wind stripping words before they reach the listener",
-    "ground texture changing underfoot without path markers",
-    "sky light shifting as the only reliable time signal"
+    "light or temperature dropping as a hard clock",
+    "animal sign revealing who reads the terrain",
+    "the concrete sign that how exposure clocks rewrite what is affordable has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "If sorting what can still be saved after the worst has already happened lands cleanly on first pass, the scene is being written too generously; isolation removing witness and rescue simultaneously should complicate the opening move. That is how the scene stops reading like a portable dramatic module.",
-    "Mid-scene adaptation should come from terrain dictating pace regardless of urgency, not from arbitrary extra chaos. The best version makes the altered method feel narrower, stranger, and more revealing than the original one.",
-    "To keep the action from fragmenting, make every attempted shortcut answer to weather foreclosure eliminating options mid-scene. If the beats could be rearranged freely, the complication is not yet governing the sequence."
+    "The opening move should choose what is deferred first while survival arithmetic is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should salvage only what still changes the next hour in a way that visibly answers communication/navigation uncertainty changes coordination rather than treating the setting as background color.",
+    "The decisive follow-through should show the cost ledger before the scene ends so that how exposure clocks rewrite what is affordable remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Use terrain dictating pace regardless of urgency to make authority feel situational, contested, and costly. The conversation should feel policed by place before it feels policed by personality.",
-    "When priorities split well, the reader can see why nobody gets to be simply unreasonable under weather foreclosure eliminating options mid-scene. A good version leaves no neutral observer position inside the scene.",
-    "Write trust as something the environment taxes through supply limits creating zero-sum resource conflicts. Readers should sense that everyone has a reason, however ugly, for keeping one hand on the exit."
+    "Authority should move through terrain literacy and distance from rescue; characters need to argue over whose loss counts as survivable instead of arguing as if any room would do.",
+    "The pressure point is how exposure clocks rewrite what is affordable, so people should test trust by naming the sacrifice aloud under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people shift authority to the person who can justify the next omission, because resource triage outranks preference makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Continuity breaks the moment a character behaves as though this scene taught nothing about isolation removing witness and rescue simultaneously. That makes the risk actionable for editors instead of ceremonial.",
-    "The relationship ledger should show where triage forces visible ranking of losses made old habits impossible or newly tempting. That is why this field needs more than a ceremonial 'record the shift' gesture.",
-    "The novel needs a carry-forward list for terrain dictating pace regardless of urgency, otherwise the setting's costs evaporate. The field should make it difficult for a scene to vanish just because the chapter ended."
+    "Later chapters must keep the fact that the deferred person or priority cannot disappear from the book; gear loss, exposure, and what the landscape now knows makes it impossible to treat this pair as self-contained.",
+    "The book should remember the chosen order teaches somebody a brutal lesson about value and the specific debt named in Continuity debt: deprioritized need accumulates downstream cost; specifically tied to how how exposure clocks rewrite what is affordable was resolved in-scene.",
+    "What cannot vanish afterward is that witnesses remember who was saved and who was not, especially once delay converts to exposure debt starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though weather eliminating options mid-action politely accommodates deciding who gets informed first and how much truth they get instead of forcing it onto a different path. A draft that inventories weather eliminating options mid-action but lets deciding who gets informed first and how much truth they get proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; deciding who gets informed first and how much truth they get must collide with weather eliminating options mid-action to produce something that could not exist in another family. A version where deciding who gets informed first and how much truth they get succeeds on universal dynamics while weather eliminating options mid-action provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when weather eliminating options mid-action is catalogued without those details forcing a different version of deciding who gets informed first and how much truth they get. If every reference to weather eliminating options mid-action could be deleted without changing the outcome of deciding who gets informed first and how much truth they get, the scene was decorating rather than integrating."
+    "Avoid everyone helped immediately with no sacrifice ledger in a version where an exposed setting written like comfortable indoor dialogue; that is what this pair sounds like when survival arithmetic never actually changes the scene.",
+    "Do not let the scene become a draft that passes the portability test in Apply swap 'relocate to controlled environment with immediate support access'. If delay converts to exposure debt and stabilization order must explicitly defer someone/something remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: heroic omnipotence that removes triage tradeoffs plus an exposed setting written like comfortable indoor dialogue / Do not treat aftershock_triage as solved before delay converts to exposure debt is dramatized / 'everyone helped immediately with no sacrifice ledger' with only wilderness_exposure nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when sorting what can still be saved after the worst has already happened operates within open terrain."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold how exposure clocks rewrite what is affordable without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in open terrain starts losing track of how triage forces visible ranking of losses."
+      "rationale": "Use this repair precedent when the draft drifts back toward everyone helped immediately with no sacrifice ledger in a version where an exposed setting written like comfortable indoor dialogue or drops the obligation in Downstream check for this pair: confirm deferred queue and rationale must remain visible and show how resource triage outranks preference altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when deciding who gets informed first and how much truth they get produces its result without weather eliminating options mid-action having forced a different path than the default. Until weather eliminating options mid-action participates in the mechanics of deciding who gets informed first and how much truth they get rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
-    "repair_guidance": "The repair begins by identifying the beat where deciding who gets informed first and how much truth they get could succeed without weather eliminating options mid-action and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing weather eliminating options mid-action from the scene should collapse the mechanics of deciding who gets informed first and how much truth they get\u2014that is the test of successful repair."
+    "downstream_use": "Route to repair when the scene can still survive 'relocate to controlled environment with immediate support access' without changing its result; that means aftershock triage never became load-bearing in wilderness exposure terrain.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: deprioritized need accumulates downstream cost; specifically tied to how how exposure clocks rewrite what is affordable was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that communication/navigation uncertainty changes coordination while stabilization order must explicitly defer someone/something is still presented as solved so that communication/navigation uncertainty changes coordination and how exposure clocks rewrite what is affordable change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where deciding who gets informed first and how much truth they get meets weather eliminating options mid-action, the shaping instruction must specify how the environment changes the action's available tactics. If weather eliminating options mid-action can be dropped from the prompt without changing how deciding who gets informed first and how much truth they get plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around rank the unsaved openly enough that later scenes can inherit the order, and require one failure triggered by delay converts to exposure debt plus one adaptation that only works because wilderness exposure terrain imposes how exposure clocks rewrite what is affordable."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how weather eliminating options mid-action reshaped the process of deciding who gets informed first and how much truth they get: what access changed, what knowledge shifted, what options closed. A note that strips out how weather eliminating options mid-action specifically altered deciding who gets informed first and how much truth they get cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm deferred queue and rationale must remain visible and show how resource triage outranks preference altered later decisions and prove that the later narrative still answers the debt created by the deferred person or priority cannot disappear from the book."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where deciding who gets informed first and how much truth they get proceeds without weather eliminating options mid-action visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where weather eliminating options mid-action was described but did not alter how deciding who gets informed first and how much truth they get resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward everyone helped immediately with no sacrifice ledger in a version where an exposed setting written like comfortable indoor dialogue; the fix is not extra atmosphere but a concrete answer to how exposure clocks rewrite what is affordable inside wilderness exposure terrain."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-WILD-AFTERSHOCK-TRIAGE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-WILD-AFTERSHOCK-TRIAGE-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "Exposure strips dialogue to its survival register\u2014in open terrain, forests, mountains, and locations where weather and distance dominate, characters say what the situation requires and nothing else. In the aftershock window, characters who can still form coherent requests hold disproportionate verbal power over those who cannot.",
-  "pacing_effect": "Wilderness pacing is set by the body\u2014in open terrain, forests, mountains, and locations where weather and distance dominate, the speed of the scene is limited by what characters can physically sustain. Post-crisis pacing should feel physically governed: characters move at the speed their bodies and their environment permit, not at the speed the drama wants."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is stripped to what can survive fatigue, distance, and danger. In this pair, instructions sound like verdicts on whose loss can wait, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that weather, daylight, and endurance\u2014not etiquette\u2014set the rhythm. tempo jumps between frantic sorting and stunned pauses after each sacrifice, so the scene should feel as if how exposure clocks rewrite what is affordable is editing the stopwatch from beat to beat."
 }

@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-URGENT-INSTRUCTION-V1",
-  "definition": "Issuing urgent commands at a station means shouting over PA systems, dodging moving vehicles, and knowing that the person you're instructing might be carried away by the next departure. Strip the environment away and the remaining action is unrecognizable\u2014proof that transit hubs aren't decoration but the scene's actual dramatic engine.",
+  "definition": "What makes the pairing irreducible is that urgent instruction in transport-transit nodes only works when route clock and confined movement windows control escalation timing changes how characters make command relay fail or succeed according to who can translate the order under pressure; the hinge is what changes when the next stop arrives.",
   "scene_family": "transport_transit",
   "subtype": "urgent_instruction",
-  "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
-  "narrative_function": "The record is diagnostic: it identifies scenes where removing transit hubs from the text would change nothing about the characters' decisions. If that test passes\u2014if the setting is removable\u2014the scene needs this record's correction.",
+  "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure, configured for make command relay fail or succeed according to who can translate the order under pressure",
+  "narrative_function": "It belongs in revision when the chapter drifts toward single barked order aligns everyone instantly in a version where an off-route conversation where timing stakes stay unchanged. The scene is only honest once exit/interrupt options depend on carriage geometry changes at least one irreversible choice and defeats the swap test 'freeze events in a static room without arrivals/departures'.",
   "emotional_pressure_profile": {
-    "baseline": "Before escalation, the scene's emotional character is watchful compression. jurisdiction changing with each stop creates a baseline where every available action has been pre-filtered by the environment\u2014characters don't face open choices but constrained ones, and they know it.",
+    "baseline": "At rest the scene is already loaded because route clock and confined movement windows control escalation timing; everyone enters knowing that route clock and make command relay fail or succeed according to who can translate the order under pressure will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Early pressure comes from time\u2014jurisdiction changing with each stop creates a deadline that characters didn't expect to matter this much.",
-      "Mid-scene, clarity degrades as urgency increases transforms from background condition to active antagonist when countdown clocks removing negotiation time removes the buffer the characters were relying on.",
-      "The top of the escalation arc: characters realize that vehicle movement creating now-or-never decision points means their window for action has been closing since the scene began."
+      "Pressure spikes when choices become irreversible at stop thresholds blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once exit/interrupt options depend on carriage geometry exposes who actually understands transport-transit nodes and who has only been acting confident.",
+      "The ceiling arrives when witness set rotates by route timing turns urgent instruction into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Pressure releases when characters find the specific move the environment hasn't blocked\u2014the one path through jurisdiction changing with each stop that the constraint's logic actually permits.",
-      "Another release: delegation that matches capability to constraint, putting the right person in front of the right environmental challenge."
+      "Relief becomes believable only after a character adapts to what changes when the next stop arrives instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by make command relay fail or succeed according to who can translate the order under pressure and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "PA announcements fragmenting thought with countdown intervals",
-    "diesel fumes and brake dust coating taste at platform level",
-    "crowd compression at doors creating forced physical contact"
+    "crowd surges forcing tactical contact",
+    "departure boards rewriting urgency",
+    "the concrete sign that what changes when the next stop arrives has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Write the scene so issuing time-critical commands that must survive misinterpretation has to borrow leverage from jurisdiction changing with each stop instead of defeating it cleanly. That turn keeps the location load-bearing instead of decorative.",
-    "The second action beat should turn on countdown clocks removing negotiation time: momentum is no good if the method no longer fits the space. Readers should be able to point to the exact instant the place made the original method obsolete.",
-    "When pressure starts to scatter attention, make vehicle movement creating now-or-never decision points the thread that keeps the scene from dissolving. Readers should be able to trace the escalation with a finger and see why each beat grows from the previous one."
+    "The opening move should split instruction into hearing, translation, and execution while route clock is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should show where the space forces commands to change form in a way that visibly answers exit/interrupt options depend on carriage geometry rather than treating the setting as background color.",
+    "The decisive follow-through should preserve the misheard branch as later blame architecture so that what changes when the next stop arrives remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Treat countdown clocks removing negotiation time as the social physics of the scene; characters who ignore it should immediately lose leverage. The scene gets sharper when status moves through concrete permission rather than labels.",
-    "The scene needs more than bickering: vehicle movement creating now-or-never decision points should create real procedural disagreement. If the scene still works after replacing the issue with generic urgency, it has not gone deep enough.",
-    "The scene's trust problem is not abstract betrayal but the pressure pattern formed by stranger density preventing private exchange. Good scenes let mistrust emerge from incentive, not from arbitrary darkness."
+    "Authority should move through countdown pressure and contested movement; characters need to shift authority toward the best translator rather than the loudest speaker instead of arguing as if any room would do.",
+    "The pressure point is what changes when the next stop arrives, so people should expose who admits confusion too late under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let compliance depend on whether the order fits the listener\u2019s local constraint, because witness set rotates by route timing makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Make later chapters answer a simple question: who now understands jurisdiction changing with each stop, and who is still guessing? What matters is distribution of knowledge, not a vague aura of aftermath.",
-    "Track the relational afterimage of clarity degrades as urgency increases rather than treating it as a self-contained dramatic flourish. The record is useful only if it helps spot those silent reversions.",
-    "Do not let the chapter close over the evidence trail attached to countdown clocks removing negotiation time. If later chapters recover every option too neatly, come back here."
+    "Later chapters must keep the fact that future scenes must remember the misheard or delayed command; missed windows and custody of movement makes it impossible to treat this pair as self-contained.",
+    "The book should remember the transmission chain should stay auditable and the specific debt named in Continuity debt: misheard command branch creates future blame path; specifically tied to how what changes when the next stop arrives was resolved in-scene.",
+    "What cannot vanish afterward is that somebody should still be carrying blame for a command they half understood, especially once choices become irreversible at stop thresholds starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though sleeping passengers creating witness gaps politely accommodates choosing which context to include and which to sacrifice instead of forcing it onto a different path. A draft that inventories sleeping passengers creating witness gaps but lets choosing which context to include and which to sacrifice proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; choosing which context to include and which to sacrifice must collide with sleeping passengers creating witness gaps to produce something that could not exist in another family. A version where choosing which context to include and which to sacrifice succeeds on universal dynamics while sleeping passengers creating witness gaps provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when sleeping passengers creating witness gaps is catalogued without those details forcing a different version of choosing which context to include and which to sacrifice. If every reference to sleeping passengers creating witness gaps could be deleted without changing the outcome of choosing which context to include and which to sacrifice, the scene was decorating rather than integrating."
+    "The clich\u00e9 arrives when single barked order aligns everyone instantly in a version where an off-route conversation where timing stakes stay unchanged; that is what this pair sounds like when route clock never actually changes the scene.",
+    "Avoid a draft that passes the portability test in Apply swap 'freeze events in a static room without arrivals/departures'. If choices become irreversible at stop thresholds and time-critical instruction must survive receiver-specific reinterpretation remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: military-bark fantasy with zero transmission friction plus an off-route conversation where timing stakes stay unchanged / Do not treat urgent_instruction as solved before choices become irreversible at stop thresholds is dramatized / 'single barked order aligns everyone instantly' with only transport_transit nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when issuing time-critical commands that must survive misinterpretation operates within transit hubs."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what changes when the next stop arrives without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in transit hubs starts losing track of how clarity degrades as urgency increases."
+      "rationale": "Use this repair precedent when the draft drifts back toward single barked order aligns everyone instantly in a version where an off-route conversation where timing stakes stay unchanged or drops the obligation in Downstream check for this pair: confirm command transmission chain must remain auditable and show how witness set rotates by route timing altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when choosing which context to include and which to sacrifice produces its result without sleeping passengers creating witness gaps having forced a different path than the default. Until sleeping passengers creating witness gaps participates in the mechanics of choosing which context to include and which to sacrifice rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
-    "repair_guidance": "The repair begins by identifying the beat where choosing which context to include and which to sacrifice could succeed without sleeping passengers creating witness gaps and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing sleeping passengers creating witness gaps from the scene should collapse the mechanics of choosing which context to include and which to sacrifice\u2014that is the test of successful repair."
+    "downstream_use": "Revision becomes mandatory when the scene can still survive 'freeze events in a static room without arrivals/departures' without changing its result; that means urgent instruction never became load-bearing in transport-transit nodes.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: misheard command branch creates future blame path; specifically tied to how what changes when the next stop arrives was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that exit/interrupt options depend on carriage geometry while time-critical instruction must survive receiver-specific reinterpretation is still presented as solved so that witness set rotates by route timing and what changes when the next stop arrives change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where choosing which context to include and which to sacrifice meets sleeping passengers creating witness gaps, the shaping instruction must specify how the environment changes the action's available tactics. If sleeping passengers creating witness gaps can be dropped from the prompt without changing how choosing which context to include and which to sacrifice plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around make command relay fail or succeed according to who can translate the order under pressure, and require one failure triggered by choices become irreversible at stop thresholds plus one adaptation that only works because transport-transit nodes imposes what changes when the next stop arrives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how sleeping passengers creating witness gaps reshaped the process of choosing which context to include and which to sacrifice: what access changed, what knowledge shifted, what options closed. A note that strips out how sleeping passengers creating witness gaps specifically altered choosing which context to include and which to sacrifice cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm command transmission chain must remain auditable and show how witness set rotates by route timing altered later decisions and prove that the later narrative still answers the debt created by future scenes must remember the misheard or delayed command."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where choosing which context to include and which to sacrifice proceeds without sleeping passengers creating witness gaps visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where sleeping passengers creating witness gaps was described but did not alter how choosing which context to include and which to sacrifice resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward single barked order aligns everyone instantly in a version where an off-route conversation where timing stakes stay unchanged; the fix is not extra atmosphere but a concrete answer to what changes when the next stop arrives inside transport-transit nodes."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-TRNS-URGENT-INSTRUCTION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-TRNS-URGENT-INSTRUCTION-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "Conversation in stations, platforms, vehicles in motion, and boarding zones under schedule pressure should feel like it is being edited by the schedule\u2014cut short, resumed, interrupted, and timed to the setting's own pulse. In urgent scenes, the most telling dialogue is the instruction that is questioned\u2014it reveals where trust, expertise, or authority has broken down.",
-  "pacing_effect": "The rhythm of stations, platforms, vehicles in motion, and boarding zones under schedule pressure should feel externally driven and countdown-shaped\u2014the scene accelerates toward a departure that will happen whether or not the characters are ready. Urgent-instruction pacing creates a rhythm of diminishing options: each executed command closes alternatives, and that narrowing is the scene's forward momentum."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is always half-broken by motion or schedule. In this pair, orders sound fast but not clean because each listener hears a different burden inside them, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that beats accelerate toward departure and collapse after it is missed. the scene sprints through relay windows and then drags through the consequence of one misunderstood beat, so the scene should feel as if what changes when the next stop arrives is editing the stopwatch from beat to beat."
 }

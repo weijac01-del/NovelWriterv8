@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Handing off surveillance in an institutional building means using the institution's own access controls as cover\u2014visitor badges, appointment reasons, and floor permissions create legitimate presence. The scene exists to demonstrate that transferring observation responsibility without alerting the subject takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
+  "definition": "The scene becomes specific when surveillance handoff in institutional corridors only works when policy traceability and boundary access control govern speakable action changes how characters treat transfer of watch or custody as the scene\u2019s main danger; the hinge is what can be said for record versus what must be implied.",
   "scene_family": "institutional_corridor",
   "subtype": "surveillance_handoff",
-  "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
-  "narrative_function": "Useful for scenes where coordination gaps create vulnerability windows generates sufficient dramatic tension but the tension is portable. This record's job is to anchor that tension to the specific mechanics of institutional buildings\u2014to make the drama non-transferable.",
+  "environment_type": "hospital passages, courthouse back halls, checkpoint lanes, and administrative corridors where status rides on access, configured for treat transfer of watch or custody as the scene\u2019s main danger",
+  "narrative_function": "Bring this record in when the chapter drifts toward frictionless handoff with uninterrupted certainty in a version where a direct-speech hallway argument with no policy or logging consequences. The scene is only honest once language must survive record scrutiny changes at least one irreversible choice and defeats the swap test 'remove documentation, observer liability, and boundary gates'.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline here is the cost of appearing normal while managing abnormal strain. Characters face both coordination gaps create vulnerability windows and logged movements creating audit trails, and the combination creates a resting state where composure itself requires effort.",
+    "baseline": "The room starts tilted because policy traceability and boundary access control govern speakable action; everyone enters knowing that access control and treat transfer of watch or custody as the scene\u2019s main danger will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension increases through accumulation\u2014logged movements creating audit trails doesn't spike but steadily narrows the available options until characters notice how little room remains.",
-      "The scene tips when characters try to address coordination gaps create vulnerability windows and discover that jurisdictional boundaries splitting authority mid-conversation has been quietly removing their fallback positions.",
-      "Maximum pressure arrives not from a dramatic event but from the recognition that waiting time as bureaucratic weapon has made their original plan impossible without announcing the change."
+      "Pressure spikes when language must survive record scrutiny blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once movement depends on access authorization exposes who actually understands institutional corridors and who has only been acting confident.",
+      "The ceiling arrives when noncompliant action leaves auditable residue turns surveillance handoff into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
-      "The second easing point: discovering that logged movements creating audit trails has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
+      "Relief becomes believable only after a character adapts to what can be said for record versus what must be implied instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by treat transfer of watch or custody as the scene\u2019s main danger and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "fluorescent buzz and linoleum echo flattening emotional register",
-    "ID badge clicks at checkpoints punctuating movement rhythm",
-    "recycled air carrying institutional cleaning chemicals"
+    "fluorescent buzz and rolling carts",
+    "badge readers and door seals",
+    "the concrete sign that what can be said for record versus what must be implied has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "The useful move is not to overpower logged movements creating audit trails but to make transferring observation responsibility without alerting the subject travel through it. That is how the scene stops reading like a portable dramatic module.",
-    "Once the scene is moving, have jurisdictional boundaries splitting authority mid-conversation force a revision in method rather than a simple rise in volume. A draft that skips this revision usually sounds as though the location was pasted in after the fact.",
-    "Keep the sequence readable by tying every later complication back to waiting time as bureaucratic weapon. The payoff is a scene whose disorder still feels authored by place."
+    "The opening move should force a choice between preserving coverage, speed, or deniability while access control is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should mark the blind window as a real event, not a footnote in a way that visibly answers movement depends on access authorization rather than treating the setting as background color.",
+    "The decisive follow-through should carry the custody gap into later blame or tampering disputes so that what can be said for record versus what must be implied remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "A good draft shows people testing the limits created by jurisdictional boundaries splitting authority mid-conversation rather than simply obeying a static order. A truthful pecking order here is provisional and continually renegotiated.",
-    "A strong exchange makes waiting time as bureaucratic weapon produce competing forms of responsibility rather than mere personality clash. That complexity is harder to fake than louder dialogue.",
-    "If suspicion appears without a visible link to form-filling as gatekeeping ritual, the scene is skipping its own social mechanics. Once that incentive is visible, later fractures have somewhere honest to grow from."
+    "Authority should move through procedural delay; characters need to move authority to whoever best names the cost of the unseen interval instead of arguing as if any room would do.",
+    "The pressure point is what can be said for record versus what must be implied, so people should let each participant frame the handoff as responsible, compromised, or opportunistic under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people attach trust damage to the logging, not only to the people, because noncompliant action leaves auditable residue makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Knowledge gained about logged movements creating audit trails should become part of the cast map, not evaporate after the scene ends. This is more precise than a generic 'remember the scene' note.",
-    "Build the continuity note around the relationship geometry changed by coordination gaps create vulnerability windows. Editors should be able to point to later beats that pay this off or contradict it.",
-    "Continuity here is logistical as much as emotional; keep the downstream limits created by jurisdictional boundaries splitting authority mid-conversation. That list is what turns consequence into narrative memory."
+    "Later chapters must keep the fact that later scenes must still be arguing about the gap; records, witnesses, and queue memory makes it impossible to treat this pair as self-contained.",
+    "The book should remember somebody should own the handoff even if nobody wants to and the specific debt named in Continuity debt: unseen interval ownership drives future dispute; specifically tied to how what can be said for record versus what must be implied was resolved in-scene.",
+    "What cannot vanish afterward is that what was missed or falsified must stay materially checkable, especially once language must survive record scrutiny starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though fire exits offering unauthorized movement corridors politely accommodates managing the risk window when neither observer has sightline instead of forcing it onto a different path. A draft that inventories fire exits offering unauthorized movement corridors but lets managing the risk window when neither observer has sightline proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; managing the risk window when neither observer has sightline must collide with fire exits offering unauthorized movement corridors to produce something that could not exist in another family. A version where managing the risk window when neither observer has sightline succeeds on universal dynamics while fire exits offering unauthorized movement corridors provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when fire exits offering unauthorized movement corridors is catalogued without those details forcing a different version of managing the risk window when neither observer has sightline. If every reference to fire exits offering unauthorized movement corridors could be deleted without changing the outcome of managing the risk window when neither observer has sightline, the scene was decorating rather than integrating."
+    "Reject frictionless handoff with uninterrupted certainty in a version where a direct-speech hallway argument with no policy or logging consequences; that is what this pair sounds like when access control never actually changes the scene.",
+    "The clich\u00e9 arrives when a draft that passes the portability test in Apply swap 'remove documentation, observer liability, and boundary gates'. If language must survive record scrutiny and observation control transfer must own blind-window risk remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: all-seeing surveillance myth with no transfer friction plus a direct-speech hallway argument with no policy or logging consequences / Do not treat surveillance_handoff as solved before language must survive record scrutiny is dramatized / 'frictionless handoff with uninterrupted certainty' with only institutional_corridor nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when transferring observation responsibility without alerting the subject operates within institutional buildings."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what can be said for record versus what must be implied without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in institutional buildings starts losing track of how coordination gaps create vulnerability windows."
+      "rationale": "Use this repair precedent when the draft drifts back toward frictionless handoff with uninterrupted certainty in a version where a direct-speech hallway argument with no policy or logging consequences or drops the obligation in Downstream check for this pair: confirm custody timeline and gap interpretation must be preserved and show how noncompliant action leaves auditable residue altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when managing the risk window when neither observer has sightline produces its result without fire exits offering unauthorized movement corridors having forced a different path than the default. Until fire exits offering unauthorized movement corridors participates in the mechanics of managing the risk window when neither observer has sightline rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Bypassing this allows the scene to achieve closure without environmental accounting\u2014wrapping up the character drama while leaving the spatial drama unresolved and unacknowledged.",
-    "repair_guidance": "The repair begins by identifying the beat where managing the risk window when neither observer has sightline could succeed without fire exits offering unauthorized movement corridors and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing fire exits offering unauthorized movement corridors from the scene should collapse the mechanics of managing the risk window when neither observer has sightline\u2014that is the test of successful repair."
+    "downstream_use": "Send the draft back when the scene can still survive 'remove documentation, observer liability, and boundary gates' without changing its result; that means surveillance handoff never became load-bearing in institutional corridors.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: unseen interval ownership drives future dispute; specifically tied to how what can be said for record versus what must be implied was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that movement depends on access authorization while observation control transfer must own blind-window risk is still presented as solved so that noncompliant action leaves auditable residue and what can be said for record versus what must be implied change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where managing the risk window when neither observer has sightline meets fire exits offering unauthorized movement corridors, the shaping instruction must specify how the environment changes the action's available tactics. If fire exits offering unauthorized movement corridors can be dropped from the prompt without changing how managing the risk window when neither observer has sightline plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around treat transfer of watch or custody as the scene\u2019s main danger, and require one failure triggered by language must survive record scrutiny plus one adaptation that only works because institutional corridors imposes what can be said for record versus what must be implied."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how fire exits offering unauthorized movement corridors reshaped the process of managing the risk window when neither observer has sightline: what access changed, what knowledge shifted, what options closed. A note that strips out how fire exits offering unauthorized movement corridors specifically altered managing the risk window when neither observer has sightline cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm custody timeline and gap interpretation must be preserved and show how noncompliant action leaves auditable residue altered later decisions and prove that the later narrative still answers the debt created by later scenes must still be arguing about the gap."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where managing the risk window when neither observer has sightline proceeds without fire exits offering unauthorized movement corridors visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where fire exits offering unauthorized movement corridors was described but did not alter how managing the risk window when neither observer has sightline resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward frictionless handoff with uninterrupted certainty in a version where a direct-speech hallway argument with no policy or logging consequences; the fix is not extra atmosphere but a concrete answer to what can be said for record versus what must be implied inside institutional corridors."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-INST-SURVEILLANCE-HANDOFF-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-INST-SURVEILLANCE-HANDOFF-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "Conversation in bureaucratic buildings with controlled access and jurisdictional boundaries should feel edited by invisible policy\u2014characters instinctively avoid certain phrasings because the setting punishes them. The surveillance register turns small talk into code\u2014characters who seem to be saying nothing are actually executing a communication protocol under observation.",
-  "pacing_effect": "Corridor time measures distance in clearance: how many doors between here and the goal, and how long each authorization takes to obtain. Surveillance pacing should feel like carefully managed boredom punctuated by moments of compressed operational intensity."
+  "dialogue_effect": "Dialogue should be shaped by the fact that language risks becoming a file note. In this pair, clarifications sound like defense briefs because the chain of custody is already under attack, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that the scene surges at openings in the system and drags when process reasserts itself. tempo is ruled by overlap windows and the delay before anyone realizes what was missed, so the scene should feel as if what can be said for record versus what must be implied is editing the stopwatch from beat to beat."
 }

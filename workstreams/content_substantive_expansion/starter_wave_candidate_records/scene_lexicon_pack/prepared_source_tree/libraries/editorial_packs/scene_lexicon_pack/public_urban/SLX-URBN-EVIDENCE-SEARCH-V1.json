@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-EVIDENCE-SEARCH-V1",
-  "definition": "Searching for evidence on a public street means competing with weather, foot traffic, street cleaning, and the fact that what you're looking for might be in someone's phone footage rather than on the ground. The record captures a situation where competence at locating, securing, or interpreting physical proof under time pressure is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of city streets.",
+  "definition": "Here, evidence search in public urban zones only works when public witness and surveillance visibility reshape leverage changes how characters keep proof provisional and costly to interpret; the hinge is who controls the narrative once others observe.",
   "scene_family": "public_urban",
   "subtype": "evidence_search",
-  "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
-  "narrative_function": "The function is corrective: it forces specificity into scenes that have achieved the right emotional temperature but haven't yet earned their address. Characters must solve locating, securing, or interpreting physical proof under time pressure using tools and paths that only city streets provide.",
+  "environment_type": "streets, plazas, storefront edges, civic blocks, and transit-adjacent sidewalks where witnesses are plentiful and loyalty is thin, configured for keep proof provisional and costly to interpret",
+  "narrative_function": "This pair is for drafts where the chapter drifts toward perfect clue extraction with instant certainty in a version where a private-room power exchange with no audience spillover. The scene is only honest once performative reading of behavior changes tactic selection changes at least one irreversible choice and defeats the swap test 'move scene to private sealed interior with no bystanders/cameras'.",
   "emotional_pressure_profile": {
-    "baseline": "Start from a position where characters are already managing multiple low-grade demands: each object found reframes what came before requires attention, bystander phones recording without consent requires adaptation, and neither offers the courtesy of waiting for the other to resolve.",
+    "baseline": "Before anyone commits, public witness and surveillance visibility reshape leverage; everyone enters knowing that territory and witness density and keep proof provisional and costly to interpret will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "The first escalation is physical\u2014bystander phones recording without consent manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
-      "Mid-scene, each object found reframes what came before and crowd momentum overriding individual intent together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
-      "Maximum pressure: noise requiring physical closeness for private exchange closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
+      "Pressure spikes when reputation cost alters concession value blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once performative reading of behavior changes tactic selection exposes who actually understands public urban zones and who has only been acting confident.",
+      "The ceiling arrives when evidence trails outlive the encounter turns evidence search into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Pressure drops when the worst-case scenario bystander phones recording without consent threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
-      "Further release: characters discovering that bystander phones recording without consent has already done its worst to them and anything remaining is residual rather than compounding."
+      "Relief becomes believable only after a character adapts to who controls the narrative once others observe instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by keep proof provisional and costly to interpret and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "engine noise and vendor calls layering a baseline that masks close conversation",
-    "phone cameras catching movement before intent is clear",
-    "pedestrian flow creating and dissolving cover in seconds"
+    "rain sheen or trash underfoot",
+    "crowd mood changing block by block",
+    "the concrete sign that who controls the narrative once others observe has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Treat locating, securing, or interpreting physical proof under time pressure as a crooked task whose shape is set by bystander phones recording without consent. Success ought to look negotiated with the space, not imported from a neutral room.",
-    "Once the scene is moving, have crowd momentum overriding individual intent force a revision in method rather than a simple rise in volume. Readers should be able to point to the exact instant the place made the original method obsolete.",
-    "Keep the sequence readable by tying every later complication back to noise requiring physical closeness for private exchange. Readers should be able to trace the escalation with a finger and see why each beat grows from the previous one."
+    "The opening move should force a choice between preserving a trace and exploiting it while territory and witness density is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should make the search itself threaten the answer in a way that visibly answers performative reading of behavior changes tactic selection rather than treating the setting as background color.",
+    "The decisive follow-through should leave one inference unstable on purpose so that who controls the narrative once others observe remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Let crowd momentum overriding individual intent redraw rank in real time instead of leaving hierarchy fixed from the first line. The space should mediate credibility the same way it mediates movement.",
-    "The scene needs more than bickering: noise requiring physical closeness for private exchange should create real procedural disagreement. That complexity is harder to fake than louder dialogue.",
-    "The scene's trust problem is not abstract betrayal but the pressure pattern formed by exit routes depending on traffic and pedestrian flow. Even brief suspicion should leave a measurable trace on later choices."
+    "Authority should move through opportunistic alliances; characters need to separate the careful reader from the certainty addict instead of arguing as if any room would do.",
+    "The pressure point is who controls the narrative once others observe, so people should let confidence expose motive as well as method under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people turn interpretation into a status contest, because evidence trails outlive the encounter makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Future scenes need to remember the education delivered by bystander phones recording without consent. That makes the risk actionable for editors instead of ceremonial.",
-    "Map how each object found reframes what came before alters trust, leverage, and resentment across the cast. A changed alliance structure is one of the most portable-looking details unless continuity notes name it clearly.",
-    "The novel needs a carry-forward list for crowd momentum overriding individual intent, otherwise the setting's costs evaporate. That list is what turns consequence into narrative memory."
+    "Later chapters must keep the fact that later scenes must remember how the first inference was made; public retellings and who owns the block afterward makes it impossible to treat this pair as self-contained.",
+    "The book should remember the found object should keep changing what older scenes mean and the specific debt named in Continuity debt: early inference debt must pressure later continuity; specifically tied to how who controls the narrative once others observe was resolved in-scene.",
+    "What cannot vanish afterward is that the chain of custody has to survive the chapter break, especially once reputation cost alters concession value starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though noise floor forcing physical proximity for talk politely accommodates reading environmental cues as indirect testimony instead of forcing it onto a different path. A draft that inventories noise floor forcing physical proximity for talk but lets reading environmental cues as indirect testimony proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; reading environmental cues as indirect testimony must collide with noise floor forcing physical proximity for talk to produce something that could not exist in another family. A version where reading environmental cues as indirect testimony succeeds on universal dynamics while noise floor forcing physical proximity for talk provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when noise floor forcing physical proximity for talk is catalogued without those details forcing a different version of reading environmental cues as indirect testimony. If every reference to noise floor forcing physical proximity for talk could be deleted without changing the outcome of reading environmental cues as indirect testimony, the scene was decorating rather than integrating."
+    "A bad version sounds like perfect clue extraction with instant certainty in a version where a private-room power exchange with no audience spillover; that is what this pair sounds like when territory and witness density never actually changes the scene.",
+    "Reject a draft that passes the portability test in Apply swap 'move scene to private sealed interior with no bystanders/cameras'. If reputation cost alters concession value and retrieval plus interpretation must retain ambiguity and contamination risk remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: treasure-hunt certainty disguised as investigation plus a private-room power exchange with no audience spillover / Do not treat evidence_search as solved before reputation cost alters concession value is dramatized / 'perfect clue extraction with instant certainty' with only public_urban nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when locating, securing, or interpreting physical proof under time pressure operates within city streets."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold who controls the narrative once others observe without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in city streets starts losing track of how each object found reframes what came before."
+      "rationale": "Use this repair precedent when the draft drifts back toward perfect clue extraction with instant certainty in a version where a private-room power exchange with no audience spillover or drops the obligation in Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how evidence trails outlive the encounter altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when reading environmental cues as indirect testimony produces its result without noise floor forcing physical proximity for talk having forced a different path than the default. Until noise floor forcing physical proximity for talk participates in the mechanics of reading environmental cues as indirect testimony rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
-    "repair_guidance": "The repair begins by identifying the beat where reading environmental cues as indirect testimony could succeed without noise floor forcing physical proximity for talk and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing noise floor forcing physical proximity for talk from the scene should collapse the mechanics of reading environmental cues as indirect testimony\u2014that is the test of successful repair."
+    "downstream_use": "Treat it as broken when the scene can still survive 'move scene to private sealed interior with no bystanders/cameras' without changing its result; that means evidence search never became load-bearing in public urban zones.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: early inference debt must pressure later continuity; specifically tied to how who controls the narrative once others observe was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that performative reading of behavior changes tactic selection while retrieval plus interpretation must retain ambiguity and contamination risk is still presented as solved so that reputation cost alters concession value and who controls the narrative once others observe change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where reading environmental cues as indirect testimony meets noise floor forcing physical proximity for talk, the shaping instruction must specify how the environment changes the action's available tactics. If noise floor forcing physical proximity for talk can be dropped from the prompt without changing how reading environmental cues as indirect testimony plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around keep proof provisional and costly to interpret, and require one failure triggered by reputation cost alters concession value plus one adaptation that only works because public urban zones imposes who controls the narrative once others observe."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how noise floor forcing physical proximity for talk reshaped the process of reading environmental cues as indirect testimony: what access changed, what knowledge shifted, what options closed. A note that strips out how noise floor forcing physical proximity for talk specifically altered reading environmental cues as indirect testimony cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how evidence trails outlive the encounter altered later decisions and prove that the later narrative still answers the debt created by later scenes must remember how the first inference was made."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where reading environmental cues as indirect testimony proceeds without noise floor forcing physical proximity for talk visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where noise floor forcing physical proximity for talk was described but did not alter how reading environmental cues as indirect testimony resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward perfect clue extraction with instant certainty in a version where a private-room power exchange with no audience spillover; the fix is not extra atmosphere but a concrete answer to who controls the narrative once others observe inside public urban zones."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-URBN-EVIDENCE-SEARCH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-URBN-EVIDENCE-SEARCH-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "The public register of streets, markets, plazas, and mixed-use blocks with constant witness churn means every exchange could become evidence, rumor, or viral content\u2014characters speak under that awareness. Evidence speech is constrained by what can be proved versus what is merely suspected\u2014characters must manage the gap between belief and demonstration in every exchange.",
-  "pacing_effect": "In streets, markets, plazas, and mixed-use blocks with constant witness churn, pacing comes from exposure windows\u2014how long characters can remain in one spot before the crowd's attention makes staying dangerous. Search pacing is constrained by what the evidence requires: some findings demand immediate action, others demand patient analysis, and the scene must shift tempo accordingly."
+  "dialogue_effect": "Dialogue should be shaped by the fact that people talk with one ear on the crowd. In this pair, every interpretation line is also a confession of bias, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that tempo follows crowd shifts, signal changes, and who can hold ground for one more minute. the search alternates between painstaking attention and sudden reframing when a clue changes value, so the scene should feel as if who controls the narrative once others observe is editing the stopwatch from beat to beat."
 }

@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-URGENT-INSTRUCTION-V1",
-  "definition": "Issuing commands in a collapsing building means every instruction has a structural shelf life\u2014what was safe to do thirty seconds ago may no longer be possible. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
+  "definition": "What makes the pairing irreducible is that urgent instruction in decayed-neglected interiors only works when structural fragility and service failure bound safe options changes how characters make command relay fail or succeed according to who can translate the order under pressure; the hinge is which option disappears first when infrastructure fails.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "urgent_instruction",
-  "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
-  "narrative_function": "Addresses the common draft failure where issuing time-critical commands that must survive misinterpretation proceeds by willpower alone, without acknowledging that condemned buildings have their own agenda. Characters in a correctly-governed scene negotiate with their environment, not just each other.",
+  "environment_type": "condemned rooms, abandoned wings, service tunnels, and failing interiors where infrastructure cannot be trusted, configured for make command relay fail or succeed according to who can translate the order under pressure",
+  "narrative_function": "It belongs in revision when the chapter drifts toward single barked order aligns everyone instantly in a version where a cosmetically grim scene where all tactics still work cleanly. The scene is only honest once visibility/retrieval reliability drops under decay changes at least one irreversible choice and defeats the swap test 'replace failing infrastructure with stable fully serviced interior'.",
   "emotional_pressure_profile": {
-    "baseline": "Ground-level pressure comes from the gap between standard operating procedure and actual conditions. What characters know how to do (handle clarity degrades as urgency increases) meets what the environment demands (navigate occupants defending territory through knowledge of collapse zones), and the mismatch generates constant low-grade stress.",
+    "baseline": "At rest the scene is already loaded because structural fragility and service failure bound safe options; everyone enters knowing that infrastructure failure and make command relay fail or succeed according to who can translate the order under pressure will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Escalation begins with a small failure\u2014an attempt to work around occupants defending territory through knowledge of collapse zones that reveals the constraint is harder than estimated.",
-      "Pressure compounds when sound carrying unpredictably through damaged walls turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
-      "Peak: clarity degrades as urgency increases demands immediate action under conditions where safe paths changing without warning has made every available action carry unacceptable side effects."
+      "Pressure spikes when pathing and timing obey structural risk blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once visibility/retrieval reliability drops under decay exposes who actually understands decayed-neglected interiors and who has only been acting confident.",
+      "The ceiling arrives when delays compound because tools/utilities fail turns urgent instruction into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "The scene opens when someone converts occupants defending territory through knowledge of collapse zones from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
-      "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
+      "Relief becomes believable only after a character adapts to which option disappears first when infrastructure fails instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by make command relay fail or succeed according to who can translate the order under pressure and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "mold releasing spores when weight shifts a floorboard",
-    "water dripping from corroded pipes into unseen pools below",
-    "plaster dust drifting in any air movement near doorframes"
+    "pipes or wiring stealing attention",
+    "wet plaster and rust dust",
+    "the concrete sign that which option disappears first when infrastructure fails has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "The useful move is not to overpower occupants defending territory through knowledge of collapse zones but to make issuing time-critical commands that must survive misinterpretation travel through it. Otherwise the draft is staging subtype business in borrowed scenery.",
-    "Let sound carrying unpredictably through damaged walls invalidate the move that seemed smart one beat earlier. Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
-    "Let safe paths changing without warning braid together timing, movement, and emotional cost instead of treating them as separate lanes. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
+    "The opening move should split instruction into hearing, translation, and execution while infrastructure failure is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should show where the space forces commands to change form in a way that visibly answers visibility/retrieval reliability drops under decay rather than treating the setting as background color.",
+    "The decisive follow-through should preserve the misheard branch as later blame architecture so that which option disappears first when infrastructure fails remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Make authority legible through behavior: sound carrying unpredictably through damaged walls should decide who interrupts, who waits, and who risks overstepping. A truthful pecking order here is provisional and continually renegotiated.",
-    "Give each speaker a defensible reading of safe paths changing without warning and let those readings jam against each other. The disagreement should survive paraphrase because its structure, not its wording, is different for each scene.",
-    "Use evidence degrading alongside the building to explain why even cooperative people start guarding information, posture, or timing. Even brief suspicion should leave a measurable trace on later choices."
+    "Authority should move through who trusts the room enough to act; characters need to shift authority toward the best translator rather than the loudest speaker instead of arguing as if any room would do.",
+    "The pressure point is which option disappears first when infrastructure fails, so people should expose who admits confusion too late under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let compliance depend on whether the order fits the listener\u2019s local constraint, because delays compound because tools/utilities fail makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Future scenes need to remember the education delivered by occupants defending territory through knowledge of collapse zones. The scene should leave behind knowers, non-knowers, and people pretending to be one or the other.",
-    "The story will ring false if clarity degrades as urgency increases leaves no social residue beyond the page where it happened. That residue might be subtle, but it must be legible.",
-    "Write continuity as follow-through on sound carrying unpredictably through damaged walls: what cannot be undone, unseen, unsaid, or unspent now? This is the anti-reset check for the chapter sequence that follows."
+    "Later chapters must keep the fact that future scenes must remember the misheard or delayed command; damage and access loss makes it impossible to treat this pair as self-contained.",
+    "The book should remember the transmission chain should stay auditable and the specific debt named in Continuity debt: misheard command branch creates future blame path; specifically tied to how which option disappears first when infrastructure fails was resolved in-scene.",
+    "What cannot vanish afterward is that somebody should still be carrying blame for a command they half understood, especially once pathing and timing obey structural risk starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though abandoned furniture creating improvised barriers politely accommodates prioritizing which instructions survive time cuts instead of forcing it onto a different path. A draft that inventories abandoned furniture creating improvised barriers but lets prioritizing which instructions survive time cuts proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; prioritizing which instructions survive time cuts must collide with abandoned furniture creating improvised barriers to produce something that could not exist in another family. A version where prioritizing which instructions survive time cuts succeeds on universal dynamics while abandoned furniture creating improvised barriers provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when abandoned furniture creating improvised barriers is catalogued without those details forcing a different version of prioritizing which instructions survive time cuts. If every reference to abandoned furniture creating improvised barriers could be deleted without changing the outcome of prioritizing which instructions survive time cuts, the scene was decorating rather than integrating."
+    "The clich\u00e9 arrives when single barked order aligns everyone instantly in a version where a cosmetically grim scene where all tactics still work cleanly; that is what this pair sounds like when infrastructure failure never actually changes the scene.",
+    "Avoid a draft that passes the portability test in Apply swap 'replace failing infrastructure with stable fully serviced interior'. If pathing and timing obey structural risk and time-critical instruction must survive receiver-specific reinterpretation remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: military-bark fantasy with zero transmission friction plus a cosmetically grim scene where all tactics still work cleanly / Do not treat urgent_instruction as solved before pathing and timing obey structural risk is dramatized / 'single barked order aligns everyone instantly' with only decayed_neglected_interior nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when issuing time-critical commands that must survive misinterpretation operates within condemned buildings."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold which option disappears first when infrastructure fails without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in condemned buildings starts losing track of how clarity degrades as urgency increases."
+      "rationale": "Use this repair precedent when the draft drifts back toward single barked order aligns everyone instantly in a version where a cosmetically grim scene where all tactics still work cleanly or drops the obligation in Downstream check for this pair: confirm command transmission chain must remain auditable and show how delays compound because tools/utilities fail altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when prioritizing which instructions survive time cuts produces its result without abandoned furniture creating improvised barriers having forced a different path than the default. Until abandoned furniture creating improvised barriers participates in the mechanics of prioritizing which instructions survive time cuts rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If ignored, future scenes cannot reliably build on this one because the environmental state was never honestly established\u2014creating gaps that only grow as the manuscript develops.",
-    "repair_guidance": "The repair begins by identifying the beat where prioritizing which instructions survive time cuts could succeed without abandoned furniture creating improvised barriers and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing abandoned furniture creating improvised barriers from the scene should collapse the mechanics of prioritizing which instructions survive time cuts\u2014that is the test of successful repair."
+    "downstream_use": "Revision becomes mandatory when the scene can still survive 'replace failing infrastructure with stable fully serviced interior' without changing its result; that means urgent instruction never became load-bearing in decayed-neglected interiors.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: misheard command branch creates future blame path; specifically tied to how which option disappears first when infrastructure fails was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that visibility/retrieval reliability drops under decay while time-critical instruction must survive receiver-specific reinterpretation is still presented as solved so that delays compound because tools/utilities fail and which option disappears first when infrastructure fails change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where prioritizing which instructions survive time cuts meets abandoned furniture creating improvised barriers, the shaping instruction must specify how the environment changes the action's available tactics. If abandoned furniture creating improvised barriers can be dropped from the prompt without changing how prioritizing which instructions survive time cuts plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around make command relay fail or succeed according to who can translate the order under pressure, and require one failure triggered by pathing and timing obey structural risk plus one adaptation that only works because decayed-neglected interiors imposes which option disappears first when infrastructure fails."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how abandoned furniture creating improvised barriers reshaped the process of prioritizing which instructions survive time cuts: what access changed, what knowledge shifted, what options closed. A note that strips out how abandoned furniture creating improvised barriers specifically altered prioritizing which instructions survive time cuts cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm command transmission chain must remain auditable and show how delays compound because tools/utilities fail altered later decisions and prove that the later narrative still answers the debt created by future scenes must remember the misheard or delayed command."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where prioritizing which instructions survive time cuts proceeds without abandoned furniture creating improvised barriers visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where abandoned furniture creating improvised barriers was described but did not alter how prioritizing which instructions survive time cuts resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward single barked order aligns everyone instantly in a version where a cosmetically grim scene where all tactics still work cleanly; the fix is not extra atmosphere but a concrete answer to which option disappears first when infrastructure fails inside decayed-neglected interiors."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-DECA-URGENT-INSTRUCTION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-DECA-URGENT-INSTRUCTION-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "The dialogue register of abandoned structures, condemned buildings, and neglect-degraded interiors is raw operational exchange\u2014survivors do not waste syllables on decorating the truth. The instruction register strips speech to imperative: commands, confirmations, and corrections, with no space for deliberation.",
-  "pacing_effect": "The rhythm of abandoned structures, condemned buildings, and neglect-degraded interiors should feel physically earned\u2014every advance costs effort that accumulates and eventually constrains what characters can still attempt. The instruction register creates a tempo of call-and-response: each command demands confirmation, and the speed of that loop is the scene's rhythm."
+  "dialogue_effect": "Dialogue should be shaped by the fact that the building interrupts every clean exchange. In this pair, orders sound fast but not clean because each listener hears a different burden inside them, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that progress stalls whenever another route or tool fails. the scene sprints through relay windows and then drags through the consequence of one misunderstood beat, so the scene should feel as if which option disappears first when infrastructure fails is editing the stopwatch from beat to beat."
 }

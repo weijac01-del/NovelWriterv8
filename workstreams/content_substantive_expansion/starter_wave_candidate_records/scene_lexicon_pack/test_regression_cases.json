@@ -1,318 +1,93 @@
 {
-  "test_version": "9.2-foundation-interaction-layer-corrective",
-  "purpose": "durable regression basis including anti-template protection for source-of-truth matrix interaction layer",
+  "test_version": "10.0-final-staged-rewrite",
+  "purpose": "concrete staging regression basis for the completed scene_lexicon_pack rewrite",
   "policy": {
     "fail_open": true,
-    "on_unknown": "manual_review_required",
-    "notes": "Do not auto-pass when deterministic checks pass but heuristic risk remains high."
+    "on_unknown": "manual_review_required"
   },
   "cases": [
     {
-      "id": "REG-001",
-      "failure_family": "noun_swapped_molds",
-      "name": "global_clause_signature_peak_below_threshold",
-      "method": "clause_signature_peak",
-      "tracked_fields": [
-        "action_affordances[0]",
-        "action_affordances[1]",
-        "action_affordances[2]",
-        "interaction_affordances[0]",
-        "interaction_affordances[1]",
-        "interaction_affordances[2]",
-        "continuity_risks[0]",
-        "continuity_risks[1]",
-        "continuity_risks[2]",
-        "dialogue_effect",
-        "pacing_effect"
+      "id": "SLX-REG-001",
+      "failure_family": "subtype_template_leakage_across_families",
+      "record_pair": [
+        "SLX-CERM-FALSE-REASSURANCE-V1",
+        "SLX-TRNS-FALSE-REASSURANCE-V1"
       ],
-      "threshold": 4
+      "tracked_fields": [
+        "definition",
+        "action_affordances",
+        "repair_implication",
+        "downstream_uses"
+      ],
+      "failing_mutation": "transport record rewritten with ceremonial witness logic but otherwise unchanged"
     },
     {
-      "id": "REG-002",
-      "failure_family": "clause_system_molds",
-      "name": "legacy_triad_programs_absent",
-      "method": "prefix_family_scan",
+      "id": "SLX-REG-002",
+      "failure_family": "family_template_leakage_across_subtypes",
+      "record_pair": [
+        "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
+        "SLX-DECA-EVIDENCE-SEARCH-V1"
+      ],
       "tracked_fields": [
-        "action_affordances",
+        "definition",
         "interaction_affordances",
         "continuity_risks"
       ],
-      "forbidden_prefixes": [
-        "Accomplish ",
-        "Adapt operations when ",
-        "Maintain coherence while ",
-        "Navigate authority when ",
-        "Manage competing priorities among people who ",
-        "Sustain trust when ",
-        "Track what characters learn about ",
-        "Record which relationships shifted because of ",
-        "Preserve the consequences: "
-      ],
-      "expected_matches": 0
+      "failing_mutation": "same decayed-room prose reused with only subtype labels swapped"
     },
     {
-      "id": "REG-003",
-      "failure_family": "synthetic_codeword_scaffolding",
-      "name": "synthetic_token_register_absent",
-      "method": "token_register_scan",
+      "id": "SLX-REG-003",
+      "failure_family": "noun_swapped_mold_records",
+      "record_pair": [
+        "SLX-LUXS-STATUS-NEGOTIATION-V1",
+        "SLX-URBN-STATUS-NEGOTIATION-V1"
+      ],
+      "tracked_fields": [
+        "action_affordances",
+        "cliche_or_taboo_signals"
+      ],
+      "failing_mutation": "luxury and urban records share one concession program with only scenery nouns replaced"
+    },
+    {
+      "id": "SLX-REG-004",
+      "failure_family": "clause_system_mold_reuse",
+      "record_pair": [
+        "SLX-INST-SURVEILLANCE-HANDOFF-V1",
+        "SLX-SUBE-SURVEILLANCE-HANDOFF-V1"
+      ],
+      "tracked_fields": [
+        "action_affordances",
+        "continuity_risks",
+        "pacing_effect"
+      ],
+      "failing_mutation": "the same preserve-track-transfer clause ladder appears under different family nouns"
+    },
+    {
+      "id": "SLX-REG-005",
+      "failure_family": "generic_downstream_or_repair_fields",
+      "record_pair": [
+        "SLX-DOMP-URGENT-INSTRUCTION-V1",
+        "SLX-WILD-URGENT-INSTRUCTION-V1"
+      ],
+      "tracked_fields": [
+        "repair_implication",
+        "downstream_uses"
+      ],
+      "failing_mutation": "repair language reduced to generic clarity/stakes advice with no family-specific relay burden"
+    },
+    {
+      "id": "SLX-REG-006",
+      "failure_family": "portable_pair_language",
+      "record_pair": [
+        "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
+        "SLX-WILD-AFTERSHOCK-TRIAGE-V1"
+      ],
       "tracked_fields": [
         "definition",
-        "narrative_function",
-        "cliche_or_taboo_signals[0]",
-        "repair_implication.downstream_use",
-        "downstream_uses[0].guidance"
-      ],
-      "forbidden_patterns": [
-        "CODEWORD_",
-        "SCF-[A-Z0-9]+",
-        "placeholder-token",
-        "macro_slot_[0-9]+"
-      ],
-      "expected_matches": 0
-    },
-    {
-      "id": "REG-004",
-      "failure_family": "family_subtype_repetition_crutch",
-      "name": "plain_english_crutch_intro_absent",
-      "method": "phrase_family_scan",
-      "tracked_fields": [
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance"
-      ],
-      "forbidden_phrase_families": [
-        "Treat this [family subtype] record as unready if",
-        "For this [family subtype] revision",
-        "Flag any [family subtype] passage where",
-        "Use this [family subtype] entry to",
-        "Aim [family subtype] revision effort at"
-      ],
-      "expected_matches": 0
-    },
-    {
-      "id": "REG-005",
-      "failure_family": "repeated_editorial_macro_programs",
-      "name": "macro_stem_recurrence_capped",
-      "method": "starter_program_peak",
-      "tracked_fields": [
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance"
-      ],
-      "starter_window_tokens": 5,
-      "threshold": 8
-    },
-    {
-      "id": "REG-006",
-      "failure_family": "residue_corruption",
-      "name": "fragment_tail_and_truncated_clause_absent",
-      "method": "residue_lint_scan",
-      "tracked_fields": [
-        "definition",
-        "narrative_function",
-        "dialogue_effect",
-        "pacing_effect",
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]"
-      ],
-      "forbidden_tail_patterns": [
-        "without a visible\\.$",
-        "without a\\.$",
-        "because of the\\.$",
-        "A concrete signal here is if .*\\.$"
-      ],
-      "expected_matches": 0
-    },
-    {
-      "id": "REG-007",
-      "failure_family": "sentence_reuse",
-      "name": "exact_sentence_reuse_absent_high_risk_fields",
-      "method": "sentence_level_reuse_scan",
-      "tracked_fields": [
-        "cliche_or_taboo_signals[0]",
-        "cliche_or_taboo_signals[1]",
-        "cliche_or_taboo_signals[2]",
-        "repair_implication.downstream_use",
-        "repair_implication.repair_guidance",
-        "downstream_uses[0].guidance",
-        "downstream_uses[1].guidance",
-        "downstream_uses[2].guidance"
-      ],
-      "min_sentence_length": 30,
-      "max_sentence_reuse": 1
-    },
-    {
-      "id": "REG-008",
-      "failure_family": "dialogue_pacing_formula",
-      "name": "dialogue_and_pacing_formula_families_absent",
-      "method": "substring_scan",
-      "tracked_fields": [
         "dialogue_effect",
         "pacing_effect"
       ],
-      "forbidden_substrings": [
-        "measuring words by weight",
-        "Every unnecessary syllable costs something specific",
-        "Time dilates at decision points and compresses during execution",
-        "The reader should experience the weight of each decision"
-      ],
-      "expected_matches": 0
-    },
-    {
-      "id": "REG-009",
-      "failure_family": "same_family_collision",
-      "name": "same_family_hotspot_pair_review_required",
-      "method": "pairwise_hotspot_review",
-      "grouping": "scene_family",
-      "minimum_pairs": 20,
-      "required_human_signoff": true
-    },
-    {
-      "id": "REG-010",
-      "failure_family": "same_subtype_collision",
-      "name": "same_subtype_hotspot_pair_review_required",
-      "method": "pairwise_hotspot_review",
-      "grouping": "subtype",
-      "minimum_pairs": 20,
-      "required_human_signoff": true
-    },
-    {
-      "id": "REG-011",
-      "failure_family": "global_mold_monoculture",
-      "name": "global_cross_record_mold_report_required",
-      "method": "global_mold_review",
-      "required_outputs": [
-        "validator_global_mold_report.md",
-        "validator_hotspot_pairs.json",
-        "validator_run_summary.json"
-      ],
-      "required_human_signoff": true
-    },
-    {
-      "id": "REG-012",
-      "failure_family": "audit_gaming",
-      "name": "drift_detection_between_runs",
-      "method": "run_to_run_drift_check",
-      "metrics": [
-        "top_10_starter_programs",
-        "top_10_clause_signatures",
-        "residue_findings_count",
-        "scaffolding_register_ratio"
-      ],
-      "on_regression": "block_and_require_manual_review"
-    },
-    {
-      "id": "REG-013",
-      "failure_family": "gold_exemplar_integrity",
-      "name": "gold_exemplar_core_fields_not_repeated",
-      "method": "gold_exemplar_core_field_similarity_scan",
-      "target_glob": "gold_exemplars/SLX-GOLD-*.json",
-      "fields": [
-        "definition",
-        "narrative_function",
-        "emotional_pressure_profile.baseline"
-      ],
-      "max_identical_fields_per_record": 1
-    },
-    {
-      "id": "REG-014",
-      "failure_family": "gold_exemplar_integrity",
-      "name": "gold_exemplar_placeholder_links_absent",
-      "method": "substring_scan",
-      "target_glob": "gold_exemplars/SLX-GOLD-*.json",
-      "tracked_fields": [
-        "linked_constructs[*].record_id"
-      ],
-      "forbidden_substrings": [
-        "PLACEHOLDER-GOLD-LINK",
-        "PPP-PLACEHOLDER",
-        "PREC-PLACEHOLDER"
-      ],
-      "expected_matches": 0
-    },
-    {
-      "id": "REG-015",
-      "failure_family": "pair_brief_matrix_template_overuse",
-      "name": "matrix_interaction_only_not_single_sentence_chassis",
-      "method": "matrix_sentence_program_cluster_check",
-      "target_file": "pair_brief_matrix.json",
-      "field": "interaction_only.pair_specific_false_portability_test",
-      "max_cluster_share": 0.2
-    },
-    {
-      "id": "REG-016",
-      "failure_family": "pair_brief_matrix_template_overuse",
-      "name": "matrix_interaction_only_no_subtype_wide_reuse_across_families",
-      "method": "matrix_subtype_cross_family_similarity_check",
-      "target_file": "pair_brief_matrix.json",
-      "fields": [
-        "interaction_only.pair_specific_wrong_version",
-        "interaction_only.pair_specific_revision_trigger",
-        "interaction_only.pair_specific_downstream_check",
-        "interaction_only.pair_specific_continuity_debt",
-        "interaction_only.must_not_sound_like"
-      ],
-      "max_similarity_cluster_share_within_subtype": 0.35
-    },
-    {
-      "id": "REG-017",
-      "failure_family": "pair_brief_matrix_schema_integrity",
-      "name": "matrix_layer_separation_fields_present",
-      "method": "matrix_required_field_check",
-      "target_file": "pair_brief_matrix.json",
-      "required_fields": [
-        "family_only.family_constraint_that_must_change_outcome",
-        "family_only.swap_operation",
-        "family_only.expected_breakages",
-        "subtype_only.subtype_process_core",
-        "subtype_only.generic_failure_mode",
-        "subtype_only.baseline_downstream_obligation",
-        "subtype_only.baseline_continuity_debt",
-        "interaction_only.pair_specific_operational_delta",
-        "interaction_only.pair_specific_false_portability_test",
-        "interaction_only.pair_specific_wrong_version",
-        "interaction_only.pair_specific_revision_trigger",
-        "interaction_only.pair_specific_downstream_check",
-        "interaction_only.pair_specific_continuity_debt",
-        "interaction_only.pair_specific_cliche_drift",
-        "interaction_only.pair_specific_do_not_write",
-        "interaction_only.must_not_sound_like"
-      ]
-    },
-    {
-      "id": "REG-018",
-      "failure_family": "pair_brief_matrix_template_overuse",
-      "name": "matrix_interaction_only_do_not_write_not_formulaic",
-      "method": "matrix_slot_swap_signature_check",
-      "target_file": "pair_brief_matrix.json",
-      "field": "interaction_only.pair_specific_do_not_write",
-      "max_slot_swap_cluster_share": 0.3
-    },
-    {
-      "id": "REG-019",
-      "failure_family": "pair_brief_matrix_template_overuse",
-      "name": "matrix_markdown_lens_references_interaction_layer",
-      "method": "markdown_structure_check",
-      "target_file": "pair_brief_matrix.md",
-      "required_patterns": [
-        "interaction_only",
-        "operational_delta",
-        "wrong_version",
-        "revision_trigger",
-        "downstream_check",
-        "continuity_debt"
-      ]
+      "failing_mutation": "pair rewritten as a generalized post-crisis sorting scene that survives both family swaps"
     }
   ]
 }

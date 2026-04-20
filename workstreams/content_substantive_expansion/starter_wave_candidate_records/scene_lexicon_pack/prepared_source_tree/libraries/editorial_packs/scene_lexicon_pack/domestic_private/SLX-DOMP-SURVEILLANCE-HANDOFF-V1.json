@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Transferring observation duty at a home means coordinating around school schedules, shopping trips, and visitor patterns without the subject noticing an extra car or unfamiliar face on their street. The record captures a situation where competence at transferring observation responsibility without alerting the subject is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of homes.",
+  "definition": "The scene becomes specific when surveillance handoff in domestic-private rooms only works when kin hierarchy and household logistics override abstract role charts changes how characters treat transfer of watch or custody as the scene\u2019s main danger; the hinge is who can overrule whom inside the home.",
   "scene_family": "domestic_private",
   "subtype": "surveillance_handoff",
-  "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
-  "narrative_function": "Relevant when a draft achieves the right subtype mechanics (coordination gaps create vulnerability windows) but those mechanics float free of their setting. The fix roots every dramatic escalation in a specific environmental cause.",
+  "environment_type": "kitchens, bedrooms, stairwells, driveways, and other home spaces where intimacy and routine are tactical forces, configured for treat transfer of watch or custody as the scene\u2019s main danger",
+  "narrative_function": "Bring this record in when the chapter drifts toward frictionless handoff with uninterrupted certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs. The scene is only honest once privacy and room ownership change who can issue/receive instruction changes at least one irreversible choice and defeats the swap test 'transpose the scene into a neutral operations room with no family ties'.",
   "emotional_pressure_profile": {
-    "baseline": "Resting emotion here is the specific discomfort of expertise being insufficient. Characters may know how to handle coordination gaps create vulnerability windows, but objects carrying emotional debt means their knowledge applies imperfectly\u2014the environment keeps introducing conditions they weren't trained for.",
+    "baseline": "The room starts tilted because kin hierarchy and household logistics override abstract role charts; everyone enters knowing that household routine and treat transfer of watch or custody as the scene\u2019s main danger will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "The first escalation is physical\u2014objects carrying emotional debt manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
-      "Mid-scene, coordination gaps create vulnerability windows and tomorrow-morning consequence hanging over tonight's choices together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
-      "Maximum pressure: room ownership determining who gets privacy closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
+      "Pressure spikes when obedience follows relationship rank, not formal plan order blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once privacy and room ownership change who can issue/receive instruction exposes who actually understands domestic-private rooms and who has only been acting confident.",
+      "The ceiling arrives when domestic memory debt alters response speed turns surveillance handoff into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Pressure drops when the worst-case scenario objects carrying emotional debt threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
-      "Further release: characters discovering that objects carrying emotional debt has already done its worst to them and anything remaining is residual rather than compounding."
+      "Relief becomes believable only after a character adapts to who can overrule whom inside the home instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by treat transfer of watch or custody as the scene\u2019s main danger and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "cooking smells marking hour and habit",
-    "carpet absorbing the sound of cautious movement",
-    "photographs and personal objects encoding unspoken obligations"
+    "soft flooring hiding movement",
+    "appliance hum and thin walls",
+    "the concrete sign that who can overrule whom inside the home has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Give transferring observation responsibility without alerting the subject a false easy path, then let objects carrying emotional debt expose why that path belongs to some other setting. The beat earns itself only once the setting has made characters pay for their preferred method.",
-    "Build a hinge where tomorrow-morning consequence hanging over tonight's choices strips away the tactic characters thought would carry them through. Readers should be able to point to the exact instant the place made the original method obsolete.",
-    "Build the final stretch around what room ownership determining who gets privacy refuses to let characters postpone. Readers should be able to trace the escalation with a finger and see why each beat grows from the previous one."
+    "The opening move should force a choice between preserving coverage, speed, or deniability while household routine is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should mark the blind window as a real event, not a footnote in a way that visibly answers privacy and room ownership change who can issue/receive instruction rather than treating the setting as background color.",
+    "The decisive follow-through should carry the custody gap into later blame or tampering disputes so that who can overrule whom inside the home remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "The interaction turns truthful when tomorrow-morning consequence hanging over tonight's choices changes what counts as permission. This is the spot where environment and relationship stop pretending to be separate systems.",
-    "The scene needs more than bickering: room ownership determining who gets privacy should create real procedural disagreement. Real friction here comes from incompatible readings of the same pressure, not from random temper.",
-    "The scene's trust problem is not abstract betrayal but the pressure pattern formed by caregiving duties interrupting at critical moments. This is where the scene either earns its mistrust or falls into generic suspicion."
+    "Authority should move through kin hierarchy and care labor; characters need to move authority to whoever best names the cost of the unseen interval instead of arguing as if any room would do.",
+    "The pressure point is who can overrule whom inside the home, so people should let each participant frame the handoff as responsible, compromised, or opportunistic under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people attach trust damage to the logging, not only to the people, because domestic memory debt alters response speed makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Log the lesson around objects carrying emotional debt as a durable capability gap, not a passing impression. That makes the risk actionable for editors instead of ceremonial.",
-    "A strong continuity note records the human alignment changes caused by coordination gaps create vulnerability windows, not just the event itself. That residue might be subtle, but it must be legible.",
-    "The novel needs a carry-forward list for tomorrow-morning consequence hanging over tonight's choices, otherwise the setting's costs evaporate. Readers do not need a spreadsheet, but they do need evidence that the world kept score."
+    "Later chapters must keep the fact that later scenes must still be arguing about the gap; domestic memory and blame makes it impossible to treat this pair as self-contained.",
+    "The book should remember somebody should own the handoff even if nobody wants to and the specific debt named in Continuity debt: unseen interval ownership drives future dispute; specifically tied to how who can overrule whom inside the home was resolved in-scene.",
+    "What cannot vanish afterward is that what was missed or falsified must stay materially checkable, especially once obedience follows relationship rank, not formal plan order starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though caregiving duties interrupting at critical moments politely accommodates using environmental features to mask the watcher transition instead of forcing it onto a different path. A draft that inventories caregiving duties interrupting at critical moments but lets using environmental features to mask the watcher transition proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; using environmental features to mask the watcher transition must collide with caregiving duties interrupting at critical moments to produce something that could not exist in another family. A version where using environmental features to mask the watcher transition succeeds on universal dynamics while caregiving duties interrupting at critical moments provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when caregiving duties interrupting at critical moments is catalogued without those details forcing a different version of using environmental features to mask the watcher transition. If every reference to caregiving duties interrupting at critical moments could be deleted without changing the outcome of using environmental features to mask the watcher transition, the scene was decorating rather than integrating."
+    "Reject frictionless handoff with uninterrupted certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs; that is what this pair sounds like when household routine never actually changes the scene.",
+    "The clich\u00e9 arrives when a draft that passes the portability test in Apply swap 'transpose the scene into a neutral operations room with no family ties'. If obedience follows relationship rank, not formal plan order and observation control transfer must own blind-window risk remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: all-seeing surveillance myth with no transfer friction plus a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs / Do not treat surveillance_handoff as solved before obedience follows relationship rank, not formal plan order is dramatized / 'frictionless handoff with uninterrupted certainty' with only domestic_private nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when transferring observation responsibility without alerting the subject operates within homes."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold who can overrule whom inside the home without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in homes starts losing track of how coordination gaps create vulnerability windows."
+      "rationale": "Use this repair precedent when the draft drifts back toward frictionless handoff with uninterrupted certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs or drops the obligation in Downstream check for this pair: confirm custody timeline and gap interpretation must be preserved and show how domestic memory debt alters response speed altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when using environmental features to mask the watcher transition produces its result without caregiving duties interrupting at critical moments having forced a different path than the default. Until caregiving duties interrupting at critical moments participates in the mechanics of using environmental features to mask the watcher transition rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Ignoring this lets the draft treat transferring observation responsibility without alerting the subject as a solved problem when homes ensure it's perpetually unsolvable\u2014creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
-    "repair_guidance": "The repair begins by identifying the beat where using environmental features to mask the watcher transition could succeed without caregiving duties interrupting at critical moments and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing caregiving duties interrupting at critical moments from the scene should collapse the mechanics of using environmental features to mask the watcher transition\u2014that is the test of successful repair."
+    "downstream_use": "Send the draft back when the scene can still survive 'transpose the scene into a neutral operations room with no family ties' without changing its result; that means surveillance handoff never became load-bearing in domestic-private rooms.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: unseen interval ownership drives future dispute; specifically tied to how who can overrule whom inside the home was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that privacy and room ownership change who can issue/receive instruction while observation control transfer must own blind-window risk is still presented as solved so that obedience follows relationship rank, not formal plan order and who can overrule whom inside the home change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where using environmental features to mask the watcher transition meets caregiving duties interrupting at critical moments, the shaping instruction must specify how the environment changes the action's available tactics. If caregiving duties interrupting at critical moments can be dropped from the prompt without changing how using environmental features to mask the watcher transition plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around treat transfer of watch or custody as the scene\u2019s main danger, and require one failure triggered by obedience follows relationship rank, not formal plan order plus one adaptation that only works because domestic-private rooms imposes who can overrule whom inside the home."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how caregiving duties interrupting at critical moments reshaped the process of using environmental features to mask the watcher transition: what access changed, what knowledge shifted, what options closed. A note that strips out how caregiving duties interrupting at critical moments specifically altered using environmental features to mask the watcher transition cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm custody timeline and gap interpretation must be preserved and show how domestic memory debt alters response speed altered later decisions and prove that the later narrative still answers the debt created by later scenes must still be arguing about the gap."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where using environmental features to mask the watcher transition proceeds without caregiving duties interrupting at critical moments visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where caregiving duties interrupting at critical moments was described but did not alter how using environmental features to mask the watcher transition resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward frictionless handoff with uninterrupted certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs; the fix is not extra atmosphere but a concrete answer to who can overrule whom inside the home inside domestic-private rooms."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-DOMP-SURVEILLANCE-HANDOFF-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-DOMP-SURVEILLANCE-HANDOFF-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "Speech in homes and private dwellings where routine and intimacy are logistical forces reveals operational hierarchy: who gets to close the door, who must keep their voice down, who can afford to say what everyone already knows. Characters executing a handoff speak with operational precision disguised as social normalcy\u2014the scene's tension comes from how close the disguise is to failing.",
-  "pacing_effect": "Household rhythms create the scene's meter: homes and private dwellings where routine and intimacy are logistical forces provides regular beats of obligation that characters must honor even while managing the scene's real business. Surveillance pacing is shaped by cover maintenance: the operatives must move at a pace that sustains their disguise, even when the target's behavior demands faster response."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech slides between command, caretaking, and grievance. In this pair, clarifications sound like defense briefs because the chain of custody is already under attack, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that the house keeps interrupting the scene\u2019s preferred rhythm. tempo is ruled by overlap windows and the delay before anyone realizes what was missed, so the scene should feel as if who can overrule whom inside the home is editing the stopwatch from beat to beat."
 }

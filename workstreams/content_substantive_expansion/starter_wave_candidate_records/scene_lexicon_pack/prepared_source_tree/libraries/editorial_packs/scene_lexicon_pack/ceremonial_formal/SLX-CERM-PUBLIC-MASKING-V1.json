@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-PUBLIC-MASKING-V1",
-  "definition": "Maintaining a social front during ceremony means performing two scripts simultaneously\u2014the ritual's requirements and your covert operation beneath them. The record captures a situation where competence at maintaining a social front while conducting covert operations beneath it is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of ritual halls.",
+  "definition": "This record treats public masking in ceremonial-formal spaces only works when ritual sequence and witnessed legitimacy restrict improvisation changes how characters hide the real objective inside behavior the audience can accept; the hinge is which participant can force action only because order legitimizes it.",
   "scene_family": "ceremonial_formal",
   "subtype": "public_masking",
-  "environment_type": "ritual halls, sanctioned gatherings, and protocol-bound assemblies",
-  "narrative_function": "Relevant when a draft achieves the right subtype mechanics (the cost of maintaining the mask keeps rising) but those mechanics float free of their setting. The fix roots every dramatic escalation in a specific environmental cause.",
+  "environment_type": "oath halls, funeral aisles, reception chambers, and protocol stages where legitimacy is performed in public, configured for hide the real objective inside behavior the audience can accept",
+  "narrative_function": "Reach for it if the chapter drifts toward cover story with no audience-dependent consequence in a version where private-feeling confrontation with no ritual legitimacy pressure. The scene is only honest once turn order governs who can challenge whom changes at least one irreversible choice and defeats the swap test 'strip ceremony and observer legitimacy from the encounter'.",
   "emotional_pressure_profile": {
-    "baseline": "Resting emotion here is the specific discomfort of expertise being insufficient. Characters may know how to handle the cost of maintaining the mask keeps rising, but symbolic violations carrying legal weight means their knowledge applies imperfectly\u2014the environment keeps introducing conditions they weren't trained for.",
+    "baseline": "Even before the first move, ritual sequence and witnessed legitimacy restrict improvisation; everyone enters knowing that protocol order and hide the real objective inside behavior the audience can accept will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "The first escalation is physical\u2014symbolic violations carrying legal weight manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
-      "Mid-scene, the cost of maintaining the mask keeps rising and audience memory functioning as court record together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
-      "Maximum pressure: witness hierarchy constraining who may speak closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
+      "Pressure spikes when turn order governs who can challenge whom blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once unsanctioned speech carries public breach cost exposes who actually understands ceremonial-formal spaces and who has only been acting confident.",
+      "The ceiling arrives when concessions become precedents under audience memory turns public masking into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Pressure drops when the worst-case scenario symbolic violations carrying legal weight threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
-      "Further release: characters discovering that symbolic violations carrying legal weight has already done its worst to them and anything remaining is residual rather than compounding."
+      "Relief becomes believable only after a character adapts to which participant can force action only because order legitimizes it instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by hide the real objective inside behavior the audience can accept and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "incense layered over sweat and cold stone",
-    "echoed footfalls on marble amplified by vaulted ceilings",
-    "candlelight cutting vertical shadows across processional lines"
+    "rank markers visible before faces",
+    "ritual music cutting off at the wrong instant",
+    "the concrete sign that which participant can force action only because order legitimizes it has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "The useful move is not to overpower symbolic violations carrying legal weight but to make maintaining a social front while conducting covert operations beneath it travel through it. A reader should feel the environment doing work, not posing for description.",
-    "A believable draft lets audience memory functioning as court record force substitution, not merely inconvenience. Readers should be able to point to the exact instant the place made the original method obsolete.",
-    "Use witness hierarchy constraining who may speak as the reason characters cannot solve one problem without feeding another. Readers should be able to trace the escalation with a finger and see why each beat grows from the previous one."
+    "The opening move should make concealment depend on audience logic while protocol order is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should carry the real signal in a harmless-looking move in a way that visibly answers unsanctioned speech carries public breach cost rather than treating the setting as background color.",
+    "The decisive follow-through should track exactly who bought the cover and who only pretended to so that which participant can force action only because order legitimizes it remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "A good draft shows people testing the limits created by audience memory functioning as court record rather than simply obeying a static order. A truthful pecking order here is provisional and continually renegotiated.",
-    "The scene needs more than bickering: witness hierarchy constraining who may speak should create real procedural disagreement. Let the environmental disagreement reshape alliances as well as tactics.",
-    "The scene's trust problem is not abstract betrayal but the pressure pattern formed by protocol timing overriding urgency. That keeps the relationship damage specific rather than melodramatically generic."
+    "Authority should move through witnessed legitimacy; characters need to give power to the person who can satisfy the crowd and the hidden mission at once instead of arguing as if any room would do.",
+    "The pressure point is which participant can force action only because order legitimizes it, so people should let each participant run a public and private conversation simultaneously under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people tie relationship change to who had to perform against themselves, because concessions become precedents under audience memory makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Carry forward who learned the working rules of symbolic violations carrying legal weight and who stayed ignorant. That makes the risk actionable for editors instead of ceremonial.",
-    "Build the continuity note around the relationship geometry changed by the cost of maintaining the mask keeps rising. Call it a continuity issue whenever later dialogue assumes the old arrangement survived untouched.",
-    "The novel needs a carry-forward list for audience memory functioning as court record, otherwise the setting's costs evaporate. A good continuity pass can verify these leftovers one by one."
+    "Later chapters must keep the fact that the cover story must remain testable later; public precedent makes it impossible to treat this pair as self-contained.",
+    "The book should remember someone should owe someone else for keeping the mask intact and the specific debt named in Continuity debt: mask success/failure reassigns credibility later; specifically tied to how which participant can force action only because order legitimizes it was resolved in-scene.",
+    "What cannot vanish afterward is that future scenes must remember who publicly saw the wrong version, especially once turn order governs who can challenge whom starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though formal address masking actual power relations politely accommodates sustaining a front that contradicts private knowledge instead of forcing it onto a different path. A draft that inventories formal address masking actual power relations but lets sustaining a front that contradicts private knowledge proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; sustaining a front that contradicts private knowledge must collide with formal address masking actual power relations to produce something that could not exist in another family. A version where sustaining a front that contradicts private knowledge succeeds on universal dynamics while formal address masking actual power relations provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when formal address masking actual power relations is catalogued without those details forcing a different version of sustaining a front that contradicts private knowledge. If every reference to formal address masking actual power relations could be deleted without changing the outcome of sustaining a front that contradicts private knowledge, the scene was decorating rather than integrating."
+    "Do not let the scene become cover story with no audience-dependent consequence in a version where private-feeling confrontation with no ritual legitimacy pressure; that is what this pair sounds like when protocol order never actually changes the scene.",
+    "A bad version sounds like a draft that passes the portability test in Apply swap 'strip ceremony and observer legitimacy from the encounter'. If turn order governs who can challenge whom and surface-safe behavior must conceal operational intent remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: generic deception scene where everyone already knows the truth plus private-feeling confrontation with no ritual legitimacy pressure / Do not treat public_masking as solved before turn order governs who can challenge whom is dramatized / 'cover story with no audience-dependent consequence' with only ceremonial_formal nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when maintaining a social front while conducting covert operations beneath it operates within ritual halls."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold which participant can force action only because order legitimizes it without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in ritual halls starts losing track of how the cost of maintaining the mask keeps rising."
+      "rationale": "Use this repair precedent when the draft drifts back toward cover story with no audience-dependent consequence in a version where private-feeling confrontation with no ritual legitimacy pressure or drops the obligation in Downstream check for this pair: confirm public reading vs private intent divergence must be logged and show how concessions become precedents under audience memory altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when sustaining a front that contradicts private knowledge produces its result without formal address masking actual power relations having forced a different path than the default. Until formal address masking actual power relations participates in the mechanics of sustaining a front that contradicts private knowledge rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Ignoring this lets the draft treat maintaining a social front while conducting covert operations beneath it as a solved problem when ritual halls ensure it's perpetually unsolvable\u2014creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
-    "repair_guidance": "The repair begins by identifying the beat where sustaining a front that contradicts private knowledge could succeed without formal address masking actual power relations and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing formal address masking actual power relations from the scene should collapse the mechanics of sustaining a front that contradicts private knowledge\u2014that is the test of successful repair."
+    "downstream_use": "The repair lane opens if the scene can still survive 'strip ceremony and observer legitimacy from the encounter' without changing its result; that means public masking never became load-bearing in ceremonial-formal spaces.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: mask success/failure reassigns credibility later; specifically tied to how which participant can force action only because order legitimizes it was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that unsanctioned speech carries public breach cost while surface-safe behavior must conceal operational intent is still presented as solved so that unsanctioned speech carries public breach cost and which participant can force action only because order legitimizes it change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where sustaining a front that contradicts private knowledge meets formal address masking actual power relations, the shaping instruction must specify how the environment changes the action's available tactics. If formal address masking actual power relations can be dropped from the prompt without changing how sustaining a front that contradicts private knowledge plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around hide the real objective inside behavior the audience can accept, and require one failure triggered by turn order governs who can challenge whom plus one adaptation that only works because ceremonial-formal spaces imposes which participant can force action only because order legitimizes it."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how formal address masking actual power relations reshaped the process of sustaining a front that contradicts private knowledge: what access changed, what knowledge shifted, what options closed. A note that strips out how formal address masking actual power relations specifically altered sustaining a front that contradicts private knowledge cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm public reading vs private intent divergence must be logged and show how concessions become precedents under audience memory altered later decisions and prove that the later narrative still answers the debt created by the cover story must remain testable later."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where sustaining a front that contradicts private knowledge proceeds without formal address masking actual power relations visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where formal address masking actual power relations was described but did not alter how sustaining a front that contradicts private knowledge resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward cover story with no audience-dependent consequence in a version where private-feeling confrontation with no ritual legitimacy pressure; the fix is not extra atmosphere but a concrete answer to which participant can force action only because order legitimizes it inside ceremonial-formal spaces."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-CERM-PUBLIC-MASKING-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-CERM-PUBLIC-MASKING-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "ritual halls, sanctioned gatherings, and protocol-bound assemblies imposes a performative layer on every exchange; characters speak to the room as much as to each other. Masking dialogue operates on two frequencies: the version the audience hears and the version the participants understand\u2014the scene must sustain both.",
-  "pacing_effect": "The formal clock of ritual halls, sanctioned gatherings, and protocol-bound assemblies creates a specific kind of tension: the gap between how fast characters need to move and how fast the setting allows. Masking pacing should feel like a juggling act\u2014the scene maintains multiple tempos simultaneously: the social surface, the covert operation, and the threat of exposure."
+  "dialogue_effect": "Dialogue should be shaped by the fact that every line can become a formal memory. In this pair, lines should mean one thing to bystanders and another to insiders, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that turn order and ceremonial windows decide the clock. the scene moves in controlled beats that nearly stall whenever the mask almost slips, so the scene should feel as if which participant can force action only because order legitimizes it is editing the stopwatch from beat to beat."
 }

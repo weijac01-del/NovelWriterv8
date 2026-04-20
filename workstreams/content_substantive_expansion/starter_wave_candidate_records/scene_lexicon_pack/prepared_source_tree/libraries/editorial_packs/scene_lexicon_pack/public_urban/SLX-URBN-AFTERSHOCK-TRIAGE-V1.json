@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-AFTERSHOCK-TRIAGE-V1",
-  "definition": "Triage on a public street means bystanders become simultaneous helpers, documenters, and obstacles\u2014crowd response to crisis follows its own logic independent of medical priority. The scene exists to demonstrate that sorting what can still be saved after the worst has already happened takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
+  "definition": "In this pairing, aftershock triage in public urban zones only works when public witness and surveillance visibility reshape leverage changes how characters rank the unsaved openly enough that later scenes can inherit the order; the hinge is who controls the narrative once others observe.",
   "scene_family": "public_urban",
   "subtype": "aftershock_triage",
-  "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
-  "narrative_function": "This targets the specific failure where triage forces visible ranking of losses operates independently of setting. In a correctly written version, noise requiring physical closeness for private exchange doesn't merely complicate\u2014it determines which approaches are even available and which are foreclosed.",
+  "environment_type": "streets, plazas, storefront edges, civic blocks, and transit-adjacent sidewalks where witnesses are plentiful and loyalty is thin, configured for rank the unsaved openly enough that later scenes can inherit the order",
+  "narrative_function": "Use it when the chapter drifts toward everyone helped immediately with no sacrifice ledger in a version where a private-room power exchange with no audience spillover. The scene is only honest once evidence trails outlive the encounter changes at least one irreversible choice and defeats the swap test 'move scene to private sealed interior with no bystanders/cameras'.",
   "emotional_pressure_profile": {
-    "baseline": "Ground-level emotion registers as divided attention\u2014characters must simultaneously track triage forces visible ranking of losses and manage the ongoing constraint of noise requiring physical closeness for private exchange. Neither can be ignored, and neither pauses while they address the other.",
+    "baseline": "Baseline pressure comes from public witness and surveillance visibility reshape leverage; everyone enters knowing that territory and witness density and rank the unsaved openly enough that later scenes can inherit the order will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension increases through accumulation\u2014noise requiring physical closeness for private exchange doesn't spike but steadily narrows the available options until characters notice how little room remains.",
-      "The scene tips when characters try to address triage forces visible ranking of losses and discover that exit routes depending on traffic and pedestrian flow has been quietly removing their fallback positions.",
-      "Maximum pressure arrives not from a dramatic event but from the recognition that bystander phones recording without consent has made their original plan impossible without announcing the change."
+      "Pressure spikes when reputation cost alters concession value blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once performative reading of behavior changes tactic selection exposes who actually understands public urban zones and who has only been acting confident.",
+      "The ceiling arrives when evidence trails outlive the encounter turns aftershock triage into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
-      "The second easing point: discovering that noise requiring physical closeness for private exchange has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
+      "Relief becomes believable only after a character adapts to who controls the narrative once others observe instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by rank the unsaved openly enough that later scenes can inherit the order and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "engine noise and vendor calls layering a baseline that masks close conversation",
-    "phone cameras catching movement before intent is clear",
-    "pedestrian flow creating and dissolving cover in seconds"
+    "sirens and traffic wash",
+    "camera poles and window glare",
+    "the concrete sign that who controls the narrative once others observe has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Give sorting what can still be saved after the worst has already happened a false easy path, then let noise requiring physical closeness for private exchange expose why that path belongs to some other setting. Success ought to look negotiated with the space, not imported from a neutral room.",
-    "The correction beat belongs to exit routes depending on traffic and pedestrian flow; show what characters drop, salvage, or repurpose because of it. A draft that skips this revision usually sounds as though the location was pasted in after the fact.",
-    "Anchor the later beats in bystander phones recording without consent so escalation feels cumulative rather than random. The payoff is a scene whose disorder still feels authored by place."
+    "The opening move should choose what is deferred first while territory and witness density is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should salvage only what still changes the next hour in a way that visibly answers performative reading of behavior changes tactic selection rather than treating the setting as background color.",
+    "The decisive follow-through should show the cost ledger before the scene ends so that who controls the narrative once others observe remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "The interaction turns truthful when exit routes depending on traffic and pedestrian flow changes what counts as permission. This is the spot where environment and relationship stop pretending to be separate systems.",
-    "A strong exchange makes bystander phones recording without consent produce competing forms of responsibility rather than mere personality clash. The split should keep echoing after the line-level quarrel ends.",
-    "If suspicion appears without a visible link to crowd momentum overriding individual intent, the scene is skipping its own social mechanics. Even brief suspicion should leave a measurable trace on later choices."
+    "Authority should move through opportunistic alliances; characters need to argue over whose loss counts as survivable instead of arguing as if any room would do.",
+    "The pressure point is who controls the narrative once others observe, so people should test trust by naming the sacrifice aloud under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people shift authority to the person who can justify the next omission, because evidence trails outlive the encounter makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Future scenes need to remember the education delivered by noise requiring physical closeness for private exchange. This is more precise than a generic 'remember the scene' note.",
-    "A strong continuity note records the human alignment changes caused by triage forces visible ranking of losses, not just the event itself. Call it a continuity issue whenever later dialogue assumes the old arrangement survived untouched.",
-    "Continuity here is logistical as much as emotional; keep the downstream limits created by exit routes depending on traffic and pedestrian flow. That is how environmental consequence survives beyond descriptive mood."
+    "Later chapters must keep the fact that the deferred person or priority cannot disappear from the book; public retellings and who owns the block afterward makes it impossible to treat this pair as self-contained.",
+    "The book should remember the chosen order teaches somebody a brutal lesson about value and the specific debt named in Continuity debt: deprioritized need accumulates downstream cost; specifically tied to how who controls the narrative once others observe was resolved in-scene.",
+    "What cannot vanish afterward is that witnesses remember who was saved and who was not, especially once reputation cost alters concession value starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though crowd density controlling movement speed politely accommodates assigning roles when the chain of command is broken instead of forcing it onto a different path. A draft that inventories crowd density controlling movement speed but lets assigning roles when the chain of command is broken proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; assigning roles when the chain of command is broken must collide with crowd density controlling movement speed to produce something that could not exist in another family. A version where assigning roles when the chain of command is broken succeeds on universal dynamics while crowd density controlling movement speed provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when crowd density controlling movement speed is catalogued without those details forcing a different version of assigning roles when the chain of command is broken. If every reference to crowd density controlling movement speed could be deleted without changing the outcome of assigning roles when the chain of command is broken, the scene was decorating rather than integrating."
+    "Avoid everyone helped immediately with no sacrifice ledger in a version where a private-room power exchange with no audience spillover; that is what this pair sounds like when territory and witness density never actually changes the scene.",
+    "Do not let the scene become a draft that passes the portability test in Apply swap 'move scene to private sealed interior with no bystanders/cameras'. If reputation cost alters concession value and stabilization order must explicitly defer someone/something remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: heroic omnipotence that removes triage tradeoffs plus a private-room power exchange with no audience spillover / Do not treat aftershock_triage as solved before reputation cost alters concession value is dramatized / 'everyone helped immediately with no sacrifice ledger' with only public_urban nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when sorting what can still be saved after the worst has already happened operates within city streets."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold who controls the narrative once others observe without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in city streets starts losing track of how triage forces visible ranking of losses."
+      "rationale": "Use this repair precedent when the draft drifts back toward everyone helped immediately with no sacrifice ledger in a version where a private-room power exchange with no audience spillover or drops the obligation in Downstream check for this pair: confirm deferred queue and rationale must remain visible and show how evidence trails outlive the encounter altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when assigning roles when the chain of command is broken produces its result without crowd density controlling movement speed having forced a different path than the default. Until crowd density controlling movement speed participates in the mechanics of assigning roles when the chain of command is broken rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility\u2014characters act as though city streets have no physics, no memory, no logic.",
-    "repair_guidance": "The repair begins by identifying the beat where assigning roles when the chain of command is broken could succeed without crowd density controlling movement speed and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing crowd density controlling movement speed from the scene should collapse the mechanics of assigning roles when the chain of command is broken\u2014that is the test of successful repair."
+    "downstream_use": "Route to repair when the scene can still survive 'move scene to private sealed interior with no bystanders/cameras' without changing its result; that means aftershock triage never became load-bearing in public urban zones.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: deprioritized need accumulates downstream cost; specifically tied to how who controls the narrative once others observe was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that performative reading of behavior changes tactic selection while stabilization order must explicitly defer someone/something is still presented as solved so that reputation cost alters concession value and who controls the narrative once others observe change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where assigning roles when the chain of command is broken meets crowd density controlling movement speed, the shaping instruction must specify how the environment changes the action's available tactics. If crowd density controlling movement speed can be dropped from the prompt without changing how assigning roles when the chain of command is broken plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around rank the unsaved openly enough that later scenes can inherit the order, and require one failure triggered by reputation cost alters concession value plus one adaptation that only works because public urban zones imposes who controls the narrative once others observe."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how crowd density controlling movement speed reshaped the process of assigning roles when the chain of command is broken: what access changed, what knowledge shifted, what options closed. A note that strips out how crowd density controlling movement speed specifically altered assigning roles when the chain of command is broken cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm deferred queue and rationale must remain visible and show how evidence trails outlive the encounter altered later decisions and prove that the later narrative still answers the debt created by the deferred person or priority cannot disappear from the book."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where assigning roles when the chain of command is broken proceeds without crowd density controlling movement speed visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where crowd density controlling movement speed was described but did not alter how assigning roles when the chain of command is broken resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward everyone helped immediately with no sacrifice ledger in a version where a private-room power exchange with no audience spillover; the fix is not extra atmosphere but a concrete answer to who controls the narrative once others observe inside public urban zones."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-URBN-AFTERSHOCK-TRIAGE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-URBN-AFTERSHOCK-TRIAGE-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "Urban speech is shaped by exposure\u2014in streets, markets, plazas, and mixed-use blocks with constant witness churn, characters speak knowing that strangers can hear, record, and misinterpret. What distinguishes triage dialogue is the visible gap between what characters know and what they are choosing to communicate\u2014information is being rationed.",
-  "pacing_effect": "Urban pacing is crowd-set\u2014streets, markets, plazas, and mixed-use blocks with constant witness churn provides a tempo of pedestrian flow, traffic cycles, and signal changes that the scene must absorb. Post-crisis time feels dilated to those inside it and compressed to those watching\u2014the scene should choose which experience to render."
+  "dialogue_effect": "Dialogue should be shaped by the fact that people talk with one ear on the crowd. In this pair, instructions sound like verdicts on whose loss can wait, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that tempo follows crowd shifts, signal changes, and who can hold ground for one more minute. tempo jumps between frantic sorting and stunned pauses after each sacrifice, so the scene should feel as if who controls the narrative once others observe is editing the stopwatch from beat to beat."
 }

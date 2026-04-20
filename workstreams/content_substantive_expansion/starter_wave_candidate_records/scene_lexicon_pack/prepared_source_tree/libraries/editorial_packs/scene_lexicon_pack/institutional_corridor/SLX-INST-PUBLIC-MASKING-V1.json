@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-PUBLIC-MASKING-V1",
-  "definition": "Masking in an institution means performing compliance\u2014badge visible, form completed, appointment confirmed\u2014while your actual purpose moves beneath the bureaucratic surface. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014maintaining a social front while conducting covert operations beneath it under conditions that make the standard approach impossible.",
+  "definition": "This record treats public masking in institutional corridors only works when policy traceability and boundary access control govern speakable action changes how characters hide the real objective inside behavior the audience can accept; the hinge is what can be said for record versus what must be implied.",
   "scene_family": "institutional_corridor",
   "subtype": "public_masking",
-  "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
-  "narrative_function": "This record answers the question: what does maintaining a social front while conducting covert operations beneath it look like when waiting time as bureaucratic weapon is not atmosphere but operating constraint? A scene that correctly uses this record cannot be transplanted to another setting without rewriting all character decisions.",
+  "environment_type": "hospital passages, courthouse back halls, checkpoint lanes, and administrative corridors where status rides on access, configured for hide the real objective inside behavior the audience can accept",
+  "narrative_function": "Reach for it if the chapter drifts toward cover story with no audience-dependent consequence in a version where a direct-speech hallway argument with no policy or logging consequences. The scene is only honest once movement depends on access authorization changes at least one irreversible choice and defeats the swap test 'remove documentation, observer liability, and boundary gates'.",
   "emotional_pressure_profile": {
-    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that the cost of maintaining the mask keeps rising and simultaneously aware that waiting time as bureaucratic weapon limits their response options. The resulting baseline is vigilance without action\u2014expensive, exhausting, unsustainable.",
+    "baseline": "Even before the first move, policy traceability and boundary access control govern speakable action; everyone enters knowing that access control and hide the real objective inside behavior the audience can accept will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about waiting time as bureaucratic weapon that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when the cost of maintaining the mask keeps rising interacts with form-filling as gatekeeping ritual to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
-      "The ceiling: logged movements creating audit trails removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
+      "Pressure spikes when language must survive record scrutiny blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once movement depends on access authorization exposes who actually understands institutional corridors and who has only been acting confident.",
+      "The ceiling arrives when noncompliant action leaves auditable residue turns public masking into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
-      "Another easing: discovering allies among people who already know how to navigate waiting time as bureaucratic weapon and are willing to share that knowledge."
+      "Relief becomes believable only after a character adapts to what can be said for record versus what must be implied instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by hide the real objective inside behavior the audience can accept and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "fluorescent buzz and linoleum echo flattening emotional register",
-    "ID badge clicks at checkpoints punctuating movement rhythm",
-    "recycled air carrying institutional cleaning chemicals"
+    "sanitizer or paper dust",
+    "hard shoes on tile broadcasting urgency",
+    "the concrete sign that what can be said for record versus what must be implied has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Treat maintaining a social front while conducting covert operations beneath it as a crooked task whose shape is set by waiting time as bureaucratic weapon. That is how the scene stops reading like a portable dramatic module.",
-    "The correction beat belongs to form-filling as gatekeeping ritual; show what characters drop, salvage, or repurpose because of it. That residue is what keeps the action from resetting to generic competence.",
-    "Anchor the later beats in logged movements creating audit trails so escalation feels cumulative rather than random. A strong version leaves no doubt about which environmental force kept the scene coherent."
+    "The opening move should make concealment depend on audience logic while access control is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should carry the real signal in a harmless-looking move in a way that visibly answers movement depends on access authorization rather than treating the setting as background color.",
+    "The decisive follow-through should track exactly who bought the cover and who only pretended to so that what can be said for record versus what must be implied remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Let form-filling as gatekeeping ritual redraw rank in real time instead of leaving hierarchy fixed from the first line. The space should mediate credibility the same way it mediates movement.",
-    "Treat logged movements creating audit trails as the source of rival obligations, not just rival opinions. The split should keep echoing after the line-level quarrel ends.",
-    "Show how jurisdictional boundaries splitting authority mid-conversation tempts each participant toward private insurance against collective failure. Once that incentive is visible, later fractures have somewhere honest to grow from."
+    "Authority should move through procedural delay; characters need to give power to the person who can satisfy the crowd and the hidden mission at once instead of arguing as if any room would do.",
+    "The pressure point is what can be said for record versus what must be implied, so people should let each participant run a public and private conversation simultaneously under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people tie relationship change to who had to perform against themselves, because noncompliant action leaves auditable residue makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Knowledge gained about waiting time as bureaucratic weapon should become part of the cast map, not evaporate after the scene ends. This is one of the places where setting-specific continuity becomes testable.",
-    "Map how the cost of maintaining the mask keeps rising alters trust, leverage, and resentment across the cast. That residue might be subtle, but it must be legible.",
-    "A later scene should be able to trip over the residue left by form-filling as gatekeeping ritual. That is how environmental consequence survives beyond descriptive mood."
+    "Later chapters must keep the fact that the cover story must remain testable later; records, witnesses, and queue memory makes it impossible to treat this pair as self-contained.",
+    "The book should remember someone should owe someone else for keeping the mask intact and the specific debt named in Continuity debt: mask success/failure reassigns credibility later; specifically tied to how what can be said for record versus what must be implied was resolved in-scene.",
+    "What cannot vanish afterward is that future scenes must remember who publicly saw the wrong version, especially once language must survive record scrutiny starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though restricted zones creating leverage boundaries politely accommodates improvising cover stories when questioned instead of forcing it onto a different path. A draft that inventories restricted zones creating leverage boundaries but lets improvising cover stories when questioned proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; improvising cover stories when questioned must collide with restricted zones creating leverage boundaries to produce something that could not exist in another family. A version where improvising cover stories when questioned succeeds on universal dynamics while restricted zones creating leverage boundaries provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when restricted zones creating leverage boundaries is catalogued without those details forcing a different version of improvising cover stories when questioned. If every reference to restricted zones creating leverage boundaries could be deleted without changing the outcome of improvising cover stories when questioned, the scene was decorating rather than integrating."
+    "Do not let the scene become cover story with no audience-dependent consequence in a version where a direct-speech hallway argument with no policy or logging consequences; that is what this pair sounds like when access control never actually changes the scene.",
+    "A bad version sounds like a draft that passes the portability test in Apply swap 'remove documentation, observer liability, and boundary gates'. If language must survive record scrutiny and surface-safe behavior must conceal operational intent remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: generic deception scene where everyone already knows the truth plus a direct-speech hallway argument with no policy or logging consequences / Do not treat public_masking as solved before language must survive record scrutiny is dramatized / 'cover story with no audience-dependent consequence' with only institutional_corridor nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when maintaining a social front while conducting covert operations beneath it operates within institutional buildings."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what can be said for record versus what must be implied without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in institutional buildings starts losing track of how the cost of maintaining the mask keeps rising."
+      "rationale": "Use this repair precedent when the draft drifts back toward cover story with no audience-dependent consequence in a version where a direct-speech hallway argument with no policy or logging consequences or drops the obligation in Downstream check for this pair: confirm public reading vs private intent divergence must be logged and show how noncompliant action leaves auditable residue altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when improvising cover stories when questioned produces its result without restricted zones creating leverage boundaries having forced a different path than the default. Until restricted zones creating leverage boundaries participates in the mechanics of improvising cover stories when questioned rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this produces a scene where competence at maintaining a social front while conducting covert operations beneath it is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "The repair begins by identifying the beat where improvising cover stories when questioned could succeed without restricted zones creating leverage boundaries and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing restricted zones creating leverage boundaries from the scene should collapse the mechanics of improvising cover stories when questioned\u2014that is the test of successful repair."
+    "downstream_use": "The repair lane opens if the scene can still survive 'remove documentation, observer liability, and boundary gates' without changing its result; that means public masking never became load-bearing in institutional corridors.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: mask success/failure reassigns credibility later; specifically tied to how what can be said for record versus what must be implied was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that movement depends on access authorization while surface-safe behavior must conceal operational intent is still presented as solved so that noncompliant action leaves auditable residue and what can be said for record versus what must be implied change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where improvising cover stories when questioned meets restricted zones creating leverage boundaries, the shaping instruction must specify how the environment changes the action's available tactics. If restricted zones creating leverage boundaries can be dropped from the prompt without changing how improvising cover stories when questioned plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around hide the real objective inside behavior the audience can accept, and require one failure triggered by language must survive record scrutiny plus one adaptation that only works because institutional corridors imposes what can be said for record versus what must be implied."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how restricted zones creating leverage boundaries reshaped the process of improvising cover stories when questioned: what access changed, what knowledge shifted, what options closed. A note that strips out how restricted zones creating leverage boundaries specifically altered improvising cover stories when questioned cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm public reading vs private intent divergence must be logged and show how noncompliant action leaves auditable residue altered later decisions and prove that the later narrative still answers the debt created by the cover story must remain testable later."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where improvising cover stories when questioned proceeds without restricted zones creating leverage boundaries visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where restricted zones creating leverage boundaries was described but did not alter how improvising cover stories when questioned resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward cover story with no audience-dependent consequence in a version where a direct-speech hallway argument with no policy or logging consequences; the fix is not extra atmosphere but a concrete answer to what can be said for record versus what must be implied inside institutional corridors."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-INST-PUBLIC-MASKING-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-INST-PUBLIC-MASKING-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "In bureaucratic buildings with controlled access and jurisdictional boundaries, silence is a bureaucratic tool\u2014withholding speech is as powerful as deploying it, and both carry procedural consequences. The mask changes what verbal mistakes cost: in private, a wrong word is correctable; in public, a wrong word is evidence.",
-  "pacing_effect": "The bureaucratic clock of bureaucratic buildings with controlled access and jurisdictional boundaries makes urgency feel procedural\u2014characters experience time pressure through forms, queues, and approval chains. Masking pacing should feel like sustained performance under variable load: some moments are easy to maintain, others require everything the character has."
+  "dialogue_effect": "Dialogue should be shaped by the fact that language risks becoming a file note. In this pair, lines should mean one thing to bystanders and another to insiders, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that the scene surges at openings in the system and drags when process reasserts itself. the scene moves in controlled beats that nearly stall whenever the mask almost slips, so the scene should feel as if what can be said for record versus what must be implied is editing the stopwatch from beat to beat."
 }

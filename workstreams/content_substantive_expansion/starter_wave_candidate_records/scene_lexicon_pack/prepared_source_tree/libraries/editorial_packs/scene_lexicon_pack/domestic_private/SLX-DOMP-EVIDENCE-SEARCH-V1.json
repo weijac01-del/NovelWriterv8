@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-EVIDENCE-SEARCH-V1",
-  "definition": "Searching for proof in someone's home means reading their life backwards through objects\u2014the search reveals character whether or not it finds evidence. The dramatic specificity comes from how locating, securing, or interpreting physical proof under time pressure must happen inside homes\u2014the setting reshapes what counts as success, failure, and consequence.",
+  "definition": "Here, evidence search in domestic-private rooms only works when kin hierarchy and household logistics override abstract role charts changes how characters keep proof provisional and costly to interpret; the hinge is who can overrule whom inside the home.",
   "scene_family": "domestic_private",
   "subtype": "evidence_search",
-  "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
-  "narrative_function": "A draft needs this record when locating, securing, or interpreting physical proof under time pressure reads as generic despite being set in homes. The diagnostic question: does room ownership determining who gets privacy actually redirect any character decision, or does it only appear in description? If only description, this record's correction applies.",
+  "environment_type": "kitchens, bedrooms, stairwells, driveways, and other home spaces where intimacy and routine are tactical forces, configured for keep proof provisional and costly to interpret",
+  "narrative_function": "This pair is for drafts where the chapter drifts toward perfect clue extraction with instant certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs. The scene is only honest once privacy and room ownership change who can issue/receive instruction changes at least one irreversible choice and defeats the swap test 'transpose the scene into a neutral operations room with no family ties'.",
   "emotional_pressure_profile": {
-    "baseline": "Even before the scene's central problem sharpens, characters are already navigating room ownership determining who gets privacy. This background pressure means the emotional floor is not neutral but loaded\u2014every interaction starts from a position of constrained freedom rather than open possibility.",
+    "baseline": "Before anyone commits, kin hierarchy and household logistics override abstract role charts; everyone enters knowing that household routine and keep proof provisional and costly to interpret will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Pressure rises when room ownership determining who gets privacy stops being manageable background and starts actively interfering with the characters' primary objective.",
-      "The midpoint hardens when each object found reframes what came before and caregiving duties interrupting at critical moments collide\u2014what characters could previously handle as separate problems fuses into a single impossible demand.",
-      "Ceiling arrives when objects carrying emotional debt reveals accumulated cost that characters have been ignoring\u2014the bill comes due simultaneously with the primary crisis."
+      "Pressure spikes when obedience follows relationship rank, not formal plan order blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once privacy and room ownership change who can issue/receive instruction exposes who actually understands domestic-private rooms and who has only been acting confident.",
+      "The ceiling arrives when domestic memory debt alters response speed turns evidence search into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Tension drops when characters stop fighting room ownership determining who gets privacy and start incorporating it\u2014accepting the constraint paradoxically opens paths that resistance blocked.",
-      "A second release comes from honest naming\u2014characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
+      "Relief becomes believable only after a character adapts to who can overrule whom inside the home instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by keep proof provisional and costly to interpret and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "cooking smells marking hour and habit",
-    "carpet absorbing the sound of cautious movement",
-    "photographs and personal objects encoding unspoken obligations"
+    "objects carrying family debt",
+    "doors that promise privacy but never keep it",
+    "the concrete sign that who can overrule whom inside the home has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "The useful move is not to overpower room ownership determining who gets privacy but to make locating, securing, or interpreting physical proof under time pressure travel through it. The beat earns itself only once the setting has made characters pay for their preferred method.",
-    "The correction beat belongs to caregiving duties interrupting at critical moments; show what characters drop, salvage, or repurpose because of it. That change is where the setting starts differentiating skill from wishful thinking.",
-    "Anchor the later beats in objects carrying emotional debt so escalation feels cumulative rather than random. That through-line is what turns pressure into structure."
+    "The opening move should force a choice between preserving a trace and exploiting it while household routine is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should make the search itself threaten the answer in a way that visibly answers privacy and room ownership change who can issue/receive instruction rather than treating the setting as background color.",
+    "The decisive follow-through should leave one inference unstable on purpose so that who can overrule whom inside the home remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "A good draft shows people testing the limits created by caregiving duties interrupting at critical moments rather than simply obeying a static order. A truthful pecking order here is provisional and continually renegotiated.",
-    "Do not flatten disagreement into tone alone; use objects carrying emotional debt to give each participant a different definition of the urgent thing. The split should keep echoing after the line-level quarrel ends.",
-    "Trust should fray along the fault line created by tomorrow-morning consequence hanging over tonight's choices; suspicion needs a setting-specific reason to grow. This is where the scene either earns its mistrust or falls into generic suspicion."
+    "Authority should move through kin hierarchy and care labor; characters need to separate the careful reader from the certainty addict instead of arguing as if any room would do.",
+    "The pressure point is who can overrule whom inside the home, so people should let confidence expose motive as well as method under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people turn interpretation into a status contest, because domestic memory debt alters response speed makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Log the lesson around room ownership determining who gets privacy as a durable capability gap, not a passing impression. That memory can surface as competence, caution, or shame, but it cannot vanish.",
-    "Build the continuity note around the relationship geometry changed by each object found reframes what came before. The same characters cannot reassemble on default settings after this pressure pattern.",
-    "Preserve the concrete leftovers tied to caregiving duties interrupting at critical moments: witnesses, damage, spent cover, altered access, or changed timing. That is how environmental consequence survives beyond descriptive mood."
+    "Later chapters must keep the fact that later scenes must remember how the first inference was made; domestic memory and blame makes it impossible to treat this pair as self-contained.",
+    "The book should remember the found object should keep changing what older scenes mean and the specific debt named in Continuity debt: early inference debt must pressure later continuity; specifically tied to how who can overrule whom inside the home was resolved in-scene.",
+    "What cannot vanish afterward is that the chain of custody has to survive the chapter break, especially once obedience follows relationship rank, not formal plan order starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though children sleeping upstairs limiting volume politely accommodates protecting what is found while continuing the search instead of forcing it onto a different path. A draft that inventories children sleeping upstairs limiting volume but lets protecting what is found while continuing the search proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; protecting what is found while continuing the search must collide with children sleeping upstairs limiting volume to produce something that could not exist in another family. A version where protecting what is found while continuing the search succeeds on universal dynamics while children sleeping upstairs limiting volume provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when children sleeping upstairs limiting volume is catalogued without those details forcing a different version of protecting what is found while continuing the search. If every reference to children sleeping upstairs limiting volume could be deleted without changing the outcome of protecting what is found while continuing the search, the scene was decorating rather than integrating."
+    "A bad version sounds like perfect clue extraction with instant certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs; that is what this pair sounds like when household routine never actually changes the scene.",
+    "Reject a draft that passes the portability test in Apply swap 'transpose the scene into a neutral operations room with no family ties'. If obedience follows relationship rank, not formal plan order and retrieval plus interpretation must retain ambiguity and contamination risk remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: treasure-hunt certainty disguised as investigation plus a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs / Do not treat evidence_search as solved before obedience follows relationship rank, not formal plan order is dramatized / 'perfect clue extraction with instant certainty' with only domestic_private nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when locating, securing, or interpreting physical proof under time pressure operates within homes."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold who can overrule whom inside the home without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in homes starts losing track of how each object found reframes what came before."
+      "rationale": "Use this repair precedent when the draft drifts back toward perfect clue extraction with instant certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs or drops the obligation in Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how domestic memory debt alters response speed altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when protecting what is found while continuing the search produces its result without children sleeping upstairs limiting volume having forced a different path than the default. Until children sleeping upstairs limiting volume participates in the mechanics of protecting what is found while continuing the search rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without this repair, the scene produces a portable beat that happens to be set in homes\u2014structurally dishonest about what the location does to the action.",
-    "repair_guidance": "The repair begins by identifying the beat where protecting what is found while continuing the search could succeed without children sleeping upstairs limiting volume and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing children sleeping upstairs limiting volume from the scene should collapse the mechanics of protecting what is found while continuing the search\u2014that is the test of successful repair."
+    "downstream_use": "Treat it as broken when the scene can still survive 'transpose the scene into a neutral operations room with no family ties' without changing its result; that means evidence search never became load-bearing in domestic-private rooms.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: early inference debt must pressure later continuity; specifically tied to how who can overrule whom inside the home was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that privacy and room ownership change who can issue/receive instruction while retrieval plus interpretation must retain ambiguity and contamination risk is still presented as solved so that obedience follows relationship rank, not formal plan order and who can overrule whom inside the home change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where protecting what is found while continuing the search meets children sleeping upstairs limiting volume, the shaping instruction must specify how the environment changes the action's available tactics. If children sleeping upstairs limiting volume can be dropped from the prompt without changing how protecting what is found while continuing the search plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around keep proof provisional and costly to interpret, and require one failure triggered by obedience follows relationship rank, not formal plan order plus one adaptation that only works because domestic-private rooms imposes who can overrule whom inside the home."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how children sleeping upstairs limiting volume reshaped the process of protecting what is found while continuing the search: what access changed, what knowledge shifted, what options closed. A note that strips out how children sleeping upstairs limiting volume specifically altered protecting what is found while continuing the search cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how domestic memory debt alters response speed altered later decisions and prove that the later narrative still answers the debt created by later scenes must remember how the first inference was made."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where protecting what is found while continuing the search proceeds without children sleeping upstairs limiting volume visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where children sleeping upstairs limiting volume was described but did not alter how protecting what is found while continuing the search resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward perfect clue extraction with instant certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs; the fix is not extra atmosphere but a concrete answer to who can overrule whom inside the home inside domestic-private rooms."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-DOMP-EVIDENCE-SEARCH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-DOMP-EVIDENCE-SEARCH-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "Dialogue in homes and private dwellings where routine and intimacy are logistical forces should feel like negotiation conducted under a shared roof\u2014the impossibility of permanent exit shapes every demand and concession. The search register makes every question loaded\u2014characters are not just asking, they are probing, testing, and triangulating.",
-  "pacing_effect": "In homes and private dwellings where routine and intimacy are logistical forces, pacing comes from interruption\u2014the household does not pause for the scene's central problem, and characters must fit their crisis into its gaps. Evidence-gathering tempo is shaped by access windows: how long characters have in the search space determines how fast they must work."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech slides between command, caretaking, and grievance. In this pair, every interpretation line is also a confession of bias, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that the house keeps interrupting the scene\u2019s preferred rhythm. the search alternates between painstaking attention and sudden reframing when a clue changes value, so the scene should feel as if who can overrule whom inside the home is editing the stopwatch from beat to beat."
 }

@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
-  "definition": "The silence before violence at home is uniquely terrible because both parties know exactly where the knives are, which doors lock, and who sleeps where. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what homes will remember and enforce afterward.",
+  "definition": "In this pairing, previolence hush in domestic-private rooms only works when kin hierarchy and household logistics override abstract role charts changes how characters make silence change the tactical geometry before violence begins; the hinge is who can overrule whom inside the home.",
   "scene_family": "domestic_private",
   "subtype": "previolence_hush",
-  "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
-  "narrative_function": "Targets scenes where the setting enters through sense detail but exits before decision-making begins. A scene governed by this record lets caregiving duties interrupting at critical moments shape not just what characters notice but what they decide and what options they lose.",
+  "environment_type": "kitchens, bedrooms, stairwells, driveways, and other home spaces where intimacy and routine are tactical forces, configured for make silence change the tactical geometry before violence begins",
+  "narrative_function": "Use it when the chapter drifts toward stylized silence with no operational warning value in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs. The scene is only honest once privacy and room ownership change who can issue/receive instruction changes at least one irreversible choice and defeats the swap test 'transpose the scene into a neutral operations room with no family ties'.",
   "emotional_pressure_profile": {
-    "baseline": "The resting pressure comes from awareness\u2014characters in homes know that caregiving duties interrupting at critical moments means consequences arrive faster and depart slower than they would elsewhere. Every decision carries amplified weight before it's even made.",
+    "baseline": "Baseline pressure comes from kin hierarchy and household logistics override abstract role charts; everyone enters knowing that household routine and make silence change the tactical geometry before violence begins will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension rises through visibility\u2014what characters are doing becomes harder to conceal as caregiving duties interrupting at critical moments keeps exposing their activity to unwanted observation.",
-      "Pressure increases when objects carrying emotional debt means their exposure carries real-time consequences rather than deferred ones\u2014witnesses are acting on what they see.",
-      "The ceiling arrives when tension builds in what is not said or moved requires openly acknowledging what tomorrow-morning consequence hanging over tonight's choices has already made obvious\u2014the gap between pretense and reality becomes unsustainable."
+      "Pressure spikes when obedience follows relationship rank, not formal plan order blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once privacy and room ownership change who can issue/receive instruction exposes who actually understands domestic-private rooms and who has only been acting confident.",
+      "The ceiling arrives when domestic memory debt alters response speed turns previolence hush into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "The exhale comes from completing one piece of the problem well\u2014a small success that proves the constraint of caregiving duties interrupting at critical moments doesn't make all success impossible, just harder.",
-      "Additional relief: a moment where the environment briefly cooperates, as if the constraint pauses, giving characters space to consolidate before it reasserts."
+      "Relief becomes believable only after a character adapts to who can overrule whom inside the home instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by make silence change the tactical geometry before violence begins and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "cooking smells marking hour and habit",
-    "carpet absorbing the sound of cautious movement",
-    "photographs and personal objects encoding unspoken obligations"
+    "appliance hum and thin walls",
+    "objects carrying family debt",
+    "the concrete sign that who can overrule whom inside the home has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "In homes, the loaded stillness before physical aggression begins should arrive through workaround rather than direct command because caregiving duties interrupting at critical moments keeps editing the plan. The place should appear as an accomplice, saboteur, or reluctant broker before it ever looks picturesque.",
-    "Use objects carrying emotional debt to break the plan mid-stride and make characters show how quickly they can reconfigure. The scene needs the embarrassment or cost of being caught with the wrong tactic in hand.",
-    "The environment should create a chain reaction through tomorrow-morning consequence hanging over tonight's choices, not just a pile of unrelated hassles. That tightening keeps the action from reading like three interchangeable obstacles."
+    "The opening move should treat stillness as data instead of mood while household routine is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should show one reader of the hush being right and another dangerously wrong in a way that visibly answers privacy and room ownership change who can issue/receive instruction rather than treating the setting as background color.",
+    "The decisive follow-through should store the missed warning as later vulnerability so that who can overrule whom inside the home remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "The social beat starts where objects carrying emotional debt begins deciding whose certainty is usable and whose is dangerous. Let deference, defiance, and hesitation all answer to the same environmental rule.",
-    "Let the argument hinge on how characters interpret tomorrow-morning consequence hanging over tonight's choices, not on generic stubbornness. It also gives the disagreement a distinct internal logic.",
-    "The moment to watch is where room ownership determining who gets privacy turns shared purpose into parallel self-protection. The environment must be shaping the terms of faith, not merely hosting people who happen to distrust one another."
+    "Authority should move through kin hierarchy and care labor; characters need to move authority toward whoever notices the danger first instead of arguing as if any room would do.",
+    "The pressure point is who can overrule whom inside the home, so people should use silence to split bluff from threat under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let trust crack between de-escalators and accelerants, because domestic memory debt alters response speed makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "What changes here is not only emotion but literacy in caregiving duties interrupting at critical moments. The scene should leave behind knowers, non-knowers, and people pretending to be one or the other.",
-    "Map how tension builds in what is not said or moved alters trust, leverage, and resentment across the cast. The record is useful only if it helps spot those silent reversions.",
-    "Write continuity as follow-through on objects carrying emotional debt: what cannot be undone, unseen, unsaid, or unspent now? Without it, the draft cashes the scene for intensity and refuses the bill."
+    "Later chapters must keep the fact that later action must answer for who read the hush correctly; domestic memory and blame makes it impossible to treat this pair as self-contained.",
+    "The book should remember the ignored warning should shape future route choices and the specific debt named in Continuity debt: ignored warning creates targeted vulnerability later; specifically tied to how who can overrule whom inside the home was resolved in-scene.",
+    "What cannot vanish afterward is that the first move after the hush must feel earned by this silence, especially once obedience follows relationship rank, not formal plan order starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though next-morning consequence hanging over choices politely accommodates mapping physical positions against attack vectors instead of forcing it onto a different path. A draft that inventories next-morning consequence hanging over choices but lets mapping physical positions against attack vectors proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; mapping physical positions against attack vectors must collide with next-morning consequence hanging over choices to produce something that could not exist in another family. A version where mapping physical positions against attack vectors succeeds on universal dynamics while next-morning consequence hanging over choices provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when next-morning consequence hanging over choices is catalogued without those details forcing a different version of mapping physical positions against attack vectors. If every reference to next-morning consequence hanging over choices could be deleted without changing the outcome of mapping physical positions against attack vectors, the scene was decorating rather than integrating."
+    "Avoid stylized silence with no operational warning value in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs; that is what this pair sounds like when household routine never actually changes the scene.",
+    "Do not let the scene become a draft that passes the portability test in Apply swap 'transpose the scene into a neutral operations room with no family ties'. If obedience follows relationship rank, not formal plan order and restraint cues must change actionable threat geometry remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: cinematic quiet that alters no choices plus a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs / Do not treat previolence_hush as solved before obedience follows relationship rank, not formal plan order is dramatized / 'stylized silence with no operational warning value' with only domestic_private nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when the loaded stillness before physical aggression begins operates within homes."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold who can overrule whom inside the home without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in homes starts losing track of how tension builds in what is not said or moved."
+      "rationale": "Use this repair precedent when the draft drifts back toward stylized silence with no operational warning value in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs or drops the obligation in Downstream check for this pair: confirm threshold cues and failed de-escalation must be recorded and show how domestic memory debt alters response speed altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when mapping physical positions against attack vectors produces its result without next-morning consequence hanging over choices having forced a different path than the default. Until next-morning consequence hanging over choices participates in the mechanics of mapping physical positions against attack vectors rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
-    "repair_guidance": "The repair begins by identifying the beat where mapping physical positions against attack vectors could succeed without next-morning consequence hanging over choices and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing next-morning consequence hanging over choices from the scene should collapse the mechanics of mapping physical positions against attack vectors\u2014that is the test of successful repair."
+    "downstream_use": "Route to repair when the scene can still survive 'transpose the scene into a neutral operations room with no family ties' without changing its result; that means previolence hush never became load-bearing in domestic-private rooms.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: ignored warning creates targeted vulnerability later; specifically tied to how who can overrule whom inside the home was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that privacy and room ownership change who can issue/receive instruction while restraint cues must change actionable threat geometry is still presented as solved so that obedience follows relationship rank, not formal plan order and who can overrule whom inside the home change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where mapping physical positions against attack vectors meets next-morning consequence hanging over choices, the shaping instruction must specify how the environment changes the action's available tactics. If next-morning consequence hanging over choices can be dropped from the prompt without changing how mapping physical positions against attack vectors plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around make silence change the tactical geometry before violence begins, and require one failure triggered by obedience follows relationship rank, not formal plan order plus one adaptation that only works because domestic-private rooms imposes who can overrule whom inside the home."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how next-morning consequence hanging over choices reshaped the process of mapping physical positions against attack vectors: what access changed, what knowledge shifted, what options closed. A note that strips out how next-morning consequence hanging over choices specifically altered mapping physical positions against attack vectors cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm threshold cues and failed de-escalation must be recorded and show how domestic memory debt alters response speed altered later decisions and prove that the later narrative still answers the debt created by later action must answer for who read the hush correctly."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where mapping physical positions against attack vectors proceeds without next-morning consequence hanging over choices visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where next-morning consequence hanging over choices was described but did not alter how mapping physical positions against attack vectors resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward stylized silence with no operational warning value in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs; the fix is not extra atmosphere but a concrete answer to who can overrule whom inside the home inside domestic-private rooms."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-DOMP-PREVIOLENCE-HUSH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-DOMP-PREVIOLENCE-HUSH-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "In homes and private dwellings where routine and intimacy are logistical forces, the furniture talks back\u2014objects with personal history force speakers into acknowledging debts, failures, and obligations that outsiders would never see. Characters in the pre-violence window speak with the awareness that what they say now is the last verbal record before the situation changes irrevocably.",
-  "pacing_effect": "Pacing in homes and private dwellings where routine and intimacy are logistical forces is shaped by who else is present\u2014the tempo changes when doors open, children appear, or routines demand attention. Pre-violence pacing is shaped by the gap between readiness and arrival\u2014characters may be prepared, but the timing of the violence is not theirs to choose."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech slides between command, caretaking, and grievance. In this pair, spoken words arrive late and therefore cost more, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that the house keeps interrupting the scene\u2019s preferred rhythm. time stretches around a handful of lethal seconds and then collapses, so the scene should feel as if who can overrule whom inside the home is editing the stopwatch from beat to beat."
 }

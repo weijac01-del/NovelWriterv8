@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
-  "definition": "Pre-violence silence in a decaying interior means listening past the building's own sounds to detect human intent\u2014every settling timber could mask footsteps. The scene exists to demonstrate that the loaded stillness before physical aggression begins takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
+  "definition": "In this pairing, previolence hush in decayed-neglected interiors only works when structural fragility and service failure bound safe options changes how characters make silence change the tactical geometry before violence begins; the hinge is which option disappears first when infrastructure fails.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "previolence_hush",
-  "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
-  "narrative_function": "This targets the specific failure where tension builds in what is not said or moved operates independently of setting. In a correctly written version, occupants defending territory through knowledge of collapse zones doesn't merely complicate\u2014it determines which approaches are even available and which are foreclosed.",
+  "environment_type": "condemned rooms, abandoned wings, service tunnels, and failing interiors where infrastructure cannot be trusted, configured for make silence change the tactical geometry before violence begins",
+  "narrative_function": "Use it when the chapter drifts toward stylized silence with no operational warning value in a version where a cosmetically grim scene where all tactics still work cleanly. The scene is only honest once pathing and timing obey structural risk changes at least one irreversible choice and defeats the swap test 'replace failing infrastructure with stable fully serviced interior'.",
   "emotional_pressure_profile": {
-    "baseline": "Ground-level emotion registers as divided attention\u2014characters must simultaneously track tension builds in what is not said or moved and manage the ongoing constraint of occupants defending territory through knowledge of collapse zones. Neither can be ignored, and neither pauses while they address the other.",
+    "baseline": "Baseline pressure comes from structural fragility and service failure bound safe options; everyone enters knowing that infrastructure failure and make silence change the tactical geometry before violence begins will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension increases through accumulation\u2014occupants defending territory through knowledge of collapse zones doesn't spike but steadily narrows the available options until characters notice how little room remains.",
-      "The scene tips when characters try to address tension builds in what is not said or moved and discover that sound carrying unpredictably through damaged walls has been quietly removing their fallback positions.",
-      "Maximum pressure arrives not from a dramatic event but from the recognition that safe paths changing without warning has made their original plan impossible without announcing the change."
+      "Pressure spikes when pathing and timing obey structural risk blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once visibility/retrieval reliability drops under decay exposes who actually understands decayed-neglected interiors and who has only been acting confident.",
+      "The ceiling arrives when delays compound because tools/utilities fail turns previolence hush into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
-      "The second easing point: discovering that occupants defending territory through knowledge of collapse zones has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
+      "Relief becomes believable only after a character adapts to which option disappears first when infrastructure fails instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by make silence change the tactical geometry before violence begins and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "mold releasing spores when weight shifts a floorboard",
-    "water dripping from corroded pipes into unseen pools below",
-    "plaster dust drifting in any air movement near doorframes"
+    "pipes or wiring stealing attention",
+    "wet plaster and rust dust",
+    "the concrete sign that which option disappears first when infrastructure fails has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Give the loaded stillness before physical aggression begins a false easy path, then let occupants defending territory through knowledge of collapse zones expose why that path belongs to some other setting. Otherwise the draft is staging subtype business in borrowed scenery.",
-    "The correction beat belongs to sound carrying unpredictably through damaged walls; show what characters drop, salvage, or repurpose because of it. If nobody has to revise behavior, the environment is not yet exerting pressure.",
-    "Anchor the later beats in safe paths changing without warning so escalation feels cumulative rather than random. This is where the setting proves it can coordinate chaos rather than merely decorate it."
+    "The opening move should treat stillness as data instead of mood while infrastructure failure is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should show one reader of the hush being right and another dangerously wrong in a way that visibly answers visibility/retrieval reliability drops under decay rather than treating the setting as background color.",
+    "The decisive follow-through should store the missed warning as later vulnerability so that which option disappears first when infrastructure fails remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "If everyone speaks as though standing were stable, sound carrying unpredictably through damaged walls has not been written into the interaction. This is the spot where environment and relationship stop pretending to be separate systems.",
-    "Competing priorities read best when safe paths changing without warning makes every person partially right and operationally incompatible. The split should keep echoing after the line-level quarrel ends.",
-    "Let evidence degrading alongside the building make generosity look risky, not merely difficult. Even brief suspicion should leave a measurable trace on later choices."
+    "Authority should move through who trusts the room enough to act; characters need to move authority toward whoever notices the danger first instead of arguing as if any room would do.",
+    "The pressure point is which option disappears first when infrastructure fails, so people should use silence to split bluff from threat under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let trust crack between de-escalators and accelerants, because delays compound because tools/utilities fail makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Future scenes need to remember the education delivered by occupants defending territory through knowledge of collapse zones. Later beats should reveal whether the lesson stuck, warped, or got deliberately suppressed.",
-    "Future interactions need to remember whether tension builds in what is not said or moved redistributed loyalty, debt, embarrassment, or authority. Call it a continuity issue whenever later dialogue assumes the old arrangement survived untouched.",
-    "Hold onto the broken things, the observers, and the narrowed options that sound carrying unpredictably through damaged walls puts into circulation. That is how environmental consequence survives beyond descriptive mood."
+    "Later chapters must keep the fact that later action must answer for who read the hush correctly; damage and access loss makes it impossible to treat this pair as self-contained.",
+    "The book should remember the ignored warning should shape future route choices and the specific debt named in Continuity debt: ignored warning creates targeted vulnerability later; specifically tied to how which option disappears first when infrastructure fails was resolved in-scene.",
+    "What cannot vanish afterward is that the first move after the hush must feel earned by this silence, especially once pathing and timing obey structural risk starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though vermin and debris signaling room history politely accommodates deciding whether to defuse or prepare during remaining stillness instead of forcing it onto a different path. A draft that inventories vermin and debris signaling room history but lets deciding whether to defuse or prepare during remaining stillness proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; deciding whether to defuse or prepare during remaining stillness must collide with vermin and debris signaling room history to produce something that could not exist in another family. A version where deciding whether to defuse or prepare during remaining stillness succeeds on universal dynamics while vermin and debris signaling room history provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when vermin and debris signaling room history is catalogued without those details forcing a different version of deciding whether to defuse or prepare during remaining stillness. If every reference to vermin and debris signaling room history could be deleted without changing the outcome of deciding whether to defuse or prepare during remaining stillness, the scene was decorating rather than integrating."
+    "Avoid stylized silence with no operational warning value in a version where a cosmetically grim scene where all tactics still work cleanly; that is what this pair sounds like when infrastructure failure never actually changes the scene.",
+    "Do not let the scene become a draft that passes the portability test in Apply swap 'replace failing infrastructure with stable fully serviced interior'. If pathing and timing obey structural risk and restraint cues must change actionable threat geometry remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: cinematic quiet that alters no choices plus a cosmetically grim scene where all tactics still work cleanly / Do not treat previolence_hush as solved before pathing and timing obey structural risk is dramatized / 'stylized silence with no operational warning value' with only decayed_neglected_interior nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when the loaded stillness before physical aggression begins operates within condemned buildings."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold which option disappears first when infrastructure fails without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in condemned buildings starts losing track of how tension builds in what is not said or moved."
+      "rationale": "Use this repair precedent when the draft drifts back toward stylized silence with no operational warning value in a version where a cosmetically grim scene where all tactics still work cleanly or drops the obligation in Downstream check for this pair: confirm threshold cues and failed de-escalation must be recorded and show how delays compound because tools/utilities fail altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when deciding whether to defuse or prepare during remaining stillness produces its result without vermin and debris signaling room history having forced a different path than the default. Until vermin and debris signaling room history participates in the mechanics of deciding whether to defuse or prepare during remaining stillness rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility\u2014characters act as though condemned buildings have no physics, no memory, no logic.",
-    "repair_guidance": "The repair begins by identifying the beat where deciding whether to defuse or prepare during remaining stillness could succeed without vermin and debris signaling room history and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing vermin and debris signaling room history from the scene should collapse the mechanics of deciding whether to defuse or prepare during remaining stillness\u2014that is the test of successful repair."
+    "downstream_use": "Route to repair when the scene can still survive 'replace failing infrastructure with stable fully serviced interior' without changing its result; that means previolence hush never became load-bearing in decayed-neglected interiors.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: ignored warning creates targeted vulnerability later; specifically tied to how which option disappears first when infrastructure fails was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that visibility/retrieval reliability drops under decay while restraint cues must change actionable threat geometry is still presented as solved so that delays compound because tools/utilities fail and which option disappears first when infrastructure fails change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where deciding whether to defuse or prepare during remaining stillness meets vermin and debris signaling room history, the shaping instruction must specify how the environment changes the action's available tactics. If vermin and debris signaling room history can be dropped from the prompt without changing how deciding whether to defuse or prepare during remaining stillness plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around make silence change the tactical geometry before violence begins, and require one failure triggered by pathing and timing obey structural risk plus one adaptation that only works because decayed-neglected interiors imposes which option disappears first when infrastructure fails."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how vermin and debris signaling room history reshaped the process of deciding whether to defuse or prepare during remaining stillness: what access changed, what knowledge shifted, what options closed. A note that strips out how vermin and debris signaling room history specifically altered deciding whether to defuse or prepare during remaining stillness cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm threshold cues and failed de-escalation must be recorded and show how delays compound because tools/utilities fail altered later decisions and prove that the later narrative still answers the debt created by later action must answer for who read the hush correctly."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where deciding whether to defuse or prepare during remaining stillness proceeds without vermin and debris signaling room history visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where vermin and debris signaling room history was described but did not alter how deciding whether to defuse or prepare during remaining stillness resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward stylized silence with no operational warning value in a version where a cosmetically grim scene where all tactics still work cleanly; the fix is not extra atmosphere but a concrete answer to which option disappears first when infrastructure fails inside decayed-neglected interiors."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-DECA-PREVIOLENCE-HUSH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-DECA-PREVIOLENCE-HUSH-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "Dialogue in abandoned structures, condemned buildings, and neglect-degraded interiors should sound like the building: stripped to function, no ornament left to hide behind. The hush register makes every word louder than it should be: in the silence before violence, even small statements carry disproportionate weight.",
-  "pacing_effect": "Pacing in abandoned structures, condemned buildings, and neglect-degraded interiors is governed by structural discovery\u2014each new room, passage, or surface reveals whether speed is possible or forbidden. The hush creates a specific deceleration: the closer violence gets, the slower the scene should feel, because awareness sharpens and time subjectively stretches."
+  "dialogue_effect": "Dialogue should be shaped by the fact that the building interrupts every clean exchange. In this pair, spoken words arrive late and therefore cost more, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that progress stalls whenever another route or tool fails. time stretches around a handful of lethal seconds and then collapses, so the scene should feel as if which option disappears first when infrastructure fails is editing the stopwatch from beat to beat."
 }

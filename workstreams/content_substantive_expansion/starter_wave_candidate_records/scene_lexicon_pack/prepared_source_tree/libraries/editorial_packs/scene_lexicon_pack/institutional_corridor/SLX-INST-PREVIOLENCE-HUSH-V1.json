@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-PREVIOLENCE-HUSH-V1",
-  "definition": "Pre-violence quiet in an institutional corridor means the cameras are watching but the space between checkpoints is unsupervised\u2014violence here happens in dead zones. Strip the environment away and the remaining action is unrecognizable\u2014proof that institutional buildings aren't decoration but the scene's actual dramatic engine.",
+  "definition": "In this pairing, previolence hush in institutional corridors only works when policy traceability and boundary access control govern speakable action changes how characters make silence change the tactical geometry before violence begins; the hinge is what can be said for record versus what must be implied.",
   "scene_family": "institutional_corridor",
   "subtype": "previolence_hush",
-  "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
-  "narrative_function": "The record is diagnostic: it identifies scenes where removing institutional buildings from the text would change nothing about the characters' decisions. If that test passes\u2014if the setting is removable\u2014the scene needs this record's correction.",
+  "environment_type": "hospital passages, courthouse back halls, checkpoint lanes, and administrative corridors where status rides on access, configured for make silence change the tactical geometry before violence begins",
+  "narrative_function": "Use it when the chapter drifts toward stylized silence with no operational warning value in a version where a direct-speech hallway argument with no policy or logging consequences. The scene is only honest once language must survive record scrutiny changes at least one irreversible choice and defeats the swap test 'remove documentation, observer liability, and boundary gates'.",
   "emotional_pressure_profile": {
-    "baseline": "Before escalation, the scene's emotional character is watchful compression. form-filling as gatekeeping ritual creates a baseline where every available action has been pre-filtered by the environment\u2014characters don't face open choices but constrained ones, and they know it.",
+    "baseline": "Baseline pressure comes from policy traceability and boundary access control govern speakable action; everyone enters knowing that access control and make silence change the tactical geometry before violence begins will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Early pressure comes from time\u2014form-filling as gatekeeping ritual creates a deadline that characters didn't expect to matter this much.",
-      "Mid-scene, tension builds in what is not said or moved transforms from background condition to active antagonist when logged movements creating audit trails removes the buffer the characters were relying on.",
-      "The top of the escalation arc: characters realize that jurisdictional boundaries splitting authority mid-conversation means their window for action has been closing since the scene began."
+      "Pressure spikes when language must survive record scrutiny blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once movement depends on access authorization exposes who actually understands institutional corridors and who has only been acting confident.",
+      "The ceiling arrives when noncompliant action leaves auditable residue turns previolence hush into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Pressure releases when characters find the specific move the environment hasn't blocked\u2014the one path through form-filling as gatekeeping ritual that the constraint's logic actually permits.",
-      "Another release: delegation that matches capability to constraint, putting the right person in front of the right environmental challenge."
+      "Relief becomes believable only after a character adapts to what can be said for record versus what must be implied instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by make silence change the tactical geometry before violence begins and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "fluorescent buzz and linoleum echo flattening emotional register",
-    "ID badge clicks at checkpoints punctuating movement rhythm",
-    "recycled air carrying institutional cleaning chemicals"
+    "badge readers and door seals",
+    "sanitizer or paper dust",
+    "the concrete sign that what can be said for record versus what must be implied has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "If the loaded stillness before physical aggression begins lands cleanly on first pass, the scene is being written too generously; form-filling as gatekeeping ritual should complicate the opening move. When the workaround finally appears, it should feel specific to this place's habits and limits.",
-    "Mid-scene adaptation should come from logged movements creating audit trails, not from arbitrary extra chaos. Readers should be able to point to the exact instant the place made the original method obsolete.",
-    "To keep the action from fragmenting, make every attempted shortcut answer to jurisdictional boundaries splitting authority mid-conversation. Readers should be able to trace the escalation with a finger and see why each beat grows from the previous one."
+    "The opening move should treat stillness as data instead of mood while access control is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should show one reader of the hush being right and another dangerously wrong in a way that visibly answers movement depends on access authorization rather than treating the setting as background color.",
+    "The decisive follow-through should store the missed warning as later vulnerability so that what can be said for record versus what must be implied remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Build the conversation so logged movements creating audit trails quietly rearranges whose words carry weight. The conversation should feel policed by place before it feels policed by personality.",
-    "The scene needs more than bickering: jurisdictional boundaries splitting authority mid-conversation should create real procedural disagreement. A good version leaves no neutral observer position inside the scene.",
-    "The scene's trust problem is not abstract betrayal but the pressure pattern formed by waiting time as bureaucratic weapon. Readers should sense that everyone has a reason, however ugly, for keeping one hand on the exit."
+    "Authority should move through procedural delay; characters need to move authority toward whoever notices the danger first instead of arguing as if any room would do.",
+    "The pressure point is what can be said for record versus what must be implied, so people should use silence to split bluff from threat under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let trust crack between de-escalators and accelerants, because noncompliant action leaves auditable residue makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Continuity breaks the moment a character behaves as though this scene taught nothing about form-filling as gatekeeping ritual. What matters is distribution of knowledge, not a vague aura of aftermath.",
-    "Do not archive this scene as mood alone; record the social rearrangement produced by tension builds in what is not said or moved. That is why this field needs more than a ceremonial 'record the shift' gesture.",
-    "Do not let the chapter close over the evidence trail attached to logged movements creating audit trails. The field should make it difficult for a scene to vanish just because the chapter ended."
+    "Later chapters must keep the fact that later action must answer for who read the hush correctly; records, witnesses, and queue memory makes it impossible to treat this pair as self-contained.",
+    "The book should remember the ignored warning should shape future route choices and the specific debt named in Continuity debt: ignored warning creates targeted vulnerability later; specifically tied to how what can be said for record versus what must be implied was resolved in-scene.",
+    "What cannot vanish afterward is that the first move after the hush must feel earned by this silence, especially once language must survive record scrutiny starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though shift handovers creating information gaps politely accommodates interpreting micro-gestures for aggression signals instead of forcing it onto a different path. A draft that inventories shift handovers creating information gaps but lets interpreting micro-gestures for aggression signals proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; interpreting micro-gestures for aggression signals must collide with shift handovers creating information gaps to produce something that could not exist in another family. A version where interpreting micro-gestures for aggression signals succeeds on universal dynamics while shift handovers creating information gaps provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when shift handovers creating information gaps is catalogued without those details forcing a different version of interpreting micro-gestures for aggression signals. If every reference to shift handovers creating information gaps could be deleted without changing the outcome of interpreting micro-gestures for aggression signals, the scene was decorating rather than integrating."
+    "Avoid stylized silence with no operational warning value in a version where a direct-speech hallway argument with no policy or logging consequences; that is what this pair sounds like when access control never actually changes the scene.",
+    "Do not let the scene become a draft that passes the portability test in Apply swap 'remove documentation, observer liability, and boundary gates'. If language must survive record scrutiny and restraint cues must change actionable threat geometry remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: cinematic quiet that alters no choices plus a direct-speech hallway argument with no policy or logging consequences / Do not treat previolence_hush as solved before language must survive record scrutiny is dramatized / 'stylized silence with no operational warning value' with only institutional_corridor nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when the loaded stillness before physical aggression begins operates within institutional buildings."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what can be said for record versus what must be implied without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in institutional buildings starts losing track of how tension builds in what is not said or moved."
+      "rationale": "Use this repair precedent when the draft drifts back toward stylized silence with no operational warning value in a version where a direct-speech hallway argument with no policy or logging consequences or drops the obligation in Downstream check for this pair: confirm threshold cues and failed de-escalation must be recorded and show how noncompliant action leaves auditable residue altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when interpreting micro-gestures for aggression signals produces its result without shift handovers creating information gaps having forced a different path than the default. Until shift handovers creating information gaps participates in the mechanics of interpreting micro-gestures for aggression signals rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
-    "repair_guidance": "The repair begins by identifying the beat where interpreting micro-gestures for aggression signals could succeed without shift handovers creating information gaps and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing shift handovers creating information gaps from the scene should collapse the mechanics of interpreting micro-gestures for aggression signals\u2014that is the test of successful repair."
+    "downstream_use": "Route to repair when the scene can still survive 'remove documentation, observer liability, and boundary gates' without changing its result; that means previolence hush never became load-bearing in institutional corridors.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: ignored warning creates targeted vulnerability later; specifically tied to how what can be said for record versus what must be implied was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that movement depends on access authorization while restraint cues must change actionable threat geometry is still presented as solved so that noncompliant action leaves auditable residue and what can be said for record versus what must be implied change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where interpreting micro-gestures for aggression signals meets shift handovers creating information gaps, the shaping instruction must specify how the environment changes the action's available tactics. If shift handovers creating information gaps can be dropped from the prompt without changing how interpreting micro-gestures for aggression signals plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around make silence change the tactical geometry before violence begins, and require one failure triggered by language must survive record scrutiny plus one adaptation that only works because institutional corridors imposes what can be said for record versus what must be implied."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how shift handovers creating information gaps reshaped the process of interpreting micro-gestures for aggression signals: what access changed, what knowledge shifted, what options closed. A note that strips out how shift handovers creating information gaps specifically altered interpreting micro-gestures for aggression signals cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm threshold cues and failed de-escalation must be recorded and show how noncompliant action leaves auditable residue altered later decisions and prove that the later narrative still answers the debt created by later action must answer for who read the hush correctly."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where interpreting micro-gestures for aggression signals proceeds without shift handovers creating information gaps visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where shift handovers creating information gaps was described but did not alter how interpreting micro-gestures for aggression signals resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward stylized silence with no operational warning value in a version where a direct-speech hallway argument with no policy or logging consequences; the fix is not extra atmosphere but a concrete answer to what can be said for record versus what must be implied inside institutional corridors."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-INST-PREVIOLENCE-HUSH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-INST-PREVIOLENCE-HUSH-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "Characters in bureaucratic buildings with controlled access and jurisdictional boundaries manage two conversations at once: the exchange with the person in front of them and the exchange with the institution listening behind the wall. Quiet-before-violence dialogue is compressed: characters say in one sentence what would normally require a conversation, because the window for speech is closing.",
-  "pacing_effect": "Pacing in bureaucratic buildings with controlled access and jurisdictional boundaries is shaped by surveillance cycles: the building watches at regular intervals, and the gaps between those intervals are where action lives. Pre-violence pacing should feel like a countdown that does not announce its numbers\u2014characters sense the approach but cannot calibrate when it arrives."
+  "dialogue_effect": "Dialogue should be shaped by the fact that language risks becoming a file note. In this pair, spoken words arrive late and therefore cost more, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that the scene surges at openings in the system and drags when process reasserts itself. time stretches around a handful of lethal seconds and then collapses, so the scene should feel as if what can be said for record versus what must be implied is editing the stopwatch from beat to beat."
 }

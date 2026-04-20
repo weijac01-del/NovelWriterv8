@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-EVIDENCE-SEARCH-V1",
-  "definition": "Searching for evidence in wilderness means fighting weather, animal disturbance, vegetation growth, and the fact that landmarks shift with season\u2014what was visible yesterday may be buried today. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what open terrain will remember and enforce afterward.",
+  "definition": "Here, evidence search in wilderness exposure terrain only works when terrain, weather, and rescue latency dominate decision quality changes how characters keep proof provisional and costly to interpret; the hinge is how exposure clocks rewrite what is affordable.",
   "scene_family": "wilderness_exposure",
   "subtype": "evidence_search",
-  "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
-  "narrative_function": "Targets scenes where the setting enters through sense detail but exits before decision-making begins. A scene governed by this record lets weather foreclosure eliminating options mid-scene shape not just what characters notice but what they decide and what options they lose.",
+  "environment_type": "ridge lines, forests, shorelines, canyons, and open ground where distance, weather, and terrain govern every move, configured for keep proof provisional and costly to interpret",
+  "narrative_function": "This pair is for drafts where the chapter drifts toward perfect clue extraction with instant certainty in a version where an exposed setting written like comfortable indoor dialogue. The scene is only honest once resource triage outranks preference changes at least one irreversible choice and defeats the swap test 'relocate to controlled environment with immediate support access'.",
   "emotional_pressure_profile": {
-    "baseline": "The resting pressure comes from awareness\u2014characters in open terrain know that weather foreclosure eliminating options mid-scene means consequences arrive faster and depart slower than they would elsewhere. Every decision carries amplified weight before it's even made.",
+    "baseline": "Before anyone commits, terrain, weather, and rescue latency dominate decision quality; everyone enters knowing that survival arithmetic and keep proof provisional and costly to interpret will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension rises through visibility\u2014what characters are doing becomes harder to conceal as weather foreclosure eliminating options mid-scene keeps exposing their activity to unwanted observation.",
-      "Pressure increases when supply limits creating zero-sum resource conflicts means their exposure carries real-time consequences rather than deferred ones\u2014witnesses are acting on what they see.",
-      "The ceiling arrives when each object found reframes what came before requires openly acknowledging what isolation removing witness and rescue simultaneously has already made obvious\u2014the gap between pretense and reality becomes unsustainable."
+      "Pressure spikes when delay converts to exposure debt blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once communication/navigation uncertainty changes coordination exposes who actually understands wilderness exposure terrain and who has only been acting confident.",
+      "The ceiling arrives when resource triage outranks preference turns evidence search into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "The exhale comes from completing one piece of the problem well\u2014a small success that proves the constraint of weather foreclosure eliminating options mid-scene doesn't make all success impossible, just harder.",
-      "Additional relief: a moment where the environment briefly cooperates, as if the constraint pauses, giving characters space to consolidate before it reasserts."
+      "Relief becomes believable only after a character adapts to how exposure clocks rewrite what is affordable instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by keep proof provisional and costly to interpret and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "wind stripping words before they reach the listener",
-    "ground texture changing underfoot without path markers",
-    "sky light shifting as the only reliable time signal"
+    "wind or water erasing speech",
+    "uneven footing and brush noise",
+    "the concrete sign that how exposure clocks rewrite what is affordable has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Write the scene so locating, securing, or interpreting physical proof under time pressure has to borrow leverage from weather foreclosure eliminating options mid-scene instead of defeating it cleanly. That is how the scene stops reading like a portable dramatic module.",
-    "Use supply limits creating zero-sum resource conflicts as a test of competence: who notices the shift fastest, and who keeps acting as though the first plan still exists? Let the adjustment leave residue\u2014lost time, exposed intent, spent goodwill, or visible strain.",
-    "The scene gains shape when isolation removing witness and rescue simultaneously keeps turning partial fixes into fresh trouble. Without it, the scene reads as shuffled obstacles instead of one environment-specific bind."
+    "The opening move should force a choice between preserving a trace and exploiting it while survival arithmetic is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should make the search itself threaten the answer in a way that visibly answers communication/navigation uncertainty changes coordination rather than treating the setting as background color.",
+    "The decisive follow-through should leave one inference unstable on purpose so that how exposure clocks rewrite what is affordable remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Status should shift because of supply limits creating zero-sum resource conflicts, not because the draft announces who is in charge. The scene gets sharper when status moves through concrete permission rather than labels.",
-    "Give each speaker a defensible reading of isolation removing witness and rescue simultaneously and let those readings jam against each other. This gives the interaction architecture beyond who raises their voice first.",
-    "Use terrain dictating pace regardless of urgency to explain why even cooperative people start guarding information, posture, or timing. Readers should sense that everyone has a reason, however ugly, for keeping one hand on the exit."
+    "Authority should move through terrain literacy and distance from rescue; characters need to separate the careful reader from the certainty addict instead of arguing as if any room would do.",
+    "The pressure point is how exposure clocks rewrite what is affordable, so people should let confidence expose motive as well as method under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people turn interpretation into a status contest, because resource triage outranks preference makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Continuity breaks the moment a character behaves as though this scene taught nothing about weather foreclosure eliminating options mid-scene. A truthful sequel will treat this lesson as part of the character ledger.",
-    "The aftermath of each object found reframes what came before belongs in later scene behavior even when nobody names it aloud. Otherwise the scene becomes a dramatic sugar rush with no metabolic effect on the novel.",
-    "Ask what the world now remembers because of supply limits creating zero-sum resource conflicts, then make later scenes live with that answer. When the carry-forward list is missing, everything after the scene becomes suspiciously convenient."
+    "Later chapters must keep the fact that later scenes must remember how the first inference was made; gear loss, exposure, and what the landscape now knows makes it impossible to treat this pair as self-contained.",
+    "The book should remember the found object should keep changing what older scenes mean and the specific debt named in Continuity debt: early inference debt must pressure later continuity; specifically tied to how how exposure clocks rewrite what is affordable was resolved in-scene.",
+    "What cannot vanish afterward is that the chain of custody has to survive the chapter break, especially once delay converts to exposure debt starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though terrain gradient controlling pursuit speed politely accommodates interpreting absence as evidence of concealment instead of forcing it onto a different path. A draft that inventories terrain gradient controlling pursuit speed but lets interpreting absence as evidence of concealment proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; interpreting absence as evidence of concealment must collide with terrain gradient controlling pursuit speed to produce something that could not exist in another family. A version where interpreting absence as evidence of concealment succeeds on universal dynamics while terrain gradient controlling pursuit speed provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when terrain gradient controlling pursuit speed is catalogued without those details forcing a different version of interpreting absence as evidence of concealment. If every reference to terrain gradient controlling pursuit speed could be deleted without changing the outcome of interpreting absence as evidence of concealment, the scene was decorating rather than integrating."
+    "A bad version sounds like perfect clue extraction with instant certainty in a version where an exposed setting written like comfortable indoor dialogue; that is what this pair sounds like when survival arithmetic never actually changes the scene.",
+    "Reject a draft that passes the portability test in Apply swap 'relocate to controlled environment with immediate support access'. If delay converts to exposure debt and retrieval plus interpretation must retain ambiguity and contamination risk remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: treasure-hunt certainty disguised as investigation plus an exposed setting written like comfortable indoor dialogue / Do not treat evidence_search as solved before delay converts to exposure debt is dramatized / 'perfect clue extraction with instant certainty' with only wilderness_exposure nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when locating, securing, or interpreting physical proof under time pressure operates within open terrain."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold how exposure clocks rewrite what is affordable without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in open terrain starts losing track of how each object found reframes what came before."
+      "rationale": "Use this repair precedent when the draft drifts back toward perfect clue extraction with instant certainty in a version where an exposed setting written like comfortable indoor dialogue or drops the obligation in Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how resource triage outranks preference altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when interpreting absence as evidence of concealment produces its result without terrain gradient controlling pursuit speed having forced a different path than the default. Until terrain gradient controlling pursuit speed participates in the mechanics of interpreting absence as evidence of concealment rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
-    "repair_guidance": "The repair begins by identifying the beat where interpreting absence as evidence of concealment could succeed without terrain gradient controlling pursuit speed and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing terrain gradient controlling pursuit speed from the scene should collapse the mechanics of interpreting absence as evidence of concealment\u2014that is the test of successful repair."
+    "downstream_use": "Treat it as broken when the scene can still survive 'relocate to controlled environment with immediate support access' without changing its result; that means evidence search never became load-bearing in wilderness exposure terrain.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: early inference debt must pressure later continuity; specifically tied to how how exposure clocks rewrite what is affordable was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that communication/navigation uncertainty changes coordination while retrieval plus interpretation must retain ambiguity and contamination risk is still presented as solved so that communication/navigation uncertainty changes coordination and how exposure clocks rewrite what is affordable change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where interpreting absence as evidence of concealment meets terrain gradient controlling pursuit speed, the shaping instruction must specify how the environment changes the action's available tactics. If terrain gradient controlling pursuit speed can be dropped from the prompt without changing how interpreting absence as evidence of concealment plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around keep proof provisional and costly to interpret, and require one failure triggered by delay converts to exposure debt plus one adaptation that only works because wilderness exposure terrain imposes how exposure clocks rewrite what is affordable."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how terrain gradient controlling pursuit speed reshaped the process of interpreting absence as evidence of concealment: what access changed, what knowledge shifted, what options closed. A note that strips out how terrain gradient controlling pursuit speed specifically altered interpreting absence as evidence of concealment cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how resource triage outranks preference altered later decisions and prove that the later narrative still answers the debt created by later scenes must remember how the first inference was made."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where interpreting absence as evidence of concealment proceeds without terrain gradient controlling pursuit speed visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where terrain gradient controlling pursuit speed was described but did not alter how interpreting absence as evidence of concealment resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward perfect clue extraction with instant certainty in a version where an exposed setting written like comfortable indoor dialogue; the fix is not extra atmosphere but a concrete answer to how exposure clocks rewrite what is affordable inside wilderness exposure terrain."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-WILD-EVIDENCE-SEARCH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-WILD-EVIDENCE-SEARCH-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "The isolation of open terrain, forests, mountains, and locations where weather and distance dominate changes what honesty means\u2014with no institution to appeal to and no audience to perform for, characters speak raw. Characters gathering evidence speak with double awareness: what the answer means for the search and what the answer means for the person giving it.",
-  "pacing_effect": "In open terrain, forests, mountains, and locations where weather and distance dominate, pacing comes from survival math\u2014how much daylight remains, how much water, how much warmth, and what that arithmetic allows. The search creates a rhythm of hypothesis and test: characters move at the speed of their questions, and the environment answers at its own pace."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is stripped to what can survive fatigue, distance, and danger. In this pair, every interpretation line is also a confession of bias, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that weather, daylight, and endurance\u2014not etiquette\u2014set the rhythm. the search alternates between painstaking attention and sudden reframing when a clue changes value, so the scene should feel as if how exposure clocks rewrite what is affordable is editing the stopwatch from beat to beat."
 }

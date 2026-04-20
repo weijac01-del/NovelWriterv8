@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-STATUS-NEGOTIATION-V1",
-  "definition": "Negotiating status inside ceremony means every concession and claim happens under archival witness, making retreat nearly impossible once a position is taken. What makes this irreducible to genre: bargaining for position, access, or authority through display and concession cannot proceed by its standard logic here because ritual halls impose constraints that redirect the entire operation.",
+  "definition": "Here, status negotiation in ceremonial-formal spaces only works when ritual sequence and witnessed legitimacy restrict improvisation changes how characters move rank through a concession the setting can ratify; the hinge is which participant can force action only because order legitimizes it.",
   "scene_family": "ceremonial_formal",
   "subtype": "status_negotiation",
-  "environment_type": "ritual halls, sanctioned gatherings, and protocol-bound assemblies",
-  "narrative_function": "Apply during revision when characters accomplish bargaining for position, access, or authority through display and concession without visible environmental resistance. The scene should feel like ritual halls have opinions about what's happening\u2014protocol timing overriding urgency should function as an active participant, not a passive container.",
+  "environment_type": "oath halls, funeral aisles, reception chambers, and protocol stages where legitimacy is performed in public, configured for move rank through a concession the setting can ratify",
+  "narrative_function": "This pair is for drafts where the chapter drifts toward heated argument with no hierarchy term change in a version where private-feeling confrontation with no ritual legitimacy pressure. The scene is only honest once unsanctioned speech carries public breach cost changes at least one irreversible choice and defeats the swap test 'strip ceremony and observer legitimacy from the encounter'.",
   "emotional_pressure_profile": {
-    "baseline": "The resting state here is productive discomfort. Characters enter knowing that every gesture is simultaneously offer and threat will eventually demand action, but the environment's own rhythm (protocol timing overriding urgency) determines when and how that demand arrives. Patience itself costs something.",
+    "baseline": "Before anyone commits, ritual sequence and witnessed legitimacy restrict improvisation; everyone enters knowing that protocol order and move rank through a concession the setting can ratify will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "First escalation: a constraint that was predictable (protocol timing overriding urgency) changes its pattern without warning.",
-      "Second escalation: every gesture is simultaneously offer and threat demands a response at exactly the moment symbolic violations carrying legal weight denies the characters their preferred method.",
-      "Peak: the environment's memory (audience memory functioning as court record) produces consequences that make the characters' previous choices look worse in retrospect."
+      "Pressure spikes when turn order governs who can challenge whom blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once unsanctioned speech carries public breach cost exposes who actually understands ceremonial-formal spaces and who has only been acting confident.",
+      "The ceiling arrives when concessions become precedents under audience memory turns status negotiation into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "The scene exhales when someone demonstrates competence at navigating the environment's constraint\u2014showing that protocol timing overriding urgency can be worked with, not just endured.",
-      "Additional relief arrives through precision: a well-timed action that threads the narrow gap the environment still leaves open."
+      "Relief becomes believable only after a character adapts to which participant can force action only because order legitimizes it instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by move rank through a concession the setting can ratify and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "incense layered over sweat and cold stone",
-    "echoed footfalls on marble amplified by vaulted ceilings",
-    "candlelight cutting vertical shadows across processional lines"
+    "ritual music cutting off at the wrong instant",
+    "candlewax on polished stone",
+    "the concrete sign that which participant can force action only because order legitimizes it has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Make the first attempt at bargaining for position, access, or authority through display and concession bounce off protocol timing overriding urgency. What matters is not difficulty in the abstract but difficulty created by this exact environment.",
-    "Mid-scene adaptation should come from symbolic violations carrying legal weight, not from arbitrary extra chaos. That residue is what keeps the action from resetting to generic competence.",
-    "To keep the action from fragmenting, make every attempted shortcut answer to audience memory functioning as court record. A strong version leaves no doubt about which environmental force kept the scene coherent."
+    "The opening move should trade something concrete rather than emotional heat while protocol order is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should make the room decide what counts as proof of a new hierarchy in a way that visibly answers unsanctioned speech carries public breach cost rather than treating the setting as background color.",
+    "The decisive follow-through should leave an artifact that later scenes can invoke or break so that which participant can force action only because order legitimizes it remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "If everyone speaks as though standing were stable, symbolic violations carrying legal weight has not been written into the interaction. Readers should be able to infer the hierarchy without being told it in summary language.",
-    "Treat audience memory functioning as court record as the source of rival obligations, not just rival opinions. A good version leaves no neutral observer position inside the scene.",
-    "Show how witness hierarchy constraining who may speak tempts each participant toward private insurance against collective failure. Otherwise the interaction defaults to stock paranoia and loses its setting logic."
+    "Authority should move through witnessed legitimacy; characters need to give momentum to whoever can make concession expensive to retract instead of arguing as if any room would do.",
+    "The pressure point is which participant can force action only because order legitimizes it, so people should treat politeness, threat, or procedure as separate bargaining currencies under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let the audience or system become part of the deal, because concessions become precedents under audience memory makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Treat protocol timing overriding urgency as something characters either now know how to read or have conspicuously failed to read. Later scenes should expose both impossible expertise and impossible innocence on this point.",
-    "A strong continuity note records the human alignment changes caused by every gesture is simultaneously offer and threat, not just the event itself. The record is useful only if it helps spot those silent reversions.",
-    "The scene should leave material residue behind, and symbolic violations carrying legal weight tells you which residue matters most. The field should make it difficult for a scene to vanish just because the chapter ended."
+    "Later chapters must keep the fact that later scenes must honor or violate the new terms explicitly; public precedent makes it impossible to treat this pair as self-contained.",
+    "The book should remember the concession artifact should keep resurfacing and the specific debt named in Continuity debt: new precedent hardens future bargaining asymmetry; specifically tied to how which participant can force action only because order legitimizes it was resolved in-scene.",
+    "What cannot vanish afterward is that someone should keep testing whether the status shift was real, especially once turn order governs who can challenge whom starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though ceremonial dress restricting movement politely accommodates bargaining for position while pretending naturalness instead of forcing it onto a different path. A draft that inventories ceremonial dress restricting movement but lets bargaining for position while pretending naturalness proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; bargaining for position while pretending naturalness must collide with ceremonial dress restricting movement to produce something that could not exist in another family. A version where bargaining for position while pretending naturalness succeeds on universal dynamics while ceremonial dress restricting movement provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when ceremonial dress restricting movement is catalogued without those details forcing a different version of bargaining for position while pretending naturalness. If every reference to ceremonial dress restricting movement could be deleted without changing the outcome of bargaining for position while pretending naturalness, the scene was decorating rather than integrating."
+    "A bad version sounds like heated argument with no hierarchy term change in a version where private-feeling confrontation with no ritual legitimacy pressure; that is what this pair sounds like when protocol order never actually changes the scene.",
+    "Reject a draft that passes the portability test in Apply swap 'strip ceremony and observer legitimacy from the encounter'. If turn order governs who can challenge whom and rank shift requires enforceable concession artifact remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: tone shift mislabeled as status shift plus private-feeling confrontation with no ritual legitimacy pressure / Do not treat status_negotiation as solved before turn order governs who can challenge whom is dramatized / 'heated argument with no hierarchy term change' with only ceremonial_formal nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when bargaining for position, access, or authority through display and concession operates within ritual halls."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold which participant can force action only because order legitimizes it without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in ritual halls starts losing track of how every gesture is simultaneously offer and threat."
+      "rationale": "Use this repair precedent when the draft drifts back toward heated argument with no hierarchy term change in a version where private-feeling confrontation with no ritual legitimacy pressure or drops the obligation in Downstream check for this pair: confirm concession artifact and invocation rights must be tracked and show how concessions become precedents under audience memory altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when bargaining for position while pretending naturalness produces its result without ceremonial dress restricting movement having forced a different path than the default. Until ceremonial dress restricting movement participates in the mechanics of bargaining for position while pretending naturalness rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
-    "repair_guidance": "The repair begins by identifying the beat where bargaining for position while pretending naturalness could succeed without ceremonial dress restricting movement and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing ceremonial dress restricting movement from the scene should collapse the mechanics of bargaining for position while pretending naturalness\u2014that is the test of successful repair."
+    "downstream_use": "Treat it as broken when the scene can still survive 'strip ceremony and observer legitimacy from the encounter' without changing its result; that means status negotiation never became load-bearing in ceremonial-formal spaces.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: new precedent hardens future bargaining asymmetry; specifically tied to how which participant can force action only because order legitimizes it was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that unsanctioned speech carries public breach cost while rank shift requires enforceable concession artifact is still presented as solved so that unsanctioned speech carries public breach cost and which participant can force action only because order legitimizes it change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where bargaining for position while pretending naturalness meets ceremonial dress restricting movement, the shaping instruction must specify how the environment changes the action's available tactics. If ceremonial dress restricting movement can be dropped from the prompt without changing how bargaining for position while pretending naturalness plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around move rank through a concession the setting can ratify, and require one failure triggered by turn order governs who can challenge whom plus one adaptation that only works because ceremonial-formal spaces imposes which participant can force action only because order legitimizes it."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how ceremonial dress restricting movement reshaped the process of bargaining for position while pretending naturalness: what access changed, what knowledge shifted, what options closed. A note that strips out how ceremonial dress restricting movement specifically altered bargaining for position while pretending naturalness cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm concession artifact and invocation rights must be tracked and show how concessions become precedents under audience memory altered later decisions and prove that the later narrative still answers the debt created by later scenes must honor or violate the new terms explicitly."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where bargaining for position while pretending naturalness proceeds without ceremonial dress restricting movement visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where ceremonial dress restricting movement was described but did not alter how bargaining for position while pretending naturalness resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward heated argument with no hierarchy term change in a version where private-feeling confrontation with no ritual legitimacy pressure; the fix is not extra atmosphere but a concrete answer to which participant can force action only because order legitimizes it inside ceremonial-formal spaces."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-CERM-STATUS-NEGOTIATION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-CERM-STATUS-NEGOTIATION-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "Formality here is not a backdrop\u2014it is a weapon, a shield, and a trap, depending on who wields protocol and who is bound by it. Status dialogue is a transaction disguised as conversation\u2014every exchange adjusts the balance of who owes what to whom.",
-  "pacing_effect": "Ceremony stretches certain beats and compresses others\u2014ritual halls, sanctioned gatherings, and protocol-bound assemblies decides which moments deserve weight and which must be executed in haste. Status pacing is tactical\u2014the tempo of the negotiation is itself a negotiation, with each party trying to impose their preferred speed on the exchange."
+  "dialogue_effect": "Dialogue should be shaped by the fact that every line can become a formal memory. In this pair, every concession line is phrased for future quotation, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that turn order and ceremonial windows decide the clock. the scene crawls while terms are set, then jumps when one side secures ratification, so the scene should feel as if which participant can force action only because order legitimizes it is editing the stopwatch from beat to beat."
 }

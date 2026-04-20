@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
-  "definition": "Negotiating status in a space designed for status display means every physical choice\u2014where you sit, what you order, whom you acknowledge\u2014is already a bid. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014bargaining for position, access, or authority through display and concession under conditions that make the standard approach impossible.",
+  "definition": "Here, status negotiation in luxury status spaces only works when status protocol and gatekept service channels mediate conflict changes how characters move rank through a concession the setting can ratify; the hinge is which rank signals convert directly into actionable advantage.",
   "scene_family": "luxury_status_space",
   "subtype": "status_negotiation",
-  "environment_type": "high-end venues where wealth signals and invitation control shape access",
-  "narrative_function": "Diagnoses scenes where atmosphere is high but constraint is low. The distinction matters: a scene can feel like luxury venues without actually being shaped by them. This record requires the shaping, not just the feeling.",
+  "environment_type": "private clubs, hotel lounges, patron suites, galleries, and sealed hospitality zones where cost hides the labor holding everything up, configured for move rank through a concession the setting can ratify",
+  "narrative_function": "This pair is for drafts where the chapter drifts toward heated argument with no hierarchy term change in a version where a loud argument where hierarchy symbols do nothing. The scene is only honest once concessions are encoded through etiquette not blunt speech changes at least one irreversible choice and defeats the swap test 'flatten status hierarchy and remove staff-controlled access'.",
   "emotional_pressure_profile": {
-    "baseline": "The starting state is contained impatience. Characters want every gesture is simultaneously offer and threat resolved, but courtesy masking aggression dictates a pace that ignores their preferences. The resulting baseline is the friction of wanting to move faster than the environment allows.",
+    "baseline": "Before anyone commits, status protocol and gatekept service channels mediate conflict; everyone enters knowing that hospitality control and move rank through a concession the setting can ratify will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about courtesy masking aggression that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when every gesture is simultaneously offer and threat interacts with staff as intelligence network to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
-      "The ceiling: reputation damage outweighing physical harm removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
+      "Pressure spikes when concessions are encoded through etiquette not blunt speech blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once staff mediation can amplify or deny leverage exposes who actually understands luxury status spaces and who has only been acting confident.",
+      "The ceiling arrives when symbolic breach carries social penalty turns status negotiation into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
-      "Another easing: discovering allies among people who already know how to navigate courtesy masking aggression and are willing to share that knowledge."
+      "Relief becomes believable only after a character adapts to which rank signals convert directly into actionable advantage instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by move rank through a concession the setting can ratify and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "leather and aged wood absorbing sound and projecting permanence",
-    "staff movement choreographed to remain invisible until summoned",
-    "temperature precisely maintained to signal controlled environment"
+    "muted music and expensive silence",
+    "service choreography happening just off-screen",
+    "the concrete sign that which rank signals convert directly into actionable advantage has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Give bargaining for position, access, or authority through display and concession a false easy path, then let courtesy masking aggression expose why that path belongs to some other setting. What matters is not difficulty in the abstract but difficulty created by this exact environment.",
-    "Let staff as intelligence network invalidate the move that seemed smart one beat earlier. Good adaptation here should reveal character judgment, not just plot motion.",
-    "Let reputation damage outweighing physical harm braid together timing, movement, and emotional cost instead of treating them as separate lanes. Let characters feel trapped inside one logic, not three disconnected annoyances."
+    "The opening move should trade something concrete rather than emotional heat while hospitality control is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should make the room decide what counts as proof of a new hierarchy in a way that visibly answers staff mediation can amplify or deny leverage rather than treating the setting as background color.",
+    "The decisive follow-through should leave an artifact that later scenes can invoke or break so that which rank signals convert directly into actionable advantage remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "If everyone speaks as though standing were stable, staff as intelligence network has not been written into the interaction. This is the spot where environment and relationship stop pretending to be separate systems.",
-    "Build the conflict so reputation damage outweighing physical harm divides attention, timing, and acceptable risk in different ways for different people. The disagreement should survive paraphrase because its structure, not its wording, is different for each scene.",
-    "Make exit requiring permission rather than ability alter what counts as a reassuring gesture; the usual signals should stop traveling cleanly. That keeps the relationship damage specific rather than melodramatically generic."
+    "Authority should move through prestige signaling; characters need to give momentum to whoever can make concession expensive to retract instead of arguing as if any room would do.",
+    "The pressure point is which rank signals convert directly into actionable advantage, so people should treat politeness, threat, or procedure as separate bargaining currencies under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let the audience or system become part of the deal, because symbolic breach carries social penalty makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Carry forward who learned the working rules of courtesy masking aggression and who stayed ignorant. Later scenes should expose both impossible expertise and impossible innocence on this point.",
-    "Future interactions need to remember whether every gesture is simultaneously offer and threat redistributed loyalty, debt, embarrassment, or authority. Editors should be able to point to later beats that pay this off or contradict it.",
-    "The scene should leave material residue behind, and staff as intelligence network tells you which residue matters most. This is the anti-reset check for the chapter sequence that follows."
+    "Later chapters must keep the fact that later scenes must honor or violate the new terms explicitly; humiliation, favor, and who can still enter makes it impossible to treat this pair as self-contained.",
+    "The book should remember the concession artifact should keep resurfacing and the specific debt named in Continuity debt: new precedent hardens future bargaining asymmetry; specifically tied to how which rank signals convert directly into actionable advantage was resolved in-scene.",
+    "What cannot vanish afterward is that someone should keep testing whether the status shift was real, especially once concessions are encoded through etiquette not blunt speech starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though exclusive-area boundaries marking belonging politely accommodates identifying which audience actually determines the outcome instead of forcing it onto a different path. A draft that inventories exclusive-area boundaries marking belonging but lets identifying which audience actually determines the outcome proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; identifying which audience actually determines the outcome must collide with exclusive-area boundaries marking belonging to produce something that could not exist in another family. A version where identifying which audience actually determines the outcome succeeds on universal dynamics while exclusive-area boundaries marking belonging provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when exclusive-area boundaries marking belonging is catalogued without those details forcing a different version of identifying which audience actually determines the outcome. If every reference to exclusive-area boundaries marking belonging could be deleted without changing the outcome of identifying which audience actually determines the outcome, the scene was decorating rather than integrating."
+    "A bad version sounds like heated argument with no hierarchy term change in a version where a loud argument where hierarchy symbols do nothing; that is what this pair sounds like when hospitality control never actually changes the scene.",
+    "Reject a draft that passes the portability test in Apply swap 'flatten status hierarchy and remove staff-controlled access'. If concessions are encoded through etiquette not blunt speech and rank shift requires enforceable concession artifact remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: tone shift mislabeled as status shift plus a loud argument where hierarchy symbols do nothing / Do not treat status_negotiation as solved before concessions are encoded through etiquette not blunt speech is dramatized / 'heated argument with no hierarchy term change' with only luxury_status_space nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when bargaining for position, access, or authority through display and concession operates within luxury venues."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold which rank signals convert directly into actionable advantage without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in luxury venues starts losing track of how every gesture is simultaneously offer and threat."
+      "rationale": "Use this repair precedent when the draft drifts back toward heated argument with no hierarchy term change in a version where a loud argument where hierarchy symbols do nothing or drops the obligation in Downstream check for this pair: confirm concession artifact and invocation rights must be tracked and show how symbolic breach carries social penalty altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when identifying which audience actually determines the outcome produces its result without exclusive-area boundaries marking belonging having forced a different path than the default. Until exclusive-area boundaries marking belonging participates in the mechanics of identifying which audience actually determines the outcome rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
-    "repair_guidance": "The repair begins by identifying the beat where identifying which audience actually determines the outcome could succeed without exclusive-area boundaries marking belonging and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing exclusive-area boundaries marking belonging from the scene should collapse the mechanics of identifying which audience actually determines the outcome\u2014that is the test of successful repair."
+    "downstream_use": "Treat it as broken when the scene can still survive 'flatten status hierarchy and remove staff-controlled access' without changing its result; that means status negotiation never became load-bearing in luxury status spaces.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: new precedent hardens future bargaining asymmetry; specifically tied to how which rank signals convert directly into actionable advantage was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that staff mediation can amplify or deny leverage while rank shift requires enforceable concession artifact is still presented as solved so that concessions are encoded through etiquette not blunt speech and which rank signals convert directly into actionable advantage change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where identifying which audience actually determines the outcome meets exclusive-area boundaries marking belonging, the shaping instruction must specify how the environment changes the action's available tactics. If exclusive-area boundaries marking belonging can be dropped from the prompt without changing how identifying which audience actually determines the outcome plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around move rank through a concession the setting can ratify, and require one failure triggered by concessions are encoded through etiquette not blunt speech plus one adaptation that only works because luxury status spaces imposes which rank signals convert directly into actionable advantage."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how exclusive-area boundaries marking belonging reshaped the process of identifying which audience actually determines the outcome: what access changed, what knowledge shifted, what options closed. A note that strips out how exclusive-area boundaries marking belonging specifically altered identifying which audience actually determines the outcome cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm concession artifact and invocation rights must be tracked and show how symbolic breach carries social penalty altered later decisions and prove that the later narrative still answers the debt created by later scenes must honor or violate the new terms explicitly."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where identifying which audience actually determines the outcome proceeds without exclusive-area boundaries marking belonging visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where exclusive-area boundaries marking belonging was described but did not alter how identifying which audience actually determines the outcome resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward heated argument with no hierarchy term change in a version where a loud argument where hierarchy symbols do nothing; the fix is not extra atmosphere but a concrete answer to which rank signals convert directly into actionable advantage inside luxury status spaces."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-LUXS-STATUS-NEGOTIATION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-LUXS-STATUS-NEGOTIATION-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "curated density with deliberate spacing signaling status tiers",
   "class_or_institutional_signal": "invitation hierarchy, dress enforcement, and discretion expectations",
   "threat_profile": "social exposure destroying access permanently and retroactively",
-  "dialogue_effect": "Luxury dialogue is edited by aspiration: characters trim their speech to match the room's expectations, and the trimmings reveal what they cannot afford to say. Characters in status negotiation reveal their floor and ceiling through verbal behavior: how low they will go, how high they will reach, and where they pretend the limits are.",
-  "pacing_effect": "In high-end venues where wealth signals and invitation control shape access, acceleration is a tell\u2014characters who speed up reveal that they are losing control of the situation. The negotiation tempo makes patience a weapon: characters who can wait longest often extract the most, and the scene should make that endurance visible."
+  "dialogue_effect": "Dialogue should be shaped by the fact that people talk to preserve face while moving status underneath it. In this pair, every concession line is phrased for future quotation, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that luxury drag breaks into exposure spikes whenever service fails. the scene crawls while terms are set, then jumps when one side secures ratification, so the scene should feel as if which rank signals convert directly into actionable advantage is editing the stopwatch from beat to beat."
 }

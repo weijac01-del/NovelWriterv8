@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-EVIDENCE-SEARCH-V1",
-  "definition": "Searching for proof inside a ritual space means every object touched has protocol weight, and witnesses will remember which items were handled out of order. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014locating, securing, or interpreting physical proof under time pressure under conditions that make the standard approach impossible.",
+  "definition": "Here, evidence search in ceremonial-formal spaces only works when ritual sequence and witnessed legitimacy restrict improvisation changes how characters keep proof provisional and costly to interpret; the hinge is which participant can force action only because order legitimizes it.",
   "scene_family": "ceremonial_formal",
   "subtype": "evidence_search",
-  "environment_type": "ritual halls, sanctioned gatherings, and protocol-bound assemblies",
-  "narrative_function": "This record answers the question: what does locating, securing, or interpreting physical proof under time pressure look like when symbolic violations carrying legal weight is not atmosphere but operating constraint? A scene that correctly uses this record cannot be transplanted to another setting without rewriting all character decisions.",
+  "environment_type": "oath halls, funeral aisles, reception chambers, and protocol stages where legitimacy is performed in public, configured for keep proof provisional and costly to interpret",
+  "narrative_function": "This pair is for drafts where the chapter drifts toward perfect clue extraction with instant certainty in a version where private-feeling confrontation with no ritual legitimacy pressure. The scene is only honest once concessions become precedents under audience memory changes at least one irreversible choice and defeats the swap test 'strip ceremony and observer legitimacy from the encounter'.",
   "emotional_pressure_profile": {
-    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that each object found reframes what came before and simultaneously aware that symbolic violations carrying legal weight limits their response options. The resulting baseline is vigilance without action\u2014expensive, exhausting, unsustainable.",
+    "baseline": "Before anyone commits, ritual sequence and witnessed legitimacy restrict improvisation; everyone enters knowing that protocol order and keep proof provisional and costly to interpret will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about symbolic violations carrying legal weight that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when each object found reframes what came before interacts with audience memory functioning as court record to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
-      "The ceiling: witness hierarchy constraining who may speak removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
+      "Pressure spikes when turn order governs who can challenge whom blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once unsanctioned speech carries public breach cost exposes who actually understands ceremonial-formal spaces and who has only been acting confident.",
+      "The ceiling arrives when concessions become precedents under audience memory turns evidence search into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
-      "Another easing: discovering allies among people who already know how to navigate symbolic violations carrying legal weight and are willing to share that knowledge."
+      "Relief becomes believable only after a character adapts to which participant can force action only because order legitimizes it instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by keep proof provisional and costly to interpret and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "incense layered over sweat and cold stone",
-    "echoed footfalls on marble amplified by vaulted ceilings",
-    "candlelight cutting vertical shadows across processional lines"
+    "rank markers visible before faces",
+    "ritual music cutting off at the wrong instant",
+    "the concrete sign that which participant can force action only because order legitimizes it has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Give locating, securing, or interpreting physical proof under time pressure a false easy path, then let symbolic violations carrying legal weight expose why that path belongs to some other setting. A reader should feel the environment doing work, not posing for description.",
-    "Let audience memory functioning as court record invalidate the move that seemed smart one beat earlier. That residue is what keeps the action from resetting to generic competence.",
-    "Let witness hierarchy constraining who may speak braid together timing, movement, and emotional cost instead of treating them as separate lanes. A strong version leaves no doubt about which environmental force kept the scene coherent."
+    "The opening move should force a choice between preserving a trace and exploiting it while protocol order is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should make the search itself threaten the answer in a way that visibly answers unsanctioned speech carries public breach cost rather than treating the setting as background color.",
+    "The decisive follow-through should leave one inference unstable on purpose so that which participant can force action only because order legitimizes it remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "The interaction turns truthful when audience memory functioning as court record changes what counts as permission. This is the spot where environment and relationship stop pretending to be separate systems.",
-    "Treat witness hierarchy constraining who may speak as the source of rival obligations, not just rival opinions. The disagreement should survive paraphrase because its structure, not its wording, is different for each scene.",
-    "Show how protocol timing overriding urgency tempts each participant toward private insurance against collective failure. That keeps the relationship damage specific rather than melodramatically generic."
+    "Authority should move through witnessed legitimacy; characters need to separate the careful reader from the certainty addict instead of arguing as if any room would do.",
+    "The pressure point is which participant can force action only because order legitimizes it, so people should let confidence expose motive as well as method under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people turn interpretation into a status contest, because concessions become precedents under audience memory makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Carry forward who learned the working rules of symbolic violations carrying legal weight and who stayed ignorant. This is one of the places where setting-specific continuity becomes testable.",
-    "A strong continuity note records the human alignment changes caused by each object found reframes what came before, not just the event itself. Editors should be able to point to later beats that pay this off or contradict it.",
-    "A later scene should be able to trip over the residue left by audience memory functioning as court record. This is the anti-reset check for the chapter sequence that follows."
+    "Later chapters must keep the fact that later scenes must remember how the first inference was made; public precedent makes it impossible to treat this pair as self-contained.",
+    "The book should remember the found object should keep changing what older scenes mean and the specific debt named in Continuity debt: early inference debt must pressure later continuity; specifically tied to how which participant can force action only because order legitimizes it was resolved in-scene.",
+    "What cannot vanish afterward is that the chain of custody has to survive the chapter break, especially once turn order governs who can challenge whom starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though audience memory functioning as court record politely accommodates locating proof before conditions degrade instead of forcing it onto a different path. A draft that inventories audience memory functioning as court record but lets locating proof before conditions degrade proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; locating proof before conditions degrade must collide with audience memory functioning as court record to produce something that could not exist in another family. A version where locating proof before conditions degrade succeeds on universal dynamics while audience memory functioning as court record provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when audience memory functioning as court record is catalogued without those details forcing a different version of locating proof before conditions degrade. If every reference to audience memory functioning as court record could be deleted without changing the outcome of locating proof before conditions degrade, the scene was decorating rather than integrating."
+    "A bad version sounds like perfect clue extraction with instant certainty in a version where private-feeling confrontation with no ritual legitimacy pressure; that is what this pair sounds like when protocol order never actually changes the scene.",
+    "Reject a draft that passes the portability test in Apply swap 'strip ceremony and observer legitimacy from the encounter'. If turn order governs who can challenge whom and retrieval plus interpretation must retain ambiguity and contamination risk remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: treasure-hunt certainty disguised as investigation plus private-feeling confrontation with no ritual legitimacy pressure / Do not treat evidence_search as solved before turn order governs who can challenge whom is dramatized / 'perfect clue extraction with instant certainty' with only ceremonial_formal nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when locating, securing, or interpreting physical proof under time pressure operates within ritual halls."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold which participant can force action only because order legitimizes it without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in ritual halls starts losing track of how each object found reframes what came before."
+      "rationale": "Use this repair precedent when the draft drifts back toward perfect clue extraction with instant certainty in a version where private-feeling confrontation with no ritual legitimacy pressure or drops the obligation in Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how concessions become precedents under audience memory altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when locating proof before conditions degrade produces its result without audience memory functioning as court record having forced a different path than the default. Until audience memory functioning as court record participates in the mechanics of locating proof before conditions degrade rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this produces a scene where competence at locating, securing, or interpreting physical proof under time pressure is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "The repair begins by identifying the beat where locating proof before conditions degrade could succeed without audience memory functioning as court record and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing audience memory functioning as court record from the scene should collapse the mechanics of locating proof before conditions degrade\u2014that is the test of successful repair."
+    "downstream_use": "Treat it as broken when the scene can still survive 'strip ceremony and observer legitimacy from the encounter' without changing its result; that means evidence search never became load-bearing in ceremonial-formal spaces.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: early inference debt must pressure later continuity; specifically tied to how which participant can force action only because order legitimizes it was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that unsanctioned speech carries public breach cost while retrieval plus interpretation must retain ambiguity and contamination risk is still presented as solved so that unsanctioned speech carries public breach cost and which participant can force action only because order legitimizes it change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where locating proof before conditions degrade meets audience memory functioning as court record, the shaping instruction must specify how the environment changes the action's available tactics. If audience memory functioning as court record can be dropped from the prompt without changing how locating proof before conditions degrade plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around keep proof provisional and costly to interpret, and require one failure triggered by turn order governs who can challenge whom plus one adaptation that only works because ceremonial-formal spaces imposes which participant can force action only because order legitimizes it."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how audience memory functioning as court record reshaped the process of locating proof before conditions degrade: what access changed, what knowledge shifted, what options closed. A note that strips out how audience memory functioning as court record specifically altered locating proof before conditions degrade cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how concessions become precedents under audience memory altered later decisions and prove that the later narrative still answers the debt created by later scenes must remember how the first inference was made."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where locating proof before conditions degrade proceeds without audience memory functioning as court record visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where audience memory functioning as court record was described but did not alter how locating proof before conditions degrade resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward perfect clue extraction with instant certainty in a version where private-feeling confrontation with no ritual legitimacy pressure; the fix is not extra atmosphere but a concrete answer to which participant can force action only because order legitimizes it inside ceremonial-formal spaces."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-CERM-EVIDENCE-SEARCH-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-CERM-EVIDENCE-SEARCH-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "The formal register of ritual halls, sanctioned gatherings, and protocol-bound assemblies does not muffle conflict\u2014it channels it into narrower, more lethal forms of verbal maneuver. Search dialogue is operational first and emotional second\u2014characters speak to coordinate discovery, and personal stakes surface in the gaps.",
-  "pacing_effect": "Ritual timing creates a distinctive tempo\u2014in ritual halls, sanctioned gatherings, and protocol-bound assemblies, urgency must be expressed within the cadence the occasion permits. Search pacing is cumulative\u2014the tempo accelerates as evidence assembles, because each discovery makes the remaining gaps more urgent."
+  "dialogue_effect": "Dialogue should be shaped by the fact that every line can become a formal memory. In this pair, every interpretation line is also a confession of bias, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that turn order and ceremonial windows decide the clock. the search alternates between painstaking attention and sudden reframing when a clue changes value, so the scene should feel as if which participant can force action only because order legitimizes it is editing the stopwatch from beat to beat."
 }

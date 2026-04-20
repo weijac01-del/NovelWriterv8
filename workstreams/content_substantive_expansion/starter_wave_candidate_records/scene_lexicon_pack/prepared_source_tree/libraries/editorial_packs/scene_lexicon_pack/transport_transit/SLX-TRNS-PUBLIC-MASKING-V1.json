@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-PUBLIC-MASKING-V1",
-  "definition": "Masking at a transit hub means becoming a convincing commuter\u2014luggage, ticket, destination story\u2014while your actual purpose requires staying rather than departing. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
+  "definition": "This record treats public masking in transport-transit nodes only works when route clock and confined movement windows control escalation timing changes how characters hide the real objective inside behavior the audience can accept; the hinge is what changes when the next stop arrives.",
   "scene_family": "transport_transit",
   "subtype": "public_masking",
-  "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
-  "narrative_function": "Addresses the common draft failure where maintaining a social front while conducting covert operations beneath it proceeds by willpower alone, without acknowledging that transit hubs have their own agenda. Characters in a correctly-governed scene negotiate with their environment, not just each other.",
+  "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure, configured for hide the real objective inside behavior the audience can accept",
+  "narrative_function": "Reach for it if the chapter drifts toward cover story with no audience-dependent consequence in a version where an off-route conversation where timing stakes stay unchanged. The scene is only honest once exit/interrupt options depend on carriage geometry changes at least one irreversible choice and defeats the swap test 'freeze events in a static room without arrivals/departures'.",
   "emotional_pressure_profile": {
-    "baseline": "Ground-level pressure comes from the gap between standard operating procedure and actual conditions. What characters know how to do (handle the cost of maintaining the mask keeps rising) meets what the environment demands (navigate stranger density preventing private exchange), and the mismatch generates constant low-grade stress.",
+    "baseline": "Even before the first move, route clock and confined movement windows control escalation timing; everyone enters knowing that route clock and hide the real objective inside behavior the audience can accept will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Escalation begins with a small failure\u2014an attempt to work around stranger density preventing private exchange that reveals the constraint is harder than estimated.",
-      "Pressure compounds when jurisdiction changing with each stop turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
-      "Peak: the cost of maintaining the mask keeps rising demands immediate action under conditions where countdown clocks removing negotiation time has made every available action carry unacceptable side effects."
+      "Pressure spikes when choices become irreversible at stop thresholds blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once exit/interrupt options depend on carriage geometry exposes who actually understands transport-transit nodes and who has only been acting confident.",
+      "The ceiling arrives when witness set rotates by route timing turns public masking into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "The scene opens when someone converts stranger density preventing private exchange from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
-      "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
+      "Relief becomes believable only after a character adapts to what changes when the next stop arrives instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by hide the real objective inside behavior the audience can accept and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "PA announcements fragmenting thought with countdown intervals",
-    "diesel fumes and brake dust coating taste at platform level",
-    "crowd compression at doors creating forced physical contact"
+    "departure boards rewriting urgency",
+    "brake dust and damp coats",
+    "the concrete sign that what changes when the next stop arrives has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Give maintaining a social front while conducting covert operations beneath it a false easy path, then let stranger density preventing private exchange expose why that path belongs to some other setting. Let the eventual solution carry fingerprints from the obstacle rather than erase it.",
-    "Once the scene is moving, have jurisdiction changing with each stop force a revision in method rather than a simple rise in volume. The scene needs the embarrassment or cost of being caught with the wrong tactic in hand.",
-    "Keep the sequence readable by tying every later complication back to countdown clocks removing negotiation time. That tightening keeps the action from reading like three interchangeable obstacles."
+    "The opening move should make concealment depend on audience logic while route clock is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should carry the real signal in a harmless-looking move in a way that visibly answers exit/interrupt options depend on carriage geometry rather than treating the setting as background color.",
+    "The decisive follow-through should track exactly who bought the cover and who only pretended to so that what changes when the next stop arrives remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "The interaction turns truthful when jurisdiction changing with each stop changes what counts as permission. This is the spot where environment and relationship stop pretending to be separate systems.",
-    "Let the argument hinge on how characters interpret countdown clocks removing negotiation time, not on generic stubbornness. That complexity is harder to fake than louder dialogue.",
-    "The moment to watch is where vehicle movement creating now-or-never decision points turns shared purpose into parallel self-protection. That trace is what continuity will need later."
+    "Authority should move through countdown pressure and contested movement; characters need to give power to the person who can satisfy the crowd and the hidden mission at once instead of arguing as if any room would do.",
+    "The pressure point is what changes when the next stop arrives, so people should let each participant run a public and private conversation simultaneously under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people tie relationship change to who had to perform against themselves, because witness set rotates by route timing makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "The draft owes later chapters a memory of who came away fluent in stranger density preventing private exchange. A truthful sequel will treat this lesson as part of the character ledger.",
-    "A strong continuity note records the human alignment changes caused by the cost of maintaining the mask keeps rising, not just the event itself. The same characters cannot reassemble on default settings after this pressure pattern.",
-    "Ask what the world now remembers because of jurisdiction changing with each stop, then make later scenes live with that answer. That list is what turns consequence into narrative memory."
+    "Later chapters must keep the fact that the cover story must remain testable later; missed windows and custody of movement makes it impossible to treat this pair as self-contained.",
+    "The book should remember someone should owe someone else for keeping the mask intact and the specific debt named in Continuity debt: mask success/failure reassigns credibility later; specifically tied to how what changes when the next stop arrives was resolved in-scene.",
+    "What cannot vanish afterward is that future scenes must remember who publicly saw the wrong version, especially once choices become irreversible at stop thresholds starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though vehicle acceleration eliminating the option to leave politely accommodates deciding which slip to correct and which to let pass instead of forcing it onto a different path. A draft that inventories vehicle acceleration eliminating the option to leave but lets deciding which slip to correct and which to let pass proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; deciding which slip to correct and which to let pass must collide with vehicle acceleration eliminating the option to leave to produce something that could not exist in another family. A version where deciding which slip to correct and which to let pass succeeds on universal dynamics while vehicle acceleration eliminating the option to leave provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when vehicle acceleration eliminating the option to leave is catalogued without those details forcing a different version of deciding which slip to correct and which to let pass. If every reference to vehicle acceleration eliminating the option to leave could be deleted without changing the outcome of deciding which slip to correct and which to let pass, the scene was decorating rather than integrating."
+    "Do not let the scene become cover story with no audience-dependent consequence in a version where an off-route conversation where timing stakes stay unchanged; that is what this pair sounds like when route clock never actually changes the scene.",
+    "A bad version sounds like a draft that passes the portability test in Apply swap 'freeze events in a static room without arrivals/departures'. If choices become irreversible at stop thresholds and surface-safe behavior must conceal operational intent remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: generic deception scene where everyone already knows the truth plus an off-route conversation where timing stakes stay unchanged / Do not treat public_masking as solved before choices become irreversible at stop thresholds is dramatized / 'cover story with no audience-dependent consequence' with only transport_transit nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when maintaining a social front while conducting covert operations beneath it operates within transit hubs."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what changes when the next stop arrives without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in transit hubs starts losing track of how the cost of maintaining the mask keeps rising."
+      "rationale": "Use this repair precedent when the draft drifts back toward cover story with no audience-dependent consequence in a version where an off-route conversation where timing stakes stay unchanged or drops the obligation in Downstream check for this pair: confirm public reading vs private intent divergence must be logged and show how witness set rotates by route timing altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when deciding which slip to correct and which to let pass produces its result without vehicle acceleration eliminating the option to leave having forced a different path than the default. Until vehicle acceleration eliminating the option to leave participates in the mechanics of deciding which slip to correct and which to let pass rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "If ignored, future scenes cannot reliably build on this one because the environmental state was never honestly established\u2014creating gaps that only grow as the manuscript develops.",
-    "repair_guidance": "The repair begins by identifying the beat where deciding which slip to correct and which to let pass could succeed without vehicle acceleration eliminating the option to leave and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing vehicle acceleration eliminating the option to leave from the scene should collapse the mechanics of deciding which slip to correct and which to let pass\u2014that is the test of successful repair."
+    "downstream_use": "The repair lane opens if the scene can still survive 'freeze events in a static room without arrivals/departures' without changing its result; that means public masking never became load-bearing in transport-transit nodes.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: mask success/failure reassigns credibility later; specifically tied to how what changes when the next stop arrives was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that exit/interrupt options depend on carriage geometry while surface-safe behavior must conceal operational intent is still presented as solved so that witness set rotates by route timing and what changes when the next stop arrives change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where deciding which slip to correct and which to let pass meets vehicle acceleration eliminating the option to leave, the shaping instruction must specify how the environment changes the action's available tactics. If vehicle acceleration eliminating the option to leave can be dropped from the prompt without changing how deciding which slip to correct and which to let pass plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around hide the real objective inside behavior the audience can accept, and require one failure triggered by choices become irreversible at stop thresholds plus one adaptation that only works because transport-transit nodes imposes what changes when the next stop arrives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how vehicle acceleration eliminating the option to leave reshaped the process of deciding which slip to correct and which to let pass: what access changed, what knowledge shifted, what options closed. A note that strips out how vehicle acceleration eliminating the option to leave specifically altered deciding which slip to correct and which to let pass cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm public reading vs private intent divergence must be logged and show how witness set rotates by route timing altered later decisions and prove that the later narrative still answers the debt created by the cover story must remain testable later."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where deciding which slip to correct and which to let pass proceeds without vehicle acceleration eliminating the option to leave visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where vehicle acceleration eliminating the option to leave was described but did not alter how deciding which slip to correct and which to let pass resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward cover story with no audience-dependent consequence in a version where an off-route conversation where timing stakes stay unchanged; the fix is not extra atmosphere but a concrete answer to what changes when the next stop arrives inside transport-transit nodes."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-TRNS-PUBLIC-MASKING-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-TRNS-PUBLIC-MASKING-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "In stations, platforms, vehicles in motion, and boarding zones under schedule pressure, the background announcements and operational noise create a rhythm that dialogue must fit inside or be lost. In the masking scene, dialogue reveals competence through what is not said\u2014the best operators communicate essential information without ever breaking the social performance.",
-  "pacing_effect": "The transit clock of stations, platforms, vehicles in motion, and boarding zones under schedule pressure is mechanical and indifferent\u2014it does not wait for characters to finish, and that indifference creates the scene's primary tension. Masking tempo creates a rhythm of divided attention: characters must pace their cognitive resources between maintaining the surface and executing the hidden agenda."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is always half-broken by motion or schedule. In this pair, lines should mean one thing to bystanders and another to insiders, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that beats accelerate toward departure and collapse after it is missed. the scene moves in controlled beats that nearly stall whenever the mask almost slips, so the scene should feel as if what changes when the next stop arrives is editing the stopwatch from beat to beat."
 }

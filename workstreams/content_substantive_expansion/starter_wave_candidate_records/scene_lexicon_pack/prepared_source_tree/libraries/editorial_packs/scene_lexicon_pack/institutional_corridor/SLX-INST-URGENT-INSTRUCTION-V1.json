@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
-  "definition": "Issuing urgent commands in a corridor means fighting the institution's own tempo\u2014everything here is designed for measured process, and urgency reads as impropriety. Consequence here is environmental, not merely interpersonal\u2014what breaks, what's witnessed, and what the space remembers all outlast the characters' intentions.",
+  "definition": "What makes the pairing irreducible is that urgent instruction in institutional corridors only works when policy traceability and boundary access control govern speakable action changes how characters make command relay fail or succeed according to who can translate the order under pressure; the hinge is what can be said for record versus what must be implied.",
   "scene_family": "institutional_corridor",
   "subtype": "urgent_instruction",
-  "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
-  "narrative_function": "The editorial test this record enables: can the scene's key decision be explained without reference to form-filling as gatekeeping ritual? If yes, the scene is underwritten. The record provides the correction vector toward environmental integration.",
+  "environment_type": "hospital passages, courthouse back halls, checkpoint lanes, and administrative corridors where status rides on access, configured for make command relay fail or succeed according to who can translate the order under pressure",
+  "narrative_function": "It belongs in revision when the chapter drifts toward single barked order aligns everyone instantly in a version where a direct-speech hallway argument with no policy or logging consequences. The scene is only honest once movement depends on access authorization changes at least one irreversible choice and defeats the swap test 'remove documentation, observer liability, and boundary gates'.",
   "emotional_pressure_profile": {
-    "baseline": "Emotional baseline registers as over-awareness of surroundings. Characters in institutional buildings facing clarity degrades as urgency increases cannot afford to forget that form-filling as gatekeeping ritual is active\u2014that forgetting would create the exact vulnerability the scene is built to explore.",
+    "baseline": "At rest the scene is already loaded because policy traceability and boundary access control govern speakable action; everyone enters knowing that access control and make command relay fail or succeed according to who can translate the order under pressure will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "The first ratchet tightens when form-filling as gatekeeping ritual produces an outcome nobody anticipated\u2014the environment surprises the characters with its own logic.",
-      "Mid-scene pressure comes from other people's responses to logged movements creating audit trails\u2014the characters aren't the only ones adapting, and competing adaptations create new friction.",
-      "Maximum tension: the convergence of clarity degrades as urgency increases and jurisdictional boundaries splitting authority mid-conversation creates a moment where inaction and action both carry permanent consequences."
+      "Pressure spikes when language must survive record scrutiny blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once movement depends on access authorization exposes who actually understands institutional corridors and who has only been acting confident.",
+      "The ceiling arrives when noncompliant action leaves auditable residue turns urgent instruction into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Tension eases through information\u2014learning something specific about form-filling as gatekeeping ritual that transforms it from unpredictable threat to manageable constraint.",
-      "The second release point: a moment of unexpected cooperation from the environment, however brief, that proves the situation isn't purely adversarial."
+      "Relief becomes believable only after a character adapts to what can be said for record versus what must be implied instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by make command relay fail or succeed according to who can translate the order under pressure and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "fluorescent buzz and linoleum echo flattening emotional register",
-    "ID badge clicks at checkpoints punctuating movement rhythm",
-    "recycled air carrying institutional cleaning chemicals"
+    "badge readers and door seals",
+    "sanitizer or paper dust",
+    "the concrete sign that what can be said for record versus what must be implied has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Make the first attempt at issuing time-critical commands that must survive misinterpretation bounce off form-filling as gatekeeping ritual. When the workaround finally appears, it should feel specific to this place's habits and limits.",
-    "Use logged movements creating audit trails to break the plan mid-stride and make characters show how quickly they can reconfigure. That change is where the setting starts differentiating skill from wishful thinking.",
-    "The environment should create a chain reaction through jurisdictional boundaries splitting authority mid-conversation, not just a pile of unrelated hassles. That through-line is what turns pressure into structure."
+    "The opening move should split instruction into hearing, translation, and execution while access control is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should show where the space forces commands to change form in a way that visibly answers movement depends on access authorization rather than treating the setting as background color.",
+    "The decisive follow-through should preserve the misheard branch as later blame architecture so that what can be said for record versus what must be implied remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "If everyone speaks as though standing were stable, logged movements creating audit trails has not been written into the interaction. Readers should be able to infer the hierarchy without being told it in summary language.",
-    "Do not flatten disagreement into tone alone; use jurisdictional boundaries splitting authority mid-conversation to give each participant a different definition of the urgent thing. It also gives the disagreement a distinct internal logic.",
-    "Trust should fray along the fault line created by waiting time as bureaucratic weapon; suspicion needs a setting-specific reason to grow. Readers should sense that everyone has a reason, however ugly, for keeping one hand on the exit."
+    "Authority should move through procedural delay; characters need to shift authority toward the best translator rather than the loudest speaker instead of arguing as if any room would do.",
+    "The pressure point is what can be said for record versus what must be implied, so people should expose who admits confusion too late under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let compliance depend on whether the order fits the listener\u2019s local constraint, because noncompliant action leaves auditable residue makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Continuity breaks the moment a character behaves as though this scene taught nothing about form-filling as gatekeeping ritual. Ignore it and the story starts rewriting its own learning curve.",
-    "A strong continuity note records the human alignment changes caused by clarity degrades as urgency increases, not just the event itself. This is how later scenes avoid sliding back into default settings.",
-    "Save the practical consequences of logged movements creating audit trails, not just the feeling that something intense occurred. Without it, the draft cashes the scene for intensity and refuses the bill."
+    "Later chapters must keep the fact that future scenes must remember the misheard or delayed command; records, witnesses, and queue memory makes it impossible to treat this pair as self-contained.",
+    "The book should remember the transmission chain should stay auditable and the specific debt named in Continuity debt: misheard command branch creates future blame path; specifically tied to how what can be said for record versus what must be implied was resolved in-scene.",
+    "What cannot vanish afterward is that somebody should still be carrying blame for a command they half understood, especially once language must survive record scrutiny starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though reception desks functioning as confession booths politely accommodates managing the noise floor that threatens to swallow the message instead of forcing it onto a different path. A draft that inventories reception desks functioning as confession booths but lets managing the noise floor that threatens to swallow the message proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; managing the noise floor that threatens to swallow the message must collide with reception desks functioning as confession booths to produce something that could not exist in another family. A version where managing the noise floor that threatens to swallow the message succeeds on universal dynamics while reception desks functioning as confession booths provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when reception desks functioning as confession booths is catalogued without those details forcing a different version of managing the noise floor that threatens to swallow the message. If every reference to reception desks functioning as confession booths could be deleted without changing the outcome of managing the noise floor that threatens to swallow the message, the scene was decorating rather than integrating."
+    "The clich\u00e9 arrives when single barked order aligns everyone instantly in a version where a direct-speech hallway argument with no policy or logging consequences; that is what this pair sounds like when access control never actually changes the scene.",
+    "Avoid a draft that passes the portability test in Apply swap 'remove documentation, observer liability, and boundary gates'. If language must survive record scrutiny and time-critical instruction must survive receiver-specific reinterpretation remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: military-bark fantasy with zero transmission friction plus a direct-speech hallway argument with no policy or logging consequences / Do not treat urgent_instruction as solved before language must survive record scrutiny is dramatized / 'single barked order aligns everyone instantly' with only institutional_corridor nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when issuing time-critical commands that must survive misinterpretation operates within institutional buildings."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what can be said for record versus what must be implied without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in institutional buildings starts losing track of how clarity degrades as urgency increases."
+      "rationale": "Use this repair precedent when the draft drifts back toward single barked order aligns everyone instantly in a version where a direct-speech hallway argument with no policy or logging consequences or drops the obligation in Downstream check for this pair: confirm command transmission chain must remain auditable and show how noncompliant action leaves auditable residue altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when managing the noise floor that threatens to swallow the message produces its result without reception desks functioning as confession booths having forced a different path than the default. Until reception desks functioning as confession booths participates in the mechanics of managing the noise floor that threatens to swallow the message rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that institutional buildings never actually constrain anything.",
-    "repair_guidance": "The repair begins by identifying the beat where managing the noise floor that threatens to swallow the message could succeed without reception desks functioning as confession booths and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing reception desks functioning as confession booths from the scene should collapse the mechanics of managing the noise floor that threatens to swallow the message\u2014that is the test of successful repair."
+    "downstream_use": "Revision becomes mandatory when the scene can still survive 'remove documentation, observer liability, and boundary gates' without changing its result; that means urgent instruction never became load-bearing in institutional corridors.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: misheard command branch creates future blame path; specifically tied to how what can be said for record versus what must be implied was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that movement depends on access authorization while time-critical instruction must survive receiver-specific reinterpretation is still presented as solved so that noncompliant action leaves auditable residue and what can be said for record versus what must be implied change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where managing the noise floor that threatens to swallow the message meets reception desks functioning as confession booths, the shaping instruction must specify how the environment changes the action's available tactics. If reception desks functioning as confession booths can be dropped from the prompt without changing how managing the noise floor that threatens to swallow the message plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around make command relay fail or succeed according to who can translate the order under pressure, and require one failure triggered by language must survive record scrutiny plus one adaptation that only works because institutional corridors imposes what can be said for record versus what must be implied."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how reception desks functioning as confession booths reshaped the process of managing the noise floor that threatens to swallow the message: what access changed, what knowledge shifted, what options closed. A note that strips out how reception desks functioning as confession booths specifically altered managing the noise floor that threatens to swallow the message cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm command transmission chain must remain auditable and show how noncompliant action leaves auditable residue altered later decisions and prove that the later narrative still answers the debt created by future scenes must remember the misheard or delayed command."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where managing the noise floor that threatens to swallow the message proceeds without reception desks functioning as confession booths visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where reception desks functioning as confession booths was described but did not alter how managing the noise floor that threatens to swallow the message resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward single barked order aligns everyone instantly in a version where a direct-speech hallway argument with no policy or logging consequences; the fix is not extra atmosphere but a concrete answer to what can be said for record versus what must be implied inside institutional corridors."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-INST-URGENT-INSTRUCTION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-INST-URGENT-INSTRUCTION-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "queue density and waiting-room compression during peak hours",
   "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
   "threat_profile": "procedural denial carrying more force than physical obstruction",
-  "dialogue_effect": "The verbal economy of bureaucratic buildings with controlled access and jurisdictional boundaries is defensive: characters speak to protect position, limit liability, and control what enters the record. The instruction register makes repetition functional rather than rhetorical: characters repeat because being misheard has immediate physical consequences.",
-  "pacing_effect": "The rhythm of bureaucratic buildings with controlled access and jurisdictional boundaries should feel administered\u2014characters operate inside a timing structure that was designed for control, not for their convenience. Urgent-instruction pacing should feel like a sequence of committed actions: once started, each step must be completed before the next can begin."
+  "dialogue_effect": "Dialogue should be shaped by the fact that language risks becoming a file note. In this pair, orders sound fast but not clean because each listener hears a different burden inside them, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that the scene surges at openings in the system and drags when process reasserts itself. the scene sprints through relay windows and then drags through the consequence of one misunderstood beat, so the scene should feel as if what can be said for record versus what must be implied is editing the stopwatch from beat to beat."
 }

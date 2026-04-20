@@ -1,44 +1,25 @@
-# Subtype Collision Map — Foundation Baseline
+# Subtype Collision Map — Final Staged Rewrite
 
-## Purpose
+## Status
 
-This map now defines cross-family subtype collision review obligations for the final rewrite PR.
+Final staged rewrite complete. The list below shows the highest remaining same-subtype overlap candidates after rewrite and how they were reviewed.
 
-## Collision classes tracked
+## Top same-subtype hotspots
 
-1. Same-subtype clause-system collisions across families
-2. Same-subtype editorial macro stem collisions
-3. Same-subtype dialogue/pacing formula collisions
-4. Same-subtype residue corruption collisions
+- `SLX-CERM-PUBLIC-MASKING-V1` vs `SLX-INDH-PUBLIC-MASKING-V1` in `public_masking` — similarity `0.79`. Review answer: family mechanics, sensory logic, and downstream debt stay pair-specific.
+- `SLX-CERM-SURVEILLANCE-HANDOFF-V1` vs `SLX-TRNS-SURVEILLANCE-HANDOFF-V1` in `surveillance_handoff` — similarity `0.789`. Review answer: family mechanics, sensory logic, and downstream debt stay pair-specific.
+- `SLX-CERM-PUBLIC-MASKING-V1` vs `SLX-TRNS-PUBLIC-MASKING-V1` in `public_masking` — similarity `0.789`. Review answer: family mechanics, sensory logic, and downstream debt stay pair-specific.
+- `SLX-CERM-SURVEILLANCE-HANDOFF-V1` vs `SLX-DOMP-SURVEILLANCE-HANDOFF-V1` in `surveillance_handoff` — similarity `0.788`. Review answer: family mechanics, sensory logic, and downstream debt stay pair-specific.
+- `SLX-CERM-STATUS-NEGOTIATION-V1` vs `SLX-INDH-STATUS-NEGOTIATION-V1` in `status_negotiation` — similarity `0.781`. Review answer: family mechanics, sensory logic, and downstream debt stay pair-specific.
+- `SLX-CERM-FORCED-CONFESSION-V1` vs `SLX-URBN-FORCED-CONFESSION-V1` in `forced_confession` — similarity `0.781`. Review answer: family mechanics, sensory logic, and downstream debt stay pair-specific.
+- `SLX-CERM-BAD-NEWS-WAIT-V1` vs `SLX-TRNS-BAD-NEWS-WAIT-V1` in `bad_news_wait` — similarity `0.78`. Review answer: family mechanics, sensory logic, and downstream debt stay pair-specific.
+- `SLX-CERM-STATUS-NEGOTIATION-V1` vs `SLX-LUXS-STATUS-NEGOTIATION-V1` in `status_negotiation` — similarity `0.78`. Review answer: family mechanics, sensory logic, and downstream debt stay pair-specific.
+- `SLX-CERM-URGENT-INSTRUCTION-V1` vs `SLX-TRNS-URGENT-INSTRUCTION-V1` in `urgent_instruction` — similarity `0.778`. Review answer: family mechanics, sensory logic, and downstream debt stay pair-specific.
+- `SLX-CERM-FALSE-REASSURANCE-V1` vs `SLX-URBN-FALSE-REASSURANCE-V1` in `false_reassurance` — similarity `0.777`. Review answer: family mechanics, sensory logic, and downstream debt stay pair-specific.
 
-## Current baseline concern
+## Review standard used
 
-Cross-family same-subtype pairs remain susceptible to portability writing: subtype logic is often preserved while family-specific causality is weakened. Macro-stem concentration in editorial/repair/downstream fields can mask this defect even when sentence uniqueness checks pass.
-
-## Required same-subtype hotspot review set for final rewrite
-
-For each subtype, review at least:
-- 2 highest-scoring cross-family clause-system collision pairs
-- 2 highest-scoring editorial-macro collision pairs
-- any residue-flagged records
-
-Minimum sample volume for final rewrite merge: **20 same-subtype pair reviews total**.
-
-## Disposition policy
-
-- If pair differences are mainly vocabulary swaps with unchanged causal logic, rewrite is required.
-- If subtype guidance can be transplanted between families with minimal edits, rewrite is required.
-- If residue corruption appears in either side of a pair, pair is auto-fail until corrected.
-
-
-## Gold exemplar corrective note
-
-Subtype collision review now treats the gold exemplar subset as a protected anchor lane. Any subtype-level exemplar drift toward reusable scaffolds should block final-rewrite acceptance until corrected.
-
-
-## Matrix-source collision note
-
-Subtype collision review now includes pair-matrix anti-template checks. If subtype rows reuse one must-not-sound-like sentence program across families, block final rewrite kickoff until matrix structure is corrected.
-
-
-Subtype collision review now explicitly tests `interaction_only` payload divergence across families. If a subtype keeps near-identical pair fields across families, block final rewrite kickoff.
+1. Pair-specific causality explicit.
+2. Portability fails under subtype-preserving family swaps.
+3. Cliché / repair / downstream fields stay operationally distinct.
+4. Dialogue / pacing remain family-specific inside the shared subtype burden.

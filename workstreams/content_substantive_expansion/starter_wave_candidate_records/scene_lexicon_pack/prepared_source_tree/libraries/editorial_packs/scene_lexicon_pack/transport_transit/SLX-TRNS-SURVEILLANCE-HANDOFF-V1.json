@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Transferring surveillance at a transit hub is complicated by the subject's ability to board any departing vehicle\u2014the handoff must anticipate which platform, which door, which carriage. The dramatic specificity comes from how transferring observation responsibility without alerting the subject must happen inside transit hubs\u2014the setting reshapes what counts as success, failure, and consequence.",
+  "definition": "The scene becomes specific when surveillance handoff in transport-transit nodes only works when route clock and confined movement windows control escalation timing changes how characters treat transfer of watch or custody as the scene\u2019s main danger; the hinge is what changes when the next stop arrives.",
   "scene_family": "transport_transit",
   "subtype": "surveillance_handoff",
-  "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
-  "narrative_function": "A draft needs this record when transferring observation responsibility without alerting the subject reads as generic despite being set in transit hubs. The diagnostic question: does countdown clocks removing negotiation time actually redirect any character decision, or does it only appear in description? If only description, this record's correction applies.",
+  "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure, configured for treat transfer of watch or custody as the scene\u2019s main danger",
+  "narrative_function": "Bring this record in when the chapter drifts toward frictionless handoff with uninterrupted certainty in a version where an off-route conversation where timing stakes stay unchanged. The scene is only honest once choices become irreversible at stop thresholds changes at least one irreversible choice and defeats the swap test 'freeze events in a static room without arrivals/departures'.",
   "emotional_pressure_profile": {
-    "baseline": "Even before the scene's central problem sharpens, characters are already navigating countdown clocks removing negotiation time. This background pressure means the emotional floor is not neutral but loaded\u2014every interaction starts from a position of constrained freedom rather than open possibility.",
+    "baseline": "The room starts tilted because route clock and confined movement windows control escalation timing; everyone enters knowing that route clock and treat transfer of watch or custody as the scene\u2019s main danger will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Pressure rises when countdown clocks removing negotiation time stops being manageable background and starts actively interfering with the characters' primary objective.",
-      "The midpoint hardens when coordination gaps create vulnerability windows and vehicle movement creating now-or-never decision points collide\u2014what characters could previously handle as separate problems fuses into a single impossible demand.",
-      "Ceiling arrives when stranger density preventing private exchange reveals accumulated cost that characters have been ignoring\u2014the bill comes due simultaneously with the primary crisis."
+      "Pressure spikes when choices become irreversible at stop thresholds blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once exit/interrupt options depend on carriage geometry exposes who actually understands transport-transit nodes and who has only been acting confident.",
+      "The ceiling arrives when witness set rotates by route timing turns surveillance handoff into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Tension drops when characters stop fighting countdown clocks removing negotiation time and start incorporating it\u2014accepting the constraint paradoxically opens paths that resistance blocked.",
-      "A second release comes from honest naming\u2014characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
+      "Relief becomes believable only after a character adapts to what changes when the next stop arrives instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by treat transfer of watch or custody as the scene\u2019s main danger and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "PA announcements fragmenting thought with countdown intervals",
-    "diesel fumes and brake dust coating taste at platform level",
-    "crowd compression at doors creating forced physical contact"
+    "ticket barriers deciding pursuit",
+    "crowd surges forcing tactical contact",
+    "the concrete sign that what changes when the next stop arrives has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Treat transferring observation responsibility without alerting the subject as a crooked task whose shape is set by countdown clocks removing negotiation time. Let the eventual solution carry fingerprints from the obstacle rather than erase it.",
-    "Let vehicle movement creating now-or-never decision points invalidate the move that seemed smart one beat earlier. That change is where the setting starts differentiating skill from wishful thinking.",
-    "Let stranger density preventing private exchange braid together timing, movement, and emotional cost instead of treating them as separate lanes. That through-line is what turns pressure into structure."
+    "The opening move should force a choice between preserving coverage, speed, or deniability while route clock is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should mark the blind window as a real event, not a footnote in a way that visibly answers exit/interrupt options depend on carriage geometry rather than treating the setting as background color.",
+    "The decisive follow-through should carry the custody gap into later blame or tampering disputes so that what changes when the next stop arrives remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Let vehicle movement creating now-or-never decision points redraw rank in real time instead of leaving hierarchy fixed from the first line. The space should mediate credibility the same way it mediates movement.",
-    "Do not flatten disagreement into tone alone; use stranger density preventing private exchange to give each participant a different definition of the urgent thing. The disagreement should survive paraphrase because its structure, not its wording, is different for each scene.",
-    "Trust should fray along the fault line created by jurisdiction changing with each stop; suspicion needs a setting-specific reason to grow. That trace is what continuity will need later."
+    "Authority should move through countdown pressure and contested movement; characters need to move authority to whoever best names the cost of the unseen interval instead of arguing as if any room would do.",
+    "The pressure point is what changes when the next stop arrives, so people should let each participant frame the handoff as responsible, compromised, or opportunistic under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people attach trust damage to the logging, not only to the people, because witness set rotates by route timing makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "The draft owes later chapters a memory of who came away fluent in countdown clocks removing negotiation time. That memory can surface as competence, caution, or shame, but it cannot vanish.",
-    "Map how coordination gaps create vulnerability windows alters trust, leverage, and resentment across the cast. Call it a continuity issue whenever later dialogue assumes the old arrangement survived untouched.",
-    "Preserve the concrete leftovers tied to vehicle movement creating now-or-never decision points: witnesses, damage, spent cover, altered access, or changed timing. This is the anti-reset check for the chapter sequence that follows."
+    "Later chapters must keep the fact that later scenes must still be arguing about the gap; missed windows and custody of movement makes it impossible to treat this pair as self-contained.",
+    "The book should remember somebody should own the handoff even if nobody wants to and the specific debt named in Continuity debt: unseen interval ownership drives future dispute; specifically tied to how what changes when the next stop arrives was resolved in-scene.",
+    "What cannot vanish afterward is that what was missed or falsified must stay materially checkable, especially once choices become irreversible at stop thresholds starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though conductor authority overriding passenger disputes politely accommodates planning contingencies for unpredictable subject movement instead of forcing it onto a different path. A draft that inventories conductor authority overriding passenger disputes but lets planning contingencies for unpredictable subject movement proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; planning contingencies for unpredictable subject movement must collide with conductor authority overriding passenger disputes to produce something that could not exist in another family. A version where planning contingencies for unpredictable subject movement succeeds on universal dynamics while conductor authority overriding passenger disputes provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when conductor authority overriding passenger disputes is catalogued without those details forcing a different version of planning contingencies for unpredictable subject movement. If every reference to conductor authority overriding passenger disputes could be deleted without changing the outcome of planning contingencies for unpredictable subject movement, the scene was decorating rather than integrating."
+    "Reject frictionless handoff with uninterrupted certainty in a version where an off-route conversation where timing stakes stay unchanged; that is what this pair sounds like when route clock never actually changes the scene.",
+    "The clich\u00e9 arrives when a draft that passes the portability test in Apply swap 'freeze events in a static room without arrivals/departures'. If choices become irreversible at stop thresholds and observation control transfer must own blind-window risk remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: all-seeing surveillance myth with no transfer friction plus an off-route conversation where timing stakes stay unchanged / Do not treat surveillance_handoff as solved before choices become irreversible at stop thresholds is dramatized / 'frictionless handoff with uninterrupted certainty' with only transport_transit nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when transferring observation responsibility without alerting the subject operates within transit hubs."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold what changes when the next stop arrives without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in transit hubs starts losing track of how coordination gaps create vulnerability windows."
+      "rationale": "Use this repair precedent when the draft drifts back toward frictionless handoff with uninterrupted certainty in a version where an off-route conversation where timing stakes stay unchanged or drops the obligation in Downstream check for this pair: confirm custody timeline and gap interpretation must be preserved and show how witness set rotates by route timing altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when planning contingencies for unpredictable subject movement produces its result without conductor authority overriding passenger disputes having forced a different path than the default. Until conductor authority overriding passenger disputes participates in the mechanics of planning contingencies for unpredictable subject movement rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without this repair, the scene produces a portable beat that happens to be set in transit hubs\u2014structurally dishonest about what the location does to the action.",
-    "repair_guidance": "The repair begins by identifying the beat where planning contingencies for unpredictable subject movement could succeed without conductor authority overriding passenger disputes and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing conductor authority overriding passenger disputes from the scene should collapse the mechanics of planning contingencies for unpredictable subject movement\u2014that is the test of successful repair."
+    "downstream_use": "Send the draft back when the scene can still survive 'freeze events in a static room without arrivals/departures' without changing its result; that means surveillance handoff never became load-bearing in transport-transit nodes.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: unseen interval ownership drives future dispute; specifically tied to how what changes when the next stop arrives was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that exit/interrupt options depend on carriage geometry while observation control transfer must own blind-window risk is still presented as solved so that witness set rotates by route timing and what changes when the next stop arrives change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where planning contingencies for unpredictable subject movement meets conductor authority overriding passenger disputes, the shaping instruction must specify how the environment changes the action's available tactics. If conductor authority overriding passenger disputes can be dropped from the prompt without changing how planning contingencies for unpredictable subject movement plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around treat transfer of watch or custody as the scene\u2019s main danger, and require one failure triggered by choices become irreversible at stop thresholds plus one adaptation that only works because transport-transit nodes imposes what changes when the next stop arrives."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how conductor authority overriding passenger disputes reshaped the process of planning contingencies for unpredictable subject movement: what access changed, what knowledge shifted, what options closed. A note that strips out how conductor authority overriding passenger disputes specifically altered planning contingencies for unpredictable subject movement cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm custody timeline and gap interpretation must be preserved and show how witness set rotates by route timing altered later decisions and prove that the later narrative still answers the debt created by later scenes must still be arguing about the gap."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where planning contingencies for unpredictable subject movement proceeds without conductor authority overriding passenger disputes visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where conductor authority overriding passenger disputes was described but did not alter how planning contingencies for unpredictable subject movement resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward frictionless handoff with uninterrupted certainty in a version where an off-route conversation where timing stakes stay unchanged; the fix is not extra atmosphere but a concrete answer to what changes when the next stop arrives inside transport-transit nodes."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-TRNS-SURVEILLANCE-HANDOFF-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-TRNS-SURVEILLANCE-HANDOFF-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "surge compression at boarding moments, hollow between departures",
   "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
   "threat_profile": "missed connection permanently altering the available option space",
-  "dialogue_effect": "The moving register of stations, platforms, vehicles in motion, and boarding zones under schedule pressure means characters are literally being carried away from each conversation; what they say must land fast or not at all. In handoff scenes, verbal mistakes are not embarrassing, they are operationally lethal\u2014a single wrong word can blow the cover of everyone involved.",
-  "pacing_effect": "Schedule-bound tempo makes hesitation visible: characters in stations, platforms, vehicles in motion, and boarding zones under schedule pressure who wait too long miss the window the timetable briefly offered. Surveillance tempo creates a rhythm of anticipation: operatives are always pacing slightly ahead of the current moment, reading the target's next move before it happens."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is always half-broken by motion or schedule. In this pair, clarifications sound like defense briefs because the chain of custody is already under attack, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that beats accelerate toward departure and collapse after it is missed. tempo is ruled by overlap windows and the delay before anyone realizes what was missed, so the scene should feel as if what changes when the next stop arrives is editing the stopwatch from beat to beat."
 }

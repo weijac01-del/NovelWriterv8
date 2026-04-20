@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-URGENT-INSTRUCTION-V1",
-  "definition": "Issuing commands in wilderness means wind eats words, distance stretches response time, and a misunderstood direction can send someone off a cliff or into a river. The dramatic specificity comes from how issuing time-critical commands that must survive misinterpretation must happen inside open terrain\u2014the setting reshapes what counts as success, failure, and consequence.",
+  "definition": "What makes the pairing irreducible is that urgent instruction in wilderness exposure terrain only works when terrain, weather, and rescue latency dominate decision quality changes how characters make command relay fail or succeed according to who can translate the order under pressure; the hinge is how exposure clocks rewrite what is affordable.",
   "scene_family": "wilderness_exposure",
   "subtype": "urgent_instruction",
-  "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
-  "narrative_function": "Belongs in the editorial process when issuing time-critical commands that must survive misinterpretation sounds competent but could happen anywhere. The record insists on environmental entanglement\u2014supply limits creating zero-sum resource conflicts must appear in the scene's actual plot logic, not just its sensory layer.",
+  "environment_type": "ridge lines, forests, shorelines, canyons, and open ground where distance, weather, and terrain govern every move, configured for make command relay fail or succeed according to who can translate the order under pressure",
+  "narrative_function": "It belongs in revision when the chapter drifts toward single barked order aligns everyone instantly in a version where an exposed setting written like comfortable indoor dialogue. The scene is only honest once delay converts to exposure debt changes at least one irreversible choice and defeats the swap test 'relocate to controlled environment with immediate support access'.",
   "emotional_pressure_profile": {
-    "baseline": "Before the scene's own drama begins, characters are already spending effort on environmental management. supply limits creating zero-sum resource conflicts is the ongoing tax that drains resources before the central problem can claim them.",
+    "baseline": "At rest the scene is already loaded because terrain, weather, and rescue latency dominate decision quality; everyone enters knowing that survival arithmetic and make command relay fail or succeed according to who can translate the order under pressure will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Pressure rises when supply limits creating zero-sum resource conflicts stops being manageable background and starts actively interfering with the characters' primary objective.",
-      "The midpoint hardens when clarity degrades as urgency increases and isolation removing witness and rescue simultaneously collide\u2014what characters could previously handle as separate problems fuses into a single impossible demand.",
-      "Ceiling arrives when terrain dictating pace regardless of urgency reveals accumulated cost that characters have been ignoring\u2014the bill comes due simultaneously with the primary crisis."
+      "Pressure spikes when delay converts to exposure debt blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once communication/navigation uncertainty changes coordination exposes who actually understands wilderness exposure terrain and who has only been acting confident.",
+      "The ceiling arrives when resource triage outranks preference turns urgent instruction into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Tension drops when characters stop fighting supply limits creating zero-sum resource conflicts and start incorporating it\u2014accepting the constraint paradoxically opens paths that resistance blocked.",
-      "A second release comes from honest naming\u2014characters acknowledge the real cost aloud, which stops the accumulation of pretense-maintenance strain."
+      "Relief becomes believable only after a character adapts to how exposure clocks rewrite what is affordable instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by make command relay fail or succeed according to who can translate the order under pressure and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "wind stripping words before they reach the listener",
-    "ground texture changing underfoot without path markers",
-    "sky light shifting as the only reliable time signal"
+    "animal sign revealing who reads the terrain",
+    "wind or water erasing speech",
+    "the concrete sign that how exposure clocks rewrite what is affordable has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Give issuing time-critical commands that must survive misinterpretation a false easy path, then let supply limits creating zero-sum resource conflicts expose why that path belongs to some other setting. When the workaround finally appears, it should feel specific to this place's habits and limits.",
-    "A believable draft lets isolation removing witness and rescue simultaneously force substitution, not merely inconvenience. This is the beat where the scene proves the place can change the method.",
-    "Use terrain dictating pace regardless of urgency as the reason characters cannot solve one problem without feeding another. The scene should tighten, not sprawl, as this complication keeps making choices more expensive."
+    "The opening move should split instruction into hearing, translation, and execution while survival arithmetic is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should show where the space forces commands to change form in a way that visibly answers communication/navigation uncertainty changes coordination rather than treating the setting as background color.",
+    "The decisive follow-through should preserve the misheard branch as later blame architecture so that how exposure clocks rewrite what is affordable remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "If everyone speaks as though standing were stable, isolation removing witness and rescue simultaneously has not been written into the interaction. This is the spot where environment and relationship stop pretending to be separate systems.",
-    "Use terrain dictating pace regardless of urgency to show why coordination fails even when everyone understands the stakes. Let the environmental disagreement reshape alliances as well as tactics.",
-    "A convincing version lets weather foreclosure eliminating options mid-scene seed doubt before anyone openly lies. Once that incentive is visible, later fractures have somewhere honest to grow from."
+    "Authority should move through terrain literacy and distance from rescue; characters need to shift authority toward the best translator rather than the loudest speaker instead of arguing as if any room would do.",
+    "The pressure point is how exposure clocks rewrite what is affordable, so people should expose who admits confusion too late under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people let compliance depend on whether the order fits the listener\u2019s local constraint, because resource triage outranks preference makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Knowledge gained about supply limits creating zero-sum resource conflicts should become part of the cast map, not evaporate after the scene ends. Ignore it and the story starts rewriting its own learning curve.",
-    "Future interactions need to remember whether clarity degrades as urgency increases redistributed loyalty, debt, embarrassment, or authority. A changed alliance structure is one of the most portable-looking details unless continuity notes name it clearly.",
-    "Save the practical consequences of isolation removing witness and rescue simultaneously, not just the feeling that something intense occurred. A good continuity pass can verify these leftovers one by one."
+    "Later chapters must keep the fact that future scenes must remember the misheard or delayed command; gear loss, exposure, and what the landscape now knows makes it impossible to treat this pair as self-contained.",
+    "The book should remember the transmission chain should stay auditable and the specific debt named in Continuity debt: misheard command branch creates future blame path; specifically tied to how how exposure clocks rewrite what is affordable was resolved in-scene.",
+    "What cannot vanish afterward is that somebody should still be carrying blame for a command they half understood, especially once delay converts to exposure debt starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though shelter scarcity forcing shared space among adversaries politely accommodates building redundancy for partial misunderstanding instead of forcing it onto a different path. A draft that inventories shelter scarcity forcing shared space among adversaries but lets building redundancy for partial misunderstanding proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; building redundancy for partial misunderstanding must collide with shelter scarcity forcing shared space among adversaries to produce something that could not exist in another family. A version where building redundancy for partial misunderstanding succeeds on universal dynamics while shelter scarcity forcing shared space among adversaries provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when shelter scarcity forcing shared space among adversaries is catalogued without those details forcing a different version of building redundancy for partial misunderstanding. If every reference to shelter scarcity forcing shared space among adversaries could be deleted without changing the outcome of building redundancy for partial misunderstanding, the scene was decorating rather than integrating."
+    "The clich\u00e9 arrives when single barked order aligns everyone instantly in a version where an exposed setting written like comfortable indoor dialogue; that is what this pair sounds like when survival arithmetic never actually changes the scene.",
+    "Avoid a draft that passes the portability test in Apply swap 'relocate to controlled environment with immediate support access'. If delay converts to exposure debt and time-critical instruction must survive receiver-specific reinterpretation remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: military-bark fantasy with zero transmission friction plus an exposed setting written like comfortable indoor dialogue / Do not treat urgent_instruction as solved before delay converts to exposure debt is dramatized / 'single barked order aligns everyone instantly' with only wilderness_exposure nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when issuing time-critical commands that must survive misinterpretation operates within open terrain."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold how exposure clocks rewrite what is affordable without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in open terrain starts losing track of how clarity degrades as urgency increases."
+      "rationale": "Use this repair precedent when the draft drifts back toward single barked order aligns everyone instantly in a version where an exposed setting written like comfortable indoor dialogue or drops the obligation in Downstream check for this pair: confirm command transmission chain must remain auditable and show how resource triage outranks preference altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when building redundancy for partial misunderstanding produces its result without shelter scarcity forcing shared space among adversaries having forced a different path than the default. Until shelter scarcity forcing shared space among adversaries participates in the mechanics of building redundancy for partial misunderstanding rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without correction, the scene's aftermath misrepresents what open terrain would actually do to its participants\u2014either understating damage or overstating recovery capacity.",
-    "repair_guidance": "The repair begins by identifying the beat where building redundancy for partial misunderstanding could succeed without shelter scarcity forcing shared space among adversaries and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing shelter scarcity forcing shared space among adversaries from the scene should collapse the mechanics of building redundancy for partial misunderstanding\u2014that is the test of successful repair."
+    "downstream_use": "Revision becomes mandatory when the scene can still survive 'relocate to controlled environment with immediate support access' without changing its result; that means urgent instruction never became load-bearing in wilderness exposure terrain.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: misheard command branch creates future blame path; specifically tied to how how exposure clocks rewrite what is affordable was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that communication/navigation uncertainty changes coordination while time-critical instruction must survive receiver-specific reinterpretation is still presented as solved so that communication/navigation uncertainty changes coordination and how exposure clocks rewrite what is affordable change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where building redundancy for partial misunderstanding meets shelter scarcity forcing shared space among adversaries, the shaping instruction must specify how the environment changes the action's available tactics. If shelter scarcity forcing shared space among adversaries can be dropped from the prompt without changing how building redundancy for partial misunderstanding plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around make command relay fail or succeed according to who can translate the order under pressure, and require one failure triggered by delay converts to exposure debt plus one adaptation that only works because wilderness exposure terrain imposes how exposure clocks rewrite what is affordable."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how shelter scarcity forcing shared space among adversaries reshaped the process of building redundancy for partial misunderstanding: what access changed, what knowledge shifted, what options closed. A note that strips out how shelter scarcity forcing shared space among adversaries specifically altered building redundancy for partial misunderstanding cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm command transmission chain must remain auditable and show how resource triage outranks preference altered later decisions and prove that the later narrative still answers the debt created by future scenes must remember the misheard or delayed command."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where building redundancy for partial misunderstanding proceeds without shelter scarcity forcing shared space among adversaries visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where shelter scarcity forcing shared space among adversaries was described but did not alter how building redundancy for partial misunderstanding resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward single barked order aligns everyone instantly in a version where an exposed setting written like comfortable indoor dialogue; the fix is not extra atmosphere but a concrete answer to how exposure clocks rewrite what is affordable inside wilderness exposure terrain."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-WILD-URGENT-INSTRUCTION-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-WILD-URGENT-INSTRUCTION-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "Conversation in open terrain, forests, mountains, and locations where weather and distance dominate should feel rationed by the body's own limits: cold, exhaustion, and altitude all edit what characters can physically say. Urgent instruction speech should feel like a communication system under maximum load: every channel is in use, redundancy is eliminated, and the cost of transmission failure is real.",
-  "pacing_effect": "The rhythm of open terrain, forests, mountains, and locations where weather and distance dominate should feel organic and merciless\u2014the setting does not accelerate for climax or slow down for reflection. The instruction scene should pace itself as a controlled cascade: each action triggers the next, and the scene's tempo is the speed of that chain reaction."
+  "dialogue_effect": "Dialogue should be shaped by the fact that speech is stripped to what can survive fatigue, distance, and danger. In this pair, orders sound fast but not clean because each listener hears a different burden inside them, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that weather, daylight, and endurance\u2014not etiquette\u2014set the rhythm. the scene sprints through relay windows and then drags through the consequence of one misunderstood beat, so the scene should feel as if how exposure clocks rewrite what is affordable is editing the stopwatch from beat to beat."
 }

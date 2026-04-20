@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-FALSE-REASSURANCE-V1",
-  "definition": "Offering false comfort in a dangerous structure means pointing at solid-looking surfaces while knowing the load-bearing truth underneath. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014offering comfort that conceals genuine danger from the recipient under conditions that make the standard approach impossible.",
+  "definition": "The scene becomes specific when false reassurance in decayed-neglected interiors only works when structural fragility and service failure bound safe options changes how characters buy time with a lie that can be disproved by the setting; the hinge is which option disappears first when infrastructure fails.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "false_reassurance",
-  "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
-  "narrative_function": "Diagnoses scenes where atmosphere is high but constraint is low. The distinction matters: a scene can feel like condemned buildings without actually being shaped by them. This record requires the shaping, not just the feeling.",
+  "environment_type": "condemned rooms, abandoned wings, service tunnels, and failing interiors where infrastructure cannot be trusted, configured for buy time with a lie that can be disproved by the setting",
+  "narrative_function": "Bring this record in when the chapter drifts toward pep-talk reassurance with no contradiction cost in a version where a cosmetically grim scene where all tactics still work cleanly. The scene is only honest once visibility/retrieval reliability drops under decay changes at least one irreversible choice and defeats the swap test 'replace failing infrastructure with stable fully serviced interior'.",
   "emotional_pressure_profile": {
-    "baseline": "The starting state is contained impatience. Characters want the gap between stated safety and actual risk widens visibly resolved, but safe paths changing without warning dictates a pace that ignores their preferences. The resulting baseline is the friction of wanting to move faster than the environment allows.",
+    "baseline": "The room starts tilted because structural fragility and service failure bound safe options; everyone enters knowing that infrastructure failure and buy time with a lie that can be disproved by the setting will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about safe paths changing without warning that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when the gap between stated safety and actual risk widens visibly interacts with evidence degrading alongside the building to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
-      "The ceiling: occupants defending territory through knowledge of collapse zones removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
+      "Pressure spikes when pathing and timing obey structural risk blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once visibility/retrieval reliability drops under decay exposes who actually understands decayed-neglected interiors and who has only been acting confident.",
+      "The ceiling arrives when delays compound because tools/utilities fail turns false reassurance into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
-      "Another easing: discovering allies among people who already know how to navigate safe paths changing without warning and are willing to share that knowledge."
+      "Relief becomes believable only after a character adapts to which option disappears first when infrastructure fails instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by buy time with a lie that can be disproved by the setting and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "mold releasing spores when weight shifts a floorboard",
-    "water dripping from corroded pipes into unseen pools below",
-    "plaster dust drifting in any air movement near doorframes"
+    "lights that work only in bursts",
+    "flooring that complains under weight",
+    "the concrete sign that which option disappears first when infrastructure fails has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Start by letting safe paths changing without warning spoil the obvious route to offering comfort that conceals genuine danger from the recipient. Otherwise the draft is staging subtype business in borrowed scenery.",
-    "A believable draft lets evidence degrading alongside the building force substitution, not merely inconvenience. Good adaptation here should reveal character judgment, not just plot motion.",
-    "Use occupants defending territory through knowledge of collapse zones as the reason characters cannot solve one problem without feeding another. Let characters feel trapped inside one logic, not three disconnected annoyances."
+    "The opening move should stage comfort as an operational delay while infrastructure failure is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should show why the recipient cannot check the claim cleanly in a way that visibly answers visibility/retrieval reliability drops under decay rather than treating the setting as background color.",
+    "The decisive follow-through should record the lost time and credibility when truth catches up so that which option disappears first when infrastructure fails remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Treat evidence degrading alongside the building as the social physics of the scene; characters who ignore it should immediately lose leverage. That is what keeps the exchange from sounding portable across settings.",
-    "Build the conflict so occupants defending territory through knowledge of collapse zones divides attention, timing, and acceptable risk in different ways for different people. Let the environmental disagreement reshape alliances as well as tactics.",
-    "Make sound carrying unpredictably through damaged walls alter what counts as a reassuring gesture; the usual signals should stop traveling cleanly. Even brief suspicion should leave a measurable trace on later choices."
+    "Authority should move through who trusts the room enough to act; characters need to shift power toward the person who can weaponize calm instead of arguing as if any room would do.",
+    "The pressure point is which option disappears first when infrastructure fails, so people should force bystanders to choose whether to protect order or truth under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people track who noticed the contradiction first and stayed quiet, because delays compound because tools/utilities fail makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Future scenes need to remember the education delivered by safe paths changing without warning. Later scenes should expose both impossible expertise and impossible innocence on this point.",
-    "The aftermath of the gap between stated safety and actual risk widens visibly belongs in later scene behavior even when nobody names it aloud. The same characters cannot reassemble on default settings after this pressure pattern.",
-    "The scene should leave material residue behind, and evidence degrading alongside the building tells you which residue matters most. A good continuity pass can verify these leftovers one by one."
+    "Later chapters must keep the fact that later scenes must remember who trusted the lie; damage and access loss makes it impossible to treat this pair as self-contained.",
+    "The book should remember the disproved comfort should reappear as a blame path and the specific debt named in Continuity debt: trust placed in reassurance creates exposure liability; specifically tied to how which option disappears first when infrastructure fails was resolved in-scene.",
+    "What cannot vanish afterward is that the cost of delay must outlive the chapter, especially once pathing and timing obey structural risk starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though evidence degrading alongside the building politely accommodates choosing which truths to withhold and which to dilute instead of forcing it onto a different path. A draft that inventories evidence degrading alongside the building but lets choosing which truths to withhold and which to dilute proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; choosing which truths to withhold and which to dilute must collide with evidence degrading alongside the building to produce something that could not exist in another family. A version where choosing which truths to withhold and which to dilute succeeds on universal dynamics while evidence degrading alongside the building provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when evidence degrading alongside the building is catalogued without those details forcing a different version of choosing which truths to withhold and which to dilute. If every reference to evidence degrading alongside the building could be deleted without changing the outcome of choosing which truths to withhold and which to dilute, the scene was decorating rather than integrating."
+    "Reject pep-talk reassurance with no contradiction cost in a version where a cosmetically grim scene where all tactics still work cleanly; that is what this pair sounds like when infrastructure failure never actually changes the scene.",
+    "The clich\u00e9 arrives when a draft that passes the portability test in Apply swap 'replace failing infrastructure with stable fully serviced interior'. If pathing and timing obey structural risk and safety claim must conflict with evidence and delay protective action remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: comfort line that cannot be falsified plus a cosmetically grim scene where all tactics still work cleanly / Do not treat false_reassurance as solved before pathing and timing obey structural risk is dramatized / 'pep-talk reassurance with no contradiction cost' with only decayed_neglected_interior nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when offering comfort that conceals genuine danger from the recipient operates within condemned buildings."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold which option disappears first when infrastructure fails without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in condemned buildings starts losing track of how the gap between stated safety and actual risk widens visibly."
+      "rationale": "Use this repair precedent when the draft drifts back toward pep-talk reassurance with no contradiction cost in a version where a cosmetically grim scene where all tactics still work cleanly or drops the obligation in Downstream check for this pair: confirm reassurance claim must be testable against later evidence and show how delays compound because tools/utilities fail altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when choosing which truths to withhold and which to dilute produces its result without evidence degrading alongside the building having forced a different path than the default. Until evidence degrading alongside the building participates in the mechanics of choosing which truths to withhold and which to dilute rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
-    "repair_guidance": "The repair begins by identifying the beat where choosing which truths to withhold and which to dilute could succeed without evidence degrading alongside the building and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing evidence degrading alongside the building from the scene should collapse the mechanics of choosing which truths to withhold and which to dilute\u2014that is the test of successful repair."
+    "downstream_use": "Send the draft back when the scene can still survive 'replace failing infrastructure with stable fully serviced interior' without changing its result; that means false reassurance never became load-bearing in decayed-neglected interiors.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: trust placed in reassurance creates exposure liability; specifically tied to how which option disappears first when infrastructure fails was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that visibility/retrieval reliability drops under decay while safety claim must conflict with evidence and delay protective action is still presented as solved so that delays compound because tools/utilities fail and which option disappears first when infrastructure fails change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where choosing which truths to withhold and which to dilute meets evidence degrading alongside the building, the shaping instruction must specify how the environment changes the action's available tactics. If evidence degrading alongside the building can be dropped from the prompt without changing how choosing which truths to withhold and which to dilute plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around buy time with a lie that can be disproved by the setting, and require one failure triggered by pathing and timing obey structural risk plus one adaptation that only works because decayed-neglected interiors imposes which option disappears first when infrastructure fails."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how evidence degrading alongside the building reshaped the process of choosing which truths to withhold and which to dilute: what access changed, what knowledge shifted, what options closed. A note that strips out how evidence degrading alongside the building specifically altered choosing which truths to withhold and which to dilute cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm reassurance claim must be testable against later evidence and show how delays compound because tools/utilities fail altered later decisions and prove that the later narrative still answers the debt created by later scenes must remember who trusted the lie."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where choosing which truths to withhold and which to dilute proceeds without evidence degrading alongside the building visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where evidence degrading alongside the building was described but did not alter how choosing which truths to withhold and which to dilute resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward pep-talk reassurance with no contradiction cost in a version where a cosmetically grim scene where all tactics still work cleanly; the fix is not extra atmosphere but a concrete answer to which option disappears first when infrastructure fails inside decayed-neglected interiors."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-DECA-FALSE-REASSURANCE-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-DECA-FALSE-REASSURANCE-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "isolation punctuated by uncertain occupation nearby",
   "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
   "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
-  "dialogue_effect": "The disrepair of abandoned structures, condemned buildings, and neglect-degraded interiors makes every verbal exchange feel provisional; commitments are hard to enforce when the setting itself is falling apart. Characters offering reassurance they do not believe speak with detectable effort\u2014the dialogue should make visible the gap between the comforting surface and the uncertain interior.",
-  "pacing_effect": "Structural instability makes forward planning unreliable\u2014in abandoned structures, condemned buildings, and neglect-degraded interiors, the timeline shifts each time the building reveals another failure, forcing characters to replan on shorter horizons. The reassurance tempo creates an unstable rhythm: moments of calm that are visibly fragile, interrupted by flashes of the truth they are designed to conceal."
+  "dialogue_effect": "Dialogue should be shaped by the fact that the building interrupts every clean exchange. In this pair, comfort lines should sound just a shade smoother than the room deserves, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that progress stalls whenever another route or tool fails. the beat runs on borrowed time until contradiction snaps it shut, so the scene should feel as if which option disappears first when infrastructure fails is editing the stopwatch from beat to beat."
 }

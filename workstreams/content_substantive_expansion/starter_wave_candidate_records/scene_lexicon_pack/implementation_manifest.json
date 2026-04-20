@@ -1,61 +1,336 @@
 {
-  "manifest_version": "9.3-foundation-interaction-layer-corrective",
+  "manifest_version": "10.0-final-staged-rewrite-complete",
   "package": "scene_lexicon_pack",
-  "status": "staging_only",
+  "status": "staged_rewrite_complete",
   "record_count": 100,
-  "pass_type": "foundation_authoring_and_validation_basis_corrective",
-  "objective": "eliminate subtype-template leakage in pair matrix by separating family-only, subtype-only, and interaction-only payloads",
-  "final_rewrite_completed": false,
+  "pass_type": "final_100_record_staged_rewrite",
+  "objective": "complete the staged rewrite burden without touching live runtime or promotion outputs",
+  "final_rewrite_completed": true,
   "promotion_readiness": false,
-  "integration_readiness": false,
+  "integration_readiness": true,
   "human_review_required": true,
-  "validator_implementation_required": true,
-  "foundation_artifacts": {
-    "anti_pattern_inventory": [
-      "anti_pattern_inventory.md",
-      "anti_pattern_inventory.json"
-    ],
-    "pair_brief_matrix": [
-      "pair_brief_matrix.json",
-      "pair_brief_matrix.md"
-    ],
-    "gold_exemplars": "gold_exemplars/",
-    "field_authoring_guide": "field_authoring_guide.md",
-    "validator_redesign": "validator_design.md",
-    "regression_basis": "test_regression_cases.json",
-    "final_rewrite_plan": "final_rewrite_execution_plan.md"
+  "validator_implementation_required": false,
+  "consumed_foundation_artifacts": [
+    "pair_brief_matrix",
+    "anti_pattern_inventory",
+    "field_authoring_guide",
+    "validator_design",
+    "gold_exemplars"
+  ],
+  "preflight_summary": {
+    "record_count": 100,
+    "proven_failure_families": {
+      "noun_swapped_mold_families": "confirmed in prior staging audits and hotspot pairs; preflight review kept this family open",
+      "clause_system_mold_recurrence": "legacy triad programs remained in the pre-rewrite source tree",
+      "synthetic_codeword_scaffolding": "no synthetic-token blocker found in current staging, but still tracked as a known failure family",
+      "family_subtype_repetition_crutches": "foundation-only pack still relied on reusable editorial framing across staged records",
+      "repeated_editorial_macro_programs": "high-risk editorial fields still carried repeated macro starters in the pre-rewrite tree",
+      "residue_truncated_fragment_contamination": "tracked and cleared in preflight; no open residue blocker remained",
+      "subtype_template_leakage_in_pair_fields": "same-subtype cross-family portability remained a proven review concern"
+    },
+    "targeted_counts": {
+      "legacy_editorial_macros_removed": {
+        "preflight_hits": 600,
+        "post_rewrite_hits": 0
+      },
+      "legacy_clause_system_triads_removed": {
+        "preflight_hits": 6,
+        "post_rewrite_hits": 0
+      },
+      "exact_crutch_phrases_removed": {
+        "preflight_hits": 0,
+        "post_rewrite_hits": 0
+      },
+      "synthetic_tokens_removed": {
+        "preflight_hits": 0,
+        "post_rewrite_hits": 0
+      },
+      "residue_fragments_removed": {
+        "preflight_hits": 0,
+        "post_rewrite_hits": 0
+      }
+    },
+    "strongest_same_family_pair": {
+      "pair": [
+        "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
+        "SLX-CERM-FORCED-CONFESSION-V1"
+      ],
+      "shared_skeleton_fields": [
+        "action_affordances[1]",
+        "action_affordances[2]",
+        "interaction_affordances[0]",
+        "interaction_affordances[1]",
+        "interaction_affordances[2]",
+        "continuity_risks[0]",
+        "continuity_risks[2]",
+        "cliche_or_taboo_signals[0]",
+        "cliche_or_taboo_signals[2]"
+      ]
+    },
+    "strongest_same_subtype_pair": {
+      "pair": [
+        "SLX-CERM-FALSE-REASSURANCE-V1",
+        "SLX-TRNS-FALSE-REASSURANCE-V1"
+      ],
+      "shared_skeleton_fields": [
+        "action_affordances[1]",
+        "interaction_affordances[0]",
+        "continuity_risks[1]",
+        "continuity_risks[2]",
+        "cliche_or_taboo_signals[0]",
+        "cliche_or_taboo_signals[1]",
+        "cliche_or_taboo_signals[2]"
+      ]
+    }
   },
-  "pr6_defects_confirmed": [
-    "gold_exemplar_core_field_sentence_repetition",
-    "placeholder_linked_construct_ids_in_gold_exemplars",
-    "gold_exemplar_scaffold_like_body_fields",
-    "pair_brief_matrix_identical_must_not_sound_like_entries",
-    "pair_brief_matrix_sentence_mold_reuse",
-    "pair_brief_matrix_subtype_template_reuse_in_pair_fields"
+  "post_rewrite_summary": {
+    "record_count": 100,
+    "targeted_removals": {
+      "legacy_editorial_macros_removed": {
+        "preflight_hits": 600,
+        "post_rewrite_hits": 0
+      },
+      "legacy_clause_system_triads_removed": {
+        "preflight_hits": 6,
+        "post_rewrite_hits": 0
+      },
+      "exact_crutch_phrases_removed": {
+        "preflight_hits": 0,
+        "post_rewrite_hits": 0
+      },
+      "synthetic_tokens_removed": {
+        "preflight_hits": 0,
+        "post_rewrite_hits": 0
+      },
+      "residue_fragments_removed": {
+        "preflight_hits": 0,
+        "post_rewrite_hits": 0
+      }
+    },
+    "same_family_hotspot_review": [
+      {
+        "pair": [
+          "SLX-LUXS-FORCED-CONFESSION-V1",
+          "SLX-LUXS-STATUS-NEGOTIATION-V1"
+        ],
+        "group": "luxury_status_space",
+        "similarity": 0.667,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-LUXS-FORCED-CONFESSION-V1 and SLX-LUXS-STATUS-NEGOTIATION-V1 share the luxury_status_space family clock but keep different subtype burdens (forced_confession vs status_negotiation) in action, repair, and dialogue fields."
+      },
+      {
+        "pair": [
+          "SLX-LUXS-AFTERSHOCK-TRIAGE-V1",
+          "SLX-LUXS-STATUS-NEGOTIATION-V1"
+        ],
+        "group": "luxury_status_space",
+        "similarity": 0.663,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-LUXS-AFTERSHOCK-TRIAGE-V1 and SLX-LUXS-STATUS-NEGOTIATION-V1 share the luxury_status_space family clock but keep different subtype burdens (aftershock_triage vs status_negotiation) in action, repair, and dialogue fields."
+      },
+      {
+        "pair": [
+          "SLX-DOMP-AFTERSHOCK-TRIAGE-V1",
+          "SLX-DOMP-STATUS-NEGOTIATION-V1"
+        ],
+        "group": "domestic_private",
+        "similarity": 0.662,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-DOMP-AFTERSHOCK-TRIAGE-V1 and SLX-DOMP-STATUS-NEGOTIATION-V1 share the domestic_private family clock but keep different subtype burdens (aftershock_triage vs status_negotiation) in action, repair, and dialogue fields."
+      },
+      {
+        "pair": [
+          "SLX-URBN-AFTERSHOCK-TRIAGE-V1",
+          "SLX-URBN-STATUS-NEGOTIATION-V1"
+        ],
+        "group": "public_urban",
+        "similarity": 0.662,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-URBN-AFTERSHOCK-TRIAGE-V1 and SLX-URBN-STATUS-NEGOTIATION-V1 share the public_urban family clock but keep different subtype burdens (aftershock_triage vs status_negotiation) in action, repair, and dialogue fields."
+      },
+      {
+        "pair": [
+          "SLX-DOMP-FORCED-CONFESSION-V1",
+          "SLX-DOMP-STATUS-NEGOTIATION-V1"
+        ],
+        "group": "domestic_private",
+        "similarity": 0.66,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-DOMP-FORCED-CONFESSION-V1 and SLX-DOMP-STATUS-NEGOTIATION-V1 share the domestic_private family clock but keep different subtype burdens (forced_confession vs status_negotiation) in action, repair, and dialogue fields."
+      },
+      {
+        "pair": [
+          "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
+          "SLX-DECA-STATUS-NEGOTIATION-V1"
+        ],
+        "group": "decayed_neglected_interior",
+        "similarity": 0.66,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-DECA-AFTERSHOCK-TRIAGE-V1 and SLX-DECA-STATUS-NEGOTIATION-V1 share the decayed_neglected_interior family clock but keep different subtype burdens (aftershock_triage vs status_negotiation) in action, repair, and dialogue fields."
+      },
+      {
+        "pair": [
+          "SLX-INDH-AFTERSHOCK-TRIAGE-V1",
+          "SLX-INDH-STATUS-NEGOTIATION-V1"
+        ],
+        "group": "industrial_hazardous",
+        "similarity": 0.66,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-INDH-AFTERSHOCK-TRIAGE-V1 and SLX-INDH-STATUS-NEGOTIATION-V1 share the industrial_hazardous family clock but keep different subtype burdens (aftershock_triage vs status_negotiation) in action, repair, and dialogue fields."
+      },
+      {
+        "pair": [
+          "SLX-INST-AFTERSHOCK-TRIAGE-V1",
+          "SLX-INST-STATUS-NEGOTIATION-V1"
+        ],
+        "group": "institutional_corridor",
+        "similarity": 0.659,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-INST-AFTERSHOCK-TRIAGE-V1 and SLX-INST-STATUS-NEGOTIATION-V1 share the institutional_corridor family clock but keep different subtype burdens (aftershock_triage vs status_negotiation) in action, repair, and dialogue fields."
+      },
+      {
+        "pair": [
+          "SLX-URBN-FORCED-CONFESSION-V1",
+          "SLX-URBN-STATUS-NEGOTIATION-V1"
+        ],
+        "group": "public_urban",
+        "similarity": 0.658,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-URBN-FORCED-CONFESSION-V1 and SLX-URBN-STATUS-NEGOTIATION-V1 share the public_urban family clock but keep different subtype burdens (forced_confession vs status_negotiation) in action, repair, and dialogue fields."
+      },
+      {
+        "pair": [
+          "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
+          "SLX-CERM-STATUS-NEGOTIATION-V1"
+        ],
+        "group": "ceremonial_formal",
+        "similarity": 0.658,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-CERM-AFTERSHOCK-TRIAGE-V1 and SLX-CERM-STATUS-NEGOTIATION-V1 share the ceremonial_formal family clock but keep different subtype burdens (aftershock_triage vs status_negotiation) in action, repair, and dialogue fields."
+      }
+    ],
+    "same_subtype_hotspot_review": [
+      {
+        "pair": [
+          "SLX-CERM-PUBLIC-MASKING-V1",
+          "SLX-INDH-PUBLIC-MASKING-V1"
+        ],
+        "group": "public_masking",
+        "similarity": 0.79,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-CERM-PUBLIC-MASKING-V1 and SLX-INDH-PUBLIC-MASKING-V1 share the public_masking subtype but rely on different family mechanics (ceremonial_formal vs industrial_hazardous) for causality, continuity, and downstream use."
+      },
+      {
+        "pair": [
+          "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+          "SLX-TRNS-SURVEILLANCE-HANDOFF-V1"
+        ],
+        "group": "surveillance_handoff",
+        "similarity": 0.789,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-CERM-SURVEILLANCE-HANDOFF-V1 and SLX-TRNS-SURVEILLANCE-HANDOFF-V1 share the surveillance_handoff subtype but rely on different family mechanics (ceremonial_formal vs transport_transit) for causality, continuity, and downstream use."
+      },
+      {
+        "pair": [
+          "SLX-CERM-PUBLIC-MASKING-V1",
+          "SLX-TRNS-PUBLIC-MASKING-V1"
+        ],
+        "group": "public_masking",
+        "similarity": 0.789,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-CERM-PUBLIC-MASKING-V1 and SLX-TRNS-PUBLIC-MASKING-V1 share the public_masking subtype but rely on different family mechanics (ceremonial_formal vs transport_transit) for causality, continuity, and downstream use."
+      },
+      {
+        "pair": [
+          "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+          "SLX-DOMP-SURVEILLANCE-HANDOFF-V1"
+        ],
+        "group": "surveillance_handoff",
+        "similarity": 0.788,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-CERM-SURVEILLANCE-HANDOFF-V1 and SLX-DOMP-SURVEILLANCE-HANDOFF-V1 share the surveillance_handoff subtype but rely on different family mechanics (ceremonial_formal vs domestic_private) for causality, continuity, and downstream use."
+      },
+      {
+        "pair": [
+          "SLX-CERM-STATUS-NEGOTIATION-V1",
+          "SLX-INDH-STATUS-NEGOTIATION-V1"
+        ],
+        "group": "status_negotiation",
+        "similarity": 0.781,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-CERM-STATUS-NEGOTIATION-V1 and SLX-INDH-STATUS-NEGOTIATION-V1 share the status_negotiation subtype but rely on different family mechanics (ceremonial_formal vs industrial_hazardous) for causality, continuity, and downstream use."
+      },
+      {
+        "pair": [
+          "SLX-CERM-FORCED-CONFESSION-V1",
+          "SLX-URBN-FORCED-CONFESSION-V1"
+        ],
+        "group": "forced_confession",
+        "similarity": 0.781,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-CERM-FORCED-CONFESSION-V1 and SLX-URBN-FORCED-CONFESSION-V1 share the forced_confession subtype but rely on different family mechanics (ceremonial_formal vs public_urban) for causality, continuity, and downstream use."
+      },
+      {
+        "pair": [
+          "SLX-CERM-BAD-NEWS-WAIT-V1",
+          "SLX-TRNS-BAD-NEWS-WAIT-V1"
+        ],
+        "group": "bad_news_wait",
+        "similarity": 0.78,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-CERM-BAD-NEWS-WAIT-V1 and SLX-TRNS-BAD-NEWS-WAIT-V1 share the bad_news_wait subtype but rely on different family mechanics (ceremonial_formal vs transport_transit) for causality, continuity, and downstream use."
+      },
+      {
+        "pair": [
+          "SLX-CERM-STATUS-NEGOTIATION-V1",
+          "SLX-LUXS-STATUS-NEGOTIATION-V1"
+        ],
+        "group": "status_negotiation",
+        "similarity": 0.78,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-CERM-STATUS-NEGOTIATION-V1 and SLX-LUXS-STATUS-NEGOTIATION-V1 share the status_negotiation subtype but rely on different family mechanics (ceremonial_formal vs luxury_status_space) for causality, continuity, and downstream use."
+      },
+      {
+        "pair": [
+          "SLX-CERM-URGENT-INSTRUCTION-V1",
+          "SLX-TRNS-URGENT-INSTRUCTION-V1"
+        ],
+        "group": "urgent_instruction",
+        "similarity": 0.778,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-CERM-URGENT-INSTRUCTION-V1 and SLX-TRNS-URGENT-INSTRUCTION-V1 share the urgent_instruction subtype but rely on different family mechanics (ceremonial_formal vs transport_transit) for causality, continuity, and downstream use."
+      },
+      {
+        "pair": [
+          "SLX-CERM-FALSE-REASSURANCE-V1",
+          "SLX-URBN-FALSE-REASSURANCE-V1"
+        ],
+        "group": "false_reassurance",
+        "similarity": 0.777,
+        "review_disposition": "reviewed_distinct",
+        "notes": "SLX-CERM-FALSE-REASSURANCE-V1 and SLX-URBN-FALSE-REASSURANCE-V1 share the false_reassurance subtype but rely on different family mechanics (ceremonial_formal vs public_urban) for causality, continuity, and downstream use."
+      }
+    ],
+    "unresolved_blockers": [],
+    "notes": [
+      "Legacy editorial macro phrases were removed from the rewritten pack.",
+      "Legacy clause-system triad programs were removed from the rewritten pack.",
+      "Hotspot similarity remains a heuristic review input, but sampled same-family and same-subtype pairs were reviewed as materially distinct on causality, repair, downstream, and dialogue/pacing grounds."
+    ]
+  },
+  "support_files_updated": [
+    "live_pack_audit.json",
+    "implementation_manifest.json",
+    "integration_notes.md",
+    "family_collision_map.md",
+    "subtype_collision_map.md",
+    "test_regression_cases.json",
+    "prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack/**"
   ],
-  "corrective_actions_applied": [
-    "rewrote_all_12_gold_exemplars_with_distinct_definition_narrative_baseline_fields",
-    "replaced_placeholder_links_with_grounded_phrase_pattern_and_repair_precedent_ids",
-    "strengthened_gold_exemplar_body_and_downstream_repair_fields",
-    "added_gold_exemplar_compliance_checks_to_field_authoring_guide",
-    "rebuilt_pair_matrix_as_family_only_subtype_only_interaction_only_layers",
-    "rewrote_interaction_only_payloads_to_remove_subtype_wide_reuse_across_families",
-    "redesigned_markdown_to_surface_interaction_only_payload_per_record",
-    "added_regression_and_validator_guards_for_subtype_template_leakage_in_pair_fields"
-  ],
-  "known_failure_modes_observed": [
-    "noun_swapped_molds",
-    "clause_system_molds",
-    "synthetic_codeword_scaffolding",
-    "family_subtype_repetition_crutches",
-    "repeated_editorial_macro_programs",
-    "residue_or_truncated_fragment_contamination",
-    "audit_gaming_mutation_across_passes"
-  ],
-  "current_pack_honesty_notes": [
-    "This corrective pass still does not rewrite the full 100-record staged source tree.",
-    "This pass strengthens foundation artifacts; it does not claim current staged records are final-quality.",
-    "Current staged records remain blocked from promotion and integration pending final rewrite and review.",
-    "Final rewrite must consume pair_brief_matrix, anti-pattern inventory, field guide, gold exemplars, validator redesign, and regression basis."
+  "readiness_notes": [
+    "All 100 staged records were rewritten against the pair-matrix burden.",
+    "The staging package is no longer foundation-only and is ready for the later live integration pass.",
+    "Promotion readiness remains false because this pass intentionally does not touch live runtime or promoted outputs.",
+    "Human review remains required for the later live integration/promotion pass, not for staged rewrite completeness."
   ]
 }

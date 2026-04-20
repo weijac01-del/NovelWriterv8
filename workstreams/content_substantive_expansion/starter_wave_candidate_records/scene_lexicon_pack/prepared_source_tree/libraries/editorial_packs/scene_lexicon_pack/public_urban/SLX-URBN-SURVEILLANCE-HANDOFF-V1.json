@@ -2,91 +2,94 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Transferring surveillance on a busy street means using crowd flow as cover for position changes\u2014the subject disappearing into a mass of pedestrians at a crossing is the nightmare scenario. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014transferring observation responsibility without alerting the subject under conditions that make the standard approach impossible.",
+  "definition": "The scene becomes specific when surveillance handoff in public urban zones only works when public witness and surveillance visibility reshape leverage changes how characters treat transfer of watch or custody as the scene\u2019s main danger; the hinge is who controls the narrative once others observe.",
   "scene_family": "public_urban",
   "subtype": "surveillance_handoff",
-  "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
-  "narrative_function": "This record answers the question: what does transferring observation responsibility without alerting the subject look like when noise requiring physical closeness for private exchange is not atmosphere but operating constraint? A scene that correctly uses this record cannot be transplanted to another setting without rewriting all character decisions.",
+  "environment_type": "streets, plazas, storefront edges, civic blocks, and transit-adjacent sidewalks where witnesses are plentiful and loyalty is thin, configured for treat transfer of watch or custody as the scene\u2019s main danger",
+  "narrative_function": "Bring this record in when the chapter drifts toward frictionless handoff with uninterrupted certainty in a version where a private-room power exchange with no audience spillover. The scene is only honest once performative reading of behavior changes tactic selection changes at least one irreversible choice and defeats the swap test 'move scene to private sealed interior with no bystanders/cameras'.",
   "emotional_pressure_profile": {
-    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that coordination gaps create vulnerability windows and simultaneously aware that noise requiring physical closeness for private exchange limits their response options. The resulting baseline is vigilance without action\u2014expensive, exhausting, unsustainable.",
+    "baseline": "The room starts tilted because public witness and surveillance visibility reshape leverage; everyone enters knowing that territory and witness density and treat transfer of watch or custody as the scene\u2019s main danger will collide before anyone gets a clean decision.",
     "escalation_triggers": [
-      "Tension builds through knowledge\u2014characters learn something about noise requiring physical closeness for private exchange that retroactively changes the meaning of what they've already done.",
-      "Escalation sharpens when coordination gaps create vulnerability windows interacts with exit routes depending on traffic and pedestrian flow to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
-      "The ceiling: bystander phones recording without consent removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
+      "Pressure spikes when reputation cost alters concession value blocks the first sensible response and forces someone to show what they are willing to sacrifice.",
+      "Mid-scene tension hardens once performative reading of behavior changes tactic selection exposes who actually understands public urban zones and who has only been acting confident.",
+      "The ceiling arrives when evidence trails outlive the encounter turns surveillance handoff into a debt that later scenes will have to pay."
     ],
     "release_valves": [
-      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
-      "Another easing: discovering allies among people who already know how to navigate noise requiring physical closeness for private exchange and are willing to share that knowledge."
+      "Relief becomes believable only after a character adapts to who controls the narrative once others observe instead of pretending the room should behave like a neutral space.",
+      "A second release point appears when someone names the real cost created by treat transfer of watch or custody as the scene\u2019s main danger and changes tactics to match it."
     ]
   },
   "sensory_channels": [
-    "engine noise and vendor calls layering a baseline that masks close conversation",
-    "phone cameras catching movement before intent is clear",
-    "pedestrian flow creating and dissolving cover in seconds"
+    "sirens and traffic wash",
+    "camera poles and window glare",
+    "the concrete sign that who controls the narrative once others observe has just shifted in the scene\u2019s favor or against it"
   ],
   "action_affordances": [
-    "Start by letting noise requiring physical closeness for private exchange spoil the obvious route to transferring observation responsibility without alerting the subject. Success ought to look negotiated with the space, not imported from a neutral room.",
-    "A believable draft lets exit routes depending on traffic and pedestrian flow force substitution, not merely inconvenience. That residue is what keeps the action from resetting to generic competence.",
-    "Use bystander phones recording without consent as the reason characters cannot solve one problem without feeding another. A strong version leaves no doubt about which environmental force kept the scene coherent."
+    "The opening move should force a choice between preserving coverage, speed, or deniability while territory and witness density is actively narrowing the available route; if the first move survives unchanged, the family pressure is fake.",
+    "Mid-scene action should mark the blind window as a real event, not a footnote in a way that visibly answers performative reading of behavior changes tactic selection rather than treating the setting as background color.",
+    "The decisive follow-through should carry the custody gap into later blame or tampering disputes so that who controls the narrative once others observe remains legible after the scene ends."
   ],
   "interaction_affordances": [
-    "Status should shift because of exit routes depending on traffic and pedestrian flow, not because the draft announces who is in charge. That is what keeps the exchange from sounding portable across settings.",
-    "Treat bystander phones recording without consent as the source of rival obligations, not just rival opinions. Let the environmental disagreement reshape alliances as well as tactics.",
-    "Show how crowd momentum overriding individual intent tempts each participant toward private insurance against collective failure. Even brief suspicion should leave a measurable trace on later choices."
+    "Authority should move through opportunistic alliances; characters need to move authority to whoever best names the cost of the unseen interval instead of arguing as if any room would do.",
+    "The pressure point is who controls the narrative once others observe, so people should let each participant frame the handoff as responsible, compromised, or opportunistic under that exact constraint rather than through generic heat.",
+    "Interaction stays honest only when people attach trust damage to the logging, not only to the people, because evidence trails outlive the encounter makes everyone answer to a different version of the urgent thing."
   ],
   "continuity_risks": [
-    "Future scenes need to remember the education delivered by noise requiring physical closeness for private exchange. This is one of the places where setting-specific continuity becomes testable.",
-    "Track the relational afterimage of coordination gaps create vulnerability windows rather than treating it as a self-contained dramatic flourish. The same characters cannot reassemble on default settings after this pressure pattern.",
-    "A later scene should be able to trip over the residue left by exit routes depending on traffic and pedestrian flow. A good continuity pass can verify these leftovers one by one."
+    "Later chapters must keep the fact that later scenes must still be arguing about the gap; public retellings and who owns the block afterward makes it impossible to treat this pair as self-contained.",
+    "The book should remember somebody should own the handoff even if nobody wants to and the specific debt named in Continuity debt: unseen interval ownership drives future dispute; specifically tied to how who controls the narrative once others observe was resolved in-scene.",
+    "What cannot vanish afterward is that what was missed or falsified must stay materially checkable, especially once reputation cost alters concession value starts reshaping later trust or access."
   ],
   "cliche_or_taboo_signals": [
-    "The first taboo is environmental courtesy: writing the scene as though storefront awnings creating semi-private niches politely accommodates balancing proximity against detection risk instead of forcing it onto a different path. A draft that inventories storefront awnings creating semi-private niches but lets balancing proximity against detection risk proceed generically has committed exactly the error this taboo targets.",
-    "This record is not satisfied by subtype accuracy alone; balancing proximity against detection risk must collide with storefront awnings creating semi-private niches to produce something that could not exist in another family. A version where balancing proximity against detection risk succeeds on universal dynamics while storefront awnings creating semi-private niches provides only vocabulary is the clich\u00e9 this signal catches.",
-    "The prose goes false specifically when storefront awnings creating semi-private niches is catalogued without those details forcing a different version of balancing proximity against detection risk. If every reference to storefront awnings creating semi-private niches could be deleted without changing the outcome of balancing proximity against detection risk, the scene was decorating rather than integrating."
+    "Reject frictionless handoff with uninterrupted certainty in a version where a private-room power exchange with no audience spillover; that is what this pair sounds like when territory and witness density never actually changes the scene.",
+    "The clich\u00e9 arrives when a draft that passes the portability test in Apply swap 'move scene to private sealed interior with no bystanders/cameras'. If reputation cost alters concession value and observation control transfer must own blind-window risk remain unchanged, mark as false-portable\u2014if the family swap changes only nouns, the record has failed.",
+    "A bad version sounds like Cliche drift risk: all-seeing surveillance myth with no transfer friction plus a private-room power exchange with no audience spillover / Do not treat surveillance_handoff as solved before reputation cost alters concession value is dramatized / 'frictionless handoff with uninterrupted certainty' with only public_urban nouns sprinkled on top."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Supports the interaction strain when transferring observation responsibility without alerting the subject operates within city streets."
+      "rationale": "Use this pattern when the scene needs an interaction chassis sturdy enough to hold who controls the narrative once others observe without losing the family-specific leverage."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Relevant when scene continuity in city streets starts losing track of how coordination gaps create vulnerability windows."
+      "rationale": "Use this repair precedent when the draft drifts back toward frictionless handoff with uninterrupted certainty in a version where a private-room power exchange with no audience spillover or drops the obligation in Downstream check for this pair: confirm custody timeline and gap interpretation must be preserved and show how evidence trails outlive the encounter altered later decisions."
     }
   ],
   "repair_implication": {
-    "downstream_use": "This scene routes to repair when balancing proximity against detection risk produces its result without storefront awnings creating semi-private niches having forced a different path than the default. Until storefront awnings creating semi-private niches participates in the mechanics of balancing proximity against detection risk rather than merely surrounding it, the scene stays in the repair lane.",
-    "failure_if_ignored": "Skipping this produces a scene where competence at transferring observation responsibility without alerting the subject is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
-    "repair_guidance": "The repair begins by identifying the beat where balancing proximity against detection risk could succeed without storefront awnings creating semi-private niches and rewriting that beat so the environment becomes load-bearing. After the rewrite, removing storefront awnings creating semi-private niches from the scene should collapse the mechanics of balancing proximity against detection risk\u2014that is the test of successful repair."
+    "downstream_use": "Send the draft back when the scene can still survive 'move scene to private sealed interior with no bystanders/cameras' without changing its result; that means surveillance handoff never became load-bearing in public urban zones.",
+    "failure_if_ignored": "Ignoring the defect lets later chapters sidestep Continuity debt: unseen interval ownership drives future dispute; specifically tied to how who controls the narrative once others observe was resolved in-scene and lie about who understood the setting, who paid for delay, or who now owns the aftermath.",
+    "repair_guidance": "Rewrite the first beat identified by Rewrite when the first decisive beat ignores that performative reading of behavior changes tactic selection while observation control transfer must own blind-window risk is still presented as solved so that reputation cost alters concession value and who controls the narrative once others observe change the tactic on the page. After revision, the family swap should break this specific pair rather than leave the same outcome standing."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "When prompting scenes where balancing proximity against detection risk meets storefront awnings creating semi-private niches, the shaping instruction must specify how the environment changes the action's available tactics. If storefront awnings creating semi-private niches can be dropped from the prompt without changing how balancing proximity against detection risk plays out, the instruction was too abstract."
+      "guidance": "Prompt the pair around treat transfer of watch or custody as the scene\u2019s main danger, and require one failure triggered by reputation cost alters concession value plus one adaptation that only works because public urban zones imposes who controls the narrative once others observe."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity notes for this record must capture how storefront awnings creating semi-private niches reshaped the process of balancing proximity against detection risk: what access changed, what knowledge shifted, what options closed. A note that strips out how storefront awnings creating semi-private niches specifically altered balancing proximity against detection risk cannot serve as a downstream contradiction check."
+      "guidance": "Diagnostics should preserve Downstream check for this pair: confirm custody timeline and gap interpretation must be preserved and show how evidence trails outlive the encounter altered later decisions and prove that the later narrative still answers the debt created by later scenes must still be arguing about the gap."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial attention should focus on the paragraph where balancing proximity against detection risk proceeds without storefront awnings creating semi-private niches visibly constraining the action\u2014that is where the defect lives. The revision target is the beat where storefront awnings creating semi-private niches was described but did not alter how balancing proximity against detection risk resolved."
+      "guidance": "Editorial review should target the paragraph drifting toward frictionless handoff with uninterrupted certainty in a version where a private-room power exchange with no audience spillover; the fix is not extra atmosphere but a concrete answer to who controls the narrative once others observe inside public urban zones."
     }
   ],
   "support_strength": "medium",
   "provenance": {
-    "source": "repo_staging_corrective_pass_pr27",
+    "source": "scene_lexicon_pack_final_staged_rewrite",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_body_scaffold_collision_audit",
+    "method": "manual_reauthoring_guided_by_pair_matrix_anti_patterns_validator_design_and_gold_exemplars",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Sixth corrective staging rewrite for SLX-URBN-SURVEILLANCE-HANDOFF-V1; targeted body-field reauthoring to remove triad recipes, same-family scaffolds, same-subtype scaffolds, and repeatable repair/editorial macros."
+    "notes": "Final staged rewrite for SLX-URBN-SURVEILLANCE-HANDOFF-V1: interaction_only burden from the pair matrix drove the rewrite, anti-pattern inventory blocked portable phrasing, validator-design review questions shaped audit checks, and gold exemplars anchored field thickness."
   },
   "genre_overlays": [
     "literary_realism",
@@ -98,6 +101,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "The street imposes a honesty filter\u2014in streets, markets, plazas, and mixed-use blocks with constant witness churn, elaborate deception is harder because the environment keeps interrupting the performance. Handoff dialogue runs on timing: the information must be transferred in the window the situation provides, and that window is set by the target's behavior, not the operatives' preference.",
-  "pacing_effect": "Public tempo forces commitment: characters in streets, markets, plazas, and mixed-use blocks with constant witness churn who hesitate visibly lose the window the crowd briefly offered. Handoff pacing is governed by the target's pattern: the scene moves when the subject moves, stalls when the subject stalls, and the operatives must absorb that externally imposed rhythm."
+  "dialogue_effect": "Dialogue should be shaped by the fact that people talk with one ear on the crowd. In this pair, clarifications sound like defense briefs because the chain of custody is already under attack, and the wrong speaker can make the scene sound portable within a single exchange.",
+  "pacing_effect": "Pacing should follow the reality that tempo follows crowd shifts, signal changes, and who can hold ground for one more minute. tempo is ruled by overlap windows and the delay before anyone realizes what was missed, so the scene should feel as if who controls the narrative once others observe is editing the stopwatch from beat to beat."
 }
