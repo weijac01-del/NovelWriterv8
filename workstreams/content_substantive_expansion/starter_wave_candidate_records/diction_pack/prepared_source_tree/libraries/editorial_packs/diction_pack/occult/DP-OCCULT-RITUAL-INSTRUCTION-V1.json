@@ -1,0 +1,130 @@
+{
+  "record_id": "DP-OCCULT-RITUAL-INSTRUCTION-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "occult",
+  "subdomain": "ritual_instruction_and_taboo_sequence",
+  "register_scope": "layered initiatory register for taboo procedure, named forces, and consequence-bound symbolic action",
+  "reader_facing_goal": "Keep ritual instruction procedural, taboo-aware, and materially anchored so occult scenes sound like rule-bound practice rather than generic spirituality.",
+  "definition": "Occult-ritual diction for scenes where initiates perform ordered symbolic actions, invoke named forces, and navigate taboo under explicit consequence logic rather than communal consolation.",
+  "core_terms": [
+    "seal",
+    "ward",
+    "offering sequence",
+    "binding name",
+    "threshold water",
+    "taboo clause"
+  ],
+  "support_terms": [
+    "ase",
+    "orisa title",
+    "ancestor token",
+    "counter-sign",
+    "backlash mark"
+  ],
+  "confusable_terms": [
+    "devotional prayer vs operative invocation",
+    "gothic atmosphere vs consequence-bound rite"
+  ],
+  "terms_to_translate_for_reader": [
+    "ase",
+    "cooling offering"
+  ],
+  "terms_to_avoid_or_limit": [
+    "sermonic comfort language",
+    "invented spooky syllables with no procedural meaning"
+  ],
+  "insider_usage_pattern": [
+    "Insiders speak as though sequence errors have consequences that can be named, measured, and punished.",
+    "Authority is marked by permission to name a force, withhold a name, or authorize the next step in the rite.",
+    "Material anchors—water, powder, salt, blade, breath—carry the sacred logic so the rite never floats free of action."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should translate ritual language through sequence, bodily sensation, and the failure consequence of getting a step wrong.",
+    "Named cosmology terms should be introduced through context and action, not through glossary dumping or embarrassed hedging.",
+    "Keep awe and mystery, but let the reader understand what must happen next and what backlash follows if it does not."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should correct sequence breaches, ask permission around restricted names, and warn with concrete fallout rather than moral lecture.",
+    "Instruction belongs in imperative clusters tied to steps, tools, and thresholds, not in general inspirational speech.",
+    "Blessings or invocations can appear, but they must still push the procedure forward or contain the danger."
+  ],
+  "density_guidance": "layered",
+  "false_note_signals": [
+    "occult scenes sound like generic prayer meetings with no taboo, sequence, or named-force discipline",
+    "ritual language becomes all atmosphere and no material action, backlash, or permission structure"
+  ],
+  "authenticity_rules": [
+    "Tie each symbolic term to a step, tool, or stated backlash consequence so the rite remains operational.",
+    "Use named cosmology terms with confidence and context; do not turn them into ornamental exotic garnish."
+  ],
+  "collocations": [
+    "seal the threshold",
+    "cool the water first",
+    "do not name it"
+  ],
+  "status_markers": [
+    "initiate corrected",
+    "taboo nearly breached"
+  ],
+  "tone_variants": [
+    "ceremonial-precise",
+    "ominous-instructional"
+  ],
+  "genre_bias": [
+    "dark_fantasy",
+    "occult_thriller"
+  ],
+  "historical_or_period_notes": [
+    "Candidate influence comes from Yoruba-inflected maritime ritual material but the record is generalized into a governed occult lane with explicit anti-caricature safeguards."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-MSC-CULT-V1",
+      "relation": "tone_alignment",
+      "rationale": "Cult soft-control voice supports initiatory correction, taboo enforcement, and intimate authority in ritual instruction scenes."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-WORLD-HIGH-PUBLIC-V1",
+      "relation": "repair_route",
+      "rationale": "World-rule breach repair is the right route when rite language stops enforcing consequence and breaks the setting’s occult logic."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to recover sequence precision, named-force discipline, and backlash logic in ritual scenes.",
+    "failure_if_ignored": "Occult scenes collapse into mood-piece mysticism or devotional speech, leaving the rite socially and cosmologically toothless.",
+    "repair_guidance": "Rebuild step order, permission language, and material anchors before polishing atmosphere; the ritual must work or fail for knowable reasons."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt rite scenes through preparation, naming permission, ordered action, and stated backlash so the occult register behaves like practice."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject occult prose that could be mistaken for a sermon because it lacks step order, taboo handling, or materially grounded consequence."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "When ritual diction goes hazy, restore the tool, the threshold, the forbidden name, and the exact cost of crossing the rule."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "staging_diction_occult_cosmology_rewrite",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/occult/DP-OCCULT-RITUAL-INSTRUCTION-V1.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/candidate_records.json#dp_yoruba_mythic_maritime_ritual_diction_v1"
+    ],
+    "notes": "Staging rewrite preserves the occult slot and responsibly reuses the Yoruba-inflected ritual candidate as source pressure for named-force confidence, sea/body materiality, and anti-vibe procedural rigor."
+  }
+}

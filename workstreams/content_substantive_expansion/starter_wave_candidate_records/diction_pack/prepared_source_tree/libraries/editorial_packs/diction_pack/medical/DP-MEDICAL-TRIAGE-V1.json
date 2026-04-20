@@ -1,0 +1,129 @@
+{
+  "record_id": "DP-MEDICAL-TRIAGE-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "medical",
+  "subdomain": "emergency_triage_and_handoff",
+  "register_scope": "balanced urgent register for stabilization, provisional assessment, and closed-loop handoff communication",
+  "reader_facing_goal": "Keep triage talk precise on body state, urgency sorting, and handoff thresholds while translating stakes for non-clinicians.",
+  "definition": "Medical-triage diction for emergency scenes where clinicians stabilize, sort urgency, and hand off provisional information under bounded uncertainty rather than issuing military orders or system diagnostics.",
+  "core_terms": [
+    "airway",
+    "vitals",
+    "stabilize",
+    "triage level",
+    "handoff",
+    "working differential"
+  ],
+  "support_terms": [
+    "satting low",
+    "line placed",
+    "reassess in five",
+    "pain scale",
+    "transfer alert"
+  ],
+  "confusable_terms": [
+    "command bark vs closed-loop handoff",
+    "diagnostic certainty vs provisional differential"
+  ],
+  "terms_to_translate_for_reader": [
+    "hemodynamically stable",
+    "expectant"
+  ],
+  "terms_to_avoid_or_limit": [
+    "battlefield-command swagger",
+    "techno-systems jargon divorced from body state"
+  ],
+  "insider_usage_pattern": [
+    "Insiders compress condition, intervention, and next threshold into rapid status updates.",
+    "Clinical certainty is carefully bounded; staff distinguish what is observed, suspected, and still pending.",
+    "Authority shows up as reassessment cadence and handoff discipline, not as absolute command rhetoric."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should translate shorthand through visible body change, patient comfort, and family consequence.",
+    "Keep pressure in stabilization sequence, limited time, and resource sorting rather than in battlefield spectacle.",
+    "Non-clinician reactions can clarify terminology so the scene stays readable without flattening expertise."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should alternate between clinician shorthand and plain-language explanations for patients, relatives, or new staff.",
+    "Check-back confirmation matters because handoff accuracy is a core part of this register.",
+    "Orders should sound provisional and body-specific—what to do next, for whom, and why now."
+  ],
+  "density_guidance": "balanced",
+  "false_note_signals": [
+    "medical scenes sound like mission briefings with objective language but no patient-state qualifiers",
+    "clinicians speak in definitive diagnoses without showing reassessment thresholds or uncertainty discipline"
+  ],
+  "authenticity_rules": [
+    "State current body status plus next reassessment trigger whenever using compressed clinical shorthand.",
+    "Translate at least one technical term into patient consequence whenever non-clinicians are present in the scene."
+  ],
+  "collocations": [
+    "airway secured",
+    "watch the pressure",
+    "handoff at bedside"
+  ],
+  "status_markers": [
+    "patient downgraded",
+    "handoff completed"
+  ],
+  "tone_variants": [
+    "urgent-careful",
+    "steady-reassuring"
+  ],
+  "genre_bias": [
+    "hospital_drama",
+    "disaster_fiction"
+  ],
+  "historical_or_period_notes": [
+    "Emergency-care diction that privileges provisional clarity over heroic certainty."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-EXH-MEDIC-V1",
+      "relation": "tone_alignment",
+      "rationale": "Medic voice supports concise triage speech shaped by load, reassessment, and patient-facing translation under pressure."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-MEDIUM-HOLDING-V1",
+      "relation": "repair_route",
+      "rationale": "Medium diction repair fits medical scenes that remain structurally intact but lose their body-state specificity and handoff discipline."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to recover stabilization sequence, provisional assessment, and bedside translation in emergency scenes.",
+    "failure_if_ignored": "Medical beats become militarized urgency or decorative jargon, severing language from the patient’s changing condition.",
+    "repair_guidance": "Restore body-status shorthand, reassessment triggers, and clear handoff loops before polishing emotional tone."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt emergency scenes through observed status, intervention taken, and the next reassessment threshold so triage stays embodied."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject “medical” prose that could fit a command tent or control room because it lacks patient-state language and handoff checks."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "When triage diction drifts, reinsert bedside updates, provisional wording, and the exact moment the team hands off the case."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "staging_diction_medical_handoff_rewrite",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/medical/DP-MEDICAL-TRIAGE-V1.json"
+    ],
+    "notes": "Staging rewrite preserves the governed medical slot and strengthens its patient-state, uncertainty, and handoff identity so it cannot be mistaken for military command or speculative systems talk."
+  }
+}

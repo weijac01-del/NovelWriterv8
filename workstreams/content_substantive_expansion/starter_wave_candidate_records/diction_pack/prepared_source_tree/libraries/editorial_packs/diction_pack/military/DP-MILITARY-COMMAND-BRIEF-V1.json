@@ -1,0 +1,130 @@
+{
+  "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "military",
+  "subdomain": "command_brief_and_contingency",
+  "register_scope": "lean command register for mission objective, timing windows, route control, and deviation authority",
+  "reader_facing_goal": "Keep command brief language objective-driven, rank-shaped, and contingency-aware without drifting into medical handoff or speculative engineering diagnostics.",
+  "definition": "Military-command diction for briefings and field updates where mission intent, timing windows, route checkpoints, and deviation authority organize speech under operational pressure.",
+  "core_terms": [
+    "objective",
+    "window",
+    "route",
+    "readiness",
+    "fallback line",
+    "confirm"
+  ],
+  "support_terms": [
+    "ROE",
+    "hold point",
+    "recon pass",
+    "resupply lag",
+    "casualty count"
+  ],
+  "confusable_terms": [
+    "clinical handoff vs command confirmation",
+    "system calibration vs mission readiness"
+  ],
+  "terms_to_translate_for_reader": [
+    "ROE",
+    "hold point"
+  ],
+  "terms_to_avoid_or_limit": [
+    "engineering-trace monologues",
+    "swagger slogans with no task, route, or authority information"
+  ],
+  "insider_usage_pattern": [
+    "Insiders phrase directives as objective plus timing plus confirmation requirement, with little wasted connective tissue.",
+    "Status reports prioritize route, readiness, losses, and authority for deviation.",
+    "Fatigue may color the texture, but the register still works by contingent action rather than memoir reflection."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should translate acronyms and brief codes through movement, exposure, and chain-of-command consequence.",
+    "Keep pressure in windows closing, units repositioning, and fallback logic—not in abstract systems explanation.",
+    "Use concrete terrain or supply friction sparingly to sharpen the brief, not to turn it into descriptive war memoir."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should use call-and-response confirmation, corrective brevity, and explicit authority markers for deviations.",
+    "Orders belong to task sequence, route, or rules of engagement rather than to motivational speeches.",
+    "Questions should ask for status, route condition, or fallback choice, not for philosophical justification."
+  ],
+  "density_guidance": "lean",
+  "false_note_signals": [
+    "briefings sound like medical updates about bodies instead of missions, routes, and authority",
+    "military scenes describe stress beautifully but omit objective, window, confirmation, or fallback language"
+  ],
+  "authenticity_rules": [
+    "State objective, timing, and confirmation or fallback logic for any operational directive that matters to scene control.",
+    "Anchor authority in who may change route, break formation, or alter rules; rank must govern deviation, not just volume."
+  ],
+  "collocations": [
+    "confirm the window",
+    "hold the line here",
+    "fallback on my mark"
+  ],
+  "status_markers": [
+    "route updated",
+    "deviation authorized"
+  ],
+  "tone_variants": [
+    "compressed-command",
+    "battle-worn-formal"
+  ],
+  "genre_bias": [
+    "war_novel",
+    "military_thriller"
+  ],
+  "historical_or_period_notes": [
+    "Built for command brief and retreat-pressure scenes; the Waugh-derived retreat candidate informed fatigue-and-terrain texture without converting this slot into memoir description."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-CMD-FIELD-LEADER-V1",
+      "relation": "tone_alignment",
+      "rationale": "Field-leader voice reinforces mission sequencing, checkback phrasing, and authority under moving terrain pressure."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+      "relation": "repair_route",
+      "rationale": "High-public diction repair fits command scenes that publicly lose route and confirmation precision under stress."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to restore mission objective, route, and confirmation language in military briefs, updates, or retreat-turn scenes.",
+    "failure_if_ignored": "Military speech turns either clinical or cinematic, losing the chain-of-command logic that makes briefings operational.",
+    "repair_guidance": "Rebuild around objective-window-fallback triads first, then add terrain or fatigue detail only where it sharpens command consequence."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt command scenes through objective, route state, and who can authorize the fallback so orders feel operational from the first line."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject military prose that could fit a hospital or reactor room because it lacks mission windows, confirmation loops, or authority boundaries."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "When command diction slackens, reinsert route updates, explicit confirmation calls, and the permission structure for deviation or retreat."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "staging_diction_command_brief_retreat_rewrite",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/military/DP-MILITARY-COMMAND-BRIEF-V1.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/candidate_records.json#dp_waugh_elevated_plainspoken_war_retreat_diction_v1"
+    ],
+    "notes": "Staging rewrite preserves the military slot while using the retreat candidate only for terrain-and-fatigue pressure cues; the record remains a real command brief register, not war memoir description."
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "bad_word_list_only_record": {
+    "description": "Record has terms but no operational diction behavior.",
+    "expected_failure_rules": [
+      "reject_word_list_only_diction_records",
+      "reject_weak_confusable_translate_avoid_systems"
+    ],
+    "payload": {
+      "record_id": "DP-FAKE-WORDLIST-V1",
+      "core_terms": [
+        "claim",
+        "theory",
+        "method",
+        "frame",
+        "citation",
+        "debate"
+      ],
+      "support_terms": [
+        "study",
+        "paper",
+        "article",
+        "scholar"
+      ],
+      "insider_usage_pattern": [
+        "Uses smart words.",
+        "Uses smart words.",
+        "Uses smart words."
+      ],
+      "narrator_usage_pattern": [
+        "Narrator uses smart words.",
+        "Narrator uses smart words.",
+        "Narrator uses smart words."
+      ],
+      "dialogue_usage_pattern": [
+        "Dialogue uses smart words.",
+        "Dialogue uses smart words.",
+        "Dialogue uses smart words."
+      ]
+    }
+  },
+  "bad_interchangeable_usage_patterns": {
+    "description": "Insider, narrator, and dialogue fields are the same shell with slot substitutions.",
+    "expected_failure_rules": [
+      "reject_interchangeable_usage_patterns",
+      "reject_domain_swapped_template_shells"
+    ],
+    "records": [
+      "DP-LEGAL-TRIAL-PREP-V1",
+      "DP-BUREAUCRATIC-CASEWORK-V1"
+    ],
+    "pattern_shell": "This register uses formal language to handle important matters carefully and precisely."
+  },
+  "bad_domain_swapped_repair_scaffold": {
+    "description": "Repair implication reuses one shell and swaps only domain nouns.",
+    "expected_failure_rules": [
+      "reject_domain_swapped_template_shells",
+      "reject_repair_scaffold_shell_reuse"
+    ],
+    "shell": "Use this record to restore DOMAIN specificity. If ignored, scenes become generic. Repair by reintroducing domain terms, then fixing tone.",
+    "records": [
+      "DP-MEDICAL-TRIAGE-V1",
+      "DP-MILITARY-COMMAND-BRIEF-V1",
+      "DP-SPECULATIVE-TECHNICAL-V1"
+    ]
+  },
+  "bad_domain_swapped_downstream_use": {
+    "description": "Downstream guidance reuses one shell across unrelated lanes.",
+    "expected_failure_rules": [
+      "reject_downstream_use_shell_reuse"
+    ],
+    "shell": "Prompt DOMAIN scenes by enforcing this record's main vocabulary and rejecting generic alternatives.",
+    "records": [
+      "DP-ACADEMIC-THEORETICAL-V1",
+      "DP-ARISTOCRATIC-COURTLY-V1",
+      "DP-RURAL-MANUAL-LABOR-V1"
+    ]
+  },
+  "bad_linked_construct_rationale_shell_reuse": {
+    "description": "Linked-construct rationales are pack-wide templates with only record IDs swapped.",
+    "expected_failure_rules": [
+      "reject_linked_construct_rationale_shell_reuse",
+      "reject_lazy_provenance_templates"
+    ],
+    "voice_shell": "This diction record uses VP-<ID> because that voice sounds right for the domain.",
+    "repair_shell": "This diction record uses PREC-<ID> because that repair precedent fixes diction drift in the domain."
+  },
+  "bad_overlap_legal_bureaucratic_academic": {
+    "description": "Three records can all fit the same line because none names its real domain mechanics.",
+    "expected_failure_rules": [
+      "resolve_legal_bureaucratic_academic_overlap"
+    ],
+    "bad_shared_terms": [
+      "framework",
+      "process",
+      "review",
+      "argument",
+      "evidence",
+      "policy"
+    ]
+  },
+  "bad_overlap_medical_military_speculative": {
+    "description": "Urgent technical language is reused without body-state, mission, or mechanism distinctions.",
+    "expected_failure_rules": [
+      "resolve_medical_military_speculative_overlap"
+    ],
+    "bad_shared_terms": [
+      "status",
+      "readiness",
+      "system check",
+      "confirm",
+      "stabilize",
+      "window"
+    ]
+  },
+  "bad_overlap_occult_religious": {
+    "description": "Sacred diction blurs ritual procedure and devotional care.",
+    "expected_failure_rules": [
+      "resolve_occult_religious_overlap"
+    ],
+    "bad_shared_terms": [
+      "invoke",
+      "blessing",
+      "holy water",
+      "forgive",
+      "sacred name",
+      "mercy"
+    ]
+  },
+  "bad_overlap_criminal_street": {
+    "description": "Street-power scene uses criminal-deal mechanics instead of access brokerage.",
+    "expected_failure_rules": [
+      "resolve_criminal_street_overlap"
+    ],
+    "bad_shared_terms": [
+      "drop",
+      "connect",
+      "owed",
+      "weight",
+      "name",
+      "pickup"
+    ]
+  },
+  "bad_aristocratic_generic_formality": {
+    "description": "Courtly record can be moved into any formal office scene unchanged.",
+    "expected_failure_rules": [
+      "resolve_aristocratic_generic_formality_overlap"
+    ],
+    "bad_shared_terms": [
+      "sir",
+      "madam",
+      "with respect",
+      "meeting",
+      "protocol"
+    ]
+  },
+  "bad_rural_generic_plainspoken": {
+    "description": "Rural record uses plain language but no labor knowledge.",
+    "expected_failure_rules": [
+      "resolve_rural_plainspoken_overlap"
+    ],
+    "bad_shared_terms": [
+      "ain't",
+      "reckon",
+      "hard work",
+      "folks",
+      "plain truth"
+    ]
+  }
+}

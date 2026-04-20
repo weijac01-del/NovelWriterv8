@@ -1,0 +1,129 @@
+{
+  "record_id": "DP-RURAL-MANUAL-LABOR-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "rural",
+  "subdomain": "manual_labor_pragmatics_and_weather",
+  "register_scope": "lean-to-balanced practical register for tool use, material response, weather timing, and bodily know-how",
+  "reader_facing_goal": "Keep labor-shaped rural diction concrete, unsentimental, and tool-aware so it never collapses into generic plainspoken roughness.",
+  "definition": "Rural-manual-labor diction for scenes where work is organized through tools, weather, load, wear, and bodily technique rather than through vague folksiness or accent performance.",
+  "core_terms": [
+    "fence line",
+    "feed run",
+    "grease fitting",
+    "weather turn",
+    "load chain",
+    "tool edge"
+  ],
+  "support_terms": [
+    "rut",
+    "hay loft",
+    "soil bite",
+    "axle hum",
+    "glove leather"
+  ],
+  "confusable_terms": [
+    "plain talk vs ignorance",
+    "country accent performance vs work knowledge"
+  ],
+  "terms_to_translate_for_reader": [
+    "running the line",
+    "throw a chain"
+  ],
+  "terms_to_avoid_or_limit": [
+    "bumper-sticker folksiness",
+    "generic rough slang with no task logic"
+  ],
+  "insider_usage_pattern": [
+    "Insiders describe work through tool condition, weather timing, and how material pushes back on the body.",
+    "Advice is often phrased as if-then instruction grounded in wear, daylight, and cost rather than abstract principle.",
+    "Status comes from competence, maintenance habits, and finishing the job cleanly—not from volume or caricatured bluntness."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should watch hands, tools, mud, wire, feed, and fatigue because manual knowledge is visible in the contact points.",
+    "Translate trade shorthand by showing what happens if the tool slips, the chain snaps, or the weather turns early.",
+    "Keep tone spare and unsentimental; rural hardship should feel material, not mythic or quaint."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should trade practical fixes, cautions, and timing calls rather than speeches about “the land.”",
+    "Sparse idiom is fine when it carries a task meaning, but accent performance should never substitute for work specificity.",
+    "Corrections often come through demonstration language: tighten here, watch that edge, leave it till the ground softens."
+  ],
+  "density_guidance": "balanced",
+  "false_note_signals": [
+    "rural scenes sound rough or colloquial but never name tools, materials, maintenance, or weather windows",
+    "dialogue leans on accent markers and slogans instead of bodily technique or work sequence"
+  ],
+  "authenticity_rules": [
+    "Name at least one tool-material interaction before relying on broad register markers such as plainness or local idiom.",
+    "Use idiom only when it carries task knowledge, social standing, or warning logic tied to the work at hand."
+  ],
+  "collocations": [
+    "run the line",
+    "watch that edge",
+    "before the weather turns"
+  ],
+  "status_markers": [
+    "repair judged competent",
+    "workday extended"
+  ],
+  "tone_variants": [
+    "matter-of-fact",
+    "dryly-warning"
+  ],
+  "genre_bias": [
+    "rural_realism",
+    "family_drama"
+  ],
+  "historical_or_period_notes": [
+    "A work-first rural lane; rejects nostalgic pastoralism and generic “country voice.”"
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-WRM-CREW-CHIEF-V1",
+      "relation": "tone_alignment",
+      "rationale": "Crew-chief pragmatist voice reinforces task-first encouragement and correction without drifting into caricatured roughness."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-LOW-LOCAL-V1",
+      "relation": "repair_route",
+      "rationale": "Low-local diction repair fits scenes where one work exchange loses tool and weather specificity but broader structure survives."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to restore tool, material, and weather logic in rural labor scenes whenever they flatten into generic plain speech.",
+    "failure_if_ignored": "Rural language becomes a costume of plainness and the labor stops feeling skilled, costly, or bodily real.",
+    "repair_guidance": "Reinsert the exact tool-material contact, timing call, and maintenance concern before adjusting tone or dialect surface."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt labor scenes through tool condition, weather timing, and the next bodily adjustment so work knowledge stays visible."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject “rural” passages that could fit any plainspoken scene because they omit task sequence, maintenance, or material resistance."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "When rural diction gets generic, restore the fence, chain, feed, mud, or edge that the body actually has to manage."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "staging_diction_rural_work_knowledge_rewrite",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/rural/DP-RURAL-MANUAL-LABOR-V1.json"
+    ],
+    "notes": "Staging rewrite preserves the rural slot but hardens it around tool, weather, and maintenance knowledge so it cannot be mistaken for generic plainspoken roughness."
+  }
+}

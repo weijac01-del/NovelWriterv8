@@ -1,0 +1,360 @@
+{
+  "family": "diction_pack",
+  "initial_gap_table": [
+    {
+      "required_staging_artifact": "README.md",
+      "exists_now_at_start": "no",
+      "missing_work_product": "Create staging package overview plus initial gap table and deliverable inventory.",
+      "dependency_on_candidate_records_json": "yes",
+      "dependency_on_live_pack_audit": "yes"
+    },
+    {
+      "required_staging_artifact": "implementation_manifest.json",
+      "exists_now_at_start": "no",
+      "missing_work_product": "Create final staging manifest with record decisions, candidate dispositions, overlap resolutions, validator requirements, and link-target status.",
+      "dependency_on_candidate_records_json": "yes",
+      "dependency_on_live_pack_audit": "yes"
+    },
+    {
+      "required_staging_artifact": "live_pack_audit.json",
+      "exists_now_at_start": "no",
+      "missing_work_product": "Create combined live/candidate audit table with per-record disposition decisions and runtime-summary/link review.",
+      "dependency_on_candidate_records_json": "yes",
+      "dependency_on_live_pack_audit": "no"
+    },
+    {
+      "required_staging_artifact": "collision_map.md",
+      "exists_now_at_start": "no",
+      "missing_work_product": "Create seam-by-seam distinction map covering all mandatory overlap fields.",
+      "dependency_on_candidate_records_json": "yes",
+      "dependency_on_live_pack_audit": "yes"
+    },
+    {
+      "required_staging_artifact": "validator_design.md",
+      "exists_now_at_start": "no",
+      "missing_work_product": "Create integration validator spec keyed to actual live/candidate collision and boilerplate failures.",
+      "dependency_on_candidate_records_json": "yes",
+      "dependency_on_live_pack_audit": "yes"
+    },
+    {
+      "required_staging_artifact": "integration_notes.md",
+      "exists_now_at_start": "no",
+      "missing_work_product": "Create honest package notes describing prior incompleteness, this corrective pass, and the later integration steps.",
+      "dependency_on_candidate_records_json": "yes",
+      "dependency_on_live_pack_audit": "yes"
+    },
+    {
+      "required_staging_artifact": "test_regression_cases.json",
+      "exists_now_at_start": "no",
+      "missing_work_product": "Create negative fixtures for word-list failures, shell reuse, linked-construct reuse, and unresolved seam collisions.",
+      "dependency_on_candidate_records_json": "no",
+      "dependency_on_live_pack_audit": "yes"
+    },
+    {
+      "required_staging_artifact": "prepared_source_tree/",
+      "exists_now_at_start": "no",
+      "missing_work_product": "Create one-record-per-file staged source tree mirroring libraries/editorial_packs/diction_pack with all 12 governed IDs.",
+      "dependency_on_candidate_records_json": "yes",
+      "dependency_on_live_pack_audit": "yes"
+    }
+  ],
+  "baseline_live_summary": {
+    "live_record_count": 12,
+    "candidate_record_count": 8,
+    "live_pack_status_before_pass": "live family existed, but the diction staging folder contained only candidate artifacts and no integration-ready package.",
+    "pack_wide_boilerplate_seams_found": [
+      "uniform corrective-pass provenance notes and method shell",
+      "shared prompt/constraint/repair downstream-use triad posture",
+      "standardized one-voice-link plus one-repair-link rationale template",
+      "runtime summaries that mostly restate reader-facing goals without seam-level distinctions"
+    ]
+  },
+  "combined_audit_table": [
+    {
+      "target_live_record_id": "DP-ACADEMIC-THEORETICAL-V1",
+      "current_live_path": "libraries/editorial_packs/diction_pack/academic/DP-ACADEMIC-THEORETICAL-V1.json",
+      "current_live_unique_promise": "Keep abstract argument legible by showing how claims are bounded, sourced, and revised under critique.",
+      "nearest_overlap": "DP-LEGAL-TRIAL-PREP-V1 / DP-BUREAUCRATIC-CASEWORK-V1",
+      "candidate_sources_that_could_help": [
+        "dp_civic_memoir_citizenship_analysis_diction_v1"
+      ],
+      "can_current_live_record_survive": "rewrite",
+      "key_boilerplate_seams": [
+        "provenance note template repeats the same corrective-pass shell across the live pack",
+        "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
+        "linked_constructs always use one voice link plus one repair link with standardized rationale framing",
+        "runtime summary mirrors reader-facing goal, so live summary does not carry enough collision detail on its own"
+      ],
+      "link_target_issue": "No broken targets detected; issue is generic two-link rationale framing rather than missing targets.",
+      "runtime_summary_risk": "Live summary signals boundary work but not enough to distinguish theory debate from legal strategy or public-policy memo formality by itself.",
+      "final_staging_disposition": "rewrite_preserve_governed_id_and_path"
+    },
+    {
+      "target_live_record_id": "DP-ARISTOCRATIC-COURTLY-V1",
+      "current_live_path": "libraries/editorial_packs/diction_pack/aristocratic/DP-ARISTOCRATIC-COURTLY-V1.json",
+      "current_live_unique_promise": "Preserve rank rituals and decorous threat-work without collapsing into generic formal prose.",
+      "nearest_overlap": "generic formality (no governed sibling, but legal/bureaucratic formality can bleed in)",
+      "candidate_sources_that_could_help": [
+        "dp_wilde_fairytale_satiric_gloss_diction_v1"
+      ],
+      "can_current_live_record_survive": "rewrite",
+      "key_boilerplate_seams": [
+        "provenance note template repeats the same corrective-pass shell across the live pack",
+        "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
+        "linked_constructs always use one voice link plus one repair link with standardized rationale framing",
+        "runtime summary mirrors reader-facing goal, so live summary does not carry enough collision detail on its own"
+      ],
+      "link_target_issue": "No broken targets detected; issue is generic two-link rationale framing rather than missing targets.",
+      "runtime_summary_risk": "Live summary names decorous threat-work but not the permission/precedence machinery that separates courtliness from generic formality.",
+      "final_staging_disposition": "rewrite_preserve_governed_id_and_path"
+    },
+    {
+      "target_live_record_id": "DP-BUREAUCRATIC-CASEWORK-V1",
+      "current_live_path": "libraries/editorial_packs/diction_pack/bureaucratic/DP-BUREAUCRATIC-CASEWORK-V1.json",
+      "current_live_unique_promise": "Capture administrative process language that governs eligibility and delay without sounding like courtroom argument.",
+      "nearest_overlap": "DP-LEGAL-TRIAL-PREP-V1 / DP-ACADEMIC-THEORETICAL-V1",
+      "candidate_sources_that_could_help": [
+        "dp_civic_memoir_citizenship_analysis_diction_v1"
+      ],
+      "can_current_live_record_survive": "rewrite",
+      "key_boilerplate_seams": [
+        "provenance note template repeats the same corrective-pass shell across the live pack",
+        "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
+        "linked_constructs always use one voice link plus one repair link with standardized rationale framing",
+        "runtime summary mirrors reader-facing goal, so live summary does not carry enough collision detail on its own"
+      ],
+      "link_target_issue": "No broken targets detected; issue is generic two-link rationale framing rather than missing targets.",
+      "runtime_summary_risk": "Live summary names delay and eligibility, but runtime summary alone cannot surface document-state sequencing or the difference from legal procedure.",
+      "final_staging_disposition": "rewrite_preserve_governed_id_and_path"
+    },
+    {
+      "target_live_record_id": "DP-CRIMINAL-STREET-DEAL-V1",
+      "current_live_path": "libraries/editorial_packs/diction_pack/criminal/DP-CRIMINAL-STREET-DEAL-V1.json",
+      "current_live_unique_promise": "Keep deal scenes compressed, distrustful, and logistics-aware without swagger caricature.",
+      "nearest_overlap": "DP-STREET-INFORMAL-POWER-V1",
+      "candidate_sources_that_could_help": [],
+      "can_current_live_record_survive": "rewrite",
+      "key_boilerplate_seams": [
+        "provenance note template repeats the same corrective-pass shell across the live pack",
+        "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
+        "linked_constructs always use one voice link plus one repair link with standardized rationale framing",
+        "runtime summary mirrors reader-facing goal, so live summary does not carry enough collision detail on its own"
+      ],
+      "link_target_issue": "No broken targets detected; issue is generic two-link rationale framing rather than missing targets.",
+      "runtime_summary_risk": "Live summary flags logistics-aware distrust, yet runtime summary alone still risks collapsing into street-power dominance scenes.",
+      "final_staging_disposition": "rewrite_preserve_governed_id_and_path"
+    },
+    {
+      "target_live_record_id": "DP-LEGAL-TRIAL-PREP-V1",
+      "current_live_path": "libraries/editorial_packs/diction_pack/legal/DP-LEGAL-TRIAL-PREP-V1.json",
+      "current_live_unique_promise": "Preserve trial-prep leverage talk and admissibility timing without bureaucratic process drift.",
+      "nearest_overlap": "DP-BUREAUCRATIC-CASEWORK-V1 / DP-ACADEMIC-THEORETICAL-V1",
+      "candidate_sources_that_could_help": [],
+      "can_current_live_record_survive": "rewrite",
+      "key_boilerplate_seams": [
+        "provenance note template repeats the same corrective-pass shell across the live pack",
+        "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
+        "linked_constructs always use one voice link plus one repair link with standardized rationale framing",
+        "runtime summary mirrors reader-facing goal, so live summary does not carry enough collision detail on its own"
+      ],
+      "link_target_issue": "No broken targets detected; issue is generic two-link rationale framing rather than missing targets.",
+      "runtime_summary_risk": "Live summary names admissibility timing but does not expose witness utility, burden, or sequence language sharply enough on its own.",
+      "final_staging_disposition": "rewrite_preserve_governed_id_and_path"
+    },
+    {
+      "target_live_record_id": "DP-MEDICAL-TRIAGE-V1",
+      "current_live_path": "libraries/editorial_packs/diction_pack/medical/DP-MEDICAL-TRIAGE-V1.json",
+      "current_live_unique_promise": "Keep triage talk precise on status and handoff urgency while translating stakes for non-clinicians.",
+      "nearest_overlap": "DP-MILITARY-COMMAND-BRIEF-V1 / DP-SPECULATIVE-TECHNICAL-V1",
+      "candidate_sources_that_could_help": [],
+      "can_current_live_record_survive": "rewrite",
+      "key_boilerplate_seams": [
+        "provenance note template repeats the same corrective-pass shell across the live pack",
+        "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
+        "linked_constructs always use one voice link plus one repair link with standardized rationale framing",
+        "runtime summary mirrors reader-facing goal, so live summary does not carry enough collision detail on its own"
+      ],
+      "link_target_issue": "No broken targets detected; issue is generic two-link rationale framing rather than missing targets.",
+      "runtime_summary_risk": "Live summary covers status and handoff urgency, but runtime summary alone cannot keep body-state diction distinct from command or technical urgency.",
+      "final_staging_disposition": "rewrite_preserve_governed_id_and_path"
+    },
+    {
+      "target_live_record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "current_live_path": "libraries/editorial_packs/diction_pack/military/DP-MILITARY-COMMAND-BRIEF-V1.json",
+      "current_live_unique_promise": "Keep command brief language objective-driven and rank-shaped without drifting into speculative techno-babble.",
+      "nearest_overlap": "DP-MEDICAL-TRIAGE-V1 / DP-SPECULATIVE-TECHNICAL-V1",
+      "candidate_sources_that_could_help": [
+        "dp_waugh_elevated_plainspoken_war_retreat_diction_v1"
+      ],
+      "can_current_live_record_survive": "rewrite",
+      "key_boilerplate_seams": [
+        "provenance note template repeats the same corrective-pass shell across the live pack",
+        "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
+        "linked_constructs always use one voice link plus one repair link with standardized rationale framing",
+        "runtime summary mirrors reader-facing goal, so live summary does not carry enough collision detail on its own"
+      ],
+      "link_target_issue": "No broken targets detected; issue is generic two-link rationale framing rather than missing targets.",
+      "runtime_summary_risk": "Live summary signals objective-driven brief talk, yet runtime summary alone can still resemble triage or advanced-ops urgency without route/authority detail.",
+      "final_staging_disposition": "rewrite_preserve_governed_id_and_path"
+    },
+    {
+      "target_live_record_id": "DP-OCCULT-RITUAL-INSTRUCTION-V1",
+      "current_live_path": "libraries/editorial_packs/diction_pack/occult/DP-OCCULT-RITUAL-INSTRUCTION-V1.json",
+      "current_live_unique_promise": "Keep ritual instruction procedural and consequence-bound without collapsing into devotional consolation.",
+      "nearest_overlap": "DP-RELIGIOUS-DEVOTIONAL-V1",
+      "candidate_sources_that_could_help": [
+        "dp_yoruba_mythic_maritime_ritual_diction_v1"
+      ],
+      "can_current_live_record_survive": "rewrite",
+      "key_boilerplate_seams": [
+        "provenance note template repeats the same corrective-pass shell across the live pack",
+        "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
+        "linked_constructs always use one voice link plus one repair link with standardized rationale framing",
+        "runtime summary mirrors reader-facing goal, so live summary does not carry enough collision detail on its own"
+      ],
+      "link_target_issue": "No broken targets detected; issue is generic two-link rationale framing rather than missing targets.",
+      "runtime_summary_risk": "Live summary says procedural and consequence-bound, but runtime summary alone under-specifies named-force, taboo, and material-step discipline.",
+      "final_staging_disposition": "rewrite_preserve_governed_id_and_path"
+    },
+    {
+      "target_live_record_id": "DP-RELIGIOUS-DEVOTIONAL-V1",
+      "current_live_path": "libraries/editorial_packs/diction_pack/religious/DP-RELIGIOUS-DEVOTIONAL-V1.json",
+      "current_live_unique_promise": "Keep devotional language sincere, communal, and morally framed without ritual-procedure fetish.",
+      "nearest_overlap": "DP-OCCULT-RITUAL-INSTRUCTION-V1",
+      "candidate_sources_that_could_help": [],
+      "can_current_live_record_survive": "rewrite",
+      "key_boilerplate_seams": [
+        "provenance note template repeats the same corrective-pass shell across the live pack",
+        "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
+        "linked_constructs always use one voice link plus one repair link with standardized rationale framing",
+        "runtime summary mirrors reader-facing goal, so live summary does not carry enough collision detail on its own"
+      ],
+      "link_target_issue": "No broken targets detected; issue is generic two-link rationale framing rather than missing targets.",
+      "runtime_summary_risk": "Live summary says sincere and communal, but runtime summary alone under-specifies witness/confession/pastoral guidance against occult procedure.",
+      "final_staging_disposition": "rewrite_preserve_governed_id_and_path"
+    },
+    {
+      "target_live_record_id": "DP-RURAL-MANUAL-LABOR-V1",
+      "current_live_path": "libraries/editorial_packs/diction_pack/rural/DP-RURAL-MANUAL-LABOR-V1.json",
+      "current_live_unique_promise": "Keep labor-shaped rural diction concrete and unsentimental, driven by tool/material knowledge.",
+      "nearest_overlap": "generic plainspoken roughness (no governed sibling, but criminal/street/rural plainness can blur)",
+      "candidate_sources_that_could_help": [],
+      "can_current_live_record_survive": "rewrite",
+      "key_boilerplate_seams": [
+        "provenance note template repeats the same corrective-pass shell across the live pack",
+        "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
+        "linked_constructs always use one voice link plus one repair link with standardized rationale framing",
+        "runtime summary mirrors reader-facing goal, so live summary does not carry enough collision detail on its own"
+      ],
+      "link_target_issue": "No broken targets detected; issue is generic two-link rationale framing rather than missing targets.",
+      "runtime_summary_risk": "Live summary names tool/material knowledge but not enough to stop drift into generic rural plainness or folksy affect.",
+      "final_staging_disposition": "rewrite_preserve_governed_id_and_path"
+    },
+    {
+      "target_live_record_id": "DP-SPECULATIVE-TECHNICAL-V1",
+      "current_live_path": "libraries/editorial_packs/diction_pack/speculative/DP-SPECULATIVE-TECHNICAL-V1.json",
+      "current_live_unique_promise": "Keep systems-talk precise on calibration and failure modes without becoming military command cadence.",
+      "nearest_overlap": "DP-MILITARY-COMMAND-BRIEF-V1 / DP-ACADEMIC-THEORETICAL-V1 / DP-MEDICAL-TRIAGE-V1",
+      "candidate_sources_that_could_help": [],
+      "can_current_live_record_survive": "rewrite",
+      "key_boilerplate_seams": [
+        "provenance note template repeats the same corrective-pass shell across the live pack",
+        "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
+        "linked_constructs always use one voice link plus one repair link with standardized rationale framing",
+        "runtime summary mirrors reader-facing goal, so live summary does not carry enough collision detail on its own"
+      ],
+      "link_target_issue": "No broken targets detected; issue is generic two-link rationale framing rather than missing targets.",
+      "runtime_summary_risk": "Live summary names calibration and failure modes, but runtime summary alone cannot fully separate operator diagnostics from military or academic boundary talk.",
+      "final_staging_disposition": "rewrite_preserve_governed_id_and_path"
+    },
+    {
+      "target_live_record_id": "DP-STREET-INFORMAL-POWER-V1",
+      "current_live_path": "libraries/editorial_packs/diction_pack/street/DP-STREET-INFORMAL-POWER-V1.json",
+      "current_live_unique_promise": "Capture informal power brokerage through introductions, obligations, and status names without criminal deal compression.",
+      "nearest_overlap": "DP-CRIMINAL-STREET-DEAL-V1",
+      "candidate_sources_that_could_help": [],
+      "can_current_live_record_survive": "rewrite",
+      "key_boilerplate_seams": [
+        "provenance note template repeats the same corrective-pass shell across the live pack",
+        "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
+        "linked_constructs always use one voice link plus one repair link with standardized rationale framing",
+        "runtime summary mirrors reader-facing goal, so live summary does not carry enough collision detail on its own"
+      ],
+      "link_target_issue": "No broken targets detected; issue is generic two-link rationale framing rather than missing targets.",
+      "runtime_summary_risk": "Live summary points at introductions and obligations, yet runtime summary alone still needs stronger face/callback cues to avoid criminal-deal overlap.",
+      "final_staging_disposition": "rewrite_preserve_governed_id_and_path"
+    }
+  ],
+  "candidate_record_assessment": {
+    "transformed": [
+      {
+        "candidate_record_id": "dp_civic_memoir_citizenship_analysis_diction_v1",
+        "transformed_into": [
+          "DP-ACADEMIC-THEORETICAL-V1",
+          "DP-BUREAUCRATIC-CASEWORK-V1"
+        ],
+        "reason": "Provided state-encounter, civic, and institutional-pressure vocabulary but had to be split away from memoir narration and rhetoric."
+      },
+      {
+        "candidate_record_id": "dp_wilde_fairytale_satiric_gloss_diction_v1",
+        "transformed_into": [
+          "DP-ARISTOCRATIC-COURTLY-V1"
+        ],
+        "reason": "Provided ornamental object-detail and hypocrisy logic that strengthened courtly threat-work once adapted away from fairy-tale narration."
+      },
+      {
+        "candidate_record_id": "dp_waugh_elevated_plainspoken_war_retreat_diction_v1",
+        "transformed_into": [
+          "DP-MILITARY-COMMAND-BRIEF-V1"
+        ],
+        "reason": "Contributed fatigue-and-terrain pressure cues while the staged record remained a command register rather than memoir description."
+      },
+      {
+        "candidate_record_id": "dp_yoruba_mythic_maritime_ritual_diction_v1",
+        "transformed_into": [
+          "DP-OCCULT-RITUAL-INSTRUCTION-V1"
+        ],
+        "reason": "Contributed named-force confidence and materially anchored ritual language while avoiding direct lift or devotional collapse."
+      }
+    ],
+    "dropped": [
+      {
+        "candidate_record_id": "dp_contemporary_toronto_bakery_flirt_diction_v1",
+        "reason": "Too tied to contemporary romcom shop-floor banter to serve a governed 12-slot diction family lane."
+      },
+      {
+        "candidate_record_id": "dp_truecrime_california_backcountry_paranoia_diction_v1",
+        "reason": "Podcast-thriller self-surveillance register does not map cleanly to any governed diction slot without genre-force fitting."
+      },
+      {
+        "candidate_record_id": "dp_poe_gothic_sensorial_obsession_diction_v1",
+        "reason": "Obsessive gothic confession would deepen occult/religious collision instead of strengthening a governed slot."
+      },
+      {
+        "candidate_record_id": "dp_proust_luxuriant_interior_abstraction_diction_v1",
+        "reason": "High-modernist interiority remains too sentence-driven and non-domain-specific for the governed first-wave diction pack."
+      }
+    ]
+  },
+  "staged_outcome": {
+    "final_staged_record_count": 12,
+    "preserved_live_ids": [
+      "DP-ACADEMIC-THEORETICAL-V1",
+      "DP-ARISTOCRATIC-COURTLY-V1",
+      "DP-BUREAUCRATIC-CASEWORK-V1",
+      "DP-CRIMINAL-STREET-DEAL-V1",
+      "DP-LEGAL-TRIAL-PREP-V1",
+      "DP-MEDICAL-TRIAGE-V1",
+      "DP-MILITARY-COMMAND-BRIEF-V1",
+      "DP-OCCULT-RITUAL-INSTRUCTION-V1",
+      "DP-RELIGIOUS-DEVOTIONAL-V1",
+      "DP-RURAL-MANUAL-LABOR-V1",
+      "DP-SPECULATIVE-TECHNICAL-V1",
+      "DP-STREET-INFORMAL-POWER-V1"
+    ],
+    "unresolved_link_target_limitations": [],
+    "runtime_summary_limitations_left_for_later_integration": [
+      "Live promoted summaries still omit collision-map detail because this pass intentionally does not touch promoted runtime outputs."
+    ]
+  }
+}

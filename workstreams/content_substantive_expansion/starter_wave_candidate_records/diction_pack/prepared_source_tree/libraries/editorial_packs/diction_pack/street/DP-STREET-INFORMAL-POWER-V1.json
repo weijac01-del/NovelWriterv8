@@ -1,0 +1,129 @@
+{
+  "record_id": "DP-STREET-INFORMAL-POWER-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "street",
+  "subdomain": "informal_power_brokerage_and_access",
+  "register_scope": "balanced social-power register for introductions, reputation transfer, callbacks, and face management",
+  "reader_facing_goal": "Capture informal power brokerage through introductions, obligations, and public acknowledgment without collapsing into criminal transaction talk.",
+  "definition": "Street-informal-power diction for scenes where influence moves through names, introductions, callbacks, and neighborhood obligations rather than through contraband exchange or official authority.",
+  "core_terms": [
+    "put in a word",
+    "owed face",
+    "block blessing",
+    "name carry",
+    "callback",
+    "gatekeeper"
+  ],
+  "support_terms": [
+    "elder nod",
+    "table seat",
+    "courtesy visit",
+    "public mention",
+    "introducer"
+  ],
+  "confusable_terms": [
+    "contraband transaction vs reputation exchange",
+    "greeting ritual vs threat move"
+  ],
+  "terms_to_translate_for_reader": [
+    "owed face",
+    "name carry"
+  ],
+  "terms_to_avoid_or_limit": [
+    "drug-deal shorthand",
+    "one-note swagger disconnected from access control"
+  ],
+  "insider_usage_pattern": [
+    "Insiders map power through who can introduce whom, whose name opens a door, and who gets called back.",
+    "Pressure often appears as delayed access, withheld endorsement, or public failure to acknowledge a relationship.",
+    "Debt is reputational and social first; cash may appear, but the register revolves around standing, not contraband mechanics."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should show who gets in, who waits, who is publicly named, and who loses face when a callback never comes.",
+    "Translate slang through access shifts, protection withheld, or humiliation made visible in a group.",
+    "Keep the emphasis on social circuitry rather than on product movement or office procedure."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should pivot on names, introductions, callbacks, and face-saving adjustments rather than on quantities or legal proof.",
+    "Dominance comes from controlling access and recognition, not from spelling out direct threats in every beat.",
+    "Repeated public address, teasing denial, or delayed acknowledgment can do more work than explicit menace."
+  ],
+  "density_guidance": "balanced",
+  "false_note_signals": [
+    "street-power scenes default to drug-deal vocabulary instead of names, access, callbacks, or public acknowledgment",
+    "social status is asserted loudly but no one actually controls who gets seen, introduced, protected, or ignored"
+  ],
+  "authenticity_rules": [
+    "Anchor status claims to an access action such as introduction granted, callback delayed, or recognition withheld.",
+    "Reserve hard-threat diction for moments when social sanction is about to become physical or reputationally permanent."
+  ],
+  "collocations": [
+    "I can put you through",
+    "that name still carries",
+    "he never called you back"
+  ],
+  "status_markers": [
+    "introduction denied",
+    "face restored"
+  ],
+  "tone_variants": [
+    "smooth-gatekeeping",
+    "publicly-dismissing"
+  ],
+  "genre_bias": [
+    "urban_drama",
+    "political_street_fiction"
+  ],
+  "historical_or_period_notes": [
+    "Neighborhood-power lane for reputation and introductions; not a euphemistic duplicate of criminal exchange."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-MSC-PATRON-V1",
+      "relation": "tone_alignment",
+      "rationale": "Patron soft-control voice supports the smiling gatekeeper cadence that turns introductions and callbacks into leverage."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
+      "relation": "repair_route",
+      "rationale": "High-public relational repair fits scenes where brokerage language fails and public face-management starts to collapse."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to recover access control, callback pressure, and public recognition logic in neighborhood power scenes.",
+    "failure_if_ignored": "Street-power scenes shrink into dealmaking or generic swagger, losing the gatekeeper economy that actually drives them.",
+    "repair_guidance": "Restore the introduction, the callback, and the visible face consequence before adding extra slang; power should move through access."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt brokerage scenes through who can open a door, who owes public acknowledgment, and what callback or snub shifts status."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject “street” passages that could be mistaken for a buy because they never show introductions, gatekeeping, or face management."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "When informal-power diction drifts, reinsert the name that carries, the invitation withheld, and the public reaction that makes the slight matter."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "staging_diction_street_access_rewrite",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/street/DP-STREET-INFORMAL-POWER-V1.json"
+    ],
+    "notes": "Staging rewrite preserves the street-power slot and centers it on introductions, callbacks, and face so it no longer shadows criminal transaction diction."
+  }
+}

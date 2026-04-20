@@ -1,0 +1,116 @@
+{
+  "family": "diction_pack",
+  "staging_path": "workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack",
+  "final_staged_record_count": 12,
+  "record_decisions": {
+    "live_records": {
+      "kept": [],
+      "rewritten": [
+        "DP-ACADEMIC-THEORETICAL-V1",
+        "DP-ARISTOCRATIC-COURTLY-V1",
+        "DP-BUREAUCRATIC-CASEWORK-V1",
+        "DP-CRIMINAL-STREET-DEAL-V1",
+        "DP-LEGAL-TRIAL-PREP-V1",
+        "DP-MEDICAL-TRIAGE-V1",
+        "DP-MILITARY-COMMAND-BRIEF-V1",
+        "DP-OCCULT-RITUAL-INSTRUCTION-V1",
+        "DP-RELIGIOUS-DEVOTIONAL-V1",
+        "DP-RURAL-MANUAL-LABOR-V1",
+        "DP-SPECULATIVE-TECHNICAL-V1",
+        "DP-STREET-INFORMAL-POWER-V1"
+      ],
+      "replaced": [],
+      "dropped": []
+    },
+    "candidates": {
+      "reused_without_transformation": [],
+      "transformed": [
+        {
+          "candidate_record_id": "dp_civic_memoir_citizenship_analysis_diction_v1",
+          "transformed_into": [
+            "DP-ACADEMIC-THEORETICAL-V1",
+            "DP-BUREAUCRATIC-CASEWORK-V1"
+          ],
+          "reason": "Provided state-encounter, civic, and institutional-pressure vocabulary but had to be split away from memoir narration and rhetoric."
+        },
+        {
+          "candidate_record_id": "dp_wilde_fairytale_satiric_gloss_diction_v1",
+          "transformed_into": [
+            "DP-ARISTOCRATIC-COURTLY-V1"
+          ],
+          "reason": "Provided ornamental object-detail and hypocrisy logic that strengthened courtly threat-work once adapted away from fairy-tale narration."
+        },
+        {
+          "candidate_record_id": "dp_waugh_elevated_plainspoken_war_retreat_diction_v1",
+          "transformed_into": [
+            "DP-MILITARY-COMMAND-BRIEF-V1"
+          ],
+          "reason": "Contributed fatigue-and-terrain pressure cues while the staged record remained a command register rather than memoir description."
+        },
+        {
+          "candidate_record_id": "dp_yoruba_mythic_maritime_ritual_diction_v1",
+          "transformed_into": [
+            "DP-OCCULT-RITUAL-INSTRUCTION-V1"
+          ],
+          "reason": "Contributed named-force confidence and materially anchored ritual language while avoiding direct lift or devotional collapse."
+        }
+      ],
+      "dropped": [
+        {
+          "candidate_record_id": "dp_contemporary_toronto_bakery_flirt_diction_v1",
+          "reason": "Too tied to contemporary romcom shop-floor banter to serve a governed 12-slot diction family lane."
+        },
+        {
+          "candidate_record_id": "dp_truecrime_california_backcountry_paranoia_diction_v1",
+          "reason": "Podcast-thriller self-surveillance register does not map cleanly to any governed diction slot without genre-force fitting."
+        },
+        {
+          "candidate_record_id": "dp_poe_gothic_sensorial_obsession_diction_v1",
+          "reason": "Obsessive gothic confession would deepen occult/religious collision instead of strengthening a governed slot."
+        },
+        {
+          "candidate_record_id": "dp_proust_luxuriant_interior_abstraction_diction_v1",
+          "reason": "High-modernist interiority remains too sentence-driven and non-domain-specific for the governed first-wave diction pack."
+        }
+      ]
+    }
+  },
+  "overlaps_resolved": [
+    "legal vs bureaucratic vs academic",
+    "medical vs military vs speculative technical",
+    "occult vs religious",
+    "criminal street deal vs street informal power",
+    "aristocratic/courtly vs generic formality",
+    "rural manual labor vs generic plainspoken roughness"
+  ],
+  "required_validator_rules_for_integration": [
+    "staged_diction_pack_source_tree_validation",
+    "reject_word_list_only_diction_records",
+    "reject_interchangeable_usage_patterns",
+    "reject_domain_swapped_template_shells",
+    "reject_repair_scaffold_shell_reuse",
+    "reject_downstream_use_shell_reuse",
+    "reject_linked_construct_rationale_shell_reuse",
+    "reject_weak_confusable_translate_avoid_systems",
+    "reject_lazy_provenance_templates",
+    "resolve_legal_bureaucratic_academic_overlap",
+    "resolve_medical_military_speculative_overlap",
+    "resolve_occult_religious_overlap",
+    "resolve_criminal_street_overlap",
+    "resolve_aristocratic_generic_formality_overlap",
+    "resolve_rural_plainspoken_overlap"
+  ],
+  "unresolved_link_target_limitations_remain": false,
+  "unresolved_link_target_limitations": [],
+  "artifact_inventory": [
+    "README.md",
+    "implementation_manifest.json",
+    "live_pack_audit.json",
+    "collision_map.md",
+    "validator_design.md",
+    "integration_notes.md",
+    "test_regression_cases.json",
+    "prepared_source_tree/libraries/editorial_packs/diction_pack/**/*.json"
+  ],
+  "notes": "This is a staging-only package. Live source, promoted runtime outputs, tests, and manifests remain untouched by design."
+}
