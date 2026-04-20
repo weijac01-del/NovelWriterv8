@@ -1,14 +1,16 @@
-# Family Collision Map — PR #7 Corrective Rewrite
+# Family Collision Map — PR #7 Deeper Corrective Rewrite
 
-Manual review remains required. Same-family hotspot samples below are no longer labeled as already distinct by default.
+Manual review remains required. Same-family hotspot samples below identify the highest remaining lexical-density pairs after the deeper staged rewrite.
 
-- `SLX-DOMP-PREVIOLENCE-HUSH-V1` vs `SLX-DOMP-URGENT-INSTRUCTION-V1` in `domestic_private` — similarity `0.684`; review question remains whether family pressure changed the full field system rather than only swapping subtype nouns.
-- `SLX-TRNS-EVIDENCE-SEARCH-V1` vs `SLX-TRNS-SURVEILLANCE-HANDOFF-V1` in `transport_transit` — similarity `0.681`; review question remains whether family pressure changed the full field system rather than only swapping subtype nouns.
-- `SLX-LUXS-EVIDENCE-SEARCH-V1` vs `SLX-LUXS-SURVEILLANCE-HANDOFF-V1` in `luxury_status_space` — similarity `0.679`; review question remains whether family pressure changed the full field system rather than only swapping subtype nouns.
-- `SLX-DOMP-AFTERSHOCK-TRIAGE-V1` vs `SLX-DOMP-FORCED-CONFESSION-V1` in `domestic_private` — similarity `0.679`; review question remains whether family pressure changed the full field system rather than only swapping subtype nouns.
-- `SLX-SUBE-BAD-NEWS-WAIT-V1` vs `SLX-SUBE-STATUS-NEGOTIATION-V1` in `subterranean_enclosed` — similarity `0.677`; review question remains whether family pressure changed the full field system rather than only swapping subtype nouns.
-- `SLX-TRNS-BAD-NEWS-WAIT-V1` vs `SLX-TRNS-URGENT-INSTRUCTION-V1` in `transport_transit` — similarity `0.677`; review question remains whether family pressure changed the full field system rather than only swapping subtype nouns.
-- `SLX-DECA-AFTERSHOCK-TRIAGE-V1` vs `SLX-DECA-FORCED-CONFESSION-V1` in `decayed_neglected_interior` — similarity `0.676`; review question remains whether family pressure changed the full field system rather than only swapping subtype nouns.
-- `SLX-CERM-AFTERSHOCK-TRIAGE-V1` vs `SLX-CERM-FORCED-CONFESSION-V1` in `ceremonial_formal` — similarity `0.676`; review question remains whether family pressure changed the full field system rather than only swapping subtype nouns.
-- `SLX-SUBE-BAD-NEWS-WAIT-V1` vs `SLX-SUBE-PREVIOLENCE-HUSH-V1` in `subterranean_enclosed` — similarity `0.675`; review question remains whether family pressure changed the full field system rather than only swapping subtype nouns.
-- `SLX-INST-BAD-NEWS-WAIT-V1` vs `SLX-INST-STATUS-NEGOTIATION-V1` in `institutional_corridor` — similarity `0.675`; review question remains whether family pressure changed the full field system rather than only swapping subtype nouns.
+- `SLX-DOMP-EVIDENCE-SEARCH-V1` vs `SLX-DOMP-STATUS-NEGOTIATION-V1` in `domestic_private` — similarity `0.766`; review question: did the subtype change the field architecture as well as the wording?
+- `SLX-WILD-EVIDENCE-SEARCH-V1` vs `SLX-WILD-STATUS-NEGOTIATION-V1` in `wilderness_exposure` — similarity `0.762`; review question: did the subtype change the field architecture as well as the wording?
+- `SLX-SUBE-BAD-NEWS-WAIT-V1` vs `SLX-SUBE-FORCED-CONFESSION-V1` in `subterranean_enclosed` — similarity `0.759`; review question: did the subtype change the field architecture as well as the wording?
+- `SLX-LUXS-EVIDENCE-SEARCH-V1` vs `SLX-LUXS-STATUS-NEGOTIATION-V1` in `luxury_status_space` — similarity `0.758`; review question: did the subtype change the field architecture as well as the wording?
+- `SLX-INDH-BAD-NEWS-WAIT-V1` vs `SLX-INDH-FORCED-CONFESSION-V1` in `industrial_hazardous` — similarity `0.757`; review question: did the subtype change the field architecture as well as the wording?
+- `SLX-CERM-BAD-NEWS-WAIT-V1` vs `SLX-CERM-FORCED-CONFESSION-V1` in `ceremonial_formal` — similarity `0.751`; review question: did the subtype change the field architecture as well as the wording?
+- `SLX-CERM-EVIDENCE-SEARCH-V1` vs `SLX-CERM-STATUS-NEGOTIATION-V1` in `ceremonial_formal` — similarity `0.749`; review question: did the subtype change the field architecture as well as the wording?
+- `SLX-TRNS-BAD-NEWS-WAIT-V1` vs `SLX-TRNS-FORCED-CONFESSION-V1` in `transport_transit` — similarity `0.747`; review question: did the subtype change the field architecture as well as the wording?
+- `SLX-SUBE-EVIDENCE-SEARCH-V1` vs `SLX-SUBE-STATUS-NEGOTIATION-V1` in `subterranean_enclosed` — similarity `0.745`; review question: did the subtype change the field architecture as well as the wording?
+- `SLX-INDH-EVIDENCE-SEARCH-V1` vs `SLX-INDH-STATUS-NEGOTIATION-V1` in `industrial_hazardous` — similarity `0.745`; review question: did the subtype change the field architecture as well as the wording?
+- `SLX-URBN-BAD-NEWS-WAIT-V1` vs `SLX-URBN-FORCED-CONFESSION-V1` in `public_urban` — similarity `0.743`; review question: did the subtype change the field architecture as well as the wording?
+- `SLX-TRNS-EVIDENCE-SEARCH-V1` vs `SLX-TRNS-STATUS-NEGOTIATION-V1` in `transport_transit` — similarity `0.741`; review question: did the subtype change the field architecture as well as the wording?

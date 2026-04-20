@@ -3,7 +3,7 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "PR #7 corrective pass updated staging-only scene_lexicon_pack records and staging audit/support artifacts. No live runtime, promotion outputs, docs/CURRENT_STATE.md, or docs/content_pipeline.md were changed."
+justification: "PR #7 deeper corrective pass updates staging-only scene_lexicon_pack records and staging audit/support artifacts. No live runtime, promotion outputs, docs/CURRENT_STATE.md, or docs/ACTIVE_ISSUES.md truth changed."
 related_code_paths:
   - docs/status/DOC_IMPACT.yaml
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/live_pack_audit.json

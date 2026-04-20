@@ -1,15 +1,15 @@
-# Integration Notes — PR #7 Corrective Rewrite
+# Integration Notes — PR #7 Deeper Corrective Rewrite
 
 ## Status
 
-**Staged corrective rewrite complete. Human review still required before integration/promotion claims.**
+**Staged source correction complete. Integration and promotion claims remain withheld pending human review.**
 
-## What changed in this corrective pass
+## What changed in this pass
 
-1. Re-audited the full 100-record staged tree for subtype leakage across families and same-family subtype shell reuse.
-2. Rewrote the staged records so family-specific mechanics, not subtype scaffolds alone, now drive action, interaction, continuity, repair, and downstream fields.
-3. Replaced prior hotspot artifacts that claimed `reviewed_distinct` with conservative manual-review-required dispositions.
-4. Lowered readiness claims in the manifest and notes to match the fact that this is still a staging package pending human acceptance.
+1. Re-audited the full 100-record staged tree for deeper same-subtype and same-family shell reuse, not only for surface phrasing overlap.
+2. Rebuilt the records so the first usable move, verification failure, social leverage, continuity debt, repair route, and downstream editorial use differ by pair instead of following one reusable field choreography.
+3. Preserved the earlier honesty fixes: hotspot artifacts still fail open to manual review and readiness remains withheld.
+4. Updated the staging audit, collision maps, and regression basis to reflect the deeper corrective pass.
 
 ## What remains out of scope
 
@@ -19,6 +19,6 @@
 
 ## Readiness posture
 
-- Final staged rewrite: complete
+- Final staged rewrite: complete for staged-source corrective scope
 - Integration readiness: withheld pending human review
 - Promotion readiness: withheld pending human review and later live pass

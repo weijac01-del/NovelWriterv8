@@ -1,10 +1,10 @@
 {
-  "manifest_version": "10.1-pr7-corrective-rewrite",
+  "manifest_version": "10.2-pr7-deeper-corrective-rewrite",
   "package": "scene_lexicon_pack",
   "status": "staged_rewrite_complete",
   "record_count": 100,
   "pass_type": "final_100_record_staged_rewrite",
-  "objective": "correct subtype leakage across families and subtype shell reuse across families within the staged scene_lexicon_pack before any live integration claim",
+  "objective": "correct deeper subtype-shell reuse across families and deeper family-shell reuse across subtypes within the staged scene_lexicon_pack before any live integration claim",
   "final_rewrite_completed": true,
   "promotion_readiness": false,
   "integration_readiness": false,
@@ -328,8 +328,8 @@
     "prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack/**"
   ],
   "readiness_notes": [
-    "The staged 100-record corrective rewrite has been reapplied against the leakage findings from PR #7 review.",
-    "Human merge review remains required before calling the package integration-ready or promotion-ready.",
-    "This manifest no longer treats agent hotspot notes as sufficient proof of distinctness by themselves."
+    "The staged 100-record tree has been rewritten again to change field choreography, not only pair nouns or hinge phrases.",
+    "Readiness remains withheld because this pass updates staged source records and hotspot artifacts only; no live promotion claim is made.",
+    "Manual review remains required before any integration/promotion posture changes."
   ]
 }

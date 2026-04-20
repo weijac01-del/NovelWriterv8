@@ -1,5 +1,5 @@
 {
-  "test_version": "10.1-pr7-corrective-rewrite",
+  "test_version": "10.2-pr7-deeper-corrective-rewrite",
   "purpose": "concrete staging regression basis for the completed scene_lexicon_pack rewrite",
   "policy": {
     "fail_open": true,
@@ -8,164 +8,126 @@
   "cases": [
     {
       "id": "SLX-REG-001",
-      "failure_family": "subtype_template_leakage_across_families",
+      "failure_family": "deep_same_subtype_shell_reuse",
       "record_pair": [
         "SLX-CERM-FALSE-REASSURANCE-V1",
         "SLX-TRNS-FALSE-REASSURANCE-V1"
       ],
       "tracked_fields": [
         "definition",
+        "narrative_function",
+        "emotional_pressure_profile",
         "action_affordances",
+        "interaction_affordances",
+        "continuity_risks",
         "repair_implication",
-        "downstream_uses"
+        "downstream_uses",
+        "provenance"
       ],
-      "failing_mutation": "transport record rewritten with ceremonial witness logic but otherwise unchanged"
+      "failing_mutation": "ceremonial and transit false_reassurance records keep the same field choreography with family phrases swapped into the same scaffold"
     },
     {
       "id": "SLX-REG-002",
-      "failure_family": "family_template_leakage_across_subtypes",
+      "failure_family": "deep_same_family_shell_reuse",
       "record_pair": [
-        "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
-        "SLX-DECA-EVIDENCE-SEARCH-V1"
+        "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
+        "SLX-CERM-FORCED-CONFESSION-V1"
       ],
       "tracked_fields": [
         "definition",
+        "emotional_pressure_profile",
+        "action_affordances",
         "interaction_affordances",
-        "continuity_risks"
+        "continuity_risks",
+        "repair_implication",
+        "downstream_uses",
+        "provenance"
       ],
-      "failing_mutation": "same decayed-room prose reused with only subtype labels swapped"
+      "failing_mutation": "ceremonial records keep one family-level choreography and only substitute subtype burdens"
     },
     {
       "id": "SLX-REG-003",
-      "failure_family": "noun_swapped_mold_records",
+      "failure_family": "first_move_portability",
       "record_pair": [
-        "SLX-LUXS-STATUS-NEGOTIATION-V1",
-        "SLX-URBN-STATUS-NEGOTIATION-V1"
+        "SLX-DOMP-FALSE-REASSURANCE-V1",
+        "SLX-LUXS-FALSE-REASSURANCE-V1"
       ],
       "tracked_fields": [
+        "definition",
         "action_affordances",
-        "cliche_or_taboo_signals"
+        "repair_implication"
       ],
-      "failing_mutation": "luxury and urban records share one concession program with only scenery nouns replaced"
+      "failing_mutation": "same subtype still opens with one reusable first-move pattern that survives family swap"
     },
     {
       "id": "SLX-REG-004",
-      "failure_family": "clause_system_mold_reuse",
+      "failure_family": "verification_failure_portability",
       "record_pair": [
-        "SLX-INST-SURVEILLANCE-HANDOFF-V1",
-        "SLX-SUBE-SURVEILLANCE-HANDOFF-V1"
+        "SLX-INST-EVIDENCE-SEARCH-V1",
+        "SLX-SUBE-EVIDENCE-SEARCH-V1"
       ],
       "tracked_fields": [
+        "emotional_pressure_profile",
         "action_affordances",
-        "continuity_risks",
-        "pacing_effect"
+        "cliche_or_taboo_signals"
       ],
-      "failing_mutation": "the same preserve-track-transfer clause ladder appears under different family nouns"
+      "failing_mutation": "evidence search still blocks proof through one reusable verification shell despite different family mechanics"
     },
     {
       "id": "SLX-REG-005",
-      "failure_family": "generic_downstream_or_repair_fields",
+      "failure_family": "social_leverage_portability",
       "record_pair": [
-        "SLX-DOMP-URGENT-INSTRUCTION-V1",
-        "SLX-WILD-URGENT-INSTRUCTION-V1"
+        "SLX-URBN-PUBLIC-MASKING-V1",
+        "SLX-LUXS-PUBLIC-MASKING-V1"
       ],
       "tracked_fields": [
-        "repair_implication",
-        "downstream_uses"
+        "interaction_affordances",
+        "linked_constructs",
+        "dialogue_effect"
       ],
-      "failing_mutation": "repair language reduced to generic clarity/stakes advice with no family-specific relay burden"
+      "failing_mutation": "public masking still routes leverage through one reusable social script across different witness systems"
     },
     {
       "id": "SLX-REG-006",
-      "failure_family": "portable_pair_language",
+      "failure_family": "continuity_debt_portability",
       "record_pair": [
-        "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
-        "SLX-WILD-AFTERSHOCK-TRIAGE-V1"
+        "SLX-TRNS-STATUS-NEGOTIATION-V1",
+        "SLX-WILD-STATUS-NEGOTIATION-V1"
       ],
       "tracked_fields": [
-        "definition",
-        "dialogue_effect",
-        "pacing_effect"
+        "continuity_risks",
+        "repair_implication",
+        "downstream_uses"
       ],
-      "failing_mutation": "pair rewritten as a generalized post-crisis sorting scene that survives both family swaps"
+      "failing_mutation": "status negotiation still stores its debt in one reusable ledger pattern despite different family carry-forward obligations"
     },
     {
       "id": "SLX-REG-007",
-      "failure_family": "same_subtype_cross_family_shell_reuse",
+      "failure_family": "repair_route_shell_reuse",
       "record_pair": [
-        "SLX-CERM-FALSE-REASSURANCE-V1",
-        "SLX-TRNS-FALSE-REASSURANCE-V1"
+        "SLX-DECA-SURVEILLANCE-HANDOFF-V1",
+        "SLX-TRNS-SURVEILLANCE-HANDOFF-V1"
       ],
       "tracked_fields": [
-        "definition",
-        "narrative_function",
-        "emotional_pressure_profile",
-        "action_affordances",
-        "interaction_affordances",
-        "continuity_risks",
         "repair_implication",
-        "downstream_uses",
+        "linked_constructs",
         "provenance"
       ],
-      "failing_mutation": "ceremonial and transit false_reassurance records share one deep authored shell with only family nouns replaced"
+      "failing_mutation": "repair route language still looks interchangeable across families for the same subtype"
     },
     {
       "id": "SLX-REG-008",
-      "failure_family": "same_family_cross_subtype_shell_reuse",
+      "failure_family": "downstream_editorial_use_shell_reuse",
       "record_pair": [
-        "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
-        "SLX-CERM-FORCED-CONFESSION-V1"
+        "SLX-INDH-URGENT-INSTRUCTION-V1",
+        "SLX-DOMP-URGENT-INSTRUCTION-V1"
       ],
       "tracked_fields": [
-        "definition",
-        "emotional_pressure_profile",
-        "action_affordances",
-        "interaction_affordances",
-        "continuity_risks",
-        "repair_implication",
         "downstream_uses",
-        "provenance"
-      ],
-      "failing_mutation": "ceremonial records reuse one family shell and only substitute subtype nouns or duties"
-    },
-    {
-      "id": "SLX-REG-007",
-      "failure_family": "same_subtype_cross_family_shell_reuse",
-      "record_pair": [
-        "SLX-CERM-FALSE-REASSURANCE-V1",
-        "SLX-TRNS-FALSE-REASSURANCE-V1"
-      ],
-      "tracked_fields": [
-        "definition",
-        "narrative_function",
-        "emotional_pressure_profile",
-        "action_affordances",
-        "interaction_affordances",
-        "continuity_risks",
         "repair_implication",
-        "downstream_uses",
-        "provenance"
+        "dialogue_effect"
       ],
-      "failing_mutation": "ceremonial and transit false_reassurance records share one deep authored shell with only family nouns replaced"
-    },
-    {
-      "id": "SLX-REG-008",
-      "failure_family": "same_family_cross_subtype_shell_reuse",
-      "record_pair": [
-        "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
-        "SLX-CERM-FORCED-CONFESSION-V1"
-      ],
-      "tracked_fields": [
-        "definition",
-        "emotional_pressure_profile",
-        "action_affordances",
-        "interaction_affordances",
-        "continuity_risks",
-        "repair_implication",
-        "downstream_uses",
-        "provenance"
-      ],
-      "failing_mutation": "ceremonial records reuse one family shell and only substitute subtype nouns or duties"
+      "failing_mutation": "urgent instruction keeps one downstream editorial use shell even after family-specific wording changes"
     }
   ]
 }
