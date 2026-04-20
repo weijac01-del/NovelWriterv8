@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-URGENT-INSTRUCTION-V1",
-  "definition": "The dramatic engine is orders needing immediate comprehension and execution. In this family, leverage comes from movement depends on chokepoints, vertical shafts, and limited lighting, and failure comes from keeping orientation and group cohesion when options collapse quickly.",
+  "definition": "Issuing commands underground means sound behaves unpredictably\u2014echoes, dead spots, and the distortion of enclosed spaces can turn a clear order into dangerous ambiguity. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014issuing time-critical commands that must survive misinterpretation under conditions that make the standard approach impossible.",
   "scene_family": "subterranean_enclosed",
   "subtype": "urgent_instruction",
-  "environment_type": "tunnels, service caverns, bunkers, and below-grade networks with constrained egress",
-  "narrative_function": "Best used when you need ensure command clarity drives movement and consequence; structure beats around movement depends on chokepoints, vertical shafts, and limited lighting and the fact that keeping orientation and group cohesion when options collapse quickly.",
+  "environment_type": "underground passages, tunnels, basements, and enclosed sub-surface spaces",
+  "narrative_function": "Diagnoses scenes where atmosphere is high but constraint is low. The distinction matters: a scene can feel like underground passages without actually being shaped by them. This record requires the shaping, not just the feeling.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline tension is seconds matter; misunderstanding produces irreversible loss; the environment intensifies it because keeping orientation and group cohesion when options collapse quickly.",
+    "baseline": "The starting state is contained impatience. Characters want clarity degrades as urgency increases resolved, but one exit creating power asymmetry dictates a pace that ignores their preferences. The resulting baseline is the friction of wanting to move faster than the environment allows.",
     "escalation_triggers": [
-      "Escalates through operational failure: route authority to best-positioned actor; then social rupture: resolve challenge quickly when command legitimacy is disputed.",
-      "Escalation point: confirm understanding before motion. Next phase hits when the group realizes keeping orientation and group cohesion when options collapse quickly.",
-      "A spike occurs when instruction versions and execution deviations must remain traceable; a second spike follows when short command packets, touch signals, and panic containment fractures."
+      "Tension builds through knowledge\u2014characters learn something about one exit creating power asymmetry that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when clarity degrades as urgency increases interacts with sound travel making stealth difficult in tunnels to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "The ceiling: light sources becoming dependency and vulnerability removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "The scene exhales when movement and authority realign around one executable objective.",
-      "Relief comes from narrow task clarity: deliver concise directives with explicit priority and fallback."
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Another easing: discovering allies among people who already know how to navigate one exit creating power asymmetry and are willing to share that knowledge."
     ]
   },
   "sensory_channels": [
-    "echo delay obscuring speaker distance",
-    "stale air pockets and metallic dampness signaling dead zones",
-    "dripping pipe resonance masking footfall direction; in urgent instruction, this cue tells characters when to deliver concise directives with explicit priority and fallback."
+    "damp concrete smell intensifying with descent",
+    "sound bouncing off curved surfaces making direction unreliable",
+    "darkness swallowing peripheral vision beyond torch radius"
   ],
   "action_affordances": [
-    "Deliver concise directives with explicit priority and fallback while respecting that movement depends on chokepoints, vertical shafts, and limited lighting.",
-    "Confirm understanding before motion with explicit reference to route marks, battery use, and blocked exits.",
-    "Re-task as conditions shift before one wrong branch can trap the group before conflict resolves becomes irreversible."
+    "Accomplish issuing time-critical commands that must survive misinterpretation while one exit creating power asymmetry constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when sound travel making stealth difficult in tunnels forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while light sources becoming dependency and vulnerability introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Enforce readback without paralysis through short command packets, touch signals, and panic containment.",
-    "Route authority to best-positioned actor in ways legible to small clusters forced into single-file segments.",
-    "Resolve challenge quickly when command legitimacy is disputed without losing control of maintenance-key authority and insider tunnel knowledge."
+    "Navigate authority when sound travel making stealth difficult in tunnels redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of light sources becoming dependency and vulnerability differently and therefore disagree about urgency.",
+    "Sustain trust when maps and local knowledge determining survival gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve instruction versions and execution deviations must remain traceable.",
-    "Track route marks, battery use, and blocked exits so later chapters cannot hand-wave causality.",
-    "If keeping orientation and group cohesion when options collapse quickly, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about one exit creating power asymmetry\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how clarity degrades as urgency increases played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what sound travel making stealth difficult in tunnels means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic urgent instruction beats that ignore subterranean enclosed mechanics.",
-    "Avoid treating subterranean enclosed as backdrop; make movement depends on chokepoints, vertical shafts, and limited lighting materially visible."
+    "Flag drafts where underground passages function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where issuing time-critical commands that must survive misinterpretation proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-INTERRUPT-STATUS-ASYMMETRY-V1",
+      "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for urgent_instruction turn-shape support in subterranean_enclosed."
+      "rationale": "Supports the interaction strain when issuing time-critical commands that must survive misinterpretation operates within underground passages."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when keeping orientation and group cohesion when options collapse quickly."
+      "rationale": "Relevant when scene continuity in underground passages starts losing track of how clarity degrades as urgency increases."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled subterranean_enclosed constraints or incorrect urgent_instruction sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses compression, disorientation, and hidden systems causality.",
-    "repair_guidance": "Rebuild the scene around movement depends on chokepoints, vertical shafts, and limited lighting, then re-author beats so instruction versions and execution deviations must remain traceable is observable in action and aftermath."
+    "downstream_use": "Route here when the draft solves issuing time-critical commands that must survive misinterpretation once and the environment lets it stay solved. In underground passages, one exit creating power asymmetry should mean that solutions degrade, get contested, or produce new problems\u2014nothing stays fixed.",
+    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
+    "repair_guidance": "Revise by adding one moment where issuing time-critical commands that must survive misinterpretation fails specifically because of one exit creating power asymmetry\u2014not because of character error or antagonist action, but because the environment itself denied a viable approach."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with subterranean_enclosed mechanics: movement depends on chokepoints, vertical shafts, and limited lighting + short command packets, touch signals, and panic containment."
+      "guidance": "Frame the prompt so that clarity degrades as urgency increases interacts with one exit creating power asymmetry to create a problem neither could produce alone. The output should demonstrate combination-specific difficulty, not generic stacking of problems."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on route marks, battery use, and blocked exits and explicit handling of instruction versions and execution deviations must remain traceable."
+      "guidance": "Log competence ratings revealed: how well did each character navigate one exit creating power asymmetry? Future scenes where the same constraint appears should reflect demonstrated rather than assumed capability."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: ensure command clarity drives movement and consequence."
+      "guidance": "Test the scene's sensory integration: are environmental details placed where they do operational work (informing decisions, revealing constraints) or where they do atmospheric work only? Convert atmospheric to operational."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-SUBE-URGENT-INSTRUCTION-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-SUBE-URGENT-INSTRUCTION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "clock drift from absence of daylight cues",
-  "weather_bias": "surface storms can flood routes and reverse airflow",
-  "crowding_profile": "small clusters forced into single-file segments",
-  "class_or_institutional_signal": "maintenance-key authority and insider tunnel knowledge",
-  "threat_profile": "one wrong branch can trap the group before conflict resolves",
-  "dialogue_effect": "Dialogue is shaped by short command packets, touch signals, and panic containment and the subtype demand to enforce readback without paralysis.",
-  "pacing_effect": "Pacing oscillates between seconds matter; misunderstanding produces irreversible loss and route constraints where movement depends on chokepoints, vertical shafts, and limited lighting."
+  "time_of_day_bias": "time loses external markers underground",
+  "weather_bias": "surface weather becomes irrelevant but flooding risk rises with rain",
+  "crowding_profile": "single-file compression at chokepoints, emptiness between",
+  "class_or_institutional_signal": "knowledge of routes functioning as access currency",
+  "threat_profile": "entrapment, air quality, and exit denial",
+  "dialogue_effect": "Characters here speak with awareness of aftermath. one exit creating power asymmetry means today's conversation will be tomorrow's evidence, precedent, or weapon\u2014and that awareness should audibly shape every word choice.",
+  "pacing_effect": "Pacing should reveal the difference between perceived time and actual time. Under the influence of clarity degrades as urgency increases, characters experience time as distorted by sound travel making stealth difficult in tunnels\u2014and the prose should replicate rather than merely describe that distortion."
 }

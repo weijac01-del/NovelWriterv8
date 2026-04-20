@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-BAD-NEWS-WAIT-V1",
-  "definition": "This record treats holding pattern before verdict, diagnosis, or confirmation lands as an environmental problem, not a mood note: movement follows lockout zones, line-of-fire geometry, and machine cadence, yet choosing speed without triggering catastrophic misexecution.",
+  "definition": "Waiting for test results on a factory floor means the machines keep running regardless\u2014the noise and rhythm of production create an obscene counterpoint to dread. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
   "scene_family": "industrial_hazardous",
   "subtype": "bad_news_wait",
-  "environment_type": "plants, yards, and machine floors where procedural safety governs survival",
-  "narrative_function": "Apply when the chapter requires show anticipation reshaping behavior before facts arrive; every turn should respect that movement follows lockout zones, line-of-fire geometry, and machine cadence and that choosing speed without triggering catastrophic misexecution.",
+  "environment_type": "active or decommissioned industrial sites with operational hazards",
+  "narrative_function": "Useful when a scene achieves emotional intensity through anticipatory dread distorts all other activity but hasn't earned environmental specificity. The gap between good drama and honest drama here is whether lockout procedures constraining movement appears in the logistics, not just the mood.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional floor is silence stretches and minor cues become disproportionate signals, but stress climbs fast once choosing speed without triggering catastrophic misexecution.",
+    "baseline": "The emotional starting point is not calm but managed strain. Characters in industrial sites under conditions where anticipatory dread distorts all other activity apply are already spending cognitive resource on environmental navigation before the scene's own problem arrives.",
     "escalation_triggers": [
-      "Escalation point: negotiate who receives news first. Next phase hits when the group realizes choosing speed without triggering catastrophic misexecution.",
-      "A spike occurs when prepare contingencies without triggering panic; a second spike follows when readback protocol, role badges, and shift hierarchy disputes fractures.",
-      "Escalates when pre-news promises and assumptions must be reconciled after the reveal; once that slips, equipment state, permit authority, and incident chain becomes disputed evidence."
+      "Escalation begins with a small failure\u2014an attempt to work around lockout procedures constraining movement that reveals the constraint is harder than estimated.",
+      "Pressure compounds when noise levels forcing physical proximity for communication turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
+      "Peak: anticipatory dread distorts all other activity demands immediate action under conditions where contamination zones creating hard boundaries has made every available action carry unacceptable side effects."
     ],
     "release_valves": [
-      "Partial release appears when someone secures one controllable lane: monitor gatekeepers for pre-announcement tells.",
-      "Pressure drops only after a concrete verification step, usually tied to equipment state, permit authority, and incident chain."
+      "The scene opens when someone converts lockout procedures constraining movement from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
+      "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
     ]
   },
   "sensory_channels": [
-    "alarm chirps and rotating beacons overriding conversation",
-    "ozone, coolant, and hot metal indicating active systems",
-    "grating vibration revealing hidden load cycles; in bad news wait, this cue tells characters when to prepare contingencies without triggering panic."
+    "machine vibration felt through boot soles before heard",
+    "chemical tang sharpening with proximity to vents",
+    "warning klaxons competing with conversation at close range"
   ],
   "action_affordances": [
-    "Prepare contingencies without triggering panic while respecting that movement follows lockout zones, line-of-fire geometry, and machine cadence.",
-    "Monitor gatekeepers for pre-announcement tells with explicit reference to equipment state, permit authority, and incident chain.",
-    "Occupy hands with rituals to keep panic functional before machine momentum punishes hesitation and misheard commands becomes irreversible."
+    "Accomplish enduring the interval before confirmation of feared information while lockout procedures constraining movement constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when noise levels forcing physical proximity for communication forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while contamination zones creating hard boundaries introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Trade rumors while policing hope through readback protocol, role badges, and shift hierarchy disputes.",
-    "Negotiate who receives news first in ways legible to clustered crews rotating around active assets.",
-    "Use denial as temporary social glue without losing control of certification tiers, contractor status, and control-room authority."
+    "Navigate authority when noise levels forcing physical proximity for communication redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of contamination zones creating hard boundaries differently and therefore disagree about urgency.",
+    "Sustain trust when shift logs recording everything that happens on the floor gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve pre-news promises and assumptions must be reconciled after the reveal.",
-    "Track equipment state, permit authority, and incident chain so later chapters cannot hand-wave causality.",
-    "If choosing speed without triggering catastrophic misexecution, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about lockout procedures constraining movement\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how anticipatory dread distorts all other activity played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what noise levels forcing physical proximity for communication means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic bad news wait beats that ignore industrial hazardous mechanics.",
-    "Avoid treating industrial hazardous as backdrop; make movement follows lockout zones, line-of-fire geometry, and machine cadence materially visible."
+    "Flag drafts where industrial sites function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where enduring the interval before confirmation of feared information proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-DISCLOSE-PRIVATE-LOCK-V1",
+      "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for bad_news_wait turn-shape support in industrial_hazardous."
+      "rationale": "Supports the interaction strain when enduring the interval before confirmation of feared information operates within industrial sites."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when choosing speed without triggering catastrophic misexecution."
+      "rationale": "Relevant when scene continuity in industrial sites starts losing track of how anticipatory dread distorts all other activity."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled industrial_hazardous constraints or incorrect bad_news_wait sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses machinery, compliance, and bodily risk causality.",
-    "repair_guidance": "Rebuild the scene around movement follows lockout zones, line-of-fire geometry, and machine cadence, then re-author beats so pre-news promises and assumptions must be reconciled after the reveal is observable in action and aftermath."
+    "downstream_use": "Send drafts here when characters navigate enduring the interval before confirmation of feared information using only interpersonal skill without acknowledging that lockout procedures constraining movement shapes which interpersonal moves are even available in this space.",
+    "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
+    "repair_guidance": "At every point where characters succeed, ask what lockout procedures constraining movement would actually extract as cost. Easy success in industrial sites is implausible\u2014the repair introduces the real price the environment demands."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with industrial_hazardous mechanics: movement follows lockout zones, line-of-fire geometry, and machine cadence + readback protocol, role badges, and shift hierarchy disputes."
+      "guidance": "Require the generation to demonstrate why this scene couldn't happen elsewhere. The prompt should specify that standard subtype mechanics are insufficient\u2014lockout procedures constraining movement must transform the operation into something environment-specific."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on equipment state, permit authority, and incident chain and explicit handling of pre-news promises and assumptions must be reconciled after the reveal."
+      "guidance": "Note which options the environment permanently closed: paths contaminated, witnesses created, evidence distributed. These closures persist regardless of character intent."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: show anticipation reshaping behavior before facts arrive."
+      "guidance": "Verify that character decisions reference lockout procedures constraining movement even when the decision isn't about the environment directly. In a well-integrated scene, the constraint shapes everything\u2014not just the moments explicitly about space."
     }
   ],
-  "support_strength": "high",
+  "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-INDH-BAD-NEWS-WAIT-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-INDH-BAD-NEWS-WAIT-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "shift change and maintenance handoff windows",
-  "weather_bias": "heat or rain modifies traction, runoff hazards, and shutdown plans",
-  "crowding_profile": "clustered crews rotating around active assets",
-  "class_or_institutional_signal": "certification tiers, contractor status, and control-room authority",
-  "threat_profile": "machine momentum punishes hesitation and misheard commands",
-  "dialogue_effect": "Dialogue is shaped by readback protocol, role badges, and shift hierarchy disputes and the subtype demand to trade rumors while policing hope.",
-  "pacing_effect": "Pacing oscillates between silence stretches and minor cues become disproportionate signals and route constraints where movement follows lockout zones, line-of-fire geometry, and machine cadence."
+  "time_of_day_bias": "shift changes creating coverage gaps and handoff confusion",
+  "weather_bias": "temperature extremes stress equipment and personnel simultaneously",
+  "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
+  "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
+  "threat_profile": "equipment failure cascading faster than human decision-making",
+  "dialogue_effect": "Write dialogue as negotiation with the space itself. Characters are not just talking to each other but talking around lockout procedures constraining movement\u2014the constraint is an invisible third party in every exchange.",
+  "pacing_effect": "Let anticipatory dread distorts all other activity create the scene's forward pull while noise levels forcing physical proximity for communication creates resistance. The resulting pace is the friction between wanting to move faster and being unable to\u2014a tempo of constrained urgency."
 }

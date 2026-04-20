@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-STATUS-NEGOTIATION-V1",
-  "definition": "contesting rank and entitlement in real time is modeled here through crowd flow, interruption, and social spillover; outcomes depend on whether characters exploit that advantage before executing intent while strangers reinterpret every visible action.",
+  "definition": "Negotiating status on a public street means your audience is uncontrolled\u2014anyone might witness, record, or intervene, making every power display a gamble with unpredictable judges. Strip the environment away and the remaining action is unrecognizable\u2014proof that city streets aren't decoration but the scene's actual dramatic engine.",
   "scene_family": "public_urban",
   "subtype": "status_negotiation",
   "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
-  "narrative_function": "This is for sequences where translate status posture into concrete access outcomes. Momentum should emerge from movement exploits crosswalk phases, alley cuts, and curb bottlenecks; pressure spikes because executing intent while strangers reinterpret every visible action.",
+  "narrative_function": "The record is diagnostic: it identifies scenes where removing city streets from the text would change nothing about the characters' decisions. If that test passes\u2014if the setting is removable\u2014the scene needs this record's correction.",
   "emotional_pressure_profile": {
-    "baseline": "Begin from symbolic slights can trigger material retaliation; amplify through the local rule that executing intent while strangers reinterpret every visible action.",
+    "baseline": "Before escalation, the scene's emotional character is watchful compression. exit routes depending on traffic and pedestrian flow creates a baseline where every available action has been pre-filtered by the environment\u2014characters don't face open choices but constrained ones, and they know it.",
     "escalation_triggers": [
-      "Tension jumps if coerce recognition without losing legitimacy, then doubles when records around camera angles, witness drift, and route timestamps no longer agree.",
-      "Escalates through operational failure: test boundaries with controlled concessions; then social rupture: lock gains through procedural or social acknowledgment.",
-      "Escalation point: translate status posture into concrete access outcomes. Next phase hits when the group realizes executing intent while strangers reinterpret every visible action."
+      "Early pressure comes from time\u2014exit routes depending on traffic and pedestrian flow creates a deadline that characters didn't expect to matter this much.",
+      "Mid-scene, every gesture is simultaneously offer and threat transforms from background condition to active antagonist when bystander phones recording without consent removes the buffer the characters were relying on.",
+      "The top of the escalation arc: characters realize that crowd momentum overriding individual intent means their window for action has been closing since the scene began."
     ],
     "release_valves": [
-      "Pressure drops only after a concrete verification step, usually tied to camera angles, witness drift, and route timestamps.",
-      "Temporary relief arrives when roles are re-assigned through public-face management amid hecklers, bystanders, and opportunists."
+      "Pressure releases when characters find the specific move the environment hasn't blocked\u2014the one path through exit routes depending on traffic and pedestrian flow that the constraint's logic actually permits.",
+      "Another release: delegation that matches capability to constraint, putting the right person in front of the right environmental challenge."
     ]
   },
   "sensory_channels": [
-    "sirens, vendor calls, and traffic horns layering urgency",
-    "LED signage and storefront glare shifting sightlines",
-    "crosswalk signals and bus brakes controlling burst movement; in status negotiation, this cue tells characters when to reorder speaking turns, seating, or task ownership."
+    "engine noise and vendor calls layering a baseline that masks close conversation",
+    "phone cameras catching movement before intent is clear",
+    "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Reorder speaking turns, seating, or task ownership while respecting that movement exploits crosswalk phases, alley cuts, and curb bottlenecks.",
-    "Test boundaries with controlled concessions with explicit reference to camera angles, witness drift, and route timestamps.",
-    "Lock gains through procedural or social acknowledgment before visibility accelerates rumor, intervention, and misidentification becomes irreversible."
+    "Accomplish bargaining for position, access, or authority through display and concession while exit routes depending on traffic and pedestrian flow constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when bystander phones recording without consent forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while crowd momentum overriding individual intent introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Trade deference for access through public-face management amid hecklers, bystanders, and opportunists.",
-    "Escalate from implication to explicit claim in ways legible to high-turnover mixed-intent density.",
-    "Coerce recognition without losing legitimacy without losing control of neighborhood prestige gradients and policing asymmetry."
+    "Navigate authority when bystander phones recording without consent redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of crowd momentum overriding individual intent differently and therefore disagree about urgency.",
+    "Sustain trust when noise requiring physical closeness for private exchange gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve status moves must carry forward into later alliances and sanctions.",
-    "Track camera angles, witness drift, and route timestamps so later chapters cannot hand-wave causality.",
-    "If executing intent while strangers reinterpret every visible action, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about exit routes depending on traffic and pedestrian flow\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how every gesture is simultaneously offer and threat played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what bystander phones recording without consent means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic status negotiation beats that ignore public urban mechanics.",
-    "Avoid treating public urban as backdrop; make movement exploits crosswalk phases, alley cuts, and curb bottlenecks materially visible."
+    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where bargaining for position, access, or authority through display and concession proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-ALIGN-PRIVATE-LOCK-V1",
+      "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for status_negotiation turn-shape support in public_urban."
+      "rationale": "Supports the interaction strain when bargaining for position, access, or authority through display and concession operates within city streets."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when executing intent while strangers reinterpret every visible action."
+      "rationale": "Relevant when scene continuity in city streets starts losing track of how every gesture is simultaneously offer and threat."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled public_urban constraints or incorrect status_negotiation sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses crowd flow, interruption, and social spillover causality.",
-    "repair_guidance": "Rebuild the scene around movement exploits crosswalk phases, alley cuts, and curb bottlenecks, then re-author beats so status moves must carry forward into later alliances and sanctions is observable in action and aftermath."
+    "downstream_use": "A draft belongs here when it achieves the right emotional intensity but hasn't earned environmental specificity. The diagnostic: does the resolution depend on something only city streets could provide or deny?",
+    "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
+    "repair_guidance": "Write one version where characters attempt bargaining for position, access, or authority through display and concession by their standard method, then show how exit routes depending on traffic and pedestrian flow redirects that attempt. The scene earns its specificity through demonstrated failure of the generic approach."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with public_urban mechanics: movement exploits crosswalk phases, alley cuts, and curb bottlenecks + public-face management amid hecklers, bystanders, and opportunists."
+      "guidance": "Build the prompt to require consequence: every action toward bargaining for position, access, or authority through display and concession must interact visibly with exit routes depending on traffic and pedestrian flow. Reject any output where the environment appears in description but disappears from decision-making."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on camera angles, witness drift, and route timestamps and explicit handling of status moves must carry forward into later alliances and sanctions."
+      "guidance": "Flag the operational adaptations characters made under exit routes depending on traffic and pedestrian flow\u2014those workarounds become demonstrated capability or demonstrated failure that future scenes cannot ignore."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: translate status posture into concrete access outcomes."
+      "guidance": "Flag dialogue that ignores the speakers' physical circumstances. Characters in city streets under exit routes depending on traffic and pedestrian flow should never sound like they're speaking in an empty room\u2014the environment should be audible in their speech."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-URBN-STATUS-NEGOTIATION-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-URBN-STATUS-NEGOTIATION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -97,6 +98,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "Dialogue is shaped by public-face management amid hecklers, bystanders, and opportunists and the subtype demand to trade deference for access.",
-  "pacing_effect": "Pacing oscillates between symbolic slights can trigger material retaliation and route constraints where movement exploits crosswalk phases, alley cuts, and curb bottlenecks."
+  "dialogue_effect": "Let speech reveal competence or incompetence at reading the environment. Characters who understand exit routes depending on traffic and pedestrian flow speak differently from those who don't\u2014the gap should be audible before it's narrated.",
+  "pacing_effect": "The scene's rhythm should register as stop-start rather than smooth progression. bystander phones recording without consent creates intervals\u2014safe moments between dangerous ones\u2014and the pacing should make those intervals audible."
 }

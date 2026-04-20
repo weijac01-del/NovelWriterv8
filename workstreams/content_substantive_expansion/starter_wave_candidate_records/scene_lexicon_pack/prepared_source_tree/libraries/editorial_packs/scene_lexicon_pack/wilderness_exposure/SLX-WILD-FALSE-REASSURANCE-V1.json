@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-FALSE-REASSURANCE-V1",
-  "definition": "Use this lexicon profile when comfort script that suppresses acknowledged danger must be staged with concrete space mechanics: movement is shaped by terrain grade, shelter access, and daylight margin; counterforce: solving interpersonal conflict while survival tasks remain non-negotiable.",
+  "definition": "False reassurance in wilderness is potentially lethal\u2014telling someone the weather will hold, the trail is safe, or help is close when none of those are true can kill through misdirected confidence. The scene exists to demonstrate that offering comfort that conceals genuine danger from the recipient takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
   "scene_family": "wilderness_exposure",
   "subtype": "false_reassurance",
-  "environment_type": "open terrain, ridgelines, forests, and waterways where weather is an actor",
-  "narrative_function": "Choose this record if the scene must deliver show how calming language can worsen later fallout. Keep staging truthful to movement is shaped by terrain grade, shelter access, and daylight margin while acknowledging solving interpersonal conflict while survival tasks remain non-negotiable.",
+  "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
+  "narrative_function": "Useful for scenes where the gap between stated safety and actual risk widens visibly generates sufficient dramatic tension but the tension is portable. This record's job is to anchor that tension to the specific mechanics of open terrain\u2014to make the drama non-transferable.",
   "emotional_pressure_profile": {
-    "baseline": "Pressure starts with surface calm conflicts with accumulating objective risk, then sharpens as solving interpersonal conflict while survival tasks remain non-negotiable.",
+    "baseline": "Baseline here is the cost of appearing normal while managing abnormal strain. Characters face both the gap between stated safety and actual risk widens visibly and terrain dictating pace regardless of urgency, and the combination creates a resting state where composure itself requires effort.",
     "escalation_triggers": [
-      "A spike occurs when reassure one party while signaling another to prepare; a second spike follows when leadership tested by navigation competence and stamina fractures.",
-      "Escalates when maintain routine while quietly staging contingencies; once that slips, supply burn, route marks, and weather-front timing becomes disputed evidence.",
-      "Tension jumps if comfort script that suppresses acknowledged danger, then doubles when records around supply burn, route marks, and weather-front timing no longer agree."
+      "Tension increases through accumulation\u2014terrain dictating pace regardless of urgency doesn't spike but steadily narrows the available options until characters notice how little room remains.",
+      "The scene tips when characters try to address the gap between stated safety and actual risk widens visibly and discover that weather foreclosure eliminating options mid-scene has been quietly removing their fallback positions.",
+      "Maximum pressure arrives not from a dramatic event but from the recognition that supply limits creating zero-sum resource conflicts has made their original plan impossible without announcing the change."
     ],
     "release_valves": [
-      "Temporary relief arrives when roles are re-assigned through leadership tested by navigation competence and stamina.",
-      "The scene exhales when movement and authority realign around one executable objective."
+      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
+      "The second easing point: discovering that terrain dictating pace regardless of urgency has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
     ]
   },
   "sensory_channels": [
-    "wind shear and temperature drops signaling storm movement",
-    "footing feedback through mud, scree, or ice",
-    "wildlife alarms and water noise indicating nearby hazards; in false reassurance, this cue tells characters when to maintain routine while quietly staging contingencies."
+    "wind stripping words before they reach the listener",
+    "ground texture changing underfoot without path markers",
+    "sky light shifting as the only reliable time signal"
   ],
   "action_affordances": [
-    "Maintain routine while quietly staging contingencies while respecting that movement is shaped by terrain grade, shelter access, and daylight margin.",
-    "Choose what danger data to disclose or withhold with explicit reference to supply burn, route marks, and weather-front timing.",
-    "Delay alarm triggers to preserve short-term order before environmental escalation outruns social negotiation becomes irreversible."
+    "Accomplish offering comfort that conceals genuine danger from the recipient while terrain dictating pace regardless of urgency constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when weather foreclosure eliminating options mid-scene forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while supply limits creating zero-sum resource conflicts introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Reassure one party while signaling another to prepare through leadership tested by navigation competence and stamina.",
-    "Contest optimism without provoking collapse in ways legible to tiny isolated groups with long no-witness intervals.",
-    "Track who buys the script and who quietly defects without losing control of gear ownership, local guide status, and fieldcraft hierarchy."
+    "Navigate authority when weather foreclosure eliminating options mid-scene redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of supply limits creating zero-sum resource conflicts differently and therefore disagree about urgency.",
+    "Sustain trust when isolation removing witness and rescue simultaneously gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve moments where reassurance delayed necessary action must stay visible.",
-    "Track supply burn, route marks, and weather-front timing so later chapters cannot hand-wave causality.",
-    "If solving interpersonal conflict while survival tasks remain non-negotiable, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about terrain dictating pace regardless of urgency\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how the gap between stated safety and actual risk widens visibly played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what weather foreclosure eliminating options mid-scene means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic false reassurance beats that ignore wilderness exposure mechanics.",
-    "Avoid treating wilderness exposure as backdrop; make movement is shaped by terrain grade, shelter access, and daylight margin materially visible."
+    "Flag drafts where open terrain function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where offering comfort that conceals genuine danger from the recipient proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-INSTRUCT-STATUS-ASYMMETRY-V1",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for false_reassurance turn-shape support in wilderness_exposure."
+      "rationale": "Supports the interaction strain when offering comfort that conceals genuine danger from the recipient operates within open terrain."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when solving interpersonal conflict while survival tasks remain non-negotiable."
+      "rationale": "Relevant when scene continuity in open terrain starts losing track of how the gap between stated safety and actual risk widens visibly."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled wilderness_exposure constraints or incorrect false_reassurance sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses isolation, terrain risk, and bodily limits causality.",
-    "repair_guidance": "Rebuild the scene around movement is shaped by terrain grade, shelter access, and daylight margin, then re-author beats so moments where reassurance delayed necessary action must stay visible is observable in action and aftermath."
+    "downstream_use": "This catches scenes where the subtype mechanics work but the environmental specificity doesn't\u2014where offering comfort that conceals genuine danger from the recipient is well-executed in generic space but hasn't yet become specific to open terrain.",
+    "failure_if_ignored": "Bypassing this allows the scene to achieve closure without environmental accounting\u2014wrapping up the character drama while leaving the spatial drama unresolved and unacknowledged.",
+    "repair_guidance": "Locate the scene's emotional climax and verify that terrain dictating pace regardless of urgency is contributing to it\u2014not merely present during it. The environment should be co-creating the dramatic peak, not just witnessing it."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with wilderness_exposure mechanics: movement is shaped by terrain grade, shelter access, and daylight margin + leadership tested by navigation competence and stamina."
+      "guidance": "Build the prompt around trade-offs: characters pursuing offering comfort that conceals genuine danger from the recipient must sacrifice something specific because of terrain dictating pace regardless of urgency. Require the output to name the sacrifice and show its consequences."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on supply burn, route marks, and weather-front timing and explicit handling of moments where reassurance delayed necessary action must stay visible."
+      "guidance": "Flag what was consumed or degraded: resources used, goodwill spent, cover stories burned. terrain dictating pace regardless of urgency means these are not easily replenished\u2014future scenes must respect the depletion."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: show how calming language can worsen later fallout."
+      "guidance": "Test whether characters acknowledge the constraint of terrain dictating pace regardless of urgency through action rather than exposition. Show-don't-tell applies to environmental integration: characters should navigate it, not explain it."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-WILD-FALSE-REASSURANCE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-WILD-FALSE-REASSURANCE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "dawn/dusk transitions and weather-driven stop points",
-  "weather_bias": "weather is primary pressure vector, not backdrop",
-  "crowding_profile": "tiny isolated groups with long no-witness intervals",
-  "class_or_institutional_signal": "gear ownership, local guide status, and fieldcraft hierarchy",
-  "threat_profile": "environmental escalation outruns social negotiation",
-  "dialogue_effect": "Dialogue is shaped by leadership tested by navigation competence and stamina and the subtype demand to reassure one party while signaling another to prepare.",
-  "pacing_effect": "Pacing oscillates between surface calm conflicts with accumulating objective risk and route constraints where movement is shaped by terrain grade, shelter access, and daylight margin."
+  "time_of_day_bias": "daylight windows and temperature cycles creating hard limits",
+  "weather_bias": "weather is not atmosphere but active constraint on every decision",
+  "crowding_profile": "isolation making each person irreplaceable and suspect",
+  "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
+  "threat_profile": "distance from help making every injury potentially fatal",
+  "dialogue_effect": "Speech in open terrain under the pressure of the gap between stated safety and actual risk widens visibly should feel like characters are measuring words by weight. Every unnecessary syllable costs something specific\u2014exposure, time, position\u2014and the reader should feel that economy.",
+  "pacing_effect": "Time dilates at decision points and compresses during execution\u2014weather foreclosure eliminating options mid-scene makes every choice feel slower than the action it produces. The reader should experience the weight of each decision against the speed of its consequence."
 }

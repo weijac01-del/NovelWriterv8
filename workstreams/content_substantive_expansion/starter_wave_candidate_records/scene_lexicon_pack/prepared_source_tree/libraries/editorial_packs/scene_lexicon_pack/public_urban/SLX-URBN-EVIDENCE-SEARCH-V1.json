@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-EVIDENCE-SEARCH-V1",
-  "definition": "finding and interpreting clues in a resistant environment is modeled here through crowd flow, interruption, and social spillover; outcomes depend on whether characters exploit that advantage before executing intent while strangers reinterpret every visible action.",
+  "definition": "Searching for evidence on a public street means competing with weather, foot traffic, street cleaning, and the fact that what you're looking for might be in someone's phone footage rather than on the ground. The record captures a situation where competence at locating, securing, or interpreting physical proof under time pressure is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of city streets.",
   "scene_family": "public_urban",
   "subtype": "evidence_search",
   "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
-  "narrative_function": "This is for sequences where turn search method into narrative conflict, not background activity. Momentum should emerge from movement exploits crosswalk phases, alley cuts, and curb bottlenecks; pressure spikes because executing intent while strangers reinterpret every visible action.",
+  "narrative_function": "The function is corrective: it forces specificity into scenes that have achieved the right emotional temperature but haven't yet earned their address. Characters must solve locating, securing, or interpreting physical proof under time pressure using tools and paths that only city streets provide.",
   "emotional_pressure_profile": {
-    "baseline": "Begin from uncertainty rises as each clue can clarify or contaminate the case; amplify through the local rule that executing intent while strangers reinterpret every visible action.",
+    "baseline": "Start from a position where characters are already managing multiple low-grade demands: each object found reframes what came before requires attention, bystander phones recording without consent requires adaptation, and neither offers the courtesy of waiting for the other to resolve.",
     "escalation_triggers": [
-      "Tension jumps if coordinate handoffs between searchers and verifiers, then doubles when records around camera angles, witness drift, and route timestamps no longer agree.",
-      "Escalates through operational failure: test competing interpretations against environmental constraints; then social rupture: decide when to stop searching and secure findings.",
-      "Escalation point: turn search method into narrative conflict, not background activity. Next phase hits when the group realizes executing intent while strangers reinterpret every visible action."
+      "The first escalation is physical\u2014bystander phones recording without consent manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
+      "Mid-scene, each object found reframes what came before and crowd momentum overriding individual intent together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
+      "Maximum pressure: noise requiring physical closeness for private exchange closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
     ],
     "release_valves": [
-      "Pressure drops only after a concrete verification step, usually tied to camera angles, witness drift, and route timestamps.",
-      "Temporary relief arrives when roles are re-assigned through public-face management amid hecklers, bystanders, and opportunists."
+      "Pressure drops when the worst-case scenario bystander phones recording without consent threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
+      "Further release: characters discovering that bystander phones recording without consent has already done its worst to them and anything remaining is residual rather than compounding."
     ]
   },
   "sensory_channels": [
-    "sirens, vendor calls, and traffic horns layering urgency",
-    "LED signage and storefront glare shifting sightlines",
-    "crosswalk signals and bus brakes controlling burst movement; in evidence search, this cue tells characters when to segment search zones and preserve chain integrity."
+    "engine noise and vendor calls layering a baseline that masks close conversation",
+    "phone cameras catching movement before intent is clear",
+    "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Segment search zones and preserve chain integrity while respecting that movement exploits crosswalk phases, alley cuts, and curb bottlenecks.",
-    "Test competing interpretations against environmental constraints with explicit reference to camera angles, witness drift, and route timestamps.",
-    "Decide when to stop searching and secure findings before visibility accelerates rumor, intervention, and misidentification becomes irreversible."
+    "Accomplish locating, securing, or interpreting physical proof under time pressure while bystander phones recording without consent constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when crowd momentum overriding individual intent forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while noise requiring physical closeness for private exchange introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Challenge confidence levels in real time through public-face management amid hecklers, bystanders, and opportunists.",
-    "Withhold partial findings for leverage or safety in ways legible to high-turnover mixed-intent density.",
-    "Coordinate handoffs between searchers and verifiers without losing control of neighborhood prestige gradients and policing asymmetry."
+    "Navigate authority when crowd momentum overriding individual intent redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of noise requiring physical closeness for private exchange differently and therefore disagree about urgency.",
+    "Sustain trust when exit routes depending on traffic and pedestrian flow gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve who found what, where, and in what condition must remain auditable.",
-    "Track camera angles, witness drift, and route timestamps so later chapters cannot hand-wave causality.",
-    "If executing intent while strangers reinterpret every visible action, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about bystander phones recording without consent\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how each object found reframes what came before played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what crowd momentum overriding individual intent means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic evidence search beats that ignore public urban mechanics.",
-    "Avoid treating public urban as backdrop; make movement exploits crosswalk phases, alley cuts, and curb bottlenecks materially visible."
+    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where locating, securing, or interpreting physical proof under time pressure proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-CONFESS-PUBLIC-REVEAL-V1",
+      "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for evidence_search turn-shape support in public_urban."
+      "rationale": "Supports the interaction strain when locating, securing, or interpreting physical proof under time pressure operates within city streets."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when executing intent while strangers reinterpret every visible action."
+      "rationale": "Relevant when scene continuity in city streets starts losing track of how each object found reframes what came before."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled public_urban constraints or incorrect evidence_search sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses crowd flow, interruption, and social spillover causality.",
-    "repair_guidance": "Rebuild the scene around movement exploits crosswalk phases, alley cuts, and curb bottlenecks, then re-author beats so who found what, where, and in what condition must remain auditable is observable in action and aftermath."
+    "downstream_use": "Route here when the draft narrates locating, securing, or interpreting physical proof under time pressure as a problem characters brought with them rather than a problem the environment actively creates or transforms. The setting should be cause, not just context.",
+    "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
+    "repair_guidance": "Find where the draft treats locating, securing, or interpreting physical proof under time pressure as a character-driven problem and show how bystander phones recording without consent makes it additionally (or primarily) a spatial problem. The character's will is necessary but insufficient\u2014the environment must be solved too."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with public_urban mechanics: movement exploits crosswalk phases, alley cuts, and curb bottlenecks + public-face management amid hecklers, bystanders, and opportunists."
+      "guidance": "Build the request around aftermath as well as action: the output should show what bystander phones recording without consent means for the characters' options after this scene, not just during it. Require forward-looking consequence."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on camera angles, witness drift, and route timestamps and explicit handling of who found what, where, and in what condition must remain auditable."
+      "guidance": "Track what was promised under environmental pressure: agreements made while constrained by bystander phones recording without consent may be challenged once that constraint lifts\u2014continuity requires tracking which commitments were coerced."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: turn search method into narrative conflict, not background activity."
+      "guidance": "Check that the scene's time structure reflects bystander phones recording without consent: environmental constraints create their own rhythm, and the scene's pacing should demonstrate that rather than overriding it with generic dramatic timing."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-URBN-EVIDENCE-SEARCH-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-URBN-EVIDENCE-SEARCH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -97,6 +98,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "Dialogue is shaped by public-face management amid hecklers, bystanders, and opportunists and the subtype demand to challenge confidence levels in real time.",
-  "pacing_effect": "Pacing oscillates between uncertainty rises as each clue can clarify or contaminate the case and route constraints where movement exploits crosswalk phases, alley cuts, and curb bottlenecks."
+  "dialogue_effect": "Conversation in this scene should feel rationed. bystander phones recording without consent limits the available speaking time, speaking volume, or speaking privacy\u2014and characters who waste their limited allocation should feel the cost immediately.",
+  "pacing_effect": "Pacing here comes from the gap between character readiness and environmental permission. Characters may be ready to act, but crowd momentum overriding individual intent determines when action is possible\u2014the delay itself generates the scene's distinctive rhythm."
 }

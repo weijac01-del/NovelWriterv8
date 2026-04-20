@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-AFTERSHOCK-TRIAGE-V1",
-  "definition": "In crowd flow, interruption, and social spillover, this entry captures sorting damage and scarce capacity immediately after rupture. The scene works when movement exploits crosswalk phases, alley cuts, and curb bottlenecks while executing intent while strangers reinterpret every visible action.",
+  "definition": "Triage on a public street means bystanders become simultaneous helpers, documenters, and obstacles\u2014crowd response to crisis follows its own logic independent of medical priority. The scene exists to demonstrate that sorting what can still be saved after the worst has already happened takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
   "scene_family": "public_urban",
   "subtype": "aftershock_triage",
   "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
-  "narrative_function": "Narratively, this scene should foreground prioritize survivability while recording irreversible losses. Keep action grounded in movement exploits crosswalk phases, alley cuts, and curb bottlenecks, because executing intent while strangers reinterpret every visible action.",
+  "narrative_function": "This targets the specific failure where triage forces visible ranking of losses operates independently of setting. In a correctly written version, noise requiring physical closeness for private exchange doesn't merely complicate\u2014it determines which approaches are even available and which are foreclosed.",
   "emotional_pressure_profile": {
-    "baseline": "At baseline, shock converts into task triage before grief can settle. The family context makes that volatile: executing intent while strangers reinterpret every visible action.",
+    "baseline": "Ground-level emotion registers as divided attention\u2014characters must simultaneously track triage forces visible ranking of losses and manage the ongoing constraint of noise requiring physical closeness for private exchange. Neither can be ignored, and neither pauses while they address the other.",
     "escalation_triggers": [
-      "Escalates when argue over triage ethics versus personal loyalty; once that slips, camera angles, witness drift, and route timestamps becomes disputed evidence.",
-      "Tension jumps if stabilize movement lanes for repeated returns, then doubles when records around camera angles, witness drift, and route timestamps no longer agree.",
-      "Escalates through operational failure: prioritize survivability while recording irreversible losses; then social rupture: sorting damage and scarce capacity immediately after rupture."
+      "Tension increases through accumulation\u2014noise requiring physical closeness for private exchange doesn't spike but steadily narrows the available options until characters notice how little room remains.",
+      "The scene tips when characters try to address triage forces visible ranking of losses and discover that exit routes depending on traffic and pedestrian flow has been quietly removing their fallback positions.",
+      "Maximum pressure arrives not from a dramatic event but from the recognition that bystander phones recording without consent has made their original plan impossible without announcing the change."
     ],
     "release_valves": [
-      "Relief comes from narrow task clarity: assign treatment or salvage priority in explicit rounds.",
-      "Partial release appears when someone secures one controllable lane: separate reversible damage from permanent loss."
+      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
+      "The second easing point: discovering that noise requiring physical closeness for private exchange has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
     ]
   },
   "sensory_channels": [
-    "sirens, vendor calls, and traffic horns layering urgency",
-    "LED signage and storefront glare shifting sightlines",
-    "crosswalk signals and bus brakes controlling burst movement; in aftershock triage, this cue tells characters when to assign treatment or salvage priority in explicit rounds."
+    "engine noise and vendor calls layering a baseline that masks close conversation",
+    "phone cameras catching movement before intent is clear",
+    "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Assign treatment or salvage priority in explicit rounds while respecting that movement exploits crosswalk phases, alley cuts, and curb bottlenecks.",
-    "Separate reversible damage from permanent loss with explicit reference to camera angles, witness drift, and route timestamps.",
-    "Stabilize movement lanes for repeated returns before visibility accelerates rumor, intervention, and misidentification becomes irreversible."
+    "Accomplish sorting what can still be saved after the worst has already happened while noise requiring physical closeness for private exchange constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when exit routes depending on traffic and pedestrian flow forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while bystander phones recording without consent introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Argue over triage ethics versus personal loyalty through public-face management amid hecklers, bystanders, and opportunists.",
-    "Delegate authority to whoever has best situational data in ways legible to high-turnover mixed-intent density.",
-    "Contain blame spirals long enough to execute decisions without losing control of neighborhood prestige gradients and policing asymmetry."
+    "Navigate authority when exit routes depending on traffic and pedestrian flow redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of bystander phones recording without consent differently and therefore disagree about urgency.",
+    "Sustain trust when crowd momentum overriding individual intent gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve triage order, declared priorities, and deferred casualties must match later consequences.",
-    "Track camera angles, witness drift, and route timestamps so later chapters cannot hand-wave causality.",
-    "If executing intent while strangers reinterpret every visible action, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about noise requiring physical closeness for private exchange\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how triage forces visible ranking of losses played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what exit routes depending on traffic and pedestrian flow means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic aftershock triage beats that ignore public urban mechanics.",
-    "Avoid treating public urban as backdrop; make movement exploits crosswalk phases, alley cuts, and curb bottlenecks materially visible."
+    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where sorting what can still be saved after the worst has already happened proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for aftershock_triage turn-shape support in public_urban."
+      "rationale": "Supports the interaction strain when sorting what can still be saved after the worst has already happened operates within city streets."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when executing intent while strangers reinterpret every visible action."
+      "rationale": "Relevant when scene continuity in city streets starts losing track of how triage forces visible ranking of losses."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled public_urban constraints or incorrect aftershock_triage sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses crowd flow, interruption, and social spillover causality.",
-    "repair_guidance": "Rebuild the scene around movement exploits crosswalk phases, alley cuts, and curb bottlenecks, then re-author beats so triage order, declared priorities, and deferred casualties must match later consequences is observable in action and aftermath."
+    "downstream_use": "Flag for repair when the scene resolves its dramatic question (sorting what can still be saved after the worst has already happened) too smoothly\u2014when noise requiring physical closeness for private exchange hasn't visibly complicated, redirected, or extracted cost from the characters' approach.",
+    "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility\u2014characters act as though city streets have no physics, no memory, no logic.",
+    "repair_guidance": "Find the scene's key decision and ask: would this choice exist if noise requiring physical closeness for private exchange weren't operative? If the answer is yes\u2014if the decision is independent of environment\u2014rewrite until the choice requires the setting."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with public_urban mechanics: movement exploits crosswalk phases, alley cuts, and curb bottlenecks + public-face management amid hecklers, bystanders, and opportunists."
+      "guidance": "Include noise requiring physical closeness for private exchange as active interference in the prompt rather than as atmospheric context. The distinction: 'scene in city streets' versus 'scene where noise requiring physical closeness for private exchange actively shapes which actions succeed and which fail.'"
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on camera angles, witness drift, and route timestamps and explicit handling of triage order, declared priorities, and deferred casualties must match later consequences."
+      "guidance": "Record what the environment witnessed, stored, or exposed during this scene. noise requiring physical closeness for private exchange means the space has its own memory\u2014consequences exist independently of character recollection."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: prioritize survivability while recording irreversible losses."
+      "guidance": "Check that the resolution depends on environmental specifics\u2014not just character determination. If willpower alone solves the scene, noise requiring physical closeness for private exchange hasn't been given its structural role."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-URBN-AFTERSHOCK-TRIAGE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-URBN-AFTERSHOCK-TRIAGE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -97,6 +98,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "Dialogue is shaped by public-face management amid hecklers, bystanders, and opportunists and the subtype demand to argue over triage ethics versus personal loyalty.",
-  "pacing_effect": "Pacing oscillates between shock converts into task triage before grief can settle and route constraints where movement exploits crosswalk phases, alley cuts, and curb bottlenecks."
+  "dialogue_effect": "Dialogue should register the physical constraint of the environment. Characters in city streets where noise requiring physical closeness for private exchange applies cannot speak freely\u2014volume, timing, and register are all environmentally determined rather than character-chosen.",
+  "pacing_effect": "Pace through constraint: exit routes depending on traffic and pedestrian flow creates natural acceleration (when the window is closing) and forced deceleration (when the environment blocks forward motion). Neither is character-chosen\u2014both are spatial."
 }

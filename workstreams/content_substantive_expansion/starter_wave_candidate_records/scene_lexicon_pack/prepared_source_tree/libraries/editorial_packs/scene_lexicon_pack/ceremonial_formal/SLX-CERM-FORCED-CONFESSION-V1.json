@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-FORCED-CONFESSION-V1",
-  "definition": "The dramatic engine is truth extraction under social or procedural pressure. In this family, leverage comes from movement lanes are pre-scripted by processional order and guard spacing, and failure comes from breaking protocol to solve urgency without detonating legitimacy.",
+  "definition": "Extracting confession inside ceremony uses the ritual's own machinery\u2014oaths, witnesses, sacred objects\u2014as leverage instruments. The scene exists to demonstrate that extracting or yielding admission through leverage rather than violence alone takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
   "scene_family": "ceremonial_formal",
   "subtype": "forced_confession",
-  "environment_type": "state halls, sanctuaries, and ceremonial courts governed by protocol choreography",
-  "narrative_function": "Best used when you need make confession mechanics specific to place power, not generic intimidation; structure beats around movement lanes are pre-scripted by processional order and guard spacing and the fact that breaking protocol to solve urgency without detonating legitimacy.",
+  "environment_type": "ritual halls, sanctioned gatherings, and protocol-bound assemblies",
+  "narrative_function": "Useful for scenes where power asymmetry makes silence more expensive than speech generates sufficient dramatic tension but the tension is portable. This record's job is to anchor that tension to the specific mechanics of ritual halls\u2014to make the drama non-transferable.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline tension is concealment costs rise until admission becomes least costly option; the environment intensifies it because breaking protocol to solve urgency without detonating legitimacy.",
+    "baseline": "Baseline here is the cost of appearing normal while managing abnormal strain. Characters face both power asymmetry makes silence more expensive than speech and witness hierarchy constraining who may speak, and the combination creates a resting state where composure itself requires effort.",
     "escalation_triggers": [
-      "Escalates through operational failure: weaponize bystander presence or absence; then social rupture: manage fallout for the confessor and extractor.",
-      "Escalation point: sequence prompts to collapse denial pathways. Next phase hits when the group realizes breaking protocol to solve urgency without detonating legitimacy.",
-      "A spike occurs when exact wording, scope, and conditions of confession govern later disputes; a second spike follows when deference formulas, title address, and sanctioned interruptions fractures."
+      "Tension increases through accumulation\u2014witness hierarchy constraining who may speak doesn't spike but steadily narrows the available options until characters notice how little room remains.",
+      "The scene tips when characters try to address power asymmetry makes silence more expensive than speech and discover that protocol timing overriding urgency has been quietly removing their fallback positions.",
+      "Maximum pressure arrives not from a dramatic event but from the recognition that symbolic violations carrying legal weight has made their original plan impossible without announcing the change."
     ],
     "release_valves": [
-      "The scene exhales when movement and authority realign around one executable objective.",
-      "Relief comes from narrow task clarity: control exits, witnesses, or paperwork to pin the subject."
+      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
+      "The second easing point: discovering that witness hierarchy constraining who may speak has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
     ]
   },
   "sensory_channels": [
-    "bronze bells and fabric drag telegraphing rank movement",
-    "incense, wax, and polished wood signaling ritual maintenance",
-    "applause pauses and oath silence creating timed pressure pockets; in forced confession, this cue tells characters when to control exits, witnesses, or paperwork to pin the subject."
+    "incense layered over sweat and cold stone",
+    "echoed footfalls on marble amplified by vaulted ceilings",
+    "candlelight cutting vertical shadows across processional lines"
   ],
   "action_affordances": [
-    "Control exits, witnesses, or paperwork to pin the subject while respecting that movement lanes are pre-scripted by processional order and guard spacing.",
-    "Sequence prompts to collapse denial pathways with explicit reference to witness order, vow language, and object custody.",
-    "Trade partial safety for complete admission before symbolic error can trigger legal retaliation before physical force becomes irreversible."
+    "Accomplish extracting or yielding admission through leverage rather than violence alone while witness hierarchy constraining who may speak constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when protocol timing overriding urgency forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while symbolic violations carrying legal weight introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Balance coercion against credibility through deference formulas, title address, and sanctioned interruptions.",
-    "Weaponize bystander presence or absence in ways legible to tiered audience with high-status witnesses and archival recorders.",
-    "Manage fallout for the confessor and extractor without losing control of rank insignia, lineage seating, and speaking permissions."
+    "Navigate authority when protocol timing overriding urgency redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of symbolic violations carrying legal weight differently and therefore disagree about urgency.",
+    "Sustain trust when audience memory functioning as court record gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve exact wording, scope, and conditions of confession govern later disputes.",
-    "Track witness order, vow language, and object custody so later chapters cannot hand-wave causality.",
-    "If breaking protocol to solve urgency without detonating legitimacy, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about witness hierarchy constraining who may speak\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how power asymmetry makes silence more expensive than speech played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what protocol timing overriding urgency means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic forced confession beats that ignore ceremonial formal mechanics.",
-    "Avoid treating ceremonial formal as backdrop; make movement lanes are pre-scripted by processional order and guard spacing materially visible."
+    "Flag drafts where ritual halls function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where extracting or yielding admission through leverage rather than violence alone proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-DISCLOSE-MISREAD-SIGNAL-V1",
+      "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for forced_confession turn-shape support in ceremonial_formal."
+      "rationale": "Supports the interaction strain when extracting or yielding admission through leverage rather than violence alone operates within ritual halls."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when breaking protocol to solve urgency without detonating legitimacy."
+      "rationale": "Relevant when scene continuity in ritual halls starts losing track of how power asymmetry makes silence more expensive than speech."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled ceremonial_formal constraints or incorrect forced_confession sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ritual protocol and symbolic legitimacy causality.",
-    "repair_guidance": "Rebuild the scene around movement lanes are pre-scripted by processional order and guard spacing, then re-author beats so exact wording, scope, and conditions of confession govern later disputes is observable in action and aftermath."
+    "downstream_use": "This catches scenes where the subtype mechanics work but the environmental specificity doesn't\u2014where extracting or yielding admission through leverage rather than violence alone is well-executed in generic space but hasn't yet become specific to ritual halls.",
+    "failure_if_ignored": "Bypassing this allows the scene to achieve closure without environmental accounting\u2014wrapping up the character drama while leaving the spatial drama unresolved and unacknowledged.",
+    "repair_guidance": "Locate the scene's emotional climax and verify that witness hierarchy constraining who may speak is contributing to it\u2014not merely present during it. The environment should be co-creating the dramatic peak, not just witnessing it."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with ceremonial_formal mechanics: movement lanes are pre-scripted by processional order and guard spacing + deference formulas, title address, and sanctioned interruptions."
+      "guidance": "Build the prompt around trade-offs: characters pursuing extracting or yielding admission through leverage rather than violence alone must sacrifice something specific because of witness hierarchy constraining who may speak. Require the output to name the sacrifice and show its consequences."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on witness order, vow language, and object custody and explicit handling of exact wording, scope, and conditions of confession govern later disputes."
+      "guidance": "Flag what was consumed or degraded: resources used, goodwill spent, cover stories burned. witness hierarchy constraining who may speak means these are not easily replenished\u2014future scenes must respect the depletion."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: make confession mechanics specific to place power, not generic intimidation."
+      "guidance": "Test whether characters acknowledge the constraint of witness hierarchy constraining who may speak through action rather than exposition. Show-don't-tell applies to environmental integration: characters should navigate it, not explain it."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-CERM-FORCED-CONFESSION-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-CERM-FORCED-CONFESSION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -97,6 +98,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "Dialogue is shaped by deference formulas, title address, and sanctioned interruptions and the subtype demand to balance coercion against credibility.",
-  "pacing_effect": "Pacing oscillates between concealment costs rise until admission becomes least costly option and route constraints where movement lanes are pre-scripted by processional order and guard spacing."
+  "dialogue_effect": "Speech in ritual halls under the pressure of power asymmetry makes silence more expensive than speech should feel like characters are measuring words by weight. Every unnecessary syllable costs something specific\u2014exposure, time, position\u2014and the reader should feel that economy.",
+  "pacing_effect": "Time dilates at decision points and compresses during execution\u2014protocol timing overriding urgency makes every choice feel slower than the action it produces. The reader should experience the weight of each decision against the speed of its consequence."
 }

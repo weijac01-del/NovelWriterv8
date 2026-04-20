@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-STATUS-NEGOTIATION-V1",
-  "definition": "contesting rank and entitlement in real time is modeled here through decay, contamination, and unstable memory traces; outcomes depend on whether characters exploit that advantage before extracting reliable truth when the structure itself destroys evidence.",
+  "definition": "Bargaining for position in a condemned building means your status claims are visibly mocked by the environment\u2014luxury words in a space that refuses to respect them. The record captures a situation where competence at bargaining for position, access, or authority through display and concession is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of condemned buildings.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "status_negotiation",
-  "environment_type": "abandoned rooms, collapsed service floors, and neglected interiors marked by residue",
-  "narrative_function": "This is for sequences where translate status posture into concrete access outcomes. Momentum should emerge from movement depends on testing load-bearing paths and contamination boundaries; pressure spikes because extracting reliable truth when the structure itself destroys evidence.",
+  "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
+  "narrative_function": "The function is corrective: it forces specificity into scenes that have achieved the right emotional temperature but haven't yet earned their address. Characters must solve bargaining for position, access, or authority through display and concession using tools and paths that only condemned buildings provide.",
   "emotional_pressure_profile": {
-    "baseline": "Begin from symbolic slights can trigger material retaliation; amplify through the local rule that extracting reliable truth when the structure itself destroys evidence.",
+    "baseline": "Start from a position where characters are already managing multiple low-grade demands: every gesture is simultaneously offer and threat requires attention, safe paths changing without warning requires adaptation, and neither offers the courtesy of waiting for the other to resolve.",
     "escalation_triggers": [
-      "Tension jumps if coerce recognition without losing legitimacy, then doubles when records around contamination transfer, collapse timing, and salvage handling no longer agree.",
-      "Escalates through operational failure: test boundaries with controlled concessions; then social rupture: lock gains through procedural or social acknowledgment.",
-      "Escalation point: translate status posture into concrete access outcomes. Next phase hits when the group realizes extracting reliable truth when the structure itself destroys evidence."
+      "The first escalation is physical\u2014safe paths changing without warning manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
+      "Mid-scene, every gesture is simultaneously offer and threat and evidence degrading alongside the building together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
+      "Maximum pressure: occupants defending territory through knowledge of collapse zones closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
     ],
     "release_valves": [
-      "Pressure drops only after a concrete verification step, usually tied to contamination transfer, collapse timing, and salvage handling.",
-      "Temporary relief arrives when roles are re-assigned through trust forms through risk-sharing tasks rather than declarations."
+      "Pressure drops when the worst-case scenario safe paths changing without warning threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
+      "Further release: characters discovering that safe paths changing without warning has already done its worst to them and anything remaining is residual rather than compounding."
     ]
   },
   "sensory_channels": [
-    "wet plaster odor and rust flakes marking long neglect",
-    "water drip echoes masking source direction",
-    "soft rot underfoot shifting route safety minute by minute; in status negotiation, this cue tells characters when to reorder speaking turns, seating, or task ownership."
+    "mold releasing spores when weight shifts a floorboard",
+    "water dripping from corroded pipes into unseen pools below",
+    "plaster dust drifting in any air movement near doorframes"
   ],
   "action_affordances": [
-    "Reorder speaking turns, seating, or task ownership while respecting that movement depends on testing load-bearing paths and contamination boundaries.",
-    "Test boundaries with controlled concessions with explicit reference to contamination transfer, collapse timing, and salvage handling.",
-    "Lock gains through procedural or social acknowledgment before structural failure and biohazard exposure escalate with occupancy time becomes irreversible."
+    "Accomplish bargaining for position, access, or authority through display and concession while safe paths changing without warning constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when evidence degrading alongside the building forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while occupants defending territory through knowledge of collapse zones introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Trade deference for access through trust forms through risk-sharing tasks rather than declarations.",
-    "Escalate from implication to explicit claim in ways legible to patchy occupancy; small groups avoid lingering in unstable sectors.",
-    "Coerce recognition without losing legitimacy without losing control of property abandonment, squatter norms, and scavenger pecking order."
+    "Navigate authority when evidence degrading alongside the building redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of occupants defending territory through knowledge of collapse zones differently and therefore disagree about urgency.",
+    "Sustain trust when sound carrying unpredictably through damaged walls gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve status moves must carry forward into later alliances and sanctions.",
-    "Track contamination transfer, collapse timing, and salvage handling so later chapters cannot hand-wave causality.",
-    "If extracting reliable truth when the structure itself destroys evidence, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about safe paths changing without warning\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how every gesture is simultaneously offer and threat played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what evidence degrading alongside the building means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic status negotiation beats that ignore decayed neglected interior mechanics.",
-    "Avoid treating decayed neglected interior as backdrop; make movement depends on testing load-bearing paths and contamination boundaries materially visible."
+    "Flag drafts where condemned buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where bargaining for position, access, or authority through display and concession proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-QUESTION-HIDDEN-RESISTANCE-V1",
+      "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for status_negotiation turn-shape support in decayed_neglected_interior."
+      "rationale": "Supports the interaction strain when bargaining for position, access, or authority through display and concession operates within condemned buildings."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when extracting reliable truth when the structure itself destroys evidence."
+      "rationale": "Relevant when scene continuity in condemned buildings starts losing track of how every gesture is simultaneously offer and threat."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled decayed_neglected_interior constraints or incorrect status_negotiation sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses decay, contamination, and unstable memory traces causality.",
-    "repair_guidance": "Rebuild the scene around movement depends on testing load-bearing paths and contamination boundaries, then re-author beats so status moves must carry forward into later alliances and sanctions is observable in action and aftermath."
+    "downstream_use": "Route here when the draft narrates bargaining for position, access, or authority through display and concession as a problem characters brought with them rather than a problem the environment actively creates or transforms. The setting should be cause, not just context.",
+    "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
+    "repair_guidance": "Find where the draft treats bargaining for position, access, or authority through display and concession as a character-driven problem and show how safe paths changing without warning makes it additionally (or primarily) a spatial problem. The character's will is necessary but insufficient\u2014the environment must be solved too."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with decayed_neglected_interior mechanics: movement depends on testing load-bearing paths and contamination boundaries + trust forms through risk-sharing tasks rather than declarations."
+      "guidance": "Build the request around aftermath as well as action: the output should show what safe paths changing without warning means for the characters' options after this scene, not just during it. Require forward-looking consequence."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on contamination transfer, collapse timing, and salvage handling and explicit handling of status moves must carry forward into later alliances and sanctions."
+      "guidance": "Track what was promised under environmental pressure: agreements made while constrained by safe paths changing without warning may be challenged once that constraint lifts\u2014continuity requires tracking which commitments were coerced."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: translate status posture into concrete access outcomes."
+      "guidance": "Check that the scene's time structure reflects safe paths changing without warning: environmental constraints create their own rhythm, and the scene's pacing should demonstrate that rather than overriding it with generic dramatic timing."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-DECA-STATUS-NEGOTIATION-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-DECA-STATUS-NEGOTIATION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "low-light windows when hidden residue becomes visible under raking light",
-  "weather_bias": "rain multiplies seepage, mold spread, and floor collapse risk",
-  "crowding_profile": "patchy occupancy; small groups avoid lingering in unstable sectors",
-  "class_or_institutional_signal": "property abandonment, squatter norms, and scavenger pecking order",
-  "threat_profile": "structural failure and biohazard exposure escalate with occupancy time",
-  "dialogue_effect": "Dialogue is shaped by trust forms through risk-sharing tasks rather than declarations and the subtype demand to trade deference for access.",
-  "pacing_effect": "Pacing oscillates between symbolic slights can trigger material retaliation and route constraints where movement depends on testing load-bearing paths and contamination boundaries."
+  "time_of_day_bias": "late afternoon light exposing structural damage otherwise hidden",
+  "weather_bias": "rain accelerates collapse risk and conceals sound",
+  "crowding_profile": "isolation punctuated by uncertain occupation nearby",
+  "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
+  "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
+  "dialogue_effect": "Conversation in this scene should feel rationed. safe paths changing without warning limits the available speaking time, speaking volume, or speaking privacy\u2014and characters who waste their limited allocation should feel the cost immediately.",
+  "pacing_effect": "Pacing here comes from the gap between character readiness and environmental permission. Characters may be ready to act, but evidence degrading alongside the building determines when action is possible\u2014the delay itself generates the scene's distinctive rhythm."
 }

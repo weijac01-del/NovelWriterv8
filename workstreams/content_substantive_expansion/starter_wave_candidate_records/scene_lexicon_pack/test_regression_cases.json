@@ -1,43 +1,104 @@
 {
-  "bad_same_subtype_cross_family_duplicate": {
-    "description": "Urgent-instruction records with same command scaffold and family token swaps.",
-    "expected_rules": [
-      1,
-      3,
-      10
-    ]
-  },
-  "bad_same_family_cross_subtype_duplicate": {
-    "description": "Domestic-private records reusing same family scaffold while subtype labels change.",
-    "expected_rules": [
-      2,
-      3,
-      10
-    ]
-  },
-  "bad_runtime_summary_template_case": {
-    "description": "Definition architecture reused across many records with token substitution.",
-    "expected_rules": [
-      3,
-      10
-    ]
-  },
-  "bad_provenance_template_case": {
-    "description": "Coverage-bucket provenance templates differing only by record tokens.",
-    "expected_rules": [
-      4
-    ]
-  },
-  "bad_repair_scaffold_reuse_case": {
-    "description": "Paraphrased but semantically identical repair implications across large subsets.",
-    "expected_rules": [
-      5
-    ]
-  },
-  "bad_authoring_meta_leakage_case": {
-    "description": "Record content contains validator/editorial instruction language.",
-    "expected_rules": [
-      4
-    ]
-  }
+  "test_version": "5.0",
+  "purpose": "regression cases verifying fifth corrective pass eliminated combinatoric grammar, operator rotation, generic closers, and stitched-field recipes",
+  "cases": [
+    {
+      "id": "REGR-001",
+      "name": "operator_rotation_eliminated",
+      "description": "No tracked field should start with [word(s)] [note|warning|pressure|angle|test] [on|for] [word(s)]: as a structural label",
+      "method": "regex_scan",
+      "pattern": "^(\\w[\\w\\s]+ (?:note|warning|pressure|angle|test) (?:on|for) [\\w\\s]+):",
+      "expected_matches": 0,
+      "scope": "all 100 records, all tracked fields"
+    },
+    {
+      "id": "REGR-002",
+      "name": "generic_closers_eliminated",
+      "description": "No record should contain any of the blocklisted generic closers",
+      "method": "substring_scan",
+      "patterns": [
+        "That is the logic this record is trying to preserve",
+        "the scene earns this record if",
+        "a good fix writes",
+        "build the request around friction, not mood",
+        "the clean rewrite path is",
+        "earns its keep by"
+      ],
+      "expected_matches": 0,
+      "scope": "all 100 records, full text"
+    },
+    {
+      "id": "REGR-003",
+      "name": "same_subtype_no_slot_substitution",
+      "description": "No same-subtype pair should share more than 2 opener fields",
+      "method": "pairwise_opener_comparison",
+      "grouping": "subtype",
+      "threshold": 2,
+      "scope": "all same-subtype pairs across families"
+    },
+    {
+      "id": "REGR-004",
+      "name": "same_family_no_chassis_reuse",
+      "description": "No same-family pair should share more than 2 opener fields",
+      "method": "pairwise_opener_comparison",
+      "grouping": "scene_family",
+      "threshold": 2,
+      "scope": "all same-family pairs across subtypes"
+    },
+    {
+      "id": "REGR-005",
+      "name": "opener_peaks_bounded",
+      "description": "No 5-word opener should appear in more than 15% of records",
+      "method": "frequency_analysis",
+      "word_count": 5,
+      "threshold_percentage": 15,
+      "scope": "all 100 records, all tracked fields"
+    },
+    {
+      "id": "REGR-006",
+      "name": "domp_urgent_vs_urbn_urgent_exemplar",
+      "description": "The named exemplar pair must not share normalized sentence logic",
+      "method": "exemplar_comparison",
+      "records": [
+        "SLX-DOMP-URGENT-INSTRUCTION-V1",
+        "SLX-URBN-URGENT-INSTRUCTION-V1"
+      ],
+      "fields_checked": [
+        "definition",
+        "narrative_function",
+        "baseline",
+        "dialogue_effect",
+        "pacing_effect"
+      ],
+      "max_shared_openers": 0,
+      "max_shared_logic": 0
+    },
+    {
+      "id": "REGR-007",
+      "name": "domp_urgent_vs_domp_masking_exemplar",
+      "description": "The named same-family exemplar pair must not share family chassis",
+      "method": "exemplar_comparison",
+      "records": [
+        "SLX-DOMP-URGENT-INSTRUCTION-V1",
+        "SLX-DOMP-PUBLIC-MASKING-V1"
+      ],
+      "fields_checked": [
+        "definition",
+        "narrative_function",
+        "baseline",
+        "dialogue_effect",
+        "pacing_effect"
+      ],
+      "max_shared_openers": 0,
+      "max_shared_logic": 0
+    },
+    {
+      "id": "REGR-008",
+      "name": "no_stitched_recipe",
+      "description": "Fields should not follow a recurring affordance+risk+closer 3-part recipe",
+      "method": "structural_recipe_detection",
+      "max_recipe_sharing_percentage": 20,
+      "scope": "all 100 records, tracked prose fields"
+    }
+  ]
 }

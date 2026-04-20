@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-PUBLIC-MASKING-V1",
-  "definition": "This record treats maintaining social face while conflict leaks underneath as an environmental problem, not a mood note: movement depends on testing load-bearing paths and contamination boundaries, yet extracting reliable truth when the structure itself destroys evidence.",
+  "definition": "Maintaining appearances in a ruined space is inherently absurd\u2014the pretense of normalcy against visible decay creates its own dark comedy and tension. Consequence here is environmental, not merely interpersonal\u2014what breaks, what's witnessed, and what the space remembers all outlast the characters' intentions.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "public_masking",
-  "environment_type": "abandoned rooms, collapsed service floors, and neglected interiors marked by residue",
-  "narrative_function": "Apply when the chapter requires run dual-channel behavior where performance and intent diverge; every turn should respect that movement depends on testing load-bearing paths and contamination boundaries and that extracting reliable truth when the structure itself destroys evidence.",
+  "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
+  "narrative_function": "Deploy when the draft treats condemned buildings as interchangeable with any other setting. The correction forces the writer to demonstrate\u2014through character constraint, not description\u2014why this specific environment makes maintaining a social front while conducting covert operations beneath it harder in a unique way.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional floor is reputation management competes with urgent private stakes, but stress climbs fast once extracting reliable truth when the structure itself destroys evidence.",
+    "baseline": "Baseline tension here comes from the mismatch between what characters want to do and what evidence degrading alongside the building allows them to do. This isn't conflict yet\u2014it's the friction that makes eventual conflict feel inevitable rather than manufactured.",
     "escalation_triggers": [
-      "Escalation point: recruit allies without exposing core dispute. Next phase hits when the group realizes extracting reliable truth when the structure itself destroys evidence.",
-      "A spike occurs when perform expected role behaviors while rerouting objectives; a second spike follows when trust forms through risk-sharing tasks rather than declarations fractures.",
-      "Escalates when witness memory of visible cracks drives later trust shifts; once that slips, contamination transfer, collapse timing, and salvage handling becomes disputed evidence."
+      "The first ratchet tightens when evidence degrading alongside the building produces an outcome nobody anticipated\u2014the environment surprises the characters with its own logic.",
+      "Mid-scene pressure comes from other people's responses to occupants defending territory through knowledge of collapse zones\u2014the characters aren't the only ones adapting, and competing adaptations create new friction.",
+      "Maximum tension: the convergence of the cost of maintaining the mask keeps rising and sound carrying unpredictably through damaged walls creates a moment where inaction and action both carry permanent consequences."
     ],
     "release_valves": [
-      "Partial release appears when someone secures one controllable lane: embed signals inside socially acceptable gestures.",
-      "Pressure drops only after a concrete verification step, usually tied to contamination transfer, collapse timing, and salvage handling."
+      "Tension eases through information\u2014learning something specific about evidence degrading alongside the building that transforms it from unpredictable threat to manageable constraint.",
+      "The second release point: a moment of unexpected cooperation from the environment, however brief, that proves the situation isn't purely adversarial."
     ]
   },
   "sensory_channels": [
-    "wet plaster odor and rust flakes marking long neglect",
-    "water drip echoes masking source direction",
-    "soft rot underfoot shifting route safety minute by minute; in public masking, this cue tells characters when to perform expected role behaviors while rerouting objectives."
+    "mold releasing spores when weight shifts a floorboard",
+    "water dripping from corroded pipes into unseen pools below",
+    "plaster dust drifting in any air movement near doorframes"
   ],
   "action_affordances": [
-    "Perform expected role behaviors while rerouting objectives while respecting that movement depends on testing load-bearing paths and contamination boundaries.",
-    "Embed signals inside socially acceptable gestures with explicit reference to contamination transfer, collapse timing, and salvage handling.",
-    "Choose when mask maintenance is no longer worth cost before structural failure and biohazard exposure escalate with occupancy time becomes irreversible."
+    "Accomplish maintaining a social front while conducting covert operations beneath it while evidence degrading alongside the building constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when occupants defending territory through knowledge of collapse zones forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while sound carrying unpredictably through damaged walls introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Encode conflict in polite phrasing through trust forms through risk-sharing tasks rather than declarations.",
-    "Recruit allies without exposing core dispute in ways legible to patchy occupancy; small groups avoid lingering in unstable sectors.",
-    "Read who detects the mask fracture without losing control of property abandonment, squatter norms, and scavenger pecking order."
+    "Navigate authority when occupants defending territory through knowledge of collapse zones redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of sound carrying unpredictably through damaged walls differently and therefore disagree about urgency.",
+    "Sustain trust when safe paths changing without warning gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve witness memory of visible cracks drives later trust shifts.",
-    "Track contamination transfer, collapse timing, and salvage handling so later chapters cannot hand-wave causality.",
-    "If extracting reliable truth when the structure itself destroys evidence, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about evidence degrading alongside the building\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how the cost of maintaining the mask keeps rising played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what occupants defending territory through knowledge of collapse zones means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic public masking beats that ignore decayed neglected interior mechanics.",
-    "Avoid treating decayed neglected interior as backdrop; make movement depends on testing load-bearing paths and contamination boundaries materially visible."
+    "Flag drafts where condemned buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where maintaining a social front while conducting covert operations beneath it proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-QUESTION-AFTERMATH-LEDGER-V1",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for public_masking turn-shape support in decayed_neglected_interior."
+      "rationale": "Supports the interaction strain when maintaining a social front while conducting covert operations beneath it operates within condemned buildings."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when extracting reliable truth when the structure itself destroys evidence."
+      "rationale": "Relevant when scene continuity in condemned buildings starts losing track of how the cost of maintaining the mask keeps rising."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled decayed_neglected_interior constraints or incorrect public_masking sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses decay, contamination, and unstable memory traces causality.",
-    "repair_guidance": "Rebuild the scene around movement depends on testing load-bearing paths and contamination boundaries, then re-author beats so witness memory of visible cracks drives later trust shifts is observable in action and aftermath."
+    "downstream_use": "This targets the specific failure where setting enters through the senses but exits before affecting choice. Route here when condemned buildings are well-described but operationally invisible.",
+    "failure_if_ignored": "If ignored, the draft conflates emotional conviction with physical possibility\u2014characters achieve maintaining a social front while conducting covert operations beneath it through determination rather than through actually solving the environmental problem.",
+    "repair_guidance": "The fix: identify each line of dialogue that could happen anywhere and rewrite it so that evidence degrading alongside the building is audible in the speaker's constraints, timing, or word choice. Setting must enter through speech, not just description."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with decayed_neglected_interior mechanics: movement depends on testing load-bearing paths and contamination boundaries + trust forms through risk-sharing tasks rather than declarations."
+      "guidance": "Structure the prompt so that the cost of maintaining the mask keeps rising and evidence degrading alongside the building are both active constraints. The output should show characters managing both simultaneously\u2014neither can be solved independently without consequences from the other."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on contamination transfer, collapse timing, and salvage handling and explicit handling of witness memory of visible cracks drives later trust shifts."
+      "guidance": "Track the physical state of the environment after the scene: what changed, what was consumed, what was revealed. Future scenes in or near condemned buildings must account for these changes."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: run dual-channel behavior where performance and intent diverge."
+      "guidance": "Check that evidence degrading alongside the building appears in the scene's structure (what happens when, what's possible) rather than only in its decoration (what things look like). Structural integration is the standard; atmospheric inclusion is insufficient."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-DECA-PUBLIC-MASKING-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-DECA-PUBLIC-MASKING-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "low-light windows when hidden residue becomes visible under raking light",
-  "weather_bias": "rain multiplies seepage, mold spread, and floor collapse risk",
-  "crowding_profile": "patchy occupancy; small groups avoid lingering in unstable sectors",
-  "class_or_institutional_signal": "property abandonment, squatter norms, and scavenger pecking order",
-  "threat_profile": "structural failure and biohazard exposure escalate with occupancy time",
-  "dialogue_effect": "Dialogue is shaped by trust forms through risk-sharing tasks rather than declarations and the subtype demand to encode conflict in polite phrasing.",
-  "pacing_effect": "Pacing oscillates between reputation management competes with urgent private stakes and route constraints where movement depends on testing load-bearing paths and contamination boundaries."
+  "time_of_day_bias": "late afternoon light exposing structural damage otherwise hidden",
+  "weather_bias": "rain accelerates collapse risk and conceals sound",
+  "crowding_profile": "isolation punctuated by uncertain occupation nearby",
+  "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
+  "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
+  "dialogue_effect": "Speech here is strategic action, not expression. Every line either advances position within the constraint of evidence degrading alongside the building or loses ground. Characters who speak for emotional release rather than operational purpose should sound immediately wrong.",
+  "pacing_effect": "Pace this so the reader feels occupants defending territory through knowledge of collapse zones as physical rhythm\u2014a beat imposed by the space that characters must sync with or suffer the consequences of ignoring. The environment is the conductor."
 }

@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Use this lexicon profile when transfer under observation pressure must be staged with concrete space mechanics: movement exploits crosswalk phases, alley cuts, and curb bottlenecks; counterforce: executing intent while strangers reinterpret every visible action.",
+  "definition": "Transferring surveillance on a busy street means using crowd flow as cover for position changes\u2014the subject disappearing into a mass of pedestrians at a crossing is the nightmare scenario. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014transferring observation responsibility without alerting the subject under conditions that make the standard approach impossible.",
   "scene_family": "public_urban",
   "subtype": "surveillance_handoff",
   "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
-  "narrative_function": "Choose this record if the scene must deliver make transfer logistics inseparable from concealment strategy. Keep staging truthful to movement exploits crosswalk phases, alley cuts, and curb bottlenecks while acknowledging executing intent while strangers reinterpret every visible action.",
+  "narrative_function": "This record answers the question: what does transferring observation responsibility without alerting the subject look like when noise requiring physical closeness for private exchange is not atmosphere but operating constraint? A scene that correctly uses this record cannot be transplanted to another setting without rewriting all character decisions.",
   "emotional_pressure_profile": {
-    "baseline": "Pressure starts with handoff must succeed while watchers infer intent from tiny anomalies, then sharpens as executing intent while strangers reinterpret every visible action.",
+    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that coordination gaps create vulnerability windows and simultaneously aware that noise requiring physical closeness for private exchange limits their response options. The resulting baseline is vigilance without action\u2014expensive, exhausting, unsustainable.",
     "escalation_triggers": [
-      "A spike occurs when coordinate through layered communication channels; a second spike follows when public-face management amid hecklers, bystanders, and opportunists fractures.",
-      "Escalates when select transfer node with controllable sightlines; once that slips, camera angles, witness drift, and route timestamps becomes disputed evidence.",
-      "Tension jumps if transfer under observation pressure, then doubles when records around camera angles, witness drift, and route timestamps no longer agree."
+      "Tension builds through knowledge\u2014characters learn something about noise requiring physical closeness for private exchange that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when coordination gaps create vulnerability windows interacts with exit routes depending on traffic and pedestrian flow to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "The ceiling: bystander phones recording without consent removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "Temporary relief arrives when roles are re-assigned through public-face management amid hecklers, bystanders, and opportunists.",
-      "The scene exhales when movement and authority realign around one executable objective."
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Another easing: discovering allies among people who already know how to navigate noise requiring physical closeness for private exchange and are willing to share that knowledge."
     ]
   },
   "sensory_channels": [
-    "sirens, vendor calls, and traffic horns layering urgency",
-    "LED signage and storefront glare shifting sightlines",
-    "crosswalk signals and bus brakes controlling burst movement; in surveillance handoff, this cue tells characters when to select transfer node with controllable sightlines."
+    "engine noise and vendor calls layering a baseline that masks close conversation",
+    "phone cameras catching movement before intent is clear",
+    "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Select transfer node with controllable sightlines while respecting that movement exploits crosswalk phases, alley cuts, and curb bottlenecks.",
-    "Split decoy and true custody routes with explicit reference to camera angles, witness drift, and route timestamps.",
-    "Verify receipt without explicit admission before visibility accelerates rumor, intervention, and misidentification becomes irreversible."
+    "Accomplish transferring observation responsibility without alerting the subject while noise requiring physical closeness for private exchange constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when exit routes depending on traffic and pedestrian flow forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while bystander phones recording without consent introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Coordinate through layered communication channels through public-face management amid hecklers, bystanders, and opportunists.",
-    "Calibrate trust under incomplete visibility in ways legible to high-turnover mixed-intent density.",
-    "Choose who can plausibly deny involvement without losing control of neighborhood prestige gradients and policing asymmetry."
+    "Navigate authority when exit routes depending on traffic and pedestrian flow redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of bystander phones recording without consent differently and therefore disagree about urgency.",
+    "Sustain trust when crowd momentum overriding individual intent gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve chain of possession and watcher footprint must remain coherent.",
-    "Track camera angles, witness drift, and route timestamps so later chapters cannot hand-wave causality.",
-    "If executing intent while strangers reinterpret every visible action, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about noise requiring physical closeness for private exchange\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how coordination gaps create vulnerability windows played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what exit routes depending on traffic and pedestrian flow means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic surveillance handoff beats that ignore public urban mechanics.",
-    "Avoid treating public urban as backdrop; make movement exploits crosswalk phases, alley cuts, and curb bottlenecks materially visible."
+    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where transferring observation responsibility without alerting the subject proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
+      "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for surveillance_handoff turn-shape support in public_urban."
+      "rationale": "Supports the interaction strain when transferring observation responsibility without alerting the subject operates within city streets."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when executing intent while strangers reinterpret every visible action."
+      "rationale": "Relevant when scene continuity in city streets starts losing track of how coordination gaps create vulnerability windows."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled public_urban constraints or incorrect surveillance_handoff sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses crowd flow, interruption, and social spillover causality.",
-    "repair_guidance": "Rebuild the scene around movement exploits crosswalk phases, alley cuts, and curb bottlenecks, then re-author beats so chain of possession and watcher footprint must remain coherent is observable in action and aftermath."
+    "downstream_use": "The downstream signal: characters act as though their standard approach to transferring observation responsibility without alerting the subject works here without modification. In reality, noise requiring physical closeness for private exchange should force adaptation\u2014drafts that skip that adaptation belong here.",
+    "failure_if_ignored": "Skipping this produces a scene where competence at transferring observation responsibility without alerting the subject is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
+    "repair_guidance": "Locate the moment where coordination gaps create vulnerability windows demands action and verify that noise requiring physical closeness for private exchange is visible in how that action is shaped. If characters respond to dramatic pressure without environmental awareness, that's the repair point."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with public_urban mechanics: movement exploits crosswalk phases, alley cuts, and curb bottlenecks + public-face management amid hecklers, bystanders, and opportunists."
+      "guidance": "Frame the request around demonstrated failure: the prompt should require showing how a standard approach to transferring observation responsibility without alerting the subject breaks down in city streets before showing the adapted approach that works under noise requiring physical closeness for private exchange."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on camera angles, witness drift, and route timestamps and explicit handling of chain of possession and watcher footprint must remain coherent."
+      "guidance": "Record what each character now knows about noise requiring physical closeness for private exchange that they didn't know before. This knowledge asymmetry shapes future interactions\u2014characters who were present know things absent ones don't."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: make transfer logistics inseparable from concealment strategy."
+      "guidance": "Test the scene's ending: does it carry forward what noise requiring physical closeness for private exchange imposes? A scene that resolves its character drama while dropping its environmental obligations hasn't actually ended\u2014it's just stopped."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-URBN-SURVEILLANCE-HANDOFF-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-URBN-SURVEILLANCE-HANDOFF-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -97,6 +98,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "Dialogue is shaped by public-face management amid hecklers, bystanders, and opportunists and the subtype demand to coordinate through layered communication channels.",
-  "pacing_effect": "Pacing oscillates between handoff must succeed while watchers infer intent from tiny anomalies and route constraints where movement exploits crosswalk phases, alley cuts, and curb bottlenecks."
+  "dialogue_effect": "The dialogue constraint: characters know that noise requiring physical closeness for private exchange makes certain statements permanent in ways that other settings wouldn't. What's said here cannot be unsaid because the environment preserves it.",
+  "pacing_effect": "Structure time so that the longest beats are the most charged. exit routes depending on traffic and pedestrian flow means waiting is not neutral\u2014it accumulates cost\u2014so the scene's slowest moments should carry the highest pressure, not the fastest ones."
 }

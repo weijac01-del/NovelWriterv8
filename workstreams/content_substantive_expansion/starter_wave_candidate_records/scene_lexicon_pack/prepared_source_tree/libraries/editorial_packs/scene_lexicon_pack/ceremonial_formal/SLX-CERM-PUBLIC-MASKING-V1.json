@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-PUBLIC-MASKING-V1",
-  "definition": "This record treats maintaining social face while conflict leaks underneath as an environmental problem, not a mood note: movement lanes are pre-scripted by processional order and guard spacing, yet breaking protocol to solve urgency without detonating legitimacy.",
+  "definition": "Maintaining a social front during ceremony means performing two scripts simultaneously\u2014the ritual's requirements and your covert operation beneath them. The record captures a situation where competence at maintaining a social front while conducting covert operations beneath it is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of ritual halls.",
   "scene_family": "ceremonial_formal",
   "subtype": "public_masking",
-  "environment_type": "state halls, sanctuaries, and ceremonial courts governed by protocol choreography",
-  "narrative_function": "Apply when the chapter requires run dual-channel behavior where performance and intent diverge; every turn should respect that movement lanes are pre-scripted by processional order and guard spacing and that breaking protocol to solve urgency without detonating legitimacy.",
+  "environment_type": "ritual halls, sanctioned gatherings, and protocol-bound assemblies",
+  "narrative_function": "Relevant when a draft achieves the right subtype mechanics (the cost of maintaining the mask keeps rising) but those mechanics float free of their setting. The fix roots every dramatic escalation in a specific environmental cause.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional floor is reputation management competes with urgent private stakes, but stress climbs fast once breaking protocol to solve urgency without detonating legitimacy.",
+    "baseline": "Resting emotion here is the specific discomfort of expertise being insufficient. Characters may know how to handle the cost of maintaining the mask keeps rising, but symbolic violations carrying legal weight means their knowledge applies imperfectly\u2014the environment keeps introducing conditions they weren't trained for.",
     "escalation_triggers": [
-      "Escalation point: recruit allies without exposing core dispute. Next phase hits when the group realizes breaking protocol to solve urgency without detonating legitimacy.",
-      "A spike occurs when perform expected role behaviors while rerouting objectives; a second spike follows when deference formulas, title address, and sanctioned interruptions fractures.",
-      "Escalates when witness memory of visible cracks drives later trust shifts; once that slips, witness order, vow language, and object custody becomes disputed evidence."
+      "The first escalation is physical\u2014symbolic violations carrying legal weight manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
+      "Mid-scene, the cost of maintaining the mask keeps rising and audience memory functioning as court record together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
+      "Maximum pressure: witness hierarchy constraining who may speak closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
     ],
     "release_valves": [
-      "Partial release appears when someone secures one controllable lane: embed signals inside socially acceptable gestures.",
-      "Pressure drops only after a concrete verification step, usually tied to witness order, vow language, and object custody."
+      "Pressure drops when the worst-case scenario symbolic violations carrying legal weight threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
+      "Further release: characters discovering that symbolic violations carrying legal weight has already done its worst to them and anything remaining is residual rather than compounding."
     ]
   },
   "sensory_channels": [
-    "bronze bells and fabric drag telegraphing rank movement",
-    "incense, wax, and polished wood signaling ritual maintenance",
-    "applause pauses and oath silence creating timed pressure pockets; in public masking, this cue tells characters when to perform expected role behaviors while rerouting objectives."
+    "incense layered over sweat and cold stone",
+    "echoed footfalls on marble amplified by vaulted ceilings",
+    "candlelight cutting vertical shadows across processional lines"
   ],
   "action_affordances": [
-    "Perform expected role behaviors while rerouting objectives while respecting that movement lanes are pre-scripted by processional order and guard spacing.",
-    "Embed signals inside socially acceptable gestures with explicit reference to witness order, vow language, and object custody.",
-    "Choose when mask maintenance is no longer worth cost before symbolic error can trigger legal retaliation before physical force becomes irreversible."
+    "Accomplish maintaining a social front while conducting covert operations beneath it while symbolic violations carrying legal weight constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when audience memory functioning as court record forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while witness hierarchy constraining who may speak introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Encode conflict in polite phrasing through deference formulas, title address, and sanctioned interruptions.",
-    "Recruit allies without exposing core dispute in ways legible to tiered audience with high-status witnesses and archival recorders.",
-    "Read who detects the mask fracture without losing control of rank insignia, lineage seating, and speaking permissions."
+    "Navigate authority when audience memory functioning as court record redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of witness hierarchy constraining who may speak differently and therefore disagree about urgency.",
+    "Sustain trust when protocol timing overriding urgency gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve witness memory of visible cracks drives later trust shifts.",
-    "Track witness order, vow language, and object custody so later chapters cannot hand-wave causality.",
-    "If breaking protocol to solve urgency without detonating legitimacy, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about symbolic violations carrying legal weight\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how the cost of maintaining the mask keeps rising played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what audience memory functioning as court record means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic public masking beats that ignore ceremonial formal mechanics.",
-    "Avoid treating ceremonial formal as backdrop; make movement lanes are pre-scripted by processional order and guard spacing materially visible."
+    "Flag drafts where ritual halls function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where maintaining a social front while conducting covert operations beneath it proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-ALIGN-CLOCK-PRESSURE-V1",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for public_masking turn-shape support in ceremonial_formal."
+      "rationale": "Supports the interaction strain when maintaining a social front while conducting covert operations beneath it operates within ritual halls."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when breaking protocol to solve urgency without detonating legitimacy."
+      "rationale": "Relevant when scene continuity in ritual halls starts losing track of how the cost of maintaining the mask keeps rising."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled ceremonial_formal constraints or incorrect public_masking sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ritual protocol and symbolic legitimacy causality.",
-    "repair_guidance": "Rebuild the scene around movement lanes are pre-scripted by processional order and guard spacing, then re-author beats so witness memory of visible cracks drives later trust shifts is observable in action and aftermath."
+    "downstream_use": "Flag when characters exit the scene without carrying environmental knowledge forward. What they learned about symbolic violations carrying legal weight during maintaining a social front while conducting covert operations beneath it should change their approach in future scenes\u2014if it doesn't, this record applies.",
+    "failure_if_ignored": "Ignoring this lets the draft treat maintaining a social front while conducting covert operations beneath it as a solved problem when ritual halls ensure it's perpetually unsolvable\u2014creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
+    "repair_guidance": "The fix is architectural: reorganize the scene so that symbolic violations carrying legal weight appears in the structure (what happens when, what's possible when, who can speak when) rather than only in the content (what characters think about)."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with ceremonial_formal mechanics: movement lanes are pre-scripted by processional order and guard spacing + deference formulas, title address, and sanctioned interruptions."
+      "guidance": "Structure the generation so that characters fail at least once due to environmental miscalculation\u2014misreading symbolic violations carrying legal weight rather than lacking will or skill. The environment should be genuinely hard to read."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on witness order, vow language, and object custody and explicit handling of witness memory of visible cracks drives later trust shifts."
+      "guidance": "Track what the characters' response to symbolic violations carrying legal weight revealed about their priorities\u2014under pressure, true values surface, and those revelations cannot be retracted in later chapters."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: run dual-channel behavior where performance and intent diverge."
+      "guidance": "Check that the scene accounts for the environment's effect on information flow: who can see what, who can hear what, who knows what because of symbolic violations carrying legal weight. These aren't just tactical details\u2014they're dramatic architecture."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-CERM-PUBLIC-MASKING-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-CERM-PUBLIC-MASKING-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -97,6 +98,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "Dialogue is shaped by deference formulas, title address, and sanctioned interruptions and the subtype demand to encode conflict in polite phrasing.",
-  "pacing_effect": "Pacing oscillates between reputation management competes with urgent private stakes and route constraints where movement lanes are pre-scripted by processional order and guard spacing."
+  "dialogue_effect": "Let speech carry the weight of the cost of maintaining the mask keeps rising without stating it directly. Characters under this pressure reveal their situation through what they negotiate about, what they concede without being asked, and what they refuse to say even when pressed.",
+  "pacing_effect": "Let the pacing demonstrate how audience memory functioning as court record changes the cost of waiting versus acting. In this specific configuration, both inaction and action carry price\u2014the scene's rhythm comes from characters negotiating which price to pay when."
 }

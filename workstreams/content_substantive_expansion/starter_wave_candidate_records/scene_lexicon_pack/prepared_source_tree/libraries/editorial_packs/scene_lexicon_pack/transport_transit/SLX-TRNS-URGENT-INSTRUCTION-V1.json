@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-URGENT-INSTRUCTION-V1",
-  "definition": "The dramatic engine is orders needing immediate comprehension and execution. In this family, leverage comes from movement is clock-bound by departures, transfers, and carriage segmentation, and failure comes from coordinating decisive action before the route closes.",
+  "definition": "Issuing urgent commands at a station means shouting over PA systems, dodging moving vehicles, and knowing that the person you're instructing might be carried away by the next departure. Strip the environment away and the remaining action is unrecognizable\u2014proof that transit hubs aren't decoration but the scene's actual dramatic engine.",
   "scene_family": "transport_transit",
   "subtype": "urgent_instruction",
-  "environment_type": "stations, platforms, terminals, and moving vehicles tied to route schedules",
-  "narrative_function": "Best used when you need ensure command clarity drives movement and consequence; structure beats around movement is clock-bound by departures, transfers, and carriage segmentation and the fact that coordinating decisive action before the route closes.",
+  "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
+  "narrative_function": "The record is diagnostic: it identifies scenes where removing transit hubs from the text would change nothing about the characters' decisions. If that test passes\u2014if the setting is removable\u2014the scene needs this record's correction.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline tension is seconds matter; misunderstanding produces irreversible loss; the environment intensifies it because coordinating decisive action before the route closes.",
+    "baseline": "Before escalation, the scene's emotional character is watchful compression. jurisdiction changing with each stop creates a baseline where every available action has been pre-filtered by the environment\u2014characters don't face open choices but constrained ones, and they know it.",
     "escalation_triggers": [
-      "Escalates through operational failure: route authority to best-positioned actor; then social rupture: resolve challenge quickly when command legitimacy is disputed.",
-      "Escalation point: confirm understanding before motion. Next phase hits when the group realizes coordinating decisive action before the route closes.",
-      "A spike occurs when instruction versions and execution deviations must remain traceable; a second spike follows when stranger coordination under countdown and limited trust fractures."
+      "Early pressure comes from time\u2014jurisdiction changing with each stop creates a deadline that characters didn't expect to matter this much.",
+      "Mid-scene, clarity degrades as urgency increases transforms from background condition to active antagonist when countdown clocks removing negotiation time removes the buffer the characters were relying on.",
+      "The top of the escalation arc: characters realize that vehicle movement creating now-or-never decision points means their window for action has been closing since the scene began."
     ],
     "release_valves": [
-      "The scene exhales when movement and authority realign around one executable objective.",
-      "Relief comes from narrow task clarity: deliver concise directives with explicit priority and fallback."
+      "Pressure releases when characters find the specific move the environment hasn't blocked\u2014the one path through jurisdiction changing with each stop that the constraint's logic actually permits.",
+      "Another release: delegation that matches capability to constraint, putting the right person in front of the right environmental challenge."
     ]
   },
   "sensory_channels": [
-    "PA announcements colliding with wheel and engine noise",
-    "braking sway and platform vibration shifting stance",
-    "ticket-gate beeps and door chimes creating hard cutoffs; in urgent instruction, this cue tells characters when to deliver concise directives with explicit priority and fallback."
+    "PA announcements fragmenting thought with countdown intervals",
+    "diesel fumes and brake dust coating taste at platform level",
+    "crowd compression at doors creating forced physical contact"
   ],
   "action_affordances": [
-    "Deliver concise directives with explicit priority and fallback while respecting that movement is clock-bound by departures, transfers, and carriage segmentation.",
-    "Confirm understanding before motion with explicit reference to boarding events, missed links, and luggage custody.",
-    "Re-task as conditions shift before delay cascades strand characters into unwanted exposure becomes irreversible."
+    "Accomplish issuing time-critical commands that must survive misinterpretation while jurisdiction changing with each stop constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when countdown clocks removing negotiation time forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while vehicle movement creating now-or-never decision points introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Enforce readback without paralysis through stranger coordination under countdown and limited trust.",
-    "Route authority to best-positioned actor in ways legible to surging density near arrivals and departures.",
-    "Resolve challenge quickly when command legitimacy is disputed without losing control of fare class, priority boarding, and accessibility priority."
+    "Navigate authority when countdown clocks removing negotiation time redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of vehicle movement creating now-or-never decision points differently and therefore disagree about urgency.",
+    "Sustain trust when stranger density preventing private exchange gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve instruction versions and execution deviations must remain traceable.",
-    "Track boarding events, missed links, and luggage custody so later chapters cannot hand-wave causality.",
-    "If coordinating decisive action before the route closes, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about jurisdiction changing with each stop\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how clarity degrades as urgency increases played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what countdown clocks removing negotiation time means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic urgent instruction beats that ignore transport transit mechanics.",
-    "Avoid treating transport transit as backdrop; make movement is clock-bound by departures, transfers, and carriage segmentation materially visible."
+    "Flag drafts where transit hubs function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where issuing time-critical commands that must survive misinterpretation proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REPAIR-PRIVATE-LOCK-V1",
+      "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for urgent_instruction turn-shape support in transport_transit."
+      "rationale": "Supports the interaction strain when issuing time-critical commands that must survive misinterpretation operates within transit hubs."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when coordinating decisive action before the route closes."
+      "rationale": "Relevant when scene continuity in transit hubs starts losing track of how clarity degrades as urgency increases."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled transport_transit constraints or incorrect urgent_instruction sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses departure pressure, wayfinding, and temporary proximity causality.",
-    "repair_guidance": "Rebuild the scene around movement is clock-bound by departures, transfers, and carriage segmentation, then re-author beats so instruction versions and execution deviations must remain traceable is observable in action and aftermath."
+    "downstream_use": "A draft belongs here when it achieves the right emotional intensity but hasn't earned environmental specificity. The diagnostic: does the resolution depend on something only transit hubs could provide or deny?",
+    "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
+    "repair_guidance": "Write one version where characters attempt issuing time-critical commands that must survive misinterpretation by their standard method, then show how jurisdiction changing with each stop redirects that attempt. The scene earns its specificity through demonstrated failure of the generic approach."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with transport_transit mechanics: movement is clock-bound by departures, transfers, and carriage segmentation + stranger coordination under countdown and limited trust."
+      "guidance": "Build the prompt to require consequence: every action toward issuing time-critical commands that must survive misinterpretation must interact visibly with jurisdiction changing with each stop. Reject any output where the environment appears in description but disappears from decision-making."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on boarding events, missed links, and luggage custody and explicit handling of instruction versions and execution deviations must remain traceable."
+      "guidance": "Flag the operational adaptations characters made under jurisdiction changing with each stop\u2014those workarounds become demonstrated capability or demonstrated failure that future scenes cannot ignore."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: ensure command clarity drives movement and consequence."
+      "guidance": "Flag dialogue that ignores the speakers' physical circumstances. Characters in transit hubs under jurisdiction changing with each stop should never sound like they're speaking in an empty room\u2014the environment should be audible in their speech."
     }
   ],
-  "support_strength": "high",
+  "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-TRNS-URGENT-INSTRUCTION-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-TRNS-URGENT-INSTRUCTION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "commute peaks and overnight fatigue runs",
-  "weather_bias": "storms propagate delay chains and platform bottlenecks",
-  "crowding_profile": "surging density near arrivals and departures",
-  "class_or_institutional_signal": "fare class, priority boarding, and accessibility priority",
-  "threat_profile": "delay cascades strand characters into unwanted exposure",
-  "dialogue_effect": "Dialogue is shaped by stranger coordination under countdown and limited trust and the subtype demand to enforce readback without paralysis.",
-  "pacing_effect": "Pacing oscillates between seconds matter; misunderstanding produces irreversible loss and route constraints where movement is clock-bound by departures, transfers, and carriage segmentation."
+  "time_of_day_bias": "timetable windows creating non-negotiable deadlines",
+  "weather_bias": "delays cascade through connections and multiply schedule pressure",
+  "crowding_profile": "surge compression at boarding moments, hollow between departures",
+  "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
+  "threat_profile": "missed connection permanently altering the available option space",
+  "dialogue_effect": "Let speech reveal competence or incompetence at reading the environment. Characters who understand jurisdiction changing with each stop speak differently from those who don't\u2014the gap should be audible before it's narrated.",
+  "pacing_effect": "The scene's rhythm should register as stop-start rather than smooth progression. countdown clocks removing negotiation time creates intervals\u2014safe moments between dangerous ones\u2014and the pacing should make those intervals audible."
 }

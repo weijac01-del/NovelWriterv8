@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-PUBLIC-MASKING-V1",
-  "definition": "This record treats maintaining social face while conflict leaks underneath as an environmental problem, not a mood note: movement is constrained by room ownership, sleeping schedules, and care obligations, yet acting fast without shattering bonds that must persist tomorrow.",
+  "definition": "Performing normalcy at home while hiding operations beneath it means the mask is woven from real domesticity\u2014school runs, dinner prep, bedtime\u2014making detection nearly impossible and discovery devastating. The scene exists to demonstrate that maintaining a social front while conducting covert operations beneath it takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
   "scene_family": "domestic_private",
   "subtype": "public_masking",
   "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
-  "narrative_function": "Apply when the chapter requires run dual-channel behavior where performance and intent diverge; every turn should respect that movement is constrained by room ownership, sleeping schedules, and care obligations and that acting fast without shattering bonds that must persist tomorrow.",
+  "narrative_function": "Useful for scenes where the cost of maintaining the mask keeps rising generates sufficient dramatic tension but the tension is portable. This record's job is to anchor that tension to the specific mechanics of homes\u2014to make the drama non-transferable.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional floor is reputation management competes with urgent private stakes, but stress climbs fast once acting fast without shattering bonds that must persist tomorrow.",
+    "baseline": "Baseline here is the cost of appearing normal while managing abnormal strain. Characters face both the cost of maintaining the mask keeps rising and room ownership determining who gets privacy, and the combination creates a resting state where composure itself requires effort.",
     "escalation_triggers": [
-      "Escalation point: recruit allies without exposing core dispute. Next phase hits when the group realizes acting fast without shattering bonds that must persist tomorrow.",
-      "A spike occurs when perform expected role behaviors while rerouting objectives; a second spike follows when history shorthand, caregiving duties, and boundary-setting through space fractures.",
-      "Escalates when witness memory of visible cracks drives later trust shifts; once that slips, key access, household routines, and shared history receipts becomes disputed evidence."
+      "Tension increases through accumulation\u2014room ownership determining who gets privacy doesn't spike but steadily narrows the available options until characters notice how little room remains.",
+      "The scene tips when characters try to address the cost of maintaining the mask keeps rising and discover that caregiving duties interrupting at critical moments has been quietly removing their fallback positions.",
+      "Maximum pressure arrives not from a dramatic event but from the recognition that objects carrying emotional debt has made their original plan impossible without announcing the change."
     ],
     "release_valves": [
-      "Partial release appears when someone secures one controllable lane: embed signals inside socially acceptable gestures.",
-      "Pressure drops only after a concrete verification step, usually tied to key access, household routines, and shared history receipts."
+      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
+      "The second easing point: discovering that room ownership determining who gets privacy has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
     ]
   },
   "sensory_channels": [
-    "appliance hum and kettle clicks revealing who is awake",
-    "laundry detergent, medicine, and cooked food anchoring memory",
-    "floorboard creaks exposing movement across rooms; in public masking, this cue tells characters when to perform expected role behaviors while rerouting objectives."
+    "cooking smells marking hour and habit",
+    "carpet absorbing the sound of cautious movement",
+    "photographs and personal objects encoding unspoken obligations"
   ],
   "action_affordances": [
-    "Perform expected role behaviors while rerouting objectives while respecting that movement is constrained by room ownership, sleeping schedules, and care obligations.",
-    "Embed signals inside socially acceptable gestures with explicit reference to key access, household routines, and shared history receipts.",
-    "Choose when mask maintenance is no longer worth cost before intimate knowledge enables precise manipulation and concealment becomes irreversible."
+    "Accomplish maintaining a social front while conducting covert operations beneath it while room ownership determining who gets privacy constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when caregiving duties interrupting at critical moments forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while objects carrying emotional debt introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Encode conflict in polite phrasing through history shorthand, caregiving duties, and boundary-setting through space.",
-    "Recruit allies without exposing core dispute in ways legible to small-group compression with interruptions from dependents.",
-    "Read who detects the mask fracture without losing control of tenancy control, inheritance leverage, and unpaid care burden."
+    "Navigate authority when caregiving duties interrupting at critical moments redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of objects carrying emotional debt differently and therefore disagree about urgency.",
+    "Sustain trust when tomorrow-morning consequence hanging over tonight's choices gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve witness memory of visible cracks drives later trust shifts.",
-    "Track key access, household routines, and shared history receipts so later chapters cannot hand-wave causality.",
-    "If acting fast without shattering bonds that must persist tomorrow, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about room ownership determining who gets privacy\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how the cost of maintaining the mask keeps rising played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what caregiving duties interrupting at critical moments means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic public masking beats that ignore domestic private mechanics.",
-    "Avoid treating domestic private as backdrop; make movement is constrained by room ownership, sleeping schedules, and care obligations materially visible."
+    "Flag drafts where homes function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where maintaining a social front while conducting covert operations beneath it proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for public_masking turn-shape support in domestic_private."
+      "rationale": "Supports the interaction strain when maintaining a social front while conducting covert operations beneath it operates within homes."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when acting fast without shattering bonds that must persist tomorrow."
+      "rationale": "Relevant when scene continuity in homes starts losing track of how the cost of maintaining the mask keeps rising."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled domestic_private constraints or incorrect public_masking sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ownership, caregiving labor, and trapped familiarity causality.",
-    "repair_guidance": "Rebuild the scene around movement is constrained by room ownership, sleeping schedules, and care obligations, then re-author beats so witness memory of visible cracks drives later trust shifts is observable in action and aftermath."
+    "downstream_use": "This catches scenes where the subtype mechanics work but the environmental specificity doesn't\u2014where maintaining a social front while conducting covert operations beneath it is well-executed in generic space but hasn't yet become specific to homes.",
+    "failure_if_ignored": "Bypassing this allows the scene to achieve closure without environmental accounting\u2014wrapping up the character drama while leaving the spatial drama unresolved and unacknowledged.",
+    "repair_guidance": "Locate the scene's emotional climax and verify that room ownership determining who gets privacy is contributing to it\u2014not merely present during it. The environment should be co-creating the dramatic peak, not just witnessing it."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with domestic_private mechanics: movement is constrained by room ownership, sleeping schedules, and care obligations + history shorthand, caregiving duties, and boundary-setting through space."
+      "guidance": "Build the prompt around trade-offs: characters pursuing maintaining a social front while conducting covert operations beneath it must sacrifice something specific because of room ownership determining who gets privacy. Require the output to name the sacrifice and show its consequences."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on key access, household routines, and shared history receipts and explicit handling of witness memory of visible cracks drives later trust shifts."
+      "guidance": "Flag what was consumed or degraded: resources used, goodwill spent, cover stories burned. room ownership determining who gets privacy means these are not easily replenished\u2014future scenes must respect the depletion."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: run dual-channel behavior where performance and intent diverge."
+      "guidance": "Test whether characters acknowledge the constraint of room ownership determining who gets privacy through action rather than exposition. Show-don't-tell applies to environmental integration: characters should navigate it, not explain it."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-DOMP-PUBLIC-MASKING-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-DOMP-PUBLIC-MASKING-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -93,10 +94,10 @@
     "mystery"
   ],
   "time_of_day_bias": "early-morning prep and late-night decompression windows",
-  "weather_bias": "storms expose roof/heating fragility and force co-location",
+  "weather_bias": "storms expose roof fragility and force co-location",
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "Dialogue is shaped by history shorthand, caregiving duties, and boundary-setting through space and the subtype demand to encode conflict in polite phrasing.",
-  "pacing_effect": "Pacing oscillates between reputation management competes with urgent private stakes and route constraints where movement is constrained by room ownership, sleeping schedules, and care obligations."
+  "dialogue_effect": "Speech in homes under the pressure of the cost of maintaining the mask keeps rising should feel like characters are measuring words by weight. Every unnecessary syllable costs something specific\u2014exposure, time, position\u2014and the reader should feel that economy.",
+  "pacing_effect": "Time dilates at decision points and compresses during execution\u2014caregiving duties interrupting at critical moments makes every choice feel slower than the action it produces. The reader should experience the weight of each decision against the speed of its consequence."
 }

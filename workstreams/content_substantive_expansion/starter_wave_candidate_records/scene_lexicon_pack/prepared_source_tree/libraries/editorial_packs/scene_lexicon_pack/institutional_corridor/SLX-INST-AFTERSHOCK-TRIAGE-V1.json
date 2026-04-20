@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-AFTERSHOCK-TRIAGE-V1",
-  "definition": "In waiting logic, administrative exposure, and observation, this entry captures sorting damage and scarce capacity immediately after rupture. The scene works when movement is bottlenecked by desks, door controls, and queue rules while making consequential moves while every delay is publicly witnessed.",
+  "definition": "Triage in an institutional corridor means the bureaucracy's own damage-control machinery activates\u2014forms to fill, liability to assign, cameras to review\u2014competing with actual human need. The record captures a situation where competence at sorting what can still be saved after the worst has already happened is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of institutional buildings.",
   "scene_family": "institutional_corridor",
   "subtype": "aftershock_triage",
-  "environment_type": "hospitals, courts, schools, and offices organized by corridor throughput",
-  "narrative_function": "Narratively, this scene should foreground prioritize survivability while recording irreversible losses. Keep action grounded in movement is bottlenecked by desks, door controls, and queue rules, because making consequential moves while every delay is publicly witnessed.",
+  "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
+  "narrative_function": "The function is corrective: it forces specificity into scenes that have achieved the right emotional temperature but haven't yet earned their address. Characters must solve sorting what can still be saved after the worst has already happened using tools and paths that only institutional buildings provide.",
   "emotional_pressure_profile": {
-    "baseline": "At baseline, shock converts into task triage before grief can settle. The family context makes that volatile: making consequential moves while every delay is publicly witnessed.",
+    "baseline": "Start from a position where characters are already managing multiple low-grade demands: triage forces visible ranking of losses requires attention, logged movements creating audit trails requires adaptation, and neither offers the courtesy of waiting for the other to resolve.",
     "escalation_triggers": [
-      "Escalates when argue over triage ethics versus personal loyalty; once that slips, timestamps, room assignments, and gatekeeper decisions becomes disputed evidence.",
-      "Tension jumps if stabilize movement lanes for repeated returns, then doubles when records around timestamps, room assignments, and gatekeeper decisions no longer agree.",
-      "Escalates through operational failure: prioritize survivability while recording irreversible losses; then social rupture: sorting damage and scarce capacity immediately after rupture."
+      "The first escalation is physical\u2014logged movements creating audit trails manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
+      "Mid-scene, triage forces visible ranking of losses and jurisdictional boundaries splitting authority mid-conversation together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
+      "Maximum pressure: waiting time as bureaucratic weapon closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
     ],
     "release_valves": [
-      "Relief comes from narrow task clarity: assign treatment or salvage priority in explicit rounds.",
-      "Partial release appears when someone secures one controllable lane: separate reversible damage from permanent loss."
+      "Pressure drops when the worst-case scenario logged movements creating audit trails threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
+      "Further release: characters discovering that logged movements creating audit trails has already done its worst to them and anything remaining is residual rather than compounding."
     ]
   },
   "sensory_channels": [
-    "fluorescent buzz and paging tones fragmenting focus",
-    "rolling carts and shoe traffic creating queue rhythm",
-    "door buzzers and status boards announcing procedural changes; in aftershock triage, this cue tells characters when to assign treatment or salvage priority in explicit rounds."
+    "fluorescent buzz and linoleum echo flattening emotional register",
+    "ID badge clicks at checkpoints punctuating movement rhythm",
+    "recycled air carrying institutional cleaning chemicals"
   ],
   "action_affordances": [
-    "Assign treatment or salvage priority in explicit rounds while respecting that movement is bottlenecked by desks, door controls, and queue rules.",
-    "Separate reversible damage from permanent loss with explicit reference to timestamps, room assignments, and gatekeeper decisions.",
-    "Stabilize movement lanes for repeated returns before bureaucratic delay compounds harm while records preserve accountability becomes irreversible."
+    "Accomplish sorting what can still be saved after the worst has already happened while logged movements creating audit trails constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when jurisdictional boundaries splitting authority mid-conversation forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while waiting time as bureaucratic weapon introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Argue over triage ethics versus personal loyalty through negotiation with clerks, nurses, marshals, and schedulers.",
-    "Delegate authority to whoever has best situational data in ways legible to rolling queue of observers, escorts, and staff.",
-    "Contain blame spirals long enough to execute decisions without losing control of badge colors, triage classes, and admin override powers."
+    "Navigate authority when jurisdictional boundaries splitting authority mid-conversation redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of waiting time as bureaucratic weapon differently and therefore disagree about urgency.",
+    "Sustain trust when form-filling as gatekeeping ritual gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve triage order, declared priorities, and deferred casualties must match later consequences.",
-    "Track timestamps, room assignments, and gatekeeper decisions so later chapters cannot hand-wave causality.",
-    "If making consequential moves while every delay is publicly witnessed, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about logged movements creating audit trails\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how triage forces visible ranking of losses played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what jurisdictional boundaries splitting authority mid-conversation means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic aftershock triage beats that ignore institutional corridor mechanics.",
-    "Avoid treating institutional corridor as backdrop; make movement is bottlenecked by desks, door controls, and queue rules materially visible."
+    "Flag drafts where institutional buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where sorting what can still be saved after the worst has already happened proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-INTERRUPT-AFTERMATH-LEDGER-V1",
+      "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for aftershock_triage turn-shape support in institutional_corridor."
+      "rationale": "Supports the interaction strain when sorting what can still be saved after the worst has already happened operates within institutional buildings."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when making consequential moves while every delay is publicly witnessed."
+      "rationale": "Relevant when scene continuity in institutional buildings starts losing track of how triage forces visible ranking of losses."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled institutional_corridor constraints or incorrect aftershock_triage sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses waiting logic, administrative exposure, and observation causality.",
-    "repair_guidance": "Rebuild the scene around movement is bottlenecked by desks, door controls, and queue rules, then re-author beats so triage order, declared priorities, and deferred casualties must match later consequences is observable in action and aftermath."
+    "downstream_use": "Route here when the draft narrates sorting what can still be saved after the worst has already happened as a problem characters brought with them rather than a problem the environment actively creates or transforms. The setting should be cause, not just context.",
+    "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
+    "repair_guidance": "Find where the draft treats sorting what can still be saved after the worst has already happened as a character-driven problem and show how logged movements creating audit trails makes it additionally (or primarily) a spatial problem. The character's will is necessary but insufficient\u2014the environment must be solved too."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with institutional_corridor mechanics: movement is bottlenecked by desks, door controls, and queue rules + negotiation with clerks, nurses, marshals, and schedulers."
+      "guidance": "Build the request around aftermath as well as action: the output should show what logged movements creating audit trails means for the characters' options after this scene, not just during it. Require forward-looking consequence."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on timestamps, room assignments, and gatekeeper decisions and explicit handling of triage order, declared priorities, and deferred casualties must match later consequences."
+      "guidance": "Track what was promised under environmental pressure: agreements made while constrained by logged movements creating audit trails may be challenged once that constraint lifts\u2014continuity requires tracking which commitments were coerced."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: prioritize survivability while recording irreversible losses."
+      "guidance": "Check that the scene's time structure reflects logged movements creating audit trails: environmental constraints create their own rhythm, and the scene's pacing should demonstrate that rather than overriding it with generic dramatic timing."
     }
   ],
-  "support_strength": "high",
+  "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-INST-AFTERSHOCK-TRIAGE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-INST-AFTERSHOCK-TRIAGE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "business-hour congestion plus after-hours understaffing",
-  "weather_bias": "weather surges can flood intake and reorder priorities",
-  "crowding_profile": "rolling queue of observers, escorts, and staff",
-  "class_or_institutional_signal": "badge colors, triage classes, and admin override powers",
-  "threat_profile": "bureaucratic delay compounds harm while records preserve accountability",
-  "dialogue_effect": "Dialogue is shaped by negotiation with clerks, nurses, marshals, and schedulers and the subtype demand to argue over triage ethics versus personal loyalty.",
-  "pacing_effect": "Pacing oscillates between shock converts into task triage before grief can settle and route constraints where movement is bottlenecked by desks, door controls, and queue rules."
+  "time_of_day_bias": "office hours versus after-hours creating different rule sets",
+  "weather_bias": "sealed environments making weather irrelevant except at entry chokepoints",
+  "crowding_profile": "queue density and waiting-room compression during peak hours",
+  "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
+  "threat_profile": "procedural denial carrying more force than physical obstruction",
+  "dialogue_effect": "Conversation in this scene should feel rationed. logged movements creating audit trails limits the available speaking time, speaking volume, or speaking privacy\u2014and characters who waste their limited allocation should feel the cost immediately.",
+  "pacing_effect": "Pacing here comes from the gap between character readiness and environmental permission. Characters may be ready to act, but jurisdictional boundaries splitting authority mid-conversation determines when action is possible\u2014the delay itself generates the scene's distinctive rhythm."
 }

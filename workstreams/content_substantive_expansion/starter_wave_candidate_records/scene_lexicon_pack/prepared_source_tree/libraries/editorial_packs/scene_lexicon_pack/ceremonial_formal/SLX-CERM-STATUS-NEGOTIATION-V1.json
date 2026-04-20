@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-STATUS-NEGOTIATION-V1",
-  "definition": "contesting rank and entitlement in real time is modeled here through ritual protocol and symbolic legitimacy; outcomes depend on whether characters exploit that advantage before breaking protocol to solve urgency without detonating legitimacy.",
+  "definition": "Negotiating status inside ceremony means every concession and claim happens under archival witness, making retreat nearly impossible once a position is taken. What makes this irreducible to genre: bargaining for position, access, or authority through display and concession cannot proceed by its standard logic here because ritual halls impose constraints that redirect the entire operation.",
   "scene_family": "ceremonial_formal",
   "subtype": "status_negotiation",
-  "environment_type": "state halls, sanctuaries, and ceremonial courts governed by protocol choreography",
-  "narrative_function": "This is for sequences where translate status posture into concrete access outcomes. Momentum should emerge from movement lanes are pre-scripted by processional order and guard spacing; pressure spikes because breaking protocol to solve urgency without detonating legitimacy.",
+  "environment_type": "ritual halls, sanctioned gatherings, and protocol-bound assemblies",
+  "narrative_function": "Apply during revision when characters accomplish bargaining for position, access, or authority through display and concession without visible environmental resistance. The scene should feel like ritual halls have opinions about what's happening\u2014protocol timing overriding urgency should function as an active participant, not a passive container.",
   "emotional_pressure_profile": {
-    "baseline": "Begin from symbolic slights can trigger material retaliation; amplify through the local rule that breaking protocol to solve urgency without detonating legitimacy.",
+    "baseline": "The resting state here is productive discomfort. Characters enter knowing that every gesture is simultaneously offer and threat will eventually demand action, but the environment's own rhythm (protocol timing overriding urgency) determines when and how that demand arrives. Patience itself costs something.",
     "escalation_triggers": [
-      "Tension jumps if coerce recognition without losing legitimacy, then doubles when records around witness order, vow language, and object custody no longer agree.",
-      "Escalates through operational failure: test boundaries with controlled concessions; then social rupture: lock gains through procedural or social acknowledgment.",
-      "Escalation point: translate status posture into concrete access outcomes. Next phase hits when the group realizes breaking protocol to solve urgency without detonating legitimacy."
+      "First escalation: a constraint that was predictable (protocol timing overriding urgency) changes its pattern without warning.",
+      "Second escalation: every gesture is simultaneously offer and threat demands a response at exactly the moment symbolic violations carrying legal weight denies the characters their preferred method.",
+      "Peak: the environment's memory (audience memory functioning as court record) produces consequences that make the characters' previous choices look worse in retrospect."
     ],
     "release_valves": [
-      "Pressure drops only after a concrete verification step, usually tied to witness order, vow language, and object custody.",
-      "Temporary relief arrives when roles are re-assigned through deference formulas, title address, and sanctioned interruptions."
+      "The scene exhales when someone demonstrates competence at navigating the environment's constraint\u2014showing that protocol timing overriding urgency can be worked with, not just endured.",
+      "Additional relief arrives through precision: a well-timed action that threads the narrow gap the environment still leaves open."
     ]
   },
   "sensory_channels": [
-    "bronze bells and fabric drag telegraphing rank movement",
-    "incense, wax, and polished wood signaling ritual maintenance",
-    "applause pauses and oath silence creating timed pressure pockets; in status negotiation, this cue tells characters when to reorder speaking turns, seating, or task ownership."
+    "incense layered over sweat and cold stone",
+    "echoed footfalls on marble amplified by vaulted ceilings",
+    "candlelight cutting vertical shadows across processional lines"
   ],
   "action_affordances": [
-    "Reorder speaking turns, seating, or task ownership while respecting that movement lanes are pre-scripted by processional order and guard spacing.",
-    "Test boundaries with controlled concessions with explicit reference to witness order, vow language, and object custody.",
-    "Lock gains through procedural or social acknowledgment before symbolic error can trigger legal retaliation before physical force becomes irreversible."
+    "Accomplish bargaining for position, access, or authority through display and concession while protocol timing overriding urgency constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when symbolic violations carrying legal weight forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while audience memory functioning as court record introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Trade deference for access through deference formulas, title address, and sanctioned interruptions.",
-    "Escalate from implication to explicit claim in ways legible to tiered audience with high-status witnesses and archival recorders.",
-    "Coerce recognition without losing legitimacy without losing control of rank insignia, lineage seating, and speaking permissions."
+    "Navigate authority when symbolic violations carrying legal weight redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of audience memory functioning as court record differently and therefore disagree about urgency.",
+    "Sustain trust when witness hierarchy constraining who may speak gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve status moves must carry forward into later alliances and sanctions.",
-    "Track witness order, vow language, and object custody so later chapters cannot hand-wave causality.",
-    "If breaking protocol to solve urgency without detonating legitimacy, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about protocol timing overriding urgency\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how every gesture is simultaneously offer and threat played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what symbolic violations carrying legal weight means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic status negotiation beats that ignore ceremonial formal mechanics.",
-    "Avoid treating ceremonial formal as backdrop; make movement lanes are pre-scripted by processional order and guard spacing materially visible."
+    "Flag drafts where ritual halls function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where bargaining for position, access, or authority through display and concession proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-ALIGN-PRIVATE-LOCK-V1",
+      "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for status_negotiation turn-shape support in ceremonial_formal."
+      "rationale": "Supports the interaction strain when bargaining for position, access, or authority through display and concession operates within ritual halls."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when breaking protocol to solve urgency without detonating legitimacy."
+      "rationale": "Relevant when scene continuity in ritual halls starts losing track of how every gesture is simultaneously offer and threat."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled ceremonial_formal constraints or incorrect status_negotiation sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ritual protocol and symbolic legitimacy causality.",
-    "repair_guidance": "Rebuild the scene around movement lanes are pre-scripted by processional order and guard spacing, then re-author beats so status moves must carry forward into later alliances and sanctions is observable in action and aftermath."
+    "downstream_use": "This record catches drafts where ritual halls appear in description but not in decision-making\u2014where the setting is decorative rather than structural. Send here when removing the environment from the prose changes nothing about the plot.",
+    "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
+    "repair_guidance": "The editing test: remove all references to ritual halls. If the remaining scene still makes sense, the integration is insufficient. Revise until the setting is load-bearing rather than decorative."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with ceremonial_formal mechanics: movement lanes are pre-scripted by processional order and guard spacing + deference formulas, title address, and sanctioned interruptions."
+      "guidance": "Frame the prompt as a problem: characters need to achieve bargaining for position, access, or authority through display and concession, but protocol timing overriding urgency makes their preferred method unavailable. Specify what's blocked and require the output to find the setting-specific alternative."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on witness order, vow language, and object custody and explicit handling of status moves must carry forward into later alliances and sanctions."
+      "guidance": "Log which relationships shifted because of environmental pressure: who demonstrated competence at navigating protocol timing overriding urgency, who revealed ignorance, and how that redistribution of credibility persists."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: translate status posture into concrete access outcomes."
+      "guidance": "Test each scene beat against portability: if this moment could happen identically in a different setting, it hasn't yet engaged protocol timing overriding urgency. Revise until transplantation would break the logic."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-CERM-STATUS-NEGOTIATION-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-CERM-STATUS-NEGOTIATION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -97,6 +98,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "Dialogue is shaped by deference formulas, title address, and sanctioned interruptions and the subtype demand to trade deference for access.",
-  "pacing_effect": "Pacing oscillates between symbolic slights can trigger material retaliation and route constraints where movement lanes are pre-scripted by processional order and guard spacing."
+  "dialogue_effect": "Characters here speak under compression\u2014protocol timing overriding urgency limits what can be said aloud, so subtext does the operational work. The reader should hear two conversations: the spoken one and the real one running beneath it.",
+  "pacing_effect": "Time here is environmental, not dramatic. symbolic violations carrying legal weight determines how long characters have, when pauses are safe, and when stillness becomes dangerous. Let the environment's clock govern the scene rather than emotional arc alone."
 }

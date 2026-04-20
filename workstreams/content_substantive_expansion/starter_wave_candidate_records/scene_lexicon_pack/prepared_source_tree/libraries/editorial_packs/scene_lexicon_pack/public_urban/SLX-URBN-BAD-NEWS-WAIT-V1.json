@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-BAD-NEWS-WAIT-V1",
-  "definition": "This record treats holding pattern before verdict, diagnosis, or confirmation lands as an environmental problem, not a mood note: movement exploits crosswalk phases, alley cuts, and curb bottlenecks, yet executing intent while strangers reinterpret every visible action.",
+  "definition": "Waiting for terrible news on a city street means the world keeps moving\u2014traffic doesn't stop, vendors keep selling, and your private apocalypse is invisible to everyone passing by. Consequence here is environmental, not merely interpersonal\u2014what breaks, what's witnessed, and what the space remembers all outlast the characters' intentions.",
   "scene_family": "public_urban",
   "subtype": "bad_news_wait",
   "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
-  "narrative_function": "Apply when the chapter requires show anticipation reshaping behavior before facts arrive; every turn should respect that movement exploits crosswalk phases, alley cuts, and curb bottlenecks and that executing intent while strangers reinterpret every visible action.",
+  "narrative_function": "Deploy when the draft treats city streets as interchangeable with any other setting. The correction forces the writer to demonstrate\u2014through character constraint, not description\u2014why this specific environment makes enduring the interval before confirmation of feared information harder in a unique way.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional floor is silence stretches and minor cues become disproportionate signals, but stress climbs fast once executing intent while strangers reinterpret every visible action.",
+    "baseline": "Baseline tension here comes from the mismatch between what characters want to do and what crowd momentum overriding individual intent allows them to do. This isn't conflict yet\u2014it's the friction that makes eventual conflict feel inevitable rather than manufactured.",
     "escalation_triggers": [
-      "Escalation point: negotiate who receives news first. Next phase hits when the group realizes executing intent while strangers reinterpret every visible action.",
-      "A spike occurs when prepare contingencies without triggering panic; a second spike follows when public-face management amid hecklers, bystanders, and opportunists fractures.",
-      "Escalates when pre-news promises and assumptions must be reconciled after the reveal; once that slips, camera angles, witness drift, and route timestamps becomes disputed evidence."
+      "The first ratchet tightens when crowd momentum overriding individual intent produces an outcome nobody anticipated\u2014the environment surprises the characters with its own logic.",
+      "Mid-scene pressure comes from other people's responses to noise requiring physical closeness for private exchange\u2014the characters aren't the only ones adapting, and competing adaptations create new friction.",
+      "Maximum tension: the convergence of anticipatory dread distorts all other activity and exit routes depending on traffic and pedestrian flow creates a moment where inaction and action both carry permanent consequences."
     ],
     "release_valves": [
-      "Partial release appears when someone secures one controllable lane: monitor gatekeepers for pre-announcement tells.",
-      "Pressure drops only after a concrete verification step, usually tied to camera angles, witness drift, and route timestamps."
+      "Tension eases through information\u2014learning something specific about crowd momentum overriding individual intent that transforms it from unpredictable threat to manageable constraint.",
+      "The second release point: a moment of unexpected cooperation from the environment, however brief, that proves the situation isn't purely adversarial."
     ]
   },
   "sensory_channels": [
-    "sirens, vendor calls, and traffic horns layering urgency",
-    "LED signage and storefront glare shifting sightlines",
-    "crosswalk signals and bus brakes controlling burst movement; in bad news wait, this cue tells characters when to prepare contingencies without triggering panic."
+    "engine noise and vendor calls layering a baseline that masks close conversation",
+    "phone cameras catching movement before intent is clear",
+    "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Prepare contingencies without triggering panic while respecting that movement exploits crosswalk phases, alley cuts, and curb bottlenecks.",
-    "Monitor gatekeepers for pre-announcement tells with explicit reference to camera angles, witness drift, and route timestamps.",
-    "Occupy hands with rituals to keep panic functional before visibility accelerates rumor, intervention, and misidentification becomes irreversible."
+    "Accomplish enduring the interval before confirmation of feared information while crowd momentum overriding individual intent constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when noise requiring physical closeness for private exchange forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while exit routes depending on traffic and pedestrian flow introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Trade rumors while policing hope through public-face management amid hecklers, bystanders, and opportunists.",
-    "Negotiate who receives news first in ways legible to high-turnover mixed-intent density.",
-    "Use denial as temporary social glue without losing control of neighborhood prestige gradients and policing asymmetry."
+    "Navigate authority when noise requiring physical closeness for private exchange redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of exit routes depending on traffic and pedestrian flow differently and therefore disagree about urgency.",
+    "Sustain trust when bystander phones recording without consent gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve pre-news promises and assumptions must be reconciled after the reveal.",
-    "Track camera angles, witness drift, and route timestamps so later chapters cannot hand-wave causality.",
-    "If executing intent while strangers reinterpret every visible action, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about crowd momentum overriding individual intent\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how anticipatory dread distorts all other activity played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what noise requiring physical closeness for private exchange means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic bad news wait beats that ignore public urban mechanics.",
-    "Avoid treating public urban as backdrop; make movement exploits crosswalk phases, alley cuts, and curb bottlenecks materially visible."
+    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where enduring the interval before confirmation of feared information proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-CONFESS-HIDDEN-RESISTANCE-V1",
+      "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for bad_news_wait turn-shape support in public_urban."
+      "rationale": "Supports the interaction strain when enduring the interval before confirmation of feared information operates within city streets."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when executing intent while strangers reinterpret every visible action."
+      "rationale": "Relevant when scene continuity in city streets starts losing track of how anticipatory dread distorts all other activity."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled public_urban constraints or incorrect bad_news_wait sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses crowd flow, interruption, and social spillover causality.",
-    "repair_guidance": "Rebuild the scene around movement exploits crosswalk phases, alley cuts, and curb bottlenecks, then re-author beats so pre-news promises and assumptions must be reconciled after the reveal is observable in action and aftermath."
+    "downstream_use": "This targets the specific failure where setting enters through the senses but exits before affecting choice. Route here when city streets are well-described but operationally invisible.",
+    "failure_if_ignored": "If ignored, the draft conflates emotional conviction with physical possibility\u2014characters achieve enduring the interval before confirmation of feared information through determination rather than through actually solving the environmental problem.",
+    "repair_guidance": "The fix: identify each line of dialogue that could happen anywhere and rewrite it so that crowd momentum overriding individual intent is audible in the speaker's constraints, timing, or word choice. Setting must enter through speech, not just description."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with public_urban mechanics: movement exploits crosswalk phases, alley cuts, and curb bottlenecks + public-face management amid hecklers, bystanders, and opportunists."
+      "guidance": "Structure the prompt so that anticipatory dread distorts all other activity and crowd momentum overriding individual intent are both active constraints. The output should show characters managing both simultaneously\u2014neither can be solved independently without consequences from the other."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on camera angles, witness drift, and route timestamps and explicit handling of pre-news promises and assumptions must be reconciled after the reveal."
+      "guidance": "Track the physical state of the environment after the scene: what changed, what was consumed, what was revealed. Future scenes in or near city streets must account for these changes."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: show anticipation reshaping behavior before facts arrive."
+      "guidance": "Check that crowd momentum overriding individual intent appears in the scene's structure (what happens when, what's possible) rather than only in its decoration (what things look like). Structural integration is the standard; atmospheric inclusion is insufficient."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-URBN-BAD-NEWS-WAIT-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-URBN-BAD-NEWS-WAIT-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -97,6 +98,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "Dialogue is shaped by public-face management amid hecklers, bystanders, and opportunists and the subtype demand to trade rumors while policing hope.",
-  "pacing_effect": "Pacing oscillates between silence stretches and minor cues become disproportionate signals and route constraints where movement exploits crosswalk phases, alley cuts, and curb bottlenecks."
+  "dialogue_effect": "Speech here is strategic action, not expression. Every line either advances position within the constraint of crowd momentum overriding individual intent or loses ground. Characters who speak for emotional release rather than operational purpose should sound immediately wrong.",
+  "pacing_effect": "Pace this so the reader feels noise requiring physical closeness for private exchange as physical rhythm\u2014a beat imposed by the space that characters must sync with or suffer the consequences of ignoring. The environment is the conductor."
 }

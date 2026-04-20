@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-AFTERSHOCK-TRIAGE-V1",
-  "definition": "In compression, disorientation, and hidden systems, this entry captures sorting damage and scarce capacity immediately after rupture. The scene works when movement depends on chokepoints, vertical shafts, and limited lighting while keeping orientation and group cohesion when options collapse quickly.",
+  "definition": "Triage underground means limited stretcher width, no helicopter evacuation, and air supply that may already be compromised\u2014every minute of treatment costs breathable minutes. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what underground passages will remember and enforce afterward.",
   "scene_family": "subterranean_enclosed",
   "subtype": "aftershock_triage",
-  "environment_type": "tunnels, service caverns, bunkers, and below-grade networks with constrained egress",
-  "narrative_function": "Narratively, this scene should foreground prioritize survivability while recording irreversible losses. Keep action grounded in movement depends on chokepoints, vertical shafts, and limited lighting, because keeping orientation and group cohesion when options collapse quickly.",
+  "environment_type": "underground passages, tunnels, basements, and enclosed sub-surface spaces",
+  "narrative_function": "Targets scenes where the setting enters through sense detail but exits before decision-making begins. A scene governed by this record lets sound travel making stealth difficult in tunnels shape not just what characters notice but what they decide and what options they lose.",
   "emotional_pressure_profile": {
-    "baseline": "At baseline, shock converts into task triage before grief can settle. The family context makes that volatile: keeping orientation and group cohesion when options collapse quickly.",
+    "baseline": "The resting pressure comes from awareness\u2014characters in underground passages know that sound travel making stealth difficult in tunnels means consequences arrive faster and depart slower than they would elsewhere. Every decision carries amplified weight before it's even made.",
     "escalation_triggers": [
-      "Escalates when argue over triage ethics versus personal loyalty; once that slips, route marks, battery use, and blocked exits becomes disputed evidence.",
-      "Tension jumps if stabilize movement lanes for repeated returns, then doubles when records around route marks, battery use, and blocked exits no longer agree.",
-      "Escalates through operational failure: prioritize survivability while recording irreversible losses; then social rupture: sorting damage and scarce capacity immediately after rupture."
+      "Tension rises through visibility\u2014what characters are doing becomes harder to conceal as sound travel making stealth difficult in tunnels keeps exposing their activity to unwanted observation.",
+      "Pressure increases when light sources becoming dependency and vulnerability means their exposure carries real-time consequences rather than deferred ones\u2014witnesses are acting on what they see.",
+      "The ceiling arrives when triage forces visible ranking of losses requires openly acknowledging what maps and local knowledge determining survival has already made obvious\u2014the gap between pretense and reality becomes unsustainable."
     ],
     "release_valves": [
-      "Relief comes from narrow task clarity: assign treatment or salvage priority in explicit rounds.",
-      "Partial release appears when someone secures one controllable lane: separate reversible damage from permanent loss."
+      "The exhale comes from completing one piece of the problem well\u2014a small success that proves the constraint of sound travel making stealth difficult in tunnels doesn't make all success impossible, just harder.",
+      "Additional relief: a moment where the environment briefly cooperates, as if the constraint pauses, giving characters space to consolidate before it reasserts."
     ]
   },
   "sensory_channels": [
-    "echo delay obscuring speaker distance",
-    "stale air pockets and metallic dampness signaling dead zones",
-    "dripping pipe resonance masking footfall direction; in aftershock triage, this cue tells characters when to assign treatment or salvage priority in explicit rounds."
+    "damp concrete smell intensifying with descent",
+    "sound bouncing off curved surfaces making direction unreliable",
+    "darkness swallowing peripheral vision beyond torch radius"
   ],
   "action_affordances": [
-    "Assign treatment or salvage priority in explicit rounds while respecting that movement depends on chokepoints, vertical shafts, and limited lighting.",
-    "Separate reversible damage from permanent loss with explicit reference to route marks, battery use, and blocked exits.",
-    "Stabilize movement lanes for repeated returns before one wrong branch can trap the group before conflict resolves becomes irreversible."
+    "Accomplish sorting what can still be saved after the worst has already happened while sound travel making stealth difficult in tunnels constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when light sources becoming dependency and vulnerability forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while maps and local knowledge determining survival introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Argue over triage ethics versus personal loyalty through short command packets, touch signals, and panic containment.",
-    "Delegate authority to whoever has best situational data in ways legible to small clusters forced into single-file segments.",
-    "Contain blame spirals long enough to execute decisions without losing control of maintenance-key authority and insider tunnel knowledge."
+    "Navigate authority when light sources becoming dependency and vulnerability redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of maps and local knowledge determining survival differently and therefore disagree about urgency.",
+    "Sustain trust when one exit creating power asymmetry gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve triage order, declared priorities, and deferred casualties must match later consequences.",
-    "Track route marks, battery use, and blocked exits so later chapters cannot hand-wave causality.",
-    "If keeping orientation and group cohesion when options collapse quickly, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about sound travel making stealth difficult in tunnels\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how triage forces visible ranking of losses played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what light sources becoming dependency and vulnerability means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic aftershock triage beats that ignore subterranean enclosed mechanics.",
-    "Avoid treating subterranean enclosed as backdrop; make movement depends on chokepoints, vertical shafts, and limited lighting materially visible."
+    "Flag drafts where underground passages function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where sorting what can still be saved after the worst has already happened proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-ALIGN-MISREAD-SIGNAL-V1",
+      "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for aftershock_triage turn-shape support in subterranean_enclosed."
+      "rationale": "Supports the interaction strain when sorting what can still be saved after the worst has already happened operates within underground passages."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when keeping orientation and group cohesion when options collapse quickly."
+      "rationale": "Relevant when scene continuity in underground passages starts losing track of how triage forces visible ranking of losses."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled subterranean_enclosed constraints or incorrect aftershock_triage sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses compression, disorientation, and hidden systems causality.",
-    "repair_guidance": "Rebuild the scene around movement depends on chokepoints, vertical shafts, and limited lighting, then re-author beats so triage order, declared priorities, and deferred casualties must match later consequences is observable in action and aftermath."
+    "downstream_use": "This record applies when later chapters don't carry forward what underground passages should have imposed during this scene. Send here when the environmental debt\u2014what sound travel making stealth difficult in tunnels means for the future\u2014has been dropped.",
+    "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
+    "repair_guidance": "The repair targets moments of environmental amnesia\u2014where characters forget for a paragraph that sound travel making stealth difficult in tunnels applies. Mark these moments and reintroduce the constraint's pressure, even if only through character awareness."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with subterranean_enclosed mechanics: movement depends on chokepoints, vertical shafts, and limited lighting + short command packets, touch signals, and panic containment."
+      "guidance": "Structure the prompt to prevent generic resolution: specify that the scene's ending must depend on a feature unique to underground passages. If the ending could work in any setting, the generation hasn't engaged the constraint."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on route marks, battery use, and blocked exits and explicit handling of triage order, declared priorities, and deferred casualties must match later consequences."
+      "guidance": "Note the environmental evidence trail: what physical proof of this scene's events does sound travel making stealth difficult in tunnels preserve? Future scenes that reference this one must acknowledge what the space remembers."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: prioritize survivability while recording irreversible losses."
+      "guidance": "Flag any passage longer than a paragraph that contains no reference to sound travel making stealth difficult in tunnels\u2014either the constraint has genuinely paused (explain why) or the draft has forgotten it (repair immediately)."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-SUBE-AFTERSHOCK-TRIAGE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-SUBE-AFTERSHOCK-TRIAGE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "clock drift from absence of daylight cues",
-  "weather_bias": "surface storms can flood routes and reverse airflow",
-  "crowding_profile": "small clusters forced into single-file segments",
-  "class_or_institutional_signal": "maintenance-key authority and insider tunnel knowledge",
-  "threat_profile": "one wrong branch can trap the group before conflict resolves",
-  "dialogue_effect": "Dialogue is shaped by short command packets, touch signals, and panic containment and the subtype demand to argue over triage ethics versus personal loyalty.",
-  "pacing_effect": "Pacing oscillates between shock converts into task triage before grief can settle and route constraints where movement depends on chokepoints, vertical shafts, and limited lighting."
+  "time_of_day_bias": "time loses external markers underground",
+  "weather_bias": "surface weather becomes irrelevant but flooding risk rises with rain",
+  "crowding_profile": "single-file compression at chokepoints, emptiness between",
+  "class_or_institutional_signal": "knowledge of routes functioning as access currency",
+  "threat_profile": "entrapment, air quality, and exit denial",
+  "dialogue_effect": "Write speech as if sound travel making stealth difficult in tunnels were editing it in real time\u2014characters adjusting mid-sentence, code-switching, or abandoning lines because the environment just changed what's safe to say aloud.",
+  "pacing_effect": "Write the scene's tempo as a negotiation between urgency (triage forces visible ranking of losses pressing for resolution) and environment (light sources becoming dependency and vulnerability refusing to cooperate with that timeline). Neither wins completely\u2014the resulting rhythm is the compromise."
 }

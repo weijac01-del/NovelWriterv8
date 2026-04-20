@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-PREVIOLENCE-HUSH-V1",
-  "definition": "In compression, disorientation, and hidden systems, this entry captures compressed interval before overt force. The scene works when movement depends on chokepoints, vertical shafts, and limited lighting while keeping orientation and group cohesion when options collapse quickly.",
+  "definition": "Pre-violence silence underground is absolute in a way surface silence never achieves\u2014no wind, no traffic, no birds\u2014just breathing and the sound of someone deciding. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
   "scene_family": "subterranean_enclosed",
   "subtype": "previolence_hush",
-  "environment_type": "tunnels, service caverns, bunkers, and below-grade networks with constrained egress",
-  "narrative_function": "Narratively, this scene should foreground use stillness as active tactical phase. Keep action grounded in movement depends on chokepoints, vertical shafts, and limited lighting, because keeping orientation and group cohesion when options collapse quickly.",
+  "environment_type": "underground passages, tunnels, basements, and enclosed sub-surface spaces",
+  "narrative_function": "Useful when a scene achieves emotional intensity through tension builds in what is not said or moved but hasn't earned environmental specificity. The gap between good drama and honest drama here is whether one exit creating power asymmetry appears in the logistics, not just the mood.",
   "emotional_pressure_profile": {
-    "baseline": "At baseline, micro-signals and positioning decide first advantage. The family context makes that volatile: keeping orientation and group cohesion when options collapse quickly.",
+    "baseline": "The emotional starting point is not calm but managed strain. Characters in underground passages under conditions where tension builds in what is not said or moved apply are already spending cognitive resource on environmental navigation before the scene's own problem arrives.",
     "escalation_triggers": [
-      "Escalates when probe intent through clipped exchanges; once that slips, route marks, battery use, and blocked exits becomes disputed evidence.",
-      "Tension jumps if set fallback route before contact, then doubles when records around route marks, battery use, and blocked exits no longer agree.",
-      "Escalates through operational failure: use stillness as active tactical phase; then social rupture: compressed interval before overt force."
+      "Escalation begins with a small failure\u2014an attempt to work around one exit creating power asymmetry that reveals the constraint is harder than estimated.",
+      "Pressure compounds when sound travel making stealth difficult in tunnels turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
+      "Peak: tension builds in what is not said or moved demands immediate action under conditions where light sources becoming dependency and vulnerability has made every available action carry unacceptable side effects."
     ],
     "release_valves": [
-      "Relief comes from narrow task clarity: adjust stance, spacing, and tool access without open strike.",
-      "Partial release appears when someone secures one controllable lane: identify break points in crowd or terrain."
+      "The scene opens when someone converts one exit creating power asymmetry from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
+      "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
     ]
   },
   "sensory_channels": [
-    "echo delay obscuring speaker distance",
-    "stale air pockets and metallic dampness signaling dead zones",
-    "dripping pipe resonance masking footfall direction; in previolence hush, this cue tells characters when to adjust stance, spacing, and tool access without open strike."
+    "damp concrete smell intensifying with descent",
+    "sound bouncing off curved surfaces making direction unreliable",
+    "darkness swallowing peripheral vision beyond torch radius"
   ],
   "action_affordances": [
-    "Adjust stance, spacing, and tool access without open strike while respecting that movement depends on chokepoints, vertical shafts, and limited lighting.",
-    "Identify break points in crowd or terrain with explicit reference to route marks, battery use, and blocked exits.",
-    "Set fallback route before contact before one wrong branch can trap the group before conflict resolves becomes irreversible."
+    "Accomplish the loaded stillness before physical aggression begins while one exit creating power asymmetry constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when sound travel making stealth difficult in tunnels forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while light sources becoming dependency and vulnerability introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Probe intent through clipped exchanges through short command packets, touch signals, and panic containment.",
-    "Signal restraint while preparing breach in ways legible to small clusters forced into single-file segments.",
-    "Decide who has permission to initiate without losing control of maintenance-key authority and insider tunnel knowledge."
+    "Navigate authority when sound travel making stealth difficult in tunnels redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of light sources becoming dependency and vulnerability differently and therefore disagree about urgency.",
+    "Sustain trust when maps and local knowledge determining survival gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve first-move attribution and missed de-escalation points must persist.",
-    "Track route marks, battery use, and blocked exits so later chapters cannot hand-wave causality.",
-    "If keeping orientation and group cohesion when options collapse quickly, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about one exit creating power asymmetry\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how tension builds in what is not said or moved played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what sound travel making stealth difficult in tunnels means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic previolence hush beats that ignore subterranean enclosed mechanics.",
-    "Avoid treating subterranean enclosed as backdrop; make movement depends on chokepoints, vertical shafts, and limited lighting materially visible."
+    "Flag drafts where underground passages function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where the loaded stillness before physical aggression begins proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-INSTRUCT-HIDDEN-RESISTANCE-V1",
+      "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for previolence_hush turn-shape support in subterranean_enclosed."
+      "rationale": "Supports the interaction strain when the loaded stillness before physical aggression begins operates within underground passages."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when keeping orientation and group cohesion when options collapse quickly."
+      "rationale": "Relevant when scene continuity in underground passages starts losing track of how tension builds in what is not said or moved."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled subterranean_enclosed constraints or incorrect previolence_hush sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses compression, disorientation, and hidden systems causality.",
-    "repair_guidance": "Rebuild the scene around movement depends on chokepoints, vertical shafts, and limited lighting, then re-author beats so first-move attribution and missed de-escalation points must persist is observable in action and aftermath."
+    "downstream_use": "Send drafts here when characters navigate the loaded stillness before physical aggression begins using only interpersonal skill without acknowledging that one exit creating power asymmetry shapes which interpersonal moves are even available in this space.",
+    "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
+    "repair_guidance": "At every point where characters succeed, ask what one exit creating power asymmetry would actually extract as cost. Easy success in underground passages is implausible\u2014the repair introduces the real price the environment demands."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with subterranean_enclosed mechanics: movement depends on chokepoints, vertical shafts, and limited lighting + short command packets, touch signals, and panic containment."
+      "guidance": "Require the generation to demonstrate why this scene couldn't happen elsewhere. The prompt should specify that standard subtype mechanics are insufficient\u2014one exit creating power asymmetry must transform the operation into something environment-specific."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on route marks, battery use, and blocked exits and explicit handling of first-move attribution and missed de-escalation points must persist."
+      "guidance": "Note which options the environment permanently closed: paths contaminated, witnesses created, evidence distributed. These closures persist regardless of character intent."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: use stillness as active tactical phase."
+      "guidance": "Verify that character decisions reference one exit creating power asymmetry even when the decision isn't about the environment directly. In a well-integrated scene, the constraint shapes everything\u2014not just the moments explicitly about space."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-SUBE-PREVIOLENCE-HUSH-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-SUBE-PREVIOLENCE-HUSH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "clock drift from absence of daylight cues",
-  "weather_bias": "surface storms can flood routes and reverse airflow",
-  "crowding_profile": "small clusters forced into single-file segments",
-  "class_or_institutional_signal": "maintenance-key authority and insider tunnel knowledge",
-  "threat_profile": "one wrong branch can trap the group before conflict resolves",
-  "dialogue_effect": "Dialogue is shaped by short command packets, touch signals, and panic containment and the subtype demand to probe intent through clipped exchanges.",
-  "pacing_effect": "Pacing oscillates between micro-signals and positioning decide first advantage and route constraints where movement depends on chokepoints, vertical shafts, and limited lighting."
+  "time_of_day_bias": "time loses external markers underground",
+  "weather_bias": "surface weather becomes irrelevant but flooding risk rises with rain",
+  "crowding_profile": "single-file compression at chokepoints, emptiness between",
+  "class_or_institutional_signal": "knowledge of routes functioning as access currency",
+  "threat_profile": "entrapment, air quality, and exit denial",
+  "dialogue_effect": "Write dialogue as negotiation with the space itself. Characters are not just talking to each other but talking around one exit creating power asymmetry\u2014the constraint is an invisible third party in every exchange.",
+  "pacing_effect": "Let tension builds in what is not said or moved create the scene's forward pull while sound travel making stealth difficult in tunnels creates resistance. The resulting pace is the friction between wanting to move faster and being unable to\u2014a tempo of constrained urgency."
 }

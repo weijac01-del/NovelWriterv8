@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-LUXS-FALSE-REASSURANCE-V1",
-  "definition": "Use this lexicon profile when comfort script that suppresses acknowledged danger must be staged with concrete space mechanics: movement is filtered through hosts, reservations, and discreet staff choreography; counterforce: protecting leverage while avoiding visible loss of face.",
+  "definition": "False reassurance in a luxury setting is indistinguishable from good service\u2014the same voice that says your table is ready says everything will be fine, and both carry the same trained warmth. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
   "scene_family": "luxury_status_space",
   "subtype": "false_reassurance",
-  "environment_type": "clubs, hotels, private galleries, and elite venues where polish is enforcement",
-  "narrative_function": "Choose this record if the scene must deliver show how calming language can worsen later fallout. Keep staging truthful to movement is filtered through hosts, reservations, and discreet staff choreography while acknowledging protecting leverage while avoiding visible loss of face.",
+  "environment_type": "high-end venues where wealth signals and invitation control shape access",
+  "narrative_function": "Useful when a scene achieves emotional intensity through the gap between stated safety and actual risk widens visibly but hasn't earned environmental specificity. The gap between good drama and honest drama here is whether courtesy masking aggression appears in the logistics, not just the mood.",
   "emotional_pressure_profile": {
-    "baseline": "Pressure starts with surface calm conflicts with accumulating objective risk, then sharpens as protecting leverage while avoiding visible loss of face.",
+    "baseline": "The emotional starting point is not calm but managed strain. Characters in luxury venues under conditions where the gap between stated safety and actual risk widens visibly apply are already spending cognitive resource on environmental navigation before the scene's own problem arrives.",
     "escalation_triggers": [
-      "A spike occurs when reassure one party while signaling another to prepare; a second spike follows when courtesy attacks, selective introductions, and velvet-rope exclusions fractures.",
-      "Escalates when maintain routine while quietly staging contingencies; once that slips, seating maps, invitation trails, and staff witness memory becomes disputed evidence.",
-      "Tension jumps if comfort script that suppresses acknowledged danger, then doubles when records around seating maps, invitation trails, and staff witness memory no longer agree."
+      "Escalation begins with a small failure\u2014an attempt to work around courtesy masking aggression that reveals the constraint is harder than estimated.",
+      "Pressure compounds when staff as intelligence network turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
+      "Peak: the gap between stated safety and actual risk widens visibly demands immediate action under conditions where reputation damage outweighing physical harm has made every available action carry unacceptable side effects."
     ],
     "release_valves": [
-      "Temporary relief arrives when roles are re-assigned through courtesy attacks, selective introductions, and velvet-rope exclusions.",
-      "The scene exhales when movement and authority realign around one executable objective."
+      "The scene opens when someone converts courtesy masking aggression from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
+      "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
     ]
   },
   "sensory_channels": [
-    "muted carpet acoustics magnifying whispers",
-    "champagne glass clink and piano bleed marking social tempo",
-    "perfume gradients and climate control signaling curated access; in false reassurance, this cue tells characters when to maintain routine while quietly staging contingencies."
+    "leather and aged wood absorbing sound and projecting permanence",
+    "staff movement choreographed to remain invisible until summoned",
+    "temperature precisely maintained to signal controlled environment"
   ],
   "action_affordances": [
-    "Maintain routine while quietly staging contingencies while respecting that movement is filtered through hosts, reservations, and discreet staff choreography.",
-    "Choose what danger data to disclose or withhold with explicit reference to seating maps, invitation trails, and staff witness memory.",
-    "Delay alarm triggers to preserve short-term order before social expulsion cascades into legal and financial isolation becomes irreversible."
+    "Accomplish offering comfort that conceals genuine danger from the recipient while courtesy masking aggression constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when staff as intelligence network forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while reputation damage outweighing physical harm introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Reassure one party while signaling another to prepare through courtesy attacks, selective introductions, and velvet-rope exclusions.",
-    "Contest optimism without provoking collapse in ways legible to curated density with high reputational surveillance.",
-    "Track who buys the script and who quietly defects without losing control of membership tiers, patron lineage, and service deference codes."
+    "Navigate authority when staff as intelligence network redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of reputation damage outweighing physical harm differently and therefore disagree about urgency.",
+    "Sustain trust when exit requiring permission rather than ability gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve moments where reassurance delayed necessary action must stay visible.",
-    "Track seating maps, invitation trails, and staff witness memory so later chapters cannot hand-wave causality.",
-    "If protecting leverage while avoiding visible loss of face, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about courtesy masking aggression\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how the gap between stated safety and actual risk widens visibly played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what staff as intelligence network means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic false reassurance beats that ignore luxury status space mechanics.",
-    "Avoid treating luxury status space as backdrop; make movement is filtered through hosts, reservations, and discreet staff choreography materially visible."
+    "Flag drafts where luxury venues function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where offering comfort that conceals genuine danger from the recipient proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REPAIR-STATUS-ASYMMETRY-V1",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for false_reassurance turn-shape support in luxury_status_space."
+      "rationale": "Supports the interaction strain when offering comfort that conceals genuine danger from the recipient operates within luxury venues."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when protecting leverage while avoiding visible loss of face."
+      "rationale": "Relevant when scene continuity in luxury venues starts losing track of how the gap between stated safety and actual risk widens visibly."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled luxury_status_space constraints or incorrect false_reassurance sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses rank display, gatekeeping, and elegant exposure causality.",
-    "repair_guidance": "Rebuild the scene around movement is filtered through hosts, reservations, and discreet staff choreography, then re-author beats so moments where reassurance delayed necessary action must stay visible is observable in action and aftermath."
+    "downstream_use": "Send drafts here when characters navigate offering comfort that conceals genuine danger from the recipient using only interpersonal skill without acknowledging that courtesy masking aggression shapes which interpersonal moves are even available in this space.",
+    "failure_if_ignored": "Without correction, the manuscript carries a scene that reads well in isolation but trains the reader to ignore setting\u2014weakening environmental engagement across the entire work.",
+    "repair_guidance": "At every point where characters succeed, ask what courtesy masking aggression would actually extract as cost. Easy success in luxury venues is implausible\u2014the repair introduces the real price the environment demands."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with luxury_status_space mechanics: movement is filtered through hosts, reservations, and discreet staff choreography + courtesy attacks, selective introductions, and velvet-rope exclusions."
+      "guidance": "Require the generation to demonstrate why this scene couldn't happen elsewhere. The prompt should specify that standard subtype mechanics are insufficient\u2014courtesy masking aggression must transform the operation into something environment-specific."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on seating maps, invitation trails, and staff witness memory and explicit handling of moments where reassurance delayed necessary action must stay visible."
+      "guidance": "Note which options the environment permanently closed: paths contaminated, witnesses created, evidence distributed. These closures persist regardless of character intent."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: show how calming language can worsen later fallout."
+      "guidance": "Verify that character decisions reference courtesy masking aggression even when the decision isn't about the environment directly. In a well-integrated scene, the constraint shapes everything\u2014not just the moments explicitly about space."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-LUXS-FALSE-REASSURANCE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-LUXS-FALSE-REASSURANCE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "cocktail arrivals and late-evening deal windows",
-  "weather_bias": "rain/snow alter entry optics, wardrobe control, and valet timing",
-  "crowding_profile": "curated density with high reputational surveillance",
-  "class_or_institutional_signal": "membership tiers, patron lineage, and service deference codes",
-  "threat_profile": "social expulsion cascades into legal and financial isolation",
-  "dialogue_effect": "Dialogue is shaped by courtesy attacks, selective introductions, and velvet-rope exclusions and the subtype demand to reassure one party while signaling another to prepare.",
-  "pacing_effect": "Pacing oscillates between surface calm conflicts with accumulating objective risk and route constraints where movement is filtered through hosts, reservations, and discreet staff choreography."
+  "time_of_day_bias": "evening events and private-hour exclusivity",
+  "weather_bias": "exterior conditions invisible from inside, reinforcing insularity",
+  "crowding_profile": "curated density with deliberate spacing signaling status tiers",
+  "class_or_institutional_signal": "invitation hierarchy, dress enforcement, and discretion expectations",
+  "threat_profile": "social exposure destroying access permanently and retroactively",
+  "dialogue_effect": "Write dialogue as negotiation with the space itself. Characters are not just talking to each other but talking around courtesy masking aggression\u2014the constraint is an invisible third party in every exchange.",
+  "pacing_effect": "Let the gap between stated safety and actual risk widens visibly create the scene's forward pull while staff as intelligence network creates resistance. The resulting pace is the friction between wanting to move faster and being unable to\u2014a tempo of constrained urgency."
 }

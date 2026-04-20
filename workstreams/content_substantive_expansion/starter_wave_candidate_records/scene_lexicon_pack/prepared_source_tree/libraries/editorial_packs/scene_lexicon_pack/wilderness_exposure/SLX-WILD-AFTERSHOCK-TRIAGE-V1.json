@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-AFTERSHOCK-TRIAGE-V1",
-  "definition": "In isolation, terrain risk, and bodily limits, this entry captures sorting damage and scarce capacity immediately after rupture. The scene works when movement is shaped by terrain grade, shelter access, and daylight margin while solving interpersonal conflict while survival tasks remain non-negotiable.",
+  "definition": "Triage in wilderness means no ambulance is coming\u2014the group must carry its own wounded, and every triage decision is also a logistics calculation about weight, distance, and weather window. Strip the environment away and the remaining action is unrecognizable\u2014proof that open terrain aren't decoration but the scene's actual dramatic engine.",
   "scene_family": "wilderness_exposure",
   "subtype": "aftershock_triage",
-  "environment_type": "open terrain, ridgelines, forests, and waterways where weather is an actor",
-  "narrative_function": "Narratively, this scene should foreground prioritize survivability while recording irreversible losses. Keep action grounded in movement is shaped by terrain grade, shelter access, and daylight margin, because solving interpersonal conflict while survival tasks remain non-negotiable.",
+  "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
+  "narrative_function": "The record is diagnostic: it identifies scenes where removing open terrain from the text would change nothing about the characters' decisions. If that test passes\u2014if the setting is removable\u2014the scene needs this record's correction.",
   "emotional_pressure_profile": {
-    "baseline": "At baseline, shock converts into task triage before grief can settle. The family context makes that volatile: solving interpersonal conflict while survival tasks remain non-negotiable.",
+    "baseline": "Before escalation, the scene's emotional character is watchful compression. isolation removing witness and rescue simultaneously creates a baseline where every available action has been pre-filtered by the environment\u2014characters don't face open choices but constrained ones, and they know it.",
     "escalation_triggers": [
-      "Escalates when argue over triage ethics versus personal loyalty; once that slips, supply burn, route marks, and weather-front timing becomes disputed evidence.",
-      "Tension jumps if stabilize movement lanes for repeated returns, then doubles when records around supply burn, route marks, and weather-front timing no longer agree.",
-      "Escalates through operational failure: prioritize survivability while recording irreversible losses; then social rupture: sorting damage and scarce capacity immediately after rupture."
+      "Early pressure comes from time\u2014isolation removing witness and rescue simultaneously creates a deadline that characters didn't expect to matter this much.",
+      "Mid-scene, triage forces visible ranking of losses transforms from background condition to active antagonist when terrain dictating pace regardless of urgency removes the buffer the characters were relying on.",
+      "The top of the escalation arc: characters realize that weather foreclosure eliminating options mid-scene means their window for action has been closing since the scene began."
     ],
     "release_valves": [
-      "Relief comes from narrow task clarity: assign treatment or salvage priority in explicit rounds.",
-      "Partial release appears when someone secures one controllable lane: separate reversible damage from permanent loss."
+      "Pressure releases when characters find the specific move the environment hasn't blocked\u2014the one path through isolation removing witness and rescue simultaneously that the constraint's logic actually permits.",
+      "Another release: delegation that matches capability to constraint, putting the right person in front of the right environmental challenge."
     ]
   },
   "sensory_channels": [
-    "wind shear and temperature drops signaling storm movement",
-    "footing feedback through mud, scree, or ice",
-    "wildlife alarms and water noise indicating nearby hazards; in aftershock triage, this cue tells characters when to assign treatment or salvage priority in explicit rounds."
+    "wind stripping words before they reach the listener",
+    "ground texture changing underfoot without path markers",
+    "sky light shifting as the only reliable time signal"
   ],
   "action_affordances": [
-    "Assign treatment or salvage priority in explicit rounds while respecting that movement is shaped by terrain grade, shelter access, and daylight margin.",
-    "Separate reversible damage from permanent loss with explicit reference to supply burn, route marks, and weather-front timing.",
-    "Stabilize movement lanes for repeated returns before environmental escalation outruns social negotiation becomes irreversible."
+    "Accomplish sorting what can still be saved after the worst has already happened while isolation removing witness and rescue simultaneously constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when terrain dictating pace regardless of urgency forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while weather foreclosure eliminating options mid-scene introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Argue over triage ethics versus personal loyalty through leadership tested by navigation competence and stamina.",
-    "Delegate authority to whoever has best situational data in ways legible to tiny isolated groups with long no-witness intervals.",
-    "Contain blame spirals long enough to execute decisions without losing control of gear ownership, local guide status, and fieldcraft hierarchy."
+    "Navigate authority when terrain dictating pace regardless of urgency redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of weather foreclosure eliminating options mid-scene differently and therefore disagree about urgency.",
+    "Sustain trust when supply limits creating zero-sum resource conflicts gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve triage order, declared priorities, and deferred casualties must match later consequences.",
-    "Track supply burn, route marks, and weather-front timing so later chapters cannot hand-wave causality.",
-    "If solving interpersonal conflict while survival tasks remain non-negotiable, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about isolation removing witness and rescue simultaneously\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how triage forces visible ranking of losses played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what terrain dictating pace regardless of urgency means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic aftershock triage beats that ignore wilderness exposure mechanics.",
-    "Avoid treating wilderness exposure as backdrop; make movement is shaped by terrain grade, shelter access, and daylight margin materially visible."
+    "Flag drafts where open terrain function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where sorting what can still be saved after the worst has already happened proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-HOSTILE-PUBLIC-REVEAL-V1",
+      "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for aftershock_triage turn-shape support in wilderness_exposure."
+      "rationale": "Supports the interaction strain when sorting what can still be saved after the worst has already happened operates within open terrain."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when solving interpersonal conflict while survival tasks remain non-negotiable."
+      "rationale": "Relevant when scene continuity in open terrain starts losing track of how triage forces visible ranking of losses."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled wilderness_exposure constraints or incorrect aftershock_triage sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses isolation, terrain risk, and bodily limits causality.",
-    "repair_guidance": "Rebuild the scene around movement is shaped by terrain grade, shelter access, and daylight margin, then re-author beats so triage order, declared priorities, and deferred casualties must match later consequences is observable in action and aftermath."
+    "downstream_use": "A draft belongs here when it achieves the right emotional intensity but hasn't earned environmental specificity. The diagnostic: does the resolution depend on something only open terrain could provide or deny?",
+    "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
+    "repair_guidance": "Write one version where characters attempt sorting what can still be saved after the worst has already happened by their standard method, then show how isolation removing witness and rescue simultaneously redirects that attempt. The scene earns its specificity through demonstrated failure of the generic approach."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with wilderness_exposure mechanics: movement is shaped by terrain grade, shelter access, and daylight margin + leadership tested by navigation competence and stamina."
+      "guidance": "Build the prompt to require consequence: every action toward sorting what can still be saved after the worst has already happened must interact visibly with isolation removing witness and rescue simultaneously. Reject any output where the environment appears in description but disappears from decision-making."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on supply burn, route marks, and weather-front timing and explicit handling of triage order, declared priorities, and deferred casualties must match later consequences."
+      "guidance": "Flag the operational adaptations characters made under isolation removing witness and rescue simultaneously\u2014those workarounds become demonstrated capability or demonstrated failure that future scenes cannot ignore."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: prioritize survivability while recording irreversible losses."
+      "guidance": "Flag dialogue that ignores the speakers' physical circumstances. Characters in open terrain under isolation removing witness and rescue simultaneously should never sound like they're speaking in an empty room\u2014the environment should be audible in their speech."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-WILD-AFTERSHOCK-TRIAGE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-WILD-AFTERSHOCK-TRIAGE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "dawn/dusk transitions and weather-driven stop points",
-  "weather_bias": "weather is primary pressure vector, not backdrop",
-  "crowding_profile": "tiny isolated groups with long no-witness intervals",
-  "class_or_institutional_signal": "gear ownership, local guide status, and fieldcraft hierarchy",
-  "threat_profile": "environmental escalation outruns social negotiation",
-  "dialogue_effect": "Dialogue is shaped by leadership tested by navigation competence and stamina and the subtype demand to argue over triage ethics versus personal loyalty.",
-  "pacing_effect": "Pacing oscillates between shock converts into task triage before grief can settle and route constraints where movement is shaped by terrain grade, shelter access, and daylight margin."
+  "time_of_day_bias": "daylight windows and temperature cycles creating hard limits",
+  "weather_bias": "weather is not atmosphere but active constraint on every decision",
+  "crowding_profile": "isolation making each person irreplaceable and suspect",
+  "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
+  "threat_profile": "distance from help making every injury potentially fatal",
+  "dialogue_effect": "Let speech reveal competence or incompetence at reading the environment. Characters who understand isolation removing witness and rescue simultaneously speak differently from those who don't\u2014the gap should be audible before it's narrated.",
+  "pacing_effect": "The scene's rhythm should register as stop-start rather than smooth progression. terrain dictating pace regardless of urgency creates intervals\u2014safe moments between dangerous ones\u2014and the pacing should make those intervals audible."
 }

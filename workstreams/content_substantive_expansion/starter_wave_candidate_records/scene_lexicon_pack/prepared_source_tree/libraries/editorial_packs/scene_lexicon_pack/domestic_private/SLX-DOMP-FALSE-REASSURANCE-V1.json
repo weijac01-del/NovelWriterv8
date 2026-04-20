@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-FALSE-REASSURANCE-V1",
-  "definition": "Use this lexicon profile when comfort script that suppresses acknowledged danger must be staged with concrete space mechanics: movement is constrained by room ownership, sleeping schedules, and care obligations; counterforce: acting fast without shattering bonds that must persist tomorrow.",
+  "definition": "Lying about safety inside a home weaponizes domesticity itself\u2014the comfort of familiar surroundings makes the deception feel protective rather than predatory. Strip the environment away and the remaining action is unrecognizable\u2014proof that homes aren't decoration but the scene's actual dramatic engine.",
   "scene_family": "domestic_private",
   "subtype": "false_reassurance",
   "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
-  "narrative_function": "Choose this record if the scene must deliver show how calming language can worsen later fallout. Keep staging truthful to movement is constrained by room ownership, sleeping schedules, and care obligations while acknowledging acting fast without shattering bonds that must persist tomorrow.",
+  "narrative_function": "The record is diagnostic: it identifies scenes where removing homes from the text would change nothing about the characters' decisions. If that test passes\u2014if the setting is removable\u2014the scene needs this record's correction.",
   "emotional_pressure_profile": {
-    "baseline": "Pressure starts with surface calm conflicts with accumulating objective risk, then sharpens as acting fast without shattering bonds that must persist tomorrow.",
+    "baseline": "Before escalation, the scene's emotional character is watchful compression. tomorrow-morning consequence hanging over tonight's choices creates a baseline where every available action has been pre-filtered by the environment\u2014characters don't face open choices but constrained ones, and they know it.",
     "escalation_triggers": [
-      "A spike occurs when reassure one party while signaling another to prepare; a second spike follows when history shorthand, caregiving duties, and boundary-setting through space fractures.",
-      "Escalates when maintain routine while quietly staging contingencies; once that slips, key access, household routines, and shared history receipts becomes disputed evidence.",
-      "Tension jumps if comfort script that suppresses acknowledged danger, then doubles when records around key access, household routines, and shared history receipts no longer agree."
+      "Early pressure comes from time\u2014tomorrow-morning consequence hanging over tonight's choices creates a deadline that characters didn't expect to matter this much.",
+      "Mid-scene, the gap between stated safety and actual risk widens visibly transforms from background condition to active antagonist when room ownership determining who gets privacy removes the buffer the characters were relying on.",
+      "The top of the escalation arc: characters realize that caregiving duties interrupting at critical moments means their window for action has been closing since the scene began."
     ],
     "release_valves": [
-      "Temporary relief arrives when roles are re-assigned through history shorthand, caregiving duties, and boundary-setting through space.",
-      "The scene exhales when movement and authority realign around one executable objective."
+      "Pressure releases when characters find the specific move the environment hasn't blocked\u2014the one path through tomorrow-morning consequence hanging over tonight's choices that the constraint's logic actually permits.",
+      "Another release: delegation that matches capability to constraint, putting the right person in front of the right environmental challenge."
     ]
   },
   "sensory_channels": [
-    "appliance hum and kettle clicks revealing who is awake",
-    "laundry detergent, medicine, and cooked food anchoring memory",
-    "floorboard creaks exposing movement across rooms; in false reassurance, this cue tells characters when to maintain routine while quietly staging contingencies."
+    "cooking smells marking hour and habit",
+    "carpet absorbing the sound of cautious movement",
+    "photographs and personal objects encoding unspoken obligations"
   ],
   "action_affordances": [
-    "Maintain routine while quietly staging contingencies while respecting that movement is constrained by room ownership, sleeping schedules, and care obligations.",
-    "Choose what danger data to disclose or withhold with explicit reference to key access, household routines, and shared history receipts.",
-    "Delay alarm triggers to preserve short-term order before intimate knowledge enables precise manipulation and concealment becomes irreversible."
+    "Accomplish offering comfort that conceals genuine danger from the recipient while tomorrow-morning consequence hanging over tonight's choices constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when room ownership determining who gets privacy forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while caregiving duties interrupting at critical moments introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Reassure one party while signaling another to prepare through history shorthand, caregiving duties, and boundary-setting through space.",
-    "Contest optimism without provoking collapse in ways legible to small-group compression with interruptions from dependents.",
-    "Track who buys the script and who quietly defects without losing control of tenancy control, inheritance leverage, and unpaid care burden."
+    "Navigate authority when room ownership determining who gets privacy redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of caregiving duties interrupting at critical moments differently and therefore disagree about urgency.",
+    "Sustain trust when objects carrying emotional debt gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve moments where reassurance delayed necessary action must stay visible.",
-    "Track key access, household routines, and shared history receipts so later chapters cannot hand-wave causality.",
-    "If acting fast without shattering bonds that must persist tomorrow, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about tomorrow-morning consequence hanging over tonight's choices\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how the gap between stated safety and actual risk widens visibly played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what room ownership determining who gets privacy means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic false reassurance beats that ignore domestic private mechanics.",
-    "Avoid treating domestic private as backdrop; make movement is constrained by room ownership, sleeping schedules, and care obligations materially visible."
+    "Flag drafts where homes function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where offering comfort that conceals genuine danger from the recipient proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REFUSE-PRIVATE-LOCK-V1",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for false_reassurance turn-shape support in domestic_private."
+      "rationale": "Supports the interaction strain when offering comfort that conceals genuine danger from the recipient operates within homes."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when acting fast without shattering bonds that must persist tomorrow."
+      "rationale": "Relevant when scene continuity in homes starts losing track of how the gap between stated safety and actual risk widens visibly."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled domestic_private constraints or incorrect false_reassurance sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ownership, caregiving labor, and trapped familiarity causality.",
-    "repair_guidance": "Rebuild the scene around movement is constrained by room ownership, sleeping schedules, and care obligations, then re-author beats so moments where reassurance delayed necessary action must stay visible is observable in action and aftermath."
+    "downstream_use": "A draft belongs here when it achieves the right emotional intensity but hasn't earned environmental specificity. The diagnostic: does the resolution depend on something only homes could provide or deny?",
+    "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
+    "repair_guidance": "Write one version where characters attempt offering comfort that conceals genuine danger from the recipient by their standard method, then show how tomorrow-morning consequence hanging over tonight's choices redirects that attempt. The scene earns its specificity through demonstrated failure of the generic approach."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with domestic_private mechanics: movement is constrained by room ownership, sleeping schedules, and care obligations + history shorthand, caregiving duties, and boundary-setting through space."
+      "guidance": "Build the prompt to require consequence: every action toward offering comfort that conceals genuine danger from the recipient must interact visibly with tomorrow-morning consequence hanging over tonight's choices. Reject any output where the environment appears in description but disappears from decision-making."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on key access, household routines, and shared history receipts and explicit handling of moments where reassurance delayed necessary action must stay visible."
+      "guidance": "Flag the operational adaptations characters made under tomorrow-morning consequence hanging over tonight's choices\u2014those workarounds become demonstrated capability or demonstrated failure that future scenes cannot ignore."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: show how calming language can worsen later fallout."
+      "guidance": "Flag dialogue that ignores the speakers' physical circumstances. Characters in homes under tomorrow-morning consequence hanging over tonight's choices should never sound like they're speaking in an empty room\u2014the environment should be audible in their speech."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-DOMP-FALSE-REASSURANCE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-DOMP-FALSE-REASSURANCE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -93,10 +94,10 @@
     "mystery"
   ],
   "time_of_day_bias": "early-morning prep and late-night decompression windows",
-  "weather_bias": "storms expose roof/heating fragility and force co-location",
+  "weather_bias": "storms expose roof fragility and force co-location",
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "Dialogue is shaped by history shorthand, caregiving duties, and boundary-setting through space and the subtype demand to reassure one party while signaling another to prepare.",
-  "pacing_effect": "Pacing oscillates between surface calm conflicts with accumulating objective risk and route constraints where movement is constrained by room ownership, sleeping schedules, and care obligations."
+  "dialogue_effect": "Let speech reveal competence or incompetence at reading the environment. Characters who understand tomorrow-morning consequence hanging over tonight's choices speak differently from those who don't\u2014the gap should be audible before it's narrated.",
+  "pacing_effect": "The scene's rhythm should register as stop-start rather than smooth progression. room ownership determining who gets privacy creates intervals\u2014safe moments between dangerous ones\u2014and the pacing should make those intervals audible."
 }

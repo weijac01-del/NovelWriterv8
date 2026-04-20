@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-AFTERSHOCK-TRIAGE-V1",
-  "definition": "In machinery, compliance, and bodily risk, this entry captures sorting damage and scarce capacity immediately after rupture. The scene works when movement follows lockout zones, line-of-fire geometry, and machine cadence while choosing speed without triggering catastrophic misexecution.",
+  "definition": "Triage on a factory floor after disaster means hazmat protocols compete with rescue urgency\u2014you cannot reach the wounded without protective equipment that takes minutes to don. What makes this irreducible to genre: sorting what can still be saved after the worst has already happened cannot proceed by its standard logic here because industrial sites impose constraints that redirect the entire operation.",
   "scene_family": "industrial_hazardous",
   "subtype": "aftershock_triage",
-  "environment_type": "plants, yards, and machine floors where procedural safety governs survival",
-  "narrative_function": "Narratively, this scene should foreground prioritize survivability while recording irreversible losses. Keep action grounded in movement follows lockout zones, line-of-fire geometry, and machine cadence, because choosing speed without triggering catastrophic misexecution.",
+  "environment_type": "active or decommissioned industrial sites with operational hazards",
+  "narrative_function": "Apply during revision when characters accomplish sorting what can still be saved after the worst has already happened without visible environmental resistance. The scene should feel like industrial sites have opinions about what's happening\u2014noise levels forcing physical proximity for communication should function as an active participant, not a passive container.",
   "emotional_pressure_profile": {
-    "baseline": "At baseline, shock converts into task triage before grief can settle. The family context makes that volatile: choosing speed without triggering catastrophic misexecution.",
+    "baseline": "The resting state here is productive discomfort. Characters enter knowing that triage forces visible ranking of losses will eventually demand action, but the environment's own rhythm (noise levels forcing physical proximity for communication) determines when and how that demand arrives. Patience itself costs something.",
     "escalation_triggers": [
-      "Escalates when argue over triage ethics versus personal loyalty; once that slips, equipment state, permit authority, and incident chain becomes disputed evidence.",
-      "Tension jumps if stabilize movement lanes for repeated returns, then doubles when records around equipment state, permit authority, and incident chain no longer agree.",
-      "Escalates through operational failure: prioritize survivability while recording irreversible losses; then social rupture: sorting damage and scarce capacity immediately after rupture."
+      "First escalation: a constraint that was predictable (noise levels forcing physical proximity for communication) changes its pattern without warning.",
+      "Second escalation: triage forces visible ranking of losses demands a response at exactly the moment contamination zones creating hard boundaries denies the characters their preferred method.",
+      "Peak: the environment's memory (shift logs recording everything that happens on the floor) produces consequences that make the characters' previous choices look worse in retrospect."
     ],
     "release_valves": [
-      "Relief comes from narrow task clarity: assign treatment or salvage priority in explicit rounds.",
-      "Partial release appears when someone secures one controllable lane: separate reversible damage from permanent loss."
+      "The scene exhales when someone demonstrates competence at navigating the environment's constraint\u2014showing that noise levels forcing physical proximity for communication can be worked with, not just endured.",
+      "Additional relief arrives through precision: a well-timed action that threads the narrow gap the environment still leaves open."
     ]
   },
   "sensory_channels": [
-    "alarm chirps and rotating beacons overriding conversation",
-    "ozone, coolant, and hot metal indicating active systems",
-    "grating vibration revealing hidden load cycles; in aftershock triage, this cue tells characters when to assign treatment or salvage priority in explicit rounds."
+    "machine vibration felt through boot soles before heard",
+    "chemical tang sharpening with proximity to vents",
+    "warning klaxons competing with conversation at close range"
   ],
   "action_affordances": [
-    "Assign treatment or salvage priority in explicit rounds while respecting that movement follows lockout zones, line-of-fire geometry, and machine cadence.",
-    "Separate reversible damage from permanent loss with explicit reference to equipment state, permit authority, and incident chain.",
-    "Stabilize movement lanes for repeated returns before machine momentum punishes hesitation and misheard commands becomes irreversible."
+    "Accomplish sorting what can still be saved after the worst has already happened while noise levels forcing physical proximity for communication constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when contamination zones creating hard boundaries forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while shift logs recording everything that happens on the floor introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Argue over triage ethics versus personal loyalty through readback protocol, role badges, and shift hierarchy disputes.",
-    "Delegate authority to whoever has best situational data in ways legible to clustered crews rotating around active assets.",
-    "Contain blame spirals long enough to execute decisions without losing control of certification tiers, contractor status, and control-room authority."
+    "Navigate authority when contamination zones creating hard boundaries redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of shift logs recording everything that happens on the floor differently and therefore disagree about urgency.",
+    "Sustain trust when lockout procedures constraining movement gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve triage order, declared priorities, and deferred casualties must match later consequences.",
-    "Track equipment state, permit authority, and incident chain so later chapters cannot hand-wave causality.",
-    "If choosing speed without triggering catastrophic misexecution, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about noise levels forcing physical proximity for communication\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how triage forces visible ranking of losses played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what contamination zones creating hard boundaries means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic aftershock triage beats that ignore industrial hazardous mechanics.",
-    "Avoid treating industrial hazardous as backdrop; make movement follows lockout zones, line-of-fire geometry, and machine cadence materially visible."
+    "Flag drafts where industrial sites function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where sorting what can still be saved after the worst has already happened proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-DISCLOSE-CLOCK-PRESSURE-V1",
+      "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for aftershock_triage turn-shape support in industrial_hazardous."
+      "rationale": "Supports the interaction strain when sorting what can still be saved after the worst has already happened operates within industrial sites."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when choosing speed without triggering catastrophic misexecution."
+      "rationale": "Relevant when scene continuity in industrial sites starts losing track of how triage forces visible ranking of losses."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled industrial_hazardous constraints or incorrect aftershock_triage sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses machinery, compliance, and bodily risk causality.",
-    "repair_guidance": "Rebuild the scene around movement follows lockout zones, line-of-fire geometry, and machine cadence, then re-author beats so triage order, declared priorities, and deferred casualties must match later consequences is observable in action and aftermath."
+    "downstream_use": "This record catches drafts where industrial sites appear in description but not in decision-making\u2014where the setting is decorative rather than structural. Send here when removing the environment from the prose changes nothing about the plot.",
+    "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
+    "repair_guidance": "The editing test: remove all references to industrial sites. If the remaining scene still makes sense, the integration is insufficient. Revise until the setting is load-bearing rather than decorative."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with industrial_hazardous mechanics: movement follows lockout zones, line-of-fire geometry, and machine cadence + readback protocol, role badges, and shift hierarchy disputes."
+      "guidance": "Frame the prompt as a problem: characters need to achieve sorting what can still be saved after the worst has already happened, but noise levels forcing physical proximity for communication makes their preferred method unavailable. Specify what's blocked and require the output to find the setting-specific alternative."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on equipment state, permit authority, and incident chain and explicit handling of triage order, declared priorities, and deferred casualties must match later consequences."
+      "guidance": "Log which relationships shifted because of environmental pressure: who demonstrated competence at navigating noise levels forcing physical proximity for communication, who revealed ignorance, and how that redistribution of credibility persists."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: prioritize survivability while recording irreversible losses."
+      "guidance": "Test each scene beat against portability: if this moment could happen identically in a different setting, it hasn't yet engaged noise levels forcing physical proximity for communication. Revise until transplantation would break the logic."
     }
   ],
-  "support_strength": "high",
+  "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-INDH-AFTERSHOCK-TRIAGE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-INDH-AFTERSHOCK-TRIAGE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "shift change and maintenance handoff windows",
-  "weather_bias": "heat or rain modifies traction, runoff hazards, and shutdown plans",
-  "crowding_profile": "clustered crews rotating around active assets",
-  "class_or_institutional_signal": "certification tiers, contractor status, and control-room authority",
-  "threat_profile": "machine momentum punishes hesitation and misheard commands",
-  "dialogue_effect": "Dialogue is shaped by readback protocol, role badges, and shift hierarchy disputes and the subtype demand to argue over triage ethics versus personal loyalty.",
-  "pacing_effect": "Pacing oscillates between shock converts into task triage before grief can settle and route constraints where movement follows lockout zones, line-of-fire geometry, and machine cadence."
+  "time_of_day_bias": "shift changes creating coverage gaps and handoff confusion",
+  "weather_bias": "temperature extremes stress equipment and personnel simultaneously",
+  "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
+  "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
+  "threat_profile": "equipment failure cascading faster than human decision-making",
+  "dialogue_effect": "Characters here speak under compression\u2014noise levels forcing physical proximity for communication limits what can be said aloud, so subtext does the operational work. The reader should hear two conversations: the spoken one and the real one running beneath it.",
+  "pacing_effect": "Time here is environmental, not dramatic. contamination zones creating hard boundaries determines how long characters have, when pauses are safe, and when stillness becomes dangerous. Let the environment's clock govern the scene rather than emotional arc alone."
 }

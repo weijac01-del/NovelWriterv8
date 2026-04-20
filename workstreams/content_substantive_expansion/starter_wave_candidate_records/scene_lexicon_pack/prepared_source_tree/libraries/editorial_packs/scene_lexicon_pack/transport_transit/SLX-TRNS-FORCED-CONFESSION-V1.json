@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-FORCED-CONFESSION-V1",
-  "definition": "The dramatic engine is truth extraction under social or procedural pressure. In this family, leverage comes from movement is clock-bound by departures, transfers, and carriage segmentation, and failure comes from coordinating decisive action before the route closes.",
+  "definition": "Extracting confession at a transit hub uses the departure clock\u2014you have until the train arrives to talk, and boarding that train without talking means being followed to the next stop. The record captures a situation where competence at extracting or yielding admission through leverage rather than violence alone is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of transit hubs.",
   "scene_family": "transport_transit",
   "subtype": "forced_confession",
-  "environment_type": "stations, platforms, terminals, and moving vehicles tied to route schedules",
-  "narrative_function": "Best used when you need make confession mechanics specific to place power, not generic intimidation; structure beats around movement is clock-bound by departures, transfers, and carriage segmentation and the fact that coordinating decisive action before the route closes.",
+  "environment_type": "stations, platforms, vehicles in motion, and boarding zones under schedule pressure",
+  "narrative_function": "The function is corrective: it forces specificity into scenes that have achieved the right emotional temperature but haven't yet earned their address. Characters must solve extracting or yielding admission through leverage rather than violence alone using tools and paths that only transit hubs provide.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline tension is concealment costs rise until admission becomes least costly option; the environment intensifies it because coordinating decisive action before the route closes.",
+    "baseline": "Start from a position where characters are already managing multiple low-grade demands: power asymmetry makes silence more expensive than speech requires attention, countdown clocks removing negotiation time requires adaptation, and neither offers the courtesy of waiting for the other to resolve.",
     "escalation_triggers": [
-      "Escalates through operational failure: weaponize bystander presence or absence; then social rupture: manage fallout for the confessor and extractor.",
-      "Escalation point: sequence prompts to collapse denial pathways. Next phase hits when the group realizes coordinating decisive action before the route closes.",
-      "A spike occurs when exact wording, scope, and conditions of confession govern later disputes; a second spike follows when stranger coordination under countdown and limited trust fractures."
+      "The first escalation is physical\u2014countdown clocks removing negotiation time manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
+      "Mid-scene, power asymmetry makes silence more expensive than speech and vehicle movement creating now-or-never decision points together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
+      "Maximum pressure: stranger density preventing private exchange closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
     ],
     "release_valves": [
-      "The scene exhales when movement and authority realign around one executable objective.",
-      "Relief comes from narrow task clarity: control exits, witnesses, or paperwork to pin the subject."
+      "Pressure drops when the worst-case scenario countdown clocks removing negotiation time threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
+      "Further release: characters discovering that countdown clocks removing negotiation time has already done its worst to them and anything remaining is residual rather than compounding."
     ]
   },
   "sensory_channels": [
-    "PA announcements colliding with wheel and engine noise",
-    "braking sway and platform vibration shifting stance",
-    "ticket-gate beeps and door chimes creating hard cutoffs; in forced confession, this cue tells characters when to control exits, witnesses, or paperwork to pin the subject."
+    "PA announcements fragmenting thought with countdown intervals",
+    "diesel fumes and brake dust coating taste at platform level",
+    "crowd compression at doors creating forced physical contact"
   ],
   "action_affordances": [
-    "Control exits, witnesses, or paperwork to pin the subject while respecting that movement is clock-bound by departures, transfers, and carriage segmentation.",
-    "Sequence prompts to collapse denial pathways with explicit reference to boarding events, missed links, and luggage custody.",
-    "Trade partial safety for complete admission before delay cascades strand characters into unwanted exposure becomes irreversible."
+    "Accomplish extracting or yielding admission through leverage rather than violence alone while countdown clocks removing negotiation time constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when vehicle movement creating now-or-never decision points forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while stranger density preventing private exchange introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Balance coercion against credibility through stranger coordination under countdown and limited trust.",
-    "Weaponize bystander presence or absence in ways legible to surging density near arrivals and departures.",
-    "Manage fallout for the confessor and extractor without losing control of fare class, priority boarding, and accessibility priority."
+    "Navigate authority when vehicle movement creating now-or-never decision points redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of stranger density preventing private exchange differently and therefore disagree about urgency.",
+    "Sustain trust when jurisdiction changing with each stop gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve exact wording, scope, and conditions of confession govern later disputes.",
-    "Track boarding events, missed links, and luggage custody so later chapters cannot hand-wave causality.",
-    "If coordinating decisive action before the route closes, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about countdown clocks removing negotiation time\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how power asymmetry makes silence more expensive than speech played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what vehicle movement creating now-or-never decision points means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic forced confession beats that ignore transport transit mechanics.",
-    "Avoid treating transport transit as backdrop; make movement is clock-bound by departures, transfers, and carriage segmentation materially visible."
+    "Flag drafts where transit hubs function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where extracting or yielding admission through leverage rather than violence alone proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REASSURE-PUBLIC-REVEAL-V1",
+      "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for forced_confession turn-shape support in transport_transit."
+      "rationale": "Supports the interaction strain when extracting or yielding admission through leverage rather than violence alone operates within transit hubs."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when coordinating decisive action before the route closes."
+      "rationale": "Relevant when scene continuity in transit hubs starts losing track of how power asymmetry makes silence more expensive than speech."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled transport_transit constraints or incorrect forced_confession sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses departure pressure, wayfinding, and temporary proximity causality.",
-    "repair_guidance": "Rebuild the scene around movement is clock-bound by departures, transfers, and carriage segmentation, then re-author beats so exact wording, scope, and conditions of confession govern later disputes is observable in action and aftermath."
+    "downstream_use": "Route here when the draft narrates extracting or yielding admission through leverage rather than violence alone as a problem characters brought with them rather than a problem the environment actively creates or transforms. The setting should be cause, not just context.",
+    "failure_if_ignored": "If bypassed, characters emerge from this scene without the environmental knowledge they should have gained\u2014making their future behavior either implausibly ignorant or implausibly skilled.",
+    "repair_guidance": "Find where the draft treats extracting or yielding admission through leverage rather than violence alone as a character-driven problem and show how countdown clocks removing negotiation time makes it additionally (or primarily) a spatial problem. The character's will is necessary but insufficient\u2014the environment must be solved too."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with transport_transit mechanics: movement is clock-bound by departures, transfers, and carriage segmentation + stranger coordination under countdown and limited trust."
+      "guidance": "Build the request around aftermath as well as action: the output should show what countdown clocks removing negotiation time means for the characters' options after this scene, not just during it. Require forward-looking consequence."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on boarding events, missed links, and luggage custody and explicit handling of exact wording, scope, and conditions of confession govern later disputes."
+      "guidance": "Track what was promised under environmental pressure: agreements made while constrained by countdown clocks removing negotiation time may be challenged once that constraint lifts\u2014continuity requires tracking which commitments were coerced."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: make confession mechanics specific to place power, not generic intimidation."
+      "guidance": "Check that the scene's time structure reflects countdown clocks removing negotiation time: environmental constraints create their own rhythm, and the scene's pacing should demonstrate that rather than overriding it with generic dramatic timing."
     }
   ],
-  "support_strength": "high",
+  "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-TRNS-FORCED-CONFESSION-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-TRNS-FORCED-CONFESSION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "commute peaks and overnight fatigue runs",
-  "weather_bias": "storms propagate delay chains and platform bottlenecks",
-  "crowding_profile": "surging density near arrivals and departures",
-  "class_or_institutional_signal": "fare class, priority boarding, and accessibility priority",
-  "threat_profile": "delay cascades strand characters into unwanted exposure",
-  "dialogue_effect": "Dialogue is shaped by stranger coordination under countdown and limited trust and the subtype demand to balance coercion against credibility.",
-  "pacing_effect": "Pacing oscillates between concealment costs rise until admission becomes least costly option and route constraints where movement is clock-bound by departures, transfers, and carriage segmentation."
+  "time_of_day_bias": "timetable windows creating non-negotiable deadlines",
+  "weather_bias": "delays cascade through connections and multiply schedule pressure",
+  "crowding_profile": "surge compression at boarding moments, hollow between departures",
+  "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
+  "threat_profile": "missed connection permanently altering the available option space",
+  "dialogue_effect": "Conversation in this scene should feel rationed. countdown clocks removing negotiation time limits the available speaking time, speaking volume, or speaking privacy\u2014and characters who waste their limited allocation should feel the cost immediately.",
+  "pacing_effect": "Pacing here comes from the gap between character readiness and environmental permission. Characters may be ready to act, but vehicle movement creating now-or-never decision points determines when action is possible\u2014the delay itself generates the scene's distinctive rhythm."
 }

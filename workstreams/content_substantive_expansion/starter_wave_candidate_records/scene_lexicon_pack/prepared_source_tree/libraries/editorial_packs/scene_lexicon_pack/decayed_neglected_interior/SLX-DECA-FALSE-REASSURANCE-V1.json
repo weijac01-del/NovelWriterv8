@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-FALSE-REASSURANCE-V1",
-  "definition": "Use this lexicon profile when comfort script that suppresses acknowledged danger must be staged with concrete space mechanics: movement depends on testing load-bearing paths and contamination boundaries; counterforce: extracting reliable truth when the structure itself destroys evidence.",
+  "definition": "Offering false comfort in a dangerous structure means pointing at solid-looking surfaces while knowing the load-bearing truth underneath. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014offering comfort that conceals genuine danger from the recipient under conditions that make the standard approach impossible.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "false_reassurance",
-  "environment_type": "abandoned rooms, collapsed service floors, and neglected interiors marked by residue",
-  "narrative_function": "Choose this record if the scene must deliver show how calming language can worsen later fallout. Keep staging truthful to movement depends on testing load-bearing paths and contamination boundaries while acknowledging extracting reliable truth when the structure itself destroys evidence.",
+  "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
+  "narrative_function": "Diagnoses scenes where atmosphere is high but constraint is low. The distinction matters: a scene can feel like condemned buildings without actually being shaped by them. This record requires the shaping, not just the feeling.",
   "emotional_pressure_profile": {
-    "baseline": "Pressure starts with surface calm conflicts with accumulating objective risk, then sharpens as extracting reliable truth when the structure itself destroys evidence.",
+    "baseline": "The starting state is contained impatience. Characters want the gap between stated safety and actual risk widens visibly resolved, but safe paths changing without warning dictates a pace that ignores their preferences. The resulting baseline is the friction of wanting to move faster than the environment allows.",
     "escalation_triggers": [
-      "A spike occurs when reassure one party while signaling another to prepare; a second spike follows when trust forms through risk-sharing tasks rather than declarations fractures.",
-      "Escalates when maintain routine while quietly staging contingencies; once that slips, contamination transfer, collapse timing, and salvage handling becomes disputed evidence.",
-      "Tension jumps if comfort script that suppresses acknowledged danger, then doubles when records around contamination transfer, collapse timing, and salvage handling no longer agree."
+      "Tension builds through knowledge\u2014characters learn something about safe paths changing without warning that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when the gap between stated safety and actual risk widens visibly interacts with evidence degrading alongside the building to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "The ceiling: occupants defending territory through knowledge of collapse zones removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "Temporary relief arrives when roles are re-assigned through trust forms through risk-sharing tasks rather than declarations.",
-      "The scene exhales when movement and authority realign around one executable objective."
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Another easing: discovering allies among people who already know how to navigate safe paths changing without warning and are willing to share that knowledge."
     ]
   },
   "sensory_channels": [
-    "wet plaster odor and rust flakes marking long neglect",
-    "water drip echoes masking source direction",
-    "soft rot underfoot shifting route safety minute by minute; in false reassurance, this cue tells characters when to maintain routine while quietly staging contingencies."
+    "mold releasing spores when weight shifts a floorboard",
+    "water dripping from corroded pipes into unseen pools below",
+    "plaster dust drifting in any air movement near doorframes"
   ],
   "action_affordances": [
-    "Maintain routine while quietly staging contingencies while respecting that movement depends on testing load-bearing paths and contamination boundaries.",
-    "Choose what danger data to disclose or withhold with explicit reference to contamination transfer, collapse timing, and salvage handling.",
-    "Delay alarm triggers to preserve short-term order before structural failure and biohazard exposure escalate with occupancy time becomes irreversible."
+    "Accomplish offering comfort that conceals genuine danger from the recipient while safe paths changing without warning constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when evidence degrading alongside the building forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while occupants defending territory through knowledge of collapse zones introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Reassure one party while signaling another to prepare through trust forms through risk-sharing tasks rather than declarations.",
-    "Contest optimism without provoking collapse in ways legible to patchy occupancy; small groups avoid lingering in unstable sectors.",
-    "Track who buys the script and who quietly defects without losing control of property abandonment, squatter norms, and scavenger pecking order."
+    "Navigate authority when evidence degrading alongside the building redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of occupants defending territory through knowledge of collapse zones differently and therefore disagree about urgency.",
+    "Sustain trust when sound carrying unpredictably through damaged walls gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve moments where reassurance delayed necessary action must stay visible.",
-    "Track contamination transfer, collapse timing, and salvage handling so later chapters cannot hand-wave causality.",
-    "If extracting reliable truth when the structure itself destroys evidence, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about safe paths changing without warning\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how the gap between stated safety and actual risk widens visibly played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what evidence degrading alongside the building means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic false reassurance beats that ignore decayed neglected interior mechanics.",
-    "Avoid treating decayed neglected interior as backdrop; make movement depends on testing load-bearing paths and contamination boundaries materially visible."
+    "Flag drafts where condemned buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where offering comfort that conceals genuine danger from the recipient proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-INSTRUCT-STATUS-ASYMMETRY-V1",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for false_reassurance turn-shape support in decayed_neglected_interior."
+      "rationale": "Supports the interaction strain when offering comfort that conceals genuine danger from the recipient operates within condemned buildings."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when extracting reliable truth when the structure itself destroys evidence."
+      "rationale": "Relevant when scene continuity in condemned buildings starts losing track of how the gap between stated safety and actual risk widens visibly."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled decayed_neglected_interior constraints or incorrect false_reassurance sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses decay, contamination, and unstable memory traces causality.",
-    "repair_guidance": "Rebuild the scene around movement depends on testing load-bearing paths and contamination boundaries, then re-author beats so moments where reassurance delayed necessary action must stay visible is observable in action and aftermath."
+    "downstream_use": "Route here when the draft solves offering comfort that conceals genuine danger from the recipient once and the environment lets it stay solved. In condemned buildings, safe paths changing without warning should mean that solutions degrade, get contested, or produce new problems\u2014nothing stays fixed.",
+    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
+    "repair_guidance": "Revise by adding one moment where offering comfort that conceals genuine danger from the recipient fails specifically because of safe paths changing without warning\u2014not because of character error or antagonist action, but because the environment itself denied a viable approach."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with decayed_neglected_interior mechanics: movement depends on testing load-bearing paths and contamination boundaries + trust forms through risk-sharing tasks rather than declarations."
+      "guidance": "Frame the prompt so that the gap between stated safety and actual risk widens visibly interacts with safe paths changing without warning to create a problem neither could produce alone. The output should demonstrate combination-specific difficulty, not generic stacking of problems."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on contamination transfer, collapse timing, and salvage handling and explicit handling of moments where reassurance delayed necessary action must stay visible."
+      "guidance": "Log competence ratings revealed: how well did each character navigate safe paths changing without warning? Future scenes where the same constraint appears should reflect demonstrated rather than assumed capability."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: show how calming language can worsen later fallout."
+      "guidance": "Test the scene's sensory integration: are environmental details placed where they do operational work (informing decisions, revealing constraints) or where they do atmospheric work only? Convert atmospheric to operational."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-DECA-FALSE-REASSURANCE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-DECA-FALSE-REASSURANCE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "low-light windows when hidden residue becomes visible under raking light",
-  "weather_bias": "rain multiplies seepage, mold spread, and floor collapse risk",
-  "crowding_profile": "patchy occupancy; small groups avoid lingering in unstable sectors",
-  "class_or_institutional_signal": "property abandonment, squatter norms, and scavenger pecking order",
-  "threat_profile": "structural failure and biohazard exposure escalate with occupancy time",
-  "dialogue_effect": "Dialogue is shaped by trust forms through risk-sharing tasks rather than declarations and the subtype demand to reassure one party while signaling another to prepare.",
-  "pacing_effect": "Pacing oscillates between surface calm conflicts with accumulating objective risk and route constraints where movement depends on testing load-bearing paths and contamination boundaries."
+  "time_of_day_bias": "late afternoon light exposing structural damage otherwise hidden",
+  "weather_bias": "rain accelerates collapse risk and conceals sound",
+  "crowding_profile": "isolation punctuated by uncertain occupation nearby",
+  "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
+  "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
+  "dialogue_effect": "Characters here speak with awareness of aftermath. safe paths changing without warning means today's conversation will be tomorrow's evidence, precedent, or weapon\u2014and that awareness should audibly shape every word choice.",
+  "pacing_effect": "Pacing should reveal the difference between perceived time and actual time. Under the influence of the gap between stated safety and actual risk widens visibly, characters experience time as distorted by evidence degrading alongside the building\u2014and the prose should replicate rather than merely describe that distortion."
 }

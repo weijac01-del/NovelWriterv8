@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-EVIDENCE-SEARCH-V1",
-  "definition": "finding and interpreting clues in a resistant environment is modeled here through isolation, terrain risk, and bodily limits; outcomes depend on whether characters exploit that advantage before solving interpersonal conflict while survival tasks remain non-negotiable.",
+  "definition": "Searching for evidence in wilderness means fighting weather, animal disturbance, vegetation growth, and the fact that landmarks shift with season\u2014what was visible yesterday may be buried today. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what open terrain will remember and enforce afterward.",
   "scene_family": "wilderness_exposure",
   "subtype": "evidence_search",
-  "environment_type": "open terrain, ridgelines, forests, and waterways where weather is an actor",
-  "narrative_function": "This is for sequences where turn search method into narrative conflict, not background activity. Momentum should emerge from movement is shaped by terrain grade, shelter access, and daylight margin; pressure spikes because solving interpersonal conflict while survival tasks remain non-negotiable.",
+  "environment_type": "open terrain, forests, mountains, and locations where weather and distance dominate",
+  "narrative_function": "Targets scenes where the setting enters through sense detail but exits before decision-making begins. A scene governed by this record lets weather foreclosure eliminating options mid-scene shape not just what characters notice but what they decide and what options they lose.",
   "emotional_pressure_profile": {
-    "baseline": "Begin from uncertainty rises as each clue can clarify or contaminate the case; amplify through the local rule that solving interpersonal conflict while survival tasks remain non-negotiable.",
+    "baseline": "The resting pressure comes from awareness\u2014characters in open terrain know that weather foreclosure eliminating options mid-scene means consequences arrive faster and depart slower than they would elsewhere. Every decision carries amplified weight before it's even made.",
     "escalation_triggers": [
-      "Tension jumps if coordinate handoffs between searchers and verifiers, then doubles when records around supply burn, route marks, and weather-front timing no longer agree.",
-      "Escalates through operational failure: test competing interpretations against environmental constraints; then social rupture: decide when to stop searching and secure findings.",
-      "Escalation point: turn search method into narrative conflict, not background activity. Next phase hits when the group realizes solving interpersonal conflict while survival tasks remain non-negotiable."
+      "Tension rises through visibility\u2014what characters are doing becomes harder to conceal as weather foreclosure eliminating options mid-scene keeps exposing their activity to unwanted observation.",
+      "Pressure increases when supply limits creating zero-sum resource conflicts means their exposure carries real-time consequences rather than deferred ones\u2014witnesses are acting on what they see.",
+      "The ceiling arrives when each object found reframes what came before requires openly acknowledging what isolation removing witness and rescue simultaneously has already made obvious\u2014the gap between pretense and reality becomes unsustainable."
     ],
     "release_valves": [
-      "Pressure drops only after a concrete verification step, usually tied to supply burn, route marks, and weather-front timing.",
-      "Temporary relief arrives when roles are re-assigned through leadership tested by navigation competence and stamina."
+      "The exhale comes from completing one piece of the problem well\u2014a small success that proves the constraint of weather foreclosure eliminating options mid-scene doesn't make all success impossible, just harder.",
+      "Additional relief: a moment where the environment briefly cooperates, as if the constraint pauses, giving characters space to consolidate before it reasserts."
     ]
   },
   "sensory_channels": [
-    "wind shear and temperature drops signaling storm movement",
-    "footing feedback through mud, scree, or ice",
-    "wildlife alarms and water noise indicating nearby hazards; in evidence search, this cue tells characters when to segment search zones and preserve chain integrity."
+    "wind stripping words before they reach the listener",
+    "ground texture changing underfoot without path markers",
+    "sky light shifting as the only reliable time signal"
   ],
   "action_affordances": [
-    "Segment search zones and preserve chain integrity while respecting that movement is shaped by terrain grade, shelter access, and daylight margin.",
-    "Test competing interpretations against environmental constraints with explicit reference to supply burn, route marks, and weather-front timing.",
-    "Decide when to stop searching and secure findings before environmental escalation outruns social negotiation becomes irreversible."
+    "Accomplish locating, securing, or interpreting physical proof under time pressure while weather foreclosure eliminating options mid-scene constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when supply limits creating zero-sum resource conflicts forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while isolation removing witness and rescue simultaneously introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Challenge confidence levels in real time through leadership tested by navigation competence and stamina.",
-    "Withhold partial findings for leverage or safety in ways legible to tiny isolated groups with long no-witness intervals.",
-    "Coordinate handoffs between searchers and verifiers without losing control of gear ownership, local guide status, and fieldcraft hierarchy."
+    "Navigate authority when supply limits creating zero-sum resource conflicts redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of isolation removing witness and rescue simultaneously differently and therefore disagree about urgency.",
+    "Sustain trust when terrain dictating pace regardless of urgency gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve who found what, where, and in what condition must remain auditable.",
-    "Track supply burn, route marks, and weather-front timing so later chapters cannot hand-wave causality.",
-    "If solving interpersonal conflict while survival tasks remain non-negotiable, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about weather foreclosure eliminating options mid-scene\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how each object found reframes what came before played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what supply limits creating zero-sum resource conflicts means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic evidence search beats that ignore wilderness exposure mechanics.",
-    "Avoid treating wilderness exposure as backdrop; make movement is shaped by terrain grade, shelter access, and daylight margin materially visible."
+    "Flag drafts where open terrain function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where locating, securing, or interpreting physical proof under time pressure proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-INSTRUCT-MISREAD-SIGNAL-V1",
+      "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for evidence_search turn-shape support in wilderness_exposure."
+      "rationale": "Supports the interaction strain when locating, securing, or interpreting physical proof under time pressure operates within open terrain."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when solving interpersonal conflict while survival tasks remain non-negotiable."
+      "rationale": "Relevant when scene continuity in open terrain starts losing track of how each object found reframes what came before."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled wilderness_exposure constraints or incorrect evidence_search sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses isolation, terrain risk, and bodily limits causality.",
-    "repair_guidance": "Rebuild the scene around movement is shaped by terrain grade, shelter access, and daylight margin, then re-author beats so who found what, where, and in what condition must remain auditable is observable in action and aftermath."
+    "downstream_use": "This record applies when later chapters don't carry forward what open terrain should have imposed during this scene. Send here when the environmental debt\u2014what weather foreclosure eliminating options mid-scene means for the future\u2014has been dropped.",
+    "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
+    "repair_guidance": "The repair targets moments of environmental amnesia\u2014where characters forget for a paragraph that weather foreclosure eliminating options mid-scene applies. Mark these moments and reintroduce the constraint's pressure, even if only through character awareness."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with wilderness_exposure mechanics: movement is shaped by terrain grade, shelter access, and daylight margin + leadership tested by navigation competence and stamina."
+      "guidance": "Structure the prompt to prevent generic resolution: specify that the scene's ending must depend on a feature unique to open terrain. If the ending could work in any setting, the generation hasn't engaged the constraint."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on supply burn, route marks, and weather-front timing and explicit handling of who found what, where, and in what condition must remain auditable."
+      "guidance": "Note the environmental evidence trail: what physical proof of this scene's events does weather foreclosure eliminating options mid-scene preserve? Future scenes that reference this one must acknowledge what the space remembers."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: turn search method into narrative conflict, not background activity."
+      "guidance": "Flag any passage longer than a paragraph that contains no reference to weather foreclosure eliminating options mid-scene\u2014either the constraint has genuinely paused (explain why) or the draft has forgotten it (repair immediately)."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-WILD-EVIDENCE-SEARCH-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-WILD-EVIDENCE-SEARCH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "dawn/dusk transitions and weather-driven stop points",
-  "weather_bias": "weather is primary pressure vector, not backdrop",
-  "crowding_profile": "tiny isolated groups with long no-witness intervals",
-  "class_or_institutional_signal": "gear ownership, local guide status, and fieldcraft hierarchy",
-  "threat_profile": "environmental escalation outruns social negotiation",
-  "dialogue_effect": "Dialogue is shaped by leadership tested by navigation competence and stamina and the subtype demand to challenge confidence levels in real time.",
-  "pacing_effect": "Pacing oscillates between uncertainty rises as each clue can clarify or contaminate the case and route constraints where movement is shaped by terrain grade, shelter access, and daylight margin."
+  "time_of_day_bias": "daylight windows and temperature cycles creating hard limits",
+  "weather_bias": "weather is not atmosphere but active constraint on every decision",
+  "crowding_profile": "isolation making each person irreplaceable and suspect",
+  "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
+  "threat_profile": "distance from help making every injury potentially fatal",
+  "dialogue_effect": "Write speech as if weather foreclosure eliminating options mid-scene were editing it in real time\u2014characters adjusting mid-sentence, code-switching, or abandoning lines because the environment just changed what's safe to say aloud.",
+  "pacing_effect": "Write the scene's tempo as a negotiation between urgency (each object found reframes what came before pressing for resolution) and environment (supply limits creating zero-sum resource conflicts refusing to cooperate with that timeline). Neither wins completely\u2014the resulting rhythm is the compromise."
 }

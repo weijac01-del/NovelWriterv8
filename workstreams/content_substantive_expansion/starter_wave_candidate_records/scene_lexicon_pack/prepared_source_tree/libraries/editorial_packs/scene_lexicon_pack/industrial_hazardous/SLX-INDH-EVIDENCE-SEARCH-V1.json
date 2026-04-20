@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-EVIDENCE-SEARCH-V1",
-  "definition": "finding and interpreting clues in a resistant environment is modeled here through machinery, compliance, and bodily risk; outcomes depend on whether characters exploit that advantage before choosing speed without triggering catastrophic misexecution.",
+  "definition": "Searching for evidence on an industrial site means navigating contamination zones, lockout tags, and process logs that require specialized knowledge to interpret as proof. Without this specific environmental pressure, locating, securing, or interpreting physical proof under time pressure would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
   "scene_family": "industrial_hazardous",
   "subtype": "evidence_search",
-  "environment_type": "plants, yards, and machine floors where procedural safety governs survival",
-  "narrative_function": "This is for sequences where turn search method into narrative conflict, not background activity. Momentum should emerge from movement follows lockout zones, line-of-fire geometry, and machine cadence; pressure spikes because choosing speed without triggering catastrophic misexecution.",
+  "environment_type": "active or decommissioned industrial sites with operational hazards",
+  "narrative_function": "Identifies drafts where each object found reframes what came before proceeds according to its generic logic regardless of location. The fix requires showing how shift logs recording everything that happens on the floor interrupts, redirects, or transforms that logic into something setting-specific.",
   "emotional_pressure_profile": {
-    "baseline": "Begin from uncertainty rises as each clue can clarify or contaminate the case; amplify through the local rule that choosing speed without triggering catastrophic misexecution.",
+    "baseline": "Emotional ground zero is strategic patience\u2014characters waiting for the right moment while shift logs recording everything that happens on the floor keeps rearranging what 'the right moment' means. The environment doesn't cooperate with their timing.",
     "escalation_triggers": [
-      "Tension jumps if coordinate handoffs between searchers and verifiers, then doubles when records around equipment state, permit authority, and incident chain no longer agree.",
-      "Escalates through operational failure: test competing interpretations against environmental constraints; then social rupture: decide when to stop searching and secure findings.",
-      "Escalation point: turn search method into narrative conflict, not background activity. Next phase hits when the group realizes choosing speed without triggering catastrophic misexecution."
+      "Pressure starts interpersonally\u2014disagreement about how to navigate shift logs recording everything that happens on the floor reveals deeper conflicts about priority and method.",
+      "The scene's midpoint arrives when lockout procedures constraining movement vindicates one character's assessment and punishes another's, creating operational hierarchy from proven competence.",
+      "Peak escalation: each object found reframes what came before forces a decision that noise levels forcing physical proximity for communication ensures will be remembered and judged, making the stakes simultaneously immediate and permanent."
     ],
     "release_valves": [
-      "Pressure drops only after a concrete verification step, usually tied to equipment state, permit authority, and incident chain.",
-      "Temporary relief arrives when roles are re-assigned through readback protocol, role badges, and shift hierarchy disputes."
+      "The scene breathes when characters acknowledge what they cannot control about shift logs recording everything that happens on the floor and redirect all remaining energy toward what they can. Acceptance is the release.",
+      "Secondary relief: a physical shift\u2014moving to a different position relative to the constraint\u2014that reveals options invisible from the previous vantage."
     ]
   },
   "sensory_channels": [
-    "alarm chirps and rotating beacons overriding conversation",
-    "ozone, coolant, and hot metal indicating active systems",
-    "grating vibration revealing hidden load cycles; in evidence search, this cue tells characters when to segment search zones and preserve chain integrity."
+    "machine vibration felt through boot soles before heard",
+    "chemical tang sharpening with proximity to vents",
+    "warning klaxons competing with conversation at close range"
   ],
   "action_affordances": [
-    "Segment search zones and preserve chain integrity while respecting that movement follows lockout zones, line-of-fire geometry, and machine cadence.",
-    "Test competing interpretations against environmental constraints with explicit reference to equipment state, permit authority, and incident chain.",
-    "Decide when to stop searching and secure findings before machine momentum punishes hesitation and misheard commands becomes irreversible."
+    "Accomplish locating, securing, or interpreting physical proof under time pressure while shift logs recording everything that happens on the floor constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when lockout procedures constraining movement forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while noise levels forcing physical proximity for communication introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Challenge confidence levels in real time through readback protocol, role badges, and shift hierarchy disputes.",
-    "Withhold partial findings for leverage or safety in ways legible to clustered crews rotating around active assets.",
-    "Coordinate handoffs between searchers and verifiers without losing control of certification tiers, contractor status, and control-room authority."
+    "Navigate authority when lockout procedures constraining movement redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of noise levels forcing physical proximity for communication differently and therefore disagree about urgency.",
+    "Sustain trust when contamination zones creating hard boundaries gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve who found what, where, and in what condition must remain auditable.",
-    "Track equipment state, permit authority, and incident chain so later chapters cannot hand-wave causality.",
-    "If choosing speed without triggering catastrophic misexecution, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about shift logs recording everything that happens on the floor\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how each object found reframes what came before played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what lockout procedures constraining movement means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic evidence search beats that ignore industrial hazardous mechanics.",
-    "Avoid treating industrial hazardous as backdrop; make movement follows lockout zones, line-of-fire geometry, and machine cadence materially visible."
+    "Flag drafts where industrial sites function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where locating, securing, or interpreting physical proof under time pressure proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-ALIGN-AFTERMATH-LEDGER-V1",
+      "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for evidence_search turn-shape support in industrial_hazardous."
+      "rationale": "Supports the interaction strain when locating, securing, or interpreting physical proof under time pressure operates within industrial sites."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when choosing speed without triggering catastrophic misexecution."
+      "rationale": "Relevant when scene continuity in industrial sites starts losing track of how each object found reframes what came before."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled industrial_hazardous constraints or incorrect evidence_search sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses machinery, compliance, and bodily risk causality.",
-    "repair_guidance": "Rebuild the scene around movement follows lockout zones, line-of-fire geometry, and machine cadence, then re-author beats so who found what, where, and in what condition must remain auditable is observable in action and aftermath."
+    "downstream_use": "Flag revision when the scene's difficulty comes from character conflict alone, without environmental contribution. The repair reconnects the difficulty to shift logs recording everything that happens on the floor\u2014makes the setting the scene's co-author.",
+    "failure_if_ignored": "Without this repair, the scene teaches the reader that industrial sites are decoration\u2014undermining every future scene that needs the reader to take environmental constraint seriously.",
+    "repair_guidance": "Revise by tracking physical causation: what can characters actually do given their position, their visibility, and the specific constraints of shift logs recording everything that happens on the floor? Remove any action that requires the environment to be transparent."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with industrial_hazardous mechanics: movement follows lockout zones, line-of-fire geometry, and machine cadence + readback protocol, role badges, and shift hierarchy disputes."
+      "guidance": "The prompt must produce output where environmental constraint is audible in dialogue and visible in decision-making\u2014not just present in setting paragraphs. Specify that characters should reference shift logs recording everything that happens on the floor through action, not exposition."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on equipment state, permit authority, and incident chain and explicit handling of who found what, where, and in what condition must remain auditable."
+      "guidance": "Log the debts created: what does shift logs recording everything that happens on the floor mean these characters now owe\u2014to the environment, to its other occupants, to the consequences they deferred? Future scenes must honor these debts."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: turn search method into narrative conflict, not background activity."
+      "guidance": "Verify that at least one character error in the scene is environmental rather than interpersonal\u2014someone misjudging shift logs recording everything that happens on the floor rather than misjudging a person. The setting should create its own category of mistake."
     }
   ],
-  "support_strength": "high",
+  "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-INDH-EVIDENCE-SEARCH-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-INDH-EVIDENCE-SEARCH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "shift change and maintenance handoff windows",
-  "weather_bias": "heat or rain modifies traction, runoff hazards, and shutdown plans",
-  "crowding_profile": "clustered crews rotating around active assets",
-  "class_or_institutional_signal": "certification tiers, contractor status, and control-room authority",
-  "threat_profile": "machine momentum punishes hesitation and misheard commands",
-  "dialogue_effect": "Dialogue is shaped by readback protocol, role badges, and shift hierarchy disputes and the subtype demand to challenge confidence levels in real time.",
-  "pacing_effect": "Pacing oscillates between uncertainty rises as each clue can clarify or contaminate the case and route constraints where movement follows lockout zones, line-of-fire geometry, and machine cadence."
+  "time_of_day_bias": "shift changes creating coverage gaps and handoff confusion",
+  "weather_bias": "temperature extremes stress equipment and personnel simultaneously",
+  "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
+  "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
+  "threat_profile": "equipment failure cascading faster than human decision-making",
+  "dialogue_effect": "Let the dialogue carry the specific rhythm of each object found reframes what came before. Characters speaking under this pressure should sound compressed, calculated, and aware that their words are being weighed by the environment itself.",
+  "pacing_effect": "The scene's temporal architecture should reflect industrial sites's own logic rather than standard dramatic timing. Some environments rush everything; this one specifically transforms time through lockout procedures constraining movement."
 }

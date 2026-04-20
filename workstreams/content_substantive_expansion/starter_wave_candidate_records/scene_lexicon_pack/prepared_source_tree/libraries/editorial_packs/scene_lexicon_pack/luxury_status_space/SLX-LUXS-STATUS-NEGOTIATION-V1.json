@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
-  "definition": "contesting rank and entitlement in real time is modeled here through rank display, gatekeeping, and elegant exposure; outcomes depend on whether characters exploit that advantage before protecting leverage while avoiding visible loss of face.",
+  "definition": "Negotiating status in a space designed for status display means every physical choice\u2014where you sit, what you order, whom you acknowledge\u2014is already a bid. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014bargaining for position, access, or authority through display and concession under conditions that make the standard approach impossible.",
   "scene_family": "luxury_status_space",
   "subtype": "status_negotiation",
-  "environment_type": "clubs, hotels, private galleries, and elite venues where polish is enforcement",
-  "narrative_function": "This is for sequences where translate status posture into concrete access outcomes. Momentum should emerge from movement is filtered through hosts, reservations, and discreet staff choreography; pressure spikes because protecting leverage while avoiding visible loss of face.",
+  "environment_type": "high-end venues where wealth signals and invitation control shape access",
+  "narrative_function": "Diagnoses scenes where atmosphere is high but constraint is low. The distinction matters: a scene can feel like luxury venues without actually being shaped by them. This record requires the shaping, not just the feeling.",
   "emotional_pressure_profile": {
-    "baseline": "Begin from symbolic slights can trigger material retaliation; amplify through the local rule that protecting leverage while avoiding visible loss of face.",
+    "baseline": "The starting state is contained impatience. Characters want every gesture is simultaneously offer and threat resolved, but courtesy masking aggression dictates a pace that ignores their preferences. The resulting baseline is the friction of wanting to move faster than the environment allows.",
     "escalation_triggers": [
-      "Tension jumps if coerce recognition without losing legitimacy, then doubles when records around seating maps, invitation trails, and staff witness memory no longer agree.",
-      "Escalates through operational failure: test boundaries with controlled concessions; then social rupture: lock gains through procedural or social acknowledgment.",
-      "Escalation point: translate status posture into concrete access outcomes. Next phase hits when the group realizes protecting leverage while avoiding visible loss of face."
+      "Tension builds through knowledge\u2014characters learn something about courtesy masking aggression that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when every gesture is simultaneously offer and threat interacts with staff as intelligence network to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "The ceiling: reputation damage outweighing physical harm removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "Pressure drops only after a concrete verification step, usually tied to seating maps, invitation trails, and staff witness memory.",
-      "Temporary relief arrives when roles are re-assigned through courtesy attacks, selective introductions, and velvet-rope exclusions."
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Another easing: discovering allies among people who already know how to navigate courtesy masking aggression and are willing to share that knowledge."
     ]
   },
   "sensory_channels": [
-    "muted carpet acoustics magnifying whispers",
-    "champagne glass clink and piano bleed marking social tempo",
-    "perfume gradients and climate control signaling curated access; in status negotiation, this cue tells characters when to reorder speaking turns, seating, or task ownership."
+    "leather and aged wood absorbing sound and projecting permanence",
+    "staff movement choreographed to remain invisible until summoned",
+    "temperature precisely maintained to signal controlled environment"
   ],
   "action_affordances": [
-    "Reorder speaking turns, seating, or task ownership while respecting that movement is filtered through hosts, reservations, and discreet staff choreography.",
-    "Test boundaries with controlled concessions with explicit reference to seating maps, invitation trails, and staff witness memory.",
-    "Lock gains through procedural or social acknowledgment before social expulsion cascades into legal and financial isolation becomes irreversible."
+    "Accomplish bargaining for position, access, or authority through display and concession while courtesy masking aggression constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when staff as intelligence network forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while reputation damage outweighing physical harm introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Trade deference for access through courtesy attacks, selective introductions, and velvet-rope exclusions.",
-    "Escalate from implication to explicit claim in ways legible to curated density with high reputational surveillance.",
-    "Coerce recognition without losing legitimacy without losing control of membership tiers, patron lineage, and service deference codes."
+    "Navigate authority when staff as intelligence network redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of reputation damage outweighing physical harm differently and therefore disagree about urgency.",
+    "Sustain trust when exit requiring permission rather than ability gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve status moves must carry forward into later alliances and sanctions.",
-    "Track seating maps, invitation trails, and staff witness memory so later chapters cannot hand-wave causality.",
-    "If protecting leverage while avoiding visible loss of face, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about courtesy masking aggression\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how every gesture is simultaneously offer and threat played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what staff as intelligence network means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic status negotiation beats that ignore luxury status space mechanics.",
-    "Avoid treating luxury status space as backdrop; make movement is filtered through hosts, reservations, and discreet staff choreography materially visible."
+    "Flag drafts where luxury venues function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where bargaining for position, access, or authority through display and concession proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-DISCLOSE-HIDDEN-RESISTANCE-V1",
+      "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for status_negotiation turn-shape support in luxury_status_space."
+      "rationale": "Supports the interaction strain when bargaining for position, access, or authority through display and concession operates within luxury venues."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-STRUCT-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when protecting leverage while avoiding visible loss of face."
+      "rationale": "Relevant when scene continuity in luxury venues starts losing track of how every gesture is simultaneously offer and threat."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled luxury_status_space constraints or incorrect status_negotiation sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses rank display, gatekeeping, and elegant exposure causality.",
-    "repair_guidance": "Rebuild the scene around movement is filtered through hosts, reservations, and discreet staff choreography, then re-author beats so status moves must carry forward into later alliances and sanctions is observable in action and aftermath."
+    "downstream_use": "Route here when the draft solves bargaining for position, access, or authority through display and concession once and the environment lets it stay solved. In luxury venues, courtesy masking aggression should mean that solutions degrade, get contested, or produce new problems\u2014nothing stays fixed.",
+    "failure_if_ignored": "Without repair, characters move through this scene's environment without being changed by it\u2014exiting with the same capabilities and knowledge they entered with, which the setting wouldn't permit.",
+    "repair_guidance": "Revise by adding one moment where bargaining for position, access, or authority through display and concession fails specifically because of courtesy masking aggression\u2014not because of character error or antagonist action, but because the environment itself denied a viable approach."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with luxury_status_space mechanics: movement is filtered through hosts, reservations, and discreet staff choreography + courtesy attacks, selective introductions, and velvet-rope exclusions."
+      "guidance": "Frame the prompt so that every gesture is simultaneously offer and threat interacts with courtesy masking aggression to create a problem neither could produce alone. The output should demonstrate combination-specific difficulty, not generic stacking of problems."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on seating maps, invitation trails, and staff witness memory and explicit handling of status moves must carry forward into later alliances and sanctions."
+      "guidance": "Log competence ratings revealed: how well did each character navigate courtesy masking aggression? Future scenes where the same constraint appears should reflect demonstrated rather than assumed capability."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: translate status posture into concrete access outcomes."
+      "guidance": "Test the scene's sensory integration: are environmental details placed where they do operational work (informing decisions, revealing constraints) or where they do atmospheric work only? Convert atmospheric to operational."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-LUXS-STATUS-NEGOTIATION-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-LUXS-STATUS-NEGOTIATION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "cocktail arrivals and late-evening deal windows",
-  "weather_bias": "rain/snow alter entry optics, wardrobe control, and valet timing",
-  "crowding_profile": "curated density with high reputational surveillance",
-  "class_or_institutional_signal": "membership tiers, patron lineage, and service deference codes",
-  "threat_profile": "social expulsion cascades into legal and financial isolation",
-  "dialogue_effect": "Dialogue is shaped by courtesy attacks, selective introductions, and velvet-rope exclusions and the subtype demand to trade deference for access.",
-  "pacing_effect": "Pacing oscillates between symbolic slights can trigger material retaliation and route constraints where movement is filtered through hosts, reservations, and discreet staff choreography."
+  "time_of_day_bias": "evening events and private-hour exclusivity",
+  "weather_bias": "exterior conditions invisible from inside, reinforcing insularity",
+  "crowding_profile": "curated density with deliberate spacing signaling status tiers",
+  "class_or_institutional_signal": "invitation hierarchy, dress enforcement, and discretion expectations",
+  "threat_profile": "social exposure destroying access permanently and retroactively",
+  "dialogue_effect": "Characters here speak with awareness of aftermath. courtesy masking aggression means today's conversation will be tomorrow's evidence, precedent, or weapon\u2014and that awareness should audibly shape every word choice.",
+  "pacing_effect": "Pacing should reveal the difference between perceived time and actual time. Under the influence of every gesture is simultaneously offer and threat, characters experience time as distorted by staff as intelligence network\u2014and the prose should replicate rather than merely describe that distortion."
 }

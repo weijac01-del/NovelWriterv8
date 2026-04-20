@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-URGENT-INSTRUCTION-V1",
-  "definition": "The dramatic engine is orders needing immediate comprehension and execution. In this family, leverage comes from movement is bottlenecked by desks, door controls, and queue rules, and failure comes from making consequential moves while every delay is publicly witnessed.",
+  "definition": "Issuing urgent commands in a corridor means fighting the institution's own tempo\u2014everything here is designed for measured process, and urgency reads as impropriety. Consequence here is environmental, not merely interpersonal\u2014what breaks, what's witnessed, and what the space remembers all outlast the characters' intentions.",
   "scene_family": "institutional_corridor",
   "subtype": "urgent_instruction",
-  "environment_type": "hospitals, courts, schools, and offices organized by corridor throughput",
-  "narrative_function": "Best used when you need ensure command clarity drives movement and consequence; structure beats around movement is bottlenecked by desks, door controls, and queue rules and the fact that making consequential moves while every delay is publicly witnessed.",
+  "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
+  "narrative_function": "The editorial test this record enables: can the scene's key decision be explained without reference to form-filling as gatekeeping ritual? If yes, the scene is underwritten. The record provides the correction vector toward environmental integration.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline tension is seconds matter; misunderstanding produces irreversible loss; the environment intensifies it because making consequential moves while every delay is publicly witnessed.",
+    "baseline": "Emotional baseline registers as over-awareness of surroundings. Characters in institutional buildings facing clarity degrades as urgency increases cannot afford to forget that form-filling as gatekeeping ritual is active\u2014that forgetting would create the exact vulnerability the scene is built to explore.",
     "escalation_triggers": [
-      "Escalates through operational failure: route authority to best-positioned actor; then social rupture: resolve challenge quickly when command legitimacy is disputed.",
-      "Escalation point: confirm understanding before motion. Next phase hits when the group realizes making consequential moves while every delay is publicly witnessed.",
-      "A spike occurs when instruction versions and execution deviations must remain traceable; a second spike follows when negotiation with clerks, nurses, marshals, and schedulers fractures."
+      "The first ratchet tightens when form-filling as gatekeeping ritual produces an outcome nobody anticipated\u2014the environment surprises the characters with its own logic.",
+      "Mid-scene pressure comes from other people's responses to logged movements creating audit trails\u2014the characters aren't the only ones adapting, and competing adaptations create new friction.",
+      "Maximum tension: the convergence of clarity degrades as urgency increases and jurisdictional boundaries splitting authority mid-conversation creates a moment where inaction and action both carry permanent consequences."
     ],
     "release_valves": [
-      "The scene exhales when movement and authority realign around one executable objective.",
-      "Relief comes from narrow task clarity: deliver concise directives with explicit priority and fallback."
+      "Tension eases through information\u2014learning something specific about form-filling as gatekeeping ritual that transforms it from unpredictable threat to manageable constraint.",
+      "The second release point: a moment of unexpected cooperation from the environment, however brief, that proves the situation isn't purely adversarial."
     ]
   },
   "sensory_channels": [
-    "fluorescent buzz and paging tones fragmenting focus",
-    "rolling carts and shoe traffic creating queue rhythm",
-    "door buzzers and status boards announcing procedural changes; in urgent instruction, this cue tells characters when to deliver concise directives with explicit priority and fallback."
+    "fluorescent buzz and linoleum echo flattening emotional register",
+    "ID badge clicks at checkpoints punctuating movement rhythm",
+    "recycled air carrying institutional cleaning chemicals"
   ],
   "action_affordances": [
-    "Deliver concise directives with explicit priority and fallback while respecting that movement is bottlenecked by desks, door controls, and queue rules.",
-    "Confirm understanding before motion with explicit reference to timestamps, room assignments, and gatekeeper decisions.",
-    "Re-task as conditions shift before bureaucratic delay compounds harm while records preserve accountability becomes irreversible."
+    "Accomplish issuing time-critical commands that must survive misinterpretation while form-filling as gatekeeping ritual constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when logged movements creating audit trails forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while jurisdictional boundaries splitting authority mid-conversation introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Enforce readback without paralysis through negotiation with clerks, nurses, marshals, and schedulers.",
-    "Route authority to best-positioned actor in ways legible to rolling queue of observers, escorts, and staff.",
-    "Resolve challenge quickly when command legitimacy is disputed without losing control of badge colors, triage classes, and admin override powers."
+    "Navigate authority when logged movements creating audit trails redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of jurisdictional boundaries splitting authority mid-conversation differently and therefore disagree about urgency.",
+    "Sustain trust when waiting time as bureaucratic weapon gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve instruction versions and execution deviations must remain traceable.",
-    "Track timestamps, room assignments, and gatekeeper decisions so later chapters cannot hand-wave causality.",
-    "If making consequential moves while every delay is publicly witnessed, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about form-filling as gatekeeping ritual\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how clarity degrades as urgency increases played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what logged movements creating audit trails means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic urgent instruction beats that ignore institutional corridor mechanics.",
-    "Avoid treating institutional corridor as backdrop; make movement is bottlenecked by desks, door controls, and queue rules materially visible."
+    "Flag drafts where institutional buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where issuing time-critical commands that must survive misinterpretation proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REFUSE-HIDDEN-RESISTANCE-V1",
+      "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for urgent_instruction turn-shape support in institutional_corridor."
+      "rationale": "Supports the interaction strain when issuing time-critical commands that must survive misinterpretation operates within institutional buildings."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when making consequential moves while every delay is publicly witnessed."
+      "rationale": "Relevant when scene continuity in institutional buildings starts losing track of how clarity degrades as urgency increases."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled institutional_corridor constraints or incorrect urgent_instruction sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses waiting logic, administrative exposure, and observation causality.",
-    "repair_guidance": "Rebuild the scene around movement is bottlenecked by desks, door controls, and queue rules, then re-author beats so instruction versions and execution deviations must remain traceable is observable in action and aftermath."
+    "downstream_use": "This applies when the scene reads as finished but carries unacknowledged environmental debt. Characters may feel done, but form-filling as gatekeeping ritual ensures consequences that the draft has failed to register.",
+    "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that institutional buildings never actually constrain anything.",
+    "repair_guidance": "Find the longest passage without environmental reference and ask why. If the characters are truly operating in a space governed by form-filling as gatekeeping ritual, their attention to it shouldn't lapse for extended stretches."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with institutional_corridor mechanics: movement is bottlenecked by desks, door controls, and queue rules + negotiation with clerks, nurses, marshals, and schedulers."
+      "guidance": "Require the generation to demonstrate environmental memory: what happens in this scene under form-filling as gatekeeping ritual should produce consequences that future prompts can and should reference."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on timestamps, room assignments, and gatekeeper decisions and explicit handling of instruction versions and execution deviations must remain traceable."
+      "guidance": "Track the scene's environmental footprint: what did characters change about institutional buildings that persists after they leave? The space carries their traces and those traces are available to future occupants or visitors."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: ensure command clarity drives movement and consequence."
+      "guidance": "Flag moments where the scene generates emotion independently of the environment. Ideally, the emotional intensity should be inseparable from the environmental pressure\u2014one fueling the other rather than running in parallel."
     }
   ],
-  "support_strength": "high",
+  "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-INST-URGENT-INSTRUCTION-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-INST-URGENT-INSTRUCTION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "business-hour congestion plus after-hours understaffing",
-  "weather_bias": "weather surges can flood intake and reorder priorities",
-  "crowding_profile": "rolling queue of observers, escorts, and staff",
-  "class_or_institutional_signal": "badge colors, triage classes, and admin override powers",
-  "threat_profile": "bureaucratic delay compounds harm while records preserve accountability",
-  "dialogue_effect": "Dialogue is shaped by negotiation with clerks, nurses, marshals, and schedulers and the subtype demand to enforce readback without paralysis.",
-  "pacing_effect": "Pacing oscillates between seconds matter; misunderstanding produces irreversible loss and route constraints where movement is bottlenecked by desks, door controls, and queue rules."
+  "time_of_day_bias": "office hours versus after-hours creating different rule sets",
+  "weather_bias": "sealed environments making weather irrelevant except at entry chokepoints",
+  "crowding_profile": "queue density and waiting-room compression during peak hours",
+  "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
+  "threat_profile": "procedural denial carrying more force than physical obstruction",
+  "dialogue_effect": "Write exchanges that couldn't happen in any other setting. If form-filling as gatekeeping ritual were removed, these characters would speak differently\u2014the dialogue must be environmental evidence, not just character expression.",
+  "pacing_effect": "Structure the tempo so that the environment's own cycles (logged movements creating audit trails) create the scene's beat structure. Characters operate within these cycles whether they recognize them or not\u2014the setting keeps time."
 }

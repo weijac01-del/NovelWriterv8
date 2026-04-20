@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
-  "definition": "In decay, contamination, and unstable memory traces, this entry captures sorting damage and scarce capacity immediately after rupture. The scene works when movement depends on testing load-bearing paths and contamination boundaries while extracting reliable truth when the structure itself destroys evidence.",
+  "definition": "Triage in a decaying building means the structure itself is a casualty\u2014every rescue attempt risks creating new collapses. Without this specific environmental pressure, sorting what can still be saved after the worst has already happened would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "aftershock_triage",
-  "environment_type": "abandoned rooms, collapsed service floors, and neglected interiors marked by residue",
-  "narrative_function": "Narratively, this scene should foreground prioritize survivability while recording irreversible losses. Keep action grounded in movement depends on testing load-bearing paths and contamination boundaries, because extracting reliable truth when the structure itself destroys evidence.",
+  "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
+  "narrative_function": "Identifies drafts where triage forces visible ranking of losses proceeds according to its generic logic regardless of location. The fix requires showing how sound carrying unpredictably through damaged walls interrupts, redirects, or transforms that logic into something setting-specific.",
   "emotional_pressure_profile": {
-    "baseline": "At baseline, shock converts into task triage before grief can settle. The family context makes that volatile: extracting reliable truth when the structure itself destroys evidence.",
+    "baseline": "Emotional ground zero is strategic patience\u2014characters waiting for the right moment while sound carrying unpredictably through damaged walls keeps rearranging what 'the right moment' means. The environment doesn't cooperate with their timing.",
     "escalation_triggers": [
-      "Escalates when argue over triage ethics versus personal loyalty; once that slips, contamination transfer, collapse timing, and salvage handling becomes disputed evidence.",
-      "Tension jumps if stabilize movement lanes for repeated returns, then doubles when records around contamination transfer, collapse timing, and salvage handling no longer agree.",
-      "Escalates through operational failure: prioritize survivability while recording irreversible losses; then social rupture: sorting damage and scarce capacity immediately after rupture."
+      "Pressure starts interpersonally\u2014disagreement about how to navigate sound carrying unpredictably through damaged walls reveals deeper conflicts about priority and method.",
+      "The scene's midpoint arrives when safe paths changing without warning vindicates one character's assessment and punishes another's, creating operational hierarchy from proven competence.",
+      "Peak escalation: triage forces visible ranking of losses forces a decision that evidence degrading alongside the building ensures will be remembered and judged, making the stakes simultaneously immediate and permanent."
     ],
     "release_valves": [
-      "Relief comes from narrow task clarity: assign treatment or salvage priority in explicit rounds.",
-      "Partial release appears when someone secures one controllable lane: separate reversible damage from permanent loss."
+      "The scene breathes when characters acknowledge what they cannot control about sound carrying unpredictably through damaged walls and redirect all remaining energy toward what they can. Acceptance is the release.",
+      "Secondary relief: a physical shift\u2014moving to a different position relative to the constraint\u2014that reveals options invisible from the previous vantage."
     ]
   },
   "sensory_channels": [
-    "wet plaster odor and rust flakes marking long neglect",
-    "water drip echoes masking source direction",
-    "soft rot underfoot shifting route safety minute by minute; in aftershock triage, this cue tells characters when to assign treatment or salvage priority in explicit rounds."
+    "mold releasing spores when weight shifts a floorboard",
+    "water dripping from corroded pipes into unseen pools below",
+    "plaster dust drifting in any air movement near doorframes"
   ],
   "action_affordances": [
-    "Assign treatment or salvage priority in explicit rounds while respecting that movement depends on testing load-bearing paths and contamination boundaries.",
-    "Separate reversible damage from permanent loss with explicit reference to contamination transfer, collapse timing, and salvage handling.",
-    "Stabilize movement lanes for repeated returns before structural failure and biohazard exposure escalate with occupancy time becomes irreversible."
+    "Accomplish sorting what can still be saved after the worst has already happened while sound carrying unpredictably through damaged walls constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when safe paths changing without warning forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while evidence degrading alongside the building introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Argue over triage ethics versus personal loyalty through trust forms through risk-sharing tasks rather than declarations.",
-    "Delegate authority to whoever has best situational data in ways legible to patchy occupancy; small groups avoid lingering in unstable sectors.",
-    "Contain blame spirals long enough to execute decisions without losing control of property abandonment, squatter norms, and scavenger pecking order."
+    "Navigate authority when safe paths changing without warning redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of evidence degrading alongside the building differently and therefore disagree about urgency.",
+    "Sustain trust when occupants defending territory through knowledge of collapse zones gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve triage order, declared priorities, and deferred casualties must match later consequences.",
-    "Track contamination transfer, collapse timing, and salvage handling so later chapters cannot hand-wave causality.",
-    "If extracting reliable truth when the structure itself destroys evidence, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about sound carrying unpredictably through damaged walls\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how triage forces visible ranking of losses played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what safe paths changing without warning means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic aftershock triage beats that ignore decayed neglected interior mechanics.",
-    "Avoid treating decayed neglected interior as backdrop; make movement depends on testing load-bearing paths and contamination boundaries materially visible."
+    "Flag drafts where condemned buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where sorting what can still be saved after the worst has already happened proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-HOSTILE-PUBLIC-REVEAL-V1",
+      "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for aftershock_triage turn-shape support in decayed_neglected_interior."
+      "rationale": "Supports the interaction strain when sorting what can still be saved after the worst has already happened operates within condemned buildings."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when extracting reliable truth when the structure itself destroys evidence."
+      "rationale": "Relevant when scene continuity in condemned buildings starts losing track of how triage forces visible ranking of losses."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled decayed_neglected_interior constraints or incorrect aftershock_triage sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses decay, contamination, and unstable memory traces causality.",
-    "repair_guidance": "Rebuild the scene around movement depends on testing load-bearing paths and contamination boundaries, then re-author beats so triage order, declared priorities, and deferred casualties must match later consequences is observable in action and aftermath."
+    "downstream_use": "Flag revision when the scene's difficulty comes from character conflict alone, without environmental contribution. The repair reconnects the difficulty to sound carrying unpredictably through damaged walls\u2014makes the setting the scene's co-author.",
+    "failure_if_ignored": "Without this repair, the scene teaches the reader that condemned buildings are decoration\u2014undermining every future scene that needs the reader to take environmental constraint seriously.",
+    "repair_guidance": "Revise by tracking physical causation: what can characters actually do given their position, their visibility, and the specific constraints of sound carrying unpredictably through damaged walls? Remove any action that requires the environment to be transparent."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with decayed_neglected_interior mechanics: movement depends on testing load-bearing paths and contamination boundaries + trust forms through risk-sharing tasks rather than declarations."
+      "guidance": "The prompt must produce output where environmental constraint is audible in dialogue and visible in decision-making\u2014not just present in setting paragraphs. Specify that characters should reference sound carrying unpredictably through damaged walls through action, not exposition."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on contamination transfer, collapse timing, and salvage handling and explicit handling of triage order, declared priorities, and deferred casualties must match later consequences."
+      "guidance": "Log the debts created: what does sound carrying unpredictably through damaged walls mean these characters now owe\u2014to the environment, to its other occupants, to the consequences they deferred? Future scenes must honor these debts."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: prioritize survivability while recording irreversible losses."
+      "guidance": "Verify that at least one character error in the scene is environmental rather than interpersonal\u2014someone misjudging sound carrying unpredictably through damaged walls rather than misjudging a person. The setting should create its own category of mistake."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-DECA-AFTERSHOCK-TRIAGE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-DECA-AFTERSHOCK-TRIAGE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "low-light windows when hidden residue becomes visible under raking light",
-  "weather_bias": "rain multiplies seepage, mold spread, and floor collapse risk",
-  "crowding_profile": "patchy occupancy; small groups avoid lingering in unstable sectors",
-  "class_or_institutional_signal": "property abandonment, squatter norms, and scavenger pecking order",
-  "threat_profile": "structural failure and biohazard exposure escalate with occupancy time",
-  "dialogue_effect": "Dialogue is shaped by trust forms through risk-sharing tasks rather than declarations and the subtype demand to argue over triage ethics versus personal loyalty.",
-  "pacing_effect": "Pacing oscillates between shock converts into task triage before grief can settle and route constraints where movement depends on testing load-bearing paths and contamination boundaries."
+  "time_of_day_bias": "late afternoon light exposing structural damage otherwise hidden",
+  "weather_bias": "rain accelerates collapse risk and conceals sound",
+  "crowding_profile": "isolation punctuated by uncertain occupation nearby",
+  "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
+  "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
+  "dialogue_effect": "Let the dialogue carry the specific rhythm of triage forces visible ranking of losses. Characters speaking under this pressure should sound compressed, calculated, and aware that their words are being weighed by the environment itself.",
+  "pacing_effect": "The scene's temporal architecture should reflect condemned buildings's own logic rather than standard dramatic timing. Some environments rush everything; this one specifically transforms time through safe paths changing without warning."
 }

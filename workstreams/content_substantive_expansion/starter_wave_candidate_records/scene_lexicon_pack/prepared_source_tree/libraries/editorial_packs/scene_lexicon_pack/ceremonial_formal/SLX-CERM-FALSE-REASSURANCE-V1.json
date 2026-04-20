@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-FALSE-REASSURANCE-V1",
-  "definition": "Use this lexicon profile when comfort script that suppresses acknowledged danger must be staged with concrete space mechanics: movement lanes are pre-scripted by processional order and guard spacing; counterforce: breaking protocol to solve urgency without detonating legitimacy.",
+  "definition": "False reassurance inside protocol-bound space exploits the fact that ceremony itself is designed to make people feel held; lying here borrows institutional weight. Every decision in this configuration carries double weight: the immediate operational question and the longer question of what ritual halls will remember and enforce afterward.",
   "scene_family": "ceremonial_formal",
   "subtype": "false_reassurance",
-  "environment_type": "state halls, sanctuaries, and ceremonial courts governed by protocol choreography",
-  "narrative_function": "Choose this record if the scene must deliver show how calming language can worsen later fallout. Keep staging truthful to movement lanes are pre-scripted by processional order and guard spacing while acknowledging breaking protocol to solve urgency without detonating legitimacy.",
+  "environment_type": "ritual halls, sanctioned gatherings, and protocol-bound assemblies",
+  "narrative_function": "Targets scenes where the setting enters through sense detail but exits before decision-making begins. A scene governed by this record lets protocol timing overriding urgency shape not just what characters notice but what they decide and what options they lose.",
   "emotional_pressure_profile": {
-    "baseline": "Pressure starts with surface calm conflicts with accumulating objective risk, then sharpens as breaking protocol to solve urgency without detonating legitimacy.",
+    "baseline": "The resting pressure comes from awareness\u2014characters in ritual halls know that protocol timing overriding urgency means consequences arrive faster and depart slower than they would elsewhere. Every decision carries amplified weight before it's even made.",
     "escalation_triggers": [
-      "A spike occurs when reassure one party while signaling another to prepare; a second spike follows when deference formulas, title address, and sanctioned interruptions fractures.",
-      "Escalates when maintain routine while quietly staging contingencies; once that slips, witness order, vow language, and object custody becomes disputed evidence.",
-      "Tension jumps if comfort script that suppresses acknowledged danger, then doubles when records around witness order, vow language, and object custody no longer agree."
+      "Tension rises through visibility\u2014what characters are doing becomes harder to conceal as protocol timing overriding urgency keeps exposing their activity to unwanted observation.",
+      "Pressure increases when symbolic violations carrying legal weight means their exposure carries real-time consequences rather than deferred ones\u2014witnesses are acting on what they see.",
+      "The ceiling arrives when the gap between stated safety and actual risk widens visibly requires openly acknowledging what audience memory functioning as court record has already made obvious\u2014the gap between pretense and reality becomes unsustainable."
     ],
     "release_valves": [
-      "Temporary relief arrives when roles are re-assigned through deference formulas, title address, and sanctioned interruptions.",
-      "The scene exhales when movement and authority realign around one executable objective."
+      "The exhale comes from completing one piece of the problem well\u2014a small success that proves the constraint of protocol timing overriding urgency doesn't make all success impossible, just harder.",
+      "Additional relief: a moment where the environment briefly cooperates, as if the constraint pauses, giving characters space to consolidate before it reasserts."
     ]
   },
   "sensory_channels": [
-    "bronze bells and fabric drag telegraphing rank movement",
-    "incense, wax, and polished wood signaling ritual maintenance",
-    "applause pauses and oath silence creating timed pressure pockets; in false reassurance, this cue tells characters when to maintain routine while quietly staging contingencies."
+    "incense layered over sweat and cold stone",
+    "echoed footfalls on marble amplified by vaulted ceilings",
+    "candlelight cutting vertical shadows across processional lines"
   ],
   "action_affordances": [
-    "Maintain routine while quietly staging contingencies while respecting that movement lanes are pre-scripted by processional order and guard spacing.",
-    "Choose what danger data to disclose or withhold with explicit reference to witness order, vow language, and object custody.",
-    "Delay alarm triggers to preserve short-term order before symbolic error can trigger legal retaliation before physical force becomes irreversible."
+    "Accomplish offering comfort that conceals genuine danger from the recipient while protocol timing overriding urgency constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when symbolic violations carrying legal weight forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while audience memory functioning as court record introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Reassure one party while signaling another to prepare through deference formulas, title address, and sanctioned interruptions.",
-    "Contest optimism without provoking collapse in ways legible to tiered audience with high-status witnesses and archival recorders.",
-    "Track who buys the script and who quietly defects without losing control of rank insignia, lineage seating, and speaking permissions."
+    "Navigate authority when symbolic violations carrying legal weight redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of audience memory functioning as court record differently and therefore disagree about urgency.",
+    "Sustain trust when witness hierarchy constraining who may speak gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve moments where reassurance delayed necessary action must stay visible.",
-    "Track witness order, vow language, and object custody so later chapters cannot hand-wave causality.",
-    "If breaking protocol to solve urgency without detonating legitimacy, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about protocol timing overriding urgency\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how the gap between stated safety and actual risk widens visibly played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what symbolic violations carrying legal weight means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic false reassurance beats that ignore ceremonial formal mechanics.",
-    "Avoid treating ceremonial formal as backdrop; make movement lanes are pre-scripted by processional order and guard spacing materially visible."
+    "Flag drafts where ritual halls function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where offering comfort that conceals genuine danger from the recipient proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-DISCLOSE-CHECKBACK-V1",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for false_reassurance turn-shape support in ceremonial_formal."
+      "rationale": "Supports the interaction strain when offering comfort that conceals genuine danger from the recipient operates within ritual halls."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when breaking protocol to solve urgency without detonating legitimacy."
+      "rationale": "Relevant when scene continuity in ritual halls starts losing track of how the gap between stated safety and actual risk widens visibly."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled ceremonial_formal constraints or incorrect false_reassurance sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ritual protocol and symbolic legitimacy causality.",
-    "repair_guidance": "Rebuild the scene around movement lanes are pre-scripted by processional order and guard spacing, then re-author beats so moments where reassurance delayed necessary action must stay visible is observable in action and aftermath."
+    "downstream_use": "This record applies when later chapters don't carry forward what ritual halls should have imposed during this scene. Send here when the environmental debt\u2014what protocol timing overriding urgency means for the future\u2014has been dropped.",
+    "failure_if_ignored": "Ignoring this creates a scene where the dramatic resolution contradicts the environmental reality\u2014a success that the setting's own logic wouldn't permit, survived only by narrative momentum.",
+    "repair_guidance": "The repair targets moments of environmental amnesia\u2014where characters forget for a paragraph that protocol timing overriding urgency applies. Mark these moments and reintroduce the constraint's pressure, even if only through character awareness."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with ceremonial_formal mechanics: movement lanes are pre-scripted by processional order and guard spacing + deference formulas, title address, and sanctioned interruptions."
+      "guidance": "Structure the prompt to prevent generic resolution: specify that the scene's ending must depend on a feature unique to ritual halls. If the ending could work in any setting, the generation hasn't engaged the constraint."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on witness order, vow language, and object custody and explicit handling of moments where reassurance delayed necessary action must stay visible."
+      "guidance": "Note the environmental evidence trail: what physical proof of this scene's events does protocol timing overriding urgency preserve? Future scenes that reference this one must acknowledge what the space remembers."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: show how calming language can worsen later fallout."
+      "guidance": "Flag any passage longer than a paragraph that contains no reference to protocol timing overriding urgency\u2014either the constraint has genuinely paused (explain why) or the draft has forgotten it (repair immediately)."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-CERM-FALSE-REASSURANCE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-CERM-FALSE-REASSURANCE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -97,6 +98,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "Dialogue is shaped by deference formulas, title address, and sanctioned interruptions and the subtype demand to reassure one party while signaling another to prepare.",
-  "pacing_effect": "Pacing oscillates between surface calm conflicts with accumulating objective risk and route constraints where movement lanes are pre-scripted by processional order and guard spacing."
+  "dialogue_effect": "Write speech as if protocol timing overriding urgency were editing it in real time\u2014characters adjusting mid-sentence, code-switching, or abandoning lines because the environment just changed what's safe to say aloud.",
+  "pacing_effect": "Write the scene's tempo as a negotiation between urgency (the gap between stated safety and actual risk widens visibly pressing for resolution) and environment (symbolic violations carrying legal weight refusing to cooperate with that timeline). Neither wins completely\u2014the resulting rhythm is the compromise."
 }

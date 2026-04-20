@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-AFTERSHOCK-TRIAGE-V1",
-  "definition": "In ownership, caregiving labor, and trapped familiarity, this entry captures sorting damage and scarce capacity immediately after rupture. The scene works when movement is constrained by room ownership, sleeping schedules, and care obligations while acting fast without shattering bonds that must persist tomorrow.",
+  "definition": "Triage inside a home means sorting what's broken while the people who built their lives here watch their history get prioritized or abandoned. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
   "scene_family": "domestic_private",
   "subtype": "aftershock_triage",
   "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
-  "narrative_function": "Narratively, this scene should foreground prioritize survivability while recording irreversible losses. Keep action grounded in movement is constrained by room ownership, sleeping schedules, and care obligations, because acting fast without shattering bonds that must persist tomorrow.",
+  "narrative_function": "Addresses the common draft failure where sorting what can still be saved after the worst has already happened proceeds by willpower alone, without acknowledging that homes have their own agenda. Characters in a correctly-governed scene negotiate with their environment, not just each other.",
   "emotional_pressure_profile": {
-    "baseline": "At baseline, shock converts into task triage before grief can settle. The family context makes that volatile: acting fast without shattering bonds that must persist tomorrow.",
+    "baseline": "Ground-level pressure comes from the gap between standard operating procedure and actual conditions. What characters know how to do (handle triage forces visible ranking of losses) meets what the environment demands (navigate objects carrying emotional debt), and the mismatch generates constant low-grade stress.",
     "escalation_triggers": [
-      "Escalates when argue over triage ethics versus personal loyalty; once that slips, key access, household routines, and shared history receipts becomes disputed evidence.",
-      "Tension jumps if stabilize movement lanes for repeated returns, then doubles when records around key access, household routines, and shared history receipts no longer agree.",
-      "Escalates through operational failure: prioritize survivability while recording irreversible losses; then social rupture: sorting damage and scarce capacity immediately after rupture."
+      "Escalation begins with a small failure\u2014an attempt to work around objects carrying emotional debt that reveals the constraint is harder than estimated.",
+      "Pressure compounds when tomorrow-morning consequence hanging over tonight's choices turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
+      "Peak: triage forces visible ranking of losses demands immediate action under conditions where room ownership determining who gets privacy has made every available action carry unacceptable side effects."
     ],
     "release_valves": [
-      "Relief comes from narrow task clarity: assign treatment or salvage priority in explicit rounds.",
-      "Partial release appears when someone secures one controllable lane: separate reversible damage from permanent loss."
+      "The scene opens when someone converts objects carrying emotional debt from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
+      "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
     ]
   },
   "sensory_channels": [
-    "appliance hum and kettle clicks revealing who is awake",
-    "laundry detergent, medicine, and cooked food anchoring memory",
-    "floorboard creaks exposing movement across rooms; in aftershock triage, this cue tells characters when to assign treatment or salvage priority in explicit rounds."
+    "cooking smells marking hour and habit",
+    "carpet absorbing the sound of cautious movement",
+    "photographs and personal objects encoding unspoken obligations"
   ],
   "action_affordances": [
-    "Assign treatment or salvage priority in explicit rounds while respecting that movement is constrained by room ownership, sleeping schedules, and care obligations.",
-    "Separate reversible damage from permanent loss with explicit reference to key access, household routines, and shared history receipts.",
-    "Stabilize movement lanes for repeated returns before intimate knowledge enables precise manipulation and concealment becomes irreversible."
+    "Accomplish sorting what can still be saved after the worst has already happened while objects carrying emotional debt constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when tomorrow-morning consequence hanging over tonight's choices forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while room ownership determining who gets privacy introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Argue over triage ethics versus personal loyalty through history shorthand, caregiving duties, and boundary-setting through space.",
-    "Delegate authority to whoever has best situational data in ways legible to small-group compression with interruptions from dependents.",
-    "Contain blame spirals long enough to execute decisions without losing control of tenancy control, inheritance leverage, and unpaid care burden."
+    "Navigate authority when tomorrow-morning consequence hanging over tonight's choices redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of room ownership determining who gets privacy differently and therefore disagree about urgency.",
+    "Sustain trust when caregiving duties interrupting at critical moments gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve triage order, declared priorities, and deferred casualties must match later consequences.",
-    "Track key access, household routines, and shared history receipts so later chapters cannot hand-wave causality.",
-    "If acting fast without shattering bonds that must persist tomorrow, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about objects carrying emotional debt\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how triage forces visible ranking of losses played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what tomorrow-morning consequence hanging over tonight's choices means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic aftershock triage beats that ignore domestic private mechanics.",
-    "Avoid treating domestic private as backdrop; make movement is constrained by room ownership, sleeping schedules, and care obligations materially visible."
+    "Flag drafts where homes function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where sorting what can still be saved after the worst has already happened proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REASSURE-MISREAD-SIGNAL-V1",
+      "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for aftershock_triage turn-shape support in domestic_private."
+      "rationale": "Supports the interaction strain when sorting what can still be saved after the worst has already happened operates within homes."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when acting fast without shattering bonds that must persist tomorrow."
+      "rationale": "Relevant when scene continuity in homes starts losing track of how triage forces visible ranking of losses."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled domestic_private constraints or incorrect aftershock_triage sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ownership, caregiving labor, and trapped familiarity causality.",
-    "repair_guidance": "Rebuild the scene around movement is constrained by room ownership, sleeping schedules, and care obligations, then re-author beats so triage order, declared priorities, and deferred casualties must match later consequences is observable in action and aftermath."
+    "downstream_use": "Send here when a draft achieves dramatic closure without environmental closure\u2014when the character problem is resolved but what objects carrying emotional debt means for the space and its future occupants hasn't been addressed.",
+    "failure_if_ignored": "If ignored, future scenes cannot reliably build on this one because the environmental state was never honestly established\u2014creating gaps that only grow as the manuscript develops.",
+    "repair_guidance": "The revision path: take the scene's central conflict and trace backward to show how objects carrying emotional debt created or amplified it. If the conflict exists independently of the environment, the setting hasn't yet earned its role."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with domestic_private mechanics: movement is constrained by room ownership, sleeping schedules, and care obligations + history shorthand, caregiving duties, and boundary-setting through space."
+      "guidance": "Structure the request so that time itself is shaped by objects carrying emotional debt: the output should show how the environment's own rhythms determine when characters can act, not just what they can do."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on key access, household routines, and shared history receipts and explicit handling of triage order, declared priorities, and deferred casualties must match later consequences."
+      "guidance": "Record what characters failed to notice about objects carrying emotional debt\u2014blind spots they demonstrated during this scene become vulnerabilities in future scenes when the same constraint reappears."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: prioritize survivability while recording irreversible losses."
+      "guidance": "Check continuity of objects carrying emotional debt: if the constraint was active at the scene's start, verify it's either still active at the end or that its resolution is explicitly shown and costs something."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-DOMP-AFTERSHOCK-TRIAGE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-DOMP-AFTERSHOCK-TRIAGE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -93,10 +94,10 @@
     "mystery"
   ],
   "time_of_day_bias": "early-morning prep and late-night decompression windows",
-  "weather_bias": "storms expose roof/heating fragility and force co-location",
+  "weather_bias": "storms expose roof fragility and force co-location",
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "Dialogue is shaped by history shorthand, caregiving duties, and boundary-setting through space and the subtype demand to argue over triage ethics versus personal loyalty.",
-  "pacing_effect": "Pacing oscillates between shock converts into task triage before grief can settle and route constraints where movement is constrained by room ownership, sleeping schedules, and care obligations."
+  "dialogue_effect": "The dialogue should make audible the distinction between characters who control the constraint of objects carrying emotional debt and those controlled by it. Power here is visible in who gets to set the terms of exchange.",
+  "pacing_effect": "The scene's rhythm is determined by what tomorrow-morning consequence hanging over tonight's choices allows characters to observe. Information arrives in environmental intervals\u2014gaps between noise, moments of visibility between obstructions\u2014and pacing should follow this episodic structure."
 }

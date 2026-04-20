@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-EVIDENCE-SEARCH-V1",
-  "definition": "finding and interpreting clues in a resistant environment is modeled here through ritual protocol and symbolic legitimacy; outcomes depend on whether characters exploit that advantage before breaking protocol to solve urgency without detonating legitimacy.",
+  "definition": "Searching for proof inside a ritual space means every object touched has protocol weight, and witnesses will remember which items were handled out of order. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014locating, securing, or interpreting physical proof under time pressure under conditions that make the standard approach impossible.",
   "scene_family": "ceremonial_formal",
   "subtype": "evidence_search",
-  "environment_type": "state halls, sanctuaries, and ceremonial courts governed by protocol choreography",
-  "narrative_function": "This is for sequences where turn search method into narrative conflict, not background activity. Momentum should emerge from movement lanes are pre-scripted by processional order and guard spacing; pressure spikes because breaking protocol to solve urgency without detonating legitimacy.",
+  "environment_type": "ritual halls, sanctioned gatherings, and protocol-bound assemblies",
+  "narrative_function": "This record answers the question: what does locating, securing, or interpreting physical proof under time pressure look like when symbolic violations carrying legal weight is not atmosphere but operating constraint? A scene that correctly uses this record cannot be transplanted to another setting without rewriting all character decisions.",
   "emotional_pressure_profile": {
-    "baseline": "Begin from uncertainty rises as each clue can clarify or contaminate the case; amplify through the local rule that breaking protocol to solve urgency without detonating legitimacy.",
+    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that each object found reframes what came before and simultaneously aware that symbolic violations carrying legal weight limits their response options. The resulting baseline is vigilance without action\u2014expensive, exhausting, unsustainable.",
     "escalation_triggers": [
-      "Tension jumps if coordinate handoffs between searchers and verifiers, then doubles when records around witness order, vow language, and object custody no longer agree.",
-      "Escalates through operational failure: test competing interpretations against environmental constraints; then social rupture: decide when to stop searching and secure findings.",
-      "Escalation point: turn search method into narrative conflict, not background activity. Next phase hits when the group realizes breaking protocol to solve urgency without detonating legitimacy."
+      "Tension builds through knowledge\u2014characters learn something about symbolic violations carrying legal weight that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when each object found reframes what came before interacts with audience memory functioning as court record to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "The ceiling: witness hierarchy constraining who may speak removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "Pressure drops only after a concrete verification step, usually tied to witness order, vow language, and object custody.",
-      "Temporary relief arrives when roles are re-assigned through deference formulas, title address, and sanctioned interruptions."
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Another easing: discovering allies among people who already know how to navigate symbolic violations carrying legal weight and are willing to share that knowledge."
     ]
   },
   "sensory_channels": [
-    "bronze bells and fabric drag telegraphing rank movement",
-    "incense, wax, and polished wood signaling ritual maintenance",
-    "applause pauses and oath silence creating timed pressure pockets; in evidence search, this cue tells characters when to segment search zones and preserve chain integrity."
+    "incense layered over sweat and cold stone",
+    "echoed footfalls on marble amplified by vaulted ceilings",
+    "candlelight cutting vertical shadows across processional lines"
   ],
   "action_affordances": [
-    "Segment search zones and preserve chain integrity while respecting that movement lanes are pre-scripted by processional order and guard spacing.",
-    "Test competing interpretations against environmental constraints with explicit reference to witness order, vow language, and object custody.",
-    "Decide when to stop searching and secure findings before symbolic error can trigger legal retaliation before physical force becomes irreversible."
+    "Accomplish locating, securing, or interpreting physical proof under time pressure while symbolic violations carrying legal weight constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when audience memory functioning as court record forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while witness hierarchy constraining who may speak introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Challenge confidence levels in real time through deference formulas, title address, and sanctioned interruptions.",
-    "Withhold partial findings for leverage or safety in ways legible to tiered audience with high-status witnesses and archival recorders.",
-    "Coordinate handoffs between searchers and verifiers without losing control of rank insignia, lineage seating, and speaking permissions."
+    "Navigate authority when audience memory functioning as court record redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of witness hierarchy constraining who may speak differently and therefore disagree about urgency.",
+    "Sustain trust when protocol timing overriding urgency gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve who found what, where, and in what condition must remain auditable.",
-    "Track witness order, vow language, and object custody so later chapters cannot hand-wave causality.",
-    "If breaking protocol to solve urgency without detonating legitimacy, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about symbolic violations carrying legal weight\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how each object found reframes what came before played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what audience memory functioning as court record means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic evidence search beats that ignore ceremonial formal mechanics.",
-    "Avoid treating ceremonial formal as backdrop; make movement lanes are pre-scripted by processional order and guard spacing materially visible."
+    "Flag drafts where ritual halls function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where locating, securing, or interpreting physical proof under time pressure proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-CONFESS-PUBLIC-REVEAL-V1",
+      "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for evidence_search turn-shape support in ceremonial_formal."
+      "rationale": "Supports the interaction strain when locating, securing, or interpreting physical proof under time pressure operates within ritual halls."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-DICT-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when breaking protocol to solve urgency without detonating legitimacy."
+      "rationale": "Relevant when scene continuity in ritual halls starts losing track of how each object found reframes what came before."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled ceremonial_formal constraints or incorrect evidence_search sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ritual protocol and symbolic legitimacy causality.",
-    "repair_guidance": "Rebuild the scene around movement lanes are pre-scripted by processional order and guard spacing, then re-author beats so who found what, where, and in what condition must remain auditable is observable in action and aftermath."
+    "downstream_use": "The downstream signal: characters act as though their standard approach to locating, securing, or interpreting physical proof under time pressure works here without modification. In reality, symbolic violations carrying legal weight should force adaptation\u2014drafts that skip that adaptation belong here.",
+    "failure_if_ignored": "Skipping this produces a scene where competence at locating, securing, or interpreting physical proof under time pressure is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
+    "repair_guidance": "Locate the moment where each object found reframes what came before demands action and verify that symbolic violations carrying legal weight is visible in how that action is shaped. If characters respond to dramatic pressure without environmental awareness, that's the repair point."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with ceremonial_formal mechanics: movement lanes are pre-scripted by processional order and guard spacing + deference formulas, title address, and sanctioned interruptions."
+      "guidance": "Frame the request around demonstrated failure: the prompt should require showing how a standard approach to locating, securing, or interpreting physical proof under time pressure breaks down in ritual halls before showing the adapted approach that works under symbolic violations carrying legal weight."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on witness order, vow language, and object custody and explicit handling of who found what, where, and in what condition must remain auditable."
+      "guidance": "Record what each character now knows about symbolic violations carrying legal weight that they didn't know before. This knowledge asymmetry shapes future interactions\u2014characters who were present know things absent ones don't."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: turn search method into narrative conflict, not background activity."
+      "guidance": "Test the scene's ending: does it carry forward what symbolic violations carrying legal weight imposes? A scene that resolves its character drama while dropping its environmental obligations hasn't actually ended\u2014it's just stopped."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-CERM-EVIDENCE-SEARCH-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-CERM-EVIDENCE-SEARCH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -97,6 +98,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "Dialogue is shaped by deference formulas, title address, and sanctioned interruptions and the subtype demand to challenge confidence levels in real time.",
-  "pacing_effect": "Pacing oscillates between uncertainty rises as each clue can clarify or contaminate the case and route constraints where movement lanes are pre-scripted by processional order and guard spacing."
+  "dialogue_effect": "The dialogue constraint: characters know that symbolic violations carrying legal weight makes certain statements permanent in ways that other settings wouldn't. What's said here cannot be unsaid because the environment preserves it.",
+  "pacing_effect": "Structure time so that the longest beats are the most charged. audience memory functioning as court record means waiting is not neutral\u2014it accumulates cost\u2014so the scene's slowest moments should carry the highest pressure, not the fastest ones."
 }

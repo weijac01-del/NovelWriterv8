@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-PUBLIC-MASKING-V1",
-  "definition": "This record treats maintaining social face while conflict leaks underneath as an environmental problem, not a mood note: movement is bottlenecked by desks, door controls, and queue rules, yet making consequential moves while every delay is publicly witnessed.",
+  "definition": "Masking in an institution means performing compliance\u2014badge visible, form completed, appointment confirmed\u2014while your actual purpose moves beneath the bureaucratic surface. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014maintaining a social front while conducting covert operations beneath it under conditions that make the standard approach impossible.",
   "scene_family": "institutional_corridor",
   "subtype": "public_masking",
-  "environment_type": "hospitals, courts, schools, and offices organized by corridor throughput",
-  "narrative_function": "Apply when the chapter requires run dual-channel behavior where performance and intent diverge; every turn should respect that movement is bottlenecked by desks, door controls, and queue rules and that making consequential moves while every delay is publicly witnessed.",
+  "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
+  "narrative_function": "This record answers the question: what does maintaining a social front while conducting covert operations beneath it look like when waiting time as bureaucratic weapon is not atmosphere but operating constraint? A scene that correctly uses this record cannot be transplanted to another setting without rewriting all character decisions.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional floor is reputation management competes with urgent private stakes, but stress climbs fast once making consequential moves while every delay is publicly witnessed.",
+    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that the cost of maintaining the mask keeps rising and simultaneously aware that waiting time as bureaucratic weapon limits their response options. The resulting baseline is vigilance without action\u2014expensive, exhausting, unsustainable.",
     "escalation_triggers": [
-      "Escalation point: recruit allies without exposing core dispute. Next phase hits when the group realizes making consequential moves while every delay is publicly witnessed.",
-      "A spike occurs when perform expected role behaviors while rerouting objectives; a second spike follows when negotiation with clerks, nurses, marshals, and schedulers fractures.",
-      "Escalates when witness memory of visible cracks drives later trust shifts; once that slips, timestamps, room assignments, and gatekeeper decisions becomes disputed evidence."
+      "Tension builds through knowledge\u2014characters learn something about waiting time as bureaucratic weapon that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when the cost of maintaining the mask keeps rising interacts with form-filling as gatekeeping ritual to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "The ceiling: logged movements creating audit trails removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "Partial release appears when someone secures one controllable lane: embed signals inside socially acceptable gestures.",
-      "Pressure drops only after a concrete verification step, usually tied to timestamps, room assignments, and gatekeeper decisions."
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Another easing: discovering allies among people who already know how to navigate waiting time as bureaucratic weapon and are willing to share that knowledge."
     ]
   },
   "sensory_channels": [
-    "fluorescent buzz and paging tones fragmenting focus",
-    "rolling carts and shoe traffic creating queue rhythm",
-    "door buzzers and status boards announcing procedural changes; in public masking, this cue tells characters when to perform expected role behaviors while rerouting objectives."
+    "fluorescent buzz and linoleum echo flattening emotional register",
+    "ID badge clicks at checkpoints punctuating movement rhythm",
+    "recycled air carrying institutional cleaning chemicals"
   ],
   "action_affordances": [
-    "Perform expected role behaviors while rerouting objectives while respecting that movement is bottlenecked by desks, door controls, and queue rules.",
-    "Embed signals inside socially acceptable gestures with explicit reference to timestamps, room assignments, and gatekeeper decisions.",
-    "Choose when mask maintenance is no longer worth cost before bureaucratic delay compounds harm while records preserve accountability becomes irreversible."
+    "Accomplish maintaining a social front while conducting covert operations beneath it while waiting time as bureaucratic weapon constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when form-filling as gatekeeping ritual forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while logged movements creating audit trails introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Encode conflict in polite phrasing through negotiation with clerks, nurses, marshals, and schedulers.",
-    "Recruit allies without exposing core dispute in ways legible to rolling queue of observers, escorts, and staff.",
-    "Read who detects the mask fracture without losing control of badge colors, triage classes, and admin override powers."
+    "Navigate authority when form-filling as gatekeeping ritual redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of logged movements creating audit trails differently and therefore disagree about urgency.",
+    "Sustain trust when jurisdictional boundaries splitting authority mid-conversation gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve witness memory of visible cracks drives later trust shifts.",
-    "Track timestamps, room assignments, and gatekeeper decisions so later chapters cannot hand-wave causality.",
-    "If making consequential moves while every delay is publicly witnessed, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about waiting time as bureaucratic weapon\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how the cost of maintaining the mask keeps rising played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what form-filling as gatekeeping ritual means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic public masking beats that ignore institutional corridor mechanics.",
-    "Avoid treating institutional corridor as backdrop; make movement is bottlenecked by desks, door controls, and queue rules materially visible."
+    "Flag drafts where institutional buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where maintaining a social front while conducting covert operations beneath it proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REASSURE-CLOCK-PRESSURE-V1",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for public_masking turn-shape support in institutional_corridor."
+      "rationale": "Supports the interaction strain when maintaining a social front while conducting covert operations beneath it operates within institutional buildings."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when making consequential moves while every delay is publicly witnessed."
+      "rationale": "Relevant when scene continuity in institutional buildings starts losing track of how the cost of maintaining the mask keeps rising."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled institutional_corridor constraints or incorrect public_masking sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses waiting logic, administrative exposure, and observation causality.",
-    "repair_guidance": "Rebuild the scene around movement is bottlenecked by desks, door controls, and queue rules, then re-author beats so witness memory of visible cracks drives later trust shifts is observable in action and aftermath."
+    "downstream_use": "The downstream signal: characters act as though their standard approach to maintaining a social front while conducting covert operations beneath it works here without modification. In reality, waiting time as bureaucratic weapon should force adaptation\u2014drafts that skip that adaptation belong here.",
+    "failure_if_ignored": "Skipping this produces a scene where competence at maintaining a social front while conducting covert operations beneath it is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
+    "repair_guidance": "Locate the moment where the cost of maintaining the mask keeps rising demands action and verify that waiting time as bureaucratic weapon is visible in how that action is shaped. If characters respond to dramatic pressure without environmental awareness, that's the repair point."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with institutional_corridor mechanics: movement is bottlenecked by desks, door controls, and queue rules + negotiation with clerks, nurses, marshals, and schedulers."
+      "guidance": "Frame the request around demonstrated failure: the prompt should require showing how a standard approach to maintaining a social front while conducting covert operations beneath it breaks down in institutional buildings before showing the adapted approach that works under waiting time as bureaucratic weapon."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on timestamps, room assignments, and gatekeeper decisions and explicit handling of witness memory of visible cracks drives later trust shifts."
+      "guidance": "Record what each character now knows about waiting time as bureaucratic weapon that they didn't know before. This knowledge asymmetry shapes future interactions\u2014characters who were present know things absent ones don't."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: run dual-channel behavior where performance and intent diverge."
+      "guidance": "Test the scene's ending: does it carry forward what waiting time as bureaucratic weapon imposes? A scene that resolves its character drama while dropping its environmental obligations hasn't actually ended\u2014it's just stopped."
     }
   ],
-  "support_strength": "high",
+  "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-INST-PUBLIC-MASKING-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-INST-PUBLIC-MASKING-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "business-hour congestion plus after-hours understaffing",
-  "weather_bias": "weather surges can flood intake and reorder priorities",
-  "crowding_profile": "rolling queue of observers, escorts, and staff",
-  "class_or_institutional_signal": "badge colors, triage classes, and admin override powers",
-  "threat_profile": "bureaucratic delay compounds harm while records preserve accountability",
-  "dialogue_effect": "Dialogue is shaped by negotiation with clerks, nurses, marshals, and schedulers and the subtype demand to encode conflict in polite phrasing.",
-  "pacing_effect": "Pacing oscillates between reputation management competes with urgent private stakes and route constraints where movement is bottlenecked by desks, door controls, and queue rules."
+  "time_of_day_bias": "office hours versus after-hours creating different rule sets",
+  "weather_bias": "sealed environments making weather irrelevant except at entry chokepoints",
+  "crowding_profile": "queue density and waiting-room compression during peak hours",
+  "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
+  "threat_profile": "procedural denial carrying more force than physical obstruction",
+  "dialogue_effect": "The dialogue constraint: characters know that waiting time as bureaucratic weapon makes certain statements permanent in ways that other settings wouldn't. What's said here cannot be unsaid because the environment preserves it.",
+  "pacing_effect": "Structure time so that the longest beats are the most charged. form-filling as gatekeeping ritual means waiting is not neutral\u2014it accumulates cost\u2014so the scene's slowest moments should carry the highest pressure, not the fastest ones."
 }

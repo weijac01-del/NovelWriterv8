@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-FORCED-CONFESSION-V1",
-  "definition": "The dramatic engine is truth extraction under social or procedural pressure. In this family, leverage comes from movement exploits crosswalk phases, alley cuts, and curb bottlenecks, and failure comes from executing intent while strangers reinterpret every visible action.",
+  "definition": "Extracting confession on a public street uses exposure itself as leverage\u2014the threat of being seen, recorded, or interrupted creates pressure that enclosed spaces cannot. The combination creates a problem that neither the subtype alone nor the setting alone could produce\u2014it requires both to be legible as a scene.",
   "scene_family": "public_urban",
   "subtype": "forced_confession",
   "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
-  "narrative_function": "Best used when you need make confession mechanics specific to place power, not generic intimidation; structure beats around movement exploits crosswalk phases, alley cuts, and curb bottlenecks and the fact that executing intent while strangers reinterpret every visible action.",
+  "narrative_function": "Addresses the common draft failure where extracting or yielding admission through leverage rather than violence alone proceeds by willpower alone, without acknowledging that city streets have their own agenda. Characters in a correctly-governed scene negotiate with their environment, not just each other.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline tension is concealment costs rise until admission becomes least costly option; the environment intensifies it because executing intent while strangers reinterpret every visible action.",
+    "baseline": "Ground-level pressure comes from the gap between standard operating procedure and actual conditions. What characters know how to do (handle power asymmetry makes silence more expensive than speech) meets what the environment demands (navigate noise requiring physical closeness for private exchange), and the mismatch generates constant low-grade stress.",
     "escalation_triggers": [
-      "Escalates through operational failure: weaponize bystander presence or absence; then social rupture: manage fallout for the confessor and extractor.",
-      "Escalation point: sequence prompts to collapse denial pathways. Next phase hits when the group realizes executing intent while strangers reinterpret every visible action.",
-      "A spike occurs when exact wording, scope, and conditions of confession govern later disputes; a second spike follows when public-face management amid hecklers, bystanders, and opportunists fractures."
+      "Escalation begins with a small failure\u2014an attempt to work around noise requiring physical closeness for private exchange that reveals the constraint is harder than estimated.",
+      "Pressure compounds when exit routes depending on traffic and pedestrian flow turns the small failure into a visible one, adding social or operational cost to the environmental difficulty.",
+      "Peak: power asymmetry makes silence more expensive than speech demands immediate action under conditions where bystander phones recording without consent has made every available action carry unacceptable side effects."
     ],
     "release_valves": [
-      "The scene exhales when movement and authority realign around one executable objective.",
-      "Relief comes from narrow task clarity: control exits, witnesses, or paperwork to pin the subject."
+      "The scene opens when someone converts noise requiring physical closeness for private exchange from obstacle to tool\u2014using the constraint itself as leverage rather than treating it as pure resistance.",
+      "A secondary release comes from narrowed focus: deciding what to sacrifice so that what remains can actually succeed under these conditions."
     ]
   },
   "sensory_channels": [
-    "sirens, vendor calls, and traffic horns layering urgency",
-    "LED signage and storefront glare shifting sightlines",
-    "crosswalk signals and bus brakes controlling burst movement; in forced confession, this cue tells characters when to control exits, witnesses, or paperwork to pin the subject."
+    "engine noise and vendor calls layering a baseline that masks close conversation",
+    "phone cameras catching movement before intent is clear",
+    "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Control exits, witnesses, or paperwork to pin the subject while respecting that movement exploits crosswalk phases, alley cuts, and curb bottlenecks.",
-    "Sequence prompts to collapse denial pathways with explicit reference to camera angles, witness drift, and route timestamps.",
-    "Trade partial safety for complete admission before visibility accelerates rumor, intervention, and misidentification becomes irreversible."
+    "Accomplish extracting or yielding admission through leverage rather than violence alone while noise requiring physical closeness for private exchange constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when exit routes depending on traffic and pedestrian flow forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while bystander phones recording without consent introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Balance coercion against credibility through public-face management amid hecklers, bystanders, and opportunists.",
-    "Weaponize bystander presence or absence in ways legible to high-turnover mixed-intent density.",
-    "Manage fallout for the confessor and extractor without losing control of neighborhood prestige gradients and policing asymmetry."
+    "Navigate authority when exit routes depending on traffic and pedestrian flow redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of bystander phones recording without consent differently and therefore disagree about urgency.",
+    "Sustain trust when crowd momentum overriding individual intent gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve exact wording, scope, and conditions of confession govern later disputes.",
-    "Track camera angles, witness drift, and route timestamps so later chapters cannot hand-wave causality.",
-    "If executing intent while strangers reinterpret every visible action, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about noise requiring physical closeness for private exchange\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how power asymmetry makes silence more expensive than speech played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what exit routes depending on traffic and pedestrian flow means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic forced confession beats that ignore public urban mechanics.",
-    "Avoid treating public urban as backdrop; make movement exploits crosswalk phases, alley cuts, and curb bottlenecks materially visible."
+    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where extracting or yielding admission through leverage rather than violence alone proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-DISCLOSE-MISREAD-SIGNAL-V1",
+      "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for forced_confession turn-shape support in public_urban."
+      "rationale": "Supports the interaction strain when extracting or yielding admission through leverage rather than violence alone operates within city streets."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when executing intent while strangers reinterpret every visible action."
+      "rationale": "Relevant when scene continuity in city streets starts losing track of how power asymmetry makes silence more expensive than speech."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled public_urban constraints or incorrect forced_confession sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses crowd flow, interruption, and social spillover causality.",
-    "repair_guidance": "Rebuild the scene around movement exploits crosswalk phases, alley cuts, and curb bottlenecks, then re-author beats so exact wording, scope, and conditions of confession govern later disputes is observable in action and aftermath."
+    "downstream_use": "Send here when a draft achieves dramatic closure without environmental closure\u2014when the character problem is resolved but what noise requiring physical closeness for private exchange means for the space and its future occupants hasn't been addressed.",
+    "failure_if_ignored": "If ignored, future scenes cannot reliably build on this one because the environmental state was never honestly established\u2014creating gaps that only grow as the manuscript develops.",
+    "repair_guidance": "The revision path: take the scene's central conflict and trace backward to show how noise requiring physical closeness for private exchange created or amplified it. If the conflict exists independently of the environment, the setting hasn't yet earned its role."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with public_urban mechanics: movement exploits crosswalk phases, alley cuts, and curb bottlenecks + public-face management amid hecklers, bystanders, and opportunists."
+      "guidance": "Structure the request so that time itself is shaped by noise requiring physical closeness for private exchange: the output should show how the environment's own rhythms determine when characters can act, not just what they can do."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on camera angles, witness drift, and route timestamps and explicit handling of exact wording, scope, and conditions of confession govern later disputes."
+      "guidance": "Record what characters failed to notice about noise requiring physical closeness for private exchange\u2014blind spots they demonstrated during this scene become vulnerabilities in future scenes when the same constraint reappears."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: make confession mechanics specific to place power, not generic intimidation."
+      "guidance": "Check continuity of noise requiring physical closeness for private exchange: if the constraint was active at the scene's start, verify it's either still active at the end or that its resolution is explicitly shown and costs something."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-URBN-FORCED-CONFESSION-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-URBN-FORCED-CONFESSION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -97,6 +98,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "Dialogue is shaped by public-face management amid hecklers, bystanders, and opportunists and the subtype demand to balance coercion against credibility.",
-  "pacing_effect": "Pacing oscillates between concealment costs rise until admission becomes least costly option and route constraints where movement exploits crosswalk phases, alley cuts, and curb bottlenecks."
+  "dialogue_effect": "The dialogue should make audible the distinction between characters who control the constraint of noise requiring physical closeness for private exchange and those controlled by it. Power here is visible in who gets to set the terms of exchange.",
+  "pacing_effect": "The scene's rhythm is determined by what exit routes depending on traffic and pedestrian flow allows characters to observe. Information arrives in environmental intervals\u2014gaps between noise, moments of visibility between obstructions\u2014and pacing should follow this episodic structure."
 }

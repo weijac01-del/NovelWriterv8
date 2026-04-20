@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-PREVIOLENCE-HUSH-V1",
-  "definition": "In crowd flow, interruption, and social spillover, this entry captures compressed interval before overt force. The scene works when movement exploits crosswalk phases, alley cuts, and curb bottlenecks while executing intent while strangers reinterpret every visible action.",
+  "definition": "Pre-violence quiet on a busy street is relative and local\u2014a bubble of tension that surrounding pedestrians walk through without noticing until the moment breaks. Without this specific environmental pressure, the loaded stillness before physical aggression begins would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
   "scene_family": "public_urban",
   "subtype": "previolence_hush",
   "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
-  "narrative_function": "Narratively, this scene should foreground use stillness as active tactical phase. Keep action grounded in movement exploits crosswalk phases, alley cuts, and curb bottlenecks, because executing intent while strangers reinterpret every visible action.",
+  "narrative_function": "Applies when the loaded stillness before physical aggression begins resolves too cleanly\u2014when characters achieve their goal without the environment imposing visible costs. The correction forces at least one moment where crowd momentum overriding individual intent denies the straightforward path.",
   "emotional_pressure_profile": {
-    "baseline": "At baseline, micro-signals and positioning decide first advantage. The family context makes that volatile: executing intent while strangers reinterpret every visible action.",
+    "baseline": "Before anything dramatic happens, characters already occupy an environment that requires constant small adjustments. crowd momentum overriding individual intent is the underlying rhythm they must match before they can address tension builds in what is not said or moved on their own terms.",
     "escalation_triggers": [
-      "Escalates when probe intent through clipped exchanges; once that slips, camera angles, witness drift, and route timestamps becomes disputed evidence.",
-      "Tension jumps if set fallback route before contact, then doubles when records around camera angles, witness drift, and route timestamps no longer agree.",
-      "Escalates through operational failure: use stillness as active tactical phase; then social rupture: compressed interval before overt force."
+      "Pressure starts interpersonally\u2014disagreement about how to navigate crowd momentum overriding individual intent reveals deeper conflicts about priority and method.",
+      "The scene's midpoint arrives when noise requiring physical closeness for private exchange vindicates one character's assessment and punishes another's, creating operational hierarchy from proven competence.",
+      "Peak escalation: tension builds in what is not said or moved forces a decision that exit routes depending on traffic and pedestrian flow ensures will be remembered and judged, making the stakes simultaneously immediate and permanent."
     ],
     "release_valves": [
-      "Relief comes from narrow task clarity: adjust stance, spacing, and tool access without open strike.",
-      "Partial release appears when someone secures one controllable lane: identify break points in crowd or terrain."
+      "The scene breathes when characters acknowledge what they cannot control about crowd momentum overriding individual intent and redirect all remaining energy toward what they can. Acceptance is the release.",
+      "Secondary relief: a physical shift\u2014moving to a different position relative to the constraint\u2014that reveals options invisible from the previous vantage."
     ]
   },
   "sensory_channels": [
-    "sirens, vendor calls, and traffic horns layering urgency",
-    "LED signage and storefront glare shifting sightlines",
-    "crosswalk signals and bus brakes controlling burst movement; in previolence hush, this cue tells characters when to adjust stance, spacing, and tool access without open strike."
+    "engine noise and vendor calls layering a baseline that masks close conversation",
+    "phone cameras catching movement before intent is clear",
+    "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Adjust stance, spacing, and tool access without open strike while respecting that movement exploits crosswalk phases, alley cuts, and curb bottlenecks.",
-    "Identify break points in crowd or terrain with explicit reference to camera angles, witness drift, and route timestamps.",
-    "Set fallback route before contact before visibility accelerates rumor, intervention, and misidentification becomes irreversible."
+    "Accomplish the loaded stillness before physical aggression begins while crowd momentum overriding individual intent constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when noise requiring physical closeness for private exchange forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while exit routes depending on traffic and pedestrian flow introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Probe intent through clipped exchanges through public-face management amid hecklers, bystanders, and opportunists.",
-    "Signal restraint while preparing breach in ways legible to high-turnover mixed-intent density.",
-    "Decide who has permission to initiate without losing control of neighborhood prestige gradients and policing asymmetry."
+    "Navigate authority when noise requiring physical closeness for private exchange redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of exit routes depending on traffic and pedestrian flow differently and therefore disagree about urgency.",
+    "Sustain trust when bystander phones recording without consent gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve first-move attribution and missed de-escalation points must persist.",
-    "Track camera angles, witness drift, and route timestamps so later chapters cannot hand-wave causality.",
-    "If executing intent while strangers reinterpret every visible action, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about crowd momentum overriding individual intent\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how tension builds in what is not said or moved played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what noise requiring physical closeness for private exchange means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic previolence hush beats that ignore public urban mechanics.",
-    "Avoid treating public urban as backdrop; make movement exploits crosswalk phases, alley cuts, and curb bottlenecks materially visible."
+    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where the loaded stillness before physical aggression begins proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-DISCLOSE-STATUS-ASYMMETRY-V1",
+      "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for previolence_hush turn-shape support in public_urban."
+      "rationale": "Supports the interaction strain when the loaded stillness before physical aggression begins operates within city streets."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when executing intent while strangers reinterpret every visible action."
+      "rationale": "Relevant when scene continuity in city streets starts losing track of how tension builds in what is not said or moved."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled public_urban constraints or incorrect previolence_hush sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses crowd flow, interruption, and social spillover causality.",
-    "repair_guidance": "Rebuild the scene around movement exploits crosswalk phases, alley cuts, and curb bottlenecks, then re-author beats so first-move attribution and missed de-escalation points must persist is observable in action and aftermath."
+    "downstream_use": "The diagnostic: does this scene acknowledge that the loaded stillness before physical aggression begins in city streets produces different consequences than the same action elsewhere? If the aftermath is generic, the environmental integration is incomplete.",
+    "failure_if_ignored": "If bypassed, the scene joins a pattern of environmental decoration that eventually makes the entire manuscript feel staged rather than inhabited\u2014surfaces without structural depth.",
+    "repair_guidance": "Test each character interaction against crowd momentum overriding individual intent: does the constraint shape who has power in this exchange? If not, the scene hasn't yet let the environment distribute its social effects."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with public_urban mechanics: movement exploits crosswalk phases, alley cuts, and curb bottlenecks + public-face management amid hecklers, bystanders, and opportunists."
+      "guidance": "Build the request to prevent atmospheric default: specify that every environmental detail in the output must have operational consequence\u2014decoration without function should be rejected."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on camera angles, witness drift, and route timestamps and explicit handling of first-move attribution and missed de-escalation points must persist."
+      "guidance": "Note what was communicated under environmental pressure versus what would have been communicated under relaxed conditions\u2014crowd momentum overriding individual intent distorts communication, and that distortion has persistent effects."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: use stillness as active tactical phase."
+      "guidance": "Verify that character competence at the loaded stillness before physical aggression begins is tested specifically by crowd momentum overriding individual intent\u2014not just by the subtype's generic difficulties. The environment should create a unique challenge that generic skill doesn't automatically solve."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-URBN-PREVIOLENCE-HUSH-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-URBN-PREVIOLENCE-HUSH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -97,6 +98,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "Dialogue is shaped by public-face management amid hecklers, bystanders, and opportunists and the subtype demand to probe intent through clipped exchanges.",
-  "pacing_effect": "Pacing oscillates between micro-signals and positioning decide first advantage and route constraints where movement exploits crosswalk phases, alley cuts, and curb bottlenecks."
+  "dialogue_effect": "Dialogue in this configuration operates on a timer. crowd momentum overriding individual intent creates pressure to conclude before conditions change\u2014characters speak with the urgency of people who know their window for communication is narrowing.",
+  "pacing_effect": "Write the scene's movement as a series of committed steps rather than continuous flow. noise requiring physical closeness for private exchange means each forward move is irrevocable\u2014characters cannot retreat once they advance\u2014giving each beat the weight of permanence."
 }

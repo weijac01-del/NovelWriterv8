@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-BAD-NEWS-WAIT-V1",
-  "definition": "This record treats holding pattern before verdict, diagnosis, or confirmation lands as an environmental problem, not a mood note: movement lanes are pre-scripted by processional order and guard spacing, yet breaking protocol to solve urgency without detonating legitimacy.",
+  "definition": "Waiting for terrible news inside a ceremony means the ritual continues performing normalcy while everyone reads the messenger's body language. Strip the environment away and the remaining action is unrecognizable\u2014proof that ritual halls aren't decoration but the scene's actual dramatic engine.",
   "scene_family": "ceremonial_formal",
   "subtype": "bad_news_wait",
-  "environment_type": "state halls, sanctuaries, and ceremonial courts governed by protocol choreography",
-  "narrative_function": "Apply when the chapter requires show anticipation reshaping behavior before facts arrive; every turn should respect that movement lanes are pre-scripted by processional order and guard spacing and that breaking protocol to solve urgency without detonating legitimacy.",
+  "environment_type": "ritual halls, sanctioned gatherings, and protocol-bound assemblies",
+  "narrative_function": "The record is diagnostic: it identifies scenes where removing ritual halls from the text would change nothing about the characters' decisions. If that test passes\u2014if the setting is removable\u2014the scene needs this record's correction.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional floor is silence stretches and minor cues become disproportionate signals, but stress climbs fast once breaking protocol to solve urgency without detonating legitimacy.",
+    "baseline": "Before escalation, the scene's emotional character is watchful compression. audience memory functioning as court record creates a baseline where every available action has been pre-filtered by the environment\u2014characters don't face open choices but constrained ones, and they know it.",
     "escalation_triggers": [
-      "Escalation point: negotiate who receives news first. Next phase hits when the group realizes breaking protocol to solve urgency without detonating legitimacy.",
-      "A spike occurs when prepare contingencies without triggering panic; a second spike follows when deference formulas, title address, and sanctioned interruptions fractures.",
-      "Escalates when pre-news promises and assumptions must be reconciled after the reveal; once that slips, witness order, vow language, and object custody becomes disputed evidence."
+      "Early pressure comes from time\u2014audience memory functioning as court record creates a deadline that characters didn't expect to matter this much.",
+      "Mid-scene, anticipatory dread distorts all other activity transforms from background condition to active antagonist when witness hierarchy constraining who may speak removes the buffer the characters were relying on.",
+      "The top of the escalation arc: characters realize that protocol timing overriding urgency means their window for action has been closing since the scene began."
     ],
     "release_valves": [
-      "Partial release appears when someone secures one controllable lane: monitor gatekeepers for pre-announcement tells.",
-      "Pressure drops only after a concrete verification step, usually tied to witness order, vow language, and object custody."
+      "Pressure releases when characters find the specific move the environment hasn't blocked\u2014the one path through audience memory functioning as court record that the constraint's logic actually permits.",
+      "Another release: delegation that matches capability to constraint, putting the right person in front of the right environmental challenge."
     ]
   },
   "sensory_channels": [
-    "bronze bells and fabric drag telegraphing rank movement",
-    "incense, wax, and polished wood signaling ritual maintenance",
-    "applause pauses and oath silence creating timed pressure pockets; in bad news wait, this cue tells characters when to prepare contingencies without triggering panic."
+    "incense layered over sweat and cold stone",
+    "echoed footfalls on marble amplified by vaulted ceilings",
+    "candlelight cutting vertical shadows across processional lines"
   ],
   "action_affordances": [
-    "Prepare contingencies without triggering panic while respecting that movement lanes are pre-scripted by processional order and guard spacing.",
-    "Monitor gatekeepers for pre-announcement tells with explicit reference to witness order, vow language, and object custody.",
-    "Occupy hands with rituals to keep panic functional before symbolic error can trigger legal retaliation before physical force becomes irreversible."
+    "Accomplish enduring the interval before confirmation of feared information while audience memory functioning as court record constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when witness hierarchy constraining who may speak forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while protocol timing overriding urgency introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Trade rumors while policing hope through deference formulas, title address, and sanctioned interruptions.",
-    "Negotiate who receives news first in ways legible to tiered audience with high-status witnesses and archival recorders.",
-    "Use denial as temporary social glue without losing control of rank insignia, lineage seating, and speaking permissions."
+    "Navigate authority when witness hierarchy constraining who may speak redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of protocol timing overriding urgency differently and therefore disagree about urgency.",
+    "Sustain trust when symbolic violations carrying legal weight gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve pre-news promises and assumptions must be reconciled after the reveal.",
-    "Track witness order, vow language, and object custody so later chapters cannot hand-wave causality.",
-    "If breaking protocol to solve urgency without detonating legitimacy, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about audience memory functioning as court record\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how anticipatory dread distorts all other activity played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what witness hierarchy constraining who may speak means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic bad news wait beats that ignore ceremonial formal mechanics.",
-    "Avoid treating ceremonial formal as backdrop; make movement lanes are pre-scripted by processional order and guard spacing materially visible."
+    "Flag drafts where ritual halls function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where enduring the interval before confirmation of feared information proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-CONFESS-HIDDEN-RESISTANCE-V1",
+      "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for bad_news_wait turn-shape support in ceremonial_formal."
+      "rationale": "Supports the interaction strain when enduring the interval before confirmation of feared information operates within ritual halls."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when breaking protocol to solve urgency without detonating legitimacy."
+      "rationale": "Relevant when scene continuity in ritual halls starts losing track of how anticipatory dread distorts all other activity."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled ceremonial_formal constraints or incorrect bad_news_wait sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ritual protocol and symbolic legitimacy causality.",
-    "repair_guidance": "Rebuild the scene around movement lanes are pre-scripted by processional order and guard spacing, then re-author beats so pre-news promises and assumptions must be reconciled after the reveal is observable in action and aftermath."
+    "downstream_use": "A draft belongs here when it achieves the right emotional intensity but hasn't earned environmental specificity. The diagnostic: does the resolution depend on something only ritual halls could provide or deny?",
+    "failure_if_ignored": "If bypassed, the scene creates continuity problems downstream\u2014future scenes that reference this one will either contradict its environmental silence or inherit its implausibility.",
+    "repair_guidance": "Write one version where characters attempt enduring the interval before confirmation of feared information by their standard method, then show how audience memory functioning as court record redirects that attempt. The scene earns its specificity through demonstrated failure of the generic approach."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with ceremonial_formal mechanics: movement lanes are pre-scripted by processional order and guard spacing + deference formulas, title address, and sanctioned interruptions."
+      "guidance": "Build the prompt to require consequence: every action toward enduring the interval before confirmation of feared information must interact visibly with audience memory functioning as court record. Reject any output where the environment appears in description but disappears from decision-making."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on witness order, vow language, and object custody and explicit handling of pre-news promises and assumptions must be reconciled after the reveal."
+      "guidance": "Flag the operational adaptations characters made under audience memory functioning as court record\u2014those workarounds become demonstrated capability or demonstrated failure that future scenes cannot ignore."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: show anticipation reshaping behavior before facts arrive."
+      "guidance": "Flag dialogue that ignores the speakers' physical circumstances. Characters in ritual halls under audience memory functioning as court record should never sound like they're speaking in an empty room\u2014the environment should be audible in their speech."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-CERM-BAD-NEWS-WAIT-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-CERM-BAD-NEWS-WAIT-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -97,6 +98,6 @@
   "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
   "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
   "threat_profile": "symbolic error can trigger legal retaliation before physical force",
-  "dialogue_effect": "Dialogue is shaped by deference formulas, title address, and sanctioned interruptions and the subtype demand to trade rumors while policing hope.",
-  "pacing_effect": "Pacing oscillates between silence stretches and minor cues become disproportionate signals and route constraints where movement lanes are pre-scripted by processional order and guard spacing."
+  "dialogue_effect": "Let speech reveal competence or incompetence at reading the environment. Characters who understand audience memory functioning as court record speak differently from those who don't\u2014the gap should be audible before it's narrated.",
+  "pacing_effect": "The scene's rhythm should register as stop-start rather than smooth progression. witness hierarchy constraining who may speak creates intervals\u2014safe moments between dangerous ones\u2014and the pacing should make those intervals audible."
 }

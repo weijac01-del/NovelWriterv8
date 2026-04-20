@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-URBN-FALSE-REASSURANCE-V1",
-  "definition": "Use this lexicon profile when comfort script that suppresses acknowledged danger must be staged with concrete space mechanics: movement exploits crosswalk phases, alley cuts, and curb bottlenecks; counterforce: executing intent while strangers reinterpret every visible action.",
+  "definition": "False reassurance on a street works because cities teach people to filter alarm\u2014car alarms, sirens, shouting are all normalized, making genuine danger easy to dismiss with a calm voice. What makes this irreducible to genre: offering comfort that conceals genuine danger from the recipient cannot proceed by its standard logic here because city streets impose constraints that redirect the entire operation.",
   "scene_family": "public_urban",
   "subtype": "false_reassurance",
   "environment_type": "streets, markets, plazas, and mixed-use blocks with constant witness churn",
-  "narrative_function": "Choose this record if the scene must deliver show how calming language can worsen later fallout. Keep staging truthful to movement exploits crosswalk phases, alley cuts, and curb bottlenecks while acknowledging executing intent while strangers reinterpret every visible action.",
+  "narrative_function": "Applicable when characters discuss their situation without reference to exit routes depending on traffic and pedestrian flow. Disembodied decision-making is the primary symptom this record corrects\u2014if characters can plan without acknowledging the space, the scene hasn't engaged its setting.",
   "emotional_pressure_profile": {
-    "baseline": "Pressure starts with surface calm conflicts with accumulating objective risk, then sharpens as executing intent while strangers reinterpret every visible action.",
+    "baseline": "The emotional default is constrained alertness\u2014not panic, not calm, but the sustained low-grade expenditure of monitoring exit routes depending on traffic and pedestrian flow while knowing that the gap between stated safety and actual risk widens visibly is building toward a demand.",
     "escalation_triggers": [
-      "A spike occurs when reassure one party while signaling another to prepare; a second spike follows when public-face management amid hecklers, bystanders, and opportunists fractures.",
-      "Escalates when maintain routine while quietly staging contingencies; once that slips, camera angles, witness drift, and route timestamps becomes disputed evidence.",
-      "Tension jumps if comfort script that suppresses acknowledged danger, then doubles when records around camera angles, witness drift, and route timestamps no longer agree."
+      "First escalation: a constraint that was predictable (exit routes depending on traffic and pedestrian flow) changes its pattern without warning.",
+      "Second escalation: the gap between stated safety and actual risk widens visibly demands a response at exactly the moment bystander phones recording without consent denies the characters their preferred method.",
+      "Peak: the environment's memory (crowd momentum overriding individual intent) produces consequences that make the characters' previous choices look worse in retrospect."
     ],
     "release_valves": [
-      "Temporary relief arrives when roles are re-assigned through public-face management amid hecklers, bystanders, and opportunists.",
-      "The scene exhales when movement and authority realign around one executable objective."
+      "The scene exhales when someone demonstrates competence at navigating the environment's constraint\u2014showing that exit routes depending on traffic and pedestrian flow can be worked with, not just endured.",
+      "Additional relief arrives through precision: a well-timed action that threads the narrow gap the environment still leaves open."
     ]
   },
   "sensory_channels": [
-    "sirens, vendor calls, and traffic horns layering urgency",
-    "LED signage and storefront glare shifting sightlines",
-    "crosswalk signals and bus brakes controlling burst movement; in false reassurance, this cue tells characters when to maintain routine while quietly staging contingencies."
+    "engine noise and vendor calls layering a baseline that masks close conversation",
+    "phone cameras catching movement before intent is clear",
+    "pedestrian flow creating and dissolving cover in seconds"
   ],
   "action_affordances": [
-    "Maintain routine while quietly staging contingencies while respecting that movement exploits crosswalk phases, alley cuts, and curb bottlenecks.",
-    "Choose what danger data to disclose or withhold with explicit reference to camera angles, witness drift, and route timestamps.",
-    "Delay alarm triggers to preserve short-term order before visibility accelerates rumor, intervention, and misidentification becomes irreversible."
+    "Accomplish offering comfort that conceals genuine danger from the recipient while exit routes depending on traffic and pedestrian flow constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when bystander phones recording without consent forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while crowd momentum overriding individual intent introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Reassure one party while signaling another to prepare through public-face management amid hecklers, bystanders, and opportunists.",
-    "Contest optimism without provoking collapse in ways legible to high-turnover mixed-intent density.",
-    "Track who buys the script and who quietly defects without losing control of neighborhood prestige gradients and policing asymmetry."
+    "Navigate authority when bystander phones recording without consent redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of crowd momentum overriding individual intent differently and therefore disagree about urgency.",
+    "Sustain trust when noise requiring physical closeness for private exchange gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve moments where reassurance delayed necessary action must stay visible.",
-    "Track camera angles, witness drift, and route timestamps so later chapters cannot hand-wave causality.",
-    "If executing intent while strangers reinterpret every visible action, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about exit routes depending on traffic and pedestrian flow\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how the gap between stated safety and actual risk widens visibly played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what bystander phones recording without consent means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic false reassurance beats that ignore public urban mechanics.",
-    "Avoid treating public urban as backdrop; make movement exploits crosswalk phases, alley cuts, and curb bottlenecks materially visible."
+    "Flag drafts where city streets function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where offering comfort that conceals genuine danger from the recipient proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-DISCLOSE-CHECKBACK-V1",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for false_reassurance turn-shape support in public_urban."
+      "rationale": "Supports the interaction strain when offering comfort that conceals genuine danger from the recipient operates within city streets."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when executing intent while strangers reinterpret every visible action."
+      "rationale": "Relevant when scene continuity in city streets starts losing track of how the gap between stated safety and actual risk widens visibly."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled public_urban constraints or incorrect false_reassurance sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses crowd flow, interruption, and social spillover causality.",
-    "repair_guidance": "Rebuild the scene around movement exploits crosswalk phases, alley cuts, and curb bottlenecks, then re-author beats so moments where reassurance delayed necessary action must stay visible is observable in action and aftermath."
+    "downstream_use": "Route revision here when offering comfort that conceals genuine danger from the recipient proceeds by character willpower alone without acknowledging that exit routes depending on traffic and pedestrian flow makes willpower insufficient\u2014that the environment demands specific knowledge or adaptation beyond mere determination.",
+    "failure_if_ignored": "If skipped, the draft produces characters who treat offering comfort that conceals genuine danger from the recipient as purely interpersonal when it's actually environmental\u2014missing the setting's contribution to both difficulty and consequence.",
+    "repair_guidance": "Rewrite the resolution so it depends on something only city streets could provide or deny. If the resolution could work anywhere, it hasn't yet engaged this specific environment\u2014make the ending non-portable."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with public_urban mechanics: movement exploits crosswalk phases, alley cuts, and curb bottlenecks + public-face management amid hecklers, bystanders, and opportunists."
+      "guidance": "Frame the generation so that offering comfort that conceals genuine danger from the recipient is not merely complicated by exit routes depending on traffic and pedestrian flow but fundamentally transformed by it\u2014the output should show a version of the subtype that could only exist in this specific setting."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on camera angles, witness drift, and route timestamps and explicit handling of moments where reassurance delayed necessary action must stay visible."
+      "guidance": "Track timing: how long were characters under exit routes depending on traffic and pedestrian flow? Duration of environmental exposure creates different consequences than brief contact\u2014fatigue, adaptation, and contamination all accumulate."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: show how calming language can worsen later fallout."
+      "guidance": "Check that the scene's central conflict is environmental as well as interpersonal. exit routes depending on traffic and pedestrian flow should contribute to the difficulty, not merely coincide with it."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-URBN-FALSE-REASSURANCE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-URBN-FALSE-REASSURANCE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -97,6 +98,6 @@
   "crowding_profile": "high-turnover mixed-intent density",
   "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
   "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
-  "dialogue_effect": "Dialogue is shaped by public-face management amid hecklers, bystanders, and opportunists and the subtype demand to reassure one party while signaling another to prepare.",
-  "pacing_effect": "Pacing oscillates between surface calm conflicts with accumulating objective risk and route constraints where movement exploits crosswalk phases, alley cuts, and curb bottlenecks."
+  "dialogue_effect": "The dialogue's architecture should mirror the environment's constraints. Short exchanges where exit routes depending on traffic and pedestrian flow demands brevity; indirect exchanges where it demands circumspection; desperate exchanges where it's about to remove the opportunity to speak entirely.",
+  "pacing_effect": "The scene's pace should feel externally governed\u2014characters experiencing it as imposed tempo rather than chosen speed. bystander phones recording without consent creates the constraint; the gap between stated safety and actual risk widens visibly creates the pressure against that constraint."
 }

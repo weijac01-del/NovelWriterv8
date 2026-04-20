@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Use this lexicon profile when transfer under observation pressure must be staged with concrete space mechanics: movement is constrained by room ownership, sleeping schedules, and care obligations; counterforce: acting fast without shattering bonds that must persist tomorrow.",
+  "definition": "Transferring observation duty at a home means coordinating around school schedules, shopping trips, and visitor patterns without the subject noticing an extra car or unfamiliar face on their street. The record captures a situation where competence at transferring observation responsibility without alerting the subject is insufficient\u2014characters must also be competent at reading and navigating the specific pressures of homes.",
   "scene_family": "domestic_private",
   "subtype": "surveillance_handoff",
   "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
-  "narrative_function": "Choose this record if the scene must deliver make transfer logistics inseparable from concealment strategy. Keep staging truthful to movement is constrained by room ownership, sleeping schedules, and care obligations while acknowledging acting fast without shattering bonds that must persist tomorrow.",
+  "narrative_function": "Relevant when a draft achieves the right subtype mechanics (coordination gaps create vulnerability windows) but those mechanics float free of their setting. The fix roots every dramatic escalation in a specific environmental cause.",
   "emotional_pressure_profile": {
-    "baseline": "Pressure starts with handoff must succeed while watchers infer intent from tiny anomalies, then sharpens as acting fast without shattering bonds that must persist tomorrow.",
+    "baseline": "Resting emotion here is the specific discomfort of expertise being insufficient. Characters may know how to handle coordination gaps create vulnerability windows, but objects carrying emotional debt means their knowledge applies imperfectly\u2014the environment keeps introducing conditions they weren't trained for.",
     "escalation_triggers": [
-      "A spike occurs when coordinate through layered communication channels; a second spike follows when history shorthand, caregiving duties, and boundary-setting through space fractures.",
-      "Escalates when select transfer node with controllable sightlines; once that slips, key access, household routines, and shared history receipts becomes disputed evidence.",
-      "Tension jumps if transfer under observation pressure, then doubles when records around key access, household routines, and shared history receipts no longer agree."
+      "The first escalation is physical\u2014objects carrying emotional debt manifests as bodily constraint, making abstract pressure tangible and impossible to intellectualize away.",
+      "Mid-scene, coordination gaps create vulnerability windows and tomorrow-morning consequence hanging over tonight's choices together demand a response that splits the characters' capabilities\u2014they cannot address both simultaneously and must choose.",
+      "Maximum pressure: room ownership determining who gets privacy closes the scene's time horizon, forcing commitment to a path before characters have enough information to choose well."
     ],
     "release_valves": [
-      "Temporary relief arrives when roles are re-assigned through history shorthand, caregiving duties, and boundary-setting through space.",
-      "The scene exhales when movement and authority realign around one executable objective."
+      "Pressure drops when the worst-case scenario objects carrying emotional debt threatened actually arrives and proves survivable\u2014known damage replacing unknown dread.",
+      "Further release: characters discovering that objects carrying emotional debt has already done its worst to them and anything remaining is residual rather than compounding."
     ]
   },
   "sensory_channels": [
-    "appliance hum and kettle clicks revealing who is awake",
-    "laundry detergent, medicine, and cooked food anchoring memory",
-    "floorboard creaks exposing movement across rooms; in surveillance handoff, this cue tells characters when to select transfer node with controllable sightlines."
+    "cooking smells marking hour and habit",
+    "carpet absorbing the sound of cautious movement",
+    "photographs and personal objects encoding unspoken obligations"
   ],
   "action_affordances": [
-    "Select transfer node with controllable sightlines while respecting that movement is constrained by room ownership, sleeping schedules, and care obligations.",
-    "Split decoy and true custody routes with explicit reference to key access, household routines, and shared history receipts.",
-    "Verify receipt without explicit admission before intimate knowledge enables precise manipulation and concealment becomes irreversible."
+    "Accomplish transferring observation responsibility without alerting the subject while objects carrying emotional debt constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when tomorrow-morning consequence hanging over tonight's choices forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while room ownership determining who gets privacy introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Coordinate through layered communication channels through history shorthand, caregiving duties, and boundary-setting through space.",
-    "Calibrate trust under incomplete visibility in ways legible to small-group compression with interruptions from dependents.",
-    "Choose who can plausibly deny involvement without losing control of tenancy control, inheritance leverage, and unpaid care burden."
+    "Navigate authority when tomorrow-morning consequence hanging over tonight's choices redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of room ownership determining who gets privacy differently and therefore disagree about urgency.",
+    "Sustain trust when caregiving duties interrupting at critical moments gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve chain of possession and watcher footprint must remain coherent.",
-    "Track key access, household routines, and shared history receipts so later chapters cannot hand-wave causality.",
-    "If acting fast without shattering bonds that must persist tomorrow, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about objects carrying emotional debt\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how coordination gaps create vulnerability windows played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what tomorrow-morning consequence hanging over tonight's choices means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic surveillance handoff beats that ignore domestic private mechanics.",
-    "Avoid treating domestic private as backdrop; make movement is constrained by room ownership, sleeping schedules, and care obligations materially visible."
+    "Flag drafts where homes function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where transferring observation responsibility without alerting the subject proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-CONFESS-MISREAD-SIGNAL-V1",
+      "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for surveillance_handoff turn-shape support in domestic_private."
+      "rationale": "Supports the interaction strain when transferring observation responsibility without alerting the subject operates within homes."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when acting fast without shattering bonds that must persist tomorrow."
+      "rationale": "Relevant when scene continuity in homes starts losing track of how coordination gaps create vulnerability windows."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled domestic_private constraints or incorrect surveillance_handoff sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ownership, caregiving labor, and trapped familiarity causality.",
-    "repair_guidance": "Rebuild the scene around movement is constrained by room ownership, sleeping schedules, and care obligations, then re-author beats so chain of possession and watcher footprint must remain coherent is observable in action and aftermath."
+    "downstream_use": "Flag when characters exit the scene without carrying environmental knowledge forward. What they learned about objects carrying emotional debt during transferring observation responsibility without alerting the subject should change their approach in future scenes\u2014if it doesn't, this record applies.",
+    "failure_if_ignored": "Ignoring this lets the draft treat transferring observation responsibility without alerting the subject as a solved problem when homes ensure it's perpetually unsolvable\u2014creating false closure that later chapters will either honor (creating error) or contradict (creating inconsistency).",
+    "repair_guidance": "The fix is architectural: reorganize the scene so that objects carrying emotional debt appears in the structure (what happens when, what's possible when, who can speak when) rather than only in the content (what characters think about)."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with domestic_private mechanics: movement is constrained by room ownership, sleeping schedules, and care obligations + history shorthand, caregiving duties, and boundary-setting through space."
+      "guidance": "Structure the generation so that characters fail at least once due to environmental miscalculation\u2014misreading objects carrying emotional debt rather than lacking will or skill. The environment should be genuinely hard to read."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on key access, household routines, and shared history receipts and explicit handling of chain of possession and watcher footprint must remain coherent."
+      "guidance": "Track what the characters' response to objects carrying emotional debt revealed about their priorities\u2014under pressure, true values surface, and those revelations cannot be retracted in later chapters."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: make transfer logistics inseparable from concealment strategy."
+      "guidance": "Check that the scene accounts for the environment's effect on information flow: who can see what, who can hear what, who knows what because of objects carrying emotional debt. These aren't just tactical details\u2014they're dramatic architecture."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-DOMP-SURVEILLANCE-HANDOFF-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-DOMP-SURVEILLANCE-HANDOFF-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -93,10 +94,10 @@
     "mystery"
   ],
   "time_of_day_bias": "early-morning prep and late-night decompression windows",
-  "weather_bias": "storms expose roof/heating fragility and force co-location",
+  "weather_bias": "storms expose roof fragility and force co-location",
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "Dialogue is shaped by history shorthand, caregiving duties, and boundary-setting through space and the subtype demand to coordinate through layered communication channels.",
-  "pacing_effect": "Pacing oscillates between handoff must succeed while watchers infer intent from tiny anomalies and route constraints where movement is constrained by room ownership, sleeping schedules, and care obligations."
+  "dialogue_effect": "Let speech carry the weight of coordination gaps create vulnerability windows without stating it directly. Characters under this pressure reveal their situation through what they negotiate about, what they concede without being asked, and what they refuse to say even when pressed.",
+  "pacing_effect": "Let the pacing demonstrate how tomorrow-morning consequence hanging over tonight's choices changes the cost of waiting versus acting. In this specific configuration, both inaction and action carry price\u2014the scene's rhythm comes from characters negotiating which price to pay when."
 }

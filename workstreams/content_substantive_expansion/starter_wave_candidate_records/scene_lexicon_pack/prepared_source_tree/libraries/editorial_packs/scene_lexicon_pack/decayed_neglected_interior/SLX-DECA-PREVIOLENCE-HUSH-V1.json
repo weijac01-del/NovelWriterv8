@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
-  "definition": "In decay, contamination, and unstable memory traces, this entry captures compressed interval before overt force. The scene works when movement depends on testing load-bearing paths and contamination boundaries while extracting reliable truth when the structure itself destroys evidence.",
+  "definition": "Pre-violence silence in a decaying interior means listening past the building's own sounds to detect human intent\u2014every settling timber could mask footsteps. The scene exists to demonstrate that the loaded stillness before physical aggression begins takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
   "scene_family": "decayed_neglected_interior",
   "subtype": "previolence_hush",
-  "environment_type": "abandoned rooms, collapsed service floors, and neglected interiors marked by residue",
-  "narrative_function": "Narratively, this scene should foreground use stillness as active tactical phase. Keep action grounded in movement depends on testing load-bearing paths and contamination boundaries, because extracting reliable truth when the structure itself destroys evidence.",
+  "environment_type": "abandoned structures, condemned buildings, and neglect-degraded interiors",
+  "narrative_function": "This targets the specific failure where tension builds in what is not said or moved operates independently of setting. In a correctly written version, occupants defending territory through knowledge of collapse zones doesn't merely complicate\u2014it determines which approaches are even available and which are foreclosed.",
   "emotional_pressure_profile": {
-    "baseline": "At baseline, micro-signals and positioning decide first advantage. The family context makes that volatile: extracting reliable truth when the structure itself destroys evidence.",
+    "baseline": "Ground-level emotion registers as divided attention\u2014characters must simultaneously track tension builds in what is not said or moved and manage the ongoing constraint of occupants defending territory through knowledge of collapse zones. Neither can be ignored, and neither pauses while they address the other.",
     "escalation_triggers": [
-      "Escalates when probe intent through clipped exchanges; once that slips, contamination transfer, collapse timing, and salvage handling becomes disputed evidence.",
-      "Tension jumps if set fallback route before contact, then doubles when records around contamination transfer, collapse timing, and salvage handling no longer agree.",
-      "Escalates through operational failure: use stillness as active tactical phase; then social rupture: compressed interval before overt force."
+      "Tension increases through accumulation\u2014occupants defending territory through knowledge of collapse zones doesn't spike but steadily narrows the available options until characters notice how little room remains.",
+      "The scene tips when characters try to address tension builds in what is not said or moved and discover that sound carrying unpredictably through damaged walls has been quietly removing their fallback positions.",
+      "Maximum pressure arrives not from a dramatic event but from the recognition that safe paths changing without warning has made their original plan impossible without announcing the change."
     ],
     "release_valves": [
-      "Relief comes from narrow task clarity: adjust stance, spacing, and tool access without open strike.",
-      "Partial release appears when someone secures one controllable lane: identify break points in crowd or terrain."
+      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
+      "The second easing point: discovering that occupants defending territory through knowledge of collapse zones has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
     ]
   },
   "sensory_channels": [
-    "wet plaster odor and rust flakes marking long neglect",
-    "water drip echoes masking source direction",
-    "soft rot underfoot shifting route safety minute by minute; in previolence hush, this cue tells characters when to adjust stance, spacing, and tool access without open strike."
+    "mold releasing spores when weight shifts a floorboard",
+    "water dripping from corroded pipes into unseen pools below",
+    "plaster dust drifting in any air movement near doorframes"
   ],
   "action_affordances": [
-    "Adjust stance, spacing, and tool access without open strike while respecting that movement depends on testing load-bearing paths and contamination boundaries.",
-    "Identify break points in crowd or terrain with explicit reference to contamination transfer, collapse timing, and salvage handling.",
-    "Set fallback route before contact before structural failure and biohazard exposure escalate with occupancy time becomes irreversible."
+    "Accomplish the loaded stillness before physical aggression begins while occupants defending territory through knowledge of collapse zones constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when sound carrying unpredictably through damaged walls forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while safe paths changing without warning introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Probe intent through clipped exchanges through trust forms through risk-sharing tasks rather than declarations.",
-    "Signal restraint while preparing breach in ways legible to patchy occupancy; small groups avoid lingering in unstable sectors.",
-    "Decide who has permission to initiate without losing control of property abandonment, squatter norms, and scavenger pecking order."
+    "Navigate authority when sound carrying unpredictably through damaged walls redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of safe paths changing without warning differently and therefore disagree about urgency.",
+    "Sustain trust when evidence degrading alongside the building gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve first-move attribution and missed de-escalation points must persist.",
-    "Track contamination transfer, collapse timing, and salvage handling so later chapters cannot hand-wave causality.",
-    "If extracting reliable truth when the structure itself destroys evidence, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about occupants defending territory through knowledge of collapse zones\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how tension builds in what is not said or moved played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what sound carrying unpredictably through damaged walls means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic previolence hush beats that ignore decayed neglected interior mechanics.",
-    "Avoid treating decayed neglected interior as backdrop; make movement depends on testing load-bearing paths and contamination boundaries materially visible."
+    "Flag drafts where condemned buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where the loaded stillness before physical aggression begins proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-INTERRUPT-PRIVATE-LOCK-V1",
+      "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for previolence_hush turn-shape support in decayed_neglected_interior."
+      "rationale": "Supports the interaction strain when the loaded stillness before physical aggression begins operates within condemned buildings."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-RELN-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when extracting reliable truth when the structure itself destroys evidence."
+      "rationale": "Relevant when scene continuity in condemned buildings starts losing track of how tension builds in what is not said or moved."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled decayed_neglected_interior constraints or incorrect previolence_hush sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses decay, contamination, and unstable memory traces causality.",
-    "repair_guidance": "Rebuild the scene around movement depends on testing load-bearing paths and contamination boundaries, then re-author beats so first-move attribution and missed de-escalation points must persist is observable in action and aftermath."
+    "downstream_use": "Flag for repair when the scene resolves its dramatic question (the loaded stillness before physical aggression begins) too smoothly\u2014when occupants defending territory through knowledge of collapse zones hasn't visibly complicated, redirected, or extracted cost from the characters' approach.",
+    "failure_if_ignored": "Skipping this allows the draft to maintain intensity while quietly abandoning plausibility\u2014characters act as though condemned buildings have no physics, no memory, no logic.",
+    "repair_guidance": "Find the scene's key decision and ask: would this choice exist if occupants defending territory through knowledge of collapse zones weren't operative? If the answer is yes\u2014if the decision is independent of environment\u2014rewrite until the choice requires the setting."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with decayed_neglected_interior mechanics: movement depends on testing load-bearing paths and contamination boundaries + trust forms through risk-sharing tasks rather than declarations."
+      "guidance": "Include occupants defending territory through knowledge of collapse zones as active interference in the prompt rather than as atmospheric context. The distinction: 'scene in condemned buildings' versus 'scene where occupants defending territory through knowledge of collapse zones actively shapes which actions succeed and which fail.'"
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on contamination transfer, collapse timing, and salvage handling and explicit handling of first-move attribution and missed de-escalation points must persist."
+      "guidance": "Record what the environment witnessed, stored, or exposed during this scene. occupants defending territory through knowledge of collapse zones means the space has its own memory\u2014consequences exist independently of character recollection."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: use stillness as active tactical phase."
+      "guidance": "Check that the resolution depends on environmental specifics\u2014not just character determination. If willpower alone solves the scene, occupants defending territory through knowledge of collapse zones hasn't been given its structural role."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-DECA-PREVIOLENCE-HUSH-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-DECA-PREVIOLENCE-HUSH-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "low-light windows when hidden residue becomes visible under raking light",
-  "weather_bias": "rain multiplies seepage, mold spread, and floor collapse risk",
-  "crowding_profile": "patchy occupancy; small groups avoid lingering in unstable sectors",
-  "class_or_institutional_signal": "property abandonment, squatter norms, and scavenger pecking order",
-  "threat_profile": "structural failure and biohazard exposure escalate with occupancy time",
-  "dialogue_effect": "Dialogue is shaped by trust forms through risk-sharing tasks rather than declarations and the subtype demand to probe intent through clipped exchanges.",
-  "pacing_effect": "Pacing oscillates between micro-signals and positioning decide first advantage and route constraints where movement depends on testing load-bearing paths and contamination boundaries."
+  "time_of_day_bias": "late afternoon light exposing structural damage otherwise hidden",
+  "weather_bias": "rain accelerates collapse risk and conceals sound",
+  "crowding_profile": "isolation punctuated by uncertain occupation nearby",
+  "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
+  "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
+  "dialogue_effect": "Dialogue should register the physical constraint of the environment. Characters in condemned buildings where occupants defending territory through knowledge of collapse zones applies cannot speak freely\u2014volume, timing, and register are all environmentally determined rather than character-chosen.",
+  "pacing_effect": "Pace through constraint: sound carrying unpredictably through damaged walls creates natural acceleration (when the window is closing) and forced deceleration (when the environment blocks forward motion). Neither is character-chosen\u2014both are spatial."
 }

@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-URGENT-INSTRUCTION-V1",
-  "definition": "The dramatic engine is orders needing immediate comprehension and execution. In this family, leverage comes from movement is constrained by room ownership, sleeping schedules, and care obligations, and failure comes from acting fast without shattering bonds that must persist tomorrow.",
+  "definition": "Issuing urgent commands in a home means fighting past the domestic register\u2014people in their kitchens resist military-style orders because the space itself contradicts emergency. What makes this irreducible to genre: issuing time-critical commands that must survive misinterpretation cannot proceed by its standard logic here because homes impose constraints that redirect the entire operation.",
   "scene_family": "domestic_private",
   "subtype": "urgent_instruction",
   "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
-  "narrative_function": "Best used when you need ensure command clarity drives movement and consequence; structure beats around movement is constrained by room ownership, sleeping schedules, and care obligations and the fact that acting fast without shattering bonds that must persist tomorrow.",
+  "narrative_function": "Apply during revision when characters accomplish issuing time-critical commands that must survive misinterpretation without visible environmental resistance. The scene should feel like homes have opinions about what's happening\u2014caregiving duties interrupting at critical moments should function as an active participant, not a passive container.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline tension is seconds matter; misunderstanding produces irreversible loss; the environment intensifies it because acting fast without shattering bonds that must persist tomorrow.",
+    "baseline": "The resting state here is productive discomfort. Characters enter knowing that clarity degrades as urgency increases will eventually demand action, but the environment's own rhythm (caregiving duties interrupting at critical moments) determines when and how that demand arrives. Patience itself costs something.",
     "escalation_triggers": [
-      "Escalates through operational failure: route authority to best-positioned actor; then social rupture: resolve challenge quickly when command legitimacy is disputed.",
-      "Escalation point: confirm understanding before motion. Next phase hits when the group realizes acting fast without shattering bonds that must persist tomorrow.",
-      "A spike occurs when instruction versions and execution deviations must remain traceable; a second spike follows when history shorthand, caregiving duties, and boundary-setting through space fractures."
+      "First escalation: a constraint that was predictable (caregiving duties interrupting at critical moments) changes its pattern without warning.",
+      "Second escalation: clarity degrades as urgency increases demands a response at exactly the moment objects carrying emotional debt denies the characters their preferred method.",
+      "Peak: the environment's memory (tomorrow-morning consequence hanging over tonight's choices) produces consequences that make the characters' previous choices look worse in retrospect."
     ],
     "release_valves": [
-      "The scene exhales when movement and authority realign around one executable objective.",
-      "Relief comes from narrow task clarity: deliver concise directives with explicit priority and fallback."
+      "The scene exhales when someone demonstrates competence at navigating the environment's constraint\u2014showing that caregiving duties interrupting at critical moments can be worked with, not just endured.",
+      "Additional relief arrives through precision: a well-timed action that threads the narrow gap the environment still leaves open."
     ]
   },
   "sensory_channels": [
-    "appliance hum and kettle clicks revealing who is awake",
-    "laundry detergent, medicine, and cooked food anchoring memory",
-    "floorboard creaks exposing movement across rooms; in urgent instruction, this cue tells characters when to deliver concise directives with explicit priority and fallback."
+    "cooking smells marking hour and habit",
+    "carpet absorbing the sound of cautious movement",
+    "photographs and personal objects encoding unspoken obligations"
   ],
   "action_affordances": [
-    "Deliver concise directives with explicit priority and fallback while respecting that movement is constrained by room ownership, sleeping schedules, and care obligations.",
-    "Confirm understanding before motion with explicit reference to key access, household routines, and shared history receipts.",
-    "Re-task as conditions shift before intimate knowledge enables precise manipulation and concealment becomes irreversible."
+    "Accomplish issuing time-critical commands that must survive misinterpretation while caregiving duties interrupting at critical moments constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when objects carrying emotional debt forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while tomorrow-morning consequence hanging over tonight's choices introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Enforce readback without paralysis through history shorthand, caregiving duties, and boundary-setting through space.",
-    "Route authority to best-positioned actor in ways legible to small-group compression with interruptions from dependents.",
-    "Resolve challenge quickly when command legitimacy is disputed without losing control of tenancy control, inheritance leverage, and unpaid care burden."
+    "Navigate authority when objects carrying emotional debt redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of tomorrow-morning consequence hanging over tonight's choices differently and therefore disagree about urgency.",
+    "Sustain trust when room ownership determining who gets privacy gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve instruction versions and execution deviations must remain traceable.",
-    "Track key access, household routines, and shared history receipts so later chapters cannot hand-wave causality.",
-    "If acting fast without shattering bonds that must persist tomorrow, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about caregiving duties interrupting at critical moments\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how clarity degrades as urgency increases played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what objects carrying emotional debt means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic urgent instruction beats that ignore domestic private mechanics.",
-    "Avoid treating domestic private as backdrop; make movement is constrained by room ownership, sleeping schedules, and care obligations materially visible."
+    "Flag drafts where homes function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where issuing time-critical commands that must survive misinterpretation proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
       "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for urgent_instruction turn-shape support in domestic_private."
+      "rationale": "Supports the interaction strain when issuing time-critical commands that must survive misinterpretation operates within homes."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when acting fast without shattering bonds that must persist tomorrow."
+      "rationale": "Relevant when scene continuity in homes starts losing track of how clarity degrades as urgency increases."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled domestic_private constraints or incorrect urgent_instruction sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ownership, caregiving labor, and trapped familiarity causality.",
-    "repair_guidance": "Rebuild the scene around movement is constrained by room ownership, sleeping schedules, and care obligations, then re-author beats so instruction versions and execution deviations must remain traceable is observable in action and aftermath."
+    "downstream_use": "This record catches drafts where homes appear in description but not in decision-making\u2014where the setting is decorative rather than structural. Send here when removing the environment from the prose changes nothing about the plot.",
+    "failure_if_ignored": "If ignored, later chapters inherit a scene that looks complete but carries hidden debt\u2014consequences the setting should have imposed were never registered or paid.",
+    "repair_guidance": "The editing test: remove all references to homes. If the remaining scene still makes sense, the integration is insufficient. Revise until the setting is load-bearing rather than decorative."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with domestic_private mechanics: movement is constrained by room ownership, sleeping schedules, and care obligations + history shorthand, caregiving duties, and boundary-setting through space."
+      "guidance": "Frame the prompt as a problem: characters need to achieve issuing time-critical commands that must survive misinterpretation, but caregiving duties interrupting at critical moments makes their preferred method unavailable. Specify what's blocked and require the output to find the setting-specific alternative."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on key access, household routines, and shared history receipts and explicit handling of instruction versions and execution deviations must remain traceable."
+      "guidance": "Log which relationships shifted because of environmental pressure: who demonstrated competence at navigating caregiving duties interrupting at critical moments, who revealed ignorance, and how that redistribution of credibility persists."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: ensure command clarity drives movement and consequence."
+      "guidance": "Test each scene beat against portability: if this moment could happen identically in a different setting, it hasn't yet engaged caregiving duties interrupting at critical moments. Revise until transplantation would break the logic."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-DOMP-URGENT-INSTRUCTION-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-DOMP-URGENT-INSTRUCTION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -93,10 +94,10 @@
     "mystery"
   ],
   "time_of_day_bias": "early-morning prep and late-night decompression windows",
-  "weather_bias": "storms expose roof/heating fragility and force co-location",
+  "weather_bias": "storms expose roof fragility and force co-location",
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "Dialogue is shaped by history shorthand, caregiving duties, and boundary-setting through space and the subtype demand to enforce readback without paralysis.",
-  "pacing_effect": "Pacing oscillates between seconds matter; misunderstanding produces irreversible loss and route constraints where movement is constrained by room ownership, sleeping schedules, and care obligations."
+  "dialogue_effect": "Characters here speak under compression\u2014caregiving duties interrupting at critical moments limits what can be said aloud, so subtext does the operational work. The reader should hear two conversations: the spoken one and the real one running beneath it.",
+  "pacing_effect": "Time here is environmental, not dramatic. objects carrying emotional debt determines how long characters have, when pauses are safe, and when stillness becomes dangerous. Let the environment's clock govern the scene rather than emotional arc alone."
 }

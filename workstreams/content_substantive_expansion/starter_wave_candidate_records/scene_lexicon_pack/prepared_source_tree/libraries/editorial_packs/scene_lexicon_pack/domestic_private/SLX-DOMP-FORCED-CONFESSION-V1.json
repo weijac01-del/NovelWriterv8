@@ -2,90 +2,91 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-FORCED-CONFESSION-V1",
-  "definition": "The dramatic engine is truth extraction under social or procedural pressure. In this family, leverage comes from movement is constrained by room ownership, sleeping schedules, and care obligations, and failure comes from acting fast without shattering bonds that must persist tomorrow.",
+  "definition": "Extracting admission inside a shared home means leveraging everything from the shared mortgage to the children sleeping upstairs\u2014domestic knowledge becomes interrogation material. The scene's value comes from forcing characters to solve a problem whose difficulty is entirely spatial\u2014extracting or yielding admission through leverage rather than violence alone under conditions that make the standard approach impossible.",
   "scene_family": "domestic_private",
   "subtype": "forced_confession",
   "environment_type": "homes and private dwellings where routine and intimacy are logistical forces",
-  "narrative_function": "Best used when you need make confession mechanics specific to place power, not generic intimidation; structure beats around movement is constrained by room ownership, sleeping schedules, and care obligations and the fact that acting fast without shattering bonds that must persist tomorrow.",
+  "narrative_function": "This record answers the question: what does extracting or yielding admission through leverage rather than violence alone look like when objects carrying emotional debt is not atmosphere but operating constraint? A scene that correctly uses this record cannot be transplanted to another setting without rewriting all character decisions.",
   "emotional_pressure_profile": {
-    "baseline": "Baseline tension is concealment costs rise until admission becomes least costly option; the environment intensifies it because acting fast without shattering bonds that must persist tomorrow.",
+    "baseline": "The scene begins in a state of compressed readiness. Characters are aware that power asymmetry makes silence more expensive than speech and simultaneously aware that objects carrying emotional debt limits their response options. The resulting baseline is vigilance without action\u2014expensive, exhausting, unsustainable.",
     "escalation_triggers": [
-      "Escalates through operational failure: weaponize bystander presence or absence; then social rupture: manage fallout for the confessor and extractor.",
-      "Escalation point: sequence prompts to collapse denial pathways. Next phase hits when the group realizes acting fast without shattering bonds that must persist tomorrow.",
-      "A spike occurs when exact wording, scope, and conditions of confession govern later disputes; a second spike follows when history shorthand, caregiving duties, and boundary-setting through space fractures."
+      "Tension builds through knowledge\u2014characters learn something about objects carrying emotional debt that retroactively changes the meaning of what they've already done.",
+      "Escalation sharpens when power asymmetry makes silence more expensive than speech interacts with tomorrow-morning consequence hanging over tonight's choices to produce a problem that neither could create alone\u2014the combination is worse than the sum.",
+      "The ceiling: room ownership determining who gets privacy removes the possibility of clean resolution, leaving only choices between different kinds of permanent cost."
     ],
     "release_valves": [
-      "The scene exhales when movement and authority realign around one executable objective.",
-      "Relief comes from narrow task clarity: control exits, witnesses, or paperwork to pin the subject."
+      "Relief arrives when characters align their timeline with the environment's rather than demanding the environment match theirs\u2014patience becoming strategy rather than weakness.",
+      "Another easing: discovering allies among people who already know how to navigate objects carrying emotional debt and are willing to share that knowledge."
     ]
   },
   "sensory_channels": [
-    "appliance hum and kettle clicks revealing who is awake",
-    "laundry detergent, medicine, and cooked food anchoring memory",
-    "floorboard creaks exposing movement across rooms; in forced confession, this cue tells characters when to control exits, witnesses, or paperwork to pin the subject."
+    "cooking smells marking hour and habit",
+    "carpet absorbing the sound of cautious movement",
+    "photographs and personal objects encoding unspoken obligations"
   ],
   "action_affordances": [
-    "Control exits, witnesses, or paperwork to pin the subject while respecting that movement is constrained by room ownership, sleeping schedules, and care obligations.",
-    "Sequence prompts to collapse denial pathways with explicit reference to key access, household routines, and shared history receipts.",
-    "Trade partial safety for complete admission before intimate knowledge enables precise manipulation and concealment becomes irreversible."
+    "Accomplish extracting or yielding admission through leverage rather than violence alone while objects carrying emotional debt constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when tomorrow-morning consequence hanging over tonight's choices forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while room ownership determining who gets privacy introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Balance coercion against credibility through history shorthand, caregiving duties, and boundary-setting through space.",
-    "Weaponize bystander presence or absence in ways legible to small-group compression with interruptions from dependents.",
-    "Manage fallout for the confessor and extractor without losing control of tenancy control, inheritance leverage, and unpaid care burden."
+    "Navigate authority when tomorrow-morning consequence hanging over tonight's choices redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of room ownership determining who gets privacy differently and therefore disagree about urgency.",
+    "Sustain trust when caregiving duties interrupting at critical moments gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve exact wording, scope, and conditions of confession govern later disputes.",
-    "Track key access, household routines, and shared history receipts so later chapters cannot hand-wave causality.",
-    "If acting fast without shattering bonds that must persist tomorrow, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about objects carrying emotional debt\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how power asymmetry makes silence more expensive than speech played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what tomorrow-morning consequence hanging over tonight's choices means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic forced confession beats that ignore domestic private mechanics.",
-    "Avoid treating domestic private as backdrop; make movement is constrained by room ownership, sleeping schedules, and care obligations materially visible."
+    "Flag drafts where homes function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where extracting or yielding admission through leverage rather than violence alone proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
+      "record_id": "PPP-CONFESS-STATUS-ASYMMETRY-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for forced_confession turn-shape support in domestic_private."
+      "rationale": "Supports the interaction strain when extracting or yielding admission through leverage rather than violence alone operates within homes."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-PACE-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-SCENE-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when acting fast without shattering bonds that must persist tomorrow."
+      "rationale": "Relevant when scene continuity in homes starts losing track of how power asymmetry makes silence more expensive than speech."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled domestic_private constraints or incorrect forced_confession sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses ownership, caregiving labor, and trapped familiarity causality.",
-    "repair_guidance": "Rebuild the scene around movement is constrained by room ownership, sleeping schedules, and care obligations, then re-author beats so exact wording, scope, and conditions of confession govern later disputes is observable in action and aftermath."
+    "downstream_use": "The downstream signal: characters act as though their standard approach to extracting or yielding admission through leverage rather than violence alone works here without modification. In reality, objects carrying emotional debt should force adaptation\u2014drafts that skip that adaptation belong here.",
+    "failure_if_ignored": "Skipping this produces a scene where competence at extracting or yielding admission through leverage rather than violence alone is demonstrated without competence at reading the space\u2014characters who should be constrained operate freely, breaking reader trust.",
+    "repair_guidance": "Locate the moment where power asymmetry makes silence more expensive than speech demands action and verify that objects carrying emotional debt is visible in how that action is shaped. If characters respond to dramatic pressure without environmental awareness, that's the repair point."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with domestic_private mechanics: movement is constrained by room ownership, sleeping schedules, and care obligations + history shorthand, caregiving duties, and boundary-setting through space."
+      "guidance": "Frame the request around demonstrated failure: the prompt should require showing how a standard approach to extracting or yielding admission through leverage rather than violence alone breaks down in homes before showing the adapted approach that works under objects carrying emotional debt."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on key access, household routines, and shared history receipts and explicit handling of exact wording, scope, and conditions of confession govern later disputes."
+      "guidance": "Record what each character now knows about objects carrying emotional debt that they didn't know before. This knowledge asymmetry shapes future interactions\u2014characters who were present know things absent ones don't."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: make confession mechanics specific to place power, not generic intimidation."
+      "guidance": "Test the scene's ending: does it carry forward what objects carrying emotional debt imposes? A scene that resolves its character drama while dropping its environmental obligations hasn't actually ended\u2014it's just stopped."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-DOMP-FORCED-CONFESSION-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-DOMP-FORCED-CONFESSION-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
@@ -93,10 +94,10 @@
     "mystery"
   ],
   "time_of_day_bias": "early-morning prep and late-night decompression windows",
-  "weather_bias": "storms expose roof/heating fragility and force co-location",
+  "weather_bias": "storms expose roof fragility and force co-location",
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "Dialogue is shaped by history shorthand, caregiving duties, and boundary-setting through space and the subtype demand to balance coercion against credibility.",
-  "pacing_effect": "Pacing oscillates between concealment costs rise until admission becomes least costly option and route constraints where movement is constrained by room ownership, sleeping schedules, and care obligations."
+  "dialogue_effect": "The dialogue constraint: characters know that objects carrying emotional debt makes certain statements permanent in ways that other settings wouldn't. What's said here cannot be unsaid because the environment preserves it.",
+  "pacing_effect": "Structure time so that the longest beats are the most charged. tomorrow-morning consequence hanging over tonight's choices means waiting is not neutral\u2014it accumulates cost\u2014so the scene's slowest moments should carry the highest pressure, not the fastest ones."
 }

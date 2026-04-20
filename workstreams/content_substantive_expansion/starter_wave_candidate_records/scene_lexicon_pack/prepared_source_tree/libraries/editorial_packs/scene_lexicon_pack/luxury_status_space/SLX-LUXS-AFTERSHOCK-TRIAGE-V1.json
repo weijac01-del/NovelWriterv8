@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-LUXS-AFTERSHOCK-TRIAGE-V1",
-  "definition": "In rank display, gatekeeping, and elegant exposure, this entry captures sorting damage and scarce capacity immediately after rupture. The scene works when movement is filtered through hosts, reservations, and discreet staff choreography while protecting leverage while avoiding visible loss of face.",
+  "definition": "Triage in a luxury space means damage assessment carries reputational weight\u2014what broke, who saw, and whether the venue's mystique survived matters as much as physical harm. Consequence here is environmental, not merely interpersonal\u2014what breaks, what's witnessed, and what the space remembers all outlast the characters' intentions.",
   "scene_family": "luxury_status_space",
   "subtype": "aftershock_triage",
-  "environment_type": "clubs, hotels, private galleries, and elite venues where polish is enforcement",
-  "narrative_function": "Narratively, this scene should foreground prioritize survivability while recording irreversible losses. Keep action grounded in movement is filtered through hosts, reservations, and discreet staff choreography, because protecting leverage while avoiding visible loss of face.",
+  "environment_type": "high-end venues where wealth signals and invitation control shape access",
+  "narrative_function": "The editorial test this record enables: can the scene's key decision be explained without reference to exit requiring permission rather than ability? If yes, the scene is underwritten. The record provides the correction vector toward environmental integration.",
   "emotional_pressure_profile": {
-    "baseline": "At baseline, shock converts into task triage before grief can settle. The family context makes that volatile: protecting leverage while avoiding visible loss of face.",
+    "baseline": "Emotional baseline registers as over-awareness of surroundings. Characters in luxury venues facing triage forces visible ranking of losses cannot afford to forget that exit requiring permission rather than ability is active\u2014that forgetting would create the exact vulnerability the scene is built to explore.",
     "escalation_triggers": [
-      "Escalates when argue over triage ethics versus personal loyalty; once that slips, seating maps, invitation trails, and staff witness memory becomes disputed evidence.",
-      "Tension jumps if stabilize movement lanes for repeated returns, then doubles when records around seating maps, invitation trails, and staff witness memory no longer agree.",
-      "Escalates through operational failure: prioritize survivability while recording irreversible losses; then social rupture: sorting damage and scarce capacity immediately after rupture."
+      "The first ratchet tightens when exit requiring permission rather than ability produces an outcome nobody anticipated\u2014the environment surprises the characters with its own logic.",
+      "Mid-scene pressure comes from other people's responses to courtesy masking aggression\u2014the characters aren't the only ones adapting, and competing adaptations create new friction.",
+      "Maximum tension: the convergence of triage forces visible ranking of losses and staff as intelligence network creates a moment where inaction and action both carry permanent consequences."
     ],
     "release_valves": [
-      "Relief comes from narrow task clarity: assign treatment or salvage priority in explicit rounds.",
-      "Partial release appears when someone secures one controllable lane: separate reversible damage from permanent loss."
+      "Tension eases through information\u2014learning something specific about exit requiring permission rather than ability that transforms it from unpredictable threat to manageable constraint.",
+      "The second release point: a moment of unexpected cooperation from the environment, however brief, that proves the situation isn't purely adversarial."
     ]
   },
   "sensory_channels": [
-    "muted carpet acoustics magnifying whispers",
-    "champagne glass clink and piano bleed marking social tempo",
-    "perfume gradients and climate control signaling curated access; in aftershock triage, this cue tells characters when to assign treatment or salvage priority in explicit rounds."
+    "leather and aged wood absorbing sound and projecting permanence",
+    "staff movement choreographed to remain invisible until summoned",
+    "temperature precisely maintained to signal controlled environment"
   ],
   "action_affordances": [
-    "Assign treatment or salvage priority in explicit rounds while respecting that movement is filtered through hosts, reservations, and discreet staff choreography.",
-    "Separate reversible damage from permanent loss with explicit reference to seating maps, invitation trails, and staff witness memory.",
-    "Stabilize movement lanes for repeated returns before social expulsion cascades into legal and financial isolation becomes irreversible."
+    "Accomplish sorting what can still be saved after the worst has already happened while exit requiring permission rather than ability constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when courtesy masking aggression forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while staff as intelligence network introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Argue over triage ethics versus personal loyalty through courtesy attacks, selective introductions, and velvet-rope exclusions.",
-    "Delegate authority to whoever has best situational data in ways legible to curated density with high reputational surveillance.",
-    "Contain blame spirals long enough to execute decisions without losing control of membership tiers, patron lineage, and service deference codes."
+    "Navigate authority when courtesy masking aggression redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of staff as intelligence network differently and therefore disagree about urgency.",
+    "Sustain trust when reputation damage outweighing physical harm gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve triage order, declared priorities, and deferred casualties must match later consequences.",
-    "Track seating maps, invitation trails, and staff witness memory so later chapters cannot hand-wave causality.",
-    "If protecting leverage while avoiding visible loss of face, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about exit requiring permission rather than ability\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how triage forces visible ranking of losses played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what courtesy masking aggression means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic aftershock triage beats that ignore luxury status space mechanics.",
-    "Avoid treating luxury status space as backdrop; make movement is filtered through hosts, reservations, and discreet staff choreography materially visible."
+    "Flag drafts where luxury venues function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where sorting what can still be saved after the worst has already happened proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REFUSE-PUBLIC-REVEAL-V1",
+      "record_id": "PPP-CONFESS-AFTERMATH-LEDGER-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for aftershock_triage turn-shape support in luxury_status_space."
+      "rationale": "Supports the interaction strain when sorting what can still be saved after the worst has already happened operates within luxury venues."
     },
     {
       "family": "repair_precedents",
       "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when protecting leverage while avoiding visible loss of face."
+      "rationale": "Relevant when scene continuity in luxury venues starts losing track of how triage forces visible ranking of losses."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled luxury_status_space constraints or incorrect aftershock_triage sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses rank display, gatekeeping, and elegant exposure causality.",
-    "repair_guidance": "Rebuild the scene around movement is filtered through hosts, reservations, and discreet staff choreography, then re-author beats so triage order, declared priorities, and deferred casualties must match later consequences is observable in action and aftermath."
+    "downstream_use": "This applies when the scene reads as finished but carries unacknowledged environmental debt. Characters may feel done, but exit requiring permission rather than ability ensures consequences that the draft has failed to register.",
+    "failure_if_ignored": "Skipping this produces a scene that satisfies immediate dramatic needs but erodes long-term credibility\u2014readers eventually notice that luxury venues never actually constrain anything.",
+    "repair_guidance": "Find the longest passage without environmental reference and ask why. If the characters are truly operating in a space governed by exit requiring permission rather than ability, their attention to it shouldn't lapse for extended stretches."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with luxury_status_space mechanics: movement is filtered through hosts, reservations, and discreet staff choreography + courtesy attacks, selective introductions, and velvet-rope exclusions."
+      "guidance": "Require the generation to demonstrate environmental memory: what happens in this scene under exit requiring permission rather than ability should produce consequences that future prompts can and should reference."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on seating maps, invitation trails, and staff witness memory and explicit handling of triage order, declared priorities, and deferred casualties must match later consequences."
+      "guidance": "Track the scene's environmental footprint: what did characters change about luxury venues that persists after they leave? The space carries their traces and those traces are available to future occupants or visitors."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: prioritize survivability while recording irreversible losses."
+      "guidance": "Flag moments where the scene generates emotion independently of the environment. Ideally, the emotional intensity should be inseparable from the environmental pressure\u2014one fueling the other rather than running in parallel."
     }
   ],
   "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-LUXS-AFTERSHOCK-TRIAGE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-LUXS-AFTERSHOCK-TRIAGE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "cocktail arrivals and late-evening deal windows",
-  "weather_bias": "rain/snow alter entry optics, wardrobe control, and valet timing",
-  "crowding_profile": "curated density with high reputational surveillance",
-  "class_or_institutional_signal": "membership tiers, patron lineage, and service deference codes",
-  "threat_profile": "social expulsion cascades into legal and financial isolation",
-  "dialogue_effect": "Dialogue is shaped by courtesy attacks, selective introductions, and velvet-rope exclusions and the subtype demand to argue over triage ethics versus personal loyalty.",
-  "pacing_effect": "Pacing oscillates between shock converts into task triage before grief can settle and route constraints where movement is filtered through hosts, reservations, and discreet staff choreography."
+  "time_of_day_bias": "evening events and private-hour exclusivity",
+  "weather_bias": "exterior conditions invisible from inside, reinforcing insularity",
+  "crowding_profile": "curated density with deliberate spacing signaling status tiers",
+  "class_or_institutional_signal": "invitation hierarchy, dress enforcement, and discretion expectations",
+  "threat_profile": "social exposure destroying access permanently and retroactively",
+  "dialogue_effect": "Write exchanges that couldn't happen in any other setting. If exit requiring permission rather than ability were removed, these characters would speak differently\u2014the dialogue must be environmental evidence, not just character expression.",
+  "pacing_effect": "Structure the tempo so that the environment's own cycles (courtesy masking aggression) create the scene's beat structure. Characters operate within these cycles whether they recognize them or not\u2014the setting keeps time."
 }

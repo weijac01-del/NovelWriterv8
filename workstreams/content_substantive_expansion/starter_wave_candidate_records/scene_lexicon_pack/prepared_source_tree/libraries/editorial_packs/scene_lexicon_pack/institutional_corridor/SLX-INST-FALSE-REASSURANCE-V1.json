@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-FALSE-REASSURANCE-V1",
-  "definition": "Use this lexicon profile when comfort script that suppresses acknowledged danger must be staged with concrete space mechanics: movement is bottlenecked by desks, door controls, and queue rules; counterforce: making consequential moves while every delay is publicly witnessed.",
+  "definition": "Institutional false reassurance is terrifyingly credible because it arrives through official channels\u2014letterhead, appointment windows, professional tone\u2014making doubt feel paranoid. Without this specific environmental pressure, offering comfort that conceals genuine danger from the recipient would resolve through standard dramatic mechanics. The setting exists to deny that resolution and force a harder path.",
   "scene_family": "institutional_corridor",
   "subtype": "false_reassurance",
-  "environment_type": "hospitals, courts, schools, and offices organized by corridor throughput",
-  "narrative_function": "Choose this record if the scene must deliver show how calming language can worsen later fallout. Keep staging truthful to movement is bottlenecked by desks, door controls, and queue rules while acknowledging making consequential moves while every delay is publicly witnessed.",
+  "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
+  "narrative_function": "Applies when offering comfort that conceals genuine danger from the recipient resolves too cleanly\u2014when characters achieve their goal without the environment imposing visible costs. The correction forces at least one moment where jurisdictional boundaries splitting authority mid-conversation denies the straightforward path.",
   "emotional_pressure_profile": {
-    "baseline": "Pressure starts with surface calm conflicts with accumulating objective risk, then sharpens as making consequential moves while every delay is publicly witnessed.",
+    "baseline": "Before anything dramatic happens, characters already occupy an environment that requires constant small adjustments. jurisdictional boundaries splitting authority mid-conversation is the underlying rhythm they must match before they can address the gap between stated safety and actual risk widens visibly on their own terms.",
     "escalation_triggers": [
-      "A spike occurs when reassure one party while signaling another to prepare; a second spike follows when negotiation with clerks, nurses, marshals, and schedulers fractures.",
-      "Escalates when maintain routine while quietly staging contingencies; once that slips, timestamps, room assignments, and gatekeeper decisions becomes disputed evidence.",
-      "Tension jumps if comfort script that suppresses acknowledged danger, then doubles when records around timestamps, room assignments, and gatekeeper decisions no longer agree."
+      "Pressure starts interpersonally\u2014disagreement about how to navigate jurisdictional boundaries splitting authority mid-conversation reveals deeper conflicts about priority and method.",
+      "The scene's midpoint arrives when waiting time as bureaucratic weapon vindicates one character's assessment and punishes another's, creating operational hierarchy from proven competence.",
+      "Peak escalation: the gap between stated safety and actual risk widens visibly forces a decision that form-filling as gatekeeping ritual ensures will be remembered and judged, making the stakes simultaneously immediate and permanent."
     ],
     "release_valves": [
-      "Temporary relief arrives when roles are re-assigned through negotiation with clerks, nurses, marshals, and schedulers.",
-      "The scene exhales when movement and authority realign around one executable objective."
+      "The scene breathes when characters acknowledge what they cannot control about jurisdictional boundaries splitting authority mid-conversation and redirect all remaining energy toward what they can. Acceptance is the release.",
+      "Secondary relief: a physical shift\u2014moving to a different position relative to the constraint\u2014that reveals options invisible from the previous vantage."
     ]
   },
   "sensory_channels": [
-    "fluorescent buzz and paging tones fragmenting focus",
-    "rolling carts and shoe traffic creating queue rhythm",
-    "door buzzers and status boards announcing procedural changes; in false reassurance, this cue tells characters when to maintain routine while quietly staging contingencies."
+    "fluorescent buzz and linoleum echo flattening emotional register",
+    "ID badge clicks at checkpoints punctuating movement rhythm",
+    "recycled air carrying institutional cleaning chemicals"
   ],
   "action_affordances": [
-    "Maintain routine while quietly staging contingencies while respecting that movement is bottlenecked by desks, door controls, and queue rules.",
-    "Choose what danger data to disclose or withhold with explicit reference to timestamps, room assignments, and gatekeeper decisions.",
-    "Delay alarm triggers to preserve short-term order before bureaucratic delay compounds harm while records preserve accountability becomes irreversible."
+    "Accomplish offering comfort that conceals genuine danger from the recipient while jurisdictional boundaries splitting authority mid-conversation constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when waiting time as bureaucratic weapon forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while form-filling as gatekeeping ritual introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Reassure one party while signaling another to prepare through negotiation with clerks, nurses, marshals, and schedulers.",
-    "Contest optimism without provoking collapse in ways legible to rolling queue of observers, escorts, and staff.",
-    "Track who buys the script and who quietly defects without losing control of badge colors, triage classes, and admin override powers."
+    "Navigate authority when waiting time as bureaucratic weapon redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of form-filling as gatekeeping ritual differently and therefore disagree about urgency.",
+    "Sustain trust when logged movements creating audit trails gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve moments where reassurance delayed necessary action must stay visible.",
-    "Track timestamps, room assignments, and gatekeeper decisions so later chapters cannot hand-wave causality.",
-    "If making consequential moves while every delay is publicly witnessed, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about jurisdictional boundaries splitting authority mid-conversation\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how the gap between stated safety and actual risk widens visibly played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what waiting time as bureaucratic weapon means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic false reassurance beats that ignore institutional corridor mechanics.",
-    "Avoid treating institutional corridor as backdrop; make movement is bottlenecked by desks, door controls, and queue rules materially visible."
+    "Flag drafts where institutional buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where offering comfort that conceals genuine danger from the recipient proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-QUESTION-CHECKBACK-V1",
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for false_reassurance turn-shape support in institutional_corridor."
+      "rationale": "Supports the interaction strain when offering comfort that conceals genuine danger from the recipient operates within institutional buildings."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-EXPO-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when making consequential moves while every delay is publicly witnessed."
+      "rationale": "Relevant when scene continuity in institutional buildings starts losing track of how the gap between stated safety and actual risk widens visibly."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled institutional_corridor constraints or incorrect false_reassurance sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses waiting logic, administrative exposure, and observation causality.",
-    "repair_guidance": "Rebuild the scene around movement is bottlenecked by desks, door controls, and queue rules, then re-author beats so moments where reassurance delayed necessary action must stay visible is observable in action and aftermath."
+    "downstream_use": "The diagnostic: does this scene acknowledge that offering comfort that conceals genuine danger from the recipient in institutional buildings produces different consequences than the same action elsewhere? If the aftermath is generic, the environmental integration is incomplete.",
+    "failure_if_ignored": "If bypassed, the scene joins a pattern of environmental decoration that eventually makes the entire manuscript feel staged rather than inhabited\u2014surfaces without structural depth.",
+    "repair_guidance": "Test each character interaction against jurisdictional boundaries splitting authority mid-conversation: does the constraint shape who has power in this exchange? If not, the scene hasn't yet let the environment distribute its social effects."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with institutional_corridor mechanics: movement is bottlenecked by desks, door controls, and queue rules + negotiation with clerks, nurses, marshals, and schedulers."
+      "guidance": "Build the request to prevent atmospheric default: specify that every environmental detail in the output must have operational consequence\u2014decoration without function should be rejected."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on timestamps, room assignments, and gatekeeper decisions and explicit handling of moments where reassurance delayed necessary action must stay visible."
+      "guidance": "Note what was communicated under environmental pressure versus what would have been communicated under relaxed conditions\u2014jurisdictional boundaries splitting authority mid-conversation distorts communication, and that distortion has persistent effects."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: show how calming language can worsen later fallout."
+      "guidance": "Verify that character competence at offering comfort that conceals genuine danger from the recipient is tested specifically by jurisdictional boundaries splitting authority mid-conversation\u2014not just by the subtype's generic difficulties. The environment should create a unique challenge that generic skill doesn't automatically solve."
     }
   ],
-  "support_strength": "high",
+  "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-INST-FALSE-REASSURANCE-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-INST-FALSE-REASSURANCE-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "business-hour congestion plus after-hours understaffing",
-  "weather_bias": "weather surges can flood intake and reorder priorities",
-  "crowding_profile": "rolling queue of observers, escorts, and staff",
-  "class_or_institutional_signal": "badge colors, triage classes, and admin override powers",
-  "threat_profile": "bureaucratic delay compounds harm while records preserve accountability",
-  "dialogue_effect": "Dialogue is shaped by negotiation with clerks, nurses, marshals, and schedulers and the subtype demand to reassure one party while signaling another to prepare.",
-  "pacing_effect": "Pacing oscillates between surface calm conflicts with accumulating objective risk and route constraints where movement is bottlenecked by desks, door controls, and queue rules."
+  "time_of_day_bias": "office hours versus after-hours creating different rule sets",
+  "weather_bias": "sealed environments making weather irrelevant except at entry chokepoints",
+  "crowding_profile": "queue density and waiting-room compression during peak hours",
+  "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
+  "threat_profile": "procedural denial carrying more force than physical obstruction",
+  "dialogue_effect": "Dialogue in this configuration operates on a timer. jurisdictional boundaries splitting authority mid-conversation creates pressure to conclude before conditions change\u2014characters speak with the urgency of people who know their window for communication is narrowing.",
+  "pacing_effect": "Write the scene's movement as a series of committed steps rather than continuous flow. waiting time as bureaucratic weapon means each forward move is irrevocable\u2014characters cannot retreat once they advance\u2014giving each beat the weight of permanence."
 }

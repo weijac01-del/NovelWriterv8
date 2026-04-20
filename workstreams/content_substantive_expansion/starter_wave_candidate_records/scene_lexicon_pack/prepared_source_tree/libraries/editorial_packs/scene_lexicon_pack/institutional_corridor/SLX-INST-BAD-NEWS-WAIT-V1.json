@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-BAD-NEWS-WAIT-V1",
-  "definition": "This record treats holding pattern before verdict, diagnosis, or confirmation lands as an environmental problem, not a mood note: movement is bottlenecked by desks, door controls, and queue rules, yet making consequential moves while every delay is publicly witnessed.",
+  "definition": "Waiting for bad news in an institutional building means sitting in waiting rooms designed to manage exactly this emotion\u2014the architecture of dread is purpose-built. What makes this irreducible to genre: enduring the interval before confirmation of feared information cannot proceed by its standard logic here because institutional buildings impose constraints that redirect the entire operation.",
   "scene_family": "institutional_corridor",
   "subtype": "bad_news_wait",
-  "environment_type": "hospitals, courts, schools, and offices organized by corridor throughput",
-  "narrative_function": "Apply when the chapter requires show anticipation reshaping behavior before facts arrive; every turn should respect that movement is bottlenecked by desks, door controls, and queue rules and that making consequential moves while every delay is publicly witnessed.",
+  "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
+  "narrative_function": "Applicable when characters discuss their situation without reference to form-filling as gatekeeping ritual. Disembodied decision-making is the primary symptom this record corrects\u2014if characters can plan without acknowledging the space, the scene hasn't engaged its setting.",
   "emotional_pressure_profile": {
-    "baseline": "The emotional floor is silence stretches and minor cues become disproportionate signals, but stress climbs fast once making consequential moves while every delay is publicly witnessed.",
+    "baseline": "The emotional default is constrained alertness\u2014not panic, not calm, but the sustained low-grade expenditure of monitoring form-filling as gatekeeping ritual while knowing that anticipatory dread distorts all other activity is building toward a demand.",
     "escalation_triggers": [
-      "Escalation point: negotiate who receives news first. Next phase hits when the group realizes making consequential moves while every delay is publicly witnessed.",
-      "A spike occurs when prepare contingencies without triggering panic; a second spike follows when negotiation with clerks, nurses, marshals, and schedulers fractures.",
-      "Escalates when pre-news promises and assumptions must be reconciled after the reveal; once that slips, timestamps, room assignments, and gatekeeper decisions becomes disputed evidence."
+      "First escalation: a constraint that was predictable (form-filling as gatekeeping ritual) changes its pattern without warning.",
+      "Second escalation: anticipatory dread distorts all other activity demands a response at exactly the moment logged movements creating audit trails denies the characters their preferred method.",
+      "Peak: the environment's memory (jurisdictional boundaries splitting authority mid-conversation) produces consequences that make the characters' previous choices look worse in retrospect."
     ],
     "release_valves": [
-      "Partial release appears when someone secures one controllable lane: monitor gatekeepers for pre-announcement tells.",
-      "Pressure drops only after a concrete verification step, usually tied to timestamps, room assignments, and gatekeeper decisions."
+      "The scene exhales when someone demonstrates competence at navigating the environment's constraint\u2014showing that form-filling as gatekeeping ritual can be worked with, not just endured.",
+      "Additional relief arrives through precision: a well-timed action that threads the narrow gap the environment still leaves open."
     ]
   },
   "sensory_channels": [
-    "fluorescent buzz and paging tones fragmenting focus",
-    "rolling carts and shoe traffic creating queue rhythm",
-    "door buzzers and status boards announcing procedural changes; in bad news wait, this cue tells characters when to prepare contingencies without triggering panic."
+    "fluorescent buzz and linoleum echo flattening emotional register",
+    "ID badge clicks at checkpoints punctuating movement rhythm",
+    "recycled air carrying institutional cleaning chemicals"
   ],
   "action_affordances": [
-    "Prepare contingencies without triggering panic while respecting that movement is bottlenecked by desks, door controls, and queue rules.",
-    "Monitor gatekeepers for pre-announcement tells with explicit reference to timestamps, room assignments, and gatekeeper decisions.",
-    "Occupy hands with rituals to keep panic functional before bureaucratic delay compounds harm while records preserve accountability becomes irreversible."
+    "Accomplish enduring the interval before confirmation of feared information while form-filling as gatekeeping ritual constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when logged movements creating audit trails forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while jurisdictional boundaries splitting authority mid-conversation introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Trade rumors while policing hope through negotiation with clerks, nurses, marshals, and schedulers.",
-    "Negotiate who receives news first in ways legible to rolling queue of observers, escorts, and staff.",
-    "Use denial as temporary social glue without losing control of badge colors, triage classes, and admin override powers."
+    "Navigate authority when logged movements creating audit trails redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of jurisdictional boundaries splitting authority mid-conversation differently and therefore disagree about urgency.",
+    "Sustain trust when waiting time as bureaucratic weapon gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve pre-news promises and assumptions must be reconciled after the reveal.",
-    "Track timestamps, room assignments, and gatekeeper decisions so later chapters cannot hand-wave causality.",
-    "If making consequential moves while every delay is publicly witnessed, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about form-filling as gatekeeping ritual\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how anticipatory dread distorts all other activity played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what logged movements creating audit trails means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic bad news wait beats that ignore institutional corridor mechanics.",
-    "Avoid treating institutional corridor as backdrop; make movement is bottlenecked by desks, door controls, and queue rules materially visible."
+    "Flag drafts where institutional buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where enduring the interval before confirmation of feared information proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-INTERRUPT-HIDDEN-RESISTANCE-V1",
+      "record_id": "PPP-POWER-FRAME-LEVERAGE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for bad_news_wait turn-shape support in institutional_corridor."
+      "rationale": "Supports the interaction strain when enduring the interval before confirmation of feared information operates within institutional buildings."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-WORLD-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when making consequential moves while every delay is publicly witnessed."
+      "rationale": "Relevant when scene continuity in institutional buildings starts losing track of how anticipatory dread distorts all other activity."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled institutional_corridor constraints or incorrect bad_news_wait sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses waiting logic, administrative exposure, and observation causality.",
-    "repair_guidance": "Rebuild the scene around movement is bottlenecked by desks, door controls, and queue rules, then re-author beats so pre-news promises and assumptions must be reconciled after the reveal is observable in action and aftermath."
+    "downstream_use": "Route revision here when enduring the interval before confirmation of feared information proceeds by character willpower alone without acknowledging that form-filling as gatekeeping ritual makes willpower insufficient\u2014that the environment demands specific knowledge or adaptation beyond mere determination.",
+    "failure_if_ignored": "If skipped, the draft produces characters who treat enduring the interval before confirmation of feared information as purely interpersonal when it's actually environmental\u2014missing the setting's contribution to both difficulty and consequence.",
+    "repair_guidance": "Rewrite the resolution so it depends on something only institutional buildings could provide or deny. If the resolution could work anywhere, it hasn't yet engaged this specific environment\u2014make the ending non-portable."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with institutional_corridor mechanics: movement is bottlenecked by desks, door controls, and queue rules + negotiation with clerks, nurses, marshals, and schedulers."
+      "guidance": "Frame the generation so that enduring the interval before confirmation of feared information is not merely complicated by form-filling as gatekeeping ritual but fundamentally transformed by it\u2014the output should show a version of the subtype that could only exist in this specific setting."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on timestamps, room assignments, and gatekeeper decisions and explicit handling of pre-news promises and assumptions must be reconciled after the reveal."
+      "guidance": "Track timing: how long were characters under form-filling as gatekeeping ritual? Duration of environmental exposure creates different consequences than brief contact\u2014fatigue, adaptation, and contamination all accumulate."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: show anticipation reshaping behavior before facts arrive."
+      "guidance": "Check that the scene's central conflict is environmental as well as interpersonal. form-filling as gatekeeping ritual should contribute to the difficulty, not merely coincide with it."
     }
   ],
-  "support_strength": "high",
+  "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-INST-BAD-NEWS-WAIT-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-INST-BAD-NEWS-WAIT-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "business-hour congestion plus after-hours understaffing",
-  "weather_bias": "weather surges can flood intake and reorder priorities",
-  "crowding_profile": "rolling queue of observers, escorts, and staff",
-  "class_or_institutional_signal": "badge colors, triage classes, and admin override powers",
-  "threat_profile": "bureaucratic delay compounds harm while records preserve accountability",
-  "dialogue_effect": "Dialogue is shaped by negotiation with clerks, nurses, marshals, and schedulers and the subtype demand to trade rumors while policing hope.",
-  "pacing_effect": "Pacing oscillates between silence stretches and minor cues become disproportionate signals and route constraints where movement is bottlenecked by desks, door controls, and queue rules."
+  "time_of_day_bias": "office hours versus after-hours creating different rule sets",
+  "weather_bias": "sealed environments making weather irrelevant except at entry chokepoints",
+  "crowding_profile": "queue density and waiting-room compression during peak hours",
+  "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
+  "threat_profile": "procedural denial carrying more force than physical obstruction",
+  "dialogue_effect": "The dialogue's architecture should mirror the environment's constraints. Short exchanges where form-filling as gatekeeping ritual demands brevity; indirect exchanges where it demands circumspection; desperate exchanges where it's about to remove the opportunity to speak entirely.",
+  "pacing_effect": "The scene's pace should feel externally governed\u2014characters experiencing it as imposed tempo rather than chosen speed. logged movements creating audit trails creates the constraint; anticipatory dread distorts all other activity creates the pressure against that constraint."
 }

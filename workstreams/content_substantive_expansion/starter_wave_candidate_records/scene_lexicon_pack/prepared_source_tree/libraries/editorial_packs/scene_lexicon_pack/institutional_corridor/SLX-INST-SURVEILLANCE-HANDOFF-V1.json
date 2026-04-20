@@ -2,101 +2,102 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Use this lexicon profile when transfer under observation pressure must be staged with concrete space mechanics: movement is bottlenecked by desks, door controls, and queue rules; counterforce: making consequential moves while every delay is publicly witnessed.",
+  "definition": "Handing off surveillance in an institutional building means using the institution's own access controls as cover\u2014visitor badges, appointment reasons, and floor permissions create legitimate presence. The scene exists to demonstrate that transferring observation responsibility without alerting the subject takes a fundamentally different shape when the environment actively participates in the outcome rather than merely hosting it.",
   "scene_family": "institutional_corridor",
   "subtype": "surveillance_handoff",
-  "environment_type": "hospitals, courts, schools, and offices organized by corridor throughput",
-  "narrative_function": "Choose this record if the scene must deliver make transfer logistics inseparable from concealment strategy. Keep staging truthful to movement is bottlenecked by desks, door controls, and queue rules while acknowledging making consequential moves while every delay is publicly witnessed.",
+  "environment_type": "bureaucratic buildings with controlled access and jurisdictional boundaries",
+  "narrative_function": "Useful for scenes where coordination gaps create vulnerability windows generates sufficient dramatic tension but the tension is portable. This record's job is to anchor that tension to the specific mechanics of institutional buildings\u2014to make the drama non-transferable.",
   "emotional_pressure_profile": {
-    "baseline": "Pressure starts with handoff must succeed while watchers infer intent from tiny anomalies, then sharpens as making consequential moves while every delay is publicly witnessed.",
+    "baseline": "Baseline here is the cost of appearing normal while managing abnormal strain. Characters face both coordination gaps create vulnerability windows and logged movements creating audit trails, and the combination creates a resting state where composure itself requires effort.",
     "escalation_triggers": [
-      "A spike occurs when coordinate through layered communication channels; a second spike follows when negotiation with clerks, nurses, marshals, and schedulers fractures.",
-      "Escalates when select transfer node with controllable sightlines; once that slips, timestamps, room assignments, and gatekeeper decisions becomes disputed evidence.",
-      "Tension jumps if transfer under observation pressure, then doubles when records around timestamps, room assignments, and gatekeeper decisions no longer agree."
+      "Tension increases through accumulation\u2014logged movements creating audit trails doesn't spike but steadily narrows the available options until characters notice how little room remains.",
+      "The scene tips when characters try to address coordination gaps create vulnerability windows and discover that jurisdictional boundaries splitting authority mid-conversation has been quietly removing their fallback positions.",
+      "Maximum pressure arrives not from a dramatic event but from the recognition that waiting time as bureaucratic weapon has made their original plan impossible without announcing the change."
     ],
     "release_valves": [
-      "Temporary relief arrives when roles are re-assigned through negotiation with clerks, nurses, marshals, and schedulers.",
-      "The scene exhales when movement and authority realign around one executable objective."
+      "Relief comes not from resolution but from shared recognition\u2014characters confirming that they all see the same constraint stops the isolation of individual strain.",
+      "The second easing point: discovering that logged movements creating audit trails has a rhythm, and learning to time actions to its natural pauses rather than fighting its tempo."
     ]
   },
   "sensory_channels": [
-    "fluorescent buzz and paging tones fragmenting focus",
-    "rolling carts and shoe traffic creating queue rhythm",
-    "door buzzers and status boards announcing procedural changes; in surveillance handoff, this cue tells characters when to select transfer node with controllable sightlines."
+    "fluorescent buzz and linoleum echo flattening emotional register",
+    "ID badge clicks at checkpoints punctuating movement rhythm",
+    "recycled air carrying institutional cleaning chemicals"
   ],
   "action_affordances": [
-    "Select transfer node with controllable sightlines while respecting that movement is bottlenecked by desks, door controls, and queue rules.",
-    "Split decoy and true custody routes with explicit reference to timestamps, room assignments, and gatekeeper decisions.",
-    "Verify receipt without explicit admission before bureaucratic delay compounds harm while records preserve accountability becomes irreversible."
+    "Accomplish transferring observation responsibility without alerting the subject while logged movements creating audit trails constrains available methods\u2014the setting removes options that would exist elsewhere.",
+    "Adapt operations when jurisdictional boundaries splitting authority mid-conversation forces mid-action changes\u2014what worked initially becomes unavailable because the environment shifts.",
+    "Maintain coherence while waiting time as bureaucratic weapon introduces complications that threaten to scatter focus across competing environmental demands."
   ],
   "interaction_affordances": [
-    "Coordinate through layered communication channels through negotiation with clerks, nurses, marshals, and schedulers.",
-    "Calibrate trust under incomplete visibility in ways legible to rolling queue of observers, escorts, and staff.",
-    "Choose who can plausibly deny involvement without losing control of badge colors, triage classes, and admin override powers."
+    "Navigate authority when jurisdictional boundaries splitting authority mid-conversation redistributes standing\u2014the environment determines who has voice and who must defer.",
+    "Manage competing priorities among people who read the constraint of waiting time as bureaucratic weapon differently and therefore disagree about urgency.",
+    "Sustain trust when form-filling as gatekeeping ritual gives every participant reason to suspect the others of serving private rather than shared interests."
   ],
   "continuity_risks": [
-    "Continuity must preserve chain of possession and watcher footprint must remain coherent.",
-    "Track timestamps, room assignments, and gatekeeper decisions so later chapters cannot hand-wave causality.",
-    "If making consequential moves while every delay is publicly witnessed, subsequent scenes must acknowledge timing and cost."
+    "Track what characters learn about logged movements creating audit trails\u2014that knowledge persists into later chapters and ignorance of it becomes a continuity error.",
+    "Record which relationships shifted because of how coordination gaps create vulnerability windows played out here\u2014future interactions that ignore this shift ring false.",
+    "Preserve the consequences: what broke, who witnessed, and what jurisdictional boundaries splitting authority mid-conversation means for available options going forward."
   ],
   "cliche_or_taboo_signals": [
-    "Avoid generic surveillance handoff beats that ignore institutional corridor mechanics.",
-    "Avoid treating institutional corridor as backdrop; make movement is bottlenecked by desks, door controls, and queue rules materially visible."
+    "Flag drafts where institutional buildings function as atmospheric wallpaper rather than active constraint on character decisions.",
+    "Reject versions where transferring observation responsibility without alerting the subject proceeds identically to how it would in a generic interior\u2014if removing the setting changes nothing, the scene is underwritten.",
+    "Watch for prose that mentions environmental details without letting those details redirect decisions\u2014decoration is not constraint."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "record_id": "PPP-REFUSE-AFTERMATH-LEDGER-V1",
+      "record_id": "PPP-HOSTILE-HIDDEN-RESISTANCE-V1",
       "relation": "interaction_pattern",
-      "rationale": "Selected for surveillance_handoff turn-shape support in institutional_corridor."
+      "rationale": "Supports the interaction strain when transferring observation responsibility without alerting the subject operates within institutional buildings."
     },
     {
       "family": "repair_precedents",
-      "record_id": "PREC-VOICE-CRITICAL-GLOBAL-V1",
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
       "relation": "failure_repair",
-      "rationale": "Selected for likely failure recovery when making consequential moves while every delay is publicly witnessed."
+      "rationale": "Relevant when scene continuity in institutional buildings starts losing track of how coordination gaps create vulnerability windows."
     }
   ],
   "repair_implication": {
-    "downstream_use": "If this pattern misfires, diagnose whether failure came from mis-modeled institutional_corridor constraints or incorrect surveillance_handoff sequencing.",
-    "failure_if_ignored": "Scene behavior drifts into generic conflict beats and loses waiting logic, administrative exposure, and observation causality.",
-    "repair_guidance": "Rebuild the scene around movement is bottlenecked by desks, door controls, and queue rules, then re-author beats so chain of possession and watcher footprint must remain coherent is observable in action and aftermath."
+    "downstream_use": "This catches scenes where the subtype mechanics work but the environmental specificity doesn't\u2014where transferring observation responsibility without alerting the subject is well-executed in generic space but hasn't yet become specific to institutional buildings.",
+    "failure_if_ignored": "Bypassing this allows the scene to achieve closure without environmental accounting\u2014wrapping up the character drama while leaving the spatial drama unresolved and unacknowledged.",
+    "repair_guidance": "Locate the scene's emotional climax and verify that logged movements creating audit trails is contributing to it\u2014not merely present during it. The environment should be co-creating the dramatic peak, not just witnessing it."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prime prompts with institutional_corridor mechanics: movement is bottlenecked by desks, door controls, and queue rules + negotiation with clerks, nurses, marshals, and schedulers."
+      "guidance": "Build the prompt around trade-offs: characters pursuing transferring observation responsibility without alerting the subject must sacrifice something specific because of logged movements creating audit trails. Require the output to name the sacrifice and show its consequences."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Check generated chapters for continuity on timestamps, room assignments, and gatekeeper decisions and explicit handling of chain of possession and watcher footprint must remain coherent."
+      "guidance": "Flag what was consumed or degraded: resources used, goodwill spent, cover stories burned. logged movements creating audit trails means these are not easily replenished\u2014future scenes must respect the depletion."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "When scenes flatten, force revision around subtype objective: make transfer logistics inseparable from concealment strategy."
+      "guidance": "Test whether characters acknowledge the constraint of logged movements creating audit trails through action rather than exposition. Show-don't-tell applies to environmental integration: characters should navigate it, not explain it."
     }
   ],
-  "support_strength": "high",
+  "support_strength": "medium",
   "provenance": {
     "source": "repo_staging_corrective_pass_pr27",
     "rights": "owned",
-    "method": "targeted_manual_scene_lexicon_reauthoring_with_collision_checks",
+    "method": "targeted_manual_scene_lexicon_reauthoring_with_structural_diversity_checks",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md"
     ],
-    "notes": "Corrective staging rewrite after PR #27 review for SLX-INST-SURVEILLANCE-HANDOFF-V1; authored from pair-specific causality rather than template slots."
+    "notes": "Fifth corrective staging rewrite for SLX-INST-SURVEILLANCE-HANDOFF-V1; authored to eliminate combinatoric grammar, operator rotation, and stitched-field recipes."
   },
   "genre_overlays": [
     "literary_realism",
     "thriller",
     "mystery"
   ],
-  "time_of_day_bias": "business-hour congestion plus after-hours understaffing",
-  "weather_bias": "weather surges can flood intake and reorder priorities",
-  "crowding_profile": "rolling queue of observers, escorts, and staff",
-  "class_or_institutional_signal": "badge colors, triage classes, and admin override powers",
-  "threat_profile": "bureaucratic delay compounds harm while records preserve accountability",
-  "dialogue_effect": "Dialogue is shaped by negotiation with clerks, nurses, marshals, and schedulers and the subtype demand to coordinate through layered communication channels.",
-  "pacing_effect": "Pacing oscillates between handoff must succeed while watchers infer intent from tiny anomalies and route constraints where movement is bottlenecked by desks, door controls, and queue rules."
+  "time_of_day_bias": "office hours versus after-hours creating different rule sets",
+  "weather_bias": "sealed environments making weather irrelevant except at entry chokepoints",
+  "crowding_profile": "queue density and waiting-room compression during peak hours",
+  "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
+  "threat_profile": "procedural denial carrying more force than physical obstruction",
+  "dialogue_effect": "Speech in institutional buildings under the pressure of coordination gaps create vulnerability windows should feel like characters are measuring words by weight. Every unnecessary syllable costs something specific\u2014exposure, time, position\u2014and the reader should feel that economy.",
+  "pacing_effect": "Time dilates at decision points and compresses during execution\u2014jurisdictional boundaries splitting authority mid-conversation makes every choice feel slower than the action it produces. The reader should experience the weight of each decision against the speed of its consequence."
 }
