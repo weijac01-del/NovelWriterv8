@@ -340,6 +340,9 @@ function ChapterPacketEditorPanel({
               <p className="text-xs text-muted" style={{ marginTop: '0.25rem' }}>
                 Compose initiates from Planning Studio and routes the generated chapter draft to Writing Studio.
               </p>
+              <p className="text-xs text-muted" style={{ marginTop: '0.25rem' }}>
+                Deferred: partial-chapter composition is not available in this release.
+              </p>
             </div>
             <div>
               <button
@@ -353,6 +356,9 @@ function ChapterPacketEditorPanel({
               </button>
               <p className="text-xs text-muted" style={{ marginTop: '0.25rem' }}>
                 Refresh from current downstream-driving planning versions. Planning Studio initiates; prose editing remains in Writing Studio.
+              </p>
+              <p className="text-xs text-muted" style={{ marginTop: '0.25rem' }}>
+                Deferred: Flow Through currently replaces/regenerates the full chapter and does not migrate manual edits automatically.
               </p>
             </div>
             {!staleQueueEntry ? (
@@ -863,7 +869,7 @@ export function PlanningHubPage() {
             />
           ) : (staleQueueQuery.data?.chapters ?? []).length === 0 ? (
             <p className="text-sm text-muted" data-testid="planning-stale-queue-empty">
-              No impacted, stale, or conflicting AI-composed chapters.
+              No impacted, stale, or conflicting AI-composed or AI-refreshed chapters.
             </p>
           ) : (
             <div style={{ display: 'grid', gap: 8 }}>

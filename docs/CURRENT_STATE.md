@@ -84,7 +84,8 @@ Use it for what is live now. Do not use it as architecture canon or historical a
   - `CompositionRunRecord.status` is `'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'`.
   - `ComposeChapterResponse.version_id` is the canonical stable version identifier (not `chapter_draft_version_id`).
 
-- **Not yet implemented as part of this slice**: automatic edit migration, partial-chapter composition, batch refresh execution.
+- **Not yet implemented as part of this slice**: automatic edit migration, partial-chapter composition, and batch refresh execution.
+- Deferred capabilities are explicitly surfaced in Planning Studio copy: Flow Through remains full-chapter replace/regenerate and does not imply automatic manual-edit migration; partial-chapter composition is called out as deferred.
 
 
 ### Writing Studio implementation truth

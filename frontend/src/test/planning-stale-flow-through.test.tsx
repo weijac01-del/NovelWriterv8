@@ -211,11 +211,24 @@ describe('Planning Studio stale queue and Flow Through', () => {
     await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
   });
 
+  it('surfaces explicit deferred capability notes for composition and Flow Through', async () => {
+    renderWithProviders(<PlanningHubPage />);
+    await screen.findByTestId('planning-document-item-chapter-packet:CHPK-1');
+    expect(
+      screen.getByText(/partial-chapter composition is not available in this release/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/does not migrate manual edits automatically/i),
+    ).toBeInTheDocument();
+  });
+
   it('shows empty queue state', async () => {
     const { getPlanningStaleQueue } = await import('../api/client');
     vi.mocked(getPlanningStaleQueue).mockResolvedValueOnce({ project_id: 'PROJ-001', count: 0, chapters: [] } as never);
     renderWithProviders(<PlanningHubPage />);
-    expect(await screen.findByTestId('planning-stale-queue-empty')).toBeInTheDocument();
+    const empty = await screen.findByTestId('planning-stale-queue-empty');
+    expect(empty).toBeInTheDocument();
+    expect(empty).toHaveTextContent(/AI-composed or AI-refreshed/i);
   });
 
   it('shows queue error state', async () => {

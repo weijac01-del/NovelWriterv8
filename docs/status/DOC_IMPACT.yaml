@@ -2,20 +2,17 @@ result: current_state_updated
 current_state_updated: true
 active_issues_updated: false
 current_state_sections:
-  - "Planning Studio implementation truth"
+  - "Composition infrastructure implementation truth (Frontend shared contracts / deferred scope notes)"
 active_issues_changes: []
-justification: >
-  CURRENT_STATE was stale after PR #38 merged before PR #37. The merged code
-  already supports Planning Studio stale-queue rendering, Compose Chapter
-  initiation, chapter-scoped compose/refresh run recovery, refresh preflight,
-  and Flow Through initiation, but CURRENT_STATE still incorrectly said the
-  Compose Chapter affordance was present-but-disabled and still listed Planning
-  Studio compose-button enablement as not yet implemented. This doc-only cleanup
-  repairs contributor-facing implementation truth.
+justification: "This PR changed live Planning Studio writer-facing copy to explicitly surface deferred Flow Through/partial-compose behavior and updated CURRENT_STATE to reflect that truth; integration and UI tests were also added/updated."
 related_code_paths:
-  - frontend/src/pages/PlanningHubPage.tsx
-  - frontend/src/api/client.ts
-  - frontend/src/types/api.ts
-  - frontend/src/test/planning-stale-flow-through.test.tsx
-  - docs/CURRENT_STATE.md
-  - docs/status/DOC_IMPACT.yaml
+  - "docs/CURRENT_STATE.md"
+  - "frontend/src/pages/PlanningHubPage.tsx"
+  - "frontend/src/test/planning-stale-flow-through.test.tsx"
+  - "tests/test_stale_flow_integration.py"
+verification_summary:
+  - "pytest tests/test_stale_flow_integration.py -q"
+  - "pytest tests/test_web_app.py -k \"compose or refresh or stale_queue or stale_state or provenance or revert\" -q"
+  - "npm test --prefix frontend -- src/test/planning-stale-flow-through.test.tsx src/test/workstation-deeplink.test.tsx src/test/workstation-page.test.tsx"
+  - "Manual QA: not performed in this pass; no manual integrated QA completion is claimed."
+  - "python scripts/check_doc_impact.py"
