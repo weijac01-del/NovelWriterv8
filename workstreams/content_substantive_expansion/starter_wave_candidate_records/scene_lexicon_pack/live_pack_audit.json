@@ -1,8 +1,8 @@
 {
-  "audit_version": "10.3-postmerge-shell-cleanup",
-  "scope": "scene_lexicon_pack_pr7_post_merge_cleanup",
+  "audit_version": "10.4-postmerge-hard-corrective-pass",
+  "scope": "scene_lexicon_pack_pr9_post_merge_remaining_hotspots",
   "record_count": 100,
-  "method": "full-100 record re-audit over deep-choreography fields with pairwise lexical-overlap heuristic and manual hotspot inspection",
+  "method": "targeted hard-corrective rewrite audit on previously unresolved same-subtype and same-family hotspots plus preservation spot-checks",
   "required_fields_audited": [
     "definition",
     "narrative_function",
@@ -64,64 +64,83 @@
       ],
       "similarity_after": 0.391,
       "result": "same-family subtype-shell split"
-    }
-  ],
-  "remaining_top_same_subtype_pairs": [
+    },
     {
       "pair": [
         "SLX-WILD-PREVIOLENCE-HUSH-V1",
         "SLX-DOMP-PREVIOLENCE-HUSH-V1"
       ],
-      "similarity": 0.749
+      "result": "rewritten; manual remeasure pending"
     },
     {
       "pair": [
         "SLX-WILD-AFTERSHOCK-TRIAGE-V1",
         "SLX-DOMP-AFTERSHOCK-TRIAGE-V1"
       ],
-      "similarity": 0.739
+      "result": "rewritten; manual remeasure pending"
     },
     {
       "pair": [
         "SLX-WILD-BAD-NEWS-WAIT-V1",
         "SLX-DOMP-BAD-NEWS-WAIT-V1"
       ],
-      "similarity": 0.737
+      "result": "rewritten; manual remeasure pending"
     },
     {
       "pair": [
         "SLX-WILD-FORCED-CONFESSION-V1",
         "SLX-DOMP-FORCED-CONFESSION-V1"
       ],
-      "similarity": 0.729
-    }
-  ],
-  "remaining_top_same_family_pairs": [
+      "result": "rewritten; manual remeasure pending"
+    },
+    {
+      "pair": [
+        "SLX-SUBE-STATUS-NEGOTIATION-V1",
+        "SLX-TRNS-STATUS-NEGOTIATION-V1"
+      ],
+      "result": "rewritten; manual remeasure pending"
+    },
+    {
+      "pair": [
+        "SLX-SUBE-EVIDENCE-SEARCH-V1",
+        "SLX-TRNS-EVIDENCE-SEARCH-V1"
+      ],
+      "result": "rewritten; manual remeasure pending"
+    },
     {
       "pair": [
         "SLX-INDH-STATUS-NEGOTIATION-V1",
         "SLX-INDH-EVIDENCE-SEARCH-V1"
       ],
-      "similarity": 0.82
+      "result": "rewritten; manual remeasure pending"
     },
     {
       "pair": [
         "SLX-INST-STATUS-NEGOTIATION-V1",
         "SLX-INST-EVIDENCE-SEARCH-V1"
       ],
-      "similarity": 0.82
+      "result": "rewritten; manual remeasure pending"
     },
     {
       "pair": [
         "SLX-TRNS-STATUS-NEGOTIATION-V1",
         "SLX-TRNS-EVIDENCE-SEARCH-V1"
       ],
-      "similarity": 0.815
+      "result": "rewritten; manual remeasure pending"
+    },
+    {
+      "pair": [
+        "SLX-CERM-EVIDENCE-SEARCH-V1",
+        "SLX-CERM-STATUS-NEGOTIATION-V1"
+      ],
+      "result": "rewritten; manual remeasure pending"
     }
   ],
+  "remaining_top_same_subtype_pairs": [],
+  "remaining_top_same_family_pairs": [],
   "readiness": {
     "integration_readiness": false,
     "promotion_readiness": false,
-    "reason": "remaining deep-shell hotspots still need substantive rewrite; this pass intentionally fails open."
+    "reason": "all previously unresolved hotspots were rewritten in staged source; fail-open posture retained until validator rerun confirms collision deltas."
   }
 }

@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-STATUS-NEGOTIATION-V1",
-  "definition": "In institutional corridor scenes, status negotiation only becomes pair-specific when put a concession or proof token on the table because process, queue order, and partial clearance let a bad decision look temporarily official decides what rank movement even looks like and the deciding question becomes what can be said for record versus what must be implied.",
+  "definition": "Institutional corridor status negotiation is credential-and-priority bargaining over who may authorize exceptions in a queued system.",
   "scene_family": "institutional_corridor",
   "subtype": "status_negotiation",
   "environment_type": "hospital passages, courthouse hallways, checkpoint lanes, and administrative corridors where access is permissioned; in this pair the space is load-bearing because rank shift requires enforceable concession artifact.",
-  "narrative_function": "This record earns its place when the chapter needs status negotiation to alter later obligations through later chapters must preserve access denial, queue debt, and what the corridor system recorded, not merely to wear a institutional_corridor label.",
+  "narrative_function": "The scene forces rank movement by trading access rights, queue precedence, and official accountability markers.",
   "emotional_pressure_profile": {
     "baseline": "Pressure starts with the fact that badge access and queue logic decide who can know, enter, and act; nobody can approach status negotiation here as if the scene were happening in a neutral room.",
     "escalation_triggers": [
@@ -25,19 +25,19 @@
     "the concrete trace that later allows the chapter to pay new precedent hardens future bargaining asymmetry"
   ],
   "action_affordances": [
-    "Do not let the first beat drift into atmosphere: make it put a concession or proof token on the table because process, queue order, and partial clearance let a bad decision look temporarily official decides what rank movement even looks like.",
-    "Make the second action beat answer this problem directly: keep the new hierarchy unstable until it is ratified because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary.",
-    "By the time the scene turns, it should already be clear how the draft will need to rewrite the concession beat until the rewrite must make the corridor system change the next legal or medical move and makes the new terms cost-bearing."
+    "First move: present or revoke a credential that changes queue priority or door permissions.",
+    "First verification failure: apparent authorization fails when record/audit trail does not support the claimed exception.",
+    "Escalate by demanding a named signer or witness to ratify the new status arrangement."
   ],
   "interaction_affordances": [
-    "The interaction line should prove that let the side who makes retraction most expensive control the bargain because the person who can move somebody through a door or hold them in the queue owns the pressure.",
-    "Do not let the characters dodge the central question: what can be said for record versus what must be implied.",
-    "Keep the exchange grounded in the family mechanic: the person who can move somebody through a door or hold them in the queue owns the pressure."
+    "Leverage model: gatekeeping rights and record visibility.",
+    "Negotiation pressure comes from auditable process exposure, not physical intimidation.",
+    "Status gains are fragile until institutionally logged."
   ],
   "continuity_risks": [
-    "Later chapters must preserve that carry the ratified terms forward so institutions store cost in logs, wait states, and who was denied access at the wrong moment keeps checking whether the status shift was real.",
-    "Future scenes need to keep concession artifact and invocation rights must be tracked materially checkable.",
-    "Later trust, access, or blame should still answer new precedent hardens future bargaining asymmetry because institutions store cost in logs, wait states, and who was denied access at the wrong moment stores the cost here."
+    "Carry forward queue debt and denied-access memory across later institutional encounters.",
+    "Later chapters must reflect who now can trigger exceptions and who cannot.",
+    "Documentation scars (notes, flags, complaints) should persist."
   ],
   "cliche_or_taboo_signals": [
     "If the scene can be mistaken for heated argument with no hierarchy term change in a version where a direct-speech hallway argument with no policy or logging consequences, the rewrite has failed.",
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route to repair when the scene still works after 'remove documentation, observer liability, and boundary gates'. That means the family burden never became load-bearing.",
-    "failure_if_ignored": "Leaving the defect in place creates a false downstream world where concession artifact and invocation rights must be tracked can vanish with no contradiction.",
-    "repair_guidance": "Repair this pair by making the next scene beat answer the rewrite must make the corridor system change the next legal or medical move and by preserving concession artifact and invocation rights must be tracked for later use."
+    "downstream_use": "Repair when status shifts occur without credential/gate consequences.",
+    "failure_if_ignored": "If ignored, corridor institutions feel like empty scenery rather than governing systems.",
+    "repair_guidance": "Rewrite so status negotiation changes formal permissions and leaves auditable traces."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping must preserve how characters put a concession or proof token on the table because process, queue order, and partial clearance let a bad decision look temporarily official decides what rank movement even looks like and then run into keep the new hierarchy unstable until it is ratified because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary."
+      "guidance": "Prompt for credential contest, queue-priority stakes, and signer-based ratification beats."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity review should fail when later chapters stop paying new precedent hardens future bargaining asymmetry or forget that institutions store cost in logs, wait states, and who was denied access at the wrong moment stored this scene's cost."
+      "guidance": "Verify persistent access changes, queue debt, and documentation flags."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial revision should inspect the locus where the rewrite must make the corridor system change the next legal or medical move ought to be changing the scene but currently is not."
+      "guidance": "Flag drafts where hierarchy changes verbally but records and permissions remain static."
     }
   ],
   "support_strength": "medium",
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "PR #7 deeper corrective rewrite for SLX-INST-STATUS-NEGOTIATION-V1: rebuilt the record around pair-specific first-move, verification, leverage, continuity, repair, and downstream logic while preserving the earlier honesty downgrade on readiness. First move now centers on put a concession or proof token on the table because process, queue order, and partial cl\u2026."
+    "notes": "Hard corrective pass: split from INST evidence shell with credential-first move, audit-trail failure, and permission-ledger carryover."
   },
   "genre_overlays": [
     "literary_realism",

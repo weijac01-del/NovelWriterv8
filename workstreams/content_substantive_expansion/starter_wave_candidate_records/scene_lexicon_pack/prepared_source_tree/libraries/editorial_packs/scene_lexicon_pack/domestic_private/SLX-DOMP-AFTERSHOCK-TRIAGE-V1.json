@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-AFTERSHOCK-TRIAGE-V1",
-  "definition": "The non-portable version of aftershock triage here is the one where home routines and family roles let somebody delay action without looking like they are delaying it shapes the first move, keep the full cost invisible in the moment because room ownership, privacy, and kin deference stop a clean cross-check shapes the second, and who can overrule whom inside the home settles the result.",
+  "definition": "Domestic aftershock triage is about allocating care, secrecy, and household function after a crisis when caretaking roles conflict.",
   "scene_family": "domestic_private",
   "subtype": "aftershock_triage",
   "environment_type": "kitchens, bedrooms, stairwells, garages, and other home spaces where intimacy and routine create tactical force; in this pair the space is load-bearing because stabilization order must explicitly defer someone/something.",
-  "narrative_function": "Bring this pair in once the scene needs stabilization order must explicitly defer someone/something but the room's real question is who can overrule whom inside the home. If the swap 'transpose the scene into a neutral operations room with no family ties' leaves the same outcome standing, the draft is still fake-portable.",
+  "narrative_function": "The scene forces a care hierarchy that also redistributes emotional loyalty and practical authority inside the home.",
   "emotional_pressure_profile": {
     "baseline": "Before anyone acts, the scene is already skewed: home routines and family roles let somebody delay action without looking like they are delaying it, room ownership, privacy, and kin deference stop a clean cross-check, and who can overrule whom inside the home are all operating before the dialogue begins.",
     "escalation_triggers": [
@@ -25,19 +25,19 @@
     "the concrete trace that later allows the chapter to pay deprioritized need accumulates downstream cost"
   ],
   "action_affordances": [
-    "Start the scene where characters have to force somebody to rank losses immediately because home routines and family roles let somebody delay action without looking like they are delaying it does not allow equal rescue, not where they merely describe the pressure.",
-    "The record fails if the draft skips the fact that keep the full cost invisible in the moment because room ownership, privacy, and kin deference stop a clean cross-check.",
-    "The scene's turn should leave behind a concrete defect unless the draft can already rewrite the first ranking decision until the rewrite must make the home change who is allowed to overrule whom and leaves a visible sacrifice ledger."
+    "First move: assign caretaker roles and physically separate spaces (quiet room, medication station, witness room).",
+    "First verification failure: the apparently stable person is actually decompensating because private symptoms were hidden.",
+    "Third beat: choose whose needs are deferred to preserve household coherence or child safety."
   ],
   "interaction_affordances": [
-    "Let authority redistribute according to let authority settle on whoever can justify the next omission because the person who controls the house rule, key item, or emotional permission controls the scene.",
-    "Write one interaction pivot that only works because the room keeps asking who can overrule whom inside the home.",
-    "The social geometry is wrong unless the scene keeps proving that the person who controls the house rule, key item, or emotional permission controls the scene."
+    "Leverage belongs to whoever controls caregiving routines and trusted contact lists.",
+    "Conflict centers on who is allowed to decide for incapacitated or panicked members.",
+    "Status can shift to the least authoritative character if they become logistical anchor."
   ],
   "continuity_risks": [
-    "The downstream book has to keep paying for this scene through the fact that carry the deferred queue forward so domestic memory stores blame in habits, grudges, and repeated access to the same rooms keeps naming who was left waiting.",
-    "The story should still be able to verify that deferred queue and rationale must remain visible.",
-    "The long tail of the scene should be deprioritized need accumulates downstream cost, carried forward through domestic memory stores blame in habits, grudges, and repeated access to the same rooms."
+    "Later chapters must carry changed caregiver hierarchy and resentment from deferred care.",
+    "Household systems (sleep, meds, supervision) need visible persistent changes.",
+    "The person forced into false-stability performance must show delayed fallout."
   ],
   "cliche_or_taboo_signals": [
     "Reject the version that still reads like everyone helped immediately with no sacrifice ledger in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs.",
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Treat the record as broken if the family swap test leaves stabilization order must explicitly defer someone/something functioning the same way.",
-    "failure_if_ignored": "Leaving the defect in place creates a false downstream world where deferred queue and rationale must remain visible can vanish with no contradiction.",
-    "repair_guidance": "Repair this pair by making the next scene beat answer the rewrite must make the home change who is allowed to overrule whom and by preserving deferred queue and rationale must remain visible for later use."
+    "downstream_use": "Repair if triage can be removed without altering household role distribution in later scenes.",
+    "failure_if_ignored": "If ignored, domestic aftermath reads static and betrays the severity of prior collapse.",
+    "repair_guidance": "Rewrite to make care allocation decisions rewire home responsibilities and relational allegiance."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping must preserve how characters force somebody to rank losses immediately because home routines and family roles let somebody delay action without looking like they are delaying it does not allow equal rescue and then run into keep the full cost invisible in the moment because room ownership, privacy, and kin deference stop a clean cross-check."
+      "guidance": "Prompt with caregiver assignment, room partitioning, and hidden-symptom reveal beats."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity review should fail when later chapters stop paying deprioritized need accumulates downstream cost or forget that domestic memory stores blame in habits, grudges, and repeated access to the same rooms stored this scene's cost."
+      "guidance": "Check that new care routines and role resentment persist across subsequent chapters."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial revision should inspect the locus where the rewrite must make the home change who is allowed to overrule whom ought to be changing the scene but currently is not."
+      "guidance": "Flag any triage scene where household authority remains unchanged after crisis sorting."
     }
   ],
   "support_strength": "medium",
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "PR #7 deeper corrective rewrite for SLX-DOMP-AFTERSHOCK-TRIAGE-V1: rebuilt the record around pair-specific first-move, verification, leverage, continuity, repair, and downstream logic while preserving the earlier honesty downgrade on readiness. First move now centers on force somebody to rank losses immediately because home routines and family roles let some\u2026."
+    "notes": "Hard corrective pass: separated from wilderness triage by making first move caretaker allocation, hidden-symptom failure, and role-rewiring debt."
   },
   "genre_overlays": [
     "literary_realism",

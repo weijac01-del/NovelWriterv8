@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-FORCED-CONFESSION-V1",
-  "definition": "Write forced confession in wilderness exposure terrain as a scene where close the speaker's cleaner exits by turning distance, weather noise, and terrain misread let a bad call look briefly plausible into leverage instead of threat display; otherwise the family burden never actually changes outcome.",
+  "definition": "Wilderness forced confession is a survival-credibility scene where admission is compelled to recalculate route risk and group viability.",
   "scene_family": "wilderness_exposure",
   "subtype": "forced_confession",
   "environment_type": "ridge lines, forests, shorelines, canyons, and open ground where weather, distance, and terrain stay load-bearing; in this pair the space is load-bearing because speech is extracted by leverage under constrained alternatives.",
-  "narrative_function": "Bring this pair in once the scene needs speech is extracted by leverage under constrained alternatives but the room's real question is how exposure clocks rewrite what is affordable. If the swap 'relocate to controlled environment with immediate support access' leaves the same outcome standing, the draft is still fake-portable.",
+  "narrative_function": "Confession here is not moral catharsis; it is an emergency data correction required before movement decisions.",
   "emotional_pressure_profile": {
     "baseline": "Before anyone acts, the scene is already skewed: distance, weather noise, and terrain misread let a bad call look briefly plausible, sightlines, footing, and exposure keep proof partial until the cost is already arriving, and how exposure clocks rewrite what is affordable are all operating before the dialogue begins.",
     "escalation_triggers": [
@@ -25,19 +25,19 @@
     "the moment the environment makes resource triage outranks preference feel unavoidable"
   ],
   "action_affordances": [
-    "Start the scene where characters have to close the speaker's cleaner exits by turning distance, weather noise, and terrain misread let a bad call look briefly plausible into leverage instead of threat display, not where they merely describe the pressure.",
-    "The record fails if the draft skips the fact that make sincerity impossible to test cleanly because sightlines, footing, and exposure keep proof partial until the cost is already arriving.",
-    "The scene's turn should leave behind a concrete defect unless the draft can already rewrite the coercive exchange until the rewrite must make terrain or weather change the next available tactic and changes the price of silence."
+    "First move: demand disclosure of hidden capability, injury, sabotage, or map knowledge before committing route.",
+    "First verification failure: assumed confession completeness fails when environmental evidence contradicts the story.",
+    "Escalate by conditioning rescue cooperation on verifiable admission details."
   ],
   "interaction_affordances": [
-    "Let authority redistribute according to put pressure on the listener's alternatives because the person who best reads ground, weather, or route viability controls the pressure decides whether silence can survive.",
-    "Write one interaction pivot that only works because the room keeps asking how exposure clocks rewrite what is affordable.",
-    "The social geometry is wrong unless the scene keeps proving that the person who best reads ground, weather, or route viability controls the pressure."
+    "Leverage belongs to whoever can deny mobility support or navigation trust.",
+    "Interrogation is bounded by immediate survival needs and environmental countdowns.",
+    "Group legitimacy shifts toward transparent risk accounting rather than social forgiveness."
   ],
   "continuity_risks": [
-    "The downstream book has to keep paying for this scene through the fact that carry forward the admission terms so exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain keeps the confession weaponizable.",
-    "The story should still be able to verify that leverage source and concession exchange must be traceable.",
-    "The long tail of the scene should be confession terms create repayable or weaponizable obligation, carried forward through exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain."
+    "Carry a credibility index affecting who leads, scouts, or handles critical tools later.",
+    "Later scenes must preserve that confession altered allocation of safety resources.",
+    "Unresolved confession fragments remain live threats in planning dialogue."
   ],
   "cliche_or_taboo_signals": [
     "Reject the version that still reads like therapeutic release masquerading as coercion in a version where an exposed setting written like comfortable indoor dialogue.",
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Treat the record as broken if the family swap test leaves speech is extracted by leverage under constrained alternatives functioning the same way.",
-    "failure_if_ignored": "Unrepaired, the story will stop paying confession terms create repayable or weaponizable obligation even though exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain should still be carrying it.",
-    "repair_guidance": "Rewrite the beat flagged by 'Rewrite when the first decisive beat ignores that communication/navigation uncertainty changes coordination while speech is extracted by leverage under constrained alternatives is still presented as solved'. Put the burden back on close the speaker's cleaner exits by turning distance, weather noise, and terrain misread let a bad call look briefly plausible into leverage instead of threat display and make sincerity impossible to test cleanly because sightlines, footing, and exposure keep proof partial until the cost is already arriving so the room, not just the wording, changes outcome."
+    "downstream_use": "Repair when confession does not change route authority or risk assignments.",
+    "failure_if_ignored": "If ignored, future trust and command choices lose causal grounding.",
+    "repair_guidance": "Rewrite so compelled admission directly modifies survival protocol in the next scene."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Generated scene plans should keep how exposure clocks rewrite what is affordable as the deciding question and should not flatten the beat into therapeutic release masquerading as coercion in a version where an exposed setting written like comfortable indoor dialogue."
+      "guidance": "Frame confession as prerequisite for movement authorization and task assignment."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm leverage source and concession exchange must be traceable and show how resource triage outranks preference altered later decisions."
+      "guidance": "Confirm admitted facts alter later hazard planning and leadership legitimacy."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Target the first paragraph that no longer proves close the speaker's cleaner exits by turning distance, weather noise, and terrain misread let a bad call look briefly plausible into leverage instead of threat display or make sincerity impossible to test cleanly because sightlines, footing, and exposure keep proof partial until the cost is already arriving. That is where portability usually sneaks back in."
+      "guidance": "Flag versions where confession resolves emotionally but leaves operational risk unchanged."
     }
   ],
   "support_strength": "medium",
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Current pass for SLX-WILD-FORCED-CONFESSION-V1: re-audited deeper shell reuse, then rewrote the record so the verification failure now turns on make sincerity impossible to test cleanly because sightlines, footing, and exposure keep proof\u2026 and the downstream debt turns on carry forward the admission terms so exposure stores cost in exhaustion, lost route confidence\u2026."
+    "notes": "Hard corrective pass: recast forced confession as survival-credibility recalibration with evidence contradiction failure and command-debt carryover."
   },
   "genre_overlays": [
     "literary_realism",

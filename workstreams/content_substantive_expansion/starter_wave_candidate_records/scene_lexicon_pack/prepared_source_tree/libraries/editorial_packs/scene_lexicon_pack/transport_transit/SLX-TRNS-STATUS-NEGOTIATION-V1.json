@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-STATUS-NEGOTIATION-V1",
-  "definition": "The non-portable version of status negotiation here is the one where departures, arrivals, and car splits let somebody exploit a short-lived movement window shapes the first move, keep the new hierarchy unstable until it is ratified because the next stop, platform split, or closed door keeps the truth from being tested in the same beat shapes the second, and what changes when the next stop arrives settles the result.",
+  "definition": "Transit status negotiation is schedule leverage bargaining where rank is won by controlling transfer timing, tickets, and witness flow.",
   "scene_family": "transport_transit",
   "subtype": "status_negotiation",
   "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure; in this pair the space is load-bearing because rank shift requires enforceable concession artifact.",
-  "narrative_function": "Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics. Here the scene only works once put a concession or proof token on the table because departures, arrivals, and car splits let somebody exploit a short-lived movement window decides what rank movement even looks like and keep the new hierarchy unstable until it is ratified because the next stop, platform split, or closed door keeps the truth from being tested in the same beat both become visible on-page.",
+  "narrative_function": "The scene forces participants to negotiate who can commit others to a departure, delay, or forced disembark.",
   "emotional_pressure_profile": {
     "baseline": "Baseline tension comes from departures, arrivals, and car splits let somebody exploit a short-lived movement window colliding with rank shift requires enforceable concession artifact, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
@@ -25,19 +25,19 @@
     "the concrete trace that later allows the chapter to pay new precedent hardens future bargaining asymmetry"
   ],
   "action_affordances": [
-    "The action field should open by proving that characters must put a concession or proof token on the table because departures, arrivals, and car splits let somebody exploit a short-lived movement window decides what rank movement even looks like.",
-    "The next beat has to show that keep the new hierarchy unstable until it is ratified because the next stop, platform split, or closed door keeps the truth from being tested in the same beat.",
-    "The action line is not complete until the scene has forced a later rewrite target to rewrite the concession beat until the rewrite must make the next threshold or departure change the outcome and makes the new terms cost-bearing."
+    "First move: stake status on control of a departure artifact (ticket, boarding code, platform access).",
+    "First verification failure: promised authority collapses when service change or gate reassignment voids that control.",
+    "Escalate by forcing a public commit at a threshold that will immediately strand someone if refused."
   ],
   "interaction_affordances": [
-    "If the exchange stays generic, the pair has failed; the real pressure source is that let the side who makes retraction most expensive control the bargain because the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure.",
-    "At least one beat should turn on what changes when the next stop arrives rather than on free-floating emotion.",
-    "The room should keep redistributing who may interrupt, overrule, or withdraw because the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure."
+    "Leverage model: control of timing windows and movement permissions across thresholds.",
+    "Dialogue exploits crowd churn and rotating witnesses; reputational pressure is time-boxed.",
+    "Status holds only until the next transit state change."
   ],
   "continuity_risks": [
-    "Do not let the aftermath erase the fact that carry the ratified terms forward so transit stores cost in missed windows, rotating witnesses, and the route that kept moving keeps checking whether the status shift was real.",
-    "Continuity drifts if the narrative stops proving that concession artifact and invocation rights must be tracked.",
-    "A truthful aftermath keeps new precedent hardens future bargaining asymmetry live rather than treating the scene as disposable atmosphere."
+    "Carry forward who was stranded, rushed, or publicly subordinated at a transit threshold.",
+    "Later chapters must preserve reputation effects among witnesses from the same route network.",
+    "Lost or reassigned travel privileges should remain active debt."
   ],
   "cliche_or_taboo_signals": [
     "Treat heated argument with no hierarchy term change in a version where an off-route conversation where timing stakes stay unchanged as a hard regression signal.",
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send this draft to repair if the first usable move can be transplanted out of transport-transit node without altering consequence.",
-    "failure_if_ignored": "Leaving the defect in place creates a false downstream world where concession artifact and invocation rights must be tracked can vanish with no contradiction.",
-    "repair_guidance": "Repair this pair by making the next scene beat answer the rewrite must make the next threshold or departure change the outcome and by preserving concession artifact and invocation rights must be tracked for later use."
+    "downstream_use": "Repair when status conflict works identically without timetable pressure or threshold controls.",
+    "failure_if_ignored": "If ignored, transit scenes lose their unique coercive clock and become static debate.",
+    "repair_guidance": "Rewrite so status claims succeed or fail through immediate schedule/threshold consequences."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping must preserve how characters put a concession or proof token on the table because departures, arrivals, and car splits let somebody exploit a short-lived movement window decides what rank movement even looks like and then run into keep the new hierarchy unstable until it is ratified because the next stop, platform split, or closed door keeps the truth from being tested in the same beat."
+      "guidance": "Shape beats around departure artifacts, threshold decisions, and strand-risk outcomes."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity review should fail when later chapters stop paying new precedent hardens future bargaining asymmetry or forget that transit stores cost in missed windows, rotating witnesses, and the route that kept moving stored this scene's cost."
+      "guidance": "Track who incurred travel-privilege debt and witness-network reputation fallout."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial revision should inspect the locus where the rewrite must make the next threshold or departure change the outcome ought to be changing the scene but currently is not."
+      "guidance": "Revise scenes where transit status changes do not alter who can move when."
     }
   ],
   "support_strength": "medium",
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "PR #7 deeper corrective rewrite for SLX-TRNS-STATUS-NEGOTIATION-V1: rebuilt the record around pair-specific first-move, verification, leverage, continuity, repair, and downstream logic while preserving the earlier honesty downgrade on readiness. First move now centers on put a concession or proof token on the table because departures, arrivals, and car splits\u2026."
+    "notes": "Hard corrective pass: differentiated from subterranean status shell with timetable leverage, gate-failure verification, and strand-debt carryover."
   },
   "genre_overlays": [
     "literary_realism",

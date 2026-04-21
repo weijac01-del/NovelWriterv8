@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INDH-STATUS-NEGOTIATION-V1",
-  "definition": "Write status negotiation in industrial-hazardous site as a scene where put a concession or proof token on the table because safety language and task urgency can buy a short-lived pause even when the pause makes the site more dangerous decides what rank movement even looks like; otherwise the family burden never actually changes outcome.",
+  "definition": "Industrial-hazardous status negotiation is permit authority bargaining: rank shifts when someone can lawfully stop, vent, or restart dangerous systems.",
   "scene_family": "industrial_hazardous",
   "subtype": "status_negotiation",
   "environment_type": "plants, loading bays, fabrication floors, and high-risk work zones where procedure and bodily danger are inseparable; in this pair the space is load-bearing because rank shift requires enforceable concession artifact.",
-  "narrative_function": "Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics. Here the scene only works once put a concession or proof token on the table because safety language and task urgency can buy a short-lived pause even when the pause makes the site more dangerous decides what rank movement even looks like and keep the new hierarchy unstable until it is ratified because alarms, PPE, contamination rules, or shutdown ladders stop an immediate proof check both become visible on-page.",
+  "narrative_function": "The scene forces negotiators to trade legitimacy for immediate operational control under hazard escalation.",
   "emotional_pressure_profile": {
     "baseline": "Baseline tension comes from safety language and task urgency can buy a short-lived pause even when the pause makes the site more dangerous colliding with rank shift requires enforceable concession artifact, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
@@ -25,19 +25,19 @@
     "the concrete trace that later allows the chapter to pay new precedent hardens future bargaining asymmetry"
   ],
   "action_affordances": [
-    "The action field should open by proving that characters must put a concession or proof token on the table because safety language and task urgency can buy a short-lived pause even when the pause makes the site more dangerous decides what rank movement even looks like.",
-    "The next beat has to show that keep the new hierarchy unstable until it is ratified because alarms, PPE, contamination rules, or shutdown ladders stop an immediate proof check.",
-    "The action line is not complete until the scene has forced a later rewrite target to rewrite the concession beat until the rewrite must make hazard procedure decide whether the next beat is survivable and makes the new terms cost-bearing."
+    "First move: invoke or challenge a safety stop permit as the status token.",
+    "First verification failure: claimed authority is exposed as invalid when procedure cross-checks against active hazard state.",
+    "Escalate by making one party sign or voice an auditable override that cannot be quietly withdrawn."
   ],
   "interaction_affordances": [
-    "If the exchange stays generic, the pair has failed; the real pressure source is that let the side who makes retraction most expensive control the bargain because the worker who can halt the line, bypass a step, or name the real hazard controls the pressure.",
-    "At least one beat should turn on which safety step cannot be skipped without cascade cost rather than on free-floating emotion.",
-    "The room should keep redistributing who may interrupt, overrule, or withdraw because the worker who can halt the line, bypass a step, or name the real hazard controls the pressure."
+    "Leverage model: procedural liability and shutdown authority.",
+    "Status language is inseparable from who absorbs legal/physical risk of each command.",
+    "Concessions become binding through logs and witness operators."
   ],
   "continuity_risks": [
-    "Do not let the aftermath erase the fact that carry the ratified terms forward so the site records cost in skipped steps, exposed bodies, and machine-state consequences keeps checking whether the status shift was real.",
-    "Continuity drifts if the narrative stops proving that concession artifact and invocation rights must be tracked.",
-    "A truthful aftermath keeps new precedent hardens future bargaining asymmetry live rather than treating the scene as disposable atmosphere."
+    "Carry forward override liability and who owns resulting exposure incidents.",
+    "Later chapters must preserve changed command chain for hazardous operations.",
+    "Unratified concessions should create recurring compliance challenges."
   ],
   "cliche_or_taboo_signals": [
     "Treat heated argument with no hierarchy term change in a version where casual improvisation that somehow preserves safe outcomes as a hard regression signal.",
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send this draft to repair if the first usable move can be transplanted out of industrial-hazardous site without altering consequence.",
-    "failure_if_ignored": "Leaving the defect in place creates a false downstream world where concession artifact and invocation rights must be tracked can vanish with no contradiction.",
-    "repair_guidance": "Repair this pair by making the next scene beat answer the rewrite must make hazard procedure decide whether the next beat is survivable and by preserving concession artifact and invocation rights must be tracked for later use."
+    "downstream_use": "Repair when negotiation leaves permit authority and liability unchanged.",
+    "failure_if_ignored": "If ignored, industrial hierarchy shifts feel cosmetic and implausible.",
+    "repair_guidance": "Rewrite so status concessions are encoded in auditable safety authority changes."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping must preserve how characters put a concession or proof token on the table because safety language and task urgency can buy a short-lived pause even when the pause makes the site more dangerous decides what rank movement even looks like and then run into keep the new hierarchy unstable until it is ratified because alarms, ppe, contamination rules, or shutdown ladders stop an immediate proof check."
+      "guidance": "Prompt with stop/vent/restart authority conflict and auditable override decisions."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity review should fail when later chapters stop paying new precedent hardens future bargaining asymmetry or forget that the site records cost in skipped steps, exposed bodies, and machine-state consequences stored this scene's cost."
+      "guidance": "Track liability ownership, command-chain updates, and compliance disputes."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial revision should inspect the locus where the rewrite must make hazard procedure decide whether the next beat is survivable ought to be changing the scene but currently is not."
+      "guidance": "Flag scenes where hazard authority is discussed but never operationally reassigned."
     }
   ],
   "support_strength": "medium",
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "PR #7 deeper corrective rewrite for SLX-INDH-STATUS-NEGOTIATION-V1: rebuilt the record around pair-specific first-move, verification, leverage, continuity, repair, and downstream logic while preserving the earlier honesty downgrade on readiness. First move now centers on put a concession or proof token on the table because safety language and task urgency can\u2026."
+    "notes": "Hard corrective pass: separated from INDH evidence shell by making permit-authority exchange and liability ratification the forced change."
   },
   "genre_overlays": [
     "literary_realism",

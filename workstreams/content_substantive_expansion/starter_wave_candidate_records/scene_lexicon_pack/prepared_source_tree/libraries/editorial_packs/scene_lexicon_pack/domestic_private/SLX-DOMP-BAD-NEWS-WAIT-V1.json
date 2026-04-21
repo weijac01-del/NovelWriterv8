@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-BAD-NEWS-WAIT-V1",
-  "definition": "The non-portable version of bad-news wait here is the one where home routines and family roles let somebody delay action without looking like they are delaying it shapes the first move, delay confirmation long enough to matter because room ownership, privacy, and kin deference stop a clean cross-check shapes the second, and who can overrule whom inside the home settles the result.",
+  "definition": "Domestic bad-news wait is a managed-disclosure scene where someone controls timing of truth to preserve short-term family stability.",
   "scene_family": "domestic_private",
   "subtype": "bad_news_wait",
   "environment_type": "kitchens, bedrooms, stairwells, garages, and other home spaces where intimacy and routine create tactical force; in this pair the space is load-bearing because decisions under informational lag must carry real cost.",
-  "narrative_function": "Bring this pair in once the scene needs decisions under informational lag must carry real cost but the room's real question is who can overrule whom inside the home. If the swap 'transpose the scene into a neutral operations room with no family ties' leaves the same outcome standing, the draft is still fake-portable.",
+  "narrative_function": "The scene forces characters to choose between immediate honesty and protective sequencing of who learns what, and when.",
   "emotional_pressure_profile": {
     "baseline": "Before anyone acts, the scene is already skewed: home routines and family roles let somebody delay action without looking like they are delaying it, room ownership, privacy, and kin deference stop a clean cross-check, and who can overrule whom inside the home are all operating before the dialogue begins.",
     "escalation_triggers": [
@@ -25,19 +25,19 @@
     "the moment the environment makes domestic memory debt alters response speed feel unavoidable"
   ],
   "action_affordances": [
-    "Start the scene where characters have to make somebody commit before certainty arrives because home routines and family roles let somebody delay action without looking like they are delaying it keeps the answer just out of reach, not where they merely describe the pressure.",
-    "The record fails if the draft skips the fact that delay confirmation long enough to matter because room ownership, privacy, and kin deference stop a clean cross-check.",
-    "The scene's turn should leave behind a concrete defect unless the draft can already rewrite the earliest pre-confirmation choice until the rewrite must make the home change who is allowed to overrule whom rather than leaving the wait atmospheric."
+    "First move: set an information gate (who is told now, who is shielded, who must be present).",
+    "First verification failure: a reassuring explanation appears credible because key witness context is withheld.",
+    "Escalate when delayed disclosure collides with practical decisions already made on false assumptions."
   ],
   "interaction_affordances": [
-    "Let authority redistribute according to let the person who can force a pre-confirmation decision control the room because the person who controls the house rule, key item, or emotional permission controls the scene.",
-    "Write one interaction pivot that only works because the room keeps asking who can overrule whom inside the home.",
-    "The social geometry is wrong unless the scene keeps proving that the person who controls the house rule, key item, or emotional permission controls the scene."
+    "Leverage comes from emotional guardianship and control of communication channels.",
+    "Authority is contested over whether protection is care or manipulation.",
+    "Children/elders/dependents alter disclosure ethics and pace."
   ],
   "continuity_risks": [
-    "The downstream book has to keep paying for this scene through the fact that carry the promises made in ignorance so domestic memory stores blame in habits, grudges, and repeated access to the same rooms keeps charging interest on them.",
-    "The story should still be able to verify that pre-confirmation decisions must alter later options.",
-    "The long tail of the scene should be uncertainty commitments must be honored or broken later, carried forward through domestic memory stores blame in habits, grudges, and repeated access to the same rooms."
+    "Later chapters must remember the disclosure sequence and who was excluded.",
+    "Repair burden includes rebuilding consent around information flow, not just processing the news content.",
+    "Relationship trust should diverge between those protected and those managed."
   ],
   "cliche_or_taboo_signals": [
     "Reject the version that still reads like atmosphere-only waiting with no consequential choices in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs.",
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Treat the record as broken if the family swap test leaves decisions under informational lag must carry real cost functioning the same way.",
-    "failure_if_ignored": "Unrepaired, the story will stop paying uncertainty commitments must be honored or broken later even though domestic memory stores blame in habits, grudges, and repeated access to the same rooms should still be carrying it.",
-    "repair_guidance": "Rewrite the beat flagged by 'Rewrite when the first decisive beat ignores that privacy and room ownership change who can issue/receive instruction while decisions under informational lag must carry real cost is still presented as solved'. Put the burden back on make somebody commit before certainty arrives because home routines and family roles let somebody delay action without looking like they are delaying it keeps the answer just out of reach and delay confirmation long enough to matter because room ownership, privacy, and kin deference stop a clean cross-check so the room, not just the wording, changes outcome."
+    "downstream_use": "Repair when delayed disclosure could be swapped with generic suspense without changing family obligations.",
+    "failure_if_ignored": "If ignored, domestic trust arcs flatten because secrecy costs are never paid.",
+    "repair_guidance": "Rewrite to make disclosure order materially change later choices and accountability."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Generated scene plans should keep who can overrule whom inside the home as the deciding question and should not flatten the beat into atmosphere-only waiting with no consequential choices in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs."
+      "guidance": "Generate explicit disclosure ladders and consequences for each excluded participant."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm pre-confirmation decisions must alter later options and show how domestic memory debt alters response speed altered later decisions."
+      "guidance": "Track who learned what when, and ensure later consent conflicts reference that order."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Target the first paragraph that no longer proves make somebody commit before certainty arrives because home routines and family roles let somebody delay action without looking like they are delaying it keeps the answer just out of reach or delay confirmation long enough to matter because room ownership, privacy, and kin deference stop a clean cross-check. That is where portability usually sneaks back in."
+      "guidance": "Target scenes that treat waiting as mood rather than controlled information governance."
     }
   ],
   "support_strength": "medium",
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Current pass for SLX-DOMP-BAD-NEWS-WAIT-V1: re-audited deeper shell reuse, then rewrote the record so the verification failure now turns on delay confirmation long enough to matter because room ownership, privacy, and kin deference st\u2026 and the downstream debt turns on carry the promises made in ignorance so domestic memory stores blame in habits, grudges, and r\u2026."
+    "notes": "Hard corrective pass: split from wilderness wait by centering disclosure-gating first move and withheld-context verification failure."
   },
   "genre_overlays": [
     "literary_realism",

@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-SUBE-EVIDENCE-SEARCH-V1",
-  "definition": "In subterranean enclosed space scenes, evidence search only becomes pair-specific when decide what to touch, preserve, or risk because darkness, echo, and constrained routes let the wrong tactic survive just long enough to become costly changes which clue is still usable and the deciding question becomes what becomes unverifiable once orientation certainty drops.",
+  "definition": "Subterranean evidence search is a contamination-and-orientation extraction scene where clues degrade under touch, moisture, and misrouting.",
   "scene_family": "subterranean_enclosed",
   "subtype": "evidence_search",
   "environment_type": "basements, bunkers, shafts, catacombs, and underground rooms where enclosure governs every misstep; in this pair the space is load-bearing because retrieval plus interpretation must retain ambiguity and contamination risk.",
-  "narrative_function": "Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics. Here the scene only works once decide what to touch, preserve, or risk because darkness, echo, and constrained routes let the wrong tactic survive just long enough to become costly changes which clue is still usable and keep the clue provisional because limited light, broken orientation, and chokepoints keep proof partial and delayed both become visible on-page.",
+  "narrative_function": "It forces decisions about whether to preserve trace integrity or prioritize getting everyone back out.",
   "emotional_pressure_profile": {
     "baseline": "Baseline tension comes from darkness, echo, and constrained routes let the wrong tactic survive just long enough to become costly colliding with retrieval plus interpretation must retain ambiguity and contamination risk, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
@@ -25,19 +25,19 @@
     "the concrete trace that later allows the chapter to pay early inference debt must pressure later continuity"
   ],
   "action_affordances": [
-    "The action field should open by proving that characters must decide what to touch, preserve, or risk because darkness, echo, and constrained routes let the wrong tactic survive just long enough to become costly changes which clue is still usable.",
-    "The next beat has to show that keep the clue provisional because limited light, broken orientation, and chokepoints keep proof partial and delayed.",
-    "The action line is not complete until the scene has forced a later rewrite target to rewrite the first clue-handling beat until the rewrite must make enclosure change whether the scene can continue without breakdown and makes interpretation cost-bearing."
+    "First move: establish a minimal-contact search protocol tied to route markers and breathable time.",
+    "First verification failure: initial clue location is wrong because reflections/echoes misplace source direction.",
+    "Escalate by choosing between carrying fragile evidence and maintaining safe egress speed."
   ],
   "interaction_affordances": [
-    "If the exchange stays generic, the pair has failed; the real pressure source is that make status depend on who gets to name the clue's meaning because who knows the route, holds the light, or can deny the exit controls the social pressure.",
-    "At least one beat should turn on what becomes unverifiable once orientation certainty drops rather than on free-floating emotion.",
-    "The room should keep redistributing who may interrupt, overrule, or withdraw because who knows the route, holds the light, or can deny the exit controls the social pressure."
+    "Leverage model: whoever controls light discipline and route marking controls interpretive authority.",
+    "Disputes center on contamination risk versus urgency to exit.",
+    "Trust is earned by reproducible pathing, not confident interpretation alone."
   ],
   "continuity_risks": [
-    "Do not let the aftermath erase the fact that carry the inference chain and custody dispute so enclosure stores cost in fatigue, route memory, and who was trapped or misled underground keeps the first reading unstable.",
-    "Continuity drifts if the narrative stops proving that provenance and confidence disagreements must persist.",
-    "A truthful aftermath keeps early inference debt must pressure later continuity live rather than treating the scene as disposable atmosphere."
+    "Carry an evidence-custody map with route annotations into later investigative chapters.",
+    "Later scenes must preserve uncertainty about whether extraction altered or destroyed key trace.",
+    "Any rescue priority tradeoff should remain litigated in team dynamics."
   ],
   "cliche_or_taboo_signals": [
     "Treat perfect clue extraction with instant certainty in a version where an enclosed scene written like open-space clarity as a hard regression signal.",
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send this draft to repair if the first usable move can be transplanted out of subterranean enclosed space without altering consequence.",
-    "failure_if_ignored": "Leaving the defect in place creates a false downstream world where provenance and confidence disagreements must persist can vanish with no contradiction.",
-    "repair_guidance": "Repair this pair by making the next scene beat answer the rewrite must make enclosure change whether the scene can continue without breakdown and by preserving provenance and confidence disagreements must persist for later use."
+    "downstream_use": "Repair when clue handling is generic and ignores subterranean contamination/orientation constraints.",
+    "failure_if_ignored": "If ignored, evidence outcomes feel arbitrary and geography-free.",
+    "repair_guidance": "Rewrite to make route-marking and contamination control determine what evidence survives."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping must preserve how characters decide what to touch, preserve, or risk because darkness, echo, and constrained routes let the wrong tactic survive just long enough to become costly changes which clue is still usable and then run into keep the clue provisional because limited light, broken orientation, and chokepoints keep proof partial and delayed."
+      "guidance": "Prompt for path-marked search protocol, contamination choices, and egress-evidence tradeoffs."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity review should fail when later chapters stop paying early inference debt must pressure later continuity or forget that enclosure stores cost in fatigue, route memory, and who was trapped or misled underground stored this scene's cost."
+      "guidance": "Check persistence of custody-map disputes and altered-trace uncertainty."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial revision should inspect the locus where the rewrite must make enclosure change whether the scene can continue without breakdown ought to be changing the scene but currently is not."
+      "guidance": "Flag versions where evidence appears cleanly without route or handling consequences."
     }
   ],
   "support_strength": "medium",
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "PR #7 deeper corrective rewrite for SLX-SUBE-EVIDENCE-SEARCH-V1: rebuilt the record around pair-specific first-move, verification, leverage, continuity, repair, and downstream logic while preserving the earlier honesty downgrade on readiness. First move now centers on decide what to touch, preserve, or risk because darkness, echo, and constrained routes le\u2026."
+    "notes": "Hard corrective pass: split from transit evidence shell via contamination protocol first move, echo-misdirection failure, and custody-map continuity."
   },
   "genre_overlays": [
     "literary_realism",

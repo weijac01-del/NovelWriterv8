@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-WILD-PREVIOLENCE-HUSH-V1",
-  "definition": "The non-portable version of previolence hush here is the one where distance, weather noise, and terrain misread let a bad call look briefly plausible shapes the first move, prevent a clean read of intent because sightlines, footing, and exposure keep proof partial until the cost is already arriving shapes the second, and how exposure clocks rewrite what is affordable settles the result.",
+  "definition": "Previolence hush in wilderness exposure is a survival-reading scene: the first usable move is to relocate quietly to defensible ground before anyone names a threat, because wind, distance, and broken sightlines make spoken certainty late.",
   "scene_family": "wilderness_exposure",
   "subtype": "previolence_hush",
   "environment_type": "ridge lines, forests, shorelines, canyons, and open ground where weather, distance, and terrain stay load-bearing; in this pair the space is load-bearing because restraint cues must change actionable threat geometry.",
-  "narrative_function": "Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics. Here the scene only works once treat the silence as actionable data because distance, weather noise, and terrain misread let a bad call look briefly plausible hides danger inside stillness and prevent a clean read of intent because sightlines, footing, and exposure keep proof partial until the cost is already arriving both become visible on-page.",
+  "narrative_function": "Use this when the chapter needs silence to function as fieldcraft, not politeness. The key failure is misclassifying terrain signals as social awkwardness, which spends the only safe reposition window.",
   "emotional_pressure_profile": {
     "baseline": "Baseline tension comes from distance, weather noise, and terrain misread let a bad call look briefly plausible colliding with restraint cues must change actionable threat geometry, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
@@ -25,19 +25,19 @@
     "the moment the environment makes resource triage outranks preference feel unavoidable"
   ],
   "action_affordances": [
-    "The action field should open by proving that characters must treat the silence as actionable data because distance, weather noise, and terrain misread let a bad call look briefly plausible hides danger inside stillness.",
-    "The next beat has to show that prevent a clean read of intent because sightlines, footing, and exposure keep proof partial until the cost is already arriving.",
-    "The action line is not complete until the scene has forced a later rewrite target to rewrite the first quiet beat until the rewrite must make terrain or weather change the next available tactic and changes tactical positioning before violence starts."
+    "Open on silent repositioning toward cover, water, or elevation before direct confrontation language appears.",
+    "First verification failure is a false negative caused by echo, glare, or terrain masking that makes danger look absent.",
+    "Escalate by forcing a route choice that sacrifices retrieval of gear or evidence in order to keep bodies alive."
   ],
   "interaction_affordances": [
-    "If the exchange stays generic, the pair has failed; the real pressure source is that shift authority toward whoever reads the warning fastest because the person who best reads ground, weather, or route viability controls the pressure.",
-    "At least one beat should turn on how exposure clocks rewrite what is affordable rather than on free-floating emotion.",
-    "The room should keep redistributing who may interrupt, overrule, or withdraw because the person who best reads ground, weather, or route viability controls the pressure."
+    "Leverage belongs to whoever can read terrain and weather drift fastest, not the loudest speaker.",
+    "Trust shifts through nonverbal compliance (following hand signs, spacing, pace control), not debate wins.",
+    "A refusal to move is treated as an active threat contribution, immediately altering command legitimacy."
   ],
   "continuity_risks": [
-    "Do not let the aftermath erase the fact that carry the ignored warning forward so exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain keeps punishing the misread.",
-    "Continuity drifts if the narrative stops proving that threshold cues and failed de-escalation must be recorded.",
-    "A truthful aftermath keeps ignored warning creates targeted vulnerability later live rather than treating the scene as disposable atmosphere."
+    "Carry forward who ignored the quiet relocation cue; later chapters must show that person losing authority on outdoor risk calls.",
+    "The abandoned position or dropped supply must remain a concrete debt that constrains future movement.",
+    "Witness memory should preserve that silence was tactical communication, not emotional withdrawal."
   ],
   "cliche_or_taboo_signals": [
     "Treat stylized silence with no operational warning value in a version where an exposed setting written like comfortable indoor dialogue as a hard regression signal.",
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send this draft to repair if the first usable move can be transplanted out of wilderness exposure terrain without altering consequence.",
-    "failure_if_ignored": "Unrepaired, the story will stop paying ignored warning creates targeted vulnerability later even though exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain should still be carrying it.",
-    "repair_guidance": "Rewrite the beat flagged by 'Rewrite when the first decisive beat ignores that communication/navigation uncertainty changes coordination while restraint cues must change actionable threat geometry is still presented as solved'. Put the burden back on treat the silence as actionable data because distance, weather noise, and terrain misread let a bad call look briefly plausible hides danger inside stillness and prevent a clean read of intent because sightlines, footing, and exposure keep proof partial until the cost is already arriving so the room, not just the wording, changes outcome."
+    "downstream_use": "Route to repair when the opening move could be transplanted to an indoor argument without changing consequences.",
+    "failure_if_ignored": "If ignored, later danger scenes feel contrived because prior fieldcraft failures never price into trust and route planning.",
+    "repair_guidance": "Rewrite the first paragraph so a nonverbal relocation decision changes survivability before any explicit accusation is voiced."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Generated scene plans should keep how exposure clocks rewrite what is affordable as the deciding question and should not flatten the beat into stylized silence with no operational warning value in a version where an exposed setting written like comfortable indoor dialogue."
+      "guidance": "Prompt for terrain-read actions first (cover shift, spacing, line-of-sight checks), then dialogue as delayed consequence."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm threshold cues and failed de-escalation must be recorded and show how resource triage outranks preference altered later decisions."
+      "guidance": "Verify that ignored relocation cues create future command-friction and equipment-debt callbacks."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Target the first paragraph that no longer proves treat the silence as actionable data because distance, weather noise, and terrain misread let a bad call look briefly plausible hides danger inside stillness or prevent a clean read of intent because sightlines, footing, and exposure keep proof partial until the cost is already arriving. That is where portability usually sneaks back in."
+      "guidance": "Revise any draft where hush is aesthetic mood rather than actionable pre-contact warning behavior."
     }
   ],
   "support_strength": "medium",
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Current pass for SLX-WILD-PREVIOLENCE-HUSH-V1: re-audited deeper shell reuse, then rewrote the record so the verification failure now turns on prevent a clean read of intent because sightlines, footing, and exposure keep proof partial un\u2026 and the downstream debt turns on carry the ignored warning forward so exposure stores cost in exhaustion, lost route confidence\u2026."
+    "notes": "Hard corrective pass: rebuilt around silent relocation as first move, terrain-masking verification failure, fieldcraft leverage, and survivability debt."
   },
   "genre_overlays": [
     "literary_realism",
@@ -101,6 +101,6 @@
   "crowding_profile": "isolation making each person irreplaceable and suspect",
   "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
   "threat_profile": "distance from help making every injury potentially fatal",
-  "dialogue_effect": "Write the exchange so that spoken lines should feel late and overexpensive because the real negotiation already happened in silence under how exposure clocks rewrite what is affordable; in wilderness exposure terrain, speech should never feel detachable from the room's pressure system.",
-  "pacing_effect": "Let the scene's rhythm be controlled by tempo is set by weather turn, daylight edge, and what the body can still survive and let the turn arrive when tempo should stretch around the warning window and then collapse once delay converts to exposure debt proves somebody read it wrong."
+  "dialogue_effect": "Dialogue should arrive after movement decisions and sound like after-action correction, not primary decision-making.",
+  "pacing_effect": "Pacing stretches during signal interpretation, then snaps at the moment the safe path closes."
 }

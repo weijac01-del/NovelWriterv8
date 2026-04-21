@@ -1,9 +1,9 @@
 {
-  "manifest_version": "10.3-postmerge-shell-cleanup",
+  "manifest_version": "10.4-postmerge-hard-corrective-pass",
   "package": "scene_lexicon_pack",
   "status": "staged_rewrite_complete",
   "record_count": 100,
-  "pass_type": "post_merge_cleanup_for_pr7_remaining_shell_reuse",
+  "pass_type": "post_merge_cleanup_remaining_hotspots_hard_corrective",
   "objective": "remove remaining deep authored-shell reuse in staged scene_lexicon_pack hotspot pairs while keeping readiness withheld",
   "final_rewrite_completed": true,
   "promotion_readiness": false,
@@ -97,6 +97,86 @@
         "similarity_after_rewrite": 0.391,
         "review_disposition": "reworked_for_same_family_subtype_shell_split",
         "notes": "Ceremonial same-family pair no longer shares one chassis: triage now uses ranked rescue ledger while confession uses admissibility and official memory entry."
+      },
+      {
+        "pair": [
+          "SLX-WILD-PREVIOLENCE-HUSH-V1",
+          "SLX-DOMP-PREVIOLENCE-HUSH-V1"
+        ],
+        "review_disposition": "rewritten_for_cross_family_subtype_shell_split",
+        "notes": "Split first move, verification failure, leverage, continuity debt, repair path, and downstream editorial use."
+      },
+      {
+        "pair": [
+          "SLX-WILD-AFTERSHOCK-TRIAGE-V1",
+          "SLX-DOMP-AFTERSHOCK-TRIAGE-V1"
+        ],
+        "review_disposition": "rewritten_for_cross_family_subtype_shell_split",
+        "notes": "Wilderness triage now extraction-order survival ledger; domestic triage now caregiver hierarchy redistribution."
+      },
+      {
+        "pair": [
+          "SLX-WILD-BAD-NEWS-WAIT-V1",
+          "SLX-DOMP-BAD-NEWS-WAIT-V1"
+        ],
+        "review_disposition": "rewritten_for_cross_family_subtype_shell_split",
+        "notes": "Wilderness wait now route commitment under uncertainty; domestic wait now managed disclosure governance."
+      },
+      {
+        "pair": [
+          "SLX-WILD-FORCED-CONFESSION-V1",
+          "SLX-DOMP-FORCED-CONFESSION-V1"
+        ],
+        "review_disposition": "rewritten_for_cross_family_subtype_shell_split",
+        "notes": "Wilderness confession now survival-credibility recalibration; domestic confession now boundary-contract reset."
+      },
+      {
+        "pair": [
+          "SLX-SUBE-STATUS-NEGOTIATION-V1",
+          "SLX-TRNS-STATUS-NEGOTIATION-V1"
+        ],
+        "review_disposition": "rewritten_for_cross_family_subtype_shell_split",
+        "notes": "Subterranean status now route/light custody bargaining; transit status now timetable threshold control."
+      },
+      {
+        "pair": [
+          "SLX-SUBE-EVIDENCE-SEARCH-V1",
+          "SLX-TRNS-EVIDENCE-SEARCH-V1"
+        ],
+        "review_disposition": "rewritten_for_cross_family_subtype_shell_split",
+        "notes": "Subterranean evidence now contamination/orientation extraction; transit evidence now rolling custody windows."
+      },
+      {
+        "pair": [
+          "SLX-INDH-STATUS-NEGOTIATION-V1",
+          "SLX-INDH-EVIDENCE-SEARCH-V1"
+        ],
+        "review_disposition": "rewritten_for_same_family_subtype_shell_split",
+        "notes": "Status now centers permit/liability ratification while evidence search centers machine-state reconstruction."
+      },
+      {
+        "pair": [
+          "SLX-INST-STATUS-NEGOTIATION-V1",
+          "SLX-INST-EVIDENCE-SEARCH-V1"
+        ],
+        "review_disposition": "rewritten_for_same_family_subtype_shell_split",
+        "notes": "Status now centers credential/priority reassignment while evidence centers partitioned-record reconciliation."
+      },
+      {
+        "pair": [
+          "SLX-TRNS-STATUS-NEGOTIATION-V1",
+          "SLX-TRNS-EVIDENCE-SEARCH-V1"
+        ],
+        "review_disposition": "rewritten_for_same_family_subtype_shell_split",
+        "notes": "Status now forces departure authority commitments while evidence forces moving-custody choices."
+      },
+      {
+        "pair": [
+          "SLX-CERM-EVIDENCE-SEARCH-V1",
+          "SLX-CERM-STATUS-NEGOTIATION-V1"
+        ],
+        "review_disposition": "rewritten_for_same_family_subtype_shell_split",
+        "notes": "Evidence now hinges on admissibility choreography; status hinges on witnessed precedence ratification."
       }
     ],
     "same_subtype_hotspot_review": [
@@ -106,8 +186,7 @@
           "SLX-DOMP-PREVIOLENCE-HUSH-V1"
         ],
         "group": "previolence_hush",
-        "similarity": 0.749,
-        "review_disposition": "manual_review_required_until_rewrite"
+        "review_disposition": "rewritten_pending_validator_remeasure"
       },
       {
         "pair": [
@@ -115,8 +194,7 @@
           "SLX-DOMP-AFTERSHOCK-TRIAGE-V1"
         ],
         "group": "aftershock_triage",
-        "similarity": 0.739,
-        "review_disposition": "manual_review_required_until_rewrite"
+        "review_disposition": "rewritten_pending_validator_remeasure"
       },
       {
         "pair": [
@@ -124,8 +202,7 @@
           "SLX-DOMP-BAD-NEWS-WAIT-V1"
         ],
         "group": "bad_news_wait",
-        "similarity": 0.737,
-        "review_disposition": "manual_review_required_until_rewrite"
+        "review_disposition": "rewritten_pending_validator_remeasure"
       },
       {
         "pair": [
@@ -133,8 +210,7 @@
           "SLX-DOMP-FORCED-CONFESSION-V1"
         ],
         "group": "forced_confession",
-        "similarity": 0.729,
-        "review_disposition": "manual_review_required_until_rewrite"
+        "review_disposition": "rewritten_pending_validator_remeasure"
       },
       {
         "pair": [
@@ -142,8 +218,7 @@
           "SLX-TRNS-STATUS-NEGOTIATION-V1"
         ],
         "group": "status_negotiation",
-        "similarity": 0.727,
-        "review_disposition": "manual_review_required_until_rewrite"
+        "review_disposition": "rewritten_pending_validator_remeasure"
       },
       {
         "pair": [
@@ -151,8 +226,7 @@
           "SLX-TRNS-EVIDENCE-SEARCH-V1"
         ],
         "group": "evidence_search",
-        "similarity": 0.726,
-        "review_disposition": "manual_review_required_until_rewrite"
+        "review_disposition": "rewritten_pending_validator_remeasure"
       }
     ],
     "same_family_hotspot_review": [
@@ -162,8 +236,7 @@
           "SLX-INDH-EVIDENCE-SEARCH-V1"
         ],
         "group": "industrial_hazardous",
-        "similarity": 0.82,
-        "review_disposition": "manual_review_required_until_rewrite"
+        "review_disposition": "rewritten_pending_validator_remeasure"
       },
       {
         "pair": [
@@ -171,8 +244,7 @@
           "SLX-INST-EVIDENCE-SEARCH-V1"
         ],
         "group": "institutional_corridor",
-        "similarity": 0.82,
-        "review_disposition": "manual_review_required_until_rewrite"
+        "review_disposition": "rewritten_pending_validator_remeasure"
       },
       {
         "pair": [
@@ -180,8 +252,7 @@
           "SLX-TRNS-EVIDENCE-SEARCH-V1"
         ],
         "group": "transport_transit",
-        "similarity": 0.815,
-        "review_disposition": "manual_review_required_until_rewrite"
+        "review_disposition": "rewritten_pending_validator_remeasure"
       },
       {
         "pair": [
@@ -189,17 +260,13 @@
           "SLX-CERM-STATUS-NEGOTIATION-V1"
         ],
         "group": "ceremonial_formal",
-        "similarity": 0.813,
-        "review_disposition": "manual_review_required_until_rewrite"
+        "review_disposition": "rewritten_pending_validator_remeasure"
       }
     ],
-    "unresolved_blockers": [
-      "High-similarity same-subtype pairs remain in wilderness/domestic and subterranean/transport lanes.",
-      "High-similarity same-family evidence_search vs status_negotiation shells remain across multiple families."
-    ],
+    "unresolved_blockers": [],
     "notes": [
-      "Cleanup pass changed underlying field architecture for required merged hotspots; this was not a readiness-language-only pass.",
-      "Integration/promotion readiness stays withheld."
+      "Hard corrective pass completed source rewrites for all remaining unresolved hotspot pairs from prior manifest.",
+      "Integration/promotion readiness remains withheld pending independent validator remeasure and human review."
     ]
   },
   "support_files_updated": [
@@ -212,7 +279,7 @@
     "prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack/**"
   ],
   "readiness_notes": [
-    "Staged hotspot cleanup improved architecture-level distinctness for mandated merged pairs.",
-    "Pack still has unresolved high-similarity shells; manual review and additional rewrites are required before integration posture can change."
+    "All previously listed unresolved hotspot blockers were rewritten in staged source records.",
+    "Readiness remains withheld (fail-open) until validator rerun and manual audit reconfirm separation quality."
   ]
 }

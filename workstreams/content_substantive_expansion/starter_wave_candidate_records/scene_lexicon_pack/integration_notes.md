@@ -1,26 +1,35 @@
-# Integration Notes — Post-Merge Cleanup After PR #7
+# Integration Notes — Post-Merge Hard Corrective Pass
 
 ## Status
 
-**Staged cleanup applied. Integration and promotion readiness remain withheld.**
+**Staged hotspot rewrites completed for all pairs listed as unresolved blockers in the prior manifest. Integration and promotion readiness remain withheld (fail-open).**
 
-## What this cleanup changed
+## What this pass changed
 
-1. Re-audited all 100 staged records for deep field choreography reuse (not noun-only overlap).
-2. Reworked the required merged hotspots directly, including:
-   - `SLX-CERM-FALSE-REASSURANCE-V1` vs `SLX-TRNS-FALSE-REASSURANCE-V1`
-   - `public_masking`, `surveillance_handoff`, `bad_news_wait`, `urgent_instruction` ceremonial/transit pairs
-   - strongest same-family merged pair `SLX-CERM-AFTERSHOCK-TRIAGE-V1` vs `SLX-CERM-FORCED-CONFESSION-V1`
-3. Updated staging audit/collision/regression artifacts to reflect the post-merge state truthfully.
+1. Completed source-level rewrites for all unresolved same-subtype hotspot pairs:
+   - wilderness/domestic: `previolence_hush`, `aftershock_triage`, `bad_news_wait`, `forced_confession`
+   - subterranean/transport: `status_negotiation`, `evidence_search`
+2. Completed source-level rewrites for all unresolved same-family hotspot pairs:
+   - `industrial_hazardous`: `status_negotiation` vs `evidence_search`
+   - `institutional_corridor`: `status_negotiation` vs `evidence_search`
+   - `transport_transit`: `status_negotiation` vs `evidence_search`
+   - `ceremonial_formal`: `status_negotiation` vs `evidence_search`
+3. Updated staged support artifacts (`implementation_manifest.json`, `live_pack_audit.json`, collision maps, and regression cases) so unresolved-blocker language matches the rewritten staged source.
 
-## What remains out of scope
+## Preserved prior gains from PR #9
+
+The previously improved pairs remained untouched in their corrected posture:
+
+- `SLX-CERM-FALSE-REASSURANCE-V1` vs `SLX-TRNS-FALSE-REASSURANCE-V1`
+- `SLX-CERM-PUBLIC-MASKING-V1` vs `SLX-TRNS-PUBLIC-MASKING-V1`
+- `SLX-CERM-SURVEILLANCE-HANDOFF-V1` vs `SLX-TRNS-SURVEILLANCE-HANDOFF-V1`
+- `SLX-CERM-BAD-NEWS-WAIT-V1` vs `SLX-TRNS-BAD-NEWS-WAIT-V1`
+- `SLX-CERM-URGENT-INSTRUCTION-V1` vs `SLX-TRNS-URGENT-INSTRUCTION-V1`
+- `SLX-CERM-AFTERSHOCK-TRIAGE-V1` vs `SLX-CERM-FORCED-CONFESSION-V1`
+
+## What remains intentionally withheld
 
 - No runtime promotion or live integration actions.
 - No changes under `src/novelwriter/library_content/`.
-- No test-suite or validator implementation changes.
-
-## Remaining blockers
-
-- High-similarity same-subtype lanes still exist (notably wilderness/domestic pairs).
-- High-similarity same-family status/evidence shells still exist across several families.
-- Additional staged rewrites are still required before integration readiness can be reconsidered.
+- No changes under `tests/`.
+- No readiness claim upgrade until independent validator rerun + manual review confirms post-rewrite collision posture.

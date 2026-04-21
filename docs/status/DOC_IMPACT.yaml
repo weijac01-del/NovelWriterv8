@@ -3,7 +3,7 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Post-merge cleanup updated staged scene_lexicon_pack records and staging support artifacts only; no live runtime/promoted files or status-truth docs were changed."
+justification: "Hard corrective pass rewrote staged scene_lexicon_pack records and staging support artifacts only; no live runtime/promoted paths or status-truth docs changed."
 related_code_paths:
   - docs/status/DOC_IMPACT.yaml
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/live_pack_audit.json

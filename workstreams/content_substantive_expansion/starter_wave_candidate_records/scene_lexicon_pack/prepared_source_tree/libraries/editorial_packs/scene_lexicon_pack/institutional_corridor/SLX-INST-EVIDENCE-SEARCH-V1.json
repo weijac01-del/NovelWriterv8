@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-INST-EVIDENCE-SEARCH-V1",
-  "definition": "In institutional corridor scenes, evidence search only becomes pair-specific when decide what to touch, preserve, or risk because process, queue order, and partial clearance let a bad decision look temporarily official changes which clue is still usable and the deciding question becomes what can be said for record versus what must be implied.",
+  "definition": "Institutional corridor evidence search is record-fragment reconciliation across gated spaces, queues, and partial permissions.",
   "scene_family": "institutional_corridor",
   "subtype": "evidence_search",
   "environment_type": "hospital passages, courthouse hallways, checkpoint lanes, and administrative corridors where access is permissioned; in this pair the space is load-bearing because retrieval plus interpretation must retain ambiguity and contamination risk.",
-  "narrative_function": "This record earns its place when the chapter needs evidence search to alter later obligations through later chapters must preserve access denial, queue debt, and what the corridor system recorded, not merely to wear a institutional_corridor label.",
+  "narrative_function": "The scene forces extraction of corroboration from inconsistent logs, witness fragments, and access-limited artifacts.",
   "emotional_pressure_profile": {
     "baseline": "Pressure starts with the fact that badge access and queue logic decide who can know, enter, and act; nobody can approach evidence search here as if the scene were happening in a neutral room.",
     "escalation_triggers": [
@@ -25,19 +25,19 @@
     "the concrete trace that later allows the chapter to pay early inference debt must pressure later continuity"
   ],
   "action_affordances": [
-    "Do not let the first beat drift into atmosphere: make it decide what to touch, preserve, or risk because process, queue order, and partial clearance let a bad decision look temporarily official changes which clue is still usable.",
-    "Make the second action beat answer this problem directly: keep the clue provisional because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary.",
-    "By the time the scene turns, it should already be clear how the draft will need to rewrite the first clue-handling beat until the rewrite must make the corridor system change the next legal or medical move and makes interpretation cost-bearing."
+    "First move: lock retrieval order across records, corridors, and custodians before data expires or is refiled.",
+    "First verification failure: a key record appears authoritative but is context-incomplete due to access partitioning.",
+    "Escalate by choosing whether to escalate authority for broader access at the cost of political exposure."
   ],
   "interaction_affordances": [
-    "The interaction line should prove that make status depend on who gets to name the clue's meaning because the person who can move somebody through a door or hold them in the queue owns the pressure.",
-    "Do not let the characters dodge the central question: what can be said for record versus what must be implied.",
-    "Keep the exchange grounded in the family mechanic: the person who can move somebody through a door or hold them in the queue owns the pressure."
+    "Leverage model: procedural literacy in navigating custodians and record systems.",
+    "Interpretive control belongs to the party that can bridge fragmented sources without breaking protocol.",
+    "Status tension emerges as evidence access, not rank declaration."
   ],
   "continuity_risks": [
-    "Later chapters must preserve that carry the inference chain and custody dispute so institutions store cost in logs, wait states, and who was denied access at the wrong moment keeps the first reading unstable.",
-    "Future scenes need to keep provenance and confidence disagreements must persist materially checkable.",
-    "Later trust, access, or blame should still answer early inference debt must pressure later continuity because institutions store cost in logs, wait states, and who was denied access at the wrong moment stores the cost here."
+    "Carry unresolved record contradictions and access denials into later decision points.",
+    "Later chapters must preserve who observed which fragments and who remained blind.",
+    "Search fallout should alter trust in institutional narratives."
   ],
   "cliche_or_taboo_signals": [
     "If the scene can be mistaken for perfect clue extraction with instant certainty in a version where a direct-speech hallway argument with no policy or logging consequences, the rewrite has failed.",
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route to repair when the scene still works after 'remove documentation, observer liability, and boundary gates'. That means the family burden never became load-bearing.",
-    "failure_if_ignored": "Leaving the defect in place creates a false downstream world where provenance and confidence disagreements must persist can vanish with no contradiction.",
-    "repair_guidance": "Repair this pair by making the next scene beat answer the rewrite must make the corridor system change the next legal or medical move and by preserving provenance and confidence disagreements must persist for later use."
+    "downstream_use": "Repair when clues resolve cleanly without access partition or custodian friction.",
+    "failure_if_ignored": "If ignored, institutional investigation lacks credible procedural resistance.",
+    "repair_guidance": "Rewrite so evidence meaning depends on cross-custodian reconciliation under permission constraints."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping must preserve how characters decide what to touch, preserve, or risk because process, queue order, and partial clearance let a bad decision look temporarily official changes which clue is still usable and then run into keep the clue provisional because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary."
+      "guidance": "Generate multi-custodian retrieval beats, partitioned-record interpretation, and escalation tradeoffs."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity review should fail when later chapters stop paying early inference debt must pressure later continuity or forget that institutions store cost in logs, wait states, and who was denied access at the wrong moment stored this scene's cost."
+      "guidance": "Track persistent blind spots and contradiction threads from partitioned access."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial revision should inspect the locus where the rewrite must make the corridor system change the next legal or medical move ought to be changing the scene but currently is not."
+      "guidance": "Target scenes that treat institutional evidence as instantly unified truth."
     }
   ],
   "support_strength": "medium",
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "PR #7 deeper corrective rewrite for SLX-INST-EVIDENCE-SEARCH-V1: rebuilt the record around pair-specific first-move, verification, leverage, continuity, repair, and downstream logic while preserving the earlier honesty downgrade on readiness. First move now centers on decide what to touch, preserve, or risk because process, queue order, and partial clearan\u2026."
+    "notes": "Hard corrective pass: split from INST status shell using retrieval-order first move, partitioned-record failure, and blind-spot continuity debt."
   },
   "genre_overlays": [
     "literary_realism",

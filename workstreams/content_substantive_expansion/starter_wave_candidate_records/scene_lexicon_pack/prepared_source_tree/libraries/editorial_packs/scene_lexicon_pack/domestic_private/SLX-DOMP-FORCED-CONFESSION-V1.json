@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-FORCED-CONFESSION-V1",
-  "definition": "Write forced confession in domestic-private room as a scene where close the speaker's cleaner exits by turning home routines and family roles let somebody delay action without looking like they are delaying it into leverage instead of threat display; otherwise the family burden never actually changes outcome.",
+  "definition": "Domestic forced confession is a boundary-restoration scene where admission is compelled to re-establish safety rules inside ongoing cohabitation.",
   "scene_family": "domestic_private",
   "subtype": "forced_confession",
   "environment_type": "kitchens, bedrooms, stairwells, garages, and other home spaces where intimacy and routine create tactical force; in this pair the space is load-bearing because speech is extracted by leverage under constrained alternatives.",
-  "narrative_function": "Bring this pair in once the scene needs speech is extracted by leverage under constrained alternatives but the room's real question is who can overrule whom inside the home. If the swap 'transpose the scene into a neutral operations room with no family ties' leaves the same outcome standing, the draft is still fake-portable.",
+  "narrative_function": "The force is relational governance: confession must expose concealed behavior that invalidated consent or household trust structures.",
   "emotional_pressure_profile": {
     "baseline": "Before anyone acts, the scene is already skewed: home routines and family roles let somebody delay action without looking like they are delaying it, room ownership, privacy, and kin deference stop a clean cross-check, and who can overrule whom inside the home are all operating before the dialogue begins.",
     "escalation_triggers": [
@@ -25,19 +25,19 @@
     "the moment the environment makes domestic memory debt alters response speed feel unavoidable"
   ],
   "action_affordances": [
-    "Start the scene where characters have to close the speaker's cleaner exits by turning home routines and family roles let somebody delay action without looking like they are delaying it into leverage instead of threat display, not where they merely describe the pressure.",
-    "The record fails if the draft skips the fact that make sincerity impossible to test cleanly because room ownership, privacy, and kin deference stop a clean cross-check.",
-    "The scene's turn should leave behind a concrete defect unless the draft can already rewrite the coercive exchange until the rewrite must make the home change who is allowed to overrule whom and changes the price of silence."
+    "First move: require admission in front of affected household members or designated witness, not private pleading.",
+    "First verification failure: confession omits pattern history until artifacts (messages, finances, routines) surface.",
+    "Escalate by tying continued cohabitation or contact to explicit boundary terms."
   ],
   "interaction_affordances": [
-    "Let authority redistribute according to put pressure on the listener's alternatives because the person who controls the house rule, key item, or emotional permission controls the scene decides whether silence can survive.",
-    "Write one interaction pivot that only works because the room keeps asking who can overrule whom inside the home.",
-    "The social geometry is wrong unless the scene keeps proving that the person who controls the house rule, key item, or emotional permission controls the scene."
+    "Leverage comes from access to household participation (beds, children, money, caregiving), not terrain control.",
+    "Power contests revolve around accountability framing: mistake, pattern, or coercion.",
+    "Witness selection changes whether confession becomes enforceable norm or private reset."
   ],
   "continuity_risks": [
-    "The downstream book has to keep paying for this scene through the fact that carry forward the admission terms so domestic memory stores blame in habits, grudges, and repeated access to the same rooms keeps the confession weaponizable.",
-    "The story should still be able to verify that leverage source and concession exchange must be traceable.",
-    "The long tail of the scene should be confession terms create repayable or weaponizable obligation, carried forward through domestic memory stores blame in habits, grudges, and repeated access to the same rooms."
+    "Later chapters must carry new household rules and enforcement mechanisms.",
+    "Repair arc must track whether confessed behavior resurfaces under stress.",
+    "Family alliances should shift based on who was told, protected, or implicated."
   ],
   "cliche_or_taboo_signals": [
     "Reject the version that still reads like therapeutic release masquerading as coercion in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs.",
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Treat the record as broken if the family swap test leaves speech is extracted by leverage under constrained alternatives functioning the same way.",
-    "failure_if_ignored": "Unrepaired, the story will stop paying confession terms create repayable or weaponizable obligation even though domestic memory stores blame in habits, grudges, and repeated access to the same rooms should still be carrying it.",
-    "repair_guidance": "Rewrite the beat flagged by 'Rewrite when the first decisive beat ignores that privacy and room ownership change who can issue/receive instruction while speech is extracted by leverage under constrained alternatives is still presented as solved'. Put the burden back on close the speaker's cleaner exits by turning home routines and family roles let somebody delay action without looking like they are delaying it into leverage instead of threat display and make sincerity impossible to test cleanly because room ownership, privacy, and kin deference stop a clean cross-check so the room, not just the wording, changes outcome."
+    "downstream_use": "Repair when confession can be removed without changing boundary terms or cohabitation rules.",
+    "failure_if_ignored": "If ignored, domestic stakes collapse into repetitive argument with no governance consequences.",
+    "repair_guidance": "Rewrite so confession produces explicit, monitorable household boundary changes."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Generated scene plans should keep who can overrule whom inside the home as the deciding question and should not flatten the beat into therapeutic release masquerading as coercion in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs."
+      "guidance": "Generate witness-aware confession beats and enforceable boundary-contract outcomes."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm leverage source and concession exchange must be traceable and show how domestic memory debt alters response speed altered later decisions."
+      "guidance": "Audit persistent rule changes and relapse checks after confession chapters."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Target the first paragraph that no longer proves close the speaker's cleaner exits by turning home routines and family roles let somebody delay action without looking like they are delaying it into leverage instead of threat display or make sincerity impossible to test cleanly because room ownership, privacy, and kin deference stop a clean cross-check. That is where portability usually sneaks back in."
+      "guidance": "Flag confessions that provide emotion but no durable household governance shift."
     }
   ],
   "support_strength": "medium",
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Current pass for SLX-DOMP-FORCED-CONFESSION-V1: re-audited deeper shell reuse, then rewrote the record so the verification failure now turns on make sincerity impossible to test cleanly because room ownership, privacy, and kin deference s\u2026 and the downstream debt turns on carry forward the admission terms so domestic memory stores blame in habits, grudges, and repe\u2026."
+    "notes": "Hard corrective pass: split from wilderness confession by centering witnessed accountability, omission-pattern failure, and boundary-contract continuity debt."
   },
   "genre_overlays": [
     "literary_realism",

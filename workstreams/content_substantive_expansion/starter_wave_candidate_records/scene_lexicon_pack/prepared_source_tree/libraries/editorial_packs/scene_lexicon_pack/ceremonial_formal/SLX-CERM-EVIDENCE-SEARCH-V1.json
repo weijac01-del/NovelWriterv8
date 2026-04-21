@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-EVIDENCE-SEARCH-V1",
-  "definition": "This pair stops being a noun-swapped shell when keep the clue provisional because challenging out of sequence creates its own public offense before truth can be checked and which participant can force action only because order legitimizes it decides whether the scene can stay stable.",
+  "definition": "Ceremonial evidence search is admissibility choreography: evidence matters only when introduced through sanctioned order and witness protocol.",
   "scene_family": "ceremonial_formal",
   "subtype": "evidence_search",
   "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because retrieval plus interpretation must retain ambiguity and contamination risk.",
-  "narrative_function": "Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics. Here the scene only works once decide what to touch, preserve, or risk because formal order lets one speaker hold the floor long enough to redirect response changes which clue is still usable and keep the clue provisional because challenging out of sequence creates its own public offense before truth can be checked both become visible on-page.",
+  "narrative_function": "It forces extraction and interpretation under ritual constraints, where proof can be socially invalid even when factually strong.",
   "emotional_pressure_profile": {
     "baseline": "Baseline tension comes from formal order lets one speaker hold the floor long enough to redirect response colliding with retrieval plus interpretation must retain ambiguity and contamination risk, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
@@ -25,19 +25,19 @@
     "the moment the environment makes concessions become precedents under audience memory feel unavoidable"
   ],
   "action_affordances": [
-    "The action field should open by proving that characters must decide what to touch, preserve, or risk because formal order lets one speaker hold the floor long enough to redirect response changes which clue is still usable.",
-    "The next beat has to show that keep the clue provisional because challenging out of sequence creates its own public offense before truth can be checked.",
-    "The action line is not complete until the scene has forced a later rewrite target to rewrite the first clue-handling beat until the first public beat must change who may challenge and who must stay silent and makes interpretation cost-bearing."
+    "First move: secure admissibility channel (recognized speaker, sanctioned object handling, sequence right) before presenting clue.",
+    "First verification failure: strong clue is rejected because introduction order breaches ceremonial protocol.",
+    "Escalate by deciding whether to preserve admissibility or break protocol to prevent immediate harm."
   ],
   "interaction_affordances": [
-    "If the exchange stays generic, the pair has failed; the real pressure source is that make status depend on who gets to name the clue's meaning because rank, witness memory, and sanctioned order decide who may force the next move.",
-    "At least one beat should turn on which participant can force action only because order legitimizes it rather than on free-floating emotion.",
-    "The room should keep redistributing who may interrupt, overrule, or withdraw because rank, witness memory, and sanctioned order decide who may force the next move."
+    "Leverage model: control of admissibility gates and narrative framing before witnesses.",
+    "Interpretive authority depends on sanctioned sequence, not only evidentiary content.",
+    "Challenges can backfire into offense charges if raised out of turn."
   ],
   "continuity_risks": [
-    "Do not let the aftermath erase the fact that carry the inference chain and custody dispute so audience memory turns this beat into precedent rather than private misjudgment keeps the first reading unstable.",
-    "Continuity drifts if the narrative stops proving that provenance and confidence disagreements must persist.",
-    "A truthful aftermath keeps early inference debt must pressure later continuity live rather than treating the scene as disposable atmosphere."
+    "Carry forward admissibility disputes and whether protocol breach tainted future claims.",
+    "Later chapters must preserve split between factual truth and publicly accepted truth.",
+    "Witness factions formed during evidence handling should remain politically active."
   ],
   "cliche_or_taboo_signals": [
     "Treat perfect clue extraction with instant certainty in a version where private-feeling confrontation with no ritual legitimacy pressure as a hard regression signal.",
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send this draft to repair if the first usable move can be transplanted out of ceremonial-formal space without altering consequence.",
-    "failure_if_ignored": "Unrepaired, the story will stop paying early inference debt must pressure later continuity even though audience memory turns this beat into precedent rather than private misjudgment should still be carrying it.",
-    "repair_guidance": "Rewrite the beat flagged by 'Rewrite when the first decisive beat ignores that unsanctioned speech carries public breach cost while retrieval plus interpretation must retain ambiguity and contamination risk is still presented as solved'. Put the burden back on decide what to touch, preserve, or risk because formal order lets one speaker hold the floor long enough to redirect response changes which clue is still usable and keep the clue provisional because challenging out of sequence creates its own public offense before truth can be checked so the room, not just the wording, changes outcome."
+    "downstream_use": "Repair when evidence can be used identically without admissibility sequence pressure.",
+    "failure_if_ignored": "If ignored, ceremonial evidence scenes collapse into generic investigation and lose institutional realism.",
+    "repair_guidance": "Rewrite so sanctioned introduction order determines which facts become actionable precedent."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Generated scene plans should keep which participant can force action only because order legitimizes it as the deciding question and should not flatten the beat into perfect clue extraction with instant certainty in a version where private-feeling confrontation with no ritual legitimacy pressure."
+      "guidance": "Generate admissibility-channel beats, out-of-turn challenge risk, and protocol-versus-urgency tradeoffs."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how concessions become precedents under audience memory altered later decisions."
+      "guidance": "Audit persistence of admissibility taint, witness factioning, and truth-legitimacy split."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Target the first paragraph that no longer proves decide what to touch, preserve, or risk because formal order lets one speaker hold the floor long enough to redirect response changes which clue is still usable or keep the clue provisional because challenging out of sequence creates its own public offense before truth can be checked. That is where portability usually sneaks back in."
+      "guidance": "Revise scenes where factual discovery bypasses ceremonial gatekeeping."
     }
   ],
   "support_strength": "medium",
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Current pass for SLX-CERM-EVIDENCE-SEARCH-V1: re-audited deeper shell reuse, then rewrote the record so the verification failure now turns on keep the clue provisional because challenging out of sequence creates its own public offense b\u2026 and the downstream debt turns on carry the inference chain and custody dispute so audience memory turns this beat into preceden\u2026."
+    "notes": "Hard corrective pass: strengthened same-family split by making ceremonial evidence hinge on admissibility choreography rather than precedence bargaining."
   },
   "genre_overlays": [
     "literary_realism",

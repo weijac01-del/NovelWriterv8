@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
-  "definition": "The non-portable version of previolence hush here is the one where home routines and family roles let somebody delay action without looking like they are delaying it shapes the first move, prevent a clean read of intent because room ownership, privacy, and kin deference stop a clean cross-check shapes the second, and who can overrule whom inside the home settles the result.",
+  "definition": "Previolence hush in domestic-private space is a control-access scene: the first usable move is to isolate vulnerable people and lock or open interior thresholds before anyone openly accuses.",
   "scene_family": "domestic_private",
   "subtype": "previolence_hush",
   "environment_type": "kitchens, bedrooms, stairwells, garages, and other home spaces where intimacy and routine create tactical force; in this pair the space is load-bearing because restraint cues must change actionable threat geometry.",
-  "narrative_function": "Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics. Here the scene only works once treat the silence as actionable data because home routines and family roles let somebody delay action without looking like they are delaying it hides danger inside stillness and prevent a clean read of intent because room ownership, privacy, and kin deference stop a clean cross-check both become visible on-page.",
+  "narrative_function": "Use this when silence is weaponized through household routine and proximity rights. The core failure is reading compliance as safety while someone controls room access.",
   "emotional_pressure_profile": {
     "baseline": "Baseline tension comes from home routines and family roles let somebody delay action without looking like they are delaying it colliding with restraint cues must change actionable threat geometry, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
@@ -25,19 +25,19 @@
     "the moment the environment makes domestic memory debt alters response speed feel unavoidable"
   ],
   "action_affordances": [
-    "The action field should open by proving that characters must treat the silence as actionable data because home routines and family roles let somebody delay action without looking like they are delaying it hides danger inside stillness.",
-    "The next beat has to show that prevent a clean read of intent because room ownership, privacy, and kin deference stop a clean cross-check.",
-    "The action line is not complete until the scene has forced a later rewrite target to rewrite the first quiet beat until the rewrite must make the home change who is allowed to overrule whom and changes tactical positioning before violence starts."
+    "Open with a key transfer, door block, or child relocation that reassigns practical control of the home.",
+    "First verification failure is trust in a private assurance that cannot be cross-checked because witnesses are separated by rooms.",
+    "Escalate by revealing that the person who framed calm also controlled phones, exits, or medication access."
   ],
   "interaction_affordances": [
-    "If the exchange stays generic, the pair has failed; the real pressure source is that shift authority toward whoever reads the warning fastest because the person who controls the house rule, key item, or emotional permission controls the scene.",
-    "At least one beat should turn on who can overrule whom inside the home rather than on free-floating emotion.",
-    "The room should keep redistributing who may interrupt, overrule, or withdraw because the person who controls the house rule, key item, or emotional permission controls the scene."
+    "Leverage comes from custodial intimacy and ownership claims, not tactical navigation skill.",
+    "Authority flips when someone publicly names the hidden access control and forces it to be contested.",
+    "Politeness codes become coercive tools; breaking them can be the only protective act."
   ],
   "continuity_risks": [
-    "Do not let the aftermath erase the fact that carry the ignored warning forward so domestic memory stores blame in habits, grudges, and repeated access to the same rooms keeps punishing the misread.",
-    "Continuity drifts if the narrative stops proving that threshold cues and failed de-escalation must be recorded.",
-    "A truthful aftermath keeps ignored warning creates targeted vulnerability later live rather than treating the scene as disposable atmosphere."
+    "Later chapters must carry who controlled interior access at the critical beat and who was isolated.",
+    "Repair obligations include reworking house routines (keys, sleeping arrangements, check-ins), not just apologies.",
+    "Family memory should preserve that the hush protected control, not peace."
   ],
   "cliche_or_taboo_signals": [
     "Treat stylized silence with no operational warning value in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs as a hard regression signal.",
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send this draft to repair if the first usable move can be transplanted out of domestic-private room without altering consequence.",
-    "failure_if_ignored": "Unrepaired, the story will stop paying ignored warning creates targeted vulnerability later even though domestic memory stores blame in habits, grudges, and repeated access to the same rooms should still be carrying it.",
-    "repair_guidance": "Rewrite the beat flagged by 'Rewrite when the first decisive beat ignores that privacy and room ownership change who can issue/receive instruction while restraint cues must change actionable threat geometry is still presented as solved'. Put the burden back on treat the silence as actionable data because home routines and family roles let somebody delay action without looking like they are delaying it hides danger inside stillness and prevent a clean read of intent because room ownership, privacy, and kin deference stop a clean cross-check so the room, not just the wording, changes outcome."
+    "downstream_use": "Route to repair when the scene could occur in a neutral office without changing who has power.",
+    "failure_if_ignored": "If ignored, domestic danger reads as melodrama because control infrastructure inside the home never appears.",
+    "repair_guidance": "Rewrite opening beats to make room access and caretaker authority the decisive pre-accusation action."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Generated scene plans should keep who can overrule whom inside the home as the deciding question and should not flatten the beat into stylized silence with no operational warning value in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs."
+      "guidance": "Generate beats around interior threshold control, witness separation, and forced regrouping before explicit confrontation."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm threshold cues and failed de-escalation must be recorded and show how domestic memory debt alters response speed altered later decisions."
+      "guidance": "Check for persistent access-rule fallout (who keeps keys, who may be alone with whom, who gets believed)."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Target the first paragraph that no longer proves treat the silence as actionable data because home routines and family roles let somebody delay action without looking like they are delaying it hides danger inside stillness or prevent a clean read of intent because room ownership, privacy, and kin deference stop a clean cross-check. That is where portability usually sneaks back in."
+      "guidance": "Flag passages where hush is framed as generic tension rather than domestic gatekeeping behavior."
     }
   ],
   "support_strength": "medium",
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Current pass for SLX-DOMP-PREVIOLENCE-HUSH-V1: re-audited deeper shell reuse, then rewrote the record so the verification failure now turns on prevent a clean read of intent because room ownership, privacy, and kin deference stop a clean\u2026 and the downstream debt turns on carry the ignored warning forward so domestic memory stores blame in habits, grudges, and repe\u2026."
+    "notes": "Hard corrective pass: split from wilderness shell by centering interior access control, private assurance failure, and household-governance debt."
   },
   "genre_overlays": [
     "literary_realism",
@@ -101,6 +101,6 @@
   "crowding_profile": "small-group compression with interruptions from dependents",
   "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
   "threat_profile": "intimate knowledge enables precise manipulation and concealment",
-  "dialogue_effect": "Write the exchange so that spoken lines should feel late and overexpensive because the real negotiation already happened in silence under who can overrule whom inside the home; in domestic-private room, speech should never feel detachable from the room's pressure system.",
-  "pacing_effect": "Let the scene's rhythm be controlled by tempo keeps losing time to household interruption and relationship debt and let the turn arrive when tempo should stretch around the warning window and then collapse once obedience follows relationship rank, not formal plan order proves somebody read it wrong."
+  "dialogue_effect": "Dialogue should sound like negotiated permission and boundary challenge, with subtext about who may enter, call, or stay.",
+  "pacing_effect": "Tempo stutters through interruptions and household tasks, then accelerates when an access control becomes visible."
 }
