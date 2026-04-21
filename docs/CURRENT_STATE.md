@@ -59,13 +59,14 @@ Use it for what is live now. Do not use it as architecture canon or historical a
   - All four composition entities registered in `SCHEMA_MODEL_REGISTRY`.
 
 - **Backend composition endpoint (canonical initiation path)**:
-  - `POST /api/planning-studio/compose-chapter?project_id=<PROJECT_ID>` — accepts `chapter_id` (preferred) or `packet_id` (migration compatibility mirror), with optional `note`. Enforces Blueprint lock, planning approval, and predraft gates. On success: creates snapshot, run record, receipt, and provenance block; persists composition linkage into the resulting `ChapterDraftVersionRecord` through `_persist_packet_revision`; returns `version_id` (canonical stable identifier), `packet_id`, and `writing_studio_path` (`/workstation?chapter_id=<ID>&compose_run_id=<RUN_ID>&focus=provenance`). On failure: records a `status: "failed"` run and receipt, returns `version_id: null`, `writing_studio_path: null`.
+  - `POST /api/planning-studio/compose-chapter?project_id=<PROJECT_ID>` — accepts `chapter_id` (preferred) or `packet_id` (migration compatibility mirror), with optional `note`. Enforces Blueprint lock, planning approval, and predraft gates. Persists snapshot first, then a `running` compose run record, then terminal records. On success: creates receipt and provenance block, persists composition linkage into the resulting `ChapterDraftVersionRecord` through `_persist_packet_revision` (forced new version per successful compose run), and returns `version_id` (canonical stable identifier), `packet_id`, and `writing_studio_path` (`/workstation?chapter_id=<ID>&compose_run_id=<RUN_ID>&focus=provenance`). On failure: records a `status: "failed"` terminal run and receipt, returns `version_id: null`, `writing_studio_path: null`.
   - `GET /api/planning-studio/compose-runs/{run_id}?project_id=<PROJECT_ID>` — retrieves run record with embedded snapshot. Enforces project ownership (403/403 if mismatched, 404 if absent).
+  - `GET /api/planning-studio/chapters/{chapter_id}/compose-run?project_id=<PROJECT_ID>` — chapter-scoped discoverability/recovery endpoint. Returns the currently `running` run when present; otherwise returns the latest terminal run (`lookup_mode: running | latest_terminal`). This enables truthful polling and lost-response recovery without requiring the caller to already know `run_id`.
   - Implementation: `src/novelwriter/web/app.py` helpers `_compose_chapter_from_planning_studio`, `_build_composition_snapshot`, `_persist_packet_revision` (extended with `composition_metadata` parameter), and all storage helpers.
 
 - **Frontend shared contracts** (frozen canonical backbone shape):
-  - `ComposeChapterRequest`, `ComposeChapterResponse`, `CompositionSnapshotRecord`, `CompositionRunRecord` defined in `frontend/src/types/api.ts`.
-  - `composeChapter(projectId, body)` and `getComposeRun(runId, projectId)` defined in `frontend/src/api/client.ts`.
+  - `ComposeChapterRequest`, `ComposeChapterResponse`, `CompositionSnapshotRecord`, `CompositionRunRecord`, and `ChapterComposeRunLookupResponse` defined in `frontend/src/types/api.ts`.
+  - `composeChapter(projectId, body)`, `getComposeRun(runId, projectId)`, and `getChapterComposeRun(chapterId, projectId)` defined in `frontend/src/api/client.ts`.
   - `CompositionRunRecord.status` is `'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'`.
   - `ComposeChapterResponse.version_id` is the canonical stable version identifier (not `chapter_draft_version_id`).
 

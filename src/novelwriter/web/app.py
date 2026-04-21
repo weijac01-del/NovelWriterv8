@@ -685,7 +685,9 @@ def _archive_siege_runtime_control_surfaces_cached(
 ) -> tuple[dict[str, Any], ...]:
     selected_by_path = {
         control_path: selected_id
-        for control_path, selected_id in zip(SURFACED_RUNTIME_CONTROL_PATHS, signature, strict=False)
+        for control_path, selected_id in zip(
+            SURFACED_RUNTIME_CONTROL_PATHS, signature, strict=False
+        )
     }
     controls = []
     for definition in _archive_siege_runtime_control_definitions_cached():
@@ -6263,16 +6265,11 @@ def _generic_runtime_controls_payload(project_id: str) -> dict[str, Any]:
             or _runtime_control_default_selection("runtime_controls.style_preset_id")
         ),
         "selected_packs": {
-            **{
-                key: str(selected.get(key) or "")
-                for key in RUNTIME_CONTROL_SELECTED_PACK_KEYS
-            },
+            **{key: str(selected.get(key) or "") for key in RUNTIME_CONTROL_SELECTED_PACK_KEYS},
             **{
                 key: str(
                     selected.get(key)
-                    or _runtime_control_default_selection(
-                        f"runtime_controls.selected_packs.{key}"
-                    )
+                    or _runtime_control_default_selection(f"runtime_controls.selected_packs.{key}")
                 )
                 for key in SURFACED_RUNTIME_CONTROL_SELECTED_PACK_KEYS
             },
@@ -9059,6 +9056,7 @@ def _persist_packet_revision(
     ] = "manual_authoring",
     note: str | None = None,
     composition_metadata: dict[str, Any] | None = None,
+    force_new_version: bool = False,
 ) -> dict[str, Any]:
     current_id = packet.get("metadata", {}).get("id")
     history = list(packet.get("revision_history", []))
@@ -9088,7 +9086,10 @@ def _persist_packet_revision(
     active_manuscript_html = ""
     if isinstance(active_version, dict):
         active_manuscript_html = active_version.get("manuscript_html", "")
-    if manuscript_html and manuscript_html != active_manuscript_html:
+    should_create_version = bool(manuscript_html) and (
+        force_new_version or manuscript_html != active_manuscript_html
+    )
+    if should_create_version:
         version_sequence = 0
         version_id_pattern = re.compile(rf"CDV-{re.escape(packet['packet_id'])}-(\d+)")
         for version in chapter_draft_versions:
@@ -9107,7 +9108,9 @@ def _persist_packet_revision(
                 "manuscript_html": manuscript_html,
                 # Composition linkage — attaches AI provenance directly to the version record.
                 "composition_run_id": (composition_metadata or {}).get("composition_run_id"),
-                "composition_snapshot_id": (composition_metadata or {}).get("composition_snapshot_id"),
+                "composition_snapshot_id": (composition_metadata or {}).get(
+                    "composition_snapshot_id"
+                ),
                 "operation_receipt_id": (composition_metadata or {}).get("operation_receipt_id"),
                 "provenance_block_id": (composition_metadata or {}).get("provenance_block_id"),
             }
@@ -9961,13 +9964,9 @@ def _generated_packet_draft_html(
             if lexicon_label:
                 parts.append(f"Scene lexicon: {lexicon_label}")
             if isinstance(sensory, list) and sensory:
-                parts.append(
-                    "sensory: " + ", ".join(str(s) for s in sensory[:3])
-                )
+                parts.append("sensory: " + ", ".join(str(s) for s in sensory[:3]))
             if isinstance(actions, list) and actions:
-                parts.append(
-                    "action: " + " | ".join(str(a) for a in actions[:2])
-                )
+                parts.append("action: " + " | ".join(str(a) for a in actions[:2]))
             lexicon_sentence = f'<p><em>{". ".join(parts)}.</em></p>'
     return (
         f"<p>{lead}, {pov} carries the {structure_role.lower()} through the archive district as the city's record-keepers try to narrow what counts as truth.</p>"
@@ -10052,9 +10051,13 @@ def _revert_packet_to_version(
 ) -> dict[str, Any]:
     packet = _load_chapter_packet(packet_ref, project_id)
     versions = list(packet.get("chapter_draft_versions") or [])
-    target = next((version for version in versions if version.get("version_id") == version_id), None)
+    target = next(
+        (version for version in versions if version.get("version_id") == version_id), None
+    )
     if target is None:
-        raise HTTPException(status_code=404, detail="Requested chapter draft version was not found.")
+        raise HTTPException(
+            status_code=404, detail="Requested chapter draft version was not found."
+        )
     return _update_packet_manuscript(
         packet["packet_id"],
         str(target.get("manuscript_html") or ""),
@@ -10137,7 +10140,9 @@ def _build_composition_snapshot(
     blueprint_revision_id: str | None = (
         # `revision_id` is present on post-lock spec revisions; `lock_revision_id` is
         # the fallback captured at lock time on older schema versions.
-        spec.get("revision_id") or spec.get("lock_revision_id") or None
+        spec.get("revision_id")
+        or spec.get("lock_revision_id")
+        or None
     )
     planning_packet_revision_id: str | None = packet.get("revision_id") or None
     controls: dict[str, Any] = {}
@@ -10146,12 +10151,8 @@ def _build_composition_snapshot(
     except Exception:
         pass
     selected_packs = controls.get("selected_packs") or {}
-    pack_references: dict[str, str] = {
-        key: str(val) for key, val in selected_packs.items() if val
-    }
-    workflow_mode: str | None = (
-        packet.get("mode_metadata", {}).get("workflow_mode") or None
-    )
+    pack_references: dict[str, str] = {key: str(val) for key, val in selected_packs.items() if val}
+    workflow_mode: str | None = packet.get("mode_metadata", {}).get("workflow_mode") or None
     now = datetime.now(tz=UTC).isoformat()
     record: dict[str, Any] = {
         "document_type": "composition_snapshot",
@@ -10164,9 +10165,7 @@ def _build_composition_snapshot(
         "planning_packet_revision_id": planning_packet_revision_id,
         "workflow_mode": workflow_mode,
         "pack_references": pack_references,
-        "description": (
-            f"Composition snapshot for chapter {chapter_id} in project {project_id}."
-        ),
+        "description": (f"Composition snapshot for chapter {chapter_id} in project {project_id}."),
     }
     _write_json(_artifact_path(snapshot_id), record)
     return record
@@ -10205,6 +10204,46 @@ def _load_composition_snapshot(snapshot_id: str) -> dict[str, Any] | None:
     return record
 
 
+def _list_composition_runs_for_chapter(project_id: str, chapter_id: str) -> list[dict[str, Any]]:
+    """Return all composition runs for a project/chapter ordered by sequence ascending."""
+    prefix = f"CRUN-{project_id}-{chapter_id}-"
+    records: list[tuple[int, dict[str, Any]]] = []
+    for path in ARTIFACT_DIR.glob(f"{prefix}*.json"):
+        run_id = path.stem
+        seq_match = re.fullmatch(rf"{re.escape(prefix)}(\d+)", run_id)
+        if not seq_match:
+            continue
+        try:
+            record = _load_classified_json(
+                path,
+                allow_non_live=False,
+                context=f"Composition run {run_id}",
+            )
+        except Exception:
+            continue
+        if (
+            record.get("document_type") == "composition_run"
+            and record.get("project_id") == project_id
+            and record.get("chapter_id") == chapter_id
+        ):
+            records.append((int(seq_match.group(1)), record))
+    records.sort(key=lambda item: item[0])
+    return [record for _, record in records]
+
+
+def _chapter_active_or_latest_composition_run(
+    project_id: str, chapter_id: str
+) -> dict[str, Any] | None:
+    """Return a chapter's currently running compose run, else latest terminal run."""
+    runs = _list_composition_runs_for_chapter(project_id, chapter_id)
+    if not runs:
+        return None
+    running = [run for run in runs if run.get("status") == "running"]
+    if running:
+        return running[-1]
+    return runs[-1]
+
+
 def _compose_chapter_from_planning_studio(
     packet_ref: str,
     project_id: str,
@@ -10239,9 +10278,7 @@ def _compose_chapter_from_planning_studio(
         "composition_run_id": run_id,
         "active_controls": controls,
         "scene_lexicon_pack_id": scene_lexicon_pack_id,
-        "governing_spec_revision_id": packet.get("governing_matrix", {}).get(
-            "spec_revision_id"
-        ),
+        "governing_spec_revision_id": packet.get("governing_matrix", {}).get("spec_revision_id"),
         "predraft_revision_ids": packet.get("trace_metadata", {})
         .get("predraft_refs", {})
         .get("predraft_revision_ids", {}),
@@ -10277,6 +10314,7 @@ def _compose_chapter_from_planning_studio(
         chapter_draft_version_source="ai_composition",
         note=note or "Composed from Planning Studio.",
         composition_metadata=composition_metadata,
+        force_new_version=True,
     )
     _refresh_release_projection(project_id)
     return updated
@@ -10298,9 +10336,7 @@ def _draft_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
     controls = _project_runtime_controls_payload(project_id)
     scene_lexicon = _scene_lexicon_for_controls(controls)
     scene_lexicon_pack_id = scene_lexicon.get("record_id") or ""
-    packet["manuscript_html"] = _generated_packet_draft_html(
-        packet, scene_lexicon=scene_lexicon
-    )
+    packet["manuscript_html"] = _generated_packet_draft_html(packet, scene_lexicon=scene_lexicon)
     packet.setdefault("trace_metadata", {})["draft_execution"] = {
         "mode": "chapter-packet",
         "generated_at": datetime.now(tz=UTC).isoformat(),
@@ -12148,36 +12184,36 @@ def create_app() -> FastAPI:
         elif workflow_status == "completed":
             if has_editorial_issues and not revision_applied:
                 recommended_surfaces.append(
-                {
-                    "surface": "writing-studio",
-                    "label": "Review Editorial Issues",
-                    "reason": "Editorial review found issues that need attention",
-                    "priority": 1,
-                    "params": {},
-                }
-            )
+                    {
+                        "surface": "writing-studio",
+                        "label": "Review Editorial Issues",
+                        "reason": "Editorial review found issues that need attention",
+                        "priority": 1,
+                        "params": {},
+                    }
+                )
             if revision_applied:
                 recommended_surfaces.append(
-                {
-                    "surface": "writing-studio",
-                    "label": "Review Revision Plan",
-                    "reason": "A revision plan has been prepared for your review",
-                    "priority": 1,
-                    "params": {},
-                }
-            )
+                    {
+                        "surface": "writing-studio",
+                        "label": "Review Revision Plan",
+                        "reason": "A revision plan has been prepared for your review",
+                        "priority": 1,
+                        "params": {},
+                    }
+                )
             if not export_ready:
                 for reason in export_blockers:
                     blockers.append({"type": "export", "message": reason})
                 recommended_surfaces.append(
-                {
-                    "surface": "export",
-                    "label": "Resolve Release Readiness",
-                    "reason": "Project has unresolved issues blocking export",
-                    "priority": 2,
-                    "params": {},
-                }
-            )
+                    {
+                        "surface": "export",
+                        "label": "Resolve Release Readiness",
+                        "reason": "Project has unresolved issues blocking export",
+                        "priority": 2,
+                        "params": {},
+                    }
+                )
             if planning_ready and not has_editorial_issues:
                 recommended_surfaces.append(
                     {
@@ -12190,14 +12226,14 @@ def create_app() -> FastAPI:
                 )
             if export_ready and not has_editorial_issues:
                 recommended_surfaces.append(
-                {
-                    "surface": "export",
-                    "label": "Export Project",
-                    "reason": "Project is ready for export",
-                    "priority": 2,
-                    "params": {},
-                }
-            )
+                    {
+                        "surface": "export",
+                        "label": "Export Project",
+                        "reason": "Project is ready for export",
+                        "priority": 2,
+                        "params": {},
+                    }
+                )
             recommended_surfaces.append(
                 {
                     "surface": "writing-studio",
@@ -13639,9 +13675,7 @@ def create_app() -> FastAPI:
         chapter_id = (request.chapter_id or "").strip()
         packet_id_hint = (request.packet_id or "").strip()
         if not chapter_id and not packet_id_hint:
-            raise HTTPException(
-                status_code=400, detail="chapter_id or packet_id is required."
-            )
+            raise HTTPException(status_code=400, detail="chapter_id or packet_id is required.")
 
         _bootstrap_chapter_packets(project_id)
 
@@ -13664,6 +13698,24 @@ def create_app() -> FastAPI:
 
         # Always build and persist the snapshot before attempting composition.
         snapshot = _build_composition_snapshot(project_id, chapter_id, packet, seq)
+
+        running_record: dict[str, Any] = {
+            "document_type": "composition_run",
+            "run_id": run_id,
+            "snapshot_id": snapshot_id,
+            "project_id": project_id,
+            "chapter_id": chapter_id,
+            "packet_id": packet_id,
+            "operation_family": "chapter_composition",
+            "status": "running",
+            "version_id": None,
+            "operation_receipt_id": receipt_id,
+            "initiated_at": now,
+            "completed_at": None,
+            "error": None,
+            "writing_studio_path": None,
+        }
+        _save_composition_run(running_record)
 
         status = "succeeded"
         error: str | None = None
@@ -13740,8 +13792,7 @@ def create_app() -> FastAPI:
         writing_studio_path: str | None = None
         if status == "succeeded" and version_id:
             writing_studio_path = (
-                f"/workstation?chapter_id={chapter_id}"
-                f"&compose_run_id={run_id}&focus=provenance"
+                f"/workstation?chapter_id={chapter_id}" f"&compose_run_id={run_id}&focus=provenance"
             )
 
         # Persist composition run record (immutable once terminal).
@@ -13779,9 +13830,7 @@ def create_app() -> FastAPI:
         }
 
     @app.get("/api/planning-studio/compose-runs/{run_id}")
-    def planning_studio_get_compose_run(
-        run_id: str, project_id: str | None = None
-    ) -> dict:
+    def planning_studio_get_compose_run(run_id: str, project_id: str | None = None) -> dict:
         """Retrieve a composition run record with its associated snapshot.
 
         Returns the full run record plus the composition snapshot that was captured
@@ -13792,6 +13841,32 @@ def create_app() -> FastAPI:
         run = _load_composition_run(run_id, project_id)
         snapshot = _load_composition_snapshot(run.get("snapshot_id", ""))
         return {**run, "snapshot": snapshot}
+
+    @app.get("/api/planning-studio/chapters/{chapter_id}/compose-run")
+    def planning_studio_get_chapter_compose_run(
+        chapter_id: str, project_id: str | None = None
+    ) -> dict:
+        """Resolve a chapter's active compose run, else its latest terminal compose run.
+
+        This endpoint is the discovery/recovery path for synchronous compose callers:
+        clients can find a running run without already knowing ``run_id`` and continue
+        polling via ``GET /api/planning-studio/compose-runs/{run_id}``. If no run
+        exists yet for the chapter, returns 404.
+        """
+        project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
+        _find_packet_for_chapter(project_id, chapter_id)
+        run = _chapter_active_or_latest_composition_run(project_id, chapter_id)
+        if run is None:
+            raise HTTPException(
+                status_code=404, detail="No composition run exists for this chapter."
+            )
+        snapshot = _load_composition_snapshot(run.get("snapshot_id", ""))
+        return {
+            **run,
+            "snapshot": snapshot,
+            "lookup_mode": "running" if run.get("status") == "running" else "latest_terminal",
+        }
 
     @app.patch("/api/workstation/chapter-packets/{packet_ref}")
     def workstation_update_chapter_packet(
@@ -15342,6 +15417,7 @@ def create_app() -> FastAPI:
         if envelope is None:
             # Malformed — return review artifact with errors only
             from novelwriter.imports.v2.types import ReviewArtifact
+
             artifact = ReviewArtifact(
                 target_summary=f"{document_kind}: (malformed upload)",
                 result_status="malformed",
@@ -15418,14 +15494,14 @@ def create_app() -> FastAPI:
         # Server-side re-parse the envelope — never trust client mapped_fields
         raw_envelope = body.get("envelope")
         if not raw_envelope or not isinstance(raw_envelope, dict):
-            raise HTTPException(status_code=422, detail="envelope is required (full V2 envelope JSON).")
+            raise HTTPException(
+                status_code=422, detail="envelope is required (full V2 envelope JSON)."
+            )
 
         try:
             envelope = V2Envelope.model_validate(raw_envelope)
         except Exception as exc:
-            raise HTTPException(
-                status_code=422, detail=f"Invalid envelope: {exc}"
-            )
+            raise HTTPException(status_code=422, detail=f"Invalid envelope: {exc}")
 
         # Enforce target identity: envelope target must match request
         if envelope.target_document.kind != kind:

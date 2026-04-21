@@ -1620,3 +1620,12 @@ export interface CompositionRunRecord {
   snapshot: CompositionSnapshotRecord | null;
 }
 
+/**
+ * Response from GET /api/planning-studio/chapters/{chapter_id}/compose-run.
+ *
+ * Returns the chapter's currently running compose run when one exists;
+ * otherwise returns the latest terminal run.
+ */
+export interface ChapterComposeRunLookupResponse extends CompositionRunRecord {
+  lookup_mode: 'running' | 'latest_terminal';
+}

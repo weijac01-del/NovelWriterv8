@@ -1,22 +1,18 @@
 result: no_doc_impact
 current_state_updated: false
 active_issues_updated: false
-current_state_sections: []
+current_state_sections:
+  - Composition infrastructure implementation truth (first-pass serial backbone)
 active_issues_changes: []
-justification: "voice_pack targeted corrective pass only updated staged pack records and pack-local evidence artifacts; no CURRENT_STATE.md or ACTIVE_ISSUES.md authority claims changed."
+justification: >
+  This PR adds a new chapter-scoped compose-run discovery/recovery API contract and
+  updates compose lifecycle behavior description (running-record persistence and
+  forced new version creation per successful compose run). CURRENT_STATE was updated
+  to reflect the live surfaced backend behavior.
 related_code_paths:
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/implementation_manifest.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/integration_notes.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/staged_pack_verification.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/test_regression_cases.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/validator_design.md
-justification: "Scene-lexicon final readiness-lock pass only reconciled pack-local scene artifacts and handoff language under workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack; no repository-wide implementation truth or issue-ledger authority changed."
-related_code_paths:
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/integration_notes.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_run_summary.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/live_pack_audit.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/family_collision_map.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/subtype_collision_map.md
+  - src/novelwriter/web/app.py
+  - tests/test_web_app.py
+  - frontend/src/types/api.ts
+  - frontend/src/api/client.ts
+  - docs/CURRENT_STATE.md
   - docs/status/DOC_IMPACT.yaml

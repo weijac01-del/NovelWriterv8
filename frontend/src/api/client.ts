@@ -61,6 +61,7 @@ import type {
   GovernedFrameworkRegistry,
   ComposeChapterRequest,
   ComposeChapterResponse,
+  ChapterComposeRunLookupResponse,
   CompositionRunRecord,
 } from '../types/api';
 
@@ -1179,3 +1180,19 @@ export const getComposeRun = (
   return request<CompositionRunRecord>(endpoint);
 };
 
+/**
+ * Resolve a chapter's currently running compose run, else its latest terminal run.
+ *
+ * This enables recovery when a compose POST response is lost before the caller
+ * receives a run_id.
+ */
+export const getChapterComposeRun = (
+  chapterId: string,
+  projectId: string,
+): Promise<ChapterComposeRunLookupResponse> => {
+  const endpoint = withProjectQuery(
+    `/api/planning-studio/chapters/${encodeURIComponent(chapterId)}/compose-run`,
+    projectId,
+  );
+  return request<ChapterComposeRunLookupResponse>(endpoint);
+};
