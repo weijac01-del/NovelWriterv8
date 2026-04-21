@@ -1,7 +1,5 @@
 {
   "content_model": "five_trunk",
-  "_layer": "static_governance_policy",
-  "_is_live_state": false,
   "overlay_policy": {
     "base_bundle": "novelwriter_product_assets_completed.zip",
     "id_mismatch": "error",

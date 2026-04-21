@@ -6,30 +6,28 @@ current_state_sections:
   - "Writing Studio implementation truth"
 active_issues_changes: []
 justification: >
-  This PR consolidates two feature slices: (1) Family 3 Chapter Refresh / Flow Through
-  backend execution — prior_version_id is a canonically modeled field on
-  AIOperationReceiptRecord; manual-edit-loss preflight uses a word-delta threshold
-  (SequenceMatcher added-word count >= 20) rather than total chapter word count;
-  post-persist derivative work (_refresh_release_projection) is fail-open so a committed
-  refresh version is never flipped to a failed run state. (2) Writing Studio provenance
-  read-model endpoints with truthful fallback derivation, plus durable stale-state
-  classification, persistence, and stale-state endpoints. Provenance: provenance-summary
-  and provenance-records share a single centralized derivation path (manual_authoring →
-  human_authored; ai_composition/ai_refresh → ai_generated; revert → follows
-  reverted_to_version_id; unresolvable revert → unknown/fail open). Stale-state:
-  GET /api/planning-studio/chapters/{chapter_id}/stale-state and
-  GET /api/planning-studio/stale-queue are live. CURRENT_STATE was updated to reflect
-  all live endpoints and revised refresh/preflight semantics.
+  PR #35 fix-pass corrected the prior overclaim and replaced the refresh route with a
+  truthful staged lifecycle that satisfies both invariants simultaneously. Live
+  `POST /api/planning-studio/refresh-chapter` behavior is now: (1) prepare the packet
+  in memory; (2) precompute the would-be next version_id for staging only; (3) persist
+  a non-success authoritative staging chain — receipt `status: running` plus provenance
+  block `commit_state: pending_commit`; (4) call `_persist_packet_revision(...)`; if
+  that commit fails, the route rewrites the receipt to terminal `failed`, rewrites the
+  provenance block to `commit_failed`, rewrites the run to terminal `failed`, returns
+  HTTP 500, and leaves the active chapter version unchanged; (5) only after the packet
+  commit succeeds does the route rewrite the receipt/run/provenance artifacts into
+  durable success truth; these post-commit finalization writes and commit-failure
+  rewrites now retry in-request so transient write failures are repaired before the
+  route returns; if a committed refresh version is ever observed with still-staged
+  sidecars, refresh read paths synthesize `committed_pending_finalization` instead of
+  surfacing an untruthful pre-commit `running` / `pending_commit` interpretation;
+  (6) `_refresh_release_projection(...)` remains the only fail-open derivative step.
+  CURRENT_STATE now documents the retry/repair behavior and the truthful synthesized
+  `committed_pending_finalization` read-path semantics.
 related_code_paths:
   - docs/CURRENT_STATE.md
   - docs/status/DOC_IMPACT.yaml
-  - src/novelwriter/composition/contracts.py
   - src/novelwriter/composition/provenance.py
-  - src/novelwriter/composition/read_models.py
-  - src/novelwriter/composition/runs.py
-  - src/novelwriter/composition/snapshots.py
-  - src/novelwriter/composition/stale_state.py
-  - src/novelwriter/composition/versions.py
   - src/novelwriter/models.py
   - src/novelwriter/web/app.py
   - tests/test_composition_seams.py

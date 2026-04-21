@@ -24,11 +24,6 @@
     "canonization_status",
     "provenance"
   ],
-  "patternProperties": {
-    "^_": {
-      "description": "Underscore-prefixed properties are reserved for classification metadata (e.g. _layer, _is_live_state). They are not part of the editorial entry contract and do not affect entry semantics."
-    }
-  },
   "properties": {
     "pack_id": {
       "type": "string"

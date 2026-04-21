@@ -17,7 +17,7 @@ def build_operation_receipt_record(
     chapter_id: str,
     version_id: str | None,
     initiated_at: str,
-    completed_at: str,
+    completed_at: str | None,
     status: str,
     pack_references: dict[str, str],
     error: str | None,
@@ -57,6 +57,7 @@ def build_provenance_block_record(
     pack_references: dict[str, str],
     created_at: str,
     authorship_type: str = "ai_generated",
+    commit_state: str = "committed",
 ) -> dict[str, Any]:
     return {
         "document_type": MANUSCRIPT_PROVENANCE_BLOCK_DOCUMENT_TYPE,
@@ -71,4 +72,5 @@ def build_provenance_block_record(
         "composition_snapshot_id": snapshot_id,
         "pack_references": pack_references,
         "created_at": created_at,
+        "commit_state": commit_state,
     }

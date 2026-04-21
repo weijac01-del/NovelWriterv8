@@ -16,7 +16,7 @@ from difflib import SequenceMatcher, unified_diff
 from functools import cache, lru_cache
 from html import unescape
 from pathlib import Path
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Callable, Literal
 from urllib.parse import quote
 
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
@@ -45,7 +45,6 @@ from novelwriter.composition.provenance import (
 )
 from novelwriter.composition.read_models import (
     authorship_mix_for_provenance_records,
-    authorship_mix_for_version,
     compose_chapter_response,
     compose_run_lookup_response,
     derive_authorship_mix,
@@ -10114,7 +10113,12 @@ def _load_provenance_block_for_version(
         return None
     if block.get("version_id") != version_id:
         return None
-    return block
+    commit_state = str(block.get("commit_state") or "committed")
+    if commit_state == "committed":
+        return block
+    if commit_state == "pending_commit":
+        return {**block, "commit_state": "committed_pending_finalization"}
+    return None
 
 
 def _list_provenance_blocks_for_version(
@@ -10136,6 +10140,8 @@ def _list_provenance_blocks_for_version(
         if block.get("project_id") != project_id or block.get("chapter_id") != chapter_id:
             continue
         if block.get("version_id") != version_id:
+            continue
+        if block.get("commit_state", "committed") != "committed":
             continue
         records.append(block)
     records.sort(
@@ -10168,6 +10174,13 @@ def _load_operation_receipt_for_version(
         return None
     if receipt.get("version_id") not in {None, version_id}:
         return None
+    if receipt.get("status") == "running":
+        return {
+            **receipt,
+            "status": "committed_pending_finalization",
+            "version_id": version_id,
+            "error": "Chapter version committed; lifecycle finalization incomplete.",
+        }
     return receipt
 
 
@@ -10319,13 +10332,43 @@ def _save_composition_run(run_record: dict[str, Any]) -> None:
     _write_json(_artifact_path(run_record["run_id"]), run_record)
 
 
+def _retry_refresh_authoritative_writes(
+    *,
+    writes: list[tuple[str, Callable[[], None]]],
+    failure_detail: str,
+    max_attempts: int = 3,
+) -> None:
+    # These writes are intentionally replayed from the start on each retry attempt.
+    # Refresh lifecycle record writes are idempotent overwrites of the same artifact
+    # IDs, so a full replay is the simplest way to repair partial progress after a
+    # transient failure.
+    last_exc: Exception | None = None
+    for attempt in range(1, max_attempts + 1):
+        try:
+            for write_name, write in writes:
+                write()
+            return
+        except Exception as exc:
+            last_exc = exc
+            logger.warning(
+                "%s (attempt %s/%s) failed while writing %s: %s",
+                failure_detail,
+                attempt,
+                max_attempts,
+                write_name,
+                exc,
+            )
+    raise HTTPException(status_code=500, detail=f"{failure_detail}: {last_exc}") from last_exc
+
+
 def _load_composition_run(run_id: str, project_id: str) -> dict[str, Any]:
-    return load_run_record(
+    record = load_run_record(
         run_id=run_id,
         project_id=project_id,
         artifact_path=_artifact_path,
         load_classified_json=_load_classified_json,
     )
+    return _normalize_refresh_run_truth(record)
 
 
 def _load_composition_snapshot(snapshot_id: str) -> dict[str, Any] | None:
@@ -10503,7 +10546,49 @@ def _list_refresh_runs_for_chapter(project_id: str, chapter_id: str) -> list[dic
         ):
             records.append((int(match.group(1)), record))
     records.sort(key=lambda item: item[0])
-    return [record for _, record in records]
+    return [_normalize_refresh_run_truth(record) for _, record in records]
+
+
+def _committed_refresh_version_for_run(run: dict[str, Any]) -> dict[str, Any] | None:
+    if run.get("operation_family") != REFRESH_OPERATION_FAMILY:
+        return None
+    try:
+        packet = _find_packet_for_chapter(
+            str(run.get("project_id") or ""),
+            str(run.get("chapter_id") or ""),
+        )
+    except HTTPException:
+        return None
+    for version in reversed(list(packet.get("chapter_draft_versions") or [])):
+        if (
+            version.get("source") == "ai_refresh"
+            and version.get("composition_run_id") == run.get("run_id")
+        ):
+            return version
+    return None
+
+
+def _normalize_refresh_run_truth(run: dict[str, Any]) -> dict[str, Any]:
+    if run.get("operation_family") != REFRESH_OPERATION_FAMILY:
+        return run
+    if run.get("status") != "running":
+        return run
+    committed_version = _committed_refresh_version_for_run(run)
+    if committed_version is None:
+        return run
+    chapter_id = str(run.get("chapter_id") or committed_version.get("chapter_id") or "")
+    run_id = str(run.get("run_id") or "")
+    return {
+        **run,
+        "status": "committed_pending_finalization",
+        "version_id": committed_version.get("version_id"),
+        "completed_at": committed_version.get("created_at"),
+        "error": "Chapter version committed; lifecycle finalization incomplete.",
+        "writing_studio_path": (
+            f"/workstation?chapter_id={chapter_id}"
+            f"&refresh_run_id={run_id}&focus=provenance"
+        ),
+    }
 
 
 def _compose_chapter_from_planning_studio(
@@ -10582,7 +10667,29 @@ def _compose_chapter_from_planning_studio(
     return updated
 
 
-def _refresh_chapter_from_planning_studio(
+def _precompute_refresh_version_id(packet: dict[str, Any], packet_id: str) -> str:
+    """Pre-compute the version_id that _persist_packet_revision would assign next.
+
+    Mirrors the deterministic sequence logic in append_chapter_draft_version so that
+    the refresh route can stage truthful pre-commit lifecycle records and target the
+    exact committed version during post-commit finalization / repair writes. The
+    precomputed identifier is only internal staging input; it is not durable success
+    truth until `_persist_packet_revision(...)` actually commits the new version.
+
+    The refresh path always calls _persist_packet_revision with force_new_version=True
+    and a non-empty manuscript_html, so a new version is guaranteed to be created.
+    """
+    chapter_draft_versions = list(packet.get("chapter_draft_versions") or [])
+    version_sequence = 0
+    version_id_pattern = re.compile(rf"CDV-{re.escape(packet_id)}-(\d+)")
+    for version in chapter_draft_versions:
+        match = version_id_pattern.fullmatch(str(version.get("version_id", "")))
+        if match:
+            version_sequence = max(version_sequence, int(match.group(1)))
+    return f"CDV-{packet_id}-{version_sequence + 1:03d}"
+
+
+def _prepare_packet_for_refresh(
     packet_ref: str,
     project_id: str,
     *,
@@ -10590,7 +10697,13 @@ def _refresh_chapter_from_planning_studio(
     note: str | None = None,
     composition_metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Execute writer-initiated chapter refresh (Flow Through family 3)."""
+    """Prepare the chapter packet for a writer-initiated refresh (Flow Through family 3).
+
+    Performs all in-memory transformations — evidence sync, draft generation, state
+    transitions, QA gate population — and returns the fully prepared packet dict.
+    Does NOT write anything to disk.  The caller is responsible for persisting the
+    authoritative lifecycle chain and committing the packet revision in the correct order.
+    """
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
     row = _project_scene_plan_row_for_packet(project_id, packet)
     _sync_packet_governing_evidence(packet, row=row)
@@ -10635,23 +10748,7 @@ def _refresh_chapter_from_planning_studio(
         "continuity_review",
         note or "Chapter refreshed from Planning Studio; continuity review required.",
     )
-    updated = _persist_packet_revision(
-        packet,
-        project_id=project_id,
-        updated_by="planning-studio-refresh",
-        chapter_draft_version_source="ai_refresh",
-        note=note or "Refreshed from Planning Studio.",
-        composition_metadata=composition_metadata,
-        force_new_version=True,
-    )
-    # Derivative artifact update: non-authoritative for the refresh lifecycle.
-    # If this fails the committed version is still valid; we tolerate the error
-    # rather than flipping a succeeded refresh into a failed one.
-    try:
-        _refresh_release_projection(project_id)
-    except Exception as exc:
-        logger.warning("Release projection update failed after refresh (non-fatal): %s", exc)
-    return updated
+    return packet
 
 
 def _refresh_manual_edit_preflight(packet: dict[str, Any]) -> dict[str, Any]:
@@ -14440,24 +14537,29 @@ def create_app() -> FastAPI:
         status = "succeeded"
         error: str | None = None
         version_id: str | None = None
+        prepared_packet: dict[str, Any] | None = None
         prior_version_id = packet.get("active_chapter_draft_version_id")
+        comp_meta: dict[str, Any] = {
+            "composition_run_id": run_id,
+            "composition_snapshot_id": snapshot_id,
+            "operation_receipt_id": receipt_id,
+            "provenance_block_id": block_id,
+        }
 
+        # Step 1: Gate checks and in-memory packet preparation (no disk writes yet).
         try:
             _require_chapter_factory_upstream_gates(project_id)
-            comp_meta: dict[str, Any] = {
-                "composition_run_id": run_id,
-                "composition_snapshot_id": snapshot_id,
-                "operation_receipt_id": receipt_id,
-                "provenance_block_id": block_id,
-            }
-            updated = _refresh_chapter_from_planning_studio(
+            prepared_packet = _prepare_packet_for_refresh(
                 packet_id,
                 project_id,
                 run_id=run_id,
                 note=note,
                 composition_metadata=comp_meta,
             )
-            version_id = updated.get("active_chapter_draft_version_id")
+            # Pre-compute the version_id that _persist_packet_revision will assign.
+            # The computation is deterministic from the packet's current chapter_draft_versions,
+            # so it is stable across the window between here and the deferred commit below.
+            version_id = _precompute_refresh_version_id(prepared_packet, packet_id)
         except HTTPException as exc:
             status = "failed"
             error = str(exc.detail)
@@ -14466,24 +14568,154 @@ def create_app() -> FastAPI:
             error = str(exc)
 
         completed_at = datetime.now(tz=UTC).isoformat()
-        receipt_record = build_operation_receipt_record(
+
+        # Gate/preparation failure remains truthful and terminal exactly as before:
+        # the refresh failed before any new version was staged for commit.
+        if status != "succeeded" or version_id is None or prepared_packet is None:
+            receipt_record = build_operation_receipt_record(
+                receipt_id=receipt_id,
+                run_id=run_id,
+                project_id=project_id,
+                chapter_id=chapter_id,
+                version_id=None,
+                initiated_at=now,
+                completed_at=completed_at,
+                status="failed",
+                pack_references=snapshot.get("pack_references", {}),
+                error=error,
+                operation_family=REFRESH_OPERATION_FAMILY,
+                prior_version_id=prior_version_id if prior_version_id else None,
+            )
+            _write_json(_artifact_path(receipt_id), receipt_record)
+            run_record = build_terminal_run_record(
+                running_record=running_record,
+                status="failed",
+                version_id=None,
+                completed_at=completed_at,
+                error=error,
+                writing_studio_path=None,
+            )
+            _save_composition_run(run_record)
+            return compose_chapter_response(
+                run_id=run_id,
+                snapshot_id=snapshot_id,
+                project_id=project_id,
+                chapter_id=chapter_id,
+                packet_id=packet_id,
+                status="failed",
+                version_id=None,
+                operation_receipt_id=receipt_id,
+                initiated_at=now,
+                completed_at=completed_at,
+                error=error,
+                writing_studio_path=None,
+            )
+
+        # Step 2: Persist a truthful non-success lifecycle chain before commit.
+        # The receipt is still running and the provenance block is only pending commit.
+        staged_receipt_record = build_operation_receipt_record(
             receipt_id=receipt_id,
             run_id=run_id,
             project_id=project_id,
             chapter_id=chapter_id,
             version_id=version_id,
             initiated_at=now,
-            completed_at=completed_at,
-            status=status,
+            completed_at=None,
+            status="running",
             pack_references=snapshot.get("pack_references", {}),
-            error=error,
+            error=None,
             operation_family=REFRESH_OPERATION_FAMILY,
             prior_version_id=prior_version_id if prior_version_id else None,
         )
-        _write_json(_artifact_path(receipt_id), receipt_record)
+        staged_block_record = build_provenance_block_record(
+            block_id=block_id,
+            version_id=version_id,
+            chapter_id=chapter_id,
+            project_id=project_id,
+            receipt_id=receipt_id,
+            run_id=run_id,
+            snapshot_id=snapshot_id,
+            pack_references=snapshot.get("pack_references", {}),
+            created_at=completed_at,
+            authorship_type="ai_generated",
+            commit_state="pending_commit",
+        )
+        try:
+            _write_json(_artifact_path(receipt_id), staged_receipt_record)
+            _write_json(_artifact_path(block_id), staged_block_record)
+        except Exception as exc:
+            failure_completed_at = datetime.now(tz=UTC).isoformat()
+            failure_error = f"Authoritative lifecycle staging failed: {exc}"
+            failed_receipt = build_operation_receipt_record(
+                receipt_id=receipt_id,
+                run_id=run_id,
+                project_id=project_id,
+                chapter_id=chapter_id,
+                version_id=None,
+                initiated_at=now,
+                completed_at=failure_completed_at,
+                status="failed",
+                pack_references=snapshot.get("pack_references", {}),
+                error=failure_error,
+                operation_family=REFRESH_OPERATION_FAMILY,
+                prior_version_id=prior_version_id if prior_version_id else None,
+            )
+            failed_run = build_terminal_run_record(
+                running_record=running_record,
+                status="failed",
+                version_id=None,
+                completed_at=failure_completed_at,
+                error=failure_error,
+                writing_studio_path=None,
+            )
+            try:
+                _retry_refresh_authoritative_writes(
+                    writes=[
+                        (
+                            "failed receipt",
+                            lambda: _write_json(_artifact_path(receipt_id), failed_receipt),
+                        ),
+                        ("failed run", lambda: _save_composition_run(failed_run)),
+                    ],
+                    failure_detail="Authoritative lifecycle staging failure rewrite failed",
+                )
+            except HTTPException:
+                pass
+            raise HTTPException(
+                status_code=500,
+                detail=f"Authoritative lifecycle staging failed: {exc}",
+            ) from exc
 
-        if status == "succeeded" and version_id:
-            block_record = build_provenance_block_record(
+        # Step 3: Commit the chapter packet revision. If this fails, convert the staged
+        # lifecycle chain into a truthful failed terminal state — never durable success.
+        try:
+            _persist_packet_revision(
+                prepared_packet,
+                project_id=project_id,
+                updated_by="planning-studio-refresh",
+                chapter_draft_version_source="ai_refresh",
+                note=note or "Refreshed from Planning Studio.",
+                composition_metadata=comp_meta,
+                force_new_version=True,
+            )
+        except Exception as exc:
+            failure_completed_at = datetime.now(tz=UTC).isoformat()
+            failure_error = f"Chapter refresh commit failed: {exc}"
+            failed_receipt = build_operation_receipt_record(
+                receipt_id=receipt_id,
+                run_id=run_id,
+                project_id=project_id,
+                chapter_id=chapter_id,
+                version_id=None,
+                initiated_at=now,
+                completed_at=failure_completed_at,
+                status="failed",
+                pack_references=snapshot.get("pack_references", {}),
+                error=failure_error,
+                operation_family=REFRESH_OPERATION_FAMILY,
+                prior_version_id=prior_version_id if prior_version_id else None,
+            )
+            failed_block = build_provenance_block_record(
                 block_id=block_id,
                 version_id=version_id,
                 chapter_id=chapter_id,
@@ -14492,39 +14724,105 @@ def create_app() -> FastAPI:
                 run_id=run_id,
                 snapshot_id=snapshot_id,
                 pack_references=snapshot.get("pack_references", {}),
-                created_at=completed_at,
+                created_at=failure_completed_at,
                 authorship_type="ai_generated",
+                commit_state="commit_failed",
             )
-            _write_json(_artifact_path(block_id), block_record)
-
-        writing_studio_path: str | None = None
-        if status == "succeeded" and version_id:
-            writing_studio_path = (
-                f"/workstation?chapter_id={chapter_id}"
-                f"&refresh_run_id={run_id}&focus=provenance&compare_to={prior_version_id or ''}"
+            failed_run = build_terminal_run_record(
+                running_record=running_record,
+                status="failed",
+                version_id=None,
+                completed_at=failure_completed_at,
+                error=failure_error,
+                writing_studio_path=None,
             )
+            _retry_refresh_authoritative_writes(
+                writes=[
+                    (
+                        "failed receipt",
+                        lambda: _write_json(_artifact_path(receipt_id), failed_receipt),
+                    ),
+                    ("failed block", lambda: _write_json(_artifact_path(block_id), failed_block)),
+                    ("failed run", lambda: _save_composition_run(failed_run)),
+                ],
+                failure_detail="Chapter refresh commit failure rewrite failed",
+            )
+            raise HTTPException(
+                status_code=500,
+                detail=f"Chapter refresh commit failed: {exc}",
+            ) from exc
 
-        run_record = build_terminal_run_record(
-            running_record=running_record,
-            status=status,
+        # Step 4: The version is committed. Finalize the authoritative records as success.
+        writing_studio_path = (
+            f"/workstation?chapter_id={chapter_id}"
+            f"&refresh_run_id={run_id}&focus=provenance&compare_to={prior_version_id or ''}"
+        )
+        success_completed_at = datetime.now(tz=UTC).isoformat()
+        success_receipt_record = build_operation_receipt_record(
+            receipt_id=receipt_id,
+            run_id=run_id,
+            project_id=project_id,
+            chapter_id=chapter_id,
             version_id=version_id,
-            completed_at=completed_at,
-            error=error,
+            initiated_at=now,
+            completed_at=success_completed_at,
+            status="succeeded",
+            pack_references=snapshot.get("pack_references", {}),
+            error=None,
+            operation_family=REFRESH_OPERATION_FAMILY,
+            prior_version_id=prior_version_id if prior_version_id else None,
+        )
+        success_block_record = build_provenance_block_record(
+            block_id=block_id,
+            version_id=version_id,
+            chapter_id=chapter_id,
+            project_id=project_id,
+            receipt_id=receipt_id,
+            run_id=run_id,
+            snapshot_id=snapshot_id,
+            pack_references=snapshot.get("pack_references", {}),
+            created_at=success_completed_at,
+            authorship_type="ai_generated",
+            commit_state="committed",
+        )
+        success_run_record = build_terminal_run_record(
+            running_record=running_record,
+            status="succeeded",
+            version_id=version_id,
+            completed_at=success_completed_at,
+            error=None,
             writing_studio_path=writing_studio_path,
         )
-        _save_composition_run(run_record)
+        _retry_refresh_authoritative_writes(
+            writes=[
+                ("committed block", lambda: _write_json(_artifact_path(block_id), success_block_record)),
+                (
+                    "succeeded receipt",
+                    lambda: _write_json(_artifact_path(receipt_id), success_receipt_record),
+                ),
+                ("succeeded run", lambda: _save_composition_run(success_run_record)),
+            ],
+            failure_detail="Chapter refresh success finalization failed",
+        )
+
+        # Step 5: Non-authoritative derivative update. Fails open — the committed
+        # version and its complete authoritative lifecycle chain are already durable.
+        try:
+            _refresh_release_projection(project_id)
+        except Exception as exc:
+            logger.warning("Release projection update failed after refresh (non-fatal): %s", exc)
         return compose_chapter_response(
             run_id=run_id,
             snapshot_id=snapshot_id,
             project_id=project_id,
             chapter_id=chapter_id,
             packet_id=packet_id,
-            status=status,
+            status="succeeded",
             version_id=version_id,
             operation_receipt_id=receipt_id,
             initiated_at=now,
-            completed_at=completed_at,
-            error=error,
+            completed_at=success_completed_at,
+            error=None,
             writing_studio_path=writing_studio_path,
         )
 

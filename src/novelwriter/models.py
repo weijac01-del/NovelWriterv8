@@ -2599,9 +2599,12 @@ class AIOperationReceiptRecord(BaseModel):
     )
     initiating_writer: str = Field(description="Surface or identity that initiated the operation.")
     initiated_at: str = Field(description="ISO 8601 initiation timestamp.")
-    completed_at: str = Field(description="ISO 8601 completion timestamp.")
-    status: Literal["succeeded", "failed", "cancelled", "rejected_by_writer"] = Field(
-        description="Terminal operation status."
+    completed_at: str | None = Field(
+        default=None,
+        description="ISO 8601 completion timestamp (null until the receipt is terminal).",
+    )
+    status: Literal["running", "succeeded", "failed", "cancelled", "rejected_by_writer"] = Field(
+        description="Operation status (running or terminal)."
     )
     model_provider: str = Field(description="AI model provider identifier.")
     model_name: str = Field(description="AI model name or local engine identifier.")
@@ -2667,6 +2670,14 @@ class ManuscriptProvenanceBlockRecord(BaseModel):
         description="Pack IDs that contributed to this text, keyed by pack family.",
     )
     created_at: str = Field(description="ISO 8601 creation timestamp.")
+    commit_state: Literal["pending_commit", "committed", "commit_failed"] = Field(
+        default="committed",
+        description=(
+            "Whether this provenance block is only staged for a not-yet-committed "
+            "chapter version, fully committed, or retained as a truthful failed "
+            "commit artifact."
+        ),
+    )
 
 
 SCHEMA_MODEL_REGISTRY = {

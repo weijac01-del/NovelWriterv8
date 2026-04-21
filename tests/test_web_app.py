@@ -4063,6 +4063,397 @@ def test_refresh_post_persist_failure_run_still_succeeds(tmp_path: Path, monkeyp
     assert latest["source"] == "ai_refresh"
 
 
+def test_refresh_authoritative_lifecycle_write_failure_prevents_version_commit(
+    tmp_path: Path, monkeypatch
+):
+    """Authoritative lifecycle write failure must prevent the chapter version from
+    being committed.
+
+    This is the regression test for the post-commit lifecycle hole: before the fix,
+    receipt/provenance/terminal-run writes happened AFTER _persist_packet_revision,
+    so a failure in any of those writes left a committed chapter version with an
+    incomplete authoritative lifecycle chain.
+
+    The refresh route now stages non-success authoritative records before commit and
+    only finalizes success after `_persist_packet_revision(...)` succeeds. If any
+    authoritative pre-commit staging write fails, the operation surfaces as HTTP 500
+    and the chapter state must remain exactly as it was before the call.
+    """
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code == 200
+
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+    chapter_id = chapter["chapter_id"]
+    prior_version_id = chapter["active_version_id"]
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    original_write_json = app_module._write_json
+    receipt_write_attempted = []
+
+    def _fail_on_receipt_write(path: object, data: object) -> object:
+        # Fail the first time the route tries to persist the operation receipt.
+        if (
+            isinstance(data, dict)
+            and data.get("document_type") == "ai_operation_receipt"
+            and not receipt_write_attempted
+        ):
+            receipt_write_attempted.append(str(path))
+            raise OSError("simulated authoritative receipt write failure")
+        return original_write_json(path, data)
+
+    monkeypatch.setattr(app_module, "_write_json", _fail_on_receipt_write)
+
+    result = client.post(
+        "/api/planning-studio/refresh-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id, "note": "authoritative write failure test"},
+    )
+
+    # The route must surface the infrastructure failure, not silently succeed.
+    assert result.status_code == 500, (
+        f"Expected 500 from authoritative write failure, got {result.status_code}: {result.text}"
+    )
+    assert receipt_write_attempted, "Receipt write must have been attempted"
+
+    # CRITICAL: The chapter version must NOT have advanced.
+    # `_persist_packet_revision(...)` is called after the non-success pre-commit
+    # staging writes, so a staging write failure must leave chapter state unchanged.
+    chapter_after = next(
+        ch
+        for ch in client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+        if ch["chapter_id"] == chapter_id
+    )
+    assert chapter_after["active_version_id"] == prior_version_id, (
+        "Chapter version must not advance when an authoritative lifecycle write fails"
+    )
+
+    # Confirm the prior version is still the active one in the version list.
+    if prior_version_id:
+        version_ids = [v["version_id"] for v in chapter_after["versions"]]
+        assert prior_version_id in version_ids
+        # No new ai_refresh version must have been added.
+        new_refresh_versions = [
+            v for v in chapter_after["versions"]
+            if v["source"] == "ai_refresh"
+            and v["version_id"] != prior_version_id
+        ]
+        assert not new_refresh_versions, (
+            "No new ai_refresh version should exist when authoritative write failed"
+        )
+
+
+def test_refresh_commit_failure_does_not_leave_durable_false_success(
+    tmp_path: Path, monkeypatch
+):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code == 200
+
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+    chapter_id = chapter["chapter_id"]
+    prior_version_id = chapter["active_version_id"]
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    def _failing_commit(*args: object, **kwargs: object) -> object:
+        raise RuntimeError("simulated _persist_packet_revision failure")
+
+    monkeypatch.setattr(app_module, "_persist_packet_revision", _failing_commit)
+
+    result = client.post(
+        "/api/planning-studio/refresh-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id, "note": "commit failure regression"},
+    )
+
+    assert result.status_code == 500, (
+        f"Expected 500 from commit failure, got {result.status_code}: {result.text}"
+    )
+
+    chapter_after = next(
+        ch
+        for ch in client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+        if ch["chapter_id"] == chapter_id
+    )
+    assert chapter_after["active_version_id"] == prior_version_id
+
+    run_id = f"RRUN-{ARCHIVE_SIEGE_DEMO_PROJECT_ID}-{chapter_id}-001"
+    receipt_id = f"OREC-{run_id}"
+    block_id = f"PBLK-{run_id}-001"
+
+    receipt = json.loads(app_module._artifact_path(receipt_id).read_text(encoding="utf-8"))
+    assert receipt["status"] == "failed"
+    assert receipt["version_id"] is None
+    assert "commit failed" in str(receipt["error"]).lower()
+
+    run = client.get(f"/api/planning-studio/refresh-runs/{run_id}", params=ws_params).json()
+    assert run["status"] == "failed"
+    assert run["version_id"] is None
+    assert run["writing_studio_path"] is None
+    assert "commit failed" in str(run["error"]).lower()
+
+    block = json.loads(app_module._artifact_path(block_id).read_text(encoding="utf-8"))
+    assert block["commit_state"] == "commit_failed"
+    assert block["version_id"] != prior_version_id
+
+
+def test_refresh_committed_block_write_failure_is_retried_to_terminal_success(
+    tmp_path: Path, monkeypatch
+):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+    chapter_id = chapter["chapter_id"]
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    original_write_json = app_module._write_json
+    committed_block_failures = []
+
+    def _fail_first_committed_block_write(path: object, data: object) -> object:
+        if (
+            isinstance(data, dict)
+            and data.get("document_type") == "manuscript_provenance_block"
+            and data.get("commit_state") == "committed"
+            and not committed_block_failures
+        ):
+            committed_block_failures.append(str(path))
+            raise OSError("simulated committed block finalization failure")
+        return original_write_json(path, data)
+
+    monkeypatch.setattr(app_module, "_write_json", _fail_first_committed_block_write)
+
+    result = client.post(
+        "/api/planning-studio/refresh-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id, "note": "retry committed block finalization"},
+    )
+    assert result.status_code == 200
+    assert committed_block_failures
+    body = result.json()
+    assert body["status"] == "succeeded"
+
+    run = client.get(f"/api/planning-studio/refresh-runs/{body['run_id']}", params=ws_params).json()
+    assert run["status"] == "succeeded"
+
+    block_id = f"PBLK-{body['run_id']}-001"
+    block = json.loads(app_module._artifact_path(block_id).read_text(encoding="utf-8"))
+    assert block["commit_state"] == "committed"
+
+    receipt = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/operation-receipt",
+        params={**ws_params, "version_id": body["version_id"]},
+    )
+    assert receipt.status_code == 200
+    assert receipt.json()["operation_receipt"]["status"] == "succeeded"
+
+
+def test_refresh_success_receipt_write_failure_is_retried_to_terminal_success(
+    tmp_path: Path, monkeypatch
+):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+    chapter_id = chapter["chapter_id"]
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    original_write_json = app_module._write_json
+    success_receipt_failures = []
+
+    def _fail_first_success_receipt_write(path: object, data: object) -> object:
+        if (
+            isinstance(data, dict)
+            and data.get("document_type") == "ai_operation_receipt"
+            and data.get("status") == "succeeded"
+            and not success_receipt_failures
+        ):
+            success_receipt_failures.append(str(path))
+            raise OSError("simulated success receipt finalization failure")
+        return original_write_json(path, data)
+
+    monkeypatch.setattr(app_module, "_write_json", _fail_first_success_receipt_write)
+
+    result = client.post(
+        "/api/planning-studio/refresh-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id, "note": "retry success receipt finalization"},
+    )
+    assert result.status_code == 200
+    assert success_receipt_failures
+    body = result.json()
+
+    receipt_path = app_module._artifact_path(body["operation_receipt_id"])
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    assert receipt["status"] == "succeeded"
+
+    provenance = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-records",
+        params={**ws_params, "version_id": body["version_id"]},
+    )
+    assert provenance.status_code == 200
+    assert provenance.json()["provenance_records"][-1]["commit_state"] == "committed"
+
+
+def test_refresh_success_run_save_failure_is_retried_to_terminal_success(
+    tmp_path: Path, monkeypatch
+):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+    chapter_id = chapter["chapter_id"]
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    original_save_run = app_module._save_composition_run
+    success_run_failures = []
+
+    def _fail_once_on_success_run(run_record: dict[str, object]) -> None:
+        if run_record.get("status") == "succeeded" and not success_run_failures:
+            success_run_failures.append(str(run_record.get("run_id") or ""))
+            raise OSError("simulated success run finalization failure")
+        return original_save_run(run_record)
+
+    monkeypatch.setattr(app_module, "_save_composition_run", _fail_once_on_success_run)
+
+    result = client.post(
+        "/api/planning-studio/refresh-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id, "note": "retry success run finalization"},
+    )
+    assert result.status_code == 200
+    assert success_run_failures
+    body = result.json()
+
+    run = client.get(f"/api/planning-studio/refresh-runs/{body['run_id']}", params=ws_params).json()
+    assert run["status"] == "succeeded"
+    assert run["writing_studio_path"] == body["writing_studio_path"]
+
+    receipt = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/operation-receipt",
+        params={**ws_params, "version_id": body["version_id"]},
+    )
+    assert receipt.status_code == 200
+    assert receipt.json()["operation_receipt"]["status"] == "succeeded"
+
+
+def test_refresh_commit_failure_rewrite_failure_is_retried_to_truthful_failed_state(
+    tmp_path: Path, monkeypatch
+):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+    chapter_id = chapter["chapter_id"]
+    prior_version_id = chapter["active_version_id"]
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    def _failing_commit(*args: object, **kwargs: object) -> object:
+        raise RuntimeError("simulated _persist_packet_revision failure")
+
+    monkeypatch.setattr(app_module, "_persist_packet_revision", _failing_commit)
+
+    original_write_json = app_module._write_json
+    failed_rewrite_failures = []
+
+    def _fail_first_failed_receipt_write(path: object, data: object) -> object:
+        if (
+            isinstance(data, dict)
+            and data.get("document_type") == "ai_operation_receipt"
+            and data.get("status") == "failed"
+            and not failed_rewrite_failures
+        ):
+            failed_rewrite_failures.append(str(path))
+            raise OSError("simulated failure rewrite receipt write failure")
+        return original_write_json(path, data)
+
+    monkeypatch.setattr(app_module, "_write_json", _fail_first_failed_receipt_write)
+
+    result = client.post(
+        "/api/planning-studio/refresh-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id, "note": "retry failed rewrite"},
+    )
+    assert result.status_code == 500
+    assert failed_rewrite_failures
+
+    chapter_after = next(
+        ch
+        for ch in client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+        if ch["chapter_id"] == chapter_id
+    )
+    assert chapter_after["active_version_id"] == prior_version_id
+
+    run_id = f"RRUN-{ARCHIVE_SIEGE_DEMO_PROJECT_ID}-{chapter_id}-001"
+    receipt_id = f"OREC-{run_id}"
+    block_id = f"PBLK-{run_id}-001"
+
+    run = client.get(f"/api/planning-studio/refresh-runs/{run_id}", params=ws_params).json()
+    assert run["status"] == "failed"
+
+    receipt = json.loads(app_module._artifact_path(receipt_id).read_text(encoding="utf-8"))
+    assert receipt["status"] == "failed"
+
+    block = json.loads(app_module._artifact_path(block_id).read_text(encoding="utf-8"))
+    assert block["commit_state"] == "commit_failed"
+
+    assert all(
+        version.get("provenance_block_id") != block_id
+        for version in chapter_after["versions"]
+        if version.get("version_id") == prior_version_id
+    )
 
 
 def test_stale_state_persists_after_downstream_driving_upstream_change(
