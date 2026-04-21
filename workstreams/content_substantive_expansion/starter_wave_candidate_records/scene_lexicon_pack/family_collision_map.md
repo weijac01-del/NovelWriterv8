@@ -22,5 +22,13 @@ This map reports **same-family cross-subtype** shell-reuse risk from staged sour
 - `SLX-DOMP-EVIDENCE-SEARCH-V1` ↔ `SLX-DOMP-PUBLIC-MASKING-V1` — seq=0.7114, jaccard=0.7513, flagged=false
 
 ## Readiness implication
+
 No same-family cross-subtype pairs crossed the pack-local shell-reuse threshold in this rerun.
 No scaffold/provenance repetition blocker crossed configured thresholds.
+
+## Locked posture + handoff
+
+- Pack-local readiness posture: **locked for later central integration pass**.
+- Integration/promotion readiness: **not yet** (deferred by scope).
+- Remaining unresolved items: manual editorial distinctiveness audit; shared integration wiring + shared validator/test wiring + promoted-runtime refresh in the central pass.
+- Scene-local rewrite remaining: **none**.

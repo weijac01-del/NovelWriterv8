@@ -1,10 +1,10 @@
 {
-  "manifest_version": "10.9-scene-lexicon-de-templating-quality-followup",
+  "manifest_version": "10.10-scene-lexicon-readiness-lock",
   "package": "scene_lexicon_pack",
-  "status": "pack_local_ready_for_lock_pass",
+  "status": "pack_local_readiness_locked_for_central_integration",
   "record_count": 100,
-  "pass_type": "scene_lexicon_pack_local_readiness_completion",
-  "objective": "Complete pack-local validator/evidence rerun and reconcile remaining scene-local readiness blockers",
+  "pass_type": "scene_lexicon_pack_local_readiness_lock",
+  "objective": "Lock final scene-local readiness truth and handoff posture for later central integration pass",
   "final_rewrite_completed": true,
   "staged_live_parity_verified": true,
   "promotion_readiness": false,
@@ -24,17 +24,18 @@
     "material_difference_basis": "Staged records incorporate specific scene causality and field-level architecture divergence that is absent in the current live pack."
   },
   "readiness_posture": {
-    "readiness": "pack_local_ready_for_lock_pass",
-    "reason": "Targeted staged-record de-templating cleared all four scaffold/provenance repetition blocker classes under configured thresholds in the pack-local rerun.",
+    "readiness": "pack_local_readiness_locked_for_central_integration",
+    "reason": "Pack-local parity/rerun evidence remains clean and scaffold/provenance blocker classes remain cleared under configured thresholds; scene-local rewrite work is complete.",
     "unresolved_items": [
-      "Manual editorial distinctiveness audit still required",
-      "Shared integration wiring/promoted-runtime refresh deferred to later central pass"
-    ]
+      "Manual editorial distinctiveness audit still required before central integration execution",
+      "Shared integration wiring, shared validator/test wiring, and promoted-runtime refresh remain deferred to later central pass"
+    ],
+    "next_pass": "Central implementation/integration pass should perform live source replacement and shared wiring/runtime refresh using this locked pack-local evidence set; no new scene-local rewrite is queued."
   },
   "notes": [
-    "Quality follow-up replaced malformed threshold-gaming prose in previously edited staged repair/provenance fields with clean authored record-specific language.",
-    "Pack-local rerun remains clean: parity 100/100 materially different, hotspot regressions 0/8, same-family collisions 0, same-subtype collisions 0, scaffold/provenance blockers cleared.",
-    "Scope stayed pack-local; shared integration wiring and promoted-runtime refresh remain deferred to the later central pass."
+    "Readiness-lock pass verified pack-local artifacts are mutually consistent on parity (100/100 materially different), rerun outcomes (0/8 hotspot regressions), collision scans (0 same-family; 0 same-subtype), and scaffold/provenance blocker clearance.",
+    "Pack is now locked as pack-locally ready for later central integration, while integration_readiness and promotion_readiness remain false by scope.",
+    "Only remaining scene item is manual editorial distinctiveness audit; central-only deferred items remain shared integration wiring, shared validator/test wiring, and promoted-runtime refresh."
   ],
   "pack_local_readiness_evidence": {
     "validator_rerun_completed": true,
@@ -43,8 +44,8 @@
     "same_subtype_cross_family_flagged": 0,
     "scaffold_repetition_blockers": [],
     "remaining_blockers": [
-      "Manual editorial distinctiveness audit still required",
-      "Shared integration wiring/promoted-runtime refresh deferred to later central pass"
+      "Manual editorial distinctiveness audit still required before central integration execution",
+      "Shared integration wiring, shared validator/test wiring, and promoted-runtime refresh remain deferred to later central pass"
     ],
     "run_summary_artifact": "validator_run_summary.json"
   }

@@ -1,40 +1,14 @@
-result: current_state_updated
-current_state_updated: true
+result: no_doc_impact
+current_state_updated: false
 active_issues_updated: false
-current_state_sections:
-  - Planning Studio implementation truth
-  - Composition infrastructure implementation truth (first-pass serial backbone)
+current_state_sections: []
 active_issues_changes: []
-justification: "Scene-lexicon PR 21 quality follow-up re-authored malformed staged repair/provenance prose and refreshed scene-local readiness evidence artifacts only. No CURRENT_STATE or ACTIVE_ISSUES authority updates were required."
-justification: >
-  Architecture / cross-cutting task: implemented the first-pass AI chapter composition
-  serial backbone with full integration into canonical chapter-draft truth.
-  ChapterDraftVersionRecord extended with composition linkage fields so provenance
-  lives in canonical chapter-draft data, not only sidecar records.
-  CompositionRunRecord updated with full lifecycle status (queued/running/succeeded/failed/cancelled).
-  Canonical API contract preserved: compose initiation accepts chapter_id or packet_id,
-  response exposes version_id (not chapter_draft_version_id), writing_studio_path,
-  and packet_id.  _persist_packet_revision extended with composition_metadata parameter.
-  Pipeline checkpoint scope drift reverted.  11 backend tests verify all contract
-  requirements including version-record linkage, packet_id resolution, writing_studio_path,
-  and graceful failure behavior.  docs/CURRENT_STATE.md updated to reflect live truth.
-justification: "Scene lexicon PR #18 corrective pass updated pack-local rerun logic so scaffold/provenance repetition is operationally gated, reran scene evidence artifacts, and reconciled pack-local readiness state to match measured blockers. No CURRENT_STATE or ACTIVE_ISSUES updates were required."
+justification: "Scene-lexicon final readiness-lock pass only reconciled pack-local scene artifacts and handoff language under workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack; no repository-wide implementation truth or issue-ledger authority changed."
 related_code_paths:
-  - src/novelwriter/models.py
-  - src/novelwriter/web/app.py
-  - frontend/src/types/api.ts
-  - frontend/src/api/client.ts
-  - tests/test_web_app.py
-  - docs/CURRENT_STATE.md
-  - docs/status/DOC_IMPACT.yaml
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/edited_records_report.md
-
-
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/run_scene_pack_readiness.py
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/integration_notes.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_run_summary.json
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/live_pack_audit.json
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/family_collision_map.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/subtype_collision_map.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/integration_notes.md
+  - docs/status/DOC_IMPACT.yaml

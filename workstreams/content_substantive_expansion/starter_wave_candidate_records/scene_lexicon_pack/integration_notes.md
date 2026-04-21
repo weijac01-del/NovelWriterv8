@@ -1,45 +1,39 @@
-# Integration Notes — Scene Lexicon Readiness Corrective Pass
+# Integration Notes — Scene Lexicon Final Readiness Lock
 
 ## Status (2026-04-21)
 
-`scene_lexicon_pack` remains **pack-locally ready for the later readiness-lock pass**.
+`scene_lexicon_pack` is now **pack-local readiness locked for the later central implementation/integration pass**.
 
-## Reviewer follow-up correction completed
+This pack is **not** yet integration-ready or promotion-ready, by scope.
 
-The failed-review concern was valid: prior de-templating output contained malformed and chopped prose in staged repair/provenance fields. This follow-up pass re-authored those same edited fields with clean, grammatical, record-specific content tied to each record's family/subtype logic.
+## Locked pack-local truth
 
-## What this follow-up changed
-
-- Re-authored previously edited staged values for:
-  - `repair_implication.downstream_use`
-  - `repair_implication.failure_if_ignored`
-  - `repair_implication.repair_guidance`
-  - `provenance.notes`
-- Ran a quality sweep on touched records to remove truncated words, dangling/chopped endings, doubled spaces, malformed provenance notes, and obvious copy-shell leftovers.
-- Regenerated pack-local evidence artifacts from `run_scene_pack_readiness.py`.
-
-## Post-fix rerun outcomes
-
-- Parity: **100/100 staged records materially different from live library records**.
-- Regression hotspots: **0/8 flagged**.
+- Final rewrite work: **complete**.
+- Staged-vs-live parity: **100/100 materially different**.
+- Regression hotspot rerun: **0/8 flagged**.
 - Same-family cross-subtype collision scan: **0 flagged**.
 - Same-subtype cross-family collision scan: **0 flagged**.
-- Scaffold/provenance repetition blockers: **cleared** (no field exceeds configured blocker threshold).
+- Scaffold/provenance repetition blockers: **cleared** under configured thresholds.
 
-Current scaffold/provenance maxima after the quality follow-up rerun:
+## Remaining unresolved items (only)
 
-- `repair_implication.downstream_use`: max_repeat **0** (threshold 12, non-blocking)
-- `repair_implication.failure_if_ignored`: max_repeat **0** (threshold 12, non-blocking)
-- `repair_implication.repair_guidance`: max_repeat **0** (threshold 12, non-blocking)
-- `provenance.notes`: max_repeat **2** (threshold 6, non-blocking)
+1. Manual editorial distinctiveness audit still required before central integration execution.
+2. Shared integration wiring, shared validator/test wiring, and promoted-runtime refresh remain deferred to the later central pass.
 
-## Remaining non-pack-local blockers
+## Explicit next-pass handoff
 
-1. Manual editorial distinctiveness audit still required.
-2. Shared/central integration wiring and promoted-runtime refresh remain deferred by scope.
+The later central implementation/integration pass is expected to:
 
-## Scope boundaries respected
+- replace live source content from this locked staged pack,
+- run/apply shared validator and shared test/runtime wiring updates in shared surfaces,
+- refresh promoted runtime/catalog artifacts.
+
+No additional scene-local content rewrite is queued by this lock pass.
+
+## Scope boundaries preserved in this pass
 
 - No shared validator orchestration entrypoints changed.
-- No shared pipeline/runtime catalog/manifest surfaces changed.
+- No shared pipeline wiring changed.
+- No shared tests changed.
+- No shared promoted runtime catalogs/manifests changed.
 - No other pack was modified.

@@ -189,9 +189,18 @@
     }
   ],
   "scaffold_repetition_blockers": [],
-  "readiness_state": "pack_local_ready_for_lock_pass",
+  "readiness_state": "pack_local_readiness_locked_for_central_integration",
   "blockers": [
-    "Manual editorial distinctiveness audit still required",
-    "Shared integration wiring/promoted-runtime refresh deferred to later central pass"
-  ]
+    "Manual editorial distinctiveness audit still required before central integration execution",
+    "Shared integration wiring, shared validator/test wiring, and promoted-runtime refresh remain deferred to later central pass"
+  ],
+  "next_pass_handoff": {
+    "scene_local_rewrite_remaining": false,
+    "expected_later_live_source_replacement": true,
+    "shared_wiring_scope": "central_only",
+    "central_pass_actions": [
+      "Execute live source replacement from locked scene-local staged records",
+      "Apply shared validator/test/runtime wiring and promoted-runtime refresh in shared integration surfaces"
+    ]
+  }
 }

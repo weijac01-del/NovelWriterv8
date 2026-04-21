@@ -32,5 +32,13 @@ This map reports **same-subtype cross-family** shell-reuse risk from staged sour
 - `SLX-REG-008` `SLX-WILD-FORCED-CONFESSION-V1` ↔ `SLX-DOMP-FORCED-CONFESSION-V1` — seq=0.5359, jaccard=0.2333, flagged=false
 
 ## Readiness implication
+
 No same-subtype cross-family pairs crossed the pack-local shell-reuse threshold in this rerun.
 No scaffold/provenance repetition blocker crossed configured thresholds.
+
+## Locked posture + handoff
+
+- Pack-local readiness posture: **locked for later central integration pass**.
+- Integration/promotion readiness: **not yet** (deferred by scope).
+- Remaining unresolved items: manual editorial distinctiveness audit; shared integration wiring + shared validator/test wiring + promoted-runtime refresh in the central pass.
+- Scene-local rewrite remaining: **none**.

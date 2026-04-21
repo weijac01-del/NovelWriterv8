@@ -1,6 +1,6 @@
 {
-  "audit_version": "10.7-scene-lexicon-readiness-rerun",
-  "scope": "scene_lexicon_pack_staged_local_readiness_rerun",
+  "audit_version": "10.8-scene-lexicon-readiness-lock",
+  "scope": "scene_lexicon_pack_local_readiness_lock_truth",
   "run_at_utc": "2026-04-21T05:20:24+00:00",
   "record_count": 100,
   "method": "pack-local parity + regression + collision checks using staged source tree against live library",
@@ -340,8 +340,12 @@
     "integration_readiness": false,
     "promotion_readiness": false,
     "remaining_blockers": [
-      "Manual editorial distinctiveness audit still required",
-      "Shared integration wiring/promoted-runtime refresh deferred to later central pass"
-    ]
+      "Manual editorial distinctiveness audit still required before central integration execution",
+      "Shared integration wiring, shared validator/test wiring, and promoted-runtime refresh remain deferred to later central pass"
+    ],
+    "pack_local_readiness_state": "pack_local_readiness_locked_for_central_integration",
+    "next_pass": "central_integration_only",
+    "expected_later_live_source_replacement": true,
+    "scene_local_rewrite_remaining": false
   }
 }
