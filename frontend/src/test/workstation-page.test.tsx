@@ -241,7 +241,30 @@ describe('Writing Studio', () => {
   });
 
   it('shows refresh review compare context and supports revert in review mode', async () => {
-    const { revertWritingStudioChapter } = await import('../api/client');
+    const {
+      revertWritingStudioChapter,
+      getPlanningStudioRefreshPreflight,
+      getWritingStudioProvenanceSummary,
+      getWritingStudioOperationReceipt,
+      getWritingStudioProvenanceRecords,
+    } = await import('../api/client');
+    vi.mocked(getWritingStudioProvenanceSummary).mockImplementation(async (_chapterId, params) => ({
+      project_id: 'PROJ-001',
+      chapter_id: 'CH-1',
+      packet_id: 'CHPK-1',
+      active_version_id: 'VER-NEW',
+      selected_version_id: params?.versionId ?? 'VER-NEW',
+      version_source: params?.versionId === 'VER-OLD' ? 'manual_authoring' : 'ai_refresh',
+      provenance_granularity: 'chapter',
+      authorship_mix: params?.versionId === 'VER-OLD'
+        ? { ai_generated: 0, human_authored: 1, unknown: 0 }
+        : { ai_generated: 1, human_authored: 0, unknown: 0 },
+      operation_family: params?.versionId === 'VER-OLD' ? null : 'chapter_refresh',
+      composition_run_id: params?.versionId === 'VER-OLD' ? null : 'RUN-1',
+      composition_snapshot_id: params?.versionId === 'VER-OLD' ? null : 'SNAP-1',
+      operation_receipt_id: params?.versionId === 'VER-OLD' ? null : 'RCT-1',
+      provenance_block_id: params?.versionId === 'VER-OLD' ? null : 'PB-1',
+    }));
     vi.stubGlobal('confirm', vi.fn(() => true));
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?chapter_id=CH-1&refresh_run_id=RUN-1&compare_to=VER-OLD');
@@ -249,14 +272,84 @@ describe('Writing Studio', () => {
     await screen.findByTestId('writing-studio-refresh-review-card');
     expect(screen.getByTestId('writing-studio-refresh-review-prior')).toHaveTextContent('Older draft words');
     expect(screen.getByTestId('writing-studio-refresh-review-current')).toHaveTextContent('Draft text');
+    await waitFor(() => expect(screen.getByTestId('writing-studio-refresh-review-prior-provenance')).toHaveTextContent('Manual'));
+    await waitFor(() => expect(screen.getByTestId('writing-studio-refresh-review-current-provenance')).toHaveTextContent('AI refreshed'));
     expect(screen.getByTestId('writing-studio-manual-edit-warning')).toBeInTheDocument();
     await waitFor(() => expect(screen.getByTestId('writing-studio-manual-edit-preflight-warning')).toHaveTextContent('48 changed words'));
+    await waitFor(() => expect(vi.mocked(getPlanningStudioRefreshPreflight)).toHaveBeenCalledWith('CH-1', 'PROJ-001'));
+    await waitFor(() => {
+      expect(vi.mocked(getWritingStudioProvenanceSummary)).toHaveBeenCalledWith('CH-1', expect.objectContaining({ versionId: 'VER-OLD' }));
+      expect(vi.mocked(getWritingStudioOperationReceipt)).toHaveBeenCalledWith('CH-1', expect.objectContaining({ versionId: 'VER-OLD' }));
+      expect(vi.mocked(getWritingStudioProvenanceRecords)).toHaveBeenCalledWith('CH-1', expect.objectContaining({ versionId: 'VER-OLD' }));
+    });
     await user.click(screen.getByRole('button', { name: 'Revert refresh to prior version' }));
     await waitFor(() => expect(vi.mocked(revertWritingStudioChapter)).toHaveBeenCalledWith(
       'CH-1',
       expect.objectContaining({ version_id: 'VER-OLD' }),
       'PROJ-001',
     ));
+    await waitFor(() => expect(screen.queryByTestId('writing-studio-refresh-review-card')).not.toBeInTheDocument());
+  });
+
+  it('allows finishing review without backend mutation and clears review mode', async () => {
+    const { revertWritingStudioChapter } = await import('../api/client');
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?chapter_id=CH-1&refresh_run_id=RUN-1&compare_to=VER-OLD');
+
+    await screen.findByTestId('writing-studio-refresh-review-card');
+    await user.click(screen.getByTestId('writing-studio-finish-review'));
+    await waitFor(() => expect(screen.queryByTestId('writing-studio-refresh-review-card')).not.toBeInTheDocument());
+    expect(vi.mocked(revertWritingStudioChapter)).not.toHaveBeenCalled();
+  });
+
+  it('clears review mode when closing editor', async () => {
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?chapter_id=CH-1&refresh_run_id=RUN-1&compare_to=VER-OLD');
+    await screen.findByTestId('writing-studio-refresh-review-card');
+    await user.click(screen.getByRole('button', { name: 'Return to chapter list' }));
+    await user.click(await screen.findByTestId('writing-studio-open-CH-1'));
+    expect(screen.queryByTestId('writing-studio-refresh-review-card')).not.toBeInTheDocument();
+  });
+
+  it('clears review mode when switching chapters and does not preflight unrelated chapter', async () => {
+    const { getWritingStudioChapters, getPlanningStudioRefreshPreflight } = await import('../api/client');
+    vi.mocked(getWritingStudioChapters).mockResolvedValueOnce({
+      project_id: 'PROJ-001',
+      chapters: [
+        {
+          chapter_id: 'CH-1',
+          packet_id: 'CHPK-1',
+          chapter_number: 1,
+          title: 'Opening Move',
+          prose: '<p>Draft text</p>',
+          active_version_id: 'VER-NEW',
+          versions: [
+            { version_id: 'VER-NEW', source: 'ai_refresh', freshness_state: 'fresh', created_at: '2026-04-21T00:00:00Z', manuscript_html: '<p>Draft text</p>' },
+            { version_id: 'VER-OLD', source: 'manual_authoring', freshness_state: 'stale', created_at: '2026-04-20T00:00:00Z', manuscript_html: '<p>Older draft words</p>' },
+          ],
+          chapter_state: 'fresh',
+        },
+        {
+          chapter_id: 'CH-2',
+          packet_id: 'CHPK-2',
+          chapter_number: 2,
+          title: 'Second Chapter',
+          prose: '<p>Second prose</p>',
+          active_version_id: 'VER-2',
+          versions: [{ version_id: 'VER-2', source: 'manual_authoring', freshness_state: 'fresh', created_at: '2026-04-21T00:00:00Z', manuscript_html: '<p>Second prose</p>' }],
+          chapter_state: 'fresh',
+        },
+      ],
+    } as never);
+
+    const user = userEvent.setup();
+    renderWithRoute(<WorkstationPage />, '/workstation', '/workstation?chapter_id=CH-1&refresh_run_id=RUN-1&compare_to=VER-OLD');
+    await screen.findByTestId('writing-studio-refresh-review-card');
+    await user.click(screen.getByRole('button', { name: 'Return to chapter list' }));
+    await user.click(await screen.findByTestId('writing-studio-open-CH-2'));
+    expect(screen.queryByTestId('writing-studio-refresh-review-card')).not.toBeInTheDocument();
+    const preflightCalls = vi.mocked(getPlanningStudioRefreshPreflight).mock.calls.map((call) => call[0]);
+    expect(preflightCalls.every((chapterId) => chapterId !== 'CH-2')).toBe(true);
   });
 
   it('uses writer-facing chapter status labels instead of backend queue jargon', async () => {

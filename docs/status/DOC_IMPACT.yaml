@@ -6,14 +6,15 @@ current_state_sections:
   - "Writing Studio implementation truth"
 active_issues_changes: []
 justification: >
-  Writing Studio frontend behavior changed materially: chapter-list stale markers
-  now come from the stale-state API, per-chapter provenance summary is visible,
-  operation-receipt/provenance detail inspection is available in-editor, and
-  refresh-review compare/revert/manual-loss warning context is now surfaced using
-  live backend contracts. CURRENT_STATE was updated to reflect this implemented truth.
+  Writing Studio refresh-review behavior was materially corrected: review state is
+  now chapter-scoped and explicitly cleared/finished, review preflight reads are
+  target-chapter scoped, and review provenance now compares both prior and refreshed
+  version contexts via version-scoped read contracts. CURRENT_STATE was updated
+  to reflect this repaired implementation truth.
 related_code_paths:
   - frontend/src/pages/WorkstationPage.tsx
   - frontend/src/api/client.ts
   - frontend/src/types/api.ts
   - frontend/src/test/workstation-page.test.tsx
+  - docs/CURRENT_STATE.md
   - docs/status/DOC_IMPACT.yaml

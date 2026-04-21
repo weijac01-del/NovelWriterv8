@@ -52,6 +52,12 @@ type PendingImportAttempt = {
   composedContent: string;
 };
 
+type RefreshReviewContext = {
+  targetChapterId: string;
+  compareVersionId: string;
+  refreshRunId: string | null;
+};
+
 function countWordsFromHtml(value: string): number {
   return value
     .replace(/<[^>]+>/g, ' ')
@@ -136,6 +142,13 @@ function ChapterEditorPanel({
   provenanceRecordsError,
   operationReceiptError,
   refreshPreflightError,
+  reviewCurrentProvenanceSummary,
+  reviewPriorProvenanceSummary,
+  reviewCurrentOperationReceipt,
+  reviewPriorOperationReceipt,
+  reviewCurrentRecordCount,
+  reviewPriorRecordCount,
+  onFinishReview,
 }: {
   chapter: WritingStudioChapter;
   projectId: string;
@@ -151,6 +164,13 @@ function ChapterEditorPanel({
   provenanceRecordsError?: string | null;
   operationReceiptError?: string | null;
   refreshPreflightError?: string | null;
+  reviewCurrentProvenanceSummary?: WritingStudioProvenanceSummaryResponse | null;
+  reviewPriorProvenanceSummary?: WritingStudioProvenanceSummaryResponse | null;
+  reviewCurrentOperationReceipt?: WritingStudioOperationReceiptRecord | null;
+  reviewPriorOperationReceipt?: WritingStudioOperationReceiptRecord | null;
+  reviewCurrentRecordCount?: number;
+  reviewPriorRecordCount?: number;
+  onFinishReview?: () => void;
 }) {
   const [editorContent, setEditorContent] = useState(chapter.prose ?? '');
   const [lastSavedContent, setLastSavedContent] = useState(chapter.prose ?? '');
@@ -516,6 +536,24 @@ function ChapterEditorPanel({
                 <div className="card-body text-xs">{activePlainText || '[No prose]'}</div>
               </div>
             </div>
+            <div className="grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginTop: '0.5rem' }}>
+              <div className="card" data-testid="writing-studio-refresh-review-prior-provenance">
+                <div className="card-header"><h5 className="card-title">Prior provenance</h5></div>
+                <div className="card-body text-xs">
+                  {reviewPriorProvenanceSummary
+                    ? `${formatAuthorshipSummary(reviewPriorProvenanceSummary)} · ${renderSourceLabel(reviewPriorProvenanceSummary.version_source)} · ${reviewPriorProvenanceSummary.operation_family ?? 'none'} · ${reviewPriorOperationReceipt?.receipt_id ?? 'no-receipt'} · records: ${reviewPriorRecordCount ?? 0}`
+                    : 'Prior provenance unavailable'}
+                </div>
+              </div>
+              <div className="card" data-testid="writing-studio-refresh-review-current-provenance">
+                <div className="card-header"><h5 className="card-title">Refreshed provenance</h5></div>
+                <div className="card-body text-xs">
+                  {reviewCurrentProvenanceSummary
+                    ? `${formatAuthorshipSummary(reviewCurrentProvenanceSummary)} · ${renderSourceLabel(reviewCurrentProvenanceSummary.version_source)} · ${reviewCurrentProvenanceSummary.operation_family ?? 'none'} · ${reviewCurrentOperationReceipt?.receipt_id ?? 'no-receipt'} · records: ${reviewCurrentRecordCount ?? 0}`
+                    : 'Refreshed provenance unavailable'}
+                </div>
+              </div>
+            </div>
             {reviewVersion.source === 'manual_authoring' ? (
               <div className="text-xs" style={{ marginTop: '0.45rem' }} data-testid="writing-studio-manual-edit-warning">
                 Warning: Refresh replaced a manual-authored version. Review carefully before keeping this refreshed draft.
@@ -543,9 +581,19 @@ function ChapterEditorPanel({
                 onClick={async () => {
                   if (!window.confirm('Revert to the prior version from refresh review?')) return;
                   await onRevert(reviewVersion.version_id);
+                  onFinishReview?.();
                 }}
               >
                 Revert refresh to prior version
+              </button>
+              <button
+                className="btn btn-secondary btn-sm"
+                type="button"
+                style={{ marginLeft: '0.5rem' }}
+                onClick={onFinishReview}
+                data-testid="writing-studio-finish-review"
+              >
+                Keep refreshed draft
               </button>
             </div>
           </div>
@@ -686,6 +734,7 @@ export function WorkstationPage() {
   const [showReferencePane, setShowReferencePane] = useState(true);
   const [selectedReferenceId, setSelectedReferenceId] = useState<string | null>(null);
   const [deepLinkError, setDeepLinkError] = useState<string | null>(null);
+  const [reviewContext, setReviewContext] = useState<RefreshReviewContext | null>(null);
 
   const selectedChapter = chapters.find((chapter) => chapter.chapter_id === selectedChapterId) ?? null;
   const deepLinkedChapterId = searchParams.get('chapter_id');
@@ -701,6 +750,14 @@ export function WorkstationPage() {
       : deepLinkedArtifactId
         ? 'artifact_id'
         : null;
+
+  const clearReviewContext = useCallback(() => {
+    setReviewContext(null);
+    const next = new URLSearchParams(searchParams);
+    next.delete('refresh_run_id');
+    next.delete('compare_to');
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
 
   const childDocsByType = useMemo(() => {
     const map = new Map<string, Record<string, unknown>>();
@@ -904,7 +961,76 @@ export function WorkstationPage() {
   const refreshPreflightQuery = useQuery({
     queryKey: ['writing-studio-refresh-preflight', currentProjectId, selectedChapter?.chapter_id],
     queryFn: () => getPlanningStudioRefreshPreflight(selectedChapter!.chapter_id, currentProjectId),
-    enabled: Boolean(selectedChapter && currentProjectId && refreshRunId),
+    enabled: Boolean(
+      selectedChapter
+      && currentProjectId
+      && reviewContext
+      && reviewContext.targetChapterId === selectedChapter.chapter_id,
+    ),
+    retry: false,
+  });
+
+  const reviewModeActive = Boolean(
+    selectedChapter
+    && reviewContext
+    && reviewContext.targetChapterId === selectedChapter.chapter_id,
+  );
+  const reviewCompareVersionId = reviewModeActive ? reviewContext?.compareVersionId ?? null : null;
+  const reviewCurrentProvenanceSummaryQuery = useQuery({
+    queryKey: ['writing-studio-review-current-provenance-summary', currentProjectId, selectedChapter?.chapter_id, selectedChapter?.active_version_id, reviewCompareVersionId],
+    queryFn: () => getWritingStudioProvenanceSummary(
+      selectedChapter!.chapter_id,
+      {
+        projectId: currentProjectId,
+        versionId: selectedChapter?.active_version_id ?? undefined,
+      },
+    ),
+    enabled: Boolean(reviewModeActive && selectedChapter?.active_version_id),
+    retry: false,
+  });
+  const reviewPriorProvenanceSummaryQuery = useQuery({
+    queryKey: ['writing-studio-review-prior-provenance-summary', currentProjectId, selectedChapter?.chapter_id, reviewCompareVersionId],
+    queryFn: () => getWritingStudioProvenanceSummary(
+      selectedChapter!.chapter_id,
+      { projectId: currentProjectId, versionId: reviewCompareVersionId ?? undefined },
+    ),
+    enabled: Boolean(reviewModeActive && reviewCompareVersionId),
+    retry: false,
+  });
+  const reviewCurrentOperationReceiptQuery = useQuery({
+    queryKey: ['writing-studio-review-current-receipt', currentProjectId, selectedChapter?.chapter_id, selectedChapter?.active_version_id, reviewCompareVersionId],
+    queryFn: () => getWritingStudioOperationReceipt(
+      selectedChapter!.chapter_id,
+      { projectId: currentProjectId, versionId: selectedChapter?.active_version_id ?? undefined },
+    ),
+    enabled: Boolean(reviewModeActive && selectedChapter?.active_version_id),
+    retry: false,
+  });
+  const reviewPriorOperationReceiptQuery = useQuery({
+    queryKey: ['writing-studio-review-prior-receipt', currentProjectId, selectedChapter?.chapter_id, reviewCompareVersionId],
+    queryFn: () => getWritingStudioOperationReceipt(
+      selectedChapter!.chapter_id,
+      { projectId: currentProjectId, versionId: reviewCompareVersionId ?? undefined },
+    ),
+    enabled: Boolean(reviewModeActive && reviewCompareVersionId),
+    retry: false,
+  });
+  const reviewCurrentProvenanceRecordsQuery = useQuery({
+    queryKey: ['writing-studio-review-current-records', currentProjectId, selectedChapter?.chapter_id, selectedChapter?.active_version_id, reviewCompareVersionId],
+    queryFn: () => getWritingStudioProvenanceRecords(
+      selectedChapter!.chapter_id,
+      { projectId: currentProjectId, versionId: selectedChapter?.active_version_id ?? undefined },
+    ),
+    enabled: Boolean(reviewModeActive && selectedChapter?.active_version_id),
+    retry: false,
+  });
+  const reviewPriorProvenanceRecordsQuery = useQuery({
+    queryKey: ['writing-studio-review-prior-records', currentProjectId, selectedChapter?.chapter_id, reviewCompareVersionId],
+    queryFn: () => getWritingStudioProvenanceRecords(
+      selectedChapter!.chapter_id,
+      { projectId: currentProjectId, versionId: reviewCompareVersionId ?? undefined },
+    ),
+    enabled: Boolean(reviewModeActive && reviewCompareVersionId),
     retry: false,
   });
 
@@ -944,20 +1070,53 @@ export function WorkstationPage() {
 
     setSelectedChapterId(target.chapter_id);
     setDeepLinkError(null);
+
+    if (refreshRunId || compareToVersionId) {
+      const compareVersion = compareToVersionId
+        ? target.versions.find((version) => version.version_id === compareToVersionId)
+        : null;
+      if (!refreshRunId || !compareVersion) {
+        setDeepLinkError(
+          `Writing Studio could not start refresh review for chapter "${target.chapter_id}" because compare context is invalid or missing.`,
+        );
+        setReviewContext(null);
+      } else {
+        setReviewContext({
+          targetChapterId: target.chapter_id,
+          compareVersionId: compareVersion.version_id,
+          refreshRunId,
+        });
+      }
+    } else {
+      setReviewContext((current) => (current?.targetChapterId === target.chapter_id ? current : null));
+    }
+
     const next = new URLSearchParams(searchParams);
     next.delete('chapter_id');
     next.delete('packet_id');
     next.delete('artifact_id');
+    next.delete('refresh_run_id');
+    next.delete('compare_to');
     setSearchParams(next, { replace: true });
-  }, [chapters, packets, requestedDeepLinkId, requestedDeepLinkType, searchParams, setSearchParams]);
+  }, [chapters, compareToVersionId, packets, refreshRunId, requestedDeepLinkId, requestedDeepLinkType, searchParams, setSearchParams]);
+
+  useEffect(() => {
+    if (!selectedChapter || !reviewContext) return;
+    if (selectedChapter.chapter_id !== reviewContext.targetChapterId) {
+      setReviewContext(null);
+    }
+  }, [selectedChapter, reviewContext]);
 
   const clearDeepLink = useCallback(() => {
     const next = new URLSearchParams(searchParams);
     next.delete('chapter_id');
     next.delete('packet_id');
     next.delete('artifact_id');
+    next.delete('refresh_run_id');
+    next.delete('compare_to');
     setSearchParams(next, { replace: true });
     setDeepLinkError(null);
+    setReviewContext(null);
   }, [searchParams, setSearchParams]);
 
   if (
@@ -1096,6 +1255,9 @@ export function WorkstationPage() {
                         type="button"
                         className="writing-studio-chapter-row"
                         onClick={() => {
+                          if (reviewContext && reviewContext.targetChapterId !== chapter.chapter_id) {
+                            setReviewContext(null);
+                          }
                           setSelectedChapterId(chapter.chapter_id);
                           setSelectedReferenceId(null);
                         }}
@@ -1131,18 +1293,34 @@ export function WorkstationPage() {
                       provenanceRecords={activeProvenanceRecordsQuery.data?.provenance_records ?? []}
                       operationReceipt={activeOperationReceiptQuery.data?.operation_receipt ?? null}
                       refreshPreflight={refreshPreflightQuery.data ?? null}
-                      reviewCompareVersionId={compareToVersionId}
+                      reviewCompareVersionId={reviewCompareVersionId}
                       provenanceSummaryError={activeProvenanceSummaryQuery.isError ? describeApiError(activeProvenanceSummaryQuery.error as Error, 'Request failed') : null}
                       provenanceRecordsError={activeProvenanceRecordsQuery.isError ? describeApiError(activeProvenanceRecordsQuery.error as Error, 'Request failed') : null}
                       operationReceiptError={activeOperationReceiptQuery.isError ? describeApiError(activeOperationReceiptQuery.error as Error, 'Request failed') : null}
                       refreshPreflightError={refreshPreflightQuery.isError ? describeApiError(refreshPreflightQuery.error as Error, 'Request failed') : null}
+                      reviewCurrentProvenanceSummary={reviewCurrentProvenanceSummaryQuery.data ?? null}
+                      reviewPriorProvenanceSummary={reviewPriorProvenanceSummaryQuery.data ?? null}
+                      reviewCurrentOperationReceipt={reviewCurrentOperationReceiptQuery.data?.operation_receipt ?? null}
+                      reviewPriorOperationReceipt={reviewPriorOperationReceiptQuery.data?.operation_receipt ?? null}
+                      reviewCurrentRecordCount={reviewCurrentProvenanceRecordsQuery.data?.provenance_records?.length ?? 0}
+                      reviewPriorRecordCount={reviewPriorProvenanceRecordsQuery.data?.provenance_records?.length ?? 0}
+                      onFinishReview={reviewModeActive ? clearReviewContext : undefined}
                       onClose={() => {
+                        if (reviewContext?.targetChapterId === selectedChapter.chapter_id) {
+                          clearReviewContext();
+                        }
                         setSelectedChapterId(null);
                         setSelectedReferenceId(null);
                       }}
                       onSave={(content, source) => saveMutation.mutateAsync({ content, source })}
                       onRevert={(versionId) =>
-                        revertMutation.mutateAsync({ chapterId: selectedChapter.chapter_id, versionId })}
+                        revertMutation
+                          .mutateAsync({ chapterId: selectedChapter.chapter_id, versionId })
+                          .then(() => {
+                            if (reviewContext?.targetChapterId === selectedChapter.chapter_id) {
+                              clearReviewContext();
+                            }
+                          })}
                     />
                 )}
               </div>
