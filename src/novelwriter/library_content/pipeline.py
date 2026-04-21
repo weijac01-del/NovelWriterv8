@@ -25,6 +25,8 @@ from .models import (
 )
 from .phrase_pattern_validator import validate_phrase_pattern_pack
 from .repair_precedent_validator import validate_repair_precedents
+from .scene_lexicon_validator import validate_scene_lexicon_pack
+from .voice_pack_validator import validate_voice_pack
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 CONTENT_ROOT = REPO_ROOT / "content"
@@ -239,6 +241,18 @@ def _score_thickness(records: list[LoadedRecord]) -> tuple[int, list[str]]:
         ]
         repair_report = validate_repair_precedents(repair_records)
         failures.extend(repair_report.failure_reasons)
+    if records and records[0].family == "voice_pack":
+        voice_records = [
+            loaded.record for loaded in records if isinstance(loaded.record, VoiceArchetypeRecord)
+        ]
+        voice_report = validate_voice_pack(voice_records, include_static_quality_checks=False)
+        failures.extend(voice_report.failure_reasons)
+    if records and records[0].family == "scene_lexicon_pack":
+        scene_records = [
+            loaded.record for loaded in records if isinstance(loaded.record, SceneLexiconRecord)
+        ]
+        scene_report = validate_scene_lexicon_pack(scene_records)
+        failures.extend(scene_report.failure_reasons)
 
     return (5, []) if not failures else (0, failures)
 
@@ -769,6 +783,45 @@ def validate_promoted_library_outputs(repo_root: Path | None = None) -> dict[str
                 raise LibraryContentError(
                     "Repair precedent runtime records are too generic or incoherent: "
                     + "; ".join(repair_report.failure_reasons)
+                )
+        if family == "voice_pack":
+            voice_records = [
+                loaded.record
+                for loaded in family_records[family]
+                if isinstance(loaded.record, VoiceArchetypeRecord)
+            ]
+            runtime_records = [
+                RuntimeOptionRecord.model_validate(runtime_file["payload"])
+                for runtime_file in expected_state["runtime_files"].values()
+            ]
+            voice_report = validate_voice_pack(
+                voice_records,
+                runtime_records=runtime_records,
+                include_static_quality_checks=False,
+            )
+            if voice_report.failure_reasons:
+                raise LibraryContentError(
+                    "Voice runtime records are too generic or incoherent: "
+                    + "; ".join(voice_report.failure_reasons)
+                )
+        if family == "scene_lexicon_pack":
+            scene_records = [
+                loaded.record
+                for loaded in family_records[family]
+                if isinstance(loaded.record, SceneLexiconRecord)
+            ]
+            runtime_records = [
+                RuntimeOptionRecord.model_validate(runtime_file["payload"])
+                for runtime_file in expected_state["runtime_files"].values()
+            ]
+            scene_report = validate_scene_lexicon_pack(
+                scene_records,
+                runtime_records=runtime_records,
+            )
+            if scene_report.failure_reasons:
+                raise LibraryContentError(
+                    "Scene lexicon runtime records are too generic or incoherent: "
+                    + "; ".join(scene_report.failure_reasons)
                 )
     expected_editorial_catalog = {
         "schema_version": "library.runtime-option-catalog.v1",
