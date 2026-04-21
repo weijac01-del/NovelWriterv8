@@ -2001,7 +2001,12 @@ class ChapterBriefDocument(BaseModel):
 
 
 class ChapterDraftVersionRecord(BaseModel):
-    """Persisted chapter draft version entry used for compare and revert."""
+    """Persisted chapter draft version entry used for compare and revert.
+
+    When ``source`` is ``"ai_composition"`` the composition linkage fields are
+    populated so provenance is attached directly to the chapter-draft truth, not
+    only in sidecar records.
+    """
 
     model_config = ConfigDict(extra="forbid")
 
@@ -2012,6 +2017,11 @@ class ChapterDraftVersionRecord(BaseModel):
     freshness_state: Literal["fresh", "impacted", "stale", "conflicting"] = "fresh"
     note: str | None = None
     manuscript_html: str = ""
+    # Composition linkage — populated for ai_composition and ai_refresh sources.
+    composition_run_id: str | None = None
+    composition_snapshot_id: str | None = None
+    operation_receipt_id: str | None = None
+    provenance_block_id: str | None = None
 
 
 class ChapterDraftDocument(BaseModel):
@@ -2456,6 +2466,193 @@ class SpecChangeRequest(BaseModel):
     downstream_impact: list[str]
 
 
+# ---------------------------------------------------------------------------
+# Composition infrastructure — first-class schema entities for AI chapter
+# composition (ADR 0003, docs 13-15).  These are canonical persisted records
+# and must be treated as schema-authoritative under ADR 0002.
+# ---------------------------------------------------------------------------
+
+
+class CompositionSnapshotRecord(BaseModel):
+    """Immutable snapshot of upstream document versions captured at compose initiation.
+
+    A snapshot is created automatically when a composition run is initiated from
+    Planning Studio.  It captures the Blueprint revision, planning-packet revision,
+    workflow mode, and pack references that were current at that moment.  Subsequent
+    upstream changes do not modify existing snapshots; they make chapter drafts stale.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    document_type: Literal["composition_snapshot"] = "composition_snapshot"
+    snapshot_id: str = Field(description="Stable snapshot identifier.")
+    project_id: str = Field(description="Project this snapshot belongs to.")
+    chapter_id: str = Field(description="Target chapter for this snapshot.")
+    created_at: str = Field(description="ISO 8601 creation timestamp.")
+    initiated_by: str = Field(description="Surface that triggered the snapshot.")
+    blueprint_revision_id: str | None = Field(
+        default=None, description="Blueprint revision captured at snapshot time."
+    )
+    planning_packet_revision_id: str | None = Field(
+        default=None, description="Chapter packet revision captured at snapshot time."
+    )
+    workflow_mode: str | None = Field(
+        default=None, description="Active workflow mode at snapshot time."
+    )
+    pack_references: dict[str, str] = Field(
+        default_factory=dict,
+        description="Pack IDs selected at snapshot time, keyed by pack family.",
+    )
+    description: str = Field(default="", description="Optional human-readable description.")
+
+
+class CompositionRunRecord(BaseModel):
+    """Record of one composition run invocation (operation family 2: Chapter Composition).
+
+    A composition run is initiated by the writer through the Planning Studio compose
+    action.  Every run has a snapshot, an operation receipt, and — on success — a
+    resulting chapter draft version.  Runs are immutable once terminated.
+
+    Lifecycle states: queued → running → succeeded | failed | cancelled.
+    The serial (first-pass) backbone immediately transitions to a terminal state
+    (succeeded or failed) without persisting intermediate queued/running states.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    document_type: Literal["composition_run"] = "composition_run"
+    run_id: str = Field(description="Stable run identifier.")
+    snapshot_id: str = Field(description="Composition snapshot this run was executed against.")
+    project_id: str = Field(description="Project this run belongs to.")
+    chapter_id: str = Field(description="Target chapter for this run.")
+    packet_id: str | None = Field(
+        default=None, description="Chapter packet identifier (compatibility mirror)."
+    )
+    operation_family: Literal["chapter_composition"] = Field(
+        default="chapter_composition",
+        description="AI operation family (ADR 0003 family 2).",
+    )
+    status: Literal["queued", "running", "succeeded", "failed", "cancelled"] = Field(
+        description="Run lifecycle status."
+    )
+    version_id: str | None = Field(
+        default=None,
+        description=(
+            "Resulting chapter draft version ID (populated on success). "
+            "This is the canonical stable identifier used by Writing Studio."
+        ),
+    )
+    operation_receipt_id: str = Field(description="Associated operation receipt identifier.")
+    initiated_at: str = Field(description="ISO 8601 initiation timestamp.")
+    completed_at: str | None = Field(
+        default=None, description="ISO 8601 completion timestamp (null until terminal)."
+    )
+    error: str | None = Field(default=None, description="Error detail if run failed.")
+    writing_studio_path: str | None = Field(
+        default=None,
+        description=(
+            "Deep-link path into Writing Studio for the composed chapter version. "
+            "Populated on success."
+        ),
+    )
+
+
+class AIOperationReceiptRecord(BaseModel):
+    """Immutable record of one AI operation that produced or modified manuscript text.
+
+    Every provenance block with an AI authorship type references exactly one
+    operation receipt.  Receipts are retained at minimum for the lifetime of any
+    chapter draft version that references them.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    document_type: Literal["ai_operation_receipt"] = "ai_operation_receipt"
+    receipt_id: str = Field(description="Stable receipt identifier.")
+    operation_family: Literal[
+        "chapter_composition",
+        "chapter_refresh",
+        "align_and_rewrite",
+        "insert_and_adapt",
+        "audit_and_diagnose",
+        "generate_next_options",
+        "planning_acceleration",
+    ] = Field(description="AI operation family (ADR 0003).")
+    run_id: str | None = Field(
+        default=None,
+        description="Parent composition run ID (families 2 and 3 only).",
+    )
+    project_id: str = Field(description="Project this receipt belongs to.")
+    chapter_id: str = Field(description="Target chapter.")
+    version_id: str | None = Field(
+        default=None,
+        description="Resulting chapter draft version ID (populated on success).",
+    )
+    initiating_writer: str = Field(description="Surface or identity that initiated the operation.")
+    initiated_at: str = Field(description="ISO 8601 initiation timestamp.")
+    completed_at: str = Field(description="ISO 8601 completion timestamp.")
+    status: Literal["succeeded", "failed", "cancelled", "rejected_by_writer"] = Field(
+        description="Terminal operation status."
+    )
+    model_provider: str = Field(description="AI model provider identifier.")
+    model_name: str = Field(description="AI model name or local engine identifier.")
+    prompt_version_id: str = Field(description="Prompt template version used.")
+    pack_references: dict[str, str] = Field(
+        default_factory=dict,
+        description="Pack IDs that contributed to the operation, keyed by pack family.",
+    )
+    error: str | None = Field(default=None, description="Error detail if operation failed.")
+
+
+class ManuscriptProvenanceBlockRecord(BaseModel):
+    """Immutable record associating a range of manuscript text with authorship and origin.
+
+    Provenance blocks are the foundation of manuscript honesty: they allow the system
+    to distinguish human-authored prose from AI-generated prose within the same chapter
+    draft, to enable Flow Through stale detection, and to support compare-and-revert.
+
+    First-pass granularity is chapter-level for full AI composition runs.
+    Block-level and span-level granularity are supported by the data model for future use.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    document_type: Literal["manuscript_provenance_block"] = "manuscript_provenance_block"
+    block_id: str = Field(description="Stable provenance block identifier.")
+    version_id: str = Field(description="Chapter draft version this block covers.")
+    chapter_id: str = Field(description="Target chapter.")
+    project_id: str = Field(description="Project this block belongs to.")
+    authorship_type: Literal[
+        "human_authored",
+        "ai_generated",
+        "ai_inserted",
+        "ai_rewritten",
+        "ai_repair_suggestion",
+        "ai_option",
+    ] = Field(description="Canonical authorship type (doc 15 section 3).")
+    granularity: Literal["chapter", "block", "span"] = Field(
+        default="chapter",
+        description="Granularity level of this provenance block.",
+    )
+    operation_receipt_id: str | None = Field(
+        default=None,
+        description="Operation receipt that produced this text (required for AI authorship types).",
+    )
+    composition_run_id: str | None = Field(
+        default=None,
+        description="Composition run ID (for ai_generated and ai_refresh authorship types).",
+    )
+    composition_snapshot_id: str | None = Field(
+        default=None,
+        description="Composition snapshot ID (for ai_generated and ai_refresh authorship types).",
+    )
+    pack_references: dict[str, str] = Field(
+        default_factory=dict,
+        description="Pack IDs that contributed to this text, keyed by pack family.",
+    )
+    created_at: str = Field(description="ISO 8601 creation timestamp.")
+
+
 SCHEMA_MODEL_REGISTRY = {
     "seed_packet": SeedPacket,
     "concept_packet": ConceptPacket,
@@ -2481,4 +2678,9 @@ SCHEMA_MODEL_REGISTRY = {
     "chapter_outline_document": ChapterOutlineDocument,
     "revision_plan": RevisionPlanDocument,
     "revision_pass_brief": RevisionPassBriefDocument,
+    # Composition infrastructure
+    "composition_snapshot": CompositionSnapshotRecord,
+    "composition_run": CompositionRunRecord,
+    "ai_operation_receipt": AIOperationReceiptRecord,
+    "manuscript_provenance_block": ManuscriptProvenanceBlockRecord,
 }

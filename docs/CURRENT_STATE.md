@@ -11,9 +11,9 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 
 ## Last verified
 
-- Branch: codex/complete-full-pre-ai-alignment-implementation
-- Verified on: 2026-04-19
-- Basis: direct repo inspection of `frontend/src`, `src/novelwriter`, `src/novelwriter/library_content`, `src/novelwriter/repair/precedents.py`, `tests/test_content_pipeline.py`, `tests/test_library_content.py`, `tests/test_repair_precedent_planner.py`, `tests/test_web_app.py`, and active docs.
+- Branch: copilot/implement-serial-backbone-infrastructure
+- Verified on: 2026-04-21
+- Basis: direct repo inspection of `frontend/src`, `src/novelwriter`, `src/novelwriter/models.py`, `src/novelwriter/web/app.py`, `tests/test_web_app.py`, and active docs.
 
 ## What is true now
 
@@ -42,11 +42,35 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 
 ### Planning Studio implementation truth
 - Planning Studio is implemented as list-plus-editor planning workflow.
-- Planning Studio is the future initiation surface for Compose Chapter and Flow Through. Disabled-but-present "Compose Chapter" and "Flow Through" affordances are shown in the Chapter Packet editor with clear explanatory text that these require Blueprint lock and will be enabled in the AI phase. This is an honest ownership posture, not fake functionality.
+- Planning Studio is the **canonical and only** initiation surface for Compose Chapter (ADR 0003). The backend composition endpoint `POST /api/planning-studio/compose-chapter` is live and enforces this contract. The Compose Chapter UI affordance in the Chapter Packet editor remains present-but-disabled with explanatory text until the full upstream gate conditions are met.
 - Canonical live planning types are present as editable planning documents: Chapter Packets, Scene Cards, Sequence Notes, Planning Notes.
 - Chapter Packets are treated as operational drafting briefs; lighter planning note types remain bounded to planning use.
 - Planning completeness/readiness semantics are type-aware with tighter semantic boundaries: Chapter Packets require non-trivial title AND >50 words of notes to be "ready" (title-only is "in_progress"); Scene Cards require scene intent/purpose content (title-only is "not_started"); Planning Notes surface a bounded-scope note when content exceeds 2000 words.
 - Chapter Packet AI-import controls are explicitly disabled in-product during the pre-AI alignment phase to prevent misleading non-operational AI affordances. Backend V2 planning import routes (`/api/planning/v2/*`) are backend-operational but intentionally not exposed in writer-facing UI during pre-AI alignment; the backend handlers perform prompt generation, import mapping/validation, and commit logic while Planning Studio exposes no writer-facing AI affordances and remains manual-only.
+
+### Composition infrastructure implementation truth (first-pass serial backbone)
+
+- **New first-class schema entities** are defined in `src/novelwriter/models.py`:
+  - `CompositionSnapshotRecord` — immutable upstream-state capture taken at compose initiation (before gates run).
+  - `CompositionRunRecord` — record of one Chapter Composition operation family 2 run (ADR 0003). Full lifecycle states: `queued | running | succeeded | failed | cancelled`. First-pass serial backbone immediately transitions to terminal state.
+  - `AIOperationReceiptRecord` — immutable receipt for any AI operation that produces or modifies manuscript text.
+  - `ManuscriptProvenanceBlockRecord` — immutable authorship record for a manuscript text range.
+  - `ChapterDraftVersionRecord` — extended with composition linkage fields (`composition_run_id`, `composition_snapshot_id`, `operation_receipt_id`, `provenance_block_id`) that are populated for `ai_composition` and `ai_refresh` sources. Provenance is attached directly to canonical chapter-draft truth, not only in sidecar records.
+  - All four composition entities registered in `SCHEMA_MODEL_REGISTRY`.
+
+- **Backend composition endpoint (canonical initiation path)**:
+  - `POST /api/planning-studio/compose-chapter?project_id=<PROJECT_ID>` — accepts `chapter_id` (preferred) or `packet_id` (migration compatibility mirror), with optional `note`. Enforces Blueprint lock, planning approval, and predraft gates. On success: creates snapshot, run record, receipt, and provenance block; persists composition linkage into the resulting `ChapterDraftVersionRecord` through `_persist_packet_revision`; returns `version_id` (canonical stable identifier), `packet_id`, and `writing_studio_path` (`/workstation?chapter_id=<ID>&compose_run_id=<RUN_ID>&focus=provenance`). On failure: records a `status: "failed"` run and receipt, returns `version_id: null`, `writing_studio_path: null`.
+  - `GET /api/planning-studio/compose-runs/{run_id}?project_id=<PROJECT_ID>` — retrieves run record with embedded snapshot. Enforces project ownership (403/403 if mismatched, 404 if absent).
+  - Implementation: `src/novelwriter/web/app.py` helpers `_compose_chapter_from_planning_studio`, `_build_composition_snapshot`, `_persist_packet_revision` (extended with `composition_metadata` parameter), and all storage helpers.
+
+- **Frontend shared contracts** (frozen canonical backbone shape):
+  - `ComposeChapterRequest`, `ComposeChapterResponse`, `CompositionSnapshotRecord`, `CompositionRunRecord` defined in `frontend/src/types/api.ts`.
+  - `composeChapter(projectId, body)` and `getComposeRun(runId, projectId)` defined in `frontend/src/api/client.ts`.
+  - `CompositionRunRecord.status` is `'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'`.
+  - `ComposeChapterResponse.version_id` is the canonical stable version identifier (not `chapter_draft_version_id`).
+
+- **Not yet implemented as part of this slice**: Flow Through / refresh (family 3), stale queue, automatic edit migration, partial-chapter composition, compose-chapter button enablement in Planning Studio UI, Writing Studio provenance panel UI.
+
 
 ### Writing Studio implementation truth
 - Writing Studio edits chapter prose/chapter drafts and does not expose normal editable Blueprint/Planning controls.

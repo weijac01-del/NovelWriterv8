@@ -1512,3 +1512,111 @@ export interface GovernedFrameworkRegistry {
   frameworks: GovernedFrameworkEntry[];
   legacy_id_map: Record<string, string>;
 }
+
+// ---------------------------------------------------------------------------
+// Composition infrastructure — first-class types for AI chapter composition
+// initiated from Planning Studio (ADR 0003, docs 13-15).
+// ---------------------------------------------------------------------------
+
+/**
+ * Request body for POST /api/planning-studio/compose-chapter.
+ *
+ * Either chapter_id or packet_id must be provided.  chapter_id is preferred;
+ * packet_id is accepted as a compatibility mirror during migration.
+ */
+export interface ComposeChapterRequest {
+  /** Chapter to compose.  Must belong to the project. */
+  chapter_id?: string | null;
+  /** Chapter packet identifier (compatibility mirror — used when chapter_id is unavailable). */
+  packet_id?: string | null;
+  /** Optional note recorded in the composition run audit trail. */
+  note?: string | null;
+}
+
+/**
+ * Response from POST /api/planning-studio/compose-chapter.
+ *
+ * A failed gateway check or composition error is returned as a 200 response
+ * with status: "failed".  The chapter draft is not modified on failure.
+ */
+export interface ComposeChapterResponse {
+  run_id: string;
+  snapshot_id: string;
+  project_id: string;
+  chapter_id: string;
+  /** Chapter packet identifier (compatibility mirror). */
+  packet_id: string;
+  /** Terminal status of the composition run. */
+  status: 'succeeded' | 'failed';
+  /**
+   * Resulting chapter draft version ID — populated on success, null on failure.
+   * This is the canonical stable identifier used by Writing Studio.
+   */
+  version_id: string | null;
+  operation_receipt_id: string;
+  initiated_at: string;
+  completed_at: string;
+  /** Error detail if status is "failed", otherwise null. */
+  error: string | null;
+  /**
+   * Deep-link path into Writing Studio for the composed chapter version.
+   * Format: /workstation?chapter_id=<CHAPTER_ID>&compose_run_id=<RUN_ID>&focus=provenance
+   * Null when status is "failed".
+   */
+  writing_studio_path: string | null;
+}
+
+/** Immutable snapshot of upstream document versions captured at compose initiation. */
+export interface CompositionSnapshotRecord {
+  document_type: 'composition_snapshot';
+  snapshot_id: string;
+  project_id: string;
+  chapter_id: string;
+  created_at: string;
+  initiated_by: string;
+  blueprint_revision_id: string | null;
+  planning_packet_revision_id: string | null;
+  workflow_mode: string | null;
+  /** Pack IDs selected at snapshot time, keyed by pack family. */
+  pack_references: Record<string, string>;
+  description: string;
+}
+
+/**
+ * Record of one Chapter Composition run.
+ *
+ * Returned by GET /api/planning-studio/compose-runs/{run_id}, augmented with
+ * the associated snapshot.
+ *
+ * Lifecycle: queued → running → succeeded | failed | cancelled.
+ * The serial (first-pass) backbone immediately transitions to a terminal state.
+ */
+export interface CompositionRunRecord {
+  document_type: 'composition_run';
+  run_id: string;
+  snapshot_id: string;
+  project_id: string;
+  chapter_id: string;
+  /** Chapter packet identifier (compatibility mirror). */
+  packet_id: string | null;
+  operation_family: 'chapter_composition';
+  /** Run lifecycle status. */
+  status: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled';
+  /**
+   * Resulting chapter draft version ID (populated on success).
+   * This is the canonical stable identifier used by Writing Studio.
+   */
+  version_id: string | null;
+  operation_receipt_id: string;
+  initiated_at: string;
+  completed_at: string | null;
+  error: string | null;
+  /**
+   * Deep-link path into Writing Studio for the composed chapter version.
+   * Null on failure.
+   */
+  writing_studio_path: string | null;
+  /** Full snapshot record embedded for convenience. */
+  snapshot: CompositionSnapshotRecord | null;
+}
+

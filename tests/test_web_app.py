@@ -3044,3 +3044,374 @@ def test_revert_updated_by_reflects_route_origin(tmp_path: Path):
     assert second_packet.json()["packet"]["updated_by"] == "workstation-revert"
     assert first_packet.json()["packet"]["chapter_draft_versions"][-1]["source"] == "revert"
     assert second_packet.json()["packet"]["chapter_draft_versions"][-1]["source"] == "revert"
+
+
+# ---------------------------------------------------------------------------
+# Composition infrastructure — serial backbone tests
+# POST /api/planning-studio/compose-chapter
+# GET  /api/planning-studio/compose-runs/{run_id}
+# ---------------------------------------------------------------------------
+
+
+def test_compose_chapter_creates_run_snapshot_receipt_and_provenance(
+    tmp_path: Path, monkeypatch
+):
+    """Successful compose-chapter call produces all four first-class records.
+
+    Gate checks are monkeypatched to pass so this test exercises the full
+    composition infrastructure: snapshot, run record, operation receipt,
+    provenance block, and resulting ChapterDraftVersionRecord with
+    source=ai_composition and composition linkage fields populated in
+    canonical chapter-draft truth.
+    """
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    bootstrap = client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+    assert bootstrap.status_code == 200
+
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params)
+    assert chapters.status_code == 200
+    chapter_id = chapters.json()["chapters"][0]["chapter_id"]
+
+    # Bypass upstream gate so infrastructure is testable without full project setup.
+    monkeypatch.setattr(app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None)
+
+    resp = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id, "note": "Test composition run."},
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+
+    # --- Canonical response contract ---
+    assert body["status"] == "succeeded"
+    assert body["error"] is None
+    assert body["chapter_id"] == chapter_id
+    assert body["project_id"] == ARCHIVE_SIEGE_DEMO_PROJECT_ID
+    assert body["packet_id"] is not None
+    assert body["run_id"].startswith("CRUN-")
+    assert body["snapshot_id"].startswith("CSNAP-")
+    assert body["operation_receipt_id"].startswith("OREC-")
+    # Canonical stable version identifier
+    assert body["version_id"] is not None
+    # Writing Studio deep-link must be present on success
+    assert body["writing_studio_path"] is not None
+    assert chapter_id in body["writing_studio_path"]
+    assert body["run_id"] in body["writing_studio_path"]
+
+    # --- Chapter draft version in Writing Studio canonical path ---
+    chapters_after = client.get("/api/writing-studio/chapters", params=ws_params)
+    chapter_after = next(
+        ch for ch in chapters_after.json()["chapters"] if ch["chapter_id"] == chapter_id
+    )
+    assert chapter_after["versions"]
+    composed_version = chapter_after["versions"][-1]
+    assert composed_version["source"] == "ai_composition"
+    assert chapter_after["active_version_id"] == body["version_id"]
+
+    # --- Composition linkage is attached to the chapter-draft version record ---
+    # This is the key integration requirement: provenance must live in canonical
+    # chapter-draft truth, not only in sidecar records.
+    assert composed_version["composition_run_id"] == body["run_id"]
+    assert composed_version["composition_snapshot_id"] == body["snapshot_id"]
+    assert composed_version["operation_receipt_id"] == body["operation_receipt_id"]
+    assert composed_version["provenance_block_id"] is not None
+
+    # --- Composition run is retrievable via the GET endpoint ---
+    run_resp = client.get(
+        f"/api/planning-studio/compose-runs/{body['run_id']}",
+        params=ws_params,
+    )
+    assert run_resp.status_code == 200
+    run_body = run_resp.json()
+    assert run_body["run_id"] == body["run_id"]
+    assert run_body["status"] == "succeeded"
+    assert run_body["version_id"] == body["version_id"]
+    assert run_body["packet_id"] == body["packet_id"]
+    assert run_body["operation_family"] == "chapter_composition"
+    assert run_body["writing_studio_path"] == body["writing_studio_path"]
+    assert run_body["snapshot"] is not None
+    assert run_body["snapshot"]["snapshot_id"] == body["snapshot_id"]
+    assert run_body["snapshot"]["chapter_id"] == chapter_id
+
+
+def test_compose_chapter_via_packet_id(tmp_path: Path, monkeypatch):
+    """compose-chapter accepts packet_id as an alternative to chapter_id.
+
+    During migration, Planning Studio may send packet_id instead of chapter_id.
+    The endpoint must resolve the chapter from the packet and return the canonical
+    chapter_id in the response.
+    """
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params)
+    packet_id = chapters.json()["chapters"][0]["packet_id"]
+    expected_chapter_id = chapters.json()["chapters"][0]["chapter_id"]
+
+    monkeypatch.setattr(app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None)
+
+    resp = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"packet_id": packet_id},
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["status"] == "succeeded"
+    assert body["chapter_id"] == expected_chapter_id
+    assert body["packet_id"] == packet_id
+    assert body["version_id"] is not None
+
+
+def test_compose_chapter_run_record_survives_across_requests(tmp_path: Path):
+    """The composition run record (and its snapshot) are persisted and retrievable.
+
+    The run record produced by compose-chapter (even when gates block and status is
+    "failed") is written to disk and retrievable by a fresh client that has no
+    in-memory state.  The snapshot embedded in the run response is the same record
+    created at initiation time.
+    """
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params)
+    chapter_id = chapters.json()["chapters"][0]["chapter_id"]
+
+    compose = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    )
+    assert compose.status_code == 200
+    run_id = compose.json()["run_id"]
+    snapshot_id = compose.json()["snapshot_id"]
+
+    # Build a fresh client against the same tmp_path so there is no in-memory state
+    fresh_client = _build_client(tmp_path)
+    run_resp = fresh_client.get(
+        f"/api/planning-studio/compose-runs/{run_id}",
+        params=ws_params,
+    )
+    assert run_resp.status_code == 200
+    assert run_resp.json()["run_id"] == run_id
+    assert run_resp.json()["project_id"] == ARCHIVE_SIEGE_DEMO_PROJECT_ID
+    # Snapshot must also be persisted and embedded in the run response
+    assert run_resp.json()["snapshot"] is not None
+    assert run_resp.json()["snapshot"]["snapshot_id"] == snapshot_id
+
+
+def test_compose_chapter_sequential_calls_get_distinct_run_ids(tmp_path: Path):
+    """Two compose-chapter calls for the same chapter produce distinct run IDs."""
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params)
+    chapter_id = chapters.json()["chapters"][0]["chapter_id"]
+
+    first = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    )
+    second = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    )
+    assert first.status_code == 200
+    assert second.status_code == 200
+    assert first.json()["run_id"] != second.json()["run_id"]
+    assert first.json()["snapshot_id"] != second.json()["snapshot_id"]
+
+
+def test_compose_chapter_snapshot_captures_upstream_state(tmp_path: Path):
+    """The composition snapshot captures Blueprint revision and planning packet revision."""
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params)
+    chapter_id = chapters.json()["chapters"][0]["chapter_id"]
+
+    compose = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    )
+    assert compose.status_code == 200
+    run_id = compose.json()["run_id"]
+
+    run_resp = client.get(
+        f"/api/planning-studio/compose-runs/{run_id}",
+        params=ws_params,
+    )
+    snapshot = run_resp.json()["snapshot"]
+    assert snapshot["document_type"] == "composition_snapshot"
+    assert snapshot["chapter_id"] == chapter_id
+    assert snapshot["project_id"] == ARCHIVE_SIEGE_DEMO_PROJECT_ID
+    assert snapshot["initiated_by"] == "planning-studio"
+    # Blueprint revision must be captured (demo spec is locked)
+    assert snapshot["blueprint_revision_id"] is not None
+
+
+def test_compose_chapter_requires_project_id(tmp_path: Path):
+    """compose-chapter returns 400 when project_id is absent."""
+    client = _build_client(tmp_path)
+    resp = client.post(
+        "/api/planning-studio/compose-chapter",
+        json={"chapter_id": "CH-ARCHIVE-001"},
+    )
+    assert resp.status_code == 400
+
+
+def test_compose_chapter_missing_chapter_returns_404(tmp_path: Path):
+    """compose-chapter returns 404 when the chapter_id does not exist in the project."""
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+
+    resp = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": "CH-DOES-NOT-EXIST"},
+    )
+    assert resp.status_code == 404
+
+
+def test_compose_chapter_neither_chapter_id_nor_packet_id_returns_400(tmp_path: Path):
+    """compose-chapter returns 400 when neither chapter_id nor packet_id is provided."""
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    resp = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={},
+    )
+    assert resp.status_code == 400
+
+
+def test_get_compose_run_missing_run_returns_404(tmp_path: Path):
+    """get-compose-run returns 404 for a run_id that does not exist."""
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    resp = client.get(
+        "/api/planning-studio/compose-runs/CRUN-DOES-NOT-EXIST-001",
+        params=ws_params,
+    )
+    assert resp.status_code == 404
+
+
+def test_get_compose_run_wrong_project_returns_403(tmp_path: Path):
+    """get-compose-run returns 403 when the run belongs to a different project."""
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params)
+    chapter_id = chapters.json()["chapters"][0]["chapter_id"]
+
+    compose = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    )
+    assert compose.status_code == 200
+    run_id = compose.json()["run_id"]
+
+    # Create a different project
+    other_project = client.post(
+        "/api/projects",
+        json={"title": "Other Project", "workflow_mode": "hybrid", "context": {}},
+    )
+    assert other_project.status_code == 200
+    other_id = other_project.json()["project_id"]
+
+    resp = client.get(
+        f"/api/planning-studio/compose-runs/{run_id}",
+        params={"project_id": other_id},
+    )
+    assert resp.status_code == 403
+
+
+def test_compose_chapter_fails_gracefully_when_gates_block(tmp_path: Path):
+    """compose-chapter records a failed run when the upstream gates block composition.
+
+    The demo project has planning review status = "pending" after seeding, which means
+    _require_chapter_factory_upstream_gates will raise.  The compose-chapter endpoint
+    must capture this as a failed run record — not propagate a hard HTTP error — and
+    return a 200 response with status: "failed".
+
+    On failure:
+    - version_id must be None (no chapter draft was created)
+    - writing_studio_path must be None
+    - run record must be retrievable and reflect the failure
+    - snapshot must be present (captured before gate check)
+    """
+    client = _build_client(tmp_path)
+    seeded = client.post("/api/demo/seed")
+    assert seeded.status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+
+    client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params)
+    assert chapters.status_code == 200
+    chapter_id = chapters.json()["chapters"][0]["chapter_id"]
+
+    # compose-chapter with planning gate pending must record a failed run, not a hard error
+    resp = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["status"] == "failed"
+    assert body["error"] is not None
+    assert body["version_id"] is None
+    assert body["writing_studio_path"] is None
+    assert body["run_id"].startswith("CRUN-")
+
+    # Run record must be retrievable and reflect the failure
+    run_resp = client.get(
+        f"/api/planning-studio/compose-runs/{body['run_id']}",
+        params=ws_params,
+    )
+    assert run_resp.status_code == 200
+    run_body = run_resp.json()
+    assert run_body["status"] == "failed"
+    assert run_body["version_id"] is None
+    assert run_body["writing_studio_path"] is None
+    assert run_body["snapshot"] is not None
+
+
