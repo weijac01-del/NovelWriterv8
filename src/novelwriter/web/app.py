@@ -10141,9 +10141,12 @@ def _list_provenance_blocks_for_version(
             continue
         if block.get("version_id") != version_id:
             continue
-        if block.get("commit_state", "committed") != "committed":
+        commit_state = str(block.get("commit_state") or "committed")
+        if commit_state == "committed":
+            records.append(block)
             continue
-        records.append(block)
+        if commit_state == "pending_commit":
+            records.append({**block, "commit_state": "committed_pending_finalization"})
     records.sort(
         key=lambda item: (str(item.get("created_at") or ""), str(item.get("block_id") or ""))
     )

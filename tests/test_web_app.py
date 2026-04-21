@@ -4456,6 +4456,102 @@ def test_refresh_commit_failure_rewrite_failure_is_retried_to_truthful_failed_st
     )
 
 
+def test_refresh_finalization_retries_exhausted_surfaces_consistent_residual_truth(
+    tmp_path: Path, monkeypatch
+):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+    chapter_id = chapter["chapter_id"]
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    original_write_json = app_module._write_json
+    committed_block_failures = []
+
+    def _always_fail_committed_block_write(path: object, data: object) -> object:
+        if (
+            isinstance(data, dict)
+            and data.get("document_type") == "manuscript_provenance_block"
+            and data.get("commit_state") == "committed"
+        ):
+            committed_block_failures.append(str(path))
+            raise OSError("simulated persistent committed block finalization failure")
+        return original_write_json(path, data)
+
+    monkeypatch.setattr(app_module, "_write_json", _always_fail_committed_block_write)
+
+    result = client.post(
+        "/api/planning-studio/refresh-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id, "note": "residual committed pending finalization"},
+    )
+    assert result.status_code == 500
+    assert committed_block_failures
+
+    chapter_after = next(
+        ch
+        for ch in client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+        if ch["chapter_id"] == chapter_id
+    )
+    latest = chapter_after["versions"][-1]
+    assert latest["source"] == "ai_refresh"
+    version_id = latest["version_id"]
+    run_id = latest["composition_run_id"]
+
+    refresh_run = client.get(f"/api/planning-studio/refresh-runs/{run_id}", params=ws_params)
+    assert refresh_run.status_code == 200
+    assert refresh_run.json()["status"] == "committed_pending_finalization"
+    assert refresh_run.json()["status"] != "running"
+    assert refresh_run.json()["status"] != "succeeded"
+
+    chapter_refresh_run = client.get(
+        f"/api/planning-studio/chapters/{chapter_id}/refresh-run", params=ws_params
+    )
+    assert chapter_refresh_run.status_code == 200
+    assert chapter_refresh_run.json()["status"] == "committed_pending_finalization"
+    assert chapter_refresh_run.json()["run_id"] == run_id
+
+    receipt = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/operation-receipt",
+        params={**ws_params, "version_id": version_id},
+    )
+    assert receipt.status_code == 200
+    assert receipt.json()["operation_receipt"]["status"] == "committed_pending_finalization"
+    assert receipt.json()["operation_receipt"]["status"] != "running"
+    assert receipt.json()["operation_receipt"]["status"] != "succeeded"
+
+    summary = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-summary",
+        params={**ws_params, "version_id": version_id},
+    )
+    assert summary.status_code == 200
+    assert summary.json()["provenance_block_id"] == latest["provenance_block_id"]
+    assert summary.json()["authorship_mix"]["ai_generated"] == 1.0
+
+    records = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-records",
+        params={**ws_params, "version_id": version_id},
+    )
+    assert records.status_code == 200
+    assert records.json()["provenance_records"]
+    assert records.json()["provenance_records"][-1]["block_id"] == latest["provenance_block_id"]
+    assert (
+        records.json()["provenance_records"][-1]["commit_state"]
+        == "committed_pending_finalization"
+    )
+
+
 def test_stale_state_persists_after_downstream_driving_upstream_change(
     tmp_path: Path, monkeypatch
 ):

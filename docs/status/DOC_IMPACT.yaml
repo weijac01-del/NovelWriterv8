@@ -1,34 +1,14 @@
-result: current_state_updated
-current_state_updated: true
+result: no_doc_impact
+current_state_updated: false
 active_issues_updated: false
-current_state_sections:
-  - "Composition infrastructure implementation truth (first-pass serial backbone)"
-  - "Writing Studio implementation truth"
+current_state_sections: []
 active_issues_changes: []
 justification: >
-  PR #35 fix-pass corrected the prior overclaim and replaced the refresh route with a
-  truthful staged lifecycle that satisfies both invariants simultaneously. Live
-  `POST /api/planning-studio/refresh-chapter` behavior is now: (1) prepare the packet
-  in memory; (2) precompute the would-be next version_id for staging only; (3) persist
-  a non-success authoritative staging chain — receipt `status: running` plus provenance
-  block `commit_state: pending_commit`; (4) call `_persist_packet_revision(...)`; if
-  that commit fails, the route rewrites the receipt to terminal `failed`, rewrites the
-  provenance block to `commit_failed`, rewrites the run to terminal `failed`, returns
-  HTTP 500, and leaves the active chapter version unchanged; (5) only after the packet
-  commit succeeds does the route rewrite the receipt/run/provenance artifacts into
-  durable success truth; these post-commit finalization writes and commit-failure
-  rewrites now retry in-request so transient write failures are repaired before the
-  route returns; if a committed refresh version is ever observed with still-staged
-  sidecars, refresh read paths synthesize `committed_pending_finalization` instead of
-  surfacing an untruthful pre-commit `running` / `pending_commit` interpretation;
-  (6) `_refresh_release_projection(...)` remains the only fail-open derivative step.
-  CURRENT_STATE now documents the retry/repair behavior and the truthful synthesized
-  `committed_pending_finalization` read-path semantics.
+  This cleanup fixes a read-path inconsistency in staged refresh residual-state
+  normalization (`committed_pending_finalization`) without changing the documented
+  external contract. CURRENT_STATE already specifies the intended behavior and
+  remains accurate after this fix.
 related_code_paths:
-  - docs/CURRENT_STATE.md
-  - docs/status/DOC_IMPACT.yaml
-  - src/novelwriter/composition/provenance.py
-  - src/novelwriter/models.py
   - src/novelwriter/web/app.py
-  - tests/test_composition_seams.py
   - tests/test_web_app.py
+  - docs/status/DOC_IMPACT.yaml
