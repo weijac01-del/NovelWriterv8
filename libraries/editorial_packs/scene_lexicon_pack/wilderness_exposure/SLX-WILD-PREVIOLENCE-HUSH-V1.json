@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use navigation, shelter, and resource improvisation to stage reading who commits first.",
-    "Let characters exploit hands, exits, improvised weapons, or barriers as a tactical prop.",
-    "Turn terrain limits and line-of-sight vulnerability into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who reads the land correctly and who endangers the group",
-  "cliche_or_taboo_signals": [
-    "Avoid generic \u201ctime slowed\u201d writing without tactical specifics.",
-    "Avoid making the outdoors \u201cbeautiful but generic\u201d when survival logic is the point."
-  ],
-  "continuity_risks": [
-    "Track who crossed the line first and what object was used from scene to scene.",
-    "Do not lose route taken, weather progression, and dwindling supplies once the location changes."
-  ],
-  "crowding_profile": "moderate",
-  "definition": "Pre-violence hush in a wilderness / exposure scene turns the moment before force becomes unavoidable into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Speech narrows to warnings, bait, or silence.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-WILD-PREVIOLENCE-HUSH-V1",
+  "definition": "Previolence hush in wilderness exposure is a survival-reading scene: the first usable move is to relocate quietly to defensible ground before anyone names a threat, because wind, distance, and broken sightlines make spoken certainty late.",
+  "scene_family": "wilderness_exposure",
+  "subtype": "previolence_hush",
+  "environment_type": "ridge lines, forests, shorelines, canyons, and open ground where weather, distance, and terrain stay load-bearing; in this pair the space is load-bearing because restraint cues must change actionable threat geometry.",
+  "narrative_function": "Use this when the chapter needs silence to function as fieldcraft, not politeness. The key failure is misclassifying terrain signals as social awkwardness, which spends the only safe reposition window.",
   "emotional_pressure_profile": {
-    "baseline": "held breath",
+    "baseline": "Baseline tension comes from distance, weather noise, and terrain misread let a bad call look briefly plausible colliding with restraint cues must change actionable threat geometry, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
-      "a tiny movement becoming commitment",
-      "nature turning delay into danger"
+      "The scene stops being reversible when how exposure clocks rewrite what is affordable decides who may press forward and who has to absorb the cost instead.",
+      "Another escalation comes from treat the silence as actionable data because distance, weather noise, and terrain misread let a bad call look briefly plausible hides danger inside stillness because the opening tactic creates a debt no second beat can fully erase.",
+      "Escalation lands the moment delay converts to exposure debt breaks the clean plan somebody was relying on."
     ],
     "release_valves": [
-      "impact or immediate de-escalation"
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers prevent a clean read of intent because sightlines, footing, and exposure keep proof partial until the cost is already arriving.",
+      "The only honest partial release is the one that admits what treat the silence as actionable data because distance, weather noise, and terrain misread let a bad call look briefly plausible hides danger inside stillness already cost and then works around it."
     ]
   },
-  "environment_type": "compressed_flashpoint",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "crime",
-    "action"
+  "sensory_channels": [
+    "the first audible or visible proof that delay converts to exposure debt is about to matter",
+    "a tactile or spatial sign that communication/navigation uncertainty changes coordination is reshaping choice",
+    "the moment the environment makes resource triage outranks preference feel unavoidable"
+  ],
+  "action_affordances": [
+    "Open on silent repositioning toward cover, water, or elevation before direct confrontation language appears.",
+    "First verification failure is a false negative caused by echo, glare, or terrain masking that makes danger look absent.",
+    "Escalate by forcing a route choice that sacrifices retrieval of gear or evidence in order to keep bodies alive."
   ],
   "interaction_affordances": [
-    "Supports threat calibration under survival dependence and misread capability.",
-    "Lets status become legible through who reads the land correctly and who endangers the group.",
-    "Encourages subtext because small gestures become declarations."
+    "Leverage belongs to whoever can read terrain and weather drift fastest, not the loudest speaker.",
+    "Trust shifts through nonverbal compliance (following hand signs, spacing, pace control), not debate wins.",
+    "A refusal to move is treated as an active threat contribution, immediately altering command legitimacy."
+  ],
+  "continuity_risks": [
+    "Carry forward who ignored the quiet relocation cue; later chapters must show that person losing authority on outdoor risk calls.",
+    "The abandoned position or dropped supply must remain a concrete debt that constrains future movement.",
+    "Witness memory should preserve that silence was tactical communication, not emotional withdrawal."
+  ],
+  "cliche_or_taboo_signals": [
+    "Treat stylized silence with no operational warning value in a version where an exposed setting written like comfortable indoor dialogue as a hard regression signal.",
+    "If 'relocate to controlled environment with immediate support access' leaves the same result standing, this record is still only decorated template prose.",
+    "Avoid Cliche drift risk: cinematic quiet that alters no choices plus an exposed setting written like comfortable indoor dialogue, and keep the field answerable to 'Do not treat previolence_hush as solved before delay converts to exposure debt is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-REFUSE-CLOCK-PRESSURE-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-HOSTILE-MISREAD-SIGNAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "The interaction pattern remains relevant here because distance, weather noise, and terrain misread let a bad call look briefly plausible becomes social pressure in this pair."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "This repair lane fits when the draft no longer proves that rewrite the first quiet beat until the rewrite must make terrain or weather change the next available tactic and changes tactical positioning before violence starts."
     }
   ],
-  "narrative_function": "turn spatial signals into a readable threshold before violence",
-  "pacing_effect": "The pause before impact becomes the sharpest beat.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for wilderness / exposure coverage bucket 'previolence_hush'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-WILD-PREVIOLENCE-HUSH-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in wilderness / exposure scenes.",
-    "failure_if_ignored": "If ignored, scenes in wilderness / exposure spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "Route to repair when the opening move could be transplanted to an indoor argument without changing consequences.",
+    "failure_if_ignored": "If ignored, later danger scenes feel contrived because prior fieldcraft failures never price into trust and route planning.",
+    "repair_guidance": "Rewrite the first paragraph so a nonverbal relocation decision changes survivability before any explicit accusation is voiced."
   },
-  "scene_family": "wilderness_exposure",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "weather",
-    "distance",
-    "terrain_feedback"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt for terrain-read actions first (cover shift, spacing, line-of-sight checks), then dialogue as delayed consequence."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Verify that ignored relocation cues create future command-friction and equipment-debt callbacks."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revise any draft where hush is aesthetic mood rather than actionable pre-contact warning behavior."
+    }
   ],
-  "subtype": "previolence_hush",
-  "support_strength": "high",
-  "threat_profile": "immediate bodily harm",
-  "time_of_day_bias": "night",
-  "weather_bias": "humid"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "Hard corrective pass: rebuilt around silent relocation as first move, terrain-masking verification failure, fieldcraft leverage, and survivability debt."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "daylight windows and temperature cycles creating hard limits",
+  "weather_bias": "weather is not atmosphere but active constraint on every decision",
+  "crowding_profile": "isolation making each person irreplaceable and suspect",
+  "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
+  "threat_profile": "distance from help making every injury potentially fatal",
+  "dialogue_effect": "Dialogue should arrive after movement decisions and sound like after-action correction, not primary decision-making.",
+  "pacing_effect": "Pacing stretches during signal interpretation, then snaps at the moment the safe path closes."
 }

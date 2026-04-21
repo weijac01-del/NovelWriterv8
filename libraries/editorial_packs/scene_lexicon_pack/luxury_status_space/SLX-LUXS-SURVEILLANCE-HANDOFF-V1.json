@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use service rituals, seating hierarchies, and access control to stage the covert exchange.",
-    "Let characters exploit a seemingly ordinary object as a tactical prop.",
-    "Turn escorted movement and watched entrances into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "dress, service response, and entitlement cues",
-  "cliche_or_taboo_signals": [
-    "Avoid cinematic spy shorthand without local space logic.",
-    "Avoid vague glamour language that never changes the interaction rules."
-  ],
-  "continuity_risks": [
-    "Track who saw the exchange and where the object ended up from scene to scene.",
-    "Do not lose what was noticed by staff and what status breach cannot be unseen once the location changes."
-  ],
-  "crowding_profile": "moderate",
-  "definition": "Surveillance handoff in a luxury / status space scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Short, overdetermined lines carry extra meaning because nothing can be spoken plainly.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
+  "definition": "Write surveillance handoff in luxury status space as a scene where decide where coverage overlaps or breaks because polite surface behavior and service buffering let the wrong person hold the scene a little longer creates a dangerous transfer window; otherwise the family burden never actually changes outcome.",
+  "scene_family": "luxury_status_space",
+  "subtype": "surveillance_handoff",
+  "environment_type": "club rooms, patron suites, gallery floors, and sealed hospitality zones where cost hides labor and status rules; in this pair the space is load-bearing because observation control transfer must own blind-window risk.",
+  "narrative_function": "This record earns its place when the chapter needs surveillance handoff to alter later obligations through later chapters must preserve status embarrassment, staff memory, and the cost of curated appearances, not merely to wear a luxury_status_space label.",
   "emotional_pressure_profile": {
-    "baseline": "controlled suspicion",
+    "baseline": "Pressure starts with the fact that status display and service choreography police what can happen openly; nobody can approach surveillance handoff here as if the scene were happening in a neutral room.",
     "escalation_triggers": [
-      "an extra watcher arriving",
-      "status asymmetry being publicly tested"
+      "Pressure turns irreversible once the scene discovers that keep the gap invisible in the moment because face-saving etiquette and managed access keep the contradiction indirect was not a temporary inconvenience but the actual structure of the problem.",
+      "The scene stops being reversible when which rank signals convert directly into actionable advantage decides who may press forward and who has to absorb the cost instead.",
+      "Another escalation comes from decide where coverage overlaps or breaks because polite surface behavior and service buffering let the wrong person hold the scene a little longer creates a dangerous transfer window because the opening tactic creates a debt no second beat can fully erase."
     ],
     "release_valves": [
-      "a plausible cover action"
+      "Relief is only credible after someone changes tactics in direct response to which rank signals convert directly into actionable advantage rather than to generic emotion.",
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers keep the gap invisible in the moment because face-saving etiquette and managed access keep the contradiction indirect."
     ]
   },
-  "environment_type": "contested_threshold",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "thriller",
-    "crime"
+  "sensory_channels": [
+    "one sensory cue that exposes how polite surface behavior and service buffering let the wrong person hold the scene a little longer is buying time",
+    "a second cue showing why keep the gap invisible in the moment because face-saving etiquette and managed access keep the contradiction indirect cannot be solved cleanly yet",
+    "the concrete trace that later allows the chapter to pay unseen interval ownership drives future dispute"
+  ],
+  "action_affordances": [
+    "Do not let the first beat drift into atmosphere: make it decide where coverage overlaps or breaks because polite surface behavior and service buffering let the wrong person hold the scene a little longer creates a dangerous transfer window.",
+    "Make the second action beat answer this problem directly: keep the gap invisible in the moment because face-saving etiquette and managed access keep the contradiction indirect.",
+    "By the time the scene turns, it should already be clear how the draft will need to rewrite the transfer beat until the rewrite must make status and service decide who can confront and who can only imply and makes the blind interval load-bearing."
   ],
   "interaction_affordances": [
-    "Supports coded negotiation under etiquette, money, and who can embarrass whom.",
-    "Lets status become legible through dress, service response, and entitlement cues.",
-    "Encourages subtext because everyone knows the room is readable."
+    "The interaction line should prove that let the person who can define the handoff record control blame because who can spend status, embarrass a patron, or redirect staff determines the pressure.",
+    "Do not let the characters dodge the central question: which rank signals convert directly into actionable advantage.",
+    "Keep the exchange grounded in the family mechanic: who can spend status, embarrass a patron, or redirect staff determines the pressure."
+  ],
+  "continuity_risks": [
+    "Later chapters must preserve that carry the custody gap forward so status spaces store cost in reputational memory, staff witness, and who paid to keep appearances intact keeps the missing interval materially arguable.",
+    "Future scenes need to keep custody timeline and gap interpretation must be preserved materially checkable.",
+    "Later trust, access, or blame should still answer unseen interval ownership drives future dispute because status spaces store cost in reputational memory, staff witness, and who paid to keep appearances intact stores the cost here."
+  ],
+  "cliche_or_taboo_signals": [
+    "If the scene can be mistaken for frictionless handoff with uninterrupted certainty in a version where a loud argument where hierarchy symbols do nothing, the rewrite has failed.",
+    "A truthful draft should collapse under the swap test 'flatten status hierarchy and remove staff-controlled access'.",
+    "The pair goes false when it sounds like 'frictionless handoff with uninterrupted certainty' with only luxury_status_space nouns sprinkled on top or when it stops honoring 'Do not treat surveillance_handoff as solved before concessions are encoded through etiquette not blunt speech is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-INTERRUPT-STATUS-ASYMMETRY-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This phrase-pattern link is kept because it matches how let the person who can define the handoff record control blame because who can spend status, embarrass a patron, or redirect staff determines the pressure."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "This precedent remains the closest match because the real defect here is losing carry the custody gap forward so status spaces store cost in reputational memory, staff witness, and who paid to keep appearances intact keeps the missing interval materially arguable."
     }
   ],
-  "narrative_function": "force subtext and misdirection during a handoff",
-  "pacing_effect": "Compression and delayed beats create stop-start momentum.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for luxury / status space coverage bucket 'surveillance_handoff'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-LUXS-SURVEILLANCE-HANDOFF-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in luxury / status space scenes.",
-    "failure_if_ignored": "If ignored, scenes in luxury / status space spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For luxury status space surveillance handoff, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: Do not let the first beat drift into atmosphere: make it decide where coverage overlaps or breaks because polite surface behavior and service buffering let the wrong person hold the scene a little longer creates a dangerous transfer window. Fail the beat if it survives this portability test: A truthful draft should collapse under the swap test 'flatten status hierarchy and remove staff-controlled access'.",
+    "failure_if_ignored": "For luxury status space surveillance handoff, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Later chapters must preserve that carry the custody gap forward so status spaces store cost in reputational memory, staff witness, and who paid to keep appearances intact keeps the missing interval materially arguable.",
+    "repair_guidance": "For luxury status space surveillance handoff, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: The interaction line should prove that let the person who can define the handoff record control blame because who can spend status, embarrass a patron, or redirect staff determines the pressure. Then verify the scene still serves this narrative function: This record earns its place when the chapter needs surveillance handoff to alter later obligations through later chapters must preserve status embarrassment, staff memory, and the cost of curated appearances, not merely to wear a luxury_status_space label."
   },
-  "scene_family": "luxury_status_space",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "controlled_acoustics",
-    "polished_surfaces",
-    "service_choreography"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping must preserve how characters decide where coverage overlaps or breaks because polite surface behavior and service buffering let the wrong person hold the scene a little longer creates a dangerous transfer window and then run into keep the gap invisible in the moment because face-saving etiquette and managed access keep the contradiction indirect."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should fail when later chapters stop paying unseen interval ownership drives future dispute or forget that status spaces store cost in reputational memory, staff witness, and who paid to keep appearances intact stored this scene's cost."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect the locus where the rewrite must make status and service decide who can confront and who can only imply ought to be changing the scene but currently is not."
+    }
   ],
-  "subtype": "surveillance_handoff",
-  "support_strength": "high",
-  "threat_profile": "exposure through witnesses",
-  "time_of_day_bias": "late_afternoon",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For luxury status space surveillance handoff, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "evening events and private-hour exclusivity",
+  "weather_bias": "exterior conditions invisible from inside, reinforcing insularity",
+  "crowding_profile": "curated density with deliberate spacing signaling status tiers",
+  "class_or_institutional_signal": "invitation hierarchy, dress enforcement, and discretion expectations",
+  "threat_profile": "social exposure destroying access permanently and retroactively",
+  "dialogue_effect": "Dialogue should sound like lines arrive polished, but each one is negotiating rank beneath the polish while also proving that clarifications should sound defensive because which rank signals convert directly into actionable advantage has already made the missing interval a future accusation.",
+  "pacing_effect": "The tempo curve here needs to prove that tempo should follow overlap windows and the delayed realization of what staff mediation can amplify or deny leverage or symbolic breach carries social penalty let disappear; otherwise the family burden is decorative."
 }

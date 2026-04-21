@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use boarding, transfers, exits, and seat positioning to stage the covert exchange.",
-    "Let characters exploit a seemingly ordinary object as a tactical prop.",
-    "Turn moving vehicles, narrow aisles, and timed departures into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "ticket class, control of routes, and who must stay seated",
-  "cliche_or_taboo_signals": [
-    "Avoid cinematic spy shorthand without local space logic.",
-    "Avoid generic chase energy if the transit logic itself does not matter."
-  ],
-  "continuity_risks": [
-    "Track who saw the exchange and where the object ended up from scene to scene.",
-    "Do not lose arrival times, missed stops, and what was carried on or off once the location changes."
-  ],
-  "crowding_profile": "moderate",
-  "definition": "Surveillance handoff in a transport / transit scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Short, overdetermined lines carry extra meaning because nothing can be spoken plainly.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-TRNS-SURVEILLANCE-HANDOFF-V1",
+  "definition": "Transit surveillance handoff is tracking continuity across moving zones: watch responsibility transfers at route boundaries where blind intervals and jurisdiction changes create exploitable gaps.",
+  "scene_family": "transport_transit",
+  "subtype": "surveillance_handoff",
+  "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure; in this pair the space is load-bearing because observation control transfer must own blind-window risk.",
+  "narrative_function": "Use when scene must force surveillance continuity during movement. Core burden is managing gap risk at interline transfers, not formal approval rituals.",
   "emotional_pressure_profile": {
-    "baseline": "controlled suspicion",
+    "baseline": "Before anyone acts, the scene is already skewed: departures, arrivals, and car splits let somebody exploit a short-lived movement window, the next stop, platform split, or closed door keeps the truth from being tested in the same beat, and what changes when the next stop arrives are all operating before the dialogue begins.",
     "escalation_triggers": [
-      "an extra watcher arriving",
-      "route timing creating irreversible choices"
+      "The scene stops being reversible when what changes when the next stop arrives decides who may press forward and who has to absorb the cost instead.",
+      "Another escalation comes from decide where coverage overlaps or breaks because departures, arrivals, and car splits let somebody exploit a short-lived movement window creates a dangerous transfer window because the opening tactic creates a debt no second beat can fully erase.",
+      "Escalation lands the moment choices become irreversible at stop thresholds breaks the clean plan somebody was relying on."
     ],
     "release_valves": [
-      "a plausible cover action"
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers keep the gap invisible in the moment because the next stop, platform split, or closed door keeps the truth from being tested in the same beat.",
+      "The only honest partial release is the one that admits what decide where coverage overlaps or breaks because departures, arrivals, and car splits let somebody exploit a short-lived movement window creates a dangerous transfer window already cost and then works around it."
     ]
   },
-  "environment_type": "contested_threshold",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "thriller",
-    "crime"
+  "sensory_channels": [
+    "the first audible or visible proof that choices become irreversible at stop thresholds is about to matter",
+    "a tactile or spatial sign that exit/interrupt options depend on carriage geometry is reshaping choice",
+    "the moment the environment makes witness set rotates by route timing feel unavoidable"
+  ],
+  "action_affordances": [
+    "Open at boundary crossing (station handoff, vehicle swap, tunnel dead zone) where surveillance ownership changes.",
+    "First failure is a coverage gap caused by timing mismatch between outgoing and incoming watchers.",
+    "End with either recovered track continuity or a logged blind interval that adversaries exploit later."
   ],
   "interaction_affordances": [
-    "Supports coded negotiation under shared space with limited privacy and ticking routes.",
-    "Lets status become legible through ticket class, control of routes, and who must stay seated.",
-    "Encourages subtext because everyone knows the room is readable."
+    "Leverage belongs to whoever can shorten or widen blind intervals (dispatch, driver, control room, platform marshals).",
+    "Characters pressure others by threatening to strand targets outside current watch jurisdiction.",
+    "Rotating observer cohorts create conflicting confidence levels that must be negotiated in real time."
+  ],
+  "continuity_risks": [
+    "The downstream book has to keep paying for this scene through the fact that carry the custody gap forward so transit stores cost in missed windows, rotating witnesses, and the route that kept moving keeps the missing interval materially arguable.",
+    "The story should still be able to verify that custody timeline and gap interpretation must be preserved.",
+    "The long tail of the scene should be unseen interval ownership drives future dispute, carried forward through transit stores cost in missed windows, rotating witnesses, and the route that kept moving."
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject the version that still reads like frictionless handoff with uninterrupted certainty in a version where an off-route conversation where timing stakes stay unchanged.",
+    "The swap 'freeze events in a static room without arrivals/departures' should break causality here. If it does not, the pair is still portable.",
+    "Watch for Cliche drift risk: all-seeing surveillance myth with no transfer friction plus an off-route conversation where timing stakes stay unchanged; it usually means the draft forgot 'Do not treat surveillance_handoff as solved before choices become irreversible at stop thresholds is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-INTERRUPT-CLOCK-PRESSURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "The interaction pattern remains relevant here because departures, arrivals, and car splits let somebody exploit a short-lived movement window becomes social pressure in this pair."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "This repair lane fits when the draft no longer proves that rewrite the transfer beat until the rewrite must make the next threshold or departure change the outcome and makes the blind interval load-bearing."
     }
   ],
-  "narrative_function": "force subtext and misdirection during a handoff",
-  "pacing_effect": "Compression and delayed beats create stop-start momentum.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for transport / transit coverage bucket 'surveillance_handoff'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-TRNS-SURVEILLANCE-HANDOFF-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in transport / transit scenes.",
-    "failure_if_ignored": "If ignored, scenes in transport / transit spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "Repair when handoff lacks route-boundary mechanics or when no blind-interval debt is created.",
+    "failure_if_ignored": "Removes transit-specific surveillance stakes and makes pursuit/escape outcomes feel arbitrary.",
+    "repair_guidance": "Insert concrete boundary transition, quantify the blind interval, and tie later consequences to that gap."
   },
-  "scene_family": "transport_transit",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "engine_vibration",
-    "public_announcements",
-    "rhythmic_motion"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Generated scene plans should keep what changes when the next stop arrives as the deciding question and should not flatten the beat into frictionless handoff with uninterrupted certainty in a version where an off-route conversation where timing stakes stay unchanged."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm custody timeline and gap interpretation must be preserved and show how witness set rotates by route timing altered later decisions."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Target the first paragraph that no longer proves decide where coverage overlaps or breaks because departures, arrivals, and car splits let somebody exploit a short-lived movement window creates a dangerous transfer window or keep the gap invisible in the moment because the next stop, platform split, or closed door keeps the truth from being tested in the same beat. That is where portability usually sneaks back in."
+    }
   ],
-  "subtype": "surveillance_handoff",
-  "support_strength": "high",
-  "threat_profile": "exposure through witnesses",
-  "time_of_day_bias": "late_afternoon",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "Post-merge cleanup pass recast surveillance_handoff around route-boundary gap management and rotating-watch jurisdiction."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "timetable windows creating non-negotiable deadlines",
+  "weather_bias": "delays cascade through connections and multiply schedule pressure",
+  "crowding_profile": "surge compression at boarding moments, hollow between departures",
+  "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
+  "threat_profile": "missed connection permanently altering the available option space",
+  "dialogue_effect": "The dialogue field should reveal that clarifications should sound defensive because what changes when the next stop arrives has already made the missing interval a future accusation rather than defaulting to generic scene heat.",
+  "pacing_effect": "Pacing should follow the fact that tempo accelerates toward thresholds and collapses after the threshold is missed while tempo should follow overlap windows and the delayed realization of what exit/interrupt options depend on carriage geometry or witness set rotates by route timing let disappear."
 }

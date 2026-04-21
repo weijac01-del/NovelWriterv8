@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use boarding, transfers, exits, and seat positioning to stage triaging the next move.",
-    "Let characters exploit maps, monitors, or tools in hand as a tactical prop.",
-    "Turn moving vehicles, narrow aisles, and timed departures into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "ticket class, control of routes, and who must stay seated",
-  "cliche_or_taboo_signals": [
-    "Avoid generic shouting if precise instruction is the actual stakes.",
-    "Avoid generic chase energy if the transit logic itself does not matter."
-  ],
-  "continuity_risks": [
-    "Track which instruction was heard, ignored, or contradicted from scene to scene.",
-    "Do not lose arrival times, missed stops, and what was carried on or off once the location changes."
-  ],
-  "crowding_profile": "moderate",
-  "definition": "Urgent instruction in a transport / transit scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Verbs dominate; explanation collapses into checks and commands.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-TRNS-URGENT-INSTRUCTION-V1",
+  "definition": "Transit urgent instruction is split-second routing under moving constraints: commands must account for vehicle state, stop windows, and crowd momentum.",
+  "scene_family": "transport_transit",
+  "subtype": "urgent_instruction",
+  "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure; in this pair the space is load-bearing because time-critical instruction must survive receiver-specific reinterpretation.",
+  "narrative_function": "Use when urgency depends on directing motion before a threshold passes. Distinct burden is whether instructions are executable in current segment geometry.",
   "emotional_pressure_profile": {
-    "baseline": "compressed urgency",
+    "baseline": "Before anyone acts, the scene is already skewed: departures, arrivals, and car splits let somebody exploit a short-lived movement window, the next stop, platform split, or closed door keeps the truth from being tested in the same beat, and what changes when the next stop arrives are all operating before the dialogue begins.",
     "escalation_triggers": [
-      "conditions changing faster than planned",
-      "route timing creating irreversible choices"
+      "Escalation lands the moment choices become irreversible at stop thresholds breaks the clean plan somebody was relying on.",
+      "A second spike arrives when exit/interrupt options depend on carriage geometry exposes the real cost of pretending this scene can stay generic.",
+      "The peak is when witness set rotates by route timing makes the scene's decision survive into later chapters whether the characters like it or not."
     ],
     "release_valves": [
-      "receipt of clear acknowledgment"
+      "Relief is only credible after someone changes tactics in direct response to what changes when the next stop arrives rather than to generic emotion.",
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers make echo-back or comprehension partial because the next stop, platform split, or closed door keeps the truth from being tested in the same beat."
     ]
   },
-  "environment_type": "time_limited_channel",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "action",
-    "military"
+  "sensory_channels": [
+    "one sensory cue that exposes how departures, arrivals, and car splits let somebody exploit a short-lived movement window is buying time",
+    "a second cue showing why make echo-back or comprehension partial because the next stop, platform split, or closed door keeps the truth from being tested in the same beat cannot be solved cleanly yet",
+    "the concrete trace that later allows the chapter to pay misheard command branch creates future blame path"
+  ],
+  "action_affordances": [
+    "Open with a command tied to an immediate movement threshold (brace now, exit this door, change platform before closure).",
+    "First failure is physical non-executability: instruction arrives too late for current speed, door state, or crowd density.",
+    "End with measurable movement outcome (successful reroute, trampling risk, stranded group) tied to instruction timing."
   ],
   "interaction_affordances": [
-    "Supports directive command under shared space with limited privacy and ticking routes.",
-    "Lets status become legible through ticket class, control of routes, and who must stay seated.",
-    "Encourages subtext because mistakes will surface immediately."
+    "Leverage belongs to whoever can convert instructions into coordinated motion (crew authority, local route expertise, crowd trust).",
+    "Competing instructions create branching flows; scene should track which cohort follows which voice.",
+    "Witness churn means command credibility must be re-earned at each node."
+  ],
+  "continuity_risks": [
+    "The downstream book has to keep paying for this scene through the fact that carry the misheard branch forward so transit stores cost in missed windows, rotating witnesses, and the route that kept moving keeps charging the wrong relay decision.",
+    "The story should still be able to verify that command transmission chain must remain auditable.",
+    "The long tail of the scene should be misheard command branch creates future blame path, carried forward through transit stores cost in missed windows, rotating witnesses, and the route that kept moving."
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject the version that still reads like single barked order aligns everyone instantly in a version where an off-route conversation where timing stakes stay unchanged.",
+    "The swap 'freeze events in a static room without arrivals/departures' should break causality here. If it does not, the pair is still portable.",
+    "Watch for Cliche drift risk: military-bark fantasy with zero transmission friction plus an off-route conversation where timing stakes stay unchanged; it usually means the draft forgot 'Do not treat urgent_instruction as solved before choices become irreversible at stop thresholds is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-INSTRUCT-CHECKBACK-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This phrase-pattern link is kept because it matches how let the best translator rather than the loudest speaker control compliance because the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
       "record_id": "PREC-STRUCT-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "relation": "failure_repair",
+      "rationale": "This precedent remains the closest match because the real defect here is losing carry the misheard branch forward so transit stores cost in missed windows, rotating witnesses, and the route that kept moving keeps charging the wrong relay decision."
     }
   ],
-  "narrative_function": "translate pressure into procedural clarity or failure",
-  "pacing_effect": "Rapid turn-taking drives forward motion.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for transport / transit coverage bucket 'urgent_instruction'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-TRNS-URGENT-INSTRUCTION-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in transport / transit scenes.",
-    "failure_if_ignored": "If ignored, scenes in transport / transit spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "Repair when urgent instruction is detached from moving-threshold executability.",
+    "failure_if_ignored": "Removes causal link between instruction timing and movement outcome, flattening transit urgency.",
+    "repair_guidance": "Bind each instruction to a concrete threshold and show whether recipients could physically comply in time."
   },
-  "scene_family": "transport_transit",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "engine_vibration",
-    "public_announcements",
-    "rhythmic_motion"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping must preserve how characters split the order into relay steps because departures, arrivals, and car splits let somebody exploit a short-lived movement window prevents one clean command from landing everywhere and then run into make echo-back or comprehension partial because the next stop, platform split, or closed door keeps the truth from being tested in the same beat."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should fail when later chapters stop paying misheard command branch creates future blame path or forget that transit stores cost in missed windows, rotating witnesses, and the route that kept moving stored this scene's cost."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect the locus where the rewrite must make the next threshold or departure change the outcome ought to be changing the scene but currently is not."
+    }
   ],
-  "subtype": "urgent_instruction",
-  "support_strength": "high",
-  "threat_profile": "misexecution under clock pressure",
-  "time_of_day_bias": "predawn",
-  "weather_bias": "wind"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "Post-merge cleanup pass replaced shared urgent-instruction chassis with movement-threshold executability architecture."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "timetable windows creating non-negotiable deadlines",
+  "weather_bias": "delays cascade through connections and multiply schedule pressure",
+  "crowding_profile": "surge compression at boarding moments, hollow between departures",
+  "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
+  "threat_profile": "missed connection permanently altering the available option space",
+  "dialogue_effect": "The dialogue field should reveal that orders should arrive as partial burdens rather than clean commands because what changes when the next stop arrives changes what each listener thinks they heard rather than defaulting to generic scene heat.",
+  "pacing_effect": "Pacing should follow the fact that tempo accelerates toward thresholds and collapses after the threshold is missed while tempo should sprint through relay windows and then drag through the cost once choices become irreversible at stop thresholds proves one listener acted on the wrong instruction."
 }

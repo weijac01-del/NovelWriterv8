@@ -1,100 +1,106 @@
 {
-  "action_affordances": [
-    "Use household objects and rooms to stage waiting under false stillness.",
-    "Let characters exploit paperwork, phones, or a number ticket as a tactical prop.",
-    "Turn doorways, stairs, and cramped circulation into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "ownership, caregiving duties, and who belongs in the room",
-  "cliche_or_taboo_signals": [
-    "Avoid generic waiting-room grief without observable procedural cues.",
-    "Avoid generic \u201chome as cozy refuge\u201d shorthand when the scene is actually under fracture."
-  ],
-  "continuity_risks": [
-    "Track who already knows the truth and which promises were made from scene to scene.",
-    "Do not lose who moved what, and what signs of life or neglect remain visible once the location changes."
-  ],
-  "crowding_profile": "dense",
-  "definition": "Bad-news wait in a domestic private scene turns anticipation before a result is spoken into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "People speak around the fact until one line finally names it.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DOMP-BAD-NEWS-WAIT-V1",
+  "definition": "Domestic bad-news wait is a managed-disclosure scene where someone controls timing of truth to preserve short-term family stability.",
+  "scene_family": "domestic_private",
+  "subtype": "bad_news_wait",
+  "environment_type": "kitchens, bedrooms, stairwells, garages, and other home spaces where intimacy and routine create tactical force; in this pair the space is load-bearing because decisions under informational lag must carry real cost.",
+  "narrative_function": "The scene forces characters to choose between immediate honesty and protective sequencing of who learns what, and when.",
   "emotional_pressure_profile": {
-    "baseline": "suppressed panic",
+    "baseline": "Before anyone acts, the scene is already skewed: home routines and family roles let somebody delay action without looking like they are delaying it, room ownership, privacy, and kin deference stop a clean cross-check, and who can overrule whom inside the home are all operating before the dialogue begins.",
     "escalation_triggers": [
-      "someone emerging with partial information",
-      "private grievances becoming physically unavoidable"
+      "The scene stops being reversible when who can overrule whom inside the home decides who may press forward and who has to absorb the cost instead.",
+      "Another escalation comes from make somebody commit before certainty arrives because home routines and family roles let somebody delay action without looking like they are delaying it keeps the answer just out of reach because the opening tactic creates a debt no second beat can fully erase.",
+      "Escalation lands the moment obedience follows relationship rank, not formal plan order breaks the clean plan somebody was relying on."
     ],
     "release_valves": [
-      "a procedural update that narrows uncertainty"
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers delay confirmation long enough to matter because room ownership, privacy, and kin deference stop a clean cross-check.",
+      "The only honest partial release is the one that admits what make somebody commit before certainty arrives because home routines and family roles let somebody delay action without looking like they are delaying it keeps the answer just out of reach already cost and then works around it."
     ]
   },
-  "environment_type": "holding_area",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "drama"
+  "sensory_channels": [
+    "the first audible or visible proof that obedience follows relationship rank, not formal plan order is about to matter",
+    "a tactile or spatial sign that privacy and room ownership change who can issue/receive instruction is reshaping choice",
+    "the moment the environment makes domestic memory debt alters response speed feel unavoidable"
+  ],
+  "action_affordances": [
+    "First move: set an information gate (who is told now, who is shielded, who must be present).",
+    "First verification failure: a reassuring explanation appears credible because key witness context is withheld.",
+    "Escalate when delayed disclosure collides with practical decisions already made on false assumptions."
   ],
   "interaction_affordances": [
-    "Supports strained reassurance under familiar history and trapped intimacy.",
-    "Lets status become legible through ownership, caregiving duties, and who belongs in the room.",
-    "Encourages subtext because everyone hears tone before content."
+    "Leverage comes from emotional guardianship and control of communication channels.",
+    "Authority is contested over whether protection is care or manipulation.",
+    "Children/elders/dependents alter disclosure ethics and pace."
+  ],
+  "continuity_risks": [
+    "Later chapters must remember the disclosure sequence and who was excluded.",
+    "Repair burden includes rebuilding consent around information flow, not just processing the news content.",
+    "Relationship trust should diverge between those protected and those managed."
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject the version that still reads like atmosphere-only waiting with no consequential choices in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs.",
+    "The swap 'transpose the scene into a neutral operations room with no family ties' should break causality here. If it does not, the pair is still portable.",
+    "Watch for Cliche drift risk: slow mood scene where waiting changes nothing plus a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs; it usually means the draft forgot 'Do not treat bad_news_wait as solved before obedience follows relationship rank, not formal plan order is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-REASSURE-MISREAD-SIGNAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-QUESTION-PRIVATE-LOCK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "The interaction pattern remains relevant here because home routines and family roles let somebody delay action without looking like they are delaying it becomes social pressure in this pair."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-EXPO-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-PACE-MEDIUM-HOLDING-V1",
+      "relation": "failure_repair",
+      "rationale": "This repair lane fits when the draft no longer proves that rewrite the earliest pre-confirmation choice until the rewrite must make the home change who is allowed to overrule whom rather than leaving the wait atmospheric."
     }
   ],
-  "narrative_function": "stretch dread while characters manage public composure",
-  "pacing_effect": "Long pauses sharpen the eventual turn.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for domestic private coverage bucket 'bad_news_wait'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-DOMP-BAD-NEWS-WAIT-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in domestic private scenes.",
-    "failure_if_ignored": "If ignored, scenes in domestic private spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "Repair when delayed disclosure could be swapped with generic suspense without changing family obligations.",
+    "failure_if_ignored": "If ignored, domestic trust arcs flatten because secrecy costs are never paid.",
+    "repair_guidance": "Rewrite to make disclosure order materially change later choices and accountability."
   },
-  "scene_family": "domestic_private",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "texture_memory",
-    "kitchen_noise",
-    "close-range visual"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Generate explicit disclosure ladders and consequences for each excluded participant."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Track who learned what when, and ensure later consent conflicts reference that order."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Target scenes that treat waiting as mood rather than controlled information governance."
+    }
   ],
-  "subtype": "bad_news_wait",
-  "support_strength": "high",
-  "threat_profile": "news landing in front of witnesses",
-  "time_of_day_bias": "evening",
-  "weather_bias": "rain"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "Hard corrective pass: split from wilderness wait by centering disclosure-gating first move and withheld-context verification failure."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "early-morning prep and late-night decompression windows",
+  "weather_bias": "storms expose roof fragility and force co-location",
+  "crowding_profile": "small-group compression with interruptions from dependents",
+  "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
+  "threat_profile": "intimate knowledge enables precise manipulation and concealment",
+  "dialogue_effect": "The dialogue field should reveal that questions should function as bargaining over uncertainty instead of as filler once who can overrule whom inside the home is active rather than defaulting to generic scene heat.",
+  "pacing_effect": "Pacing should follow the fact that tempo keeps losing time to household interruption and relationship debt while tempo should hover and then lurch whenever obedience follows relationship rank, not formal plan order or privacy and room ownership change who can issue/receive instruction almost converts uncertainty into answer."
 }

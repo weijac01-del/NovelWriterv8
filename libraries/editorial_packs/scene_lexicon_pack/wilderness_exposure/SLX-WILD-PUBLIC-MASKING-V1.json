@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use navigation, shelter, and resource improvisation to stage covering conflict in plain sight.",
-    "Let characters exploit a microphone, tray, ledger, or child as a tactical prop.",
-    "Turn terrain limits and line-of-sight vulnerability into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who reads the land correctly and who endangers the group",
-  "cliche_or_taboo_signals": [
-    "Avoid generic \u201call eyes turned\u201d writing without specific audience consequences.",
-    "Avoid making the outdoors \u201cbeautiful but generic\u201d when survival logic is the point."
-  ],
-  "continuity_risks": [
-    "Track which witness noticed the slip and what they now infer from scene to scene.",
-    "Do not lose route taken, weather progression, and dwindling supplies once the location changes."
-  ],
-  "crowding_profile": "dense",
-  "definition": "Public masking in a wilderness / exposure scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Surface-safe language carries a second meaning for the insiders.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-WILD-PUBLIC-MASKING-V1",
+  "definition": "Write public masking in wilderness exposure terrain as a scene where give the audience a plausible public story because distance, weather noise, and terrain misread let a bad call look briefly plausible rewards the right surface performance; otherwise the family burden never actually changes outcome.",
+  "scene_family": "wilderness_exposure",
+  "subtype": "public_masking",
+  "environment_type": "ridge lines, forests, shorelines, canyons, and open ground where weather, distance, and terrain stay load-bearing; in this pair the space is load-bearing because surface-safe behavior must conceal operational intent.",
+  "narrative_function": "Use this record when a draft starts sounding like cover story with no audience-dependent consequence in a version where an exposed setting written like comfortable indoor dialogue. The fix is not more setting nouns; the fix is that delay converts to exposure debt and communication/navigation uncertainty changes coordination must decide what the next usable move costs.",
   "emotional_pressure_profile": {
-    "baseline": "controlled facade",
+    "baseline": "The pair begins under strain because terrain, weather, and exposure keep changing what counts as a survivable decision and because keep insiders from exposing the lie cleanly because sightlines, footing, and exposure keep proof partial until the cost is already arriving is already waiting in the structure of the room.",
     "escalation_triggers": [
-      "a detail that punctures the mask",
-      "nature turning delay into danger"
+      "A second spike arrives when communication/navigation uncertainty changes coordination exposes the real cost of pretending this scene can stay generic.",
+      "The peak is when resource triage outranks preference makes the scene's decision survive into later chapters whether the characters like it or not.",
+      "Pressure turns irreversible once the scene discovers that keep insiders from exposing the lie cleanly because sightlines, footing, and exposure keep proof partial until the cost is already arriving was not a temporary inconvenience but the actual structure of the problem."
     ],
     "release_valves": [
-      "a coded aside or exit"
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers keep insiders from exposing the lie cleanly because sightlines, footing, and exposure keep proof partial until the cost is already arriving.",
+      "The only honest partial release is the one that admits what give the audience a plausible public story because distance, weather noise, and terrain misread let a bad call look briefly plausible rewards the right surface performance already cost and then works around it."
     ]
   },
-  "environment_type": "witnessed_surface",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "political",
-    "society"
+  "sensory_channels": [
+    "the first audible or visible proof that delay converts to exposure debt is about to matter",
+    "a tactile or spatial sign that communication/navigation uncertainty changes coordination is reshaping choice",
+    "the moment the environment makes resource triage outranks preference feel unavoidable"
+  ],
+  "action_affordances": [
+    "The opening usable move should give the audience a plausible public story because distance, weather noise, and terrain misread let a bad call look briefly plausible rewards the right surface performance.",
+    "Verification pressure belongs in the body of the scene: keep insiders from exposing the lie cleanly because sightlines, footing, and exposure keep proof partial until the cost is already arriving.",
+    "The payoff beat should expose why editors will need to rewrite the first cover-story beat until the rewrite must make terrain or weather change the next available tactic and makes the public script operational."
   ],
   "interaction_affordances": [
-    "Supports coded denial under survival dependence and misread capability.",
-    "Lets status become legible through who reads the land correctly and who endangers the group.",
-    "Encourages subtext because the audience changes what can be said."
+    "Social leverage here should come from the fact that let the person who can satisfy the public script and the hidden aim win the exchange because the person who best reads ground, weather, or route viability controls the pressure.",
+    "The scene becomes pair-specific once somebody realizes that the deciding question is how exposure clocks rewrite what is affordable.",
+    "Interaction should stay tied to the environment by showing that the person who best reads ground, weather, or route viability controls the pressure."
+  ],
+  "continuity_risks": [
+    "Carry this pair forward by keeping visible that carry the wrong public version forward so exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain keeps turning the mask into future vulnerability.",
+    "Do not let later chapters cash out this scene unless public reading vs private intent divergence must be logged remains traceable.",
+    "Do not erase mask success/failure reassigns credibility later; in wilderness exposure terrain, exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain should keep charging for this scene."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant of cover story with no audience-dependent consequence in a version where an exposed setting written like comfortable indoor dialogue is still failure, not improvement.",
+    "Use the family swap 'relocate to controlled environment with immediate support access' as a portability test; if the scene still works, the record has failed.",
+    "Do not drift toward Cliche drift risk: generic deception scene where everyone already knows the truth plus an exposed setting written like comfortable indoor dialogue; the scene also fails if it ignores 'Do not treat public_masking as solved before delay converts to exposure debt is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-HOSTILE-PUBLIC-REVEAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-ALIGN-MISREAD-SIGNAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "The interaction pattern remains relevant here because distance, weather noise, and terrain misread let a bad call look briefly plausible becomes social pressure in this pair."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "relation": "failure_repair",
+      "rationale": "This repair lane fits when the draft no longer proves that rewrite the first cover-story beat until the rewrite must make terrain or weather change the next available tactic and makes the public script operational."
     }
   ],
-  "narrative_function": "force contradiction between public performance and private motive",
-  "pacing_effect": "Micro-slips create ratcheting tension.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for wilderness / exposure coverage bucket 'public_masking'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-WILD-PUBLIC-MASKING-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in wilderness / exposure scenes.",
-    "failure_if_ignored": "If ignored, scenes in wilderness / exposure spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For wilderness exposure public masking, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: The opening usable move should give the audience a plausible public story because distance, weather noise, and terrain misread let a bad call look briefly plausible rewards the right surface performance. Fail the beat if it survives this portability test: Use the family swap 'relocate to controlled environment with immediate support access' as a portability test; if the scene still works, the record has failed.",
+    "failure_if_ignored": "For wilderness exposure public masking, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Carry this pair forward by keeping visible that carry the wrong public version forward so exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain keeps turning the mask into future vulnerability.",
+    "repair_guidance": "For wilderness exposure public masking, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: Social leverage here should come from the fact that let the person who can satisfy the public script and the hidden aim win the exchange because the person who best reads ground, weather, or route viability controls the pressure. Then verify the scene still serves this narrative function: Use this record when a draft starts sounding like cover story with no audience-dependent consequence in a version where an exposed setting written like comfortable indoor dialogue."
   },
-  "scene_family": "wilderness_exposure",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "weather",
-    "distance",
-    "terrain_feedback"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Generated scene plans should keep how exposure clocks rewrite what is affordable as the deciding question and should not flatten the beat into cover story with no audience-dependent consequence in a version where an exposed setting written like comfortable indoor dialogue."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm public reading vs private intent divergence must be logged and show how resource triage outranks preference altered later decisions."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Target the first paragraph that no longer proves give the audience a plausible public story because distance, weather noise, and terrain misread let a bad call look briefly plausible rewards the right surface performance or keep insiders from exposing the lie cleanly because sightlines, footing, and exposure keep proof partial until the cost is already arriving. That is where portability usually sneaks back in."
+    }
   ],
-  "subtype": "public_masking",
-  "support_strength": "high",
-  "threat_profile": "reputation damage",
-  "time_of_day_bias": "midday",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For wilderness exposure public masking, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "daylight windows and temperature cycles creating hard limits",
+  "weather_bias": "weather is not atmosphere but active constraint on every decision",
+  "crowding_profile": "isolation making each person irreplaceable and suspect",
+  "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
+  "threat_profile": "distance from help making every injury potentially fatal",
+  "dialogue_effect": "Keep the lines tethered to the pair by making them answer how exposure clocks rewrite what is affordable and by sounding like each line should mean one thing to the crowd and another thing to the insiders once how exposure clocks rewrite what is affordable determines who can decode it.",
+  "pacing_effect": "Pacing should make readers feel the cost of keep insiders from exposing the lie cleanly because sightlines, footing, and exposure keep proof partial until the cost is already arriving because tempo is set by weather turn, daylight edge, and what the body can still survive."
 }

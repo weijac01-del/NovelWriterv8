@@ -1,112 +1,112 @@
 {
-  "archetype_label": "Idealistic formalist \u2014 civic judge",
-  "cadence_profile": {
-    "interruption_style": "rare but decisive",
-    "pause_style": "deliberative pauses before judgment",
-    "sentence_shape": "measured, balanced clauses",
-    "turn_length_bias": "medium"
-  },
-  "definition": "Idealistic formalist \u2014 civic judge is a reusable voice-control record for reformers, judges, and believers in principled order with recognizable rhythm, status behavior, and failure modes.",
-  "dialogue_markers": [
-    "appeals to standard",
-    "balanced objections",
-    "formal concessions"
-  ],
-  "directness_profile": "Frames conflict through standards, duty, and what should govern conduct.",
-  "downstream_uses": [
-    {
-      "guidance": "Constrain dialogue and interiority generation to the archetype markers.",
-      "use_case": "controlled_generation"
+    "archetype_label": "Idealistic formalist — appellate judge",
+    "cadence_profile": {
+        "interruption_style": "holding-limited caveats interruptions under pressure",
+        "pause_style": "standard-of-review signals pauses when recalibrating",
+        "sentence_shape": "issue-framing clauses with clipped follow-through",
+        "turn_length_bias": "brief under urgency, extends only for risk framing"
     },
-    {
-      "guidance": "Check for false-note signals when characters lose archetype integrity.",
-      "use_case": "diagnostics"
+    "definition": "Idealistic formalist — appellate judge is a reusable voice-control record for formal adjudication where legitimacy depends on principled procedural clarity with distinct cadence, social pressure behavior, and failure modes.",
+    "dialogue_markers": [
+        "issue-framing clauses",
+        "standard-of-review signals",
+        "holding-limited caveats"
+    ],
+    "directness_profile": "Judicial formalist voice: principle through procedural rigor.",
+    "downstream_uses": [
+        {
+            "guidance": "Anchor controlled generation in issue-framing clauses and standard-of-review signals, then let holding-limited caveats surface as the scene tightens. That mix keeps VP-IDF-JUDGE-V1 specific to formal adjudication where legitimacy depends on principled procedural clarity instead of collapsing into the paired record's principle-to-policy bridges reflex.",
+            "use_case": "controlled_generation"
+        },
+        {
+            "guidance": "The review pass should fail lines that skip holding-limited caveats, ignore the status behavior 'Embodies status through process legitimacy and explicit reasoning hierarchy', or swap this record's pressure behavior for the sibling's principle-to-policy bridges-driven version.",
+            "use_case": "diagnostics"
+        },
+        {
+            "guidance": "Fix drift by replanting standard-of-review signals and holding-limited caveats, then check whether the speaker still behaves according to 'Embodies status through process legitimacy and explicit reasoning hierarchy'. If not, keep revising before touching plot exposition.",
+            "use_case": "repair"
+        }
+    ],
+    "false_note_signals": [
+        "activist rally diction replacing legal reasoning",
+        "folk wisdom substituting for doctrine"
+    ],
+    "family": "voice_pack",
+    "genre_overlays": [
+        "legal",
+        "historical"
+    ],
+    "hedging_profile": "low",
+    "humor_profile": "If this speaker jokes at all, the joke lands as measured judicial irony reserved for arguments that insult the process. The beat should still sound native to formal adjudication where legitimacy depends on principled procedural clarity and should never erase the pressure cue 'Stress tightens language into doctrine-first holdings with reduced narrative latitude'.",
+    "idiolect": {
+        "directness": "mid",
+        "formality": "high",
+        "hedging_rate": "low",
+        "metaphor_tendency": "low",
+        "verbosity": "mid"
     },
-    {
-      "guidance": "Use the stress-shift and status behavior fields to repair flattened voice.",
-      "use_case": "repair"
-    }
-  ],
-  "false_note_signals": [
-    "wooden courtroom speeches",
-    "naive idealism without consequence"
-  ],
-  "family": "voice_pack",
-  "genre_overlays": [
-    "legal",
-    "historical"
-  ],
-  "hedging_profile": "mid",
-  "humor_profile": "Varies by context but never overrides the core status behavior.",
-  "idiolect": {
-    "directness": "mid",
-    "formality": "high",
-    "hedging_rate": "mid",
+    "interiority_markers": [
+        "precedent consistency checks",
+        "institutional legitimacy anxiety",
+        "equity-versus-rule tension"
+    ],
+    "interruption_behavior": "holding-limited caveats interruptions under pressure",
+    "intimacy_behavior": "Intimacy appears only as measured acknowledgment of human stakes.",
+    "lexical_preferences": {
+        "avoided_terms": [
+            "always",
+            "never"
+        ],
+        "preferred_terms": [
+            "holding",
+            "record",
+            "standard",
+            "statute",
+            "narrowly"
+        ],
+        "taboo_phrases": [
+            "stock archetype monologues",
+            "genre cliche slogans"
+        ]
+    },
+    "linked_constructs": [
+        {
+            "family": "diction_pack",
+            "rationale": "This voice leans on DP-LEGAL-TRIAL-PREP-V1 to keep its language honest. The record's preferred terms—holding, record, standard—fit formal adjudication where legitimacy depends on principled procedural clarity and keep the scene out of generic archetype territory.",
+            "record_id": "DP-LEGAL-TRIAL-PREP-V1",
+            "relation": "supports_register"
+        },
+        {
+            "family": "repair_precedents",
+            "rationale": "Route repair to PREC-CONTR-CRITICAL-GLOBAL-V1: once formal adjudication where legitimacy depends on principled procedural clarity stops sounding governed, the damage pattern looks like missing standard-of-review signals, weakened pressure behavior, and sibling bleed from principle-to-policy bridges.",
+            "record_id": "PREC-CONTR-CRITICAL-GLOBAL-V1",
+            "relation": "repair_route"
+        }
+    ],
     "metaphor_tendency": "low",
-    "verbosity": "mid"
-  },
-  "interiority_markers": [
-    "duty-accounting",
-    "moral self-audit",
-    "ideal vs compromise tension"
-  ],
-  "interruption_behavior": "rare but decisive",
-  "intimacy_behavior": "Finds closeness easier when it can be made honorable.",
-  "lexical_preferences": {
-    "avoided_terms": [
-      "cynical shorthand",
-      "cheap irony"
-    ],
-    "preferred_terms": [
-      "principle",
-      "order",
-      "duty",
-      "standard",
-      "law"
-    ],
-    "taboo_phrases": [
-      "sanctimonious sermonizing",
-      "empty \u201crule of law\u201d slogans"
-    ]
-  },
-  "linked_constructs": [
-    {
-      "family": "diction_pack",
-      "rationale": "The diction record keeps the voice grounded in a matching register.",
-      "record_id": "DP-LEGAL-TRIAL-PREP-V1",
-      "relation": "supports_register"
+    "provenance": {
+        "method": "staging_voice_pack_appellate_judge_shell_break",
+        "notes": "Stage corrective pass (2026-04-21): replaced template provenance language with adjudication-specific history. This note now records that the rewrite centered standard-of-review signaling, procedural legitimacy framing, and anti-drift boundaries against reformist sibling rhetoric.",
+        "rights": "owned",
+        "source": "repo_authored",
+        "source_refs": [
+            "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+            "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+            "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+            "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+            "docs/content_pipeline.md"
+        ]
     },
-    {
-      "family": "repair_precedents",
-      "rationale": "Use the voice precedent when this archetype collapses into generic dialogue.",
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
-    }
-  ],
-  "metaphor_tendency": "low",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Idealistic formalist \u2014 civic judge.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "VP-IDF-JUDGE-V1",
-  "repair_implication": {
-    "downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
-    "failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior.",
-    "repair_guidance": "Rebuild cadence, markers, and stress shift before revising content-level beats."
-  },
-  "role_context": "reformers, judges, and believers in principled order",
-  "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is used strategically and should reflect the archetype\u2019s control pattern.",
-  "status_behavior": "Uses rules as moral architecture rather than mere cover.",
-  "stress_shift": "Stress hardens principle into rigidity or cracks it into private shame.",
-  "support_strength": "high"
+    "record_id": "VP-IDF-JUDGE-V1",
+    "repair_implication": {
+        "downstream_use": "Reach for VP-IDF-JUDGE-V1 whenever a scene still knows the plot beat but no longer sounds like someone operating inside formal adjudication where legitimacy depends on principled procedural clarity; the record reasserts standard-of-review signals and the right pressure response.",
+        "failure_if_ignored": "Ignoring the record leaves the scene with plot coverage but no credible speaker identity. formal adjudication where legitimacy depends on principled procedural clarity gets flattened, holding-limited caveats loses force, and the family pair starts sounding interchangeable because principle-to-policy bridges can replace issue-framing clauses without resistance.",
+        "repair_guidance": "Rebuild the passage around how this speaker handles pressure: holding-limited caveats should narrow the line, 'Embodies status through process legitimacy and explicit reasoning hierarchy' should shape authority, and 'Intimacy appears only as measured acknowledgment of human stakes' should keep closeness from turning generic."
+    },
+    "role_context": "formal adjudication where legitimacy depends on principled procedural clarity",
+    "schema_version": "library.voice-archetype-record.v1",
+    "silence_behavior": "This voice goes quiet in order to check doctrine and consequence before the holding is spoken. The silence should sharpen the next move around holding-limited caveats and maintain the record's own intimacy rule: 'Intimacy appears only as measured acknowledgment of human stakes'.",
+    "status_behavior": "Embodies status through process legitimacy and explicit reasoning hierarchy.",
+    "stress_shift": "Stress tightens language into doctrine-first holdings with reduced narrative latitude.",
+    "support_strength": "high"
 }

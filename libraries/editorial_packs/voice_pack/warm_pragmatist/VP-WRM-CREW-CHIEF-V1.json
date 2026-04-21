@@ -1,112 +1,112 @@
 {
-  "archetype_label": "Warm pragmatist \u2014 crew chief",
-  "cadence_profile": {
-    "interruption_style": "only interrupts to steady chaos",
-    "pause_style": "steady pauses that invite response",
-    "sentence_shape": "clear medium lines with reassuring rhythm",
-    "turn_length_bias": "balanced"
-  },
-  "definition": "Warm pragmatist \u2014 crew chief is a reusable voice-control record for teams, families, and communities held together by practical care with recognizable rhythm, status behavior, and failure modes.",
-  "dialogue_markers": [
-    "grounding questions",
-    "plain reassurance",
-    "task-linked care"
-  ],
-  "directness_profile": "Names the workable next step without stripping emotion out of the room.",
-  "downstream_uses": [
-    {
-      "guidance": "Constrain dialogue and interiority generation to the archetype markers.",
-      "use_case": "controlled_generation"
+    "archetype_label": "Warm pragmatist — crew chief",
+    "cadence_profile": {
+        "interruption_style": "fairness-call interventions interruptions under pressure",
+        "pause_style": "morale-reset quips pauses when recalibrating",
+        "sentence_shape": "task-coaching nudges with clipped follow-through",
+        "turn_length_bias": "brief under urgency, extends only for risk framing"
     },
-    {
-      "guidance": "Check for false-note signals when characters lose archetype integrity.",
-      "use_case": "diagnostics"
+    "definition": "Warm pragmatist — crew chief is a reusable voice-control record for team lead maintaining morale and output in rough operational conditions with distinct cadence, social pressure behavior, and failure modes.",
+    "dialogue_markers": [
+        "task-coaching nudges",
+        "morale-reset quips",
+        "fairness-call interventions"
+    ],
+    "directness_profile": "Crew-chief warm voice: morale-preserving pragmatism in motion.",
+    "downstream_uses": [
+        {
+            "guidance": "Compose as though the speaker's job is team lead maintaining morale and output in rough operational conditions: task-coaching nudges should launch the turn, morale-reset quips should manage the interaction, and fairness-call interventions should mark escalation. Once gentle redirects shows up, the record boundary is gone.",
+            "use_case": "controlled_generation"
+        },
+        {
+            "guidance": "Mark the voice as off-model if the dialogue no longer carries task-coaching nudges, if the stress response 'Stress sharpens into no-nonsense coaching and triaged encouragement' is absent, or if the paired record's gentle redirects starts steering the exchange.",
+            "use_case": "diagnostics"
+        },
+        {
+            "guidance": "The repair pass should recover task-coaching nudges as the lead tell, keep morale-reset quips active through the turn, and let 'Stress sharpens into no-nonsense coaching and triaged encouragement' reshape the line. Once that is stable, trim any leftover gentle redirects-style contamination.",
+            "use_case": "repair"
+        }
+    ],
+    "false_note_signals": [
+        "family-caregiving softness in high-noise operations",
+        "cold command detachment with no morale care"
+    ],
+    "family": "voice_pack",
+    "genre_overlays": [
+        "adventure",
+        "war"
+    ],
+    "hedging_profile": "low",
+    "humor_profile": "The comic release, when present, is crew-floor ribbing that resets morale without undercutting the task. It should still preserve the underlying social logic of 'Intimacy shows as camaraderie, banter, and direct praise after hard shifts' instead of sliding into generic banter.",
+    "idiolect": {
+        "directness": "mid",
+        "formality": "mid",
+        "hedging_rate": "low",
+        "metaphor_tendency": "low",
+        "verbosity": "mid"
     },
-    {
-      "guidance": "Use the stress-shift and status behavior fields to repair flattened voice.",
-      "use_case": "repair"
-    }
-  ],
-  "false_note_signals": [
-    "limitless emotional labor",
-    "platitude rain"
-  ],
-  "family": "voice_pack",
-  "genre_overlays": [
-    "adventure",
-    "war"
-  ],
-  "hedging_profile": "low",
-  "humor_profile": "Varies by context but never overrides the core status behavior.",
-  "idiolect": {
-    "directness": "mid",
-    "formality": "mid",
-    "hedging_rate": "low",
+    "interiority_markers": [
+        "crew-fatigue radar",
+        "conflict deescalation planning",
+        "deadline realism checks"
+    ],
+    "interruption_behavior": "fairness-call interventions interruptions under pressure",
+    "intimacy_behavior": "Intimacy shows as camaraderie, banter, and direct praise after hard shifts.",
+    "lexical_preferences": {
+        "avoided_terms": [
+            "always",
+            "never"
+        ],
+        "preferred_terms": [
+            "crew",
+            "shift",
+            "reset",
+            "solid",
+            "we move"
+        ],
+        "taboo_phrases": [
+            "stock archetype monologues",
+            "genre cliche slogans"
+        ]
+    },
+    "linked_constructs": [
+        {
+            "family": "diction_pack",
+            "rationale": "The diction construct matters here because scenes in team lead maintaining morale and output in rough operational conditions lean on the semantic field behind crew and shift. DP-RURAL-MANUAL-LABOR-V1 supplies that field and protects the record's distinct texture.",
+            "record_id": "DP-RURAL-MANUAL-LABOR-V1",
+            "relation": "supports_register"
+        },
+        {
+            "family": "repair_precedents",
+            "rationale": "PREC-PACE-HIGH-PUBLIC-V1 fits crew-chief drift because morale talk can outrun shop-floor pacing; once directive cadence slips, encouragement no longer coordinates labor and the team sounds unmanaged.",
+            "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
+            "relation": "repair_route"
+        }
+    ],
     "metaphor_tendency": "low",
-    "verbosity": "mid"
-  },
-  "interiority_markers": [
-    "body-state checks",
-    "resource prioritization",
-    "protective concern"
-  ],
-  "interruption_behavior": "only interrupts to steady chaos",
-  "intimacy_behavior": "Uses practical offers as emotional bridges.",
-  "lexical_preferences": {
-    "avoided_terms": [
-      "panic",
-      "dramatic absolutes"
-    ],
-    "preferred_terms": [
-      "need",
-      "steady",
-      "enough",
-      "next",
-      "hold"
-    ],
-    "taboo_phrases": [
-      "therapist-script clich\u00e9",
-      "saintly perfect comfort"
-    ]
-  },
-  "linked_constructs": [
-    {
-      "family": "diction_pack",
-      "rationale": "The diction record keeps the voice grounded in a matching register.",
-      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
-      "relation": "supports_register"
+    "provenance": {
+        "method": "staging_voice_pack_crew_chief_shell_break",
+        "notes": "Corrective rewrite of the staged record only: the pass preserves the same ID and construct targets while replacing family-template guidance with text grounded in team lead maintaining morale and output in rough operational conditions, task-coaching nudges, the intimacy rule 'Intimacy shows as camaraderie, banter, and direct praise after hard shifts', and the record's own stress response 'Stress sharpens into no-nonsense coaching and triaged encouragement'.",
+        "rights": "owned",
+        "source": "repo_authored",
+        "source_refs": [
+            "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+            "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+            "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+            "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+            "docs/content_pipeline.md"
+        ]
     },
-    {
-      "family": "repair_precedents",
-      "rationale": "Use the voice precedent when this archetype collapses into generic dialogue.",
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
-    }
-  ],
-  "metaphor_tendency": "low",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Warm pragmatist \u2014 crew chief.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "VP-WRM-CREW-CHIEF-V1",
-  "repair_implication": {
-    "downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
-    "failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior.",
-    "repair_guidance": "Rebuild cadence, markers, and stress shift before revising content-level beats."
-  },
-  "role_context": "teams, families, and communities held together by practical care",
-  "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is used strategically and should reflect the archetype\u2019s control pattern.",
-  "status_behavior": "Earns authority by being reliable under strain.",
-  "stress_shift": "Under stress, warmth narrows but the voice stays task-oriented rather than cruel.",
-  "support_strength": "high"
+    "record_id": "VP-WRM-CREW-CHIEF-V1",
+    "repair_implication": {
+        "downstream_use": "Bring in VP-WRM-CREW-CHIEF-V1 when dialogue needs its governing voice mechanics restored for team lead maintaining morale and output in rough operational conditions. The record is especially useful when passages lose task-coaching nudges and the beat starts sounding like gentle redirects.",
+        "failure_if_ignored": "Leaving this record unused makes team lead maintaining morale and output in rough operational conditions scenes unreliable. The prose may still move, but it no longer signals task-coaching nudges, the right social stance 'Status is earned through competence coaching and fair workload distribution', or the distinction from gentle redirects-driven sibling speech.",
+        "repair_guidance": "Do not start by polishing prose. Re-establish task-coaching nudges, confirm morale-reset quips, let 'Stress sharpens into no-nonsense coaching and triaged encouragement' alter the cadence, and remove any leftover sibling signal such as practical comfort offers before tightening syntax."
+    },
+    "role_context": "team lead maintaining morale and output in rough operational conditions",
+    "schema_version": "library.voice-archetype-record.v1",
+    "silence_behavior": "Treat quiet beats as chances to let tempers drop just enough for a workable instruction to stick. They are part of the record's control system for team lead maintaining morale and output in rough operational conditions and should hand cleanly back into task-coaching nudges, morale-reset quips, or fairness-call interventions.",
+    "status_behavior": "Status is earned through competence coaching and fair workload distribution.",
+    "stress_shift": "Stress sharpens into no-nonsense coaching and triaged encouragement.",
+    "support_strength": "high"
 }

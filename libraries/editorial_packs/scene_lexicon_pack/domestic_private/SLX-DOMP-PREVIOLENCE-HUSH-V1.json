@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use household objects and rooms to stage reading who commits first.",
-    "Let characters exploit hands, exits, improvised weapons, or barriers as a tactical prop.",
-    "Turn doorways, stairs, and cramped circulation into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "ownership, caregiving duties, and who belongs in the room",
-  "cliche_or_taboo_signals": [
-    "Avoid generic \u201ctime slowed\u201d writing without tactical specifics.",
-    "Avoid generic \u201chome as cozy refuge\u201d shorthand when the scene is actually under fracture."
-  ],
-  "continuity_risks": [
-    "Track who crossed the line first and what object was used from scene to scene.",
-    "Do not lose who moved what, and what signs of life or neglect remain visible once the location changes."
-  ],
-  "crowding_profile": "moderate",
-  "definition": "Pre-violence hush in a domestic private scene turns the moment before force becomes unavoidable into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Speech narrows to warnings, bait, or silence.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
+  "definition": "Previolence hush in domestic-private space is a control-access scene: the first usable move is to isolate vulnerable people and lock or open interior thresholds before anyone openly accuses.",
+  "scene_family": "domestic_private",
+  "subtype": "previolence_hush",
+  "environment_type": "kitchens, bedrooms, stairwells, garages, and other home spaces where intimacy and routine create tactical force; in this pair the space is load-bearing because restraint cues must change actionable threat geometry.",
+  "narrative_function": "Use this when silence is weaponized through household routine and proximity rights. The core failure is reading compliance as safety while someone controls room access.",
   "emotional_pressure_profile": {
-    "baseline": "held breath",
+    "baseline": "Baseline tension comes from home routines and family roles let somebody delay action without looking like they are delaying it colliding with restraint cues must change actionable threat geometry, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
-      "a tiny movement becoming commitment",
-      "private grievances becoming physically unavoidable"
+      "The scene stops being reversible when who can overrule whom inside the home decides who may press forward and who has to absorb the cost instead.",
+      "Another escalation comes from treat the silence as actionable data because home routines and family roles let somebody delay action without looking like they are delaying it hides danger inside stillness because the opening tactic creates a debt no second beat can fully erase.",
+      "Escalation lands the moment obedience follows relationship rank, not formal plan order breaks the clean plan somebody was relying on."
     ],
     "release_valves": [
-      "impact or immediate de-escalation"
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers prevent a clean read of intent because room ownership, privacy, and kin deference stop a clean cross-check.",
+      "The only honest partial release is the one that admits what treat the silence as actionable data because home routines and family roles let somebody delay action without looking like they are delaying it hides danger inside stillness already cost and then works around it."
     ]
   },
-  "environment_type": "compressed_flashpoint",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "crime",
-    "action"
+  "sensory_channels": [
+    "the first audible or visible proof that obedience follows relationship rank, not formal plan order is about to matter",
+    "a tactile or spatial sign that privacy and room ownership change who can issue/receive instruction is reshaping choice",
+    "the moment the environment makes domestic memory debt alters response speed feel unavoidable"
+  ],
+  "action_affordances": [
+    "Open with a key transfer, door block, or child relocation that reassigns practical control of the home.",
+    "First verification failure is trust in a private assurance that cannot be cross-checked because witnesses are separated by rooms.",
+    "Escalate by revealing that the person who framed calm also controlled phones, exits, or medication access."
   ],
   "interaction_affordances": [
-    "Supports threat calibration under familiar history and trapped intimacy.",
-    "Lets status become legible through ownership, caregiving duties, and who belongs in the room.",
-    "Encourages subtext because small gestures become declarations."
+    "Leverage comes from custodial intimacy and ownership claims, not tactical navigation skill.",
+    "Authority flips when someone publicly names the hidden access control and forces it to be contested.",
+    "Politeness codes become coercive tools; breaking them can be the only protective act."
+  ],
+  "continuity_risks": [
+    "Later chapters must carry who controlled interior access at the critical beat and who was isolated.",
+    "Repair obligations include reworking house routines (keys, sleeping arrangements, check-ins), not just apologies.",
+    "Family memory should preserve that the hush protected control, not peace."
+  ],
+  "cliche_or_taboo_signals": [
+    "Treat stylized silence with no operational warning value in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs as a hard regression signal.",
+    "If 'transpose the scene into a neutral operations room with no family ties' leaves the same result standing, this record is still only decorated template prose.",
+    "Avoid Cliche drift risk: cinematic quiet that alters no choices plus a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs, and keep the field answerable to 'Do not treat previolence_hush as solved before obedience follows relationship rank, not formal plan order is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-REFUSE-CLOCK-PRESSURE-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-HOSTILE-PRIVATE-LOCK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "The interaction pattern remains relevant here because home routines and family roles let somebody delay action without looking like they are delaying it becomes social pressure in this pair."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-SCENE-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "This repair lane fits when the draft no longer proves that rewrite the first quiet beat until the rewrite must make the home change who is allowed to overrule whom and changes tactical positioning before violence starts."
     }
   ],
-  "narrative_function": "turn spatial signals into a readable threshold before violence",
-  "pacing_effect": "The pause before impact becomes the sharpest beat.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for domestic private coverage bucket 'previolence_hush'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-DOMP-PREVIOLENCE-HUSH-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in domestic private scenes.",
-    "failure_if_ignored": "If ignored, scenes in domestic private spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "Route to repair when the scene could occur in a neutral office without changing who has power.",
+    "failure_if_ignored": "If ignored, domestic danger reads as melodrama because control infrastructure inside the home never appears.",
+    "repair_guidance": "Rewrite opening beats to make room access and caretaker authority the decisive pre-accusation action."
   },
-  "scene_family": "domestic_private",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "texture_memory",
-    "kitchen_noise",
-    "close-range visual"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Generate beats around interior threshold control, witness separation, and forced regrouping before explicit confrontation."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Check for persistent access-rule fallout (who keeps keys, who may be alone with whom, who gets believed)."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Flag passages where hush is framed as generic tension rather than domestic gatekeeping behavior."
+    }
   ],
-  "subtype": "previolence_hush",
-  "support_strength": "high",
-  "threat_profile": "immediate bodily harm",
-  "time_of_day_bias": "night",
-  "weather_bias": "humid"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "Hard corrective pass: split from wilderness shell by centering interior access control, private assurance failure, and household-governance debt."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "early-morning prep and late-night decompression windows",
+  "weather_bias": "storms expose roof fragility and force co-location",
+  "crowding_profile": "small-group compression with interruptions from dependents",
+  "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
+  "threat_profile": "intimate knowledge enables precise manipulation and concealment",
+  "dialogue_effect": "Dialogue should sound like negotiated permission and boundary challenge, with subtext about who may enter, call, or stay.",
+  "pacing_effect": "Tempo stutters through interruptions and household tasks, then accelerates when an access control becomes visible."
 }

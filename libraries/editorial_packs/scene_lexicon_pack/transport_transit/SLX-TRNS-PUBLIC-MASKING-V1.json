@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use boarding, transfers, exits, and seat positioning to stage covering conflict in plain sight.",
-    "Let characters exploit a microphone, tray, ledger, or child as a tactical prop.",
-    "Turn moving vehicles, narrow aisles, and timed departures into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "ticket class, control of routes, and who must stay seated",
-  "cliche_or_taboo_signals": [
-    "Avoid generic \u201call eyes turned\u201d writing without specific audience consequences.",
-    "Avoid generic chase energy if the transit logic itself does not matter."
-  ],
-  "continuity_risks": [
-    "Track which witness noticed the slip and what they now infer from scene to scene.",
-    "Do not lose arrival times, missed stops, and what was carried on or off once the location changes."
-  ],
-  "crowding_profile": "dense",
-  "definition": "Public masking in a transport / transit scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Surface-safe language carries a second meaning for the insiders.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-TRNS-PUBLIC-MASKING-V1",
+  "definition": "Transit public masking is crowd-flow camouflage: characters hide intent by blending with route behavior while using movement segmentation to prevent full-context scrutiny.",
+  "scene_family": "transport_transit",
+  "subtype": "public_masking",
+  "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure; in this pair the space is load-bearing because surface-safe behavior must conceal operational intent.",
+  "narrative_function": "Use when the scene forces a mask that survives only while bodies keep moving. The key burden is maintaining a plausible travel narrative across checkpoints.",
   "emotional_pressure_profile": {
-    "baseline": "controlled facade",
+    "baseline": "Baseline tension comes from departures, arrivals, and car splits let somebody exploit a short-lived movement window colliding with surface-safe behavior must conceal operational intent, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
-      "a detail that punctures the mask",
-      "route timing creating irreversible choices"
+      "Escalation lands the moment choices become irreversible at stop thresholds breaks the clean plan somebody was relying on.",
+      "A second spike arrives when exit/interrupt options depend on carriage geometry exposes the real cost of pretending this scene can stay generic.",
+      "The peak is when witness set rotates by route timing makes the scene's decision survive into later chapters whether the characters like it or not."
     ],
     "release_valves": [
-      "a coded aside or exit"
+      "Relief is only credible after someone changes tactics in direct response to what changes when the next stop arrives rather than to generic emotion.",
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers keep insiders from exposing the lie cleanly because the next stop, platform split, or closed door keeps the truth from being tested in the same beat."
     ]
   },
-  "environment_type": "witnessed_surface",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "political",
-    "society"
+  "sensory_channels": [
+    "one sensory cue that exposes how departures, arrivals, and car splits let somebody exploit a short-lived movement window is buying time",
+    "a second cue showing why keep insiders from exposing the lie cleanly because the next stop, platform split, or closed door keeps the truth from being tested in the same beat cannot be solved cleanly yet",
+    "the concrete trace that later allows the chapter to pay mask success/failure reassigns credibility later"
+  ],
+  "action_affordances": [
+    "Open with a plausible commuter/traveler behavior that grants passage through the first checkpoint.",
+    "Make first exposure risk operational: a transfer mismatch, fare anomaly, or wrong-platform linger that would trigger scrutiny.",
+    "End with segmented alibis spread across stops so no single witness owns the full timeline."
   ],
   "interaction_affordances": [
-    "Supports coded denial under shared space with limited privacy and ticking routes.",
-    "Lets status become legible through ticket class, control of routes, and who must stay seated.",
-    "Encourages subtext because the audience changes what can be said."
+    "Leverage comes from checkpoint familiarity (who knows inspection rhythms, blind cameras, and choke points).",
+    "Allies can protect the mask by distributing themselves across cars/platforms to normalize suspicious timing.",
+    "Opponents attack by forcing convergence—keeping parties in view long enough to collapse segmented cover stories."
+  ],
+  "continuity_risks": [
+    "Do not let the aftermath erase the fact that carry the wrong public version forward so transit stores cost in missed windows, rotating witnesses, and the route that kept moving keeps turning the mask into future vulnerability.",
+    "Continuity drifts if the narrative stops proving that public reading vs private intent divergence must be logged.",
+    "A truthful aftermath keeps mask success/failure reassigns credibility later live rather than treating the scene as disposable atmosphere."
+  ],
+  "cliche_or_taboo_signals": [
+    "Treat cover story with no audience-dependent consequence in a version where an off-route conversation where timing stakes stay unchanged as a hard regression signal.",
+    "If 'freeze events in a static room without arrivals/departures' leaves the same result standing, this record is still only decorated template prose.",
+    "Avoid Cliche drift risk: generic deception scene where everyone already knows the truth plus an off-route conversation where timing stakes stay unchanged, and keep the field answerable to 'Do not treat public_masking as solved before choices become irreversible at stop thresholds is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-HOSTILE-PUBLIC-REVEAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-ALIGN-CLOCK-PRESSURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This phrase-pattern link is kept because it matches how let the person who can satisfy the public script and the hidden aim win the exchange because the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "relation": "failure_repair",
+      "rationale": "This precedent remains the closest match because the real defect here is losing carry the wrong public version forward so transit stores cost in missed windows, rotating witnesses, and the route that kept moving keeps turning the mask into future vulnerability."
     }
   ],
-  "narrative_function": "force contradiction between public performance and private motive",
-  "pacing_effect": "Micro-slips create ratcheting tension.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for transport / transit coverage bucket 'public_masking'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-TRNS-PUBLIC-MASKING-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in transport / transit scenes.",
-    "failure_if_ignored": "If ignored, scenes in transport / transit spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "Repair when masking can succeed without checkpoint behavior, segmented observation, or route-consistent cover actions.",
+    "failure_if_ignored": "Ignoring defect turns transit masking into static lying and drops movement-structured plausibility tests.",
+    "repair_guidance": "Add checkpoint-specific behavior tests and ensure cover story fragments are tied to stop-by-stop witness slices."
   },
-  "scene_family": "transport_transit",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "engine_vibration",
-    "public_announcements",
-    "rhythmic_motion"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping must preserve how characters give the audience a plausible public story because departures, arrivals, and car splits let somebody exploit a short-lived movement window rewards the right surface performance and then run into keep insiders from exposing the lie cleanly because the next stop, platform split, or closed door keeps the truth from being tested in the same beat."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should fail when later chapters stop paying mask success/failure reassigns credibility later or forget that transit stores cost in missed windows, rotating witnesses, and the route that kept moving stored this scene's cost."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect the locus where the rewrite must make the next threshold or departure change the outcome ought to be changing the scene but currently is not."
+    }
   ],
-  "subtype": "public_masking",
-  "support_strength": "high",
-  "threat_profile": "reputation damage",
-  "time_of_day_bias": "midday",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "Post-merge cleanup pass replaced shared masking shell with transit-specific checkpoint and segmented-witness architecture."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "timetable windows creating non-negotiable deadlines",
+  "weather_bias": "delays cascade through connections and multiply schedule pressure",
+  "crowding_profile": "surge compression at boarding moments, hollow between departures",
+  "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
+  "threat_profile": "missed connection permanently altering the available option space",
+  "dialogue_effect": "Write the exchange so that each line should mean one thing to the crowd and another thing to the insiders once what changes when the next stop arrives determines who can decode it; in transport-transit node, speech should never feel detachable from the room's pressure system.",
+  "pacing_effect": "Let the scene's rhythm be controlled by tempo accelerates toward thresholds and collapses after the threshold is missed and let the turn arrive when tempo should keep catching on near-exposures until witness set rotates by route timing proves whether the mask held long enough."
 }

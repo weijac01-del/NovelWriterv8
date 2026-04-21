@@ -1,128 +1,130 @@
 {
-  "authenticity_rules": [
-    "Reserve direct commands for moments where rank authority is being deliberately displayed.",
-    "Tie every courtesy phrase to an access shift: entry, delay, denial, or obligation."
-  ],
-  "collocations": [
-    "grant audience",
-    "with your leave",
-    "house remembers"
-  ],
-  "confusable_terms": [
-    "courtesy vs submission",
-    "polite address vs permission"
-  ],
+  "record_id": "DP-ARISTOCRATIC-COURTLY-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "aristocratic",
+  "subdomain": "courtly_restraint_and_precedence",
+  "register_scope": "high ceremonial register for rank performance, permission rituals, and ornamented threat work",
+  "reader_facing_goal": "Preserve courtly status choreography so politeness, ornament, and precedence signal coercion rather than generic formality.",
+  "definition": "Aristocratic-courtly diction for scenes where hierarchy is performed through address, precedence, patronage, and elegant omission instead of through mere politeness or office procedure.",
   "core_terms": [
-    "your grace",
     "audience",
     "favor",
-    "house honor",
-    "presentation",
-    "protocol"
+    "precedence",
+    "household honor",
+    "grant of leave",
+    "lineage slight"
   ],
-  "definition": "Courtly diction for status choreography where permissions, omissions, and honor signals carry coercive force.",
-  "density_guidance": "balanced",
-  "dialogue_usage_pattern": [
-    "Dialogue should carry veiled threat through courtesy formulas and controlled understatement.",
-    "Characters test one another via forms of address before discussing substance.",
-    "Let deference markers pivot quickly into status claims or exclusions."
+  "support_terms": [
+    "chamberlain nod",
+    "embroidered sleeve",
+    "presentation order",
+    "salon whisper",
+    "patronage debt"
   ],
-  "domain": "aristocratic",
-  "downstream_uses": [
-    {
-      "guidance": "Prompt with audience rituals, address tests, and decorous insult opportunities keyed to rank.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Reject blunt equal-footing exchanges when the scene depends on hierarchy and gatekept access.",
-      "use_case": "constraint_enforcement"
-    },
-    {
-      "guidance": "Repair by reintroducing status markers that alter who may ask, answer, or refuse in public.",
-      "use_case": "repair"
-    }
+  "confusable_terms": [
+    "generic courtesy vs rank choreography",
+    "lush fantasy ornament vs status-bearing object detail"
   ],
-  "false_note_signals": [
-    "every speaker sounds openly blunt regardless of rank",
-    "titles appear but no permission rituals shape turn-taking"
+  "terms_to_translate_for_reader": [
+    "withholding favor",
+    "public precedence"
   ],
-  "family": "diction_pack",
-  "genre_bias": [
-    "court_intrigue",
-    "historical_fantasy"
-  ],
-  "historical_or_period_notes": [
-    "Late-feudal to early-modern court etiquette cues."
+  "terms_to_avoid_or_limit": [
+    "boardroom formality masquerading as court speech",
+    "purple fantasy archaism with no social function"
   ],
   "insider_usage_pattern": [
-    "Insiders signal rank by what they omit, who they name, and when they request leave to speak.",
-    "Requests are framed as honoring hierarchy even when they corner an opponent.",
-    "Insults are coded as corrections of manners, lineage, or taste."
+    "Insiders track who may approach, who must wait, and which titles may be omitted without causing insult.",
+    "Requests are shaped as compliments to rank even when they corner a rival or force an obligation.",
+    "Hypocrisy often arrives wrapped in polished moral language, with object detail and etiquette carrying the bite."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should watch doors, fabrics, servants, and seating because access markers reveal power more clearly than speeches do.",
+    "Translate formal address by clarifying the cost of a refusal, delay, or corrected title.",
+    "Let ornamented nouns earn their keep by exposing vanity, debt, or ceremonial humiliation."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should pivot on permission, invitation, and correction rather than on plain directives.",
+    "Compliments may function as traps when they assign debt, imply inferiority, or make refusal public.",
+    "Status conflict belongs in exquisite understatement, not in openly modern bluntness."
+  ],
+  "density_guidance": "layered",
+  "false_note_signals": [
+    "everyone speaks like a modern executive with titles pasted on top",
+    "object detail appears as decoration only and never alters rank, favor, or humiliation"
+  ],
+  "authenticity_rules": [
+    "Tie each courtesy formula to an access shift such as entry granted, precedence denied, or debt accepted.",
+    "Use ornament, lineage, and household nouns only when they expose social leverage, not as free-floating elegance."
+  ],
+  "collocations": [
+    "if it please your house",
+    "the order of presentation",
+    "a favor remembered"
+  ],
+  "status_markers": [
+    "deference tested",
+    "precedence contested"
+  ],
+  "tone_variants": [
+    "silken-hostile",
+    "ceremonial-patronizing"
+  ],
+  "genre_bias": [
+    "court_intrigue",
+    "satiric_fable"
+  ],
+  "historical_or_period_notes": [
+    "Built for courtly and noble-house scenes; the Wilde-derived ornamental satire is kept as pressure logic, not as direct imitation."
   ],
   "linked_constructs": [
     {
       "family": "voice_pack",
-      "rationale": "Soft-control patron voice supports courtly indirection and gift-obligation pressure.",
       "record_id": "VP-MSC-PATRON-V1",
-      "relation": "tone_alignment"
+      "relation": "tone_alignment",
+      "rationale": "Patron soft-control voice carries the smiling debt-assignment cadence that turns courtesy into leverage."
     },
     {
       "family": "repair_precedents",
-      "rationale": "High cascade diction precedent matches broad rank-collapse failures in ceremonial scenes.",
-      "record_id": "PREC-DICT-HIGH2-CASCADE-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+      "relation": "repair_route",
+      "rationale": "High-public diction repair fits scenes where rank language goes flat in full view and the humiliation logic must be restored publicly."
     }
   ],
-  "narrator_usage_pattern": [
-    "Narration should track who is granted audience, who is kept waiting, and who must ask permission.",
-    "Translate title-heavy lines by clarifying the social cost of each refusal or delay.",
-    "Keep sentences ceremonious but precise; avoid fantasy-purple excess."
+  "repair_implication": {
+    "downstream_use": "Use to recover precedence, patronage, and elegant threat when court scenes drift toward generic formal prose.",
+    "failure_if_ignored": "Courtly scenes lose hierarchy in motion and collapse into polite but socially weightless dialogue.",
+    "repair_guidance": "Restore permission rituals, titled address, and object-detail leverage before adding flourish; the scene should wound through etiquette."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Shape scenes around who is granted approach, what favor is implied, and how a compliment can double as a trap."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Fail court diction that could be transplanted into a legal office or corporate meeting without losing meaning."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "When aristocratic scenes go bland, restore precedence friction, title-sensitive turns, and ornament that reveals debt or disdain."
+    }
   ],
+  "support_strength": "high",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct aristocratic/courtly_restraint register behavior and overlap boundaries.",
-    "rights": "owned",
     "source": "repo_authored",
+    "rights": "owned",
+    "method": "staging_diction_courtly_satire_rewrite",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "reader_facing_goal": "Preserve rank rituals and decorous threat-work without collapsing into generic formal prose.",
-  "record_id": "DP-ARISTOCRATIC-COURTLY-V1",
-  "register_scope": "high-status ceremonial register with indirection and rank calibration",
-  "repair_implication": {
-    "downstream_use": "Use when scenes revolve around ceremonial access, prestige calibration, or decorous coercion.",
-    "failure_if_ignored": "Courtly sequences degrade into generic formal diction with no rank mechanics.",
-    "repair_guidance": "Restore permission rituals, address-form tests, and omission-as-power before rewriting plot content."
-  },
-  "schema_version": "library.diction-domain-record.v1",
-  "status_markers": [
-    "invited guest",
-    "disfavored petitioner"
-  ],
-  "subdomain": "courtly_restraint",
-  "support_strength": "high",
-  "support_terms": [
-    "precedence",
-    "retinue",
-    "lineage",
-    "invitation",
-    "displeasure"
-  ],
-  "terms_to_avoid_or_limit": [
-    "faux-medieval slang",
-    "flowery compliment spam"
-  ],
-  "terms_to_translate_for_reader": [
-    "with your leave",
-    "to be presented"
-  ],
-  "tone_variants": [
-    "ceremonious",
-    "frosted"
-  ]
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/aristocratic/DP-ARISTOCRATIC-COURTLY-V1.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/candidate_records.json#dp_wilde_fairytale_satiric_gloss_diction_v1"
+    ],
+    "notes": "Staging rewrite preserves the governed aristocratic slot while borrowing the candidate’s ornamental hypocrisy logic to keep courtliness distinct from neutral formality."
+  }
 }

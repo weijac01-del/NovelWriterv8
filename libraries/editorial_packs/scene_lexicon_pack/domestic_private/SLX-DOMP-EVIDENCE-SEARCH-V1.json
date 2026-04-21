@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use household objects and rooms to stage reading signs under imperfect conditions.",
-    "Let characters exploit residue, footprints, broken fixtures, or logs as a tactical prop.",
-    "Turn doorways, stairs, and cramped circulation into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "ownership, caregiving duties, and who belongs in the room",
-  "cliche_or_taboo_signals": [
-    "Avoid treasure-hunt beats that ignore how the site shapes inference.",
-    "Avoid generic \u201chome as cozy refuge\u201d shorthand when the scene is actually under fracture."
-  ],
-  "continuity_risks": [
-    "Track where evidence was found and what handling changed it from scene to scene.",
-    "Do not lose who moved what, and what signs of life or neglect remain visible once the location changes."
-  ],
-  "crowding_profile": "low",
-  "definition": "Evidence search in a domestic private scene turns locating or interpreting a clue while the space resists clarity into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Observation lines compete with interpretation and challenge.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DOMP-EVIDENCE-SEARCH-V1",
+  "definition": "Evidence search in domestic-private room should read as impossible to transplant because kin hierarchy and household logistics override abstract role charts changes the scene from the moment characters must retrieval plus interpretation must retain ambiguity and contamination risk.",
+  "scene_family": "domestic_private",
+  "subtype": "evidence_search",
+  "environment_type": "kitchens, bedrooms, stairwells, garages, and other home spaces where intimacy and routine create tactical force; in this pair the space is load-bearing because retrieval plus interpretation must retain ambiguity and contamination risk.",
+  "narrative_function": "Use this record when a draft starts sounding like perfect clue extraction with instant certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs. The fix is not more setting nouns; the fix is that obedience follows relationship rank, not formal plan order and privacy and room ownership change who can issue/receive instruction must decide what the next usable move costs.",
   "emotional_pressure_profile": {
-    "baseline": "focused uncertainty",
+    "baseline": "The pair begins under strain because kin hierarchy and household logistics override abstract role charts and because keep the clue provisional because room ownership, privacy, and kin deference stop a clean cross-check is already waiting in the structure of the room.",
     "escalation_triggers": [
-      "new trace or contamination",
-      "private grievances becoming physically unavoidable"
+      "A second spike arrives when privacy and room ownership change who can issue/receive instruction exposes the real cost of pretending this scene can stay generic.",
+      "The peak is when domestic memory debt alters response speed makes the scene's decision survive into later chapters whether the characters like it or not.",
+      "Pressure turns irreversible once the scene discovers that keep the clue provisional because room ownership, privacy, and kin deference stop a clean cross-check was not a temporary inconvenience but the actual structure of the problem."
     ],
     "release_valves": [
-      "a plausible working theory"
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers keep the clue provisional because room ownership, privacy, and kin deference stop a clean cross-check.",
+      "The only honest partial release is the one that admits what decide what to touch, preserve, or risk because home routines and family roles let somebody delay action without looking like they are delaying it changes which clue is still usable already cost and then works around it."
     ]
   },
-  "environment_type": "trace_heavy_space",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "mystery",
-    "procedural"
+  "sensory_channels": [
+    "the first audible or visible proof that obedience follows relationship rank, not formal plan order is about to matter",
+    "a tactile or spatial sign that privacy and room ownership change who can issue/receive instruction is reshaping choice",
+    "the moment the environment makes domestic memory debt alters response speed feel unavoidable"
+  ],
+  "action_affordances": [
+    "The opening usable move should decide what to touch, preserve, or risk because home routines and family roles let somebody delay action without looking like they are delaying it changes which clue is still usable.",
+    "Verification pressure belongs in the body of the scene: keep the clue provisional because room ownership, privacy, and kin deference stop a clean cross-check.",
+    "The payoff beat should expose why editors will need to rewrite the first clue-handling beat until the rewrite must make the home change who is allowed to overrule whom and makes interpretation cost-bearing."
   ],
   "interaction_affordances": [
-    "Supports collaborative deduction under strain under familiar history and trapped intimacy.",
-    "Lets status become legible through ownership, caregiving duties, and who belongs in the room.",
-    "Encourages subtext because interpretation also reveals character priorities."
+    "Social leverage here should come from the fact that make status depend on who gets to name the clue's meaning because the person who controls the house rule, key item, or emotional permission controls the scene.",
+    "The scene becomes pair-specific once somebody realizes that the deciding question is who can overrule whom inside the home.",
+    "Interaction should stay tied to the environment by showing that the person who controls the house rule, key item, or emotional permission controls the scene."
+  ],
+  "continuity_risks": [
+    "Carry this pair forward by keeping visible that carry the inference chain and custody dispute so domestic memory stores blame in habits, grudges, and repeated access to the same rooms keeps the first reading unstable.",
+    "Do not let later chapters cash out this scene unless provenance and confidence disagreements must persist remains traceable.",
+    "Do not erase early inference debt must pressure later continuity; in domestic-private room, domestic memory stores blame in habits, grudges, and repeated access to the same rooms should keep charging for this scene."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant of perfect clue extraction with instant certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs is still failure, not improvement.",
+    "Use the family swap 'transpose the scene into a neutral operations room with no family ties' as a portability test; if the scene still works, the record has failed.",
+    "Do not drift toward Cliche drift risk: treasure-hunt certainty disguised as investigation plus a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs; the scene also fails if it ignores 'Do not treat evidence_search as solved before obedience follows relationship rank, not formal plan order is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-REPAIR-CHECKBACK-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-DISCLOSE-PRIVATE-LOCK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "The interaction pattern remains relevant here because home routines and family roles let somebody delay action without looking like they are delaying it becomes social pressure in this pair."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-WORLD-HIGH2-CASCADE-V1",
+      "relation": "failure_repair",
+      "rationale": "This repair lane fits when the draft no longer proves that rewrite the first clue-handling beat until the rewrite must make the home change who is allowed to overrule whom and makes interpretation cost-bearing."
     }
   ],
-  "narrative_function": "make environment logic part of the investigative beat",
-  "pacing_effect": "Beat-by-beat discovery keeps momentum granular.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for domestic private coverage bucket 'evidence_search'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-DOMP-EVIDENCE-SEARCH-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in domestic private scenes.",
-    "failure_if_ignored": "If ignored, scenes in domestic private spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For domestic private evidence search, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: The opening usable move should decide what to touch, preserve, or risk because home routines and family roles let somebody delay action without looking like they are delaying it changes which clue is still usable. Fail the beat if it survives this portability test: Use the family swap 'transpose the scene into a neutral operations room with no family ties' as a portability test; if the scene still works, the record has failed.",
+    "failure_if_ignored": "For domestic private evidence search, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Carry this pair forward by keeping visible that carry the inference chain and custody dispute so domestic memory stores blame in habits, grudges, and repeated access to the same rooms keeps the first reading unstable.",
+    "repair_guidance": "For domestic private evidence search, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: Social leverage here should come from the fact that make status depend on who gets to name the clue's meaning because the person who controls the house rule, key item, or emotional permission controls the scene. Then verify the scene still serves this narrative function: Use this record when a draft starts sounding like perfect clue extraction with instant certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs."
   },
-  "scene_family": "domestic_private",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "texture_memory",
-    "kitchen_noise",
-    "close-range visual"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Generated scene plans should keep who can overrule whom inside the home as the deciding question and should not flatten the beat into perfect clue extraction with instant certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how domestic memory debt alters response speed altered later decisions."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Target the first paragraph that no longer proves decide what to touch, preserve, or risk because home routines and family roles let somebody delay action without looking like they are delaying it changes which clue is still usable or keep the clue provisional because room ownership, privacy, and kin deference stop a clean cross-check. That is where portability usually sneaks back in."
+    }
   ],
-  "subtype": "evidence_search",
-  "support_strength": "high",
-  "threat_profile": "misreading the evidence trail",
-  "time_of_day_bias": "early_morning",
-  "weather_bias": "cold"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For domestic private evidence search, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "early-morning prep and late-night decompression windows",
+  "weather_bias": "storms expose roof fragility and force co-location",
+  "crowding_profile": "small-group compression with interruptions from dependents",
+  "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
+  "threat_profile": "intimate knowledge enables precise manipulation and concealment",
+  "dialogue_effect": "Keep the lines tethered to the pair by making them answer who can overrule whom inside the home and by sounding like interpretive lines should confess method, motive, and misread risk at the same time once who can overrule whom inside the home governs the search.",
+  "pacing_effect": "Pacing should make readers feel the cost of keep the clue provisional because room ownership, privacy, and kin deference stop a clean cross-check because tempo keeps losing time to household interruption and relationship debt."
 }

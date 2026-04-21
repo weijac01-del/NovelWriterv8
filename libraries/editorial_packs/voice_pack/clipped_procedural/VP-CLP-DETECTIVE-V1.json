@@ -1,112 +1,112 @@
 {
-  "archetype_label": "Clipped procedural \u2014 detective",
-  "cadence_profile": {
-    "interruption_style": "cuts in to restore sequence",
-    "pause_style": "brief pauses to verify facts",
-    "sentence_shape": "clean, clipped procedural lines",
-    "turn_length_bias": "short"
-  },
-  "definition": "Clipped procedural \u2014 detective is a reusable voice-control record for investigators, operators, and officials who live inside checklists with recognizable rhythm, status behavior, and failure modes.",
-  "dialogue_markers": [
-    "fact checks",
-    "sequence commands",
-    "status prompts"
-  ],
-  "directness_profile": "Prioritizes the next reliable fact or action over rapport.",
-  "downstream_uses": [
-    {
-      "guidance": "Constrain dialogue and interiority generation to the archetype markers.",
-      "use_case": "controlled_generation"
+    "archetype_label": "Clipped procedural — field detective",
+    "cadence_profile": {
+        "interruption_style": "contradiction callbacks interruptions under pressure",
+        "pause_style": "fact-only followups pauses when recalibrating",
+        "sentence_shape": "timeline pinning with clipped follow-through",
+        "turn_length_bias": "brief under urgency, extends only for risk framing"
     },
-    {
-      "guidance": "Check for false-note signals when characters lose archetype integrity.",
-      "use_case": "diagnostics"
+    "definition": "Clipped procedural — field detective is a reusable voice-control record for on-scene investigative interviews with evolving evidence constraints with distinct cadence, social pressure behavior, and failure modes.",
+    "dialogue_markers": [
+        "timeline pinning",
+        "fact-only followups",
+        "contradiction callbacks"
+    ],
+    "directness_profile": "Detective clipped voice: investigative sequence dominance.",
+    "downstream_uses": [
+        {
+            "guidance": "Draft this speaker from the marker set first: timeline pinning, fact-only followups, contradiction callbacks. Those cues should make the line feel native to on-scene investigative interviews with evolving evidence constraints; if the cadence starts resembling channel handoffs, regenerate before continuing.",
+            "use_case": "controlled_generation"
+        },
+        {
+            "guidance": "Check for three misses at once: loss of timeline pinning, loss of the pressure turn 'Stress narrows utterances to timestamps, verbs, and contradiction checks', and substitution of channel handoffs or protocol code bursts. If those appear, the record has been overwritten by family boilerplate.",
+            "use_case": "diagnostics"
+        },
+        {
+            "guidance": "Rebuild from the pressure spine outward: make contradiction callbacks land correctly, restore timeline pinning, and confirm that 'Asserts status by owning sequence control of questions and evidence reveal' still governs the social hierarchy before line edits get fancy.",
+            "use_case": "repair"
+        }
+    ],
+    "false_note_signals": [
+        "dispatch-radio jargon replacing interview craft",
+        "long empathy speeches with no probing"
+    ],
+    "family": "voice_pack",
+    "genre_overlays": [
+        "mystery",
+        "crime"
+    ],
+    "hedging_profile": "low",
+    "humor_profile": "Keep humor specific to the role: brief deadpan that unsettles evasive witnesses. Once the scene starts borrowing the sibling's channel handoffs-style energy, the humor has already gone off-model.",
+    "idiolect": {
+        "directness": "high",
+        "formality": "mid",
+        "hedging_rate": "low",
+        "metaphor_tendency": "low",
+        "verbosity": "low"
     },
-    {
-      "guidance": "Use the stress-shift and status behavior fields to repair flattened voice.",
-      "use_case": "repair"
-    }
-  ],
-  "false_note_signals": [
-    "inhuman robot cadence",
-    "quip-heavy procedural banter"
-  ],
-  "family": "voice_pack",
-  "genre_overlays": [
-    "mystery",
-    "crime"
-  ],
-  "hedging_profile": "low",
-  "humor_profile": "Varies by context but never overrides the core status behavior.",
-  "idiolect": {
-    "directness": "high",
-    "formality": "mid",
-    "hedging_rate": "low",
+    "interiority_markers": [
+        "pattern-fit testing",
+        "deception probability scoring",
+        "lead-priority shuffling"
+    ],
+    "interruption_behavior": "contradiction callbacks interruptions under pressure",
+    "intimacy_behavior": "Permits intimacy only when it yields verifiable chronology.",
+    "lexical_preferences": {
+        "avoided_terms": [
+            "always",
+            "never"
+        ],
+        "preferred_terms": [
+            "timeline",
+            "entry",
+            "witness",
+            "confirm",
+            "motive"
+        ],
+        "taboo_phrases": [
+            "stock archetype monologues",
+            "genre cliche slogans"
+        ]
+    },
+    "linked_constructs": [
+        {
+            "family": "diction_pack",
+            "rationale": "DP-LEGAL-TRIAL-PREP-V1 supports the voice because its register can hold timeline, entry, and witness while the speaker manages on-scene investigative interviews with evolving evidence constraints; looser diction would blur this record into its pair.",
+            "record_id": "DP-LEGAL-TRIAL-PREP-V1",
+            "relation": "supports_register"
+        },
+        {
+            "family": "repair_precedents",
+            "rationale": "PREC-CONTR-MEDIUM-HOLDING-V1 is the right precedent because this detective voice fails as evidence-chain drift: timestamps vanish, follow-up questions lose sequence discipline, and contradictions stop being trapped in the next line.",
+            "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+            "relation": "repair_route"
+        }
+    ],
     "metaphor_tendency": "low",
-    "verbosity": "low"
-  },
-  "interiority_markers": [
-    "procedure recall",
-    "error minimization",
-    "emotional containment"
-  ],
-  "interruption_behavior": "cuts in to restore sequence",
-  "intimacy_behavior": "Struggles to shift out of operational mode even in private.",
-  "lexical_preferences": {
-    "avoided_terms": [
-      "speculation spirals",
-      "soft padding"
-    ],
-    "preferred_terms": [
-      "confirm",
-      "sequence",
-      "status",
-      "issue",
-      "clear"
-    ],
-    "taboo_phrases": [
-      "cop-show quips",
-      "generic operator swagger"
-    ]
-  },
-  "linked_constructs": [
-    {
-      "family": "diction_pack",
-      "rationale": "The diction record keeps the voice grounded in a matching register.",
-      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
-      "relation": "supports_register"
+    "provenance": {
+        "method": "staging_voice_pack_field_detective_shell_break",
+        "notes": "Audit-driven rewrite for the staged tree. The revision removed stock guidance language, clarified how on-scene investigative interviews with evolving evidence constraints differs from VP-CLP-DISPATCH-V1 through timeline pinning and contradiction callbacks, and grounded optional-field behavior in this record's actual pressure move 'Stress narrows utterances to timestamps, verbs, and contradiction checks'.",
+        "rights": "owned",
+        "source": "repo_authored",
+        "source_refs": [
+            "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+            "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+            "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+            "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+            "docs/content_pipeline.md"
+        ]
     },
-    {
-      "family": "repair_precedents",
-      "rationale": "Use the voice precedent when this archetype collapses into generic dialogue.",
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
-    }
-  ],
-  "metaphor_tendency": "low",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Clipped procedural \u2014 detective.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "VP-CLP-DETECTIVE-V1",
-  "repair_implication": {
-    "downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
-    "failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior.",
-    "repair_guidance": "Rebuild cadence, markers, and stress shift before revising content-level beats."
-  },
-  "role_context": "investigators, operators, and officials who live inside checklists",
-  "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is used strategically and should reflect the archetype\u2019s control pattern.",
-  "status_behavior": "Treats procedure as equalizer and shield.",
-  "stress_shift": "Stress makes the voice hyper-sequential and impatient with emotional improvisation.",
-  "support_strength": "high"
+    "record_id": "VP-CLP-DETECTIVE-V1",
+    "repair_implication": {
+        "downstream_use": "Use this entry to repair passages that should carry on-scene investigative interviews with evolving evidence constraints but instead slip into sibling-family phrasing. Its value is recovering contradiction callbacks without losing the social stance 'Asserts status by owning sequence control of questions and evidence reveal'.",
+        "failure_if_ignored": "If no one repairs with VP-CLP-DETECTIVE-V1, the scene keeps the event sequence but drops the voice boundary: fact-only followups disappears, the pressure behavior 'Stress narrows utterances to timestamps, verbs, and contradiction checks' blurs, and the sibling record's habits start overriding timeline pinning.",
+        "repair_guidance": "Treat voice repair as choreography, not copyedit. Put contradiction callbacks at the escalation beat, recover 'Asserts status by owning sequence control of questions and evidence reveal' in the hierarchy move, and let 'Permits intimacy only when it yields verifiable chronology' govern the vulnerable moment."
+    },
+    "role_context": "on-scene investigative interviews with evolving evidence constraints",
+    "schema_version": "library.voice-archetype-record.v1",
+    "silence_behavior": "When this record pauses, it does so to pressure a subject into filling the timeline gap with verifiable detail. Under pressure that quiet should bend toward 'Stress narrows utterances to timestamps, verbs, and contradiction checks', not collapse into generic hesitation.",
+    "status_behavior": "Asserts status by owning sequence control of questions and evidence reveal.",
+    "stress_shift": "Stress narrows utterances to timestamps, verbs, and contradiction checks.",
+    "support_strength": "high"
 }

@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use unsafe footing, hidden corners, and broken utilities to stage prioritizing what must be handled now.",
-    "Let characters exploit lists, bodies, debris, transport, or communications as a tactical prop.",
-    "Turn obstructed paths and collapse risk into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who can tolerate the ruin and who cannot",
-  "cliche_or_taboo_signals": [
-    "Avoid generic aftermath numbness when operational decisions are the point.",
-    "Do not use ruin as texture wallpaper without operational hazards."
-  ],
-  "continuity_risks": [
-    "Track which losses, injuries, or promises were recorded from scene to scene.",
-    "Do not lose damage patterns, traces of prior occupants, and compromised exits once the location changes."
-  ],
-  "crowding_profile": "dense",
-  "definition": "Aftershock triage in a decayed / neglected interior scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Speech becomes brutally selective around needs and blame.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
+  "definition": "The non-portable version of aftershock triage here is the one where collapse, darkness, and failing utilities make bad choices look temporarily unavoidable shapes the first move, keep the full cost invisible in the moment because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly shapes the second, and which option disappears first when infrastructure fails settles the result.",
+  "scene_family": "decayed_neglected_interior",
+  "subtype": "aftershock_triage",
+  "environment_type": "condemned rooms, abandoned service floors, failing basements, and neglected interiors where infrastructure cannot be trusted; in this pair the space is load-bearing because stabilization order must explicitly defer someone/something.",
+  "narrative_function": "This record earns its place when the chapter needs aftershock triage to alter later obligations through later chapters must inherit path failure, missing tools, and room-made scarcity, not merely to wear a decayed_neglected_interior label.",
   "emotional_pressure_profile": {
-    "baseline": "shaken practicality",
+    "baseline": "Pressure starts with the fact that pathing and timing obey structural risk; nobody can approach aftershock triage here as if the scene were happening in a neutral room.",
     "escalation_triggers": [
-      "a secondary consequence surfacing",
-      "the space threatening to expose what was buried"
+      "A second spike arrives when visibility/retrieval reliability drops under decay exposes the real cost of pretending this scene can stay generic.",
+      "The peak is when delays compound because tools/utilities fail makes the scene's decision survive into later chapters whether the characters like it or not.",
+      "Pressure turns irreversible once the scene discovers that keep the full cost invisible in the moment because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly was not a temporary inconvenience but the actual structure of the problem."
     ],
     "release_valves": [
-      "first stable next step"
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers keep the full cost invisible in the moment because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly.",
+      "The only honest partial release is the one that admits what force somebody to rank losses immediately because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable does not allow equal rescue already cost and then works around it."
     ]
   },
-  "environment_type": "post_event_recalibration",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "disaster",
-    "war"
+  "sensory_channels": [
+    "the first audible or visible proof that pathing and timing obey structural risk is about to matter",
+    "a tactile or spatial sign that visibility/retrieval reliability drops under decay is reshaping choice",
+    "the moment the environment makes delays compound because tools/utilities fail feel unavoidable"
+  ],
+  "action_affordances": [
+    "Do not let the first beat drift into atmosphere: make it force somebody to rank losses immediately because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable does not allow equal rescue.",
+    "Make the second action beat answer this problem directly: keep the full cost invisible in the moment because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly.",
+    "By the time the scene turns, it should already be clear how the draft will need to rewrite the first ranking decision until the rewrite must make the failing room change which tactic survives the next minute and leaves a visible sacrifice ledger."
   ],
   "interaction_affordances": [
-    "Supports strained coordination under shame, abandonment, and hidden history.",
-    "Lets status become legible through who can tolerate the ruin and who cannot.",
-    "Encourages subtext because triage reveals values under pressure."
+    "The interaction line should prove that let authority settle on whoever can justify the next omission because who knows the working route or surviving tool decides who can press the others.",
+    "Do not let the characters dodge the central question: which option disappears first when infrastructure fails.",
+    "Keep the exchange grounded in the family mechanic: who knows the working route or surviving tool decides who can press the others."
+  ],
+  "continuity_risks": [
+    "Later chapters must preserve that carry the deferred queue forward so broken infrastructure stores cost in damaged access, lost time, and salvage scars keeps naming who was left waiting.",
+    "Future scenes need to keep deferred queue and rationale must remain visible materially checkable.",
+    "Later trust, access, or blame should still answer deprioritized need accumulates downstream cost because broken infrastructure stores cost in damaged access, lost time, and salvage scars stores the cost here."
+  ],
+  "cliche_or_taboo_signals": [
+    "If the scene can be mistaken for everyone helped immediately with no sacrifice ledger in a version where a cosmetically grim scene where all tactics still work cleanly, the rewrite has failed.",
+    "A truthful draft should collapse under the swap test 'replace failing infrastructure with stable fully serviced interior'.",
+    "The pair goes false when it sounds like 'everyone helped immediately with no sacrifice ledger' with only decayed_neglected_interior nouns sprinkled on top or when it stops honoring 'Do not treat aftershock_triage as solved before pathing and timing obey structural risk is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-REPAIR-AFTERMATH-LEDGER-V1",
+      "relation": "interaction_pattern",
+      "rationale": "The interaction pattern remains relevant here because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable becomes social pressure in this pair."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONT-HIGH2-CASCADE-V1",
+      "relation": "failure_repair",
+      "rationale": "This repair lane fits when the draft no longer proves that rewrite the first ranking decision until the rewrite must make the failing room change which tactic survives the next minute and leaves a visible sacrifice ledger."
     }
   ],
-  "narrative_function": "separate immediate stabilization from deeper fallout",
-  "pacing_effect": "The scene alternates between clipped action and fallout realization.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for decayed / neglected interior coverage bucket 'aftershock_triage'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-DECA-AFTERSHOCK-TRIAGE-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in decayed / neglected interior scenes.",
-    "failure_if_ignored": "If ignored, scenes in decayed / neglected interior spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For decayed neglected interior aftershock triage, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: Do not let the first beat drift into atmosphere: make it force somebody to rank losses immediately because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable does not allow equal rescue. Fail the beat if it survives this portability test: A truthful draft should collapse under the swap test 'replace failing infrastructure with stable fully serviced interior'.",
+    "failure_if_ignored": "For decayed neglected interior aftershock triage, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Later chapters must preserve that carry the deferred queue forward so broken infrastructure stores cost in damaged access, lost time, and salvage scars keeps naming who was left waiting.",
+    "repair_guidance": "For decayed neglected interior aftershock triage, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: The interaction line should prove that let authority settle on whoever can justify the next omission because who knows the working route or surviving tool decides who can press the others. Then verify the scene still serves this narrative function: This record earns its place when the chapter needs aftershock triage to alter later obligations through later chapters must inherit path failure, missing tools, and room-made scarcity, not merely to wear a decayed_neglected_interior label."
   },
-  "scene_family": "decayed_neglected_interior",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "dust",
-    "water_damage",
-    "structural_creak"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Generated scene plans should keep which option disappears first when infrastructure fails as the deciding question and should not flatten the beat into everyone helped immediately with no sacrifice ledger in a version where a cosmetically grim scene where all tactics still work cleanly."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm deferred queue and rationale must remain visible and show how delays compound because tools/utilities fail altered later decisions."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Target the first paragraph that no longer proves force somebody to rank losses immediately because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable does not allow equal rescue or keep the full cost invisible in the moment because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly. That is where portability usually sneaks back in."
+    }
   ],
-  "subtype": "aftershock_triage",
-  "support_strength": "high",
-  "threat_profile": "secondary collapse if priorities are wrong",
-  "time_of_day_bias": "dawn",
-  "weather_bias": "ash_or_smoke"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For decayed neglected interior aftershock triage, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "late afternoon light exposing structural damage otherwise hidden",
+  "weather_bias": "rain accelerates collapse risk and conceals sound",
+  "crowding_profile": "isolation punctuated by uncertain occupation nearby",
+  "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
+  "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
+  "dialogue_effect": "Dialogue should sound like speech is cut short by noise, distance, and the need to move before another failure while also proving that spoken choices should feel like verdicts on whose need becomes postponable once which option disappears first when infrastructure fails takes hold.",
+  "pacing_effect": "The tempo curve here needs to prove that tempo should jump from forced sorting to stunned aftermath because delays compound because tools/utilities fail keeps making the omission stick; otherwise the family burden is decorative."
 }

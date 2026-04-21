@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use ritual beats, entrances, and public vow points to stage reading signs under imperfect conditions.",
-    "Let characters exploit residue, footprints, broken fixtures, or logs as a tactical prop.",
-    "Turn procession order and sanctioned positions into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "rank, precedence, and who can break protocol",
-  "cliche_or_taboo_signals": [
-    "Avoid treasure-hunt beats that ignore how the site shapes inference.",
-    "Avoid \u201cformal event\u201d shorthand unless the ritual order changes what can be said or done."
-  ],
-  "continuity_risks": [
-    "Track where evidence was found and what handling changed it from scene to scene.",
-    "Do not lose ritual sequence, witnesses, and symbolic objects once the location changes."
-  ],
-  "crowding_profile": "low",
-  "definition": "Evidence search in a ceremonial / formal scene turns locating or interpreting a clue while the space resists clarity into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Observation lines compete with interpretation and challenge.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CERM-EVIDENCE-SEARCH-V1",
+  "definition": "Ceremonial evidence search is admissibility choreography: evidence matters only when introduced through sanctioned order and witness protocol.",
+  "scene_family": "ceremonial_formal",
+  "subtype": "evidence_search",
+  "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because retrieval plus interpretation must retain ambiguity and contamination risk.",
+  "narrative_function": "It forces extraction and interpretation under ritual constraints, where proof can be socially invalid even when factually strong.",
   "emotional_pressure_profile": {
-    "baseline": "focused uncertainty",
+    "baseline": "Baseline tension comes from formal order lets one speaker hold the floor long enough to redirect response colliding with retrieval plus interpretation must retain ambiguity and contamination risk, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
-      "new trace or contamination",
-      "protocol failure turning symbolic order into open conflict"
+      "The scene stops being reversible when which participant can force action only because order legitimizes it decides who may press forward and who has to absorb the cost instead.",
+      "Another escalation comes from decide what to touch, preserve, or risk because formal order lets one speaker hold the floor long enough to redirect response changes which clue is still usable because the opening tactic creates a debt no second beat can fully erase.",
+      "Escalation lands the moment turn order governs who can challenge whom breaks the clean plan somebody was relying on."
     ],
     "release_valves": [
-      "a plausible working theory"
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers keep the clue provisional because challenging out of sequence creates its own public offense before truth can be checked.",
+      "The only honest partial release is the one that admits what decide what to touch, preserve, or risk because formal order lets one speaker hold the floor long enough to redirect response changes which clue is still usable already cost and then works around it."
     ]
   },
-  "environment_type": "trace_heavy_space",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "mystery",
-    "procedural"
+  "sensory_channels": [
+    "the first audible or visible proof that turn order governs who can challenge whom is about to matter",
+    "a tactile or spatial sign that unsanctioned speech carries public breach cost is reshaping choice",
+    "the moment the environment makes concessions become precedents under audience memory feel unavoidable"
+  ],
+  "action_affordances": [
+    "First move: secure admissibility channel (recognized speaker, sanctioned object handling, sequence right) before presenting clue.",
+    "First verification failure: strong clue is rejected because introduction order breaches ceremonial protocol.",
+    "Escalate by deciding whether to preserve admissibility or break protocol to prevent immediate harm."
   ],
   "interaction_affordances": [
-    "Supports collaborative deduction under strain under formality, audience judgment, and sacred or civic expectation.",
-    "Lets status become legible through rank, precedence, and who can break protocol.",
-    "Encourages subtext because interpretation also reveals character priorities."
+    "Leverage model: control of admissibility gates and narrative framing before witnesses.",
+    "Interpretive authority depends on sanctioned sequence, not only evidentiary content.",
+    "Challenges can backfire into offense charges if raised out of turn."
+  ],
+  "continuity_risks": [
+    "Carry forward admissibility disputes and whether protocol breach tainted future claims.",
+    "Later chapters must preserve split between factual truth and publicly accepted truth.",
+    "Witness factions formed during evidence handling should remain politically active."
+  ],
+  "cliche_or_taboo_signals": [
+    "Treat perfect clue extraction with instant certainty in a version where private-feeling confrontation with no ritual legitimacy pressure as a hard regression signal.",
+    "If 'strip ceremony and observer legitimacy from the encounter' leaves the same result standing, this record is still only decorated template prose.",
+    "Avoid Cliche drift risk: treasure-hunt certainty disguised as investigation plus private-feeling confrontation with no ritual legitimacy pressure, and keep the field answerable to 'Do not treat evidence_search as solved before turn order governs who can challenge whom is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-REPAIR-CHECKBACK-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-DISCLOSE-PUBLIC-REVEAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "The interaction pattern remains relevant here because formal order lets one speaker hold the floor long enough to redirect response becomes social pressure in this pair."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-WORLD-HIGH2-CASCADE-V1",
+      "relation": "failure_repair",
+      "rationale": "This repair lane fits when the draft no longer proves that rewrite the first clue-handling beat until the first public beat must change who may challenge and who must stay silent and makes interpretation cost-bearing."
     }
   ],
-  "narrative_function": "make environment logic part of the investigative beat",
-  "pacing_effect": "Beat-by-beat discovery keeps momentum granular.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for ceremonial / formal coverage bucket 'evidence_search'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-CERM-EVIDENCE-SEARCH-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in ceremonial / formal scenes.",
-    "failure_if_ignored": "If ignored, scenes in ceremonial / formal spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "Repair when evidence can be used identically without admissibility sequence pressure.",
+    "failure_if_ignored": "If ignored, ceremonial evidence scenes collapse into generic investigation and lose institutional realism.",
+    "repair_guidance": "Rewrite so sanctioned introduction order determines which facts become actionable precedent."
   },
-  "scene_family": "ceremonial_formal",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "ritual_sound",
-    "dress_weight",
-    "staged_visibility"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Generate admissibility-channel beats, out-of-turn challenge risk, and protocol-versus-urgency tradeoffs."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Audit persistence of admissibility taint, witness factioning, and truth-legitimacy split."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revise scenes where factual discovery bypasses ceremonial gatekeeping."
+    }
   ],
-  "subtype": "evidence_search",
-  "support_strength": "high",
-  "threat_profile": "misreading the evidence trail",
-  "time_of_day_bias": "early_morning",
-  "weather_bias": "cold"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "Hard corrective pass: strengthened same-family split by making ceremonial evidence hinge on admissibility choreography rather than precedence bargaining."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "assembly windows and vow ceremonies near dusk",
+  "weather_bias": "weather buffered indoors but arrival rituals still expose delays",
+  "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
+  "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
+  "threat_profile": "symbolic error can trigger legal retaliation before physical force",
+  "dialogue_effect": "Write the exchange so that interpretive lines should confess method, motive, and misread risk at the same time once which participant can force action only because order legitimizes it governs the search; in ceremonial-formal space, speech should never feel detachable from the room's pressure system.",
+  "pacing_effect": "Let the scene's rhythm be controlled by tempo bends around turns of order, interruptions, and sanctioned pauses and let the turn arrive when tempo should alternate between careful handling and abrupt reinterpretation whenever unsanctioned speech carries public breach cost proves the clue was never clean."
 }

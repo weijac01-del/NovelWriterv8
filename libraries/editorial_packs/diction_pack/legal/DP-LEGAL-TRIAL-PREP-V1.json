@@ -1,128 +1,129 @@
 {
-  "authenticity_rules": [
-    "Name admissibility stakes before using doctrine shorthand in dialogue.",
-    "Anchor witness discussion to sequence decisions: call, hold, or impeach."
-  ],
-  "collocations": [
-    "preserve the record",
-    "narrow the ask",
-    "foundation first"
-  ],
-  "confusable_terms": [
-    "case strategy vs agency process",
-    "expert utility vs academic authority"
-  ],
+  "record_id": "DP-LEGAL-TRIAL-PREP-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "legal",
+  "subdomain": "trial_prep_corridor_and_strategy",
+  "register_scope": "high tactical register for admissibility, witness shaping, and sequence decisions before a hearing or trial day",
+  "reader_facing_goal": "Preserve trial-prep leverage talk and evidentiary timing so legal scenes sound like strategy under rules, not like administration or theory.",
+  "definition": "Legal trial-prep diction for scenes where counsel teams shape testimony, evidence sequence, and admissibility exposure under deadline rather than process files or abstract argument.",
   "core_terms": [
+    "record",
+    "foundation",
     "admissibility",
     "witness prep",
-    "record",
-    "motion in limine",
-    "impeachment risk",
+    "impeachment lane",
     "theory of case"
   ],
-  "definition": "Trial-prep diction for counsel teams narrowing exposure, shaping testimony, and preserving admissible paths under deadline.",
-  "density_guidance": "balanced",
-  "dialogue_usage_pattern": [
-    "Dialogue should be clipped and strategic, often in hallway triage cadence.",
-    "Counsel and staff disagree over risk tolerance using evidentiary vocabulary.",
-    "Questions should target sequence and proof burden rather than moral speechifying."
+  "support_terms": [
+    "voir dire",
+    "exhibit tab",
+    "stipulation",
+    "privilege review",
+    "motion window"
   ],
-  "domain": "legal",
-  "downstream_uses": [
-    {
-      "guidance": "Prompt beats around admissibility decisions, witness utility, and tactical narrowing before court.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Flag bureaucratic process phrasing when scene intent is adversarial legal strategy.",
-      "use_case": "constraint_enforcement"
-    },
-    {
-      "guidance": "Repair by reintroducing hearing-timing stakes and evidence-leverage terminology per exchange.",
-      "use_case": "repair"
-    }
+  "confusable_terms": [
+    "agency checklist vs evidentiary gate",
+    "expert authority vs scholarly prestige"
   ],
-  "false_note_signals": [
-    "arguments read like closing speeches before trial begins",
-    "legal lines use generic formality with no admissibility stakes"
+  "terms_to_translate_for_reader": [
+    "motion in limine",
+    "offer of proof"
   ],
-  "family": "diction_pack",
-  "genre_bias": [
-    "legal_thriller",
-    "courtroom_drama"
-  ],
-  "historical_or_period_notes": [
-    "Modern adversarial trial-preparation context."
+  "terms_to_avoid_or_limit": [
+    "administrative queue language",
+    "grandstanding closing-argument speeches before the hearing starts"
   ],
   "insider_usage_pattern": [
-    "Insiders discuss witnesses by utility: bolster, neutralize, or expose.",
-    "Teams frame each fact by admissibility risk and sequence impact.",
-    "Counsel narrows asks to preserve leverage before filing or argument."
+    "Insiders sort facts by use value: foundation, impeachment, corroboration, or exclusion risk.",
+    "Teams speak in timing windows because when a witness appears matters almost as much as what they say.",
+    "Disagreement surfaces through exposure and burden language, not through high-theory abstraction or service scripts."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should translate doctrine through what the judge, jury, or opposing counsel may hear or keep out.",
+    "Keep legal heat in sequence, leverage, and exposure rather than in generic prestige formalism.",
+    "Brief concrete artifacts—tabs, notes, exhibits, hallway timing—help the reader feel strategy in motion."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should sound like compressed tactical planning: call, hold, stipulate, challenge, protect the record.",
+    "Questions target proof burden, admissibility, and witness durability instead of paperwork completeness or philosophical coherence.",
+    "Clipped exchanges can be tense without becoming barked orders; law here is strategy under rules."
+  ],
+  "density_guidance": "layered",
+  "false_note_signals": [
+    "legal scenes use notice-of-action or intake vocabulary instead of evidentiary timing and witness utility",
+    "counsel speeches sound like seminar discourse with claims and frameworks but no record, foundation, or burden language"
+  ],
+  "authenticity_rules": [
+    "Name the evidentiary stake or sequence consequence before invoking doctrine shorthand.",
+    "Anchor witness talk to utility, risk, or burden—never let it drift into generic prestige or moral sermonizing."
+  ],
+  "collocations": [
+    "protect the record",
+    "lay foundation",
+    "open the door"
+  ],
+  "status_markers": [
+    "witness held",
+    "exposure narrowed"
+  ],
+  "tone_variants": [
+    "hallway-clipped",
+    "war-room-calculating"
+  ],
+  "genre_bias": [
+    "courtroom_drama",
+    "political_thriller"
+  ],
+  "historical_or_period_notes": [
+    "Modern trial teams and pre-hearing strategy diction; distinct from office administration and policy memo prose."
   ],
   "linked_constructs": [
     {
       "family": "voice_pack",
-      "rationale": "Idealistic-formalist legal cadence sharpens admissibility and procedural precision.",
       "record_id": "VP-IDF-JUDGE-V1",
-      "relation": "tone_alignment"
+      "relation": "tone_alignment",
+      "rationale": "Judicial-formalist voice helps keep the diction rule-bound and principle-aware without letting it harden into pure abstraction."
     },
     {
       "family": "repair_precedents",
-      "rationale": "High contradiction precedent supports visible legal-logic breaks in strategic argument scenes.",
-      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+      "relation": "repair_route",
+      "rationale": "Public diction repair suits legal scenes that visibly lose strategy precision and start sounding like generic professional talk."
     }
   ],
-  "narrator_usage_pattern": [
-    "Narration should translate legal shorthand through tactical consequences for the upcoming hearing.",
-    "Keep focus on timing windows and exposure shifts, not abstract legal theory.",
-    "Clarify when a term changes what the jury may hear."
+  "repair_implication": {
+    "downstream_use": "Use to recover admissibility timing, proof-burden pressure, and witness-shaping diction in legal strategy scenes.",
+    "failure_if_ignored": "Trial-prep sequences become office chatter or academic debate and stop sounding tied to courtroom consequence.",
+    "repair_guidance": "Rebuild around the record, burden, and witness sequence first; legal precision should feel tactical before it feels elevated."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt counsel scenes through the next hearing risk, the witness’s utility, and what part of the record must be protected."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject “legal” dialogue that could survive unchanged in a benefits office or seminar because it lacks evidentiary leverage."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "When legal diction drifts, restore burden language, exhibit timing, and the argument over whether the fact gets in or stays out."
+    }
   ],
+  "support_strength": "high",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct legal/trial_prep_corridor_talk register behavior and overlap boundaries.",
-    "rights": "owned",
     "source": "repo_authored",
+    "rights": "owned",
+    "method": "staging_diction_trial_prep_boundary_rewrite",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "reader_facing_goal": "Preserve trial-prep leverage talk and admissibility timing without bureaucratic process drift.",
-  "record_id": "DP-LEGAL-TRIAL-PREP-V1",
-  "register_scope": "high tactical register for admissibility and witness leverage decisions",
-  "repair_implication": {
-    "downstream_use": "Use for pre-trial scenes where lawyers trade leverage under procedural deadlines.",
-    "failure_if_ignored": "Legal preparation sounds like generic office formality and loses tactical specificity.",
-    "repair_guidance": "Rebuild lines around witness utility, evidentiary risk, and timing-window language unique to trial prep."
-  },
-  "schema_version": "library.diction-domain-record.v1",
-  "status_markers": [
-    "lead counsel controlled",
-    "junior associate urgency"
-  ],
-  "subdomain": "trial_prep_corridor_talk",
-  "support_strength": "high",
-  "support_terms": [
-    "proffer",
-    "foundation",
-    "hearsay exception",
-    "timeline lock",
-    "damage model"
-  ],
-  "terms_to_avoid_or_limit": [
-    "courtroom-TV catchphrases",
-    "bureaucratic intake jargon"
-  ],
-  "terms_to_translate_for_reader": [
-    "voir dire strategy",
-    "continuance risk"
-  ],
-  "tone_variants": [
-    "forensic",
-    "combative"
-  ]
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/legal/DP-LEGAL-TRIAL-PREP-V1.json"
+    ],
+    "notes": "Staging rewrite keeps the live legal slot but concentrates it on witness utility, evidentiary sequence, and burden language so it stays separate from administrative and academic diction."
+  }
 }

@@ -1,112 +1,112 @@
 {
-  "archetype_label": "Clipped procedural \u2014 dispatch lead",
-  "cadence_profile": {
-    "interruption_style": "cuts in to restore sequence",
-    "pause_style": "brief pauses to verify facts",
-    "sentence_shape": "clean, clipped procedural lines",
-    "turn_length_bias": "short"
-  },
-  "definition": "Clipped procedural \u2014 dispatch lead is a reusable voice-control record for investigators, operators, and officials who live inside checklists with recognizable rhythm, status behavior, and failure modes.",
-  "dialogue_markers": [
-    "fact checks",
-    "sequence commands",
-    "status prompts"
-  ],
-  "directness_profile": "Prioritizes the next reliable fact or action over rapport.",
-  "downstream_uses": [
-    {
-      "guidance": "Constrain dialogue and interiority generation to the archetype markers.",
-      "use_case": "controlled_generation"
+    "archetype_label": "Clipped procedural — dispatch controller",
+    "cadence_profile": {
+        "interruption_style": "repeat-back confirmations interruptions under pressure",
+        "pause_style": "protocol code bursts pauses when recalibrating",
+        "sentence_shape": "channel handoffs with clipped follow-through",
+        "turn_length_bias": "brief under urgency, extends only for risk framing"
     },
-    {
-      "guidance": "Check for false-note signals when characters lose archetype integrity.",
-      "use_case": "diagnostics"
+    "definition": "Clipped procedural — dispatch controller is a reusable voice-control record for multi-channel emergency coordination from communications desk with distinct cadence, social pressure behavior, and failure modes.",
+    "dialogue_markers": [
+        "channel handoffs",
+        "protocol code bursts",
+        "repeat-back confirmations"
+    ],
+    "directness_profile": "Dispatch clipped voice: bandwidth governance in real time.",
+    "downstream_uses": [
+        {
+            "guidance": "Use VP-CLP-DISPATCH-V1 to govern scene-level phrasing for multi-channel emergency coordination from communications desk. The voice should keep channel handoffs and protocol code bursts active, reveal pressure through repeat-back confirmations, and avoid the sibling's timeline pinning/fact-only followups habits.",
+            "use_case": "controlled_generation"
+        },
+        {
+            "guidance": "Call out any beat where VP-CLP-DISPATCH-V1 stops enacting the status behavior 'Status is operational bandwidth control across competing inbound priorities', treats intimacy in some other way than 'Intimacy appears as calm brevity that preserves caller function', or sounds closer to timeline pinning than channel handoffs.",
+            "use_case": "diagnostics"
+        },
+        {
+            "guidance": "Treat repair as a re-sequencing job. Put channel handoffs back in the opening move, reassert 'Intimacy appears as calm brevity that preserves caller function' during contact moments, and let 'Stress compresses into protocol codes, queue triage, and repeat-back discipline' narrow the diction instead of reaching for sibling defaults.",
+            "use_case": "repair"
+        }
+    ],
+    "false_note_signals": [
+        "detective-style narrative probing",
+        "emotional improvisation that breaks protocol"
+    ],
+    "family": "voice_pack",
+    "genre_overlays": [
+        "thriller",
+        "disaster"
+    ],
+    "hedging_profile": "low",
+    "humor_profile": "The comic release, when present, is thin radio-room wit that keeps operators compliant without wasting airtime. It should still preserve the underlying social logic of 'Intimacy appears as calm brevity that preserves caller function' instead of sliding into generic banter.",
+    "idiolect": {
+        "directness": "high",
+        "formality": "mid",
+        "hedging_rate": "low",
+        "metaphor_tendency": "low",
+        "verbosity": "low"
     },
-    {
-      "guidance": "Use the stress-shift and status behavior fields to repair flattened voice.",
-      "use_case": "repair"
-    }
-  ],
-  "false_note_signals": [
-    "inhuman robot cadence",
-    "quip-heavy procedural banter"
-  ],
-  "family": "voice_pack",
-  "genre_overlays": [
-    "thriller",
-    "disaster"
-  ],
-  "hedging_profile": "low",
-  "humor_profile": "Varies by context but never overrides the core status behavior.",
-  "idiolect": {
-    "directness": "high",
-    "formality": "mid",
-    "hedging_rate": "low",
+    "interiority_markers": [
+        "queue saturation monitoring",
+        "resource-allocation conflict checks",
+        "signal-clarity filtering"
+    ],
+    "interruption_behavior": "repeat-back confirmations interruptions under pressure",
+    "intimacy_behavior": "Intimacy appears as calm brevity that preserves caller function.",
+    "lexical_preferences": {
+        "avoided_terms": [
+            "always",
+            "never"
+        ],
+        "preferred_terms": [
+            "unit",
+            "copy",
+            "channel",
+            "priority",
+            "advise"
+        ],
+        "taboo_phrases": [
+            "stock archetype monologues",
+            "genre cliche slogans"
+        ]
+    },
+    "linked_constructs": [
+        {
+            "family": "diction_pack",
+            "rationale": "The diction construct matters here because scenes in multi-channel emergency coordination from communications desk lean on the semantic field behind unit and copy. DP-MEDICAL-TRIAGE-V1 supplies that field and protects the record's distinct texture.",
+            "record_id": "DP-MEDICAL-TRIAGE-V1",
+            "relation": "supports_register"
+        },
+        {
+            "family": "repair_precedents",
+            "rationale": "PREC-PACE-HIGH-PUBLIC-V1 belongs here because dispatch failure is about channel tempo: the operator stops sequencing handoffs cleanly, calls stack on top of each other, and public-facing urgency turns chaotic.",
+            "record_id": "PREC-PACE-HIGH-PUBLIC-V1",
+            "relation": "repair_route"
+        }
+    ],
     "metaphor_tendency": "low",
-    "verbosity": "low"
-  },
-  "interiority_markers": [
-    "procedure recall",
-    "error minimization",
-    "emotional containment"
-  ],
-  "interruption_behavior": "cuts in to restore sequence",
-  "intimacy_behavior": "Struggles to shift out of operational mode even in private.",
-  "lexical_preferences": {
-    "avoided_terms": [
-      "speculation spirals",
-      "soft padding"
-    ],
-    "preferred_terms": [
-      "confirm",
-      "sequence",
-      "status",
-      "issue",
-      "clear"
-    ],
-    "taboo_phrases": [
-      "cop-show quips",
-      "generic operator swagger"
-    ]
-  },
-  "linked_constructs": [
-    {
-      "family": "diction_pack",
-      "rationale": "The diction record keeps the voice grounded in a matching register.",
-      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
-      "relation": "supports_register"
+    "provenance": {
+        "method": "staging_voice_pack_dispatch_controller_shell_break",
+        "notes": "Updated after staged-pack shell review. The new wording ties generation, diagnostics, repair, humor, and silence directly to channel handoffs, protocol code bursts, the status behavior 'Status is operational bandwidth control across competing inbound priorities', and the sibling boundary marked by timeline pinning.",
+        "rights": "owned",
+        "source": "repo_authored",
+        "source_refs": [
+            "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+            "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+            "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+            "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+            "docs/content_pipeline.md"
+        ]
     },
-    {
-      "family": "repair_precedents",
-      "rationale": "Use the voice precedent when this archetype collapses into generic dialogue.",
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
-    }
-  ],
-  "metaphor_tendency": "low",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Clipped procedural \u2014 dispatch lead.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "VP-CLP-DISPATCH-V1",
-  "repair_implication": {
-    "downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
-    "failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior.",
-    "repair_guidance": "Rebuild cadence, markers, and stress shift before revising content-level beats."
-  },
-  "role_context": "investigators, operators, and officials who live inside checklists",
-  "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is used strategically and should reflect the archetype\u2019s control pattern.",
-  "status_behavior": "Treats procedure as equalizer and shield.",
-  "stress_shift": "Stress makes the voice hyper-sequential and impatient with emotional improvisation.",
-  "support_strength": "high"
+    "record_id": "VP-CLP-DISPATCH-V1",
+    "repair_implication": {
+        "downstream_use": "Bring in VP-CLP-DISPATCH-V1 when dialogue needs its governing voice mechanics restored for multi-channel emergency coordination from communications desk. The record is especially useful when passages lose channel handoffs and the beat starts sounding like timeline pinning.",
+        "failure_if_ignored": "Leaving this record unused makes multi-channel emergency coordination from communications desk scenes unreliable. The prose may still move, but it no longer signals channel handoffs, the right social stance 'Status is operational bandwidth control across competing inbound priorities', or the distinction from timeline pinning-driven sibling speech.",
+        "repair_guidance": "The fastest truthful repair is to re-open with channel handoffs, keep protocol code bursts in the interaction loop, and check whether the line still performs multi-channel emergency coordination from communications desk instead of drifting toward timeline pinning-style delivery."
+    },
+    "role_context": "multi-channel emergency coordination from communications desk",
+    "schema_version": "library.voice-archetype-record.v1",
+    "silence_behavior": "Treat quiet beats as chances to clear channel clutter so the next instruction lands without ambiguity. They are part of the record's control system for multi-channel emergency coordination from communications desk and should hand cleanly back into channel handoffs, protocol code bursts, or repeat-back confirmations.",
+    "status_behavior": "Status is operational bandwidth control across competing inbound priorities.",
+    "stress_shift": "Stress compresses into protocol codes, queue triage, and repeat-back discipline.",
+    "support_strength": "high"
 }

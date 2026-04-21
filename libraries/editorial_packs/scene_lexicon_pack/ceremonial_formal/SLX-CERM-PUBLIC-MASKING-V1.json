@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use ritual beats, entrances, and public vow points to stage covering conflict in plain sight.",
-    "Let characters exploit a microphone, tray, ledger, or child as a tactical prop.",
-    "Turn procession order and sanctioned positions into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "rank, precedence, and who can break protocol",
-  "cliche_or_taboo_signals": [
-    "Avoid generic \u201call eyes turned\u201d writing without specific audience consequences.",
-    "Avoid \u201cformal event\u201d shorthand unless the ritual order changes what can be said or done."
-  ],
-  "continuity_risks": [
-    "Track which witness noticed the slip and what they now infer from scene to scene.",
-    "Do not lose ritual sequence, witnesses, and symbolic objects once the location changes."
-  ],
-  "crowding_profile": "dense",
-  "definition": "Public masking in a ceremonial / formal scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Surface-safe language carries a second meaning for the insiders.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CERM-PUBLIC-MASKING-V1",
+  "definition": "Ceremonial public masking is reputation governance: characters preserve institutional legitimacy by performing an approved public script while hiding breach signals in plain sight.",
+  "scene_family": "ceremonial_formal",
+  "subtype": "public_masking",
+  "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because surface-safe behavior must conceal operational intent.",
+  "narrative_function": "Use when scene intent is to force a legitimacy-preserving façade, not just concealment. The subtype burden is who must publicly validate the mask and what precedent that validation creates.",
   "emotional_pressure_profile": {
-    "baseline": "controlled facade",
+    "baseline": "Baseline tension comes from formal order lets one speaker hold the floor long enough to redirect response colliding with surface-safe behavior must conceal operational intent, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
-      "a detail that punctures the mask",
-      "protocol failure turning symbolic order into open conflict"
+      "The scene stops being reversible when which participant can force action only because order legitimizes it decides who may press forward and who has to absorb the cost instead.",
+      "Another escalation comes from give the audience a plausible public story because formal order lets one speaker hold the floor long enough to redirect response rewards the right surface performance because the opening tactic creates a debt no second beat can fully erase.",
+      "Escalation lands the moment turn order governs who can challenge whom breaks the clean plan somebody was relying on."
     ],
     "release_valves": [
-      "a coded aside or exit"
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers keep insiders from exposing the lie cleanly because challenging out of sequence creates its own public offense before truth can be checked.",
+      "The only honest partial release is the one that admits what give the audience a plausible public story because formal order lets one speaker hold the floor long enough to redirect response rewards the right surface performance already cost and then works around it."
     ]
   },
-  "environment_type": "witnessed_surface",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "political",
-    "society"
+  "sensory_channels": [
+    "the first audible or visible proof that turn order governs who can challenge whom is about to matter",
+    "a tactile or spatial sign that unsanctioned speech carries public breach cost is reshaping choice",
+    "the moment the environment makes concessions become precedents under audience memory feel unavoidable"
+  ],
+  "action_affordances": [
+    "Begin with role-assigned script performance (toast, statement, blessing) that crowds can audit for compliance.",
+    "Make failure first appear as protocol mismatch (wrong title, omitted acknowledgment, improper sequence) rather than emotional tell.",
+    "Lock outcome through official acknowledgement that cements the masked version as the temporary public record."
   ],
   "interaction_affordances": [
-    "Supports coded denial under formality, audience judgment, and sacred or civic expectation.",
-    "Lets status become legible through rank, precedence, and who can break protocol.",
-    "Encourages subtext because the audience changes what can be said."
+    "Power belongs to script arbiters (masters of ceremony, clerks, ranking elders), not merely good liars.",
+    "Counterplay requires procedural judo: asking clarifying ritual questions that expose inconsistency without open accusation.",
+    "Spectators are memory amplifiers; every public nod becomes future leverage for allies or rivals."
+  ],
+  "continuity_risks": [
+    "Do not let the aftermath erase the fact that carry the wrong public version forward so audience memory turns this beat into precedent rather than private misjudgment keeps turning the mask into future vulnerability.",
+    "Continuity drifts if the narrative stops proving that public reading vs private intent divergence must be logged.",
+    "A truthful aftermath keeps mask success/failure reassigns credibility later live rather than treating the scene as disposable atmosphere."
+  ],
+  "cliche_or_taboo_signals": [
+    "Treat cover story with no audience-dependent consequence in a version where private-feeling confrontation with no ritual legitimacy pressure as a hard regression signal.",
+    "If 'strip ceremony and observer legitimacy from the encounter' leaves the same result standing, this record is still only decorated template prose.",
+    "Avoid Cliche drift risk: generic deception scene where everyone already knows the truth plus private-feeling confrontation with no ritual legitimacy pressure, and keep the field answerable to 'Do not treat public_masking as solved before turn order governs who can challenge whom is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-HOSTILE-PUBLIC-REVEAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-ALIGN-PUBLIC-REVEAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "The interaction pattern remains relevant here because formal order lets one speaker hold the floor long enough to redirect response becomes social pressure in this pair."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "relation": "failure_repair",
+      "rationale": "This repair lane fits when the draft no longer proves that rewrite the first cover-story beat until the first public beat must change who may challenge and who must stay silent and makes the public script operational."
     }
   ],
-  "narrative_function": "force contradiction between public performance and private motive",
-  "pacing_effect": "Micro-slips create ratcheting tension.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for ceremonial / formal coverage bucket 'public_masking'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-CERM-PUBLIC-MASKING-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in ceremonial / formal scenes.",
-    "failure_if_ignored": "If ignored, scenes in ceremonial / formal spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "Repair when masking is treated as private deception instead of publicly ratified script management.",
+    "failure_if_ignored": "If ignored, later status conflicts lose their documented public baseline and feel retrofitted.",
+    "repair_guidance": "Insert explicit role-script constraints, then show how official acknowledgment hardens the mask into precedent."
   },
-  "scene_family": "ceremonial_formal",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "ritual_sound",
-    "dress_weight",
-    "staged_visibility"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Generated scene plans should keep which participant can force action only because order legitimizes it as the deciding question and should not flatten the beat into cover story with no audience-dependent consequence in a version where private-feeling confrontation with no ritual legitimacy pressure."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm public reading vs private intent divergence must be logged and show how concessions become precedents under audience memory altered later decisions."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Target the first paragraph that no longer proves give the audience a plausible public story because formal order lets one speaker hold the floor long enough to redirect response rewards the right surface performance or keep insiders from exposing the lie cleanly because challenging out of sequence creates its own public offense before truth can be checked. That is where portability usually sneaks back in."
+    }
   ],
-  "subtype": "public_masking",
-  "support_strength": "high",
-  "threat_profile": "reputation damage",
-  "time_of_day_bias": "midday",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "Post-merge cleanup pass shifted public_masking architecture to script arbitration and public-record ratification, replacing reusable generic shell language."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "assembly windows and vow ceremonies near dusk",
+  "weather_bias": "weather buffered indoors but arrival rituals still expose delays",
+  "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
+  "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
+  "threat_profile": "symbolic error can trigger legal retaliation before physical force",
+  "dialogue_effect": "Write the exchange so that each line should mean one thing to the crowd and another thing to the insiders once which participant can force action only because order legitimizes it determines who can decode it; in ceremonial-formal space, speech should never feel detachable from the room's pressure system.",
+  "pacing_effect": "Let the scene's rhythm be controlled by tempo bends around turns of order, interruptions, and sanctioned pauses and let the turn arrive when tempo should keep catching on near-exposures until concessions become precedents under audience memory proves whether the mask held long enough."
 }

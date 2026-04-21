@@ -1,112 +1,112 @@
 {
-  "archetype_label": "Brittle intellectual \u2014 seminar duelist",
-  "cadence_profile": {
-    "interruption_style": "objects to imprecision",
-    "pause_style": "tiny pauses before refinement",
-    "sentence_shape": "precise clauses with corrective tags",
-    "turn_length_bias": "longer when cornered intellectually"
-  },
-  "definition": "Brittle intellectual \u2014 seminar duelist is a reusable voice-control record for seminars, research teams, and analytic confrontations with recognizable rhythm, status behavior, and failure modes.",
-  "dialogue_markers": [
-    "framing corrections",
-    "term refinements",
-    "conditional rebuttals"
-  ],
-  "directness_profile": "Prefers exactness over comfort and corrects framing before content.",
-  "downstream_uses": [
-    {
-      "guidance": "Constrain dialogue and interiority generation to the archetype markers.",
-      "use_case": "controlled_generation"
+    "archetype_label": "Brittle intellectual — seminar duelist",
+    "cadence_profile": {
+        "interruption_style": "performative concession pivots interruptions under pressure",
+        "pause_style": "definition pinning pauses when recalibrating",
+        "sentence_shape": "premise-challenge openings with clipped follow-through",
+        "turn_length_bias": "brief under urgency, extends only for risk framing"
     },
-    {
-      "guidance": "Check for false-note signals when characters lose archetype integrity.",
-      "use_case": "diagnostics"
+    "definition": "Brittle intellectual — seminar duelist is a reusable voice-control record for public seminar combat where status is won through live conceptual reframing with distinct cadence, social pressure behavior, and failure modes.",
+    "dialogue_markers": [
+        "premise-challenge openings",
+        "definition pinning",
+        "performative concession pivots"
+    ],
+    "directness_profile": "Seminar-brittle voice: status contest through conceptual combat.",
+    "downstream_uses": [
+        {
+            "guidance": "Treat VP-BRT-SEMINAR-V1 as a control record for public seminar combat where status is won through live conceptual reframing: open on premise-challenge openings, let definition pinning steer the turn, and let performative concession pivots arrive only when pressure is visible. Pulling in method-first corrections breaks the distinction.",
+            "use_case": "controlled_generation"
+        },
+        {
+            "guidance": "Reviewers should treat VP-BRT-SEMINAR-V1 as broken if the intimacy rule 'Withholds vulnerability until someone demonstrates conceptual rigor' is replaced by generic warmth, if the pressure response 'Stress sharpens into rhetorical traps, clipped concessions, and pointed irony' never arrives, or if the line borrows method-first corrections from the paired record.",
+            "use_case": "diagnostics"
+        },
+        {
+            "guidance": "Repair this voice in layers: rebuild the line around premise-challenge openings, keep performative concession pivots for the pressure beat, and make sure the social stance returns to 'Uses intellectual status competitively, reframing opponents before answering' rather than the sibling's method-first corrections habits.",
+            "use_case": "repair"
+        }
+    ],
+    "false_note_signals": [
+        "same lab-method register as research lead",
+        "soft agreement with no competitive edge"
+    ],
+    "family": "voice_pack",
+    "genre_overlays": [
+        "literary",
+        "campus_drama"
+    ],
+    "hedging_profile": "mid",
+    "humor_profile": "This record's humor is needlepoint irony aimed at public conceptual overreach, not generic levity. Use it to modulate public seminar combat where status is won through live conceptual reframing without softening the status move 'Uses intellectual status competitively, reframing opponents before answering'.",
+    "idiolect": {
+        "directness": "mid",
+        "formality": "high",
+        "hedging_rate": "mid",
+        "metaphor_tendency": "low",
+        "verbosity": "high"
     },
-    {
-      "guidance": "Use the stress-shift and status behavior fields to repair flattened voice.",
-      "use_case": "repair"
-    }
-  ],
-  "false_note_signals": [
-    "effortless supergenius chatter",
-    "constant jargon without stakes"
-  ],
-  "family": "voice_pack",
-  "genre_overlays": [
-    "literary",
-    "campus_drama"
-  ],
-  "hedging_profile": "mid",
-  "humor_profile": "Varies by context but never overrides the core status behavior.",
-  "idiolect": {
-    "directness": "mid",
-    "formality": "high",
-    "hedging_rate": "mid",
+    "interiority_markers": [
+        "humiliation avoidance loops",
+        "audience-impression tracking",
+        "argument-tree gaming"
+    ],
+    "interruption_behavior": "performative concession pivots interruptions under pressure",
+    "intimacy_behavior": "Withholds vulnerability until someone demonstrates conceptual rigor.",
+    "lexical_preferences": {
+        "avoided_terms": [
+            "always",
+            "never"
+        ],
+        "preferred_terms": [
+            "premise",
+            "coherence",
+            "category",
+            "reframe",
+            "counterexample"
+        ],
+        "taboo_phrases": [
+            "stock archetype monologues",
+            "genre cliche slogans"
+        ]
+    },
+    "linked_constructs": [
+        {
+            "family": "diction_pack",
+            "rationale": "DP-ACADEMIC-THEORETICAL-V1 is essential for this seminar fighter because they win by redefining premises in public; the diction needs terms like framework, claim, and coherence so rebuttals feel intellectual rather than performative sniping.",
+            "record_id": "DP-ACADEMIC-THEORETICAL-V1",
+            "relation": "supports_register"
+        },
+        {
+            "family": "repair_precedents",
+            "rationale": "The precedent link goes to PREC-DICT-HIGH-PUBLIC-V1 because this record usually fails by losing premise-challenge openings and sliding away from 'Uses intellectual status competitively, reframing opponents before answering'. That defect signature matches the precedent better than a generic voice fix.",
+            "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
+            "relation": "repair_route"
+        }
+    ],
     "metaphor_tendency": "low",
-    "verbosity": "mid"
-  },
-  "interiority_markers": [
-    "premise checking",
-    "self-critique",
-    "status anxiety"
-  ],
-  "interruption_behavior": "objects to imprecision",
-  "intimacy_behavior": "Shows care through rigor, often too late to feel warm.",
-  "lexical_preferences": {
-    "avoided_terms": [
-      "obvious",
-      "simple"
-    ],
-    "preferred_terms": [
-      "claim",
-      "evidence",
-      "precision",
-      "structure",
-      "revision"
-    ],
-    "taboo_phrases": [
-      "TV genius snark",
-      "quote-bank academic jargon"
-    ]
-  },
-  "linked_constructs": [
-    {
-      "family": "diction_pack",
-      "rationale": "The diction record keeps the voice grounded in a matching register.",
-      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
-      "relation": "supports_register"
+    "provenance": {
+        "method": "staging_voice_pack_seminar_duelist_shell_break",
+        "notes": "This corrective rewrite focuses on staged-source distinctness rather than live promotion. It breaks the old template overlap with VP-BRT-RESEARCH-V1 by giving VP-BRT-SEMINAR-V1 its own downstream instructions around premise-challenge openings and definition pinning, a provenance note that names public seminar combat where status is won through live conceptual reframing, and linked-construct reasoning keyed to DP-ACADEMIC-THEORETICAL-V1 and PREC-DICT-HIGH-PUBLIC-V1.",
+        "rights": "owned",
+        "source": "repo_authored",
+        "source_refs": [
+            "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+            "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+            "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+            "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+            "docs/content_pipeline.md"
+        ]
     },
-    {
-      "family": "repair_precedents",
-      "rationale": "Use the voice precedent when this archetype collapses into generic dialogue.",
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
-    }
-  ],
-  "metaphor_tendency": "low",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Brittle intellectual \u2014 seminar duelist.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "VP-BRT-SEMINAR-V1",
-  "repair_implication": {
-    "downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
-    "failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior.",
-    "repair_guidance": "Rebuild cadence, markers, and stress shift before revising content-level beats."
-  },
-  "role_context": "seminars, research teams, and analytic confrontations",
-  "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is used strategically and should reflect the archetype\u2019s control pattern.",
-  "status_behavior": "Uses precision to defend rank or competence.",
-  "stress_shift": "Stress produces brittle overqualification and sharper corrective language.",
-  "support_strength": "high"
+    "record_id": "VP-BRT-SEMINAR-V1",
+    "repair_implication": {
+        "downstream_use": "This repair record matters in revisions where public seminar combat where status is won through live conceptual reframing has been flattened. It restores the practical combination of premise-challenge openings, performative concession pivots, and the status move 'Uses intellectual status competitively, reframing opponents before answering'.",
+        "failure_if_ignored": "Without this voice correction, passages lose the difference between VP-BRT-SEMINAR-V1 and its pair: pressure no longer lands as 'Stress sharpens into rhetorical traps, clipped concessions, and pointed irony', the status move 'Uses intellectual status competitively, reframing opponents before answering' weakens, and sibling cues like method-first corrections start reading as acceptable substitutions.",
+        "repair_guidance": "Repair from the social mechanics inward: restore 'Uses intellectual status competitively, reframing opponents before answering', make 'Withholds vulnerability until someone demonstrates conceptual rigor' visible in the contact beat, and then reseat premise-challenge openings/definition pinning so the stress turn can land as 'Stress sharpens into rhetorical traps, clipped concessions, and pointed irony'."
+    },
+    "role_context": "public seminar combat where status is won through live conceptual reframing",
+    "schema_version": "library.voice-archetype-record.v1",
+    "silence_behavior": "Use silence to let an opponent overextend publicly before the reframing strike. It is part of how the speaker manages public seminar combat where status is won through live conceptual reframing, so the quiet beat should still feel connected to 'Uses intellectual status competitively, reframing opponents before answering' and never read as empty placeholder pause.",
+    "status_behavior": "Uses intellectual status competitively, reframing opponents before answering.",
+    "stress_shift": "Stress sharpens into rhetorical traps, clipped concessions, and pointed irony.",
+    "support_strength": "high"
 }

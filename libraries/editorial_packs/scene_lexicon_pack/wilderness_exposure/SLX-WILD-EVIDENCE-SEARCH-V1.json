@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use navigation, shelter, and resource improvisation to stage reading signs under imperfect conditions.",
-    "Let characters exploit residue, footprints, broken fixtures, or logs as a tactical prop.",
-    "Turn terrain limits and line-of-sight vulnerability into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who reads the land correctly and who endangers the group",
-  "cliche_or_taboo_signals": [
-    "Avoid treasure-hunt beats that ignore how the site shapes inference.",
-    "Avoid making the outdoors \u201cbeautiful but generic\u201d when survival logic is the point."
-  ],
-  "continuity_risks": [
-    "Track where evidence was found and what handling changed it from scene to scene.",
-    "Do not lose route taken, weather progression, and dwindling supplies once the location changes."
-  ],
-  "crowding_profile": "low",
-  "definition": "Evidence search in a wilderness / exposure scene turns locating or interpreting a clue while the space resists clarity into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Observation lines compete with interpretation and challenge.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-WILD-EVIDENCE-SEARCH-V1",
+  "definition": "Evidence search in wilderness exposure terrain should read as impossible to transplant because terrain, weather, and exposure keep changing what counts as a survivable decision changes the scene from the moment characters must retrieval plus interpretation must retain ambiguity and contamination risk.",
+  "scene_family": "wilderness_exposure",
+  "subtype": "evidence_search",
+  "environment_type": "ridge lines, forests, shorelines, canyons, and open ground where weather, distance, and terrain stay load-bearing; in this pair the space is load-bearing because retrieval plus interpretation must retain ambiguity and contamination risk.",
+  "narrative_function": "Use this record when a draft starts sounding like perfect clue extraction with instant certainty in a version where an exposed setting written like comfortable indoor dialogue. The fix is not more setting nouns; the fix is that delay converts to exposure debt and communication/navigation uncertainty changes coordination must decide what the next usable move costs.",
   "emotional_pressure_profile": {
-    "baseline": "focused uncertainty",
+    "baseline": "The pair begins under strain because terrain, weather, and exposure keep changing what counts as a survivable decision and because keep the clue provisional because sightlines, footing, and exposure keep proof partial until the cost is already arriving is already waiting in the structure of the room.",
     "escalation_triggers": [
-      "new trace or contamination",
-      "nature turning delay into danger"
+      "A second spike arrives when communication/navigation uncertainty changes coordination exposes the real cost of pretending this scene can stay generic.",
+      "The peak is when resource triage outranks preference makes the scene's decision survive into later chapters whether the characters like it or not.",
+      "Pressure turns irreversible once the scene discovers that keep the clue provisional because sightlines, footing, and exposure keep proof partial until the cost is already arriving was not a temporary inconvenience but the actual structure of the problem."
     ],
     "release_valves": [
-      "a plausible working theory"
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers keep the clue provisional because sightlines, footing, and exposure keep proof partial until the cost is already arriving.",
+      "The only honest partial release is the one that admits what decide what to touch, preserve, or risk because distance, weather noise, and terrain misread let a bad call look briefly plausible changes which clue is still usable already cost and then works around it."
     ]
   },
-  "environment_type": "trace_heavy_space",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "mystery",
-    "procedural"
+  "sensory_channels": [
+    "the first audible or visible proof that delay converts to exposure debt is about to matter",
+    "a tactile or spatial sign that communication/navigation uncertainty changes coordination is reshaping choice",
+    "the moment the environment makes resource triage outranks preference feel unavoidable"
+  ],
+  "action_affordances": [
+    "The opening usable move should decide what to touch, preserve, or risk because distance, weather noise, and terrain misread let a bad call look briefly plausible changes which clue is still usable.",
+    "Verification pressure belongs in the body of the scene: keep the clue provisional because sightlines, footing, and exposure keep proof partial until the cost is already arriving.",
+    "The payoff beat should expose why editors will need to rewrite the first clue-handling beat until the rewrite must make terrain or weather change the next available tactic and makes interpretation cost-bearing."
   ],
   "interaction_affordances": [
-    "Supports collaborative deduction under strain under survival dependence and misread capability.",
-    "Lets status become legible through who reads the land correctly and who endangers the group.",
-    "Encourages subtext because interpretation also reveals character priorities."
+    "Social leverage here should come from the fact that make status depend on who gets to name the clue's meaning because the person who best reads ground, weather, or route viability controls the pressure.",
+    "The scene becomes pair-specific once somebody realizes that the deciding question is how exposure clocks rewrite what is affordable.",
+    "Interaction should stay tied to the environment by showing that the person who best reads ground, weather, or route viability controls the pressure."
+  ],
+  "continuity_risks": [
+    "Carry this pair forward by keeping visible that carry the inference chain and custody dispute so exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain keeps the first reading unstable.",
+    "Do not let later chapters cash out this scene unless provenance and confidence disagreements must persist remains traceable.",
+    "Do not erase early inference debt must pressure later continuity; in wilderness exposure terrain, exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain should keep charging for this scene."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant of perfect clue extraction with instant certainty in a version where an exposed setting written like comfortable indoor dialogue is still failure, not improvement.",
+    "Use the family swap 'relocate to controlled environment with immediate support access' as a portability test; if the scene still works, the record has failed.",
+    "Do not drift toward Cliche drift risk: treasure-hunt certainty disguised as investigation plus an exposed setting written like comfortable indoor dialogue; the scene also fails if it ignores 'Do not treat evidence_search as solved before delay converts to exposure debt is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-REPAIR-CHECKBACK-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-DISCLOSE-MISREAD-SIGNAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "The interaction pattern remains relevant here because distance, weather noise, and terrain misread let a bad call look briefly plausible becomes social pressure in this pair."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-WORLD-HIGH2-CASCADE-V1",
+      "relation": "failure_repair",
+      "rationale": "This repair lane fits when the draft no longer proves that rewrite the first clue-handling beat until the rewrite must make terrain or weather change the next available tactic and makes interpretation cost-bearing."
     }
   ],
-  "narrative_function": "make environment logic part of the investigative beat",
-  "pacing_effect": "Beat-by-beat discovery keeps momentum granular.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for wilderness / exposure coverage bucket 'evidence_search'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-WILD-EVIDENCE-SEARCH-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in wilderness / exposure scenes.",
-    "failure_if_ignored": "If ignored, scenes in wilderness / exposure spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For wilderness exposure evidence search, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: The opening usable move should decide what to touch, preserve, or risk because distance, weather noise, and terrain misread let a bad call look briefly plausible changes which clue is still usable. Fail the beat if it survives this portability test: Use the family swap 'relocate to controlled environment with immediate support access' as a portability test; if the scene still works, the record has failed.",
+    "failure_if_ignored": "For wilderness exposure evidence search, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Carry this pair forward by keeping visible that carry the inference chain and custody dispute so exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain keeps the first reading unstable.",
+    "repair_guidance": "For wilderness exposure evidence search, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: Social leverage here should come from the fact that make status depend on who gets to name the clue's meaning because the person who best reads ground, weather, or route viability controls the pressure. Then verify the scene still serves this narrative function: Use this record when a draft starts sounding like perfect clue extraction with instant certainty in a version where an exposed setting written like comfortable indoor dialogue."
   },
-  "scene_family": "wilderness_exposure",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "weather",
-    "distance",
-    "terrain_feedback"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Generated scene plans should keep how exposure clocks rewrite what is affordable as the deciding question and should not flatten the beat into perfect clue extraction with instant certainty in a version where an exposed setting written like comfortable indoor dialogue."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm provenance and confidence disagreements must persist and show how resource triage outranks preference altered later decisions."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Target the first paragraph that no longer proves decide what to touch, preserve, or risk because distance, weather noise, and terrain misread let a bad call look briefly plausible changes which clue is still usable or keep the clue provisional because sightlines, footing, and exposure keep proof partial until the cost is already arriving. That is where portability usually sneaks back in."
+    }
   ],
-  "subtype": "evidence_search",
-  "support_strength": "high",
-  "threat_profile": "misreading the evidence trail",
-  "time_of_day_bias": "early_morning",
-  "weather_bias": "cold"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For wilderness exposure evidence search, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "daylight windows and temperature cycles creating hard limits",
+  "weather_bias": "weather is not atmosphere but active constraint on every decision",
+  "crowding_profile": "isolation making each person irreplaceable and suspect",
+  "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
+  "threat_profile": "distance from help making every injury potentially fatal",
+  "dialogue_effect": "Keep the lines tethered to the pair by making them answer how exposure clocks rewrite what is affordable and by sounding like interpretive lines should confess method, motive, and misread risk at the same time once how exposure clocks rewrite what is affordable governs the search.",
+  "pacing_effect": "Pacing should make readers feel the cost of keep the clue provisional because sightlines, footing, and exposure keep proof partial until the cost is already arriving because tempo is set by weather turn, daylight edge, and what the body can still survive."
 }

@@ -1,128 +1,130 @@
 {
-  "authenticity_rules": [
-    "Anchor every key term to a claim boundary or evidentiary limit.",
-    "Translate at least one high-abstraction term per beat into a practical consequence."
-  ],
-  "collocations": [
-    "qualify the claim",
-    "under this model",
-    "the evidence suggests"
-  ],
-  "confusable_terms": [
-    "procedure vs methodology",
-    "proof vs argument"
-  ],
+  "record_id": "DP-ACADEMIC-THEORETICAL-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "academic",
+  "subdomain": "intellectual_theory_and_argument",
+  "register_scope": "high analytic register for seminar dispute, theory framing, and contested interpretation",
+  "reader_facing_goal": "Keep abstract argument legible by tying claims to premises, counterexamples, and stakes in a live debate rather than to generic authority.",
+  "definition": "Academic-theoretical diction for scenes where people position arguments through premises, scope conditions, methodology, and rebuttal lineage instead of through official process or courtroom command.",
   "core_terms": [
-    "framework",
-    "claim",
+    "premise",
     "counterexample",
     "scope condition",
-    "methodological limit",
-    "citation"
+    "methodological wager",
+    "citation lineage",
+    "analytic frame"
   ],
-  "definition": "Academic-theoretical diction for argument framing, boundary-setting, and qualified claim-making where evidence positioning matters as much as conclusion.",
-  "density_guidance": "balanced",
-  "dialogue_usage_pattern": [
-    "Dialogue should sound like tactical qualification: concession, boundary, then assertion.",
-    "Characters cite interlocutors as positioning moves, not bibliography dumps.",
-    "Avoid legalistic objection rhythms; keep cadence exploratory and analytic."
+  "support_terms": [
+    "archive fragment",
+    "operational definition",
+    "comparative case",
+    "normative claim",
+    "interpretive pressure"
   ],
-  "domain": "academic",
-  "downstream_uses": [
-    {
-      "guidance": "Seed prompts with claim, caveat, and citation-position beats rather than verdict rhetoric.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Flag lines that assert universal certainty without scope conditions or methodological limits.",
-      "use_case": "constraint_enforcement"
-    },
-    {
-      "guidance": "Repair drift by restoring analytic hedging and citation-positioning moves specific to contested theory work.",
-      "use_case": "repair"
-    }
+  "confusable_terms": [
+    "advocacy slogan vs testable claim",
+    "procedure rule vs analytical method"
   ],
-  "false_note_signals": [
-    "arguments conclude with absolute certainty language",
-    "citation talk appears without any claim boundary"
+  "terms_to_translate_for_reader": [
+    "epistemic wager",
+    "scope condition"
   ],
-  "family": "diction_pack",
-  "genre_bias": [
-    "campus_drama",
-    "political_thriller"
-  ],
-  "historical_or_period_notes": [
-    "Modern research-university and policy-think-tank registers."
+  "terms_to_avoid_or_limit": [
+    "verdict-style certainty",
+    "bureau notice diction pretending to be theory"
   ],
   "insider_usage_pattern": [
-    "Insiders front-load caveats so disagreement lands on assumptions before conclusions.",
-    "Participants name schools, methods, and citation lineage to place an argument in a live debate.",
-    "Revisions often appear as narrowed claims, not dramatic reversals."
+    "Insiders qualify before they conclude, using premise language to keep disagreement focused on assumptions rather than personalities.",
+    "Participants locate each claim inside a school, lineage, or methodological camp so the argument sounds situated rather than universal.",
+    "Revision appears as narrowing, reframing, or stress-testing a model, not as theatrical confession or administrative correction."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should paraphrase dense concepts into the practical stakes they change in the room, project, or institution.",
+    "Abstract nouns need scene anchors such as who loses standing, which evidence shifts, or what interpretation becomes untenable.",
+    "Sentence rhythm can be layered, but it should still show argument motion: proposition, challenge, and revised boundary."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should move by concession, qualification, and counterexample rather than by objection-call-response theatrics.",
+    "Speakers cite thinkers or schools as positioning moves, not as bibliography recitals or prestige wallpaper.",
+    "Questions should probe fit, assumptions, or evidence sufficiency instead of sounding like intake forms or courtroom traps."
+  ],
+  "density_guidance": "layered",
+  "false_note_signals": [
+    "theory talk resolves into slogans or universal truths with no stated limit",
+    "academic scenes borrow bureaucratic paperwork terms or trial-prep objection cadence as their main engine"
+  ],
+  "authenticity_rules": [
+    "Anchor every high-abstraction term to either a premise under dispute or a consequence that changes interpretation.",
+    "Include at least one narrowing move, counterexample, or methodological boundary whenever debate heat rises."
+  ],
+  "collocations": [
+    "under this frame",
+    "the argument turns on",
+    "that claim fails once"
+  ],
+  "status_markers": [
+    "seminar interruption",
+    "qualified concession"
+  ],
+  "tone_variants": [
+    "probing",
+    "adversarial-courteous"
+  ],
+  "genre_bias": [
+    "campus_drama",
+    "political_novel"
+  ],
+  "historical_or_period_notes": [
+    "Modern seminar, criticism, and public-theory registers; avoid flattening into generic essay prose."
   ],
   "linked_constructs": [
     {
       "family": "voice_pack",
-      "rationale": "Seminar-friction cadence aligns with clipped qualification and citation challenges.",
       "record_id": "VP-BRT-SEMINAR-V1",
-      "relation": "tone_alignment"
+      "relation": "tone_alignment",
+      "rationale": "Seminar-friction voice gives this diction the clipped challenge-and-qualification rhythm that marks live theory dispute."
     },
     {
       "family": "repair_precedents",
-      "rationale": "Medium diction drift precedent fits scenes where argument remains salvageable after over-formal flattening.",
       "record_id": "PREC-DICT-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "relation": "repair_route",
+      "rationale": "This precedent fits recoverable drift where argument scenes are still intact but the language has flattened into generic formality."
     }
   ],
-  "narrator_usage_pattern": [
-    "Narration should gloss abstractions through concrete stakes after each dense sentence.",
-    "When technical terms appear, anchor them to what changes in the scene if the claim holds.",
-    "Use attribution verbs to show contested authority rather than omniscient narration."
+  "repair_implication": {
+    "downstream_use": "Use when retrieval or repair must restore claim-boundary language, analytic framing, and counterexample pressure in theory-heavy scenes.",
+    "failure_if_ignored": "Debate scenes read like official notices or closing arguments, erasing the iterative and situated texture of scholarship.",
+    "repair_guidance": "Rebuild the passage around premise, scope, and rebuttal moves before trimming style; theory should sound revised under pressure, not merely formal."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt for an argument that announces its frame, tests itself against a counterexample, and revises the claim boundary in public."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject scenes that use academic nouns without showing what evidence, method, or interpretation is actually being contested."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "When academic prose drifts into essayish fog, reinsert premise language, named interpretive pressure, and a visible narrowing move."
+    }
   ],
+  "support_strength": "high",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct academic/intellectual_debate register behavior and overlap boundaries.",
-    "rights": "owned",
     "source": "repo_authored",
+    "rights": "owned",
+    "method": "staging_diction_academic_boundary_rewrite",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "reader_facing_goal": "Keep abstract argument legible by showing how claims are bounded, sourced, and revised under critique.",
-  "record_id": "DP-ACADEMIC-THEORETICAL-V1",
-  "register_scope": "high analytic register with explicit qualification and citation posture",
-  "repair_implication": {
-    "downstream_use": "Use this record when scenes hinge on conceptual framing, qualification strategy, or citation politics.",
-    "failure_if_ignored": "Argument scenes slide into generic formal talk and lose the social texture of scholarly dispute.",
-    "repair_guidance": "Rebuild exchanges around claim-boundary-citation triads; replace verdict language with qualified inference language."
-  },
-  "schema_version": "library.diction-domain-record.v1",
-  "status_markers": [
-    "seminar challenge",
-    "peer-review concession"
-  ],
-  "subdomain": "intellectual_debate",
-  "support_strength": "high",
-  "support_terms": [
-    "heuristic",
-    "taxonomy",
-    "operationalize",
-    "model fit",
-    "footnote dispute"
-  ],
-  "terms_to_avoid_or_limit": [
-    "pseudo-Latin grandstanding",
-    "omniscient certainty claims"
-  ],
-  "terms_to_translate_for_reader": [
-    "epistemic humility",
-    "scope condition"
-  ],
-  "tone_variants": [
-    "probing",
-    "combative-courteous"
-  ]
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/academic/DP-ACADEMIC-THEORETICAL-V1.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/candidate_records.json#dp_civic_memoir_citizenship_analysis_diction_v1"
+    ],
+    "notes": "Staging rewrite preserves the governed academic ID but rewires it around theory-specific boundary work so it cannot blur into bureaucratic or legal formality; the citizenship-essay candidate informed public-theory vocabulary without becoming memoir prose."
+  }
 }

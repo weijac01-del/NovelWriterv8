@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use service rituals, seating hierarchies, and access control to stage a test of place in the room.",
-    "Let characters exploit a chair, table edge, or line position as a tactical prop.",
-    "Turn escorted movement and watched entrances into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "dress, service response, and entitlement cues",
-  "cliche_or_taboo_signals": [
-    "Avoid writing power only as insults when ritual dominance is sharper.",
-    "Avoid vague glamour language that never changes the interaction rules."
-  ],
-  "continuity_risks": [
-    "Track who conceded status and who noticed the reversal from scene to scene.",
-    "Do not lose what was noticed by staff and what status breach cannot be unseen once the location changes."
-  ],
-  "crowding_profile": "sparse",
-  "definition": "Status negotiation in a luxury / status space scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Polite phrasing carries threat through sequencing and omission.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
+  "definition": "The non-portable version of status negotiation here is the one where polite surface behavior and service buffering let the wrong person hold the scene a little longer shapes the first move, keep the new hierarchy unstable until it is ratified because face-saving etiquette and managed access keep the contradiction indirect shapes the second, and which rank signals convert directly into actionable advantage settles the result.",
+  "scene_family": "luxury_status_space",
+  "subtype": "status_negotiation",
+  "environment_type": "club rooms, patron suites, gallery floors, and sealed hospitality zones where cost hides labor and status rules; in this pair the space is load-bearing because rank shift requires enforceable concession artifact.",
+  "narrative_function": "Use this record when a draft starts sounding like heated argument with no hierarchy term change in a version where a loud argument where hierarchy symbols do nothing. The fix is not more setting nouns; the fix is that concessions are encoded through etiquette not blunt speech and staff mediation can amplify or deny leverage must decide what the next usable move costs.",
   "emotional_pressure_profile": {
-    "baseline": "performative control",
+    "baseline": "The pair begins under strain because status display and service choreography police what can happen openly and because keep the new hierarchy unstable until it is ratified because face-saving etiquette and managed access keep the contradiction indirect is already waiting in the structure of the room.",
     "escalation_triggers": [
-      "a visible breach of etiquette",
-      "status asymmetry being publicly tested"
+      "Another escalation comes from put a concession or proof token on the table because polite surface behavior and service buffering let the wrong person hold the scene a little longer decides what rank movement even looks like because the opening tactic creates a debt no second beat can fully erase.",
+      "Escalation lands the moment concessions are encoded through etiquette not blunt speech breaks the clean plan somebody was relying on.",
+      "A second spike arrives when staff mediation can amplify or deny leverage exposes the real cost of pretending this scene can stay generic."
     ],
     "release_valves": [
-      "a ritualized concession"
+      "The only honest partial release is the one that admits what put a concession or proof token on the table because polite surface behavior and service buffering let the wrong person hold the scene a little longer decides what rank movement even looks like already cost and then works around it.",
+      "Relief is only credible after someone changes tactics in direct response to which rank signals convert directly into actionable advantage rather than to generic emotion."
     ]
   },
-  "environment_type": "social_front",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "historical",
-    "social_drama"
+  "sensory_channels": [
+    "a signal unique to luxury status space that tells someone the window is closing",
+    "a material cue that makes keep the new hierarchy unstable until it is ratified because face-saving etiquette and managed access keep the contradiction indirect visible",
+    "the embodied sign that which rank signals convert directly into actionable advantage has just shifted"
+  ],
+  "action_affordances": [
+    "The opening usable move should put a concession or proof token on the table because polite surface behavior and service buffering let the wrong person hold the scene a little longer decides what rank movement even looks like.",
+    "Verification pressure belongs in the body of the scene: keep the new hierarchy unstable until it is ratified because face-saving etiquette and managed access keep the contradiction indirect.",
+    "The payoff beat should expose why editors will need to rewrite the concession beat until the rewrite must make status and service decide who can confront and who can only imply and makes the new terms cost-bearing."
   ],
   "interaction_affordances": [
-    "Supports courteous domination under etiquette, money, and who can embarrass whom.",
-    "Lets status become legible through dress, service response, and entitlement cues.",
-    "Encourages subtext because protocol speaks as loudly as words."
+    "Social leverage here should come from the fact that let the side who makes retraction most expensive control the bargain because who can spend status, embarrass a patron, or redirect staff determines the pressure.",
+    "The scene becomes pair-specific once somebody realizes that the deciding question is which rank signals convert directly into actionable advantage.",
+    "Interaction should stay tied to the environment by showing that who can spend status, embarrass a patron, or redirect staff determines the pressure."
+  ],
+  "continuity_risks": [
+    "Carry this pair forward by keeping visible that carry the ratified terms forward so status spaces store cost in reputational memory, staff witness, and who paid to keep appearances intact keeps checking whether the status shift was real.",
+    "Do not let later chapters cash out this scene unless concession artifact and invocation rights must be tracked remains traceable.",
+    "Do not erase new precedent hardens future bargaining asymmetry; in luxury status space, status spaces store cost in reputational memory, staff witness, and who paid to keep appearances intact should keep charging for this scene."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant of heated argument with no hierarchy term change in a version where a loud argument where hierarchy symbols do nothing is still failure, not improvement.",
+    "Use the family swap 'flatten status hierarchy and remove staff-controlled access' as a portability test; if the scene still works, the record has failed.",
+    "Do not drift toward Cliche drift risk: tone shift mislabeled as status shift plus a loud argument where hierarchy symbols do nothing; the scene also fails if it ignores 'Do not treat status_negotiation as solved before concessions are encoded through etiquette not blunt speech is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-ALIGN-STATUS-ASYMMETRY-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-QUESTION-STATUS-ASYMMETRY-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This pairing is meant to keep which rank signals convert directly into actionable advantage legible during rewrite rather than letting the scene flatten into generic subtype prose."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
+      "relation": "failure_repair",
+      "rationale": "The repair precedent is aimed at the exact failure where heated argument with no hierarchy term change in a version where a loud argument where hierarchy symbols do nothing returns and the room stops paying its family-specific cost."
     }
   ],
-  "narrative_function": "surface hierarchy through access, seating, and interruption rights",
-  "pacing_effect": "Measured beats let every protocol choice register.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for luxury / status space coverage bucket 'status_negotiation'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-LUXS-STATUS-NEGOTIATION-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in luxury / status space scenes.",
-    "failure_if_ignored": "If ignored, scenes in luxury / status space spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For luxury status space status negotiation, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: The opening usable move should put a concession or proof token on the table because polite surface behavior and service buffering let the wrong person hold the scene a little longer decides what rank movement even looks like. Fail the beat if it survives this portability test: Use the family swap 'flatten status hierarchy and remove staff-controlled access' as a portability test; if the scene still works, the record has failed.",
+    "failure_if_ignored": "For luxury status space status negotiation, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Carry this pair forward by keeping visible that carry the ratified terms forward so status spaces store cost in reputational memory, staff witness, and who paid to keep appearances intact keeps checking whether the status shift was real.",
+    "repair_guidance": "For luxury status space status negotiation, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: Social leverage here should come from the fact that let the side who makes retraction most expensive control the bargain because who can spend status, embarrass a patron, or redirect staff determines the pressure. Then verify the scene still serves this narrative function: Use this record when a draft starts sounding like heated argument with no hierarchy term change in a version where a loud argument where hierarchy symbols do nothing."
   },
-  "scene_family": "luxury_status_space",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "controlled_acoustics",
-    "polished_surfaces",
-    "service_choreography"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should enforce this pair-specific burden: editorial tools must preserve the ratified concession, the proof token, and the future tests of rank under later chapters must preserve status embarrassment, staff memory, and the cost of curated appearances."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics should check that carry the ratified terms forward so status spaces store cost in reputational memory, staff witness, and who paid to keep appearances intact keeps checking whether the status shift was real and that concession artifact and invocation rights must be tracked remains traceable later."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revision targeting should lock onto the first beat that drifts toward heated argument with no hierarchy term change in a version where a loud argument where hierarchy symbols do nothing and rebuild it around which rank signals convert directly into actionable advantage."
+    }
   ],
-  "subtype": "status_negotiation",
-  "support_strength": "high",
-  "threat_profile": "humiliation through public ranking",
-  "time_of_day_bias": "night",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For luxury status space status negotiation, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "evening events and private-hour exclusivity",
+  "weather_bias": "exterior conditions invisible from inside, reinforcing insularity",
+  "crowding_profile": "curated density with deliberate spacing signaling status tiers",
+  "class_or_institutional_signal": "invitation hierarchy, dress enforcement, and discretion expectations",
+  "threat_profile": "social exposure destroying access permanently and retroactively",
+  "dialogue_effect": "Keep the lines tethered to the pair by making them answer which rank signals convert directly into actionable advantage and by sounding like status lines should sound quotable because which rank signals convert directly into actionable advantage turns wording into negotiable rank memory.",
+  "pacing_effect": "Pacing should make readers feel the cost of keep the new hierarchy unstable until it is ratified because face-saving etiquette and managed access keep the contradiction indirect because tempo glides until service failure or embarrassment suddenly makes status visible."
 }

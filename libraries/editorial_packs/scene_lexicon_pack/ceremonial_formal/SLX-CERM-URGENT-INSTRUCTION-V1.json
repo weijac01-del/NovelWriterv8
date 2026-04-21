@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use ritual beats, entrances, and public vow points to stage triaging the next move.",
-    "Let characters exploit maps, monitors, or tools in hand as a tactical prop.",
-    "Turn procession order and sanctioned positions into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "rank, precedence, and who can break protocol",
-  "cliche_or_taboo_signals": [
-    "Avoid generic shouting if precise instruction is the actual stakes.",
-    "Avoid \u201cformal event\u201d shorthand unless the ritual order changes what can be said or done."
-  ],
-  "continuity_risks": [
-    "Track which instruction was heard, ignored, or contradicted from scene to scene.",
-    "Do not lose ritual sequence, witnesses, and symbolic objects once the location changes."
-  ],
-  "crowding_profile": "moderate",
-  "definition": "Urgent instruction in a ceremonial / formal scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Verbs dominate; explanation collapses into checks and commands.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CERM-URGENT-INSTRUCTION-V1",
+  "definition": "Ceremonial urgent instruction is emergency direction constrained by rank and rite: fast orders must still pass through sanctioned channels to be obeyable.",
+  "scene_family": "ceremonial_formal",
+  "subtype": "urgent_instruction",
+  "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because time-critical instruction must survive receiver-specific reinterpretation.",
+  "narrative_function": "Use when urgency collides with protocol. The scene forces a choice between lawful command path and speed, with legitimacy loss as the penalty for bypass.",
   "emotional_pressure_profile": {
-    "baseline": "compressed urgency",
+    "baseline": "Before anyone acts, the scene is already skewed: formal order lets one speaker hold the floor long enough to redirect response, challenging out of sequence creates its own public offense before truth can be checked, and which participant can force action only because order legitimizes it are all operating before the dialogue begins.",
     "escalation_triggers": [
-      "conditions changing faster than planned",
-      "protocol failure turning symbolic order into open conflict"
+      "The scene stops being reversible when which participant can force action only because order legitimizes it decides who may press forward and who has to absorb the cost instead.",
+      "Another escalation comes from split the order into relay steps because formal order lets one speaker hold the floor long enough to redirect response prevents one clean command from landing everywhere because the opening tactic creates a debt no second beat can fully erase.",
+      "Escalation lands the moment turn order governs who can challenge whom breaks the clean plan somebody was relying on."
     ],
     "release_valves": [
-      "receipt of clear acknowledgment"
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers make echo-back or comprehension partial because challenging out of sequence creates its own public offense before truth can be checked.",
+      "The only honest partial release is the one that admits what split the order into relay steps because formal order lets one speaker hold the floor long enough to redirect response prevents one clean command from landing everywhere already cost and then works around it."
     ]
   },
-  "environment_type": "time_limited_channel",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "action",
-    "military"
+  "sensory_channels": [
+    "the first audible or visible proof that turn order governs who can challenge whom is about to matter",
+    "a tactile or spatial sign that unsanctioned speech carries public breach cost is reshaping choice",
+    "the moment the environment makes concessions become precedents under audience memory feel unavoidable"
+  ],
+  "action_affordances": [
+    "Open by identifying who is authorized to issue immediate directives in this ritual context.",
+    "First failure is command latency caused by required confirmation, countersign, or ritual wording.",
+    "Conclude with either sanctioned acceleration (exception invoked) or costly delay that preserves legitimacy."
   ],
   "interaction_affordances": [
-    "Supports directive command under formality, audience judgment, and sacred or civic expectation.",
-    "Lets status become legible through rank, precedence, and who can break protocol.",
-    "Encourages subtext because mistakes will surface immediately."
+    "Influence comes from command legitimacy, not volume or panic.",
+    "Subordinates can resist unsafe orders by demanding proper authority markers.",
+    "Observers convert command irregularities into later political ammunition."
+  ],
+  "continuity_risks": [
+    "The downstream book has to keep paying for this scene through the fact that carry the misheard branch forward so audience memory turns this beat into precedent rather than private misjudgment keeps charging the wrong relay decision.",
+    "The story should still be able to verify that command transmission chain must remain auditable.",
+    "The long tail of the scene should be misheard command branch creates future blame path, carried forward through audience memory turns this beat into precedent rather than private misjudgment."
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject the version that still reads like single barked order aligns everyone instantly in a version where private-feeling confrontation with no ritual legitimacy pressure.",
+    "The swap 'strip ceremony and observer legitimacy from the encounter' should break causality here. If it does not, the pair is still portable.",
+    "Watch for Cliche drift risk: military-bark fantasy with zero transmission friction plus private-feeling confrontation with no ritual legitimacy pressure; it usually means the draft forgot 'Do not treat urgent_instruction as solved before turn order governs who can challenge whom is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-INSTRUCT-CHECKBACK-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-INSTRUCT-PUBLIC-REVEAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "The interaction pattern remains relevant here because formal order lets one speaker hold the floor long enough to redirect response becomes social pressure in this pair."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
       "record_id": "PREC-STRUCT-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "relation": "failure_repair",
+      "rationale": "This repair lane fits when the draft no longer proves that rewrite the first relay failure until the first public beat must change who may challenge and who must stay silent and makes translation rather than volume decide success."
     }
   ],
-  "narrative_function": "translate pressure into procedural clarity or failure",
-  "pacing_effect": "Rapid turn-taking drives forward motion.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for ceremonial / formal coverage bucket 'urgent_instruction'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-CERM-URGENT-INSTRUCTION-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in ceremonial / formal scenes.",
-    "failure_if_ignored": "If ignored, scenes in ceremonial / formal spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "Repair when urgent instruction behaves like generic shouting and not authority-gated command execution.",
+    "failure_if_ignored": "Later obedience patterns become inconsistent because command legitimacy groundwork is missing.",
+    "repair_guidance": "Define authority gate, show latency/failure at that gate, and record who accepted or contested emergency override."
   },
-  "scene_family": "ceremonial_formal",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "ritual_sound",
-    "dress_weight",
-    "staged_visibility"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Generated scene plans should keep which participant can force action only because order legitimizes it as the deciding question and should not flatten the beat into single barked order aligns everyone instantly in a version where private-feeling confrontation with no ritual legitimacy pressure."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm command transmission chain must remain auditable and show how concessions become precedents under audience memory altered later decisions."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Target the first paragraph that no longer proves split the order into relay steps because formal order lets one speaker hold the floor long enough to redirect response prevents one clean command from landing everywhere or make echo-back or comprehension partial because challenging out of sequence creates its own public offense before truth can be checked. That is where portability usually sneaks back in."
+    }
   ],
-  "subtype": "urgent_instruction",
-  "support_strength": "high",
-  "threat_profile": "misexecution under clock pressure",
-  "time_of_day_bias": "predawn",
-  "weather_bias": "wind"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "Post-merge cleanup pass reframed urgent_instruction around authority gates and emergency override legitimacy costs."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "assembly windows and vow ceremonies near dusk",
+  "weather_bias": "weather buffered indoors but arrival rituals still expose delays",
+  "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
+  "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
+  "threat_profile": "symbolic error can trigger legal retaliation before physical force",
+  "dialogue_effect": "The dialogue field should reveal that orders should arrive as partial burdens rather than clean commands because which participant can force action only because order legitimizes it changes what each listener thinks they heard rather than defaulting to generic scene heat.",
+  "pacing_effect": "Pacing should follow the fact that tempo bends around turns of order, interruptions, and sanctioned pauses while tempo should sprint through relay windows and then drag through the cost once turn order governs who can challenge whom proves one listener acted on the wrong instruction."
 }

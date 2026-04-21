@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use unsafe footing, hidden corners, and broken utilities to stage the covert exchange.",
-    "Let characters exploit a seemingly ordinary object as a tactical prop.",
-    "Turn obstructed paths and collapse risk into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who can tolerate the ruin and who cannot",
-  "cliche_or_taboo_signals": [
-    "Avoid cinematic spy shorthand without local space logic.",
-    "Do not use ruin as texture wallpaper without operational hazards."
-  ],
-  "continuity_risks": [
-    "Track who saw the exchange and where the object ended up from scene to scene.",
-    "Do not lose damage patterns, traces of prior occupants, and compromised exits once the location changes."
-  ],
-  "crowding_profile": "moderate",
-  "definition": "Surveillance handoff in a decayed / neglected interior scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Short, overdetermined lines carry extra meaning because nothing can be spoken plainly.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DECA-SURVEILLANCE-HANDOFF-V1",
+  "definition": "In decayed-neglected interior scenes, surveillance handoff only becomes pair-specific when decide where coverage overlaps or breaks because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable creates a dangerous transfer window and the deciding question becomes which option disappears first when infrastructure fails.",
+  "scene_family": "decayed_neglected_interior",
+  "subtype": "surveillance_handoff",
+  "environment_type": "condemned rooms, abandoned service floors, failing basements, and neglected interiors where infrastructure cannot be trusted; in this pair the space is load-bearing because observation control transfer must own blind-window risk.",
+  "narrative_function": "Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics. Here the scene only works once decide where coverage overlaps or breaks because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable creates a dangerous transfer window and keep the gap invisible in the moment because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly both become visible on-page.",
   "emotional_pressure_profile": {
-    "baseline": "controlled suspicion",
+    "baseline": "Baseline tension comes from collapse, darkness, and failing utilities make bad choices look temporarily unavoidable colliding with observation control transfer must own blind-window risk, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
-      "an extra watcher arriving",
-      "the space threatening to expose what was buried"
+      "Escalation lands the moment pathing and timing obey structural risk breaks the clean plan somebody was relying on.",
+      "A second spike arrives when visibility/retrieval reliability drops under decay exposes the real cost of pretending this scene can stay generic.",
+      "The peak is when delays compound because tools/utilities fail makes the scene's decision survive into later chapters whether the characters like it or not."
     ],
     "release_valves": [
-      "a plausible cover action"
+      "Relief is only credible after someone changes tactics in direct response to which option disappears first when infrastructure fails rather than to generic emotion.",
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers keep the gap invisible in the moment because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly."
     ]
   },
-  "environment_type": "contested_threshold",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "thriller",
-    "crime"
+  "sensory_channels": [
+    "one sensory cue that exposes how collapse, darkness, and failing utilities make bad choices look temporarily unavoidable is buying time",
+    "a second cue showing why keep the gap invisible in the moment because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly cannot be solved cleanly yet",
+    "the concrete trace that later allows the chapter to pay unseen interval ownership drives future dispute"
+  ],
+  "action_affordances": [
+    "The action field should open by proving that characters must decide where coverage overlaps or breaks because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable creates a dangerous transfer window.",
+    "The next beat has to show that keep the gap invisible in the moment because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly.",
+    "The action line is not complete until the scene has forced a later rewrite target to rewrite the transfer beat until the rewrite must make the failing room change which tactic survives the next minute and makes the blind interval load-bearing."
   ],
   "interaction_affordances": [
-    "Supports coded negotiation under shame, abandonment, and hidden history.",
-    "Lets status become legible through who can tolerate the ruin and who cannot.",
-    "Encourages subtext because everyone knows the room is readable."
+    "If the exchange stays generic, the pair has failed; the real pressure source is that let the person who can define the handoff record control blame because who knows the working route or surviving tool decides who can press the others.",
+    "At least one beat should turn on which option disappears first when infrastructure fails rather than on free-floating emotion.",
+    "The room should keep redistributing who may interrupt, overrule, or withdraw because who knows the working route or surviving tool decides who can press the others."
+  ],
+  "continuity_risks": [
+    "Do not let the aftermath erase the fact that carry the custody gap forward so broken infrastructure stores cost in damaged access, lost time, and salvage scars keeps the missing interval materially arguable.",
+    "Continuity drifts if the narrative stops proving that custody timeline and gap interpretation must be preserved.",
+    "A truthful aftermath keeps unseen interval ownership drives future dispute live rather than treating the scene as disposable atmosphere."
+  ],
+  "cliche_or_taboo_signals": [
+    "Treat frictionless handoff with uninterrupted certainty in a version where a cosmetically grim scene where all tactics still work cleanly as a hard regression signal.",
+    "If 'replace failing infrastructure with stable fully serviced interior' leaves the same result standing, this record is still only decorated template prose.",
+    "Avoid Cliche drift risk: all-seeing surveillance myth with no transfer friction plus a cosmetically grim scene where all tactics still work cleanly, and keep the field answerable to 'Do not treat surveillance_handoff as solved before pathing and timing obey structural risk is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-INTERRUPT-AFTERMATH-LEDGER-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This phrase-pattern link is kept because it matches how let the person who can define the handoff record control blame because who knows the working route or surviving tool decides who can press the others."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "This precedent remains the closest match because the real defect here is losing carry the custody gap forward so broken infrastructure stores cost in damaged access, lost time, and salvage scars keeps the missing interval materially arguable."
     }
   ],
-  "narrative_function": "force subtext and misdirection during a handoff",
-  "pacing_effect": "Compression and delayed beats create stop-start momentum.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for decayed / neglected interior coverage bucket 'surveillance_handoff'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-DECA-SURVEILLANCE-HANDOFF-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in decayed / neglected interior scenes.",
-    "failure_if_ignored": "If ignored, scenes in decayed / neglected interior spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For decayed neglected interior surveillance handoff, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: The action field should open by proving that characters must decide where coverage overlaps or breaks because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable creates a dangerous transfer window. Fail the beat if it survives this portability test: If 'replace failing infrastructure with stable fully serviced interior' leaves the same result standing, this record is still only decorated template prose.",
+    "failure_if_ignored": "For decayed neglected interior surveillance handoff, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Do not let the aftermath erase the fact that carry the custody gap forward so broken infrastructure stores cost in damaged access, lost time, and salvage scars keeps the missing interval materially arguable.",
+    "repair_guidance": "For decayed neglected interior surveillance handoff, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: If the exchange stays generic, the pair has failed; the real pressure source is that let the person who can define the handoff record control blame because who knows the working route or surviving tool decides who can press the others. Then verify the scene still serves this narrative function: Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics."
   },
-  "scene_family": "decayed_neglected_interior",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "dust",
-    "water_damage",
-    "structural_creak"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping must preserve how characters decide where coverage overlaps or breaks because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable creates a dangerous transfer window and then run into keep the gap invisible in the moment because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should fail when later chapters stop paying unseen interval ownership drives future dispute or forget that broken infrastructure stores cost in damaged access, lost time, and salvage scars stored this scene's cost."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect the locus where the rewrite must make the failing room change which tactic survives the next minute ought to be changing the scene but currently is not."
+    }
   ],
-  "subtype": "surveillance_handoff",
-  "support_strength": "high",
-  "threat_profile": "exposure through witnesses",
-  "time_of_day_bias": "late_afternoon",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For decayed neglected interior surveillance handoff, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "late afternoon light exposing structural damage otherwise hidden",
+  "weather_bias": "rain accelerates collapse risk and conceals sound",
+  "crowding_profile": "isolation punctuated by uncertain occupation nearby",
+  "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
+  "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
+  "dialogue_effect": "Write the exchange so that clarifications should sound defensive because which option disappears first when infrastructure fails has already made the missing interval a future accusation; in decayed-neglected interior, speech should never feel detachable from the room's pressure system.",
+  "pacing_effect": "Let the scene's rhythm be controlled by tempo lurches whenever the room removes an option the characters were counting on and let the turn arrive when tempo should follow overlap windows and the delayed realization of what visibility/retrieval reliability drops under decay or delays compound because tools/utilities fail let disappear."
 }

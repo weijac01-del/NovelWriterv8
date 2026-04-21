@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use household objects and rooms to stage a test of place in the room.",
-    "Let characters exploit a chair, table edge, or line position as a tactical prop.",
-    "Turn doorways, stairs, and cramped circulation into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "ownership, caregiving duties, and who belongs in the room",
-  "cliche_or_taboo_signals": [
-    "Avoid writing power only as insults when ritual dominance is sharper.",
-    "Avoid generic \u201chome as cozy refuge\u201d shorthand when the scene is actually under fracture."
-  ],
-  "continuity_risks": [
-    "Track who conceded status and who noticed the reversal from scene to scene.",
-    "Do not lose who moved what, and what signs of life or neglect remain visible once the location changes."
-  ],
-  "crowding_profile": "sparse",
-  "definition": "Status negotiation in a domestic private scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Polite phrasing carries threat through sequencing and omission.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DOMP-STATUS-NEGOTIATION-V1",
+  "definition": "Status negotiation in domestic-private room should read as impossible to transplant because kin hierarchy and household logistics override abstract role charts changes the scene from the moment characters must rank shift requires enforceable concession artifact.",
+  "scene_family": "domestic_private",
+  "subtype": "status_negotiation",
+  "environment_type": "kitchens, bedrooms, stairwells, garages, and other home spaces where intimacy and routine create tactical force; in this pair the space is load-bearing because rank shift requires enforceable concession artifact.",
+  "narrative_function": "Use this record when a draft starts sounding like heated argument with no hierarchy term change in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs. The fix is not more setting nouns; the fix is that obedience follows relationship rank, not formal plan order and privacy and room ownership change who can issue/receive instruction must decide what the next usable move costs.",
   "emotional_pressure_profile": {
-    "baseline": "performative control",
+    "baseline": "The pair begins under strain because kin hierarchy and household logistics override abstract role charts and because keep the new hierarchy unstable until it is ratified because room ownership, privacy, and kin deference stop a clean cross-check is already waiting in the structure of the room.",
     "escalation_triggers": [
-      "a visible breach of etiquette",
-      "private grievances becoming physically unavoidable"
+      "A second spike arrives when privacy and room ownership change who can issue/receive instruction exposes the real cost of pretending this scene can stay generic.",
+      "The peak is when domestic memory debt alters response speed makes the scene's decision survive into later chapters whether the characters like it or not.",
+      "Pressure turns irreversible once the scene discovers that keep the new hierarchy unstable until it is ratified because room ownership, privacy, and kin deference stop a clean cross-check was not a temporary inconvenience but the actual structure of the problem."
     ],
     "release_valves": [
-      "a ritualized concession"
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers keep the new hierarchy unstable until it is ratified because room ownership, privacy, and kin deference stop a clean cross-check.",
+      "The only honest partial release is the one that admits what put a concession or proof token on the table because home routines and family roles let somebody delay action without looking like they are delaying it decides what rank movement even looks like already cost and then works around it."
     ]
   },
-  "environment_type": "social_front",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "historical",
-    "social_drama"
+  "sensory_channels": [
+    "the first audible or visible proof that obedience follows relationship rank, not formal plan order is about to matter",
+    "a tactile or spatial sign that privacy and room ownership change who can issue/receive instruction is reshaping choice",
+    "the moment the environment makes domestic memory debt alters response speed feel unavoidable"
+  ],
+  "action_affordances": [
+    "The opening usable move should put a concession or proof token on the table because home routines and family roles let somebody delay action without looking like they are delaying it decides what rank movement even looks like.",
+    "Verification pressure belongs in the body of the scene: keep the new hierarchy unstable until it is ratified because room ownership, privacy, and kin deference stop a clean cross-check.",
+    "The payoff beat should expose why editors will need to rewrite the concession beat until the rewrite must make the home change who is allowed to overrule whom and makes the new terms cost-bearing."
   ],
   "interaction_affordances": [
-    "Supports courteous domination under familiar history and trapped intimacy.",
-    "Lets status become legible through ownership, caregiving duties, and who belongs in the room.",
-    "Encourages subtext because protocol speaks as loudly as words."
+    "Social leverage here should come from the fact that let the side who makes retraction most expensive control the bargain because the person who controls the house rule, key item, or emotional permission controls the scene.",
+    "The scene becomes pair-specific once somebody realizes that the deciding question is who can overrule whom inside the home.",
+    "Interaction should stay tied to the environment by showing that the person who controls the house rule, key item, or emotional permission controls the scene."
+  ],
+  "continuity_risks": [
+    "Carry this pair forward by keeping visible that carry the ratified terms forward so domestic memory stores blame in habits, grudges, and repeated access to the same rooms keeps checking whether the status shift was real.",
+    "Do not let later chapters cash out this scene unless concession artifact and invocation rights must be tracked remains traceable.",
+    "Do not erase new precedent hardens future bargaining asymmetry; in domestic-private room, domestic memory stores blame in habits, grudges, and repeated access to the same rooms should keep charging for this scene."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant of heated argument with no hierarchy term change in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs is still failure, not improvement.",
+    "Use the family swap 'transpose the scene into a neutral operations room with no family ties' as a portability test; if the scene still works, the record has failed.",
+    "Do not drift toward Cliche drift risk: tone shift mislabeled as status shift plus a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs; the scene also fails if it ignores 'Do not treat status_negotiation as solved before obedience follows relationship rank, not formal plan order is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-ALIGN-STATUS-ASYMMETRY-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-QUESTION-PRIVATE-LOCK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "The interaction pattern remains relevant here because home routines and family roles let somebody delay action without looking like they are delaying it becomes social pressure in this pair."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
+      "relation": "failure_repair",
+      "rationale": "This repair lane fits when the draft no longer proves that rewrite the concession beat until the rewrite must make the home change who is allowed to overrule whom and makes the new terms cost-bearing."
     }
   ],
-  "narrative_function": "surface hierarchy through access, seating, and interruption rights",
-  "pacing_effect": "Measured beats let every protocol choice register.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for domestic private coverage bucket 'status_negotiation'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-DOMP-STATUS-NEGOTIATION-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in domestic private scenes.",
-    "failure_if_ignored": "If ignored, scenes in domestic private spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For domestic private status negotiation, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: The opening usable move should put a concession or proof token on the table because home routines and family roles let somebody delay action without looking like they are delaying it decides what rank movement even looks like. Fail the beat if it survives this portability test: Use the family swap 'transpose the scene into a neutral operations room with no family ties' as a portability test; if the scene still works, the record has failed.",
+    "failure_if_ignored": "For domestic private status negotiation, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Carry this pair forward by keeping visible that carry the ratified terms forward so domestic memory stores blame in habits, grudges, and repeated access to the same rooms keeps checking whether the status shift was real.",
+    "repair_guidance": "For domestic private status negotiation, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: Social leverage here should come from the fact that let the side who makes retraction most expensive control the bargain because the person who controls the house rule, key item, or emotional permission controls the scene. Then verify the scene still serves this narrative function: Use this record when a draft starts sounding like heated argument with no hierarchy term change in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs."
   },
-  "scene_family": "domestic_private",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "texture_memory",
-    "kitchen_noise",
-    "close-range visual"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Generated scene plans should keep who can overrule whom inside the home as the deciding question and should not flatten the beat into heated argument with no hierarchy term change in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm concession artifact and invocation rights must be tracked and show how domestic memory debt alters response speed altered later decisions."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Target the first paragraph that no longer proves put a concession or proof token on the table because home routines and family roles let somebody delay action without looking like they are delaying it decides what rank movement even looks like or keep the new hierarchy unstable until it is ratified because room ownership, privacy, and kin deference stop a clean cross-check. That is where portability usually sneaks back in."
+    }
   ],
-  "subtype": "status_negotiation",
-  "support_strength": "high",
-  "threat_profile": "humiliation through public ranking",
-  "time_of_day_bias": "night",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For domestic private status negotiation, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "early-morning prep and late-night decompression windows",
+  "weather_bias": "storms expose roof fragility and force co-location",
+  "crowding_profile": "small-group compression with interruptions from dependents",
+  "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
+  "threat_profile": "intimate knowledge enables precise manipulation and concealment",
+  "dialogue_effect": "Keep the lines tethered to the pair by making them answer who can overrule whom inside the home and by sounding like status lines should sound quotable because who can overrule whom inside the home turns wording into negotiable rank memory.",
+  "pacing_effect": "Pacing should make readers feel the cost of keep the new hierarchy unstable until it is ratified because room ownership, privacy, and kin deference stop a clean cross-check because tempo keeps losing time to household interruption and relationship debt."
 }

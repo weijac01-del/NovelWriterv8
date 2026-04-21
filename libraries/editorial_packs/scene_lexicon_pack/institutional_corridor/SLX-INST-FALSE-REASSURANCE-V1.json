@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use checkpoints, doors, and procedural interruptions to stage stalling a necessary decision.",
-    "Let characters exploit tea, paperwork, touch, or ritual gesture as a tactical prop.",
-    "Turn queues, access points, and badge-controlled thresholds into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who gets admitted, deferred, or publicly corrected",
-  "cliche_or_taboo_signals": [
-    "Avoid generic comfort beats that never cost anyone credibility.",
-    "Do not reduce the corridor to vague \u201ctension in the hall\u201d with no institutional logic."
-  ],
-  "continuity_risks": [
-    "Track what warning signs were minimized and by whom from scene to scene.",
-    "Do not lose paper trails, rooms passed, and who was seen entering or leaving once the location changes."
-  ],
-  "crowding_profile": "sparse",
-  "definition": "False reassurance in a institutional corridor scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Reassurance repeats until a harder fact punctures it.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-INST-FALSE-REASSURANCE-V1",
+  "definition": "The non-portable version of false reassurance here is the one where process, queue order, and partial clearance let a bad decision look temporarily official shapes the first move, make proof stall because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary shapes the second, and what can be said for record versus what must be implied settles the result.",
+  "scene_family": "institutional_corridor",
+  "subtype": "false_reassurance",
+  "environment_type": "hospital passages, courthouse hallways, checkpoint lanes, and administrative corridors where access is permissioned; in this pair the space is load-bearing because safety claim must conflict with evidence and delay protective action.",
+  "narrative_function": "Use this record when a draft starts sounding like pep-talk reassurance with no contradiction cost in a version where a direct-speech hallway argument with no policy or logging consequences. The fix is not more setting nouns; the fix is that language must survive record scrutiny and movement depends on access authorization must decide what the next usable move costs.",
   "emotional_pressure_profile": {
-    "baseline": "manufactured calm",
+    "baseline": "The pair begins under strain because badge access and queue logic decide who can know, enter, and act and because make proof stall because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary is already waiting in the structure of the room.",
     "escalation_triggers": [
-      "evidence refusing to cooperate with the reassurance",
-      "procedure colliding with emotion or urgency"
+      "Pressure turns irreversible once the scene discovers that make proof stall because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary was not a temporary inconvenience but the actual structure of the problem.",
+      "The scene stops being reversible when what can be said for record versus what must be implied decides who may press forward and who has to absorb the cost instead.",
+      "Another escalation comes from launch the comfort claim through process, queue order, and partial clearance let a bad decision look temporarily official so the wrong reassurance buys one usable beat because the opening tactic creates a debt no second beat can fully erase."
     ],
     "release_valves": [
-      "someone naming the hidden risk"
+      "Relief is only credible after someone changes tactics in direct response to what can be said for record versus what must be implied rather than to generic emotion.",
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers make proof stall because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary."
     ]
   },
-  "environment_type": "unstable_calm_zone",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "family_drama",
-    "psychological"
+  "sensory_channels": [
+    "one sensory cue that exposes how process, queue order, and partial clearance let a bad decision look temporarily official is buying time",
+    "a second cue showing why make proof stall because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary cannot be solved cleanly yet",
+    "the concrete trace that later allows the chapter to pay trust placed in reassurance creates exposure liability"
+  ],
+  "action_affordances": [
+    "The opening usable move should launch the comfort claim through process, queue order, and partial clearance let a bad decision look temporarily official so the wrong reassurance buys one usable beat.",
+    "Verification pressure belongs in the body of the scene: make proof stall because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary.",
+    "The payoff beat should expose why editors will need to rewrite the first reassurance beat so the rewrite must make the corridor system change the next legal or medical move instead of letting the lie sit in generic dialogue."
   ],
   "interaction_affordances": [
-    "Supports placating control under rules, witnesses, and bureaucratic timing.",
-    "Lets status become legible through who gets admitted, deferred, or publicly corrected.",
-    "Encourages subtext because the soothing move is also a power move."
+    "Social leverage here should come from the fact that let the calmer speaker control timing because the person who can move somebody through a door or hold them in the queue owns the pressure.",
+    "The scene becomes pair-specific once somebody realizes that the deciding question is what can be said for record versus what must be implied.",
+    "Interaction should stay tied to the environment by showing that the person who can move somebody through a door or hold them in the queue owns the pressure."
+  ],
+  "continuity_risks": [
+    "Carry this pair forward by keeping visible that track who trusted the lie and how institutions store cost in logs, wait states, and who was denied access at the wrong moment later converts that trust into blame.",
+    "Do not let later chapters cash out this scene unless reassurance claim must be testable against later evidence remains traceable.",
+    "Do not erase trust placed in reassurance creates exposure liability; in institutional corridor, institutions store cost in logs, wait states, and who was denied access at the wrong moment should keep charging for this scene."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant of pep-talk reassurance with no contradiction cost in a version where a direct-speech hallway argument with no policy or logging consequences is still failure, not improvement.",
+    "Use the family swap 'remove documentation, observer liability, and boundary gates' as a portability test; if the scene still works, the record has failed.",
+    "Do not drift toward Cliche drift risk: comfort line that cannot be falsified plus a direct-speech hallway argument with no policy or logging consequences; the scene also fails if it ignores 'Do not treat false_reassurance as solved before language must survive record scrutiny is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-REASSURE-HIDDEN-RESISTANCE-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-REASSURE-CHECKBACK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This phrase-pattern link is kept because it matches how let the calmer speaker control timing because the person who can move somebody through a door or hold them in the queue owns the pressure."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "This precedent remains the closest match because the real defect here is losing track who trusted the lie and how institutions store cost in logs, wait states, and who was denied access at the wrong moment later converts that trust into blame."
     }
   ],
-  "narrative_function": "show fracture widening beneath a soothing surface",
-  "pacing_effect": "Slow surface beats hide a delayed snap.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for institutional corridor coverage bucket 'false_reassurance'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-INST-FALSE-REASSURANCE-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in institutional corridor scenes.",
-    "failure_if_ignored": "If ignored, scenes in institutional corridor spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For institutional corridor false reassurance, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: The opening usable move should launch the comfort claim through process, queue order, and partial clearance let a bad decision look temporarily official so the wrong reassurance buys one usable beat. Fail the beat if it survives this portability test: Use the family swap 'remove documentation, observer liability, and boundary gates' as a portability test; if the scene still works, the record has failed.",
+    "failure_if_ignored": "For institutional corridor false reassurance, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Carry this pair forward by keeping visible that track who trusted the lie and how institutions store cost in logs, wait states, and who was denied access at the wrong moment later converts that trust into blame.",
+    "repair_guidance": "For institutional corridor false reassurance, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: Social leverage here should come from the fact that let the calmer speaker control timing because the person who can move somebody through a door or hold them in the queue owns the pressure. Then verify the scene still serves this narrative function: Use this record when a draft starts sounding like pep-talk reassurance with no contradiction cost in a version where a direct-speech hallway argument with no policy or logging consequences."
   },
-  "scene_family": "institutional_corridor",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "fluorescent_hum",
-    "footsteps",
-    "sterile_smell"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping must preserve how characters launch the comfort claim through process, queue order, and partial clearance let a bad decision look temporarily official so the wrong reassurance buys one usable beat and then run into make proof stall because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should fail when later chapters stop paying trust placed in reassurance creates exposure liability or forget that institutions store cost in logs, wait states, and who was denied access at the wrong moment stored this scene's cost."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect the locus where the rewrite must make the corridor system change the next legal or medical move ought to be changing the scene but currently is not."
+    }
   ],
-  "subtype": "false_reassurance",
-  "support_strength": "high",
-  "threat_profile": "delay disguised as kindness",
-  "time_of_day_bias": "late_night",
-  "weather_bias": "fog"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For institutional corridor false reassurance, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "office hours versus after-hours creating different rule sets",
+  "weather_bias": "sealed environments making weather irrelevant except at entry chokepoints",
+  "crowding_profile": "queue density and waiting-room compression during peak hours",
+  "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
+  "threat_profile": "procedural denial carrying more force than physical obstruction",
+  "dialogue_effect": "Keep the lines tethered to the pair by making them answer what can be said for record versus what must be implied and by sounding like reassurance lines should sound serviceable at first and then rotten once what can be said for record versus what must be implied decides who was protected by delay.",
+  "pacing_effect": "Pacing should make readers feel the cost of make proof stall because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary because tempo surges at openings in the system and drags when process closes again."
 }

@@ -1,128 +1,129 @@
 {
-  "authenticity_rules": [
-    "Tie each technical term to an observable state, threshold, or operator action.",
-    "Limit acronym density unless adjacent lines provide consequence-level translation."
-  ],
-  "collocations": [
-    "run diagnostics",
-    "latency spike",
-    "fallback to manual"
-  ],
-  "confusable_terms": [
-    "command directive vs operator diagnosis",
-    "academic abstraction vs mechanism explanation"
-  ],
+  "record_id": "DP-SPECULATIVE-TECHNICAL-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "speculative",
+  "subdomain": "advanced_systems_operations_and_failure_analysis",
+  "register_scope": "layered technical register for calibration, observable failure, containment, and operator decision-making in advanced systems",
+  "reader_facing_goal": "Keep systems-talk precise on baseline, calibration, and failure modes so speculative technical scenes do not read like military orders or academic abstraction.",
+  "definition": "Speculative-technical diction for scenes where operators explain mechanisms, thresholds, diagnostics, and containment choices in advanced systems rather than commanding units or theorizing concepts.",
   "core_terms": [
+    "baseline",
     "calibration",
-    "feedback loop",
     "fault cascade",
     "failsafe",
-    "operator override",
-    "latency"
+    "override",
+    "latency budget"
   ],
-  "definition": "Speculative technical diction for operators explaining mechanisms, calibrations, and failure containment in advanced systems.",
-  "density_guidance": "layered",
+  "support_terms": [
+    "sensor drift",
+    "containment loop",
+    "diagnostic trace",
+    "thermal load",
+    "rollback state"
+  ],
+  "confusable_terms": [
+    "mission directive vs system instruction",
+    "framework argument vs mechanism explanation"
+  ],
+  "terms_to_translate_for_reader": [
+    "latency budget",
+    "graceful degradation"
+  ],
+  "terms_to_avoid_or_limit": [
+    "military bark used as fake science",
+    "lore-noun clusters without observable mechanism"
+  ],
+  "insider_usage_pattern": [
+    "Insiders separate what the system is doing from what they infer is causing it, often before committing to a fix.",
+    "Technical talk moves through readings, thresholds, tolerances, and rollback options rather than through authority or prestige.",
+    "Urgency is real, but the register still sounds diagnostic: isolate, verify, reroute, contain."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should make the machine legible through visible outputs, alarms, lag, heat, or changed behavior.",
+    "Translate complex jargon by showing what the operator sees and what failure the current threshold would trigger next.",
+    "Keep explanation bounded to the active mechanism; speculative texture should clarify operation, not spawn lore drift."
+  ],
   "dialogue_usage_pattern": [
-    "Dialogue should alternate between concise diagnostics and plain-language consequence summaries.",
-    "Characters challenge assumptions by requesting readings, baselines, or replication checks.",
-    "Use collaborative problem-solving cadence instead of pure command bark."
+    "Dialogue should alternate between concise diagnostic phrasing and plain-language consequence summaries for the rest of the team.",
+    "Questions target baselines, readings, and containment options rather than rank or abstract interpretive positions.",
+    "Collaborative problem-solving matters more than command cadence; even urgent lines should sound like operators thinking through a system."
   ],
-  "domain": "speculative",
-  "downstream_uses": [
-    {
-      "guidance": "Prompt with baseline reading, fault detection, mitigation attempt, and rollback contingency beats.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Flag command-only phrasing when scene intent requires collaborative diagnostic reasoning.",
-      "use_case": "constraint_enforcement"
-    },
-    {
-      "guidance": "Repair by adding failure-mode vocabulary linked to operator decisions and system response.",
-      "use_case": "repair"
-    }
-  ],
+  "density_guidance": "layered",
   "false_note_signals": [
-    "technical lines sound like arbitrary sci-fi jargon clusters",
-    "system explanations are abstract with no mechanism or threshold"
+    "speculative technical scenes rely on cool-sounding jargon with no threshold, reading, or mechanism attached",
+    "system operators bark mission-style commands or seminar claims instead of diagnosing, verifying, and containing"
   ],
-  "family": "diction_pack",
+  "authenticity_rules": [
+    "Tie each technical term to an observable state, tolerance, or operator action so the system stays legible.",
+    "Whenever risk escalates, show the next containment or rollback decision rather than substituting generic urgency language."
+  ],
+  "collocations": [
+    "off baseline",
+    "trace the cascade",
+    "rollback before it propagates"
+  ],
+  "status_markers": [
+    "containment holding",
+    "override disputed"
+  ],
+  "tone_variants": [
+    "diagnostic-focused",
+    "strained-collaborative"
+  ],
   "genre_bias": [
     "science_fiction",
     "techno_thriller"
   ],
   "historical_or_period_notes": [
-    "Near-future engineering register with explicit operator-reader translation expectations."
-  ],
-  "insider_usage_pattern": [
-    "Insiders speak in mechanism-cause-effect chains and quantify tolerances when possible.",
-    "Operators distinguish observed symptom from inferred failure mode before acting.",
-    "Corrective action language names subsystem, threshold, and rollback path."
+    "Advanced-systems lane built to stay mechanism-first; rejects both military substitution and dreamy abstraction."
   ],
   "linked_constructs": [
     {
       "family": "voice_pack",
-      "rationale": "Research-intellectual voice supports diagnostic challenge and mechanism explanation cadence.",
       "record_id": "VP-BRT-RESEARCH-V1",
-      "relation": "tone_alignment"
+      "relation": "tone_alignment",
+      "rationale": "Research-brittle voice supports precision, model stress, and diagnostic challenge without turning the diction into pure seminar argument."
     },
     {
       "family": "repair_precedents",
-      "rationale": "World-rule medium precedent fits speculative system logic drift that remains locally repairable.",
       "record_id": "PREC-WORLD-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "relation": "repair_route",
+      "rationale": "World-rule repair fits speculative scenes that still have stakes but lose mechanism fidelity or threshold consequence."
     }
   ],
-  "narrator_usage_pattern": [
-    "Narration should translate high-density technical terms through visible system behavior and stakes.",
-    "Keep explanations bounded to the active failure mode; avoid lore dumps.",
-    "Signal uncertainty with testable hypotheses, not mystical mystery phrasing."
+  "repair_implication": {
+    "downstream_use": "Use to recover system baseline, readings, and containment choices whenever speculative scenes slip into command bark or empty jargon.",
+    "failure_if_ignored": "Advanced-system scenes become indistinguishable from military briefings or decorative sci-fi noise, breaking machine credibility.",
+    "repair_guidance": "Reinsert observable output, diagnostic inference, and the next containment decision before revising style; the system must behave like a system."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt operators through baseline, anomaly, verification, and containment so the technical register remains operationally causal."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject speculative technical passages that could sit inside a briefing room because they lack readings, thresholds, or mechanism-specific cause-and-effect."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "When the tech lane gets mushy, restore the number, the trace, the subsystem, and the rollback or failsafe decision that follows."
+    }
   ],
+  "support_strength": "high",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct speculative/advanced_systems_operations register behavior and overlap boundaries.",
-    "rights": "owned",
     "source": "repo_authored",
+    "rights": "owned",
+    "method": "staging_diction_speculative_mechanism_rewrite",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "reader_facing_goal": "Keep systems-talk precise on calibration and failure modes without becoming military command cadence.",
-  "record_id": "DP-SPECULATIVE-TECHNICAL-V1",
-  "register_scope": "high engineered register balancing precision with reader legibility",
-  "repair_implication": {
-    "downstream_use": "Use for speculative operations scenes where mechanism clarity and failure handling drive tension.",
-    "failure_if_ignored": "Speculative tech scenes become opaque jargon fog or drift into military command diction.",
-    "repair_guidance": "Restore mechanism-threshold-action triples and insert reader-legibility translations at consequence points."
-  },
-  "schema_version": "library.diction-domain-record.v1",
-  "status_markers": [
-    "systems lead exact",
-    "operator skeptical"
-  ],
-  "subdomain": "advanced_systems_operations",
-  "support_strength": "high",
-  "support_terms": [
-    "thermal drift",
-    "harmonic noise",
-    "diagnostic sweep",
-    "load ceiling",
-    "containment shell"
-  ],
-  "terms_to_avoid_or_limit": [
-    "techno-babble noun stacks",
-    "military chain-of-command commands"
-  ],
-  "terms_to_translate_for_reader": [
-    "soft lockout",
-    "graceful degradation"
-  ],
-  "tone_variants": [
-    "precise",
-    "urgent-analytic"
-  ]
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/speculative/DP-SPECULATIVE-TECHNICAL-V1.json"
+    ],
+    "notes": "Staging rewrite preserves the speculative slot and hardens it around operator diagnostics, thresholds, and containment so it cannot borrow military or academic skeletons."
+  }
 }

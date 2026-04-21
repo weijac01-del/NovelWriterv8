@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use ritual beats, entrances, and public vow points to stage the covert exchange.",
-    "Let characters exploit a seemingly ordinary object as a tactical prop.",
-    "Turn procession order and sanctioned positions into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "rank, precedence, and who can break protocol",
-  "cliche_or_taboo_signals": [
-    "Avoid cinematic spy shorthand without local space logic.",
-    "Avoid \u201cformal event\u201d shorthand unless the ritual order changes what can be said or done."
-  ],
-  "continuity_risks": [
-    "Track who saw the exchange and where the object ended up from scene to scene.",
-    "Do not lose ritual sequence, witnesses, and symbolic objects once the location changes."
-  ],
-  "crowding_profile": "moderate",
-  "definition": "Surveillance handoff in a ceremonial / formal scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Short, overdetermined lines carry extra meaning because nothing can be spoken plainly.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
+  "definition": "Ceremonial surveillance handoff is custodial transfer under protocol: oversight shifts through formal authority channels where chain-of-custody legitimacy matters as much as evidence itself.",
+  "scene_family": "ceremonial_formal",
+  "subtype": "surveillance_handoff",
+  "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because observation control transfer must own blind-window risk.",
+  "narrative_function": "Use when scene objective is to force a recognized watcher transition. The failure mode is illegitimate handoff, not mere missed observation.",
   "emotional_pressure_profile": {
-    "baseline": "controlled suspicion",
+    "baseline": "Before anyone acts, the scene is already skewed: formal order lets one speaker hold the floor long enough to redirect response, challenging out of sequence creates its own public offense before truth can be checked, and which participant can force action only because order legitimizes it are all operating before the dialogue begins.",
     "escalation_triggers": [
-      "an extra watcher arriving",
-      "protocol failure turning symbolic order into open conflict"
+      "The peak is when concessions become precedents under audience memory makes the scene's decision survive into later chapters whether the characters like it or not.",
+      "Pressure turns irreversible once the scene discovers that keep the gap invisible in the moment because challenging out of sequence creates its own public offense before truth can be checked was not a temporary inconvenience but the actual structure of the problem.",
+      "The scene stops being reversible when which participant can force action only because order legitimizes it decides who may press forward and who has to absorb the cost instead."
     ],
     "release_valves": [
-      "a plausible cover action"
+      "The only honest partial release is the one that admits what decide where coverage overlaps or breaks because formal order lets one speaker hold the floor long enough to redirect response creates a dangerous transfer window already cost and then works around it.",
+      "Relief is only credible after someone changes tactics in direct response to which participant can force action only because order legitimizes it rather than to generic emotion."
     ]
   },
-  "environment_type": "contested_threshold",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "thriller",
-    "crime"
+  "sensory_channels": [
+    "a signal unique to ceremonial-formal space that tells someone the window is closing",
+    "a material cue that makes keep the gap invisible in the moment because challenging out of sequence creates its own public offense before truth can be checked visible",
+    "the embodied sign that which participant can force action only because order legitimizes it has just shifted"
+  ],
+  "action_affordances": [
+    "Start with explicit designation of watcher authority before any transfer occurs.",
+    "First failure should be credential/ritual invalidation (wrong witness rank, missing seal, unsanctioned relay).",
+    "Close with a documented custody shift that can later be challenged as valid or void."
   ],
   "interaction_affordances": [
-    "Supports coded negotiation under formality, audience judgment, and sacred or civic expectation.",
-    "Lets status become legible through rank, precedence, and who can break protocol.",
-    "Encourages subtext because everyone knows the room is readable."
+    "Control sits with those who can certify legitimacy of transfer, including scribes and ritual officers.",
+    "Participants can stall handoff by demanding procedural completeness rather than disputing facts.",
+    "Social leverage comes from threat of declaring a transfer null and exposing all actions taken under it."
+  ],
+  "continuity_risks": [
+    "The downstream book has to keep paying for this scene through the fact that carry the custody gap forward so audience memory turns this beat into precedent rather than private misjudgment keeps the missing interval materially arguable.",
+    "The story should still be able to verify that custody timeline and gap interpretation must be preserved.",
+    "The long tail of the scene should be unseen interval ownership drives future dispute, carried forward through audience memory turns this beat into precedent rather than private misjudgment."
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject the version that still reads like frictionless handoff with uninterrupted certainty in a version where private-feeling confrontation with no ritual legitimacy pressure.",
+    "The swap 'strip ceremony and observer legitimacy from the encounter' should break causality here. If it does not, the pair is still portable.",
+    "Watch for Cliche drift risk: all-seeing surveillance myth with no transfer friction plus private-feeling confrontation with no ritual legitimacy pressure; it usually means the draft forgot 'Do not treat surveillance_handoff as solved before turn order governs who can challenge whom is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-INTERRUPT-PUBLIC-REVEAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This pairing is meant to keep which participant can force action only because order legitimizes it legible during rewrite rather than letting the scene flatten into generic subtype prose."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "The repair precedent is aimed at the exact failure where frictionless handoff with uninterrupted certainty in a version where private-feeling confrontation with no ritual legitimacy pressure returns and the room stops paying its family-specific cost."
     }
   ],
-  "narrative_function": "force subtext and misdirection during a handoff",
-  "pacing_effect": "Compression and delayed beats create stop-start momentum.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for ceremonial / formal coverage bucket 'surveillance_handoff'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in ceremonial / formal scenes.",
-    "failure_if_ignored": "If ignored, scenes in ceremonial / formal spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "Repair when handoff is represented as casual info-sharing without legitimacy chain consequences.",
+    "failure_if_ignored": "Breaks continuity of who had sanctioned watch authority, weakening later accountability scenes.",
+    "repair_guidance": "Rebuild handoff as credentialed transfer with explicit legitimacy checks and recorded custody state."
   },
-  "scene_family": "ceremonial_formal",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "ritual_sound",
-    "dress_weight",
-    "staged_visibility"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should enforce this pair-specific burden: diagnostics and prompt shaping must preserve the overlap window, the blind gap, and the later blame path under later chapters must preserve rank memory, breach cost, and precedent debt."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics should check that carry the custody gap forward so audience memory turns this beat into precedent rather than private misjudgment keeps the missing interval materially arguable and that custody timeline and gap interpretation must be preserved remains traceable later."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revision targeting should lock onto the first beat that drifts toward frictionless handoff with uninterrupted certainty in a version where private-feeling confrontation with no ritual legitimacy pressure and rebuild it around which participant can force action only because order legitimizes it."
+    }
   ],
-  "subtype": "surveillance_handoff",
-  "support_strength": "high",
-  "threat_profile": "exposure through witnesses",
-  "time_of_day_bias": "late_afternoon",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "Post-merge cleanup pass moved surveillance_handoff away from generic relay prose to ceremonial custody-legitimacy architecture."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "assembly windows and vow ceremonies near dusk",
+  "weather_bias": "weather buffered indoors but arrival rituals still expose delays",
+  "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
+  "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
+  "threat_profile": "symbolic error can trigger legal retaliation before physical force",
+  "dialogue_effect": "The dialogue field should reveal that clarifications should sound defensive because which participant can force action only because order legitimizes it has already made the missing interval a future accusation rather than defaulting to generic scene heat.",
+  "pacing_effect": "Pacing should follow the fact that tempo bends around turns of order, interruptions, and sanctioned pauses while tempo should follow overlap windows and the delayed realization of what unsanctioned speech carries public breach cost or concessions become precedents under audience memory let disappear."
 }

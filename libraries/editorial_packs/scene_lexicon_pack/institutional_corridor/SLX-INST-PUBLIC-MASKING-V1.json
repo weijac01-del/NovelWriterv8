@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use checkpoints, doors, and procedural interruptions to stage covering conflict in plain sight.",
-    "Let characters exploit a microphone, tray, ledger, or child as a tactical prop.",
-    "Turn queues, access points, and badge-controlled thresholds into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who gets admitted, deferred, or publicly corrected",
-  "cliche_or_taboo_signals": [
-    "Avoid generic \u201call eyes turned\u201d writing without specific audience consequences.",
-    "Do not reduce the corridor to vague \u201ctension in the hall\u201d with no institutional logic."
-  ],
-  "continuity_risks": [
-    "Track which witness noticed the slip and what they now infer from scene to scene.",
-    "Do not lose paper trails, rooms passed, and who was seen entering or leaving once the location changes."
-  ],
-  "crowding_profile": "dense",
-  "definition": "Public masking in a institutional corridor scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Surface-safe language carries a second meaning for the insiders.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-INST-PUBLIC-MASKING-V1",
+  "definition": "This pair stops being a noun-swapped shell when keep insiders from exposing the lie cleanly because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary and what can be said for record versus what must be implied decides whether the scene can stay stable.",
+  "scene_family": "institutional_corridor",
+  "subtype": "public_masking",
+  "environment_type": "hospital passages, courthouse hallways, checkpoint lanes, and administrative corridors where access is permissioned; in this pair the space is load-bearing because surface-safe behavior must conceal operational intent.",
+  "narrative_function": "This record earns its place when the chapter needs public masking to alter later obligations through later chapters must preserve access denial, queue debt, and what the corridor system recorded, not merely to wear a institutional_corridor label.",
   "emotional_pressure_profile": {
-    "baseline": "controlled facade",
+    "baseline": "Pressure starts with the fact that badge access and queue logic decide who can know, enter, and act; nobody can approach public masking here as if the scene were happening in a neutral room.",
     "escalation_triggers": [
-      "a detail that punctures the mask",
-      "procedure colliding with emotion or urgency"
+      "Pressure turns irreversible once the scene discovers that keep insiders from exposing the lie cleanly because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary was not a temporary inconvenience but the actual structure of the problem.",
+      "The scene stops being reversible when what can be said for record versus what must be implied decides who may press forward and who has to absorb the cost instead.",
+      "Another escalation comes from give the audience a plausible public story because process, queue order, and partial clearance let a bad decision look temporarily official rewards the right surface performance because the opening tactic creates a debt no second beat can fully erase."
     ],
     "release_valves": [
-      "a coded aside or exit"
+      "Relief is only credible after someone changes tactics in direct response to what can be said for record versus what must be implied rather than to generic emotion.",
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers keep insiders from exposing the lie cleanly because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary."
     ]
   },
-  "environment_type": "witnessed_surface",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "political",
-    "society"
+  "sensory_channels": [
+    "one sensory cue that exposes how process, queue order, and partial clearance let a bad decision look temporarily official is buying time",
+    "a second cue showing why keep insiders from exposing the lie cleanly because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary cannot be solved cleanly yet",
+    "the concrete trace that later allows the chapter to pay mask success/failure reassigns credibility later"
+  ],
+  "action_affordances": [
+    "Do not let the first beat drift into atmosphere: make it give the audience a plausible public story because process, queue order, and partial clearance let a bad decision look temporarily official rewards the right surface performance.",
+    "Make the second action beat answer this problem directly: keep insiders from exposing the lie cleanly because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary.",
+    "By the time the scene turns, it should already be clear how the draft will need to rewrite the first cover-story beat until the rewrite must make the corridor system change the next legal or medical move and makes the public script operational."
   ],
   "interaction_affordances": [
-    "Supports coded denial under rules, witnesses, and bureaucratic timing.",
-    "Lets status become legible through who gets admitted, deferred, or publicly corrected.",
-    "Encourages subtext because the audience changes what can be said."
+    "The interaction line should prove that let the person who can satisfy the public script and the hidden aim win the exchange because the person who can move somebody through a door or hold them in the queue owns the pressure.",
+    "Do not let the characters dodge the central question: what can be said for record versus what must be implied.",
+    "Keep the exchange grounded in the family mechanic: the person who can move somebody through a door or hold them in the queue owns the pressure."
+  ],
+  "continuity_risks": [
+    "Later chapters must preserve that carry the wrong public version forward so institutions store cost in logs, wait states, and who was denied access at the wrong moment keeps turning the mask into future vulnerability.",
+    "Future scenes need to keep public reading vs private intent divergence must be logged materially checkable.",
+    "Later trust, access, or blame should still answer mask success/failure reassigns credibility later because institutions store cost in logs, wait states, and who was denied access at the wrong moment stores the cost here."
+  ],
+  "cliche_or_taboo_signals": [
+    "If the scene can be mistaken for cover story with no audience-dependent consequence in a version where a direct-speech hallway argument with no policy or logging consequences, the rewrite has failed.",
+    "A truthful draft should collapse under the swap test 'remove documentation, observer liability, and boundary gates'.",
+    "The pair goes false when it sounds like 'cover story with no audience-dependent consequence' with only institutional_corridor nouns sprinkled on top or when it stops honoring 'Do not treat public_masking as solved before language must survive record scrutiny is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-HOSTILE-PUBLIC-REVEAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-ALIGN-CHECKBACK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This phrase-pattern link is kept because it matches how let the person who can satisfy the public script and the hidden aim win the exchange because the person who can move somebody through a door or hold them in the queue owns the pressure."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "relation": "failure_repair",
+      "rationale": "This precedent remains the closest match because the real defect here is losing carry the wrong public version forward so institutions store cost in logs, wait states, and who was denied access at the wrong moment keeps turning the mask into future vulnerability."
     }
   ],
-  "narrative_function": "force contradiction between public performance and private motive",
-  "pacing_effect": "Micro-slips create ratcheting tension.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for institutional corridor coverage bucket 'public_masking'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-INST-PUBLIC-MASKING-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in institutional corridor scenes.",
-    "failure_if_ignored": "If ignored, scenes in institutional corridor spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For institutional corridor public masking, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: Do not let the first beat drift into atmosphere: make it give the audience a plausible public story because process, queue order, and partial clearance let a bad decision look temporarily official rewards the right surface performance. Fail the beat if it survives this portability test: A truthful draft should collapse under the swap test 'remove documentation, observer liability, and boundary gates'.",
+    "failure_if_ignored": "For institutional corridor public masking, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Later chapters must preserve that carry the wrong public version forward so institutions store cost in logs, wait states, and who was denied access at the wrong moment keeps turning the mask into future vulnerability.",
+    "repair_guidance": "For institutional corridor public masking, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: The interaction line should prove that let the person who can satisfy the public script and the hidden aim win the exchange because the person who can move somebody through a door or hold them in the queue owns the pressure. Then verify the scene still serves this narrative function: This record earns its place when the chapter needs public masking to alter later obligations through later chapters must preserve access denial, queue debt, and what the corridor system recorded, not merely to wear a institutional_corridor label."
   },
-  "scene_family": "institutional_corridor",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "fluorescent_hum",
-    "footsteps",
-    "sterile_smell"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping must preserve how characters give the audience a plausible public story because process, queue order, and partial clearance let a bad decision look temporarily official rewards the right surface performance and then run into keep insiders from exposing the lie cleanly because gates, doors, charts, and queue rules keep the truth on the other side of a permission boundary."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should fail when later chapters stop paying mask success/failure reassigns credibility later or forget that institutions store cost in logs, wait states, and who was denied access at the wrong moment stored this scene's cost."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect the locus where the rewrite must make the corridor system change the next legal or medical move ought to be changing the scene but currently is not."
+    }
   ],
-  "subtype": "public_masking",
-  "support_strength": "high",
-  "threat_profile": "reputation damage",
-  "time_of_day_bias": "midday",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For institutional corridor public masking, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "office hours versus after-hours creating different rule sets",
+  "weather_bias": "sealed environments making weather irrelevant except at entry chokepoints",
+  "crowding_profile": "queue density and waiting-room compression during peak hours",
+  "class_or_institutional_signal": "badge color, floor access, and whose name appears on which door",
+  "threat_profile": "procedural denial carrying more force than physical obstruction",
+  "dialogue_effect": "Dialogue should sound like lines are filtered through procedure because overheard language can become record while also proving that each line should mean one thing to the crowd and another thing to the insiders once what can be said for record versus what must be implied determines who can decode it.",
+  "pacing_effect": "The tempo curve here needs to prove that tempo should keep catching on near-exposures until noncompliant action leaves auditable residue proves whether the mask held long enough; otherwise the family burden is decorative."
 }

@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use boarding, transfers, exits, and seat positioning to stage prioritizing what must be handled now.",
-    "Let characters exploit lists, bodies, debris, transport, or communications as a tactical prop.",
-    "Turn moving vehicles, narrow aisles, and timed departures into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "ticket class, control of routes, and who must stay seated",
-  "cliche_or_taboo_signals": [
-    "Avoid generic aftermath numbness when operational decisions are the point.",
-    "Avoid generic chase energy if the transit logic itself does not matter."
-  ],
-  "continuity_risks": [
-    "Track which losses, injuries, or promises were recorded from scene to scene.",
-    "Do not lose arrival times, missed stops, and what was carried on or off once the location changes."
-  ],
-  "crowding_profile": "dense",
-  "definition": "Aftershock triage in a transport / transit scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Speech becomes brutally selective around needs and blame.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-TRNS-AFTERSHOCK-TRIAGE-V1",
+  "definition": "This pair stops being a noun-swapped shell when keep the full cost invisible in the moment because the next stop, platform split, or closed door keeps the truth from being tested in the same beat and what changes when the next stop arrives decides whether the scene can stay stable.",
+  "scene_family": "transport_transit",
+  "subtype": "aftershock_triage",
+  "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure; in this pair the space is load-bearing because stabilization order must explicitly defer someone/something.",
+  "narrative_function": "Use this record when a draft starts sounding like everyone helped immediately with no sacrifice ledger in a version where an off-route conversation where timing stakes stay unchanged. The fix is not more setting nouns; the fix is that choices become irreversible at stop thresholds and exit/interrupt options depend on carriage geometry must decide what the next usable move costs.",
   "emotional_pressure_profile": {
-    "baseline": "shaken practicality",
+    "baseline": "The pair begins under strain because route clock and confined movement windows control escalation timing and because keep the full cost invisible in the moment because the next stop, platform split, or closed door keeps the truth from being tested in the same beat is already waiting in the structure of the room.",
     "escalation_triggers": [
-      "a secondary consequence surfacing",
-      "route timing creating irreversible choices"
+      "Another escalation comes from force somebody to rank losses immediately because departures, arrivals, and car splits let somebody exploit a short-lived movement window does not allow equal rescue because the opening tactic creates a debt no second beat can fully erase.",
+      "Escalation lands the moment choices become irreversible at stop thresholds breaks the clean plan somebody was relying on.",
+      "A second spike arrives when exit/interrupt options depend on carriage geometry exposes the real cost of pretending this scene can stay generic."
     ],
     "release_valves": [
-      "first stable next step"
+      "The only honest partial release is the one that admits what force somebody to rank losses immediately because departures, arrivals, and car splits let somebody exploit a short-lived movement window does not allow equal rescue already cost and then works around it.",
+      "Relief is only credible after someone changes tactics in direct response to what changes when the next stop arrives rather than to generic emotion."
     ]
   },
-  "environment_type": "post_event_recalibration",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "disaster",
-    "war"
+  "sensory_channels": [
+    "a signal unique to transport-transit node that tells someone the window is closing",
+    "a material cue that makes keep the full cost invisible in the moment because the next stop, platform split, or closed door keeps the truth from being tested in the same beat visible",
+    "the embodied sign that what changes when the next stop arrives has just shifted"
+  ],
+  "action_affordances": [
+    "The opening usable move should force somebody to rank losses immediately because departures, arrivals, and car splits let somebody exploit a short-lived movement window does not allow equal rescue.",
+    "Verification pressure belongs in the body of the scene: keep the full cost invisible in the moment because the next stop, platform split, or closed door keeps the truth from being tested in the same beat.",
+    "The payoff beat should expose why editors will need to rewrite the first ranking decision until the rewrite must make the next threshold or departure change the outcome and leaves a visible sacrifice ledger."
   ],
   "interaction_affordances": [
-    "Supports strained coordination under shared space with limited privacy and ticking routes.",
-    "Lets status become legible through ticket class, control of routes, and who must stay seated.",
-    "Encourages subtext because triage reveals values under pressure."
+    "Social leverage here should come from the fact that let authority settle on whoever can justify the next omission because the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure.",
+    "The scene becomes pair-specific once somebody realizes that the deciding question is what changes when the next stop arrives.",
+    "Interaction should stay tied to the environment by showing that the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure."
+  ],
+  "continuity_risks": [
+    "Carry this pair forward by keeping visible that carry the deferred queue forward so transit stores cost in missed windows, rotating witnesses, and the route that kept moving keeps naming who was left waiting.",
+    "Do not let later chapters cash out this scene unless deferred queue and rationale must remain visible remains traceable.",
+    "Do not erase deprioritized need accumulates downstream cost; in transport-transit node, transit stores cost in missed windows, rotating witnesses, and the route that kept moving should keep charging for this scene."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant of everyone helped immediately with no sacrifice ledger in a version where an off-route conversation where timing stakes stay unchanged is still failure, not improvement.",
+    "Use the family swap 'freeze events in a static room without arrivals/departures' as a portability test; if the scene still works, the record has failed.",
+    "Do not drift toward Cliche drift risk: heroic omnipotence that removes triage tradeoffs plus an off-route conversation where timing stakes stay unchanged; the scene also fails if it ignores 'Do not treat aftershock_triage as solved before choices become irreversible at stop thresholds is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-REPAIR-CLOCK-PRESSURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This pairing is meant to keep what changes when the next stop arrives legible during rewrite rather than letting the scene flatten into generic subtype prose."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONT-HIGH2-CASCADE-V1",
+      "relation": "failure_repair",
+      "rationale": "The repair precedent is aimed at the exact failure where everyone helped immediately with no sacrifice ledger in a version where an off-route conversation where timing stakes stay unchanged returns and the room stops paying its family-specific cost."
     }
   ],
-  "narrative_function": "separate immediate stabilization from deeper fallout",
-  "pacing_effect": "The scene alternates between clipped action and fallout realization.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for transport / transit coverage bucket 'aftershock_triage'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-TRNS-AFTERSHOCK-TRIAGE-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in transport / transit scenes.",
-    "failure_if_ignored": "If ignored, scenes in transport / transit spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For transport transit aftershock triage, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: The opening usable move should force somebody to rank losses immediately because departures, arrivals, and car splits let somebody exploit a short-lived movement window does not allow equal rescue. Fail the beat if it survives this portability test: Use the family swap 'freeze events in a static room without arrivals/departures' as a portability test; if the scene still works, the record has failed.",
+    "failure_if_ignored": "For transport transit aftershock triage, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Carry this pair forward by keeping visible that carry the deferred queue forward so transit stores cost in missed windows, rotating witnesses, and the route that kept moving keeps naming who was left waiting.",
+    "repair_guidance": "For transport transit aftershock triage, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: Social leverage here should come from the fact that let authority settle on whoever can justify the next omission because the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure. Then verify the scene still serves this narrative function: Use this record when a draft starts sounding like everyone helped immediately with no sacrifice ledger in a version where an off-route conversation where timing stakes stay unchanged."
   },
-  "scene_family": "transport_transit",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "engine_vibration",
-    "public_announcements",
-    "rhythmic_motion"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should enforce this pair-specific burden: downstream tools must preserve the ordered sacrifice, the visible queue rationale, and the later resentment under later chapters must preserve missed connections, witness turnover, and route-made blame."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics should check that carry the deferred queue forward so transit stores cost in missed windows, rotating witnesses, and the route that kept moving keeps naming who was left waiting and that deferred queue and rationale must remain visible remains traceable later."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revision targeting should lock onto the first beat that drifts toward everyone helped immediately with no sacrifice ledger in a version where an off-route conversation where timing stakes stay unchanged and rebuild it around what changes when the next stop arrives."
+    }
   ],
-  "subtype": "aftershock_triage",
-  "support_strength": "high",
-  "threat_profile": "secondary collapse if priorities are wrong",
-  "time_of_day_bias": "dawn",
-  "weather_bias": "ash_or_smoke"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For transport transit aftershock triage, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "timetable windows creating non-negotiable deadlines",
+  "weather_bias": "delays cascade through connections and multiply schedule pressure",
+  "crowding_profile": "surge compression at boarding moments, hollow between departures",
+  "class_or_institutional_signal": "ticket class, priority boarding, and platform access tiers",
+  "threat_profile": "missed connection permanently altering the available option space",
+  "dialogue_effect": "Keep the lines tethered to the pair by making them answer what changes when the next stop arrives and by sounding like spoken choices should feel like verdicts on whose need becomes postponable once what changes when the next stop arrives takes hold.",
+  "pacing_effect": "Pacing should make readers feel the cost of keep the full cost invisible in the moment because the next stop, platform split, or closed door keeps the truth from being tested in the same beat because tempo accelerates toward thresholds and collapses after the threshold is missed."
 }

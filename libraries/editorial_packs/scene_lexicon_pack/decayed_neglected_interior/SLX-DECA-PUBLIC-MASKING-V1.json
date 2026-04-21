@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use unsafe footing, hidden corners, and broken utilities to stage covering conflict in plain sight.",
-    "Let characters exploit a microphone, tray, ledger, or child as a tactical prop.",
-    "Turn obstructed paths and collapse risk into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who can tolerate the ruin and who cannot",
-  "cliche_or_taboo_signals": [
-    "Avoid generic \u201call eyes turned\u201d writing without specific audience consequences.",
-    "Do not use ruin as texture wallpaper without operational hazards."
-  ],
-  "continuity_risks": [
-    "Track which witness noticed the slip and what they now infer from scene to scene.",
-    "Do not lose damage patterns, traces of prior occupants, and compromised exits once the location changes."
-  ],
-  "crowding_profile": "dense",
-  "definition": "Public masking in a decayed / neglected interior scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Surface-safe language carries a second meaning for the insiders.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DECA-PUBLIC-MASKING-V1",
+  "definition": "Write public masking in decayed-neglected interior as a scene where give the audience a plausible public story because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable rewards the right surface performance; otherwise the family burden never actually changes outcome.",
+  "scene_family": "decayed_neglected_interior",
+  "subtype": "public_masking",
+  "environment_type": "condemned rooms, abandoned service floors, failing basements, and neglected interiors where infrastructure cannot be trusted; in this pair the space is load-bearing because surface-safe behavior must conceal operational intent.",
+  "narrative_function": "Bring this pair in once the scene needs surface-safe behavior must conceal operational intent but the room's real question is which option disappears first when infrastructure fails. If the swap 'replace failing infrastructure with stable fully serviced interior' leaves the same outcome standing, the draft is still fake-portable.",
   "emotional_pressure_profile": {
-    "baseline": "controlled facade",
+    "baseline": "Before anyone acts, the scene is already skewed: collapse, darkness, and failing utilities make bad choices look temporarily unavoidable, the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly, and which option disappears first when infrastructure fails are all operating before the dialogue begins.",
     "escalation_triggers": [
-      "a detail that punctures the mask",
-      "the space threatening to expose what was buried"
+      "The peak is when delays compound because tools/utilities fail makes the scene's decision survive into later chapters whether the characters like it or not.",
+      "Pressure turns irreversible once the scene discovers that keep insiders from exposing the lie cleanly because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly was not a temporary inconvenience but the actual structure of the problem.",
+      "The scene stops being reversible when which option disappears first when infrastructure fails decides who may press forward and who has to absorb the cost instead."
     ],
     "release_valves": [
-      "a coded aside or exit"
+      "The only honest partial release is the one that admits what give the audience a plausible public story because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable rewards the right surface performance already cost and then works around it.",
+      "Relief is only credible after someone changes tactics in direct response to which option disappears first when infrastructure fails rather than to generic emotion."
     ]
   },
-  "environment_type": "witnessed_surface",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "political",
-    "society"
+  "sensory_channels": [
+    "a signal unique to decayed-neglected interior that tells someone the window is closing",
+    "a material cue that makes keep insiders from exposing the lie cleanly because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly visible",
+    "the embodied sign that which option disappears first when infrastructure fails has just shifted"
+  ],
+  "action_affordances": [
+    "Start the scene where characters have to give the audience a plausible public story because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable rewards the right surface performance, not where they merely describe the pressure.",
+    "The record fails if the draft skips the fact that keep insiders from exposing the lie cleanly because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly.",
+    "The scene's turn should leave behind a concrete defect unless the draft can already rewrite the first cover-story beat until the rewrite must make the failing room change which tactic survives the next minute and makes the public script operational."
   ],
   "interaction_affordances": [
-    "Supports coded denial under shame, abandonment, and hidden history.",
-    "Lets status become legible through who can tolerate the ruin and who cannot.",
-    "Encourages subtext because the audience changes what can be said."
+    "Let authority redistribute according to let the person who can satisfy the public script and the hidden aim win the exchange because who knows the working route or surviving tool decides who can press the others.",
+    "Write one interaction pivot that only works because the room keeps asking which option disappears first when infrastructure fails.",
+    "The social geometry is wrong unless the scene keeps proving that who knows the working route or surviving tool decides who can press the others."
+  ],
+  "continuity_risks": [
+    "The downstream book has to keep paying for this scene through the fact that carry the wrong public version forward so broken infrastructure stores cost in damaged access, lost time, and salvage scars keeps turning the mask into future vulnerability.",
+    "The story should still be able to verify that public reading vs private intent divergence must be logged.",
+    "The long tail of the scene should be mask success/failure reassigns credibility later, carried forward through broken infrastructure stores cost in damaged access, lost time, and salvage scars."
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject the version that still reads like cover story with no audience-dependent consequence in a version where a cosmetically grim scene where all tactics still work cleanly.",
+    "The swap 'replace failing infrastructure with stable fully serviced interior' should break causality here. If it does not, the pair is still portable.",
+    "Watch for Cliche drift risk: generic deception scene where everyone already knows the truth plus a cosmetically grim scene where all tactics still work cleanly; it usually means the draft forgot 'Do not treat public_masking as solved before pathing and timing obey structural risk is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-HOSTILE-PUBLIC-REVEAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-ALIGN-AFTERMATH-LEDGER-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This pairing is meant to keep which option disappears first when infrastructure fails legible during rewrite rather than letting the scene flatten into generic subtype prose."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "relation": "failure_repair",
+      "rationale": "The repair precedent is aimed at the exact failure where cover story with no audience-dependent consequence in a version where a cosmetically grim scene where all tactics still work cleanly returns and the room stops paying its family-specific cost."
     }
   ],
-  "narrative_function": "force contradiction between public performance and private motive",
-  "pacing_effect": "Micro-slips create ratcheting tension.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for decayed / neglected interior coverage bucket 'public_masking'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-DECA-PUBLIC-MASKING-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in decayed / neglected interior scenes.",
-    "failure_if_ignored": "If ignored, scenes in decayed / neglected interior spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For decayed neglected interior public masking, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: Start the scene where characters have to give the audience a plausible public story because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable rewards the right surface performance, not where they merely describe the pressure. Fail the beat if it survives this portability test: The swap 'replace failing infrastructure with stable fully serviced interior' should break causality here.",
+    "failure_if_ignored": "For decayed neglected interior public masking, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: The downstream book has to keep paying for this scene through the fact that carry the wrong public version forward so broken infrastructure stores cost in damaged access, lost time, and salvage scars keeps turning the mask into future vulnerability.",
+    "repair_guidance": "For decayed neglected interior public masking, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: Let authority redistribute according to let the person who can satisfy the public script and the hidden aim win the exchange because who knows the working route or surviving tool decides who can press the others. Then verify the scene still serves this narrative function: Bring this pair in once the scene needs surface-safe behavior must conceal operational intent but the room's real question is which option disappears first when infrastructure fails."
   },
-  "scene_family": "decayed_neglected_interior",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "dust",
-    "water_damage",
-    "structural_creak"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should enforce this pair-specific burden: downstream consumers must preserve the cover story, the hidden signal, and who bought the wrong version under later chapters must inherit path failure, missing tools, and room-made scarcity."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics should check that carry the wrong public version forward so broken infrastructure stores cost in damaged access, lost time, and salvage scars keeps turning the mask into future vulnerability and that public reading vs private intent divergence must be logged remains traceable later."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revision targeting should lock onto the first beat that drifts toward cover story with no audience-dependent consequence in a version where a cosmetically grim scene where all tactics still work cleanly and rebuild it around which option disappears first when infrastructure fails."
+    }
   ],
-  "subtype": "public_masking",
-  "support_strength": "high",
-  "threat_profile": "reputation damage",
-  "time_of_day_bias": "midday",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For decayed neglected interior public masking, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "late afternoon light exposing structural damage otherwise hidden",
+  "weather_bias": "rain accelerates collapse risk and conceals sound",
+  "crowding_profile": "isolation punctuated by uncertain occupation nearby",
+  "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
+  "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
+  "dialogue_effect": "The dialogue field should reveal that each line should mean one thing to the crowd and another thing to the insiders once which option disappears first when infrastructure fails determines who can decode it rather than defaulting to generic scene heat.",
+  "pacing_effect": "Pacing should follow the fact that tempo lurches whenever the room removes an option the characters were counting on while tempo should keep catching on near-exposures until delays compound because tools/utilities fail proves whether the mask held long enough."
 }

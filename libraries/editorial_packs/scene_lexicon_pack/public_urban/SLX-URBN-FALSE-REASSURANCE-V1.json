@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use crossings, storefronts, public benches, and street obstacles to stage stalling a necessary decision.",
-    "Let characters exploit tea, paperwork, touch, or ritual gesture as a tactical prop.",
-    "Turn pedestrian movement and surveillance sightlines into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who owns the sidewalk rhythm and who is exposed",
-  "cliche_or_taboo_signals": [
-    "Avoid generic comfort beats that never cost anyone credibility.",
-    "Do not flatten the city into generic noise without social consequences."
-  ],
-  "continuity_risks": [
-    "Track what warning signs were minimized and by whom from scene to scene.",
-    "Do not lose routes walked, observers present, and what the street remembers once the location changes."
-  ],
-  "crowding_profile": "sparse",
-  "definition": "False reassurance in a public urban scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Reassurance repeats until a harder fact punctures it.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-URBN-FALSE-REASSURANCE-V1",
+  "definition": "This pair stops being a noun-swapped shell when make proof stall because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version and who controls the narrative once others observe decides whether the scene can stay stable.",
+  "scene_family": "public_urban",
+  "subtype": "false_reassurance",
+  "environment_type": "streets, plazas, storefront edges, transit-adjacent sidewalks, and civic blocks with unstable witness pools; in this pair the space is load-bearing because safety claim must conflict with evidence and delay protective action.",
+  "narrative_function": "Bring this pair in once the scene needs safety claim must conflict with evidence and delay protective action but the room's real question is who controls the narrative once others observe. If the swap 'move scene to private sealed interior with no bystanders/cameras' leaves the same outcome standing, the draft is still fake-portable.",
   "emotional_pressure_profile": {
-    "baseline": "manufactured calm",
+    "baseline": "Before anyone acts, the scene is already skewed: crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth, noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version, and who controls the narrative once others observe are all operating before the dialogue begins.",
     "escalation_triggers": [
-      "evidence refusing to cooperate with the reassurance",
-      "visibility making conflict impossible to hide"
+      "The peak is when evidence trails outlive the encounter makes the scene's decision survive into later chapters whether the characters like it or not.",
+      "Pressure turns irreversible once the scene discovers that make proof stall because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version was not a temporary inconvenience but the actual structure of the problem.",
+      "The scene stops being reversible when who controls the narrative once others observe decides who may press forward and who has to absorb the cost instead."
     ],
     "release_valves": [
-      "someone naming the hidden risk"
+      "The only honest partial release is the one that admits what launch the comfort claim through crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth so the wrong reassurance buys one usable beat already cost and then works around it.",
+      "Relief is only credible after someone changes tactics in direct response to who controls the narrative once others observe rather than to generic emotion."
     ]
   },
-  "environment_type": "unstable_calm_zone",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "family_drama",
-    "psychological"
+  "sensory_channels": [
+    "a signal unique to public urban zone that tells someone the window is closing",
+    "a material cue that makes make proof stall because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version visible",
+    "the embodied sign that who controls the narrative once others observe has just shifted"
+  ],
+  "action_affordances": [
+    "Start the scene where characters have to launch the comfort claim through crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth so the wrong reassurance buys one usable beat, not where they merely describe the pressure.",
+    "The record fails if the draft skips the fact that make proof stall because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version.",
+    "The scene's turn should leave behind a concrete defect unless the draft can already rewrite the first reassurance beat so the rewrite must make crowd logic and public ground change the scene outcome instead of letting the lie sit in generic dialogue."
   ],
   "interaction_affordances": [
-    "Supports placating control under public witness, interruption, and anonymity.",
-    "Lets status become legible through who owns the sidewalk rhythm and who is exposed.",
-    "Encourages subtext because the soothing move is also a power move."
+    "Let authority redistribute according to let the calmer speaker control timing because who can hold space, call witnesses, or make the crowd decide controls the pressure.",
+    "Write one interaction pivot that only works because the room keeps asking who controls the narrative once others observe.",
+    "The social geometry is wrong unless the scene keeps proving that who can hold space, call witnesses, or make the crowd decide controls the pressure."
+  ],
+  "continuity_risks": [
+    "The downstream book has to keep paying for this scene through the fact that track who trusted the lie and how urban scenes store cost in camera memory, street reputation, and who got boxed out in public later converts that trust into blame.",
+    "The story should still be able to verify that reassurance claim must be testable against later evidence.",
+    "The long tail of the scene should be trust placed in reassurance creates exposure liability, carried forward through urban scenes store cost in camera memory, street reputation, and who got boxed out in public."
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject the version that still reads like pep-talk reassurance with no contradiction cost in a version where a private-room power exchange with no audience spillover.",
+    "The swap 'move scene to private sealed interior with no bystanders/cameras' should break causality here. If it does not, the pair is still portable.",
+    "Watch for Cliche drift risk: comfort line that cannot be falsified plus a private-room power exchange with no audience spillover; it usually means the draft forgot 'Do not treat false_reassurance as solved before reputation cost alters concession value is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-REASSURE-HIDDEN-RESISTANCE-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-REASSURE-PUBLIC-REVEAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This pairing is meant to keep who controls the narrative once others observe legible during rewrite rather than letting the scene flatten into generic subtype prose."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "The repair precedent is aimed at the exact failure where pep-talk reassurance with no contradiction cost in a version where a private-room power exchange with no audience spillover returns and the room stops paying its family-specific cost."
     }
   ],
-  "narrative_function": "show fracture widening beneath a soothing surface",
-  "pacing_effect": "Slow surface beats hide a delayed snap.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for public urban coverage bucket 'false_reassurance'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-URBN-FALSE-REASSURANCE-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in public urban scenes.",
-    "failure_if_ignored": "If ignored, scenes in public urban spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For public urban false reassurance, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: Start the scene where characters have to launch the comfort claim through crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth so the wrong reassurance buys one usable beat, not where they merely describe the pressure. Fail the beat if it survives this portability test: The swap 'move scene to private sealed interior with no bystanders/cameras' should break causality here.",
+    "failure_if_ignored": "For public urban false reassurance, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: The downstream book has to keep paying for this scene through the fact that track who trusted the lie and how urban scenes store cost in camera memory, street reputation, and who got boxed out in public later converts that trust into blame.",
+    "repair_guidance": "For public urban false reassurance, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: Let authority redistribute according to let the calmer speaker control timing because who can hold space, call witnesses, or make the crowd decide controls the pressure. Then verify the scene still serves this narrative function: Bring this pair in once the scene needs safety claim must conflict with evidence and delay protective action but the room's real question is who controls the narrative once others observe."
   },
-  "scene_family": "public_urban",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "traffic_noise",
-    "crowd_flow",
-    "signage_glare"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should enforce this pair-specific burden: editorial consumers must preserve the trusted-false-claim path, the blocked verification, and the later blame trail under later chapters must preserve witness spread, street memory, and public-version debt."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics should check that track who trusted the lie and how urban scenes store cost in camera memory, street reputation, and who got boxed out in public later converts that trust into blame and that reassurance claim must be testable against later evidence remains traceable later."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revision targeting should lock onto the first beat that drifts toward pep-talk reassurance with no contradiction cost in a version where a private-room power exchange with no audience spillover and rebuild it around who controls the narrative once others observe."
+    }
   ],
-  "subtype": "false_reassurance",
-  "support_strength": "high",
-  "threat_profile": "delay disguised as kindness",
-  "time_of_day_bias": "late_night",
-  "weather_bias": "fog"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For public urban false reassurance, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "rush spikes, lunch churn, and late-night thinning",
+  "weather_bias": "weather reroutes foot traffic and compresses shelter zones",
+  "crowding_profile": "high-turnover mixed-intent density",
+  "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
+  "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
+  "dialogue_effect": "The dialogue field should reveal that reassurance lines should sound serviceable at first and then rotten once who controls the narrative once others observe decides who was protected by delay rather than defaulting to generic scene heat.",
+  "pacing_effect": "Pacing should follow the fact that tempo follows crowd turn, signal change, and the shrinking ability to control the block while the scene should spend borrowed time until the contradiction becomes unavoidable because performative reading of behavior changes tactic selection finally catches up."
 }

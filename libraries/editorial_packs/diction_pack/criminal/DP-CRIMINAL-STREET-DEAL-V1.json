@@ -1,128 +1,129 @@
 {
-  "authenticity_rules": [
-    "Tie jargon to transaction mechanics: quantity, timing, route, or enforcement risk.",
-    "Reserve threats for moments attached to breached terms or disrespect signals."
-  ],
-  "collocations": [
-    "run it clean",
-    "short money now",
-    "missed the window"
-  ],
-  "confusable_terms": [
-    "favor debt vs paid debt",
-    "warning vs invitation"
-  ],
+  "record_id": "DP-CRIMINAL-STREET-DEAL-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "criminal",
+  "subdomain": "street_level_dealmaking_and_liability",
+  "register_scope": "lean transactional register for handoff risk, quantity disputes, and logistics under threat",
+  "reader_facing_goal": "Keep deal scenes compressed, distrustful, and logistics-aware so criminal exchange stays about liability and movement, not generic swagger.",
+  "definition": "Criminal street-deal diction for scenes where contraband, cash, timing, and enforcement risk are negotiated in compressed signals rather than in social-patronage language.",
   "core_terms": [
     "drop",
     "weight",
     "heat",
-    "short money",
+    "clean money",
     "runner",
-    "clean route"
+    "pickup point"
   ],
-  "definition": "Street deal diction for volatile exchanges where pricing, risk, and disrespect detection are immediate survival signals.",
-  "density_guidance": "lean",
+  "support_terms": [
+    "burner",
+    "stash car",
+    "fronted product",
+    "lookout",
+    "shorted bag"
+  ],
+  "confusable_terms": [
+    "social favor debt vs cash liability",
+    "status greeting vs transaction threat"
+  ],
+  "terms_to_translate_for_reader": [
+    "re-up",
+    "fronted"
+  ],
+  "terms_to_avoid_or_limit": [
+    "movie-boss monologues",
+    "generic hype slang detached from timing or quantity"
+  ],
+  "insider_usage_pattern": [
+    "Insiders test competence through compressed logistics terms that assume everyone already knows quantity, route, and risk.",
+    "Threats are often implied through changed times, altered pickup points, and questions about who vouched for whom.",
+    "Respect is measured in delivered weight, clean exits, and whether promises cash out on schedule."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should decode coded talk by showing what can be seized, who can run, and where the exchange can break.",
+    "Keep attention on movement, distance, and enforcement exposure rather than on glamour or swagger spectacle.",
+    "Short sensory details should sharpen distrust: headlights, hands, pockets, routes, exits."
+  ],
   "dialogue_usage_pattern": [
-    "Dialogue should bargain in clipped fragments with little explicit explanation.",
-    "Characters probe for disrespect by repeating numbers, names, and prior promises.",
-    "Let silence, pauses, and abrupt topic shifts carry threat pressure."
+    "Dialogue should bargain in clipped fragments with numbers, routes, and liability checks surfacing faster than emotion names.",
+    "Repetition belongs on amounts, names, and promised timing because those are the stress points of the deal.",
+    "Hard threats should arrive only once a term is breached, a bag is short, or a runner is compromised."
   ],
-  "domain": "criminal",
-  "downstream_uses": [
-    {
-      "guidance": "Prompt with transaction beats: quote, counter, trust check, and exit-plan pressure.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Reject swagger monologues that omit logistics, stakes, or coded consequence language.",
-      "use_case": "constraint_enforcement"
-    },
-    {
-      "guidance": "Repair by restoring coded threat markers tied to timing breaches and route insecurity.",
-      "use_case": "repair"
-    }
-  ],
+  "density_guidance": "lean",
   "false_note_signals": [
-    "everyone delivers witty banter while danger stays abstract",
-    "criminal speech sounds like generic street-hype bravado"
+    "criminal scenes rely on attitude slang while never naming route, weight, cash state, or exposure risk",
+    "street-power introduction language replaces transaction mechanics and makes the scene feel like brokerage instead of a deal"
   ],
-  "family": "diction_pack",
+  "authenticity_rules": [
+    "Tie jargon to quantity, timing, route control, or enforcement exposure every time it appears.",
+    "Keep threat language contingent on a breached term or visible liability, not as default swagger decoration."
+  ],
+  "collocations": [
+    "count it again",
+    "the route changed",
+    "keep it clean"
+  ],
+  "status_markers": [
+    "bag checked",
+    "runner doubted"
+  ],
+  "tone_variants": [
+    "cold-paranoid",
+    "compressed-hostile"
+  ],
   "genre_bias": [
     "crime_thriller",
     "urban_noir"
   ],
   "historical_or_period_notes": [
-    "Contemporary illicit-market street exchanges."
-  ],
-  "insider_usage_pattern": [
-    "Insiders compress terms to test competence and loyalty in seconds.",
-    "Threats are implied through logistics: route changes, missing runners, shifted pickup time.",
-    "Respect is measured by punctuality, amount, and who vouches."
+    "Contemporary street-level transactional diction; does not stand in for broader neighborhood power speech."
   ],
   "linked_constructs": [
     {
       "family": "voice_pack",
-      "rationale": "Volatile dominance voice supports clipped bargaining and disrespect detection cues.",
       "record_id": "VP-VOL-GANG-V1",
-      "relation": "tone_alignment"
+      "relation": "tone_alignment",
+      "rationale": "Gang volatility voice fits the hair-trigger respect tests and short-fuse liability pressure embedded in deal talk."
     },
     {
       "family": "repair_precedents",
-      "rationale": "High public diction precedent applies when criminal register is visibly caricatured on-page.",
       "record_id": "PREC-DICT-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "relation": "repair_route",
+      "rationale": "High-public diction repair is needed when a transaction scene loses its hard logistics and becomes performative street noise in view of others."
     }
   ],
-  "narrator_usage_pattern": [
-    "Narration should decode coded deal language through immediate risk and consequence.",
-    "Keep exposition tied to logistics: location, time window, and who controls exit paths.",
-    "Avoid glamor framing; render tension through distrust and contingency."
+  "repair_implication": {
+    "downstream_use": "Use when scenes must recover contraband mechanics, timing pressure, and liability language in criminal exchanges.",
+    "failure_if_ignored": "Deal scenes flatten into generic menace and become indistinguishable from neighborhood power politics.",
+    "repair_guidance": "Restore amount, route, exposure, and promise-breach language first; then let threat emerge from the transaction rather than from posture."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt criminal exchange through amount dispute, route risk, and exit control so every line knows what can be lost or seized."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Fail scenes that use “street” color without any quantity, timing, or enforcement mechanics anchoring the talk."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "When deal prose gets theatrical, reinsert the pickup-point argument, the liability check, and the moment someone verifies the bag or the cash."
+    }
   ],
+  "support_strength": "high",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct criminal/street_level_dealmaking register behavior and overlap boundaries.",
-    "rights": "owned",
     "source": "repo_authored",
+    "rights": "owned",
+    "method": "staging_diction_criminal_liability_rewrite",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "reader_facing_goal": "Keep deal scenes compressed, distrustful, and logistics-aware without swagger caricature.",
-  "record_id": "DP-CRIMINAL-STREET-DEAL-V1",
-  "register_scope": "lean high-pressure transactional register with coded threat",
-  "repair_implication": {
-    "downstream_use": "Use for high-risk exchange scenes where transactional compression and distrust shape every line.",
-    "failure_if_ignored": "Deal dialogue turns into generic tough talk and loses operational risk texture.",
-    "repair_guidance": "Rewrite around quantity-time-route stakes and coded disrespect checks before adding flavor terms."
-  },
-  "schema_version": "library.diction-domain-record.v1",
-  "status_markers": [
-    "trusted runner",
-    "burned contact"
-  ],
-  "subdomain": "street_level_dealmaking",
-  "support_strength": "high",
-  "support_terms": [
-    "spotter",
-    "fronted",
-    "cut",
-    "stash",
-    "burned line"
-  ],
-  "terms_to_avoid_or_limit": [
-    "movie-gangster catchphrases",
-    "gratuitous profanity padding"
-  ],
-  "terms_to_translate_for_reader": [
-    "hot product",
-    "fronted weight"
-  ],
-  "tone_variants": [
-    "compressed",
-    "predatory"
-  ]
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/criminal/DP-CRIMINAL-STREET-DEAL-V1.json"
+    ],
+    "notes": "Staging rewrite keeps the governed criminal slot but sharpens it around quantity, route, and enforcement liability so it no longer shadows the street-informal-power lane."
+  }
 }

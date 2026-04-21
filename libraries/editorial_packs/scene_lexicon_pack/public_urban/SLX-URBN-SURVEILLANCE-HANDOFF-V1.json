@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use crossings, storefronts, public benches, and street obstacles to stage the covert exchange.",
-    "Let characters exploit a seemingly ordinary object as a tactical prop.",
-    "Turn pedestrian movement and surveillance sightlines into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who owns the sidewalk rhythm and who is exposed",
-  "cliche_or_taboo_signals": [
-    "Avoid cinematic spy shorthand without local space logic.",
-    "Do not flatten the city into generic noise without social consequences."
-  ],
-  "continuity_risks": [
-    "Track who saw the exchange and where the object ended up from scene to scene.",
-    "Do not lose routes walked, observers present, and what the street remembers once the location changes."
-  ],
-  "crowding_profile": "moderate",
-  "definition": "Surveillance handoff in a public urban scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Short, overdetermined lines carry extra meaning because nothing can be spoken plainly.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
+  "definition": "This pair stops being a noun-swapped shell when keep the gap invisible in the moment because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version and who controls the narrative once others observe decides whether the scene can stay stable.",
+  "scene_family": "public_urban",
+  "subtype": "surveillance_handoff",
+  "environment_type": "streets, plazas, storefront edges, transit-adjacent sidewalks, and civic blocks with unstable witness pools; in this pair the space is load-bearing because observation control transfer must own blind-window risk.",
+  "narrative_function": "Bring this pair in once the scene needs observation control transfer must own blind-window risk but the room's real question is who controls the narrative once others observe. If the swap 'move scene to private sealed interior with no bystanders/cameras' leaves the same outcome standing, the draft is still fake-portable.",
   "emotional_pressure_profile": {
-    "baseline": "controlled suspicion",
+    "baseline": "Before anyone acts, the scene is already skewed: crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth, noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version, and who controls the narrative once others observe are all operating before the dialogue begins.",
     "escalation_triggers": [
-      "an extra watcher arriving",
-      "visibility making conflict impossible to hide"
+      "Escalation lands the moment reputation cost alters concession value breaks the clean plan somebody was relying on.",
+      "A second spike arrives when performative reading of behavior changes tactic selection exposes the real cost of pretending this scene can stay generic.",
+      "The peak is when evidence trails outlive the encounter makes the scene's decision survive into later chapters whether the characters like it or not."
     ],
     "release_valves": [
-      "a plausible cover action"
+      "Relief is only credible after someone changes tactics in direct response to who controls the narrative once others observe rather than to generic emotion.",
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers keep the gap invisible in the moment because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version."
     ]
   },
-  "environment_type": "contested_threshold",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "thriller",
-    "crime"
+  "sensory_channels": [
+    "one sensory cue that exposes how crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth is buying time",
+    "a second cue showing why keep the gap invisible in the moment because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version cannot be solved cleanly yet",
+    "the concrete trace that later allows the chapter to pay unseen interval ownership drives future dispute"
+  ],
+  "action_affordances": [
+    "Start the scene where characters have to decide where coverage overlaps or breaks because crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth creates a dangerous transfer window, not where they merely describe the pressure.",
+    "The record fails if the draft skips the fact that keep the gap invisible in the moment because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version.",
+    "The scene's turn should leave behind a concrete defect unless the draft can already rewrite the transfer beat until the rewrite must make crowd logic and public ground change the scene outcome and makes the blind interval load-bearing."
   ],
   "interaction_affordances": [
-    "Supports coded negotiation under public witness, interruption, and anonymity.",
-    "Lets status become legible through who owns the sidewalk rhythm and who is exposed.",
-    "Encourages subtext because everyone knows the room is readable."
+    "Let authority redistribute according to let the person who can define the handoff record control blame because who can hold space, call witnesses, or make the crowd decide controls the pressure.",
+    "Write one interaction pivot that only works because the room keeps asking who controls the narrative once others observe.",
+    "The social geometry is wrong unless the scene keeps proving that who can hold space, call witnesses, or make the crowd decide controls the pressure."
+  ],
+  "continuity_risks": [
+    "The downstream book has to keep paying for this scene through the fact that carry the custody gap forward so urban scenes store cost in camera memory, street reputation, and who got boxed out in public keeps the missing interval materially arguable.",
+    "The story should still be able to verify that custody timeline and gap interpretation must be preserved.",
+    "The long tail of the scene should be unseen interval ownership drives future dispute, carried forward through urban scenes store cost in camera memory, street reputation, and who got boxed out in public."
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject the version that still reads like frictionless handoff with uninterrupted certainty in a version where a private-room power exchange with no audience spillover.",
+    "The swap 'move scene to private sealed interior with no bystanders/cameras' should break causality here. If it does not, the pair is still portable.",
+    "Watch for Cliche drift risk: all-seeing surveillance myth with no transfer friction plus a private-room power exchange with no audience spillover; it usually means the draft forgot 'Do not treat surveillance_handoff as solved before reputation cost alters concession value is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-INTERRUPT-PUBLIC-REVEAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This phrase-pattern link is kept because it matches how let the person who can define the handoff record control blame because who can hold space, call witnesses, or make the crowd decide controls the pressure."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "This precedent remains the closest match because the real defect here is losing carry the custody gap forward so urban scenes store cost in camera memory, street reputation, and who got boxed out in public keeps the missing interval materially arguable."
     }
   ],
-  "narrative_function": "force subtext and misdirection during a handoff",
-  "pacing_effect": "Compression and delayed beats create stop-start momentum.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for public urban coverage bucket 'surveillance_handoff'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-URBN-SURVEILLANCE-HANDOFF-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in public urban scenes.",
-    "failure_if_ignored": "If ignored, scenes in public urban spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For public urban surveillance handoff, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: Start the scene where characters have to decide where coverage overlaps or breaks because crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth creates a dangerous transfer window, not where they merely describe the pressure. Fail the beat if it survives this portability test: The swap 'move scene to private sealed interior with no bystanders/cameras' should break causality here.",
+    "failure_if_ignored": "For public urban surveillance handoff, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: The downstream book has to keep paying for this scene through the fact that carry the custody gap forward so urban scenes store cost in camera memory, street reputation, and who got boxed out in public keeps the missing interval materially arguable.",
+    "repair_guidance": "For public urban surveillance handoff, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: Let authority redistribute according to let the person who can define the handoff record control blame because who can hold space, call witnesses, or make the crowd decide controls the pressure. Then verify the scene still serves this narrative function: Bring this pair in once the scene needs observation control transfer must own blind-window risk but the room's real question is who controls the narrative once others observe."
   },
-  "scene_family": "public_urban",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "traffic_noise",
-    "crowd_flow",
-    "signage_glare"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping must preserve how characters decide where coverage overlaps or breaks because crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth creates a dangerous transfer window and then run into keep the gap invisible in the moment because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should fail when later chapters stop paying unseen interval ownership drives future dispute or forget that urban scenes store cost in camera memory, street reputation, and who got boxed out in public stored this scene's cost."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect the locus where the rewrite must make crowd logic and public ground change the scene outcome ought to be changing the scene but currently is not."
+    }
   ],
-  "subtype": "surveillance_handoff",
-  "support_strength": "high",
-  "threat_profile": "exposure through witnesses",
-  "time_of_day_bias": "late_afternoon",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For public urban surveillance handoff, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "rush spikes, lunch churn, and late-night thinning",
+  "weather_bias": "weather reroutes foot traffic and compresses shelter zones",
+  "crowding_profile": "high-turnover mixed-intent density",
+  "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
+  "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
+  "dialogue_effect": "The dialogue field should reveal that clarifications should sound defensive because who controls the narrative once others observe has already made the missing interval a future accusation rather than defaulting to generic scene heat.",
+  "pacing_effect": "Pacing should follow the fact that tempo follows crowd turn, signal change, and the shrinking ability to control the block while tempo should follow overlap windows and the delayed realization of what performative reading of behavior changes tactic selection or evidence trails outlive the encounter let disappear."
 }

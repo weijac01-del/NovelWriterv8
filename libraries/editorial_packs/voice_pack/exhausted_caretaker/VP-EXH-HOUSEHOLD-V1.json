@@ -1,112 +1,112 @@
 {
-  "archetype_label": "Exhausted caretaker \u2014 household steward",
-  "cadence_profile": {
-    "interruption_style": "interrupts to prevent harm",
-    "pause_style": "breathy pauses from depletion",
-    "sentence_shape": "practical lines with fatigue drag",
-    "turn_length_bias": "medium"
-  },
-  "definition": "Exhausted caretaker \u2014 household steward is a reusable voice-control record for nurses, parents, stewards, and protectors running on too little rest with recognizable rhythm, status behavior, and failure modes.",
-  "dialogue_markers": [
-    "practical reminders",
-    "fatigued corrections",
-    "protective scolding"
-  ],
-  "directness_profile": "Direct when safety is at stake, soft only when time allows.",
-  "downstream_uses": [
-    {
-      "guidance": "Constrain dialogue and interiority generation to the archetype markers.",
-      "use_case": "controlled_generation"
+    "archetype_label": "Exhausted caretaker — family anchor",
+    "cadence_profile": {
+        "interruption_style": "deadline reminders interruptions under pressure",
+        "pause_style": "care-check interruptions pauses when recalibrating",
+        "sentence_shape": "chore-sequencing directives with clipped follow-through",
+        "turn_length_bias": "brief under urgency, extends only for risk framing"
     },
-    {
-      "guidance": "Check for false-note signals when characters lose archetype integrity.",
-      "use_case": "diagnostics"
+    "definition": "Exhausted caretaker — family anchor is a reusable voice-control record for domestic crisis management with chronic emotional labor overload with distinct cadence, social pressure behavior, and failure modes.",
+    "dialogue_markers": [
+        "chore-sequencing directives",
+        "care-check interruptions",
+        "deadline reminders"
+    ],
+    "directness_profile": "Household exhausted voice: care through routine under depletion.",
+    "downstream_uses": [
+        {
+            "guidance": "The generation pass should sound like domestic crisis management with chronic emotional labor overload, not a generic archetype. Keep chore-sequencing directives in the spine, preserve care-check interruptions, and use deadline reminders as the pressure tell rather than borrowing triage category calls from the paired record.",
+            "use_case": "controlled_generation"
+        },
+        {
+            "guidance": "Mark drift the moment the scene drops chore-sequencing directives, stops performing the status behavior 'Exercises status through routines that keep everyone fed, safe, and moving', or reaches for triage category calls instead of this record's own pressure cues.",
+            "use_case": "diagnostics"
+        },
+        {
+            "guidance": "Use the repair pass to put care-check interruptions back on the page, then recover 'Intimacy surfaces as practical noticing rather than elaborate reassurance' and 'Stress shortens patience into task lists, clipped reminders, and guilt flashes'. Do not polish wording until the record stops resembling triage category calls/stabilize-and-move commands.",
+            "use_case": "repair"
+        }
+    ],
+    "false_note_signals": [
+        "medical triage jargon in household scenes",
+        "sentimental monologues replacing logistics"
+    ],
+    "family": "voice_pack",
+    "genre_overlays": [
+        "family_drama",
+        "historical"
+    ],
+    "hedging_profile": "mid",
+    "humor_profile": "Keep humor specific to the role: tired domestic understatement that keeps the room moving. Once the scene starts borrowing the sibling's triage category calls-style energy, the humor has already gone off-model.",
+    "idiolect": {
+        "directness": "mid",
+        "formality": "mid",
+        "hedging_rate": "mid",
+        "metaphor_tendency": "low",
+        "verbosity": "low"
     },
-    {
-      "guidance": "Use the stress-shift and status behavior fields to repair flattened voice.",
-      "use_case": "repair"
-    }
-  ],
-  "false_note_signals": [
-    "angelic caregiver clich\u00e9",
-    "constant bitterness with no care"
-  ],
-  "family": "voice_pack",
-  "genre_overlays": [
-    "family_drama",
-    "historical"
-  ],
-  "hedging_profile": "low",
-  "humor_profile": "Varies by context but never overrides the core status behavior.",
-  "idiolect": {
-    "directness": "mid",
-    "formality": "low",
-    "hedging_rate": "low",
+    "interiority_markers": [
+        "burnout self-monitoring",
+        "resentment suppression",
+        "needs-priority juggling"
+    ],
+    "interruption_behavior": "deadline reminders interruptions under pressure",
+    "intimacy_behavior": "Intimacy surfaces as practical noticing rather than elaborate reassurance.",
+    "lexical_preferences": {
+        "avoided_terms": [
+            "always",
+            "never"
+        ],
+        "preferred_terms": [
+            "eat",
+            "sleep",
+            "keys",
+            "now",
+            "please"
+        ],
+        "taboo_phrases": [
+            "stock archetype monologues",
+            "genre cliche slogans"
+        ]
+    },
+    "linked_constructs": [
+        {
+            "family": "diction_pack",
+            "rationale": "DP-RURAL-MANUAL-LABOR-V1 supports the voice because its register can hold eat, sleep, and keys while the speaker manages domestic crisis management with chronic emotional labor overload; looser diction would blur this record into its pair.",
+            "record_id": "DP-RURAL-MANUAL-LABOR-V1",
+            "relation": "supports_register"
+        },
+        {
+            "family": "repair_precedents",
+            "rationale": "PREC-PACE-MEDIUM-HOLDING-V1 maps this caregiver's breakdown: chores pile into one breathless run-on, priority ordering collapses, and the voice stops sounding like someone triaging a household in real time.",
+            "record_id": "PREC-PACE-MEDIUM-HOLDING-V1",
+            "relation": "repair_route"
+        }
+    ],
     "metaphor_tendency": "low",
-    "verbosity": "mid"
-  },
-  "interiority_markers": [
-    "body-counting exhaustion",
-    "duty resentment",
-    "love under depletion"
-  ],
-  "interruption_behavior": "interrupts to prevent harm",
-  "intimacy_behavior": "Care leaks out as correction, reminders, and weary tenderness.",
-  "lexical_preferences": {
-    "avoided_terms": [
-      "romantic martyr language",
-      "empty positivity"
-    ],
-    "preferred_terms": [
-      "enough",
-      "rest",
-      "eat",
-      "hold",
-      "later"
-    ],
-    "taboo_phrases": [
-      "perfect self-sacrifice rhetoric",
-      "nagging caricature"
-    ]
-  },
-  "linked_constructs": [
-    {
-      "family": "diction_pack",
-      "rationale": "The diction record keeps the voice grounded in a matching register.",
-      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
-      "relation": "supports_register"
+    "provenance": {
+        "method": "staging_voice_pack_family_anchor_shell_break",
+        "notes": "The record was revised again after audit showed shell reuse. Changes in this pass make the diagnostics, repair path, and optional fields answer to chore-sequencing directives, deadline reminders, the intimacy rule 'Intimacy surfaces as practical noticing rather than elaborate reassurance', and the pressure behavior 'Stress shortens patience into task lists, clipped reminders, and guilt flashes' instead of a family boilerplate sentence.",
+        "rights": "owned",
+        "source": "repo_authored",
+        "source_refs": [
+            "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+            "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+            "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+            "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+            "docs/content_pipeline.md"
+        ]
     },
-    {
-      "family": "repair_precedents",
-      "rationale": "Use the voice precedent when this archetype collapses into generic dialogue.",
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
-    }
-  ],
-  "metaphor_tendency": "low",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Exhausted caretaker \u2014 household steward.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "VP-EXH-HOUSEHOLD-V1",
-  "repair_implication": {
-    "downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
-    "failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior.",
-    "repair_guidance": "Rebuild cadence, markers, and stress shift before revising content-level beats."
-  },
-  "role_context": "nurses, parents, stewards, and protectors running on too little rest",
-  "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is used strategically and should reflect the archetype\u2019s control pattern.",
-  "status_behavior": "Authority comes from carrying the load no one else is carrying.",
-  "stress_shift": "Stress strips patience first, leaving a raw but still responsible edge.",
-  "support_strength": "high"
+    "record_id": "VP-EXH-HOUSEHOLD-V1",
+    "repair_implication": {
+        "downstream_use": "Use this entry to repair passages that should carry domestic crisis management with chronic emotional labor overload but instead slip into sibling-family phrasing. Its value is recovering deadline reminders without losing the social stance 'Exercises status through routines that keep everyone fed, safe, and moving'.",
+        "failure_if_ignored": "If no one repairs with VP-EXH-HOUSEHOLD-V1, the scene keeps the event sequence but drops the voice boundary: care-check interruptions disappears, the pressure behavior 'Stress shortens patience into task lists, clipped reminders, and guilt flashes' blurs, and the sibling record's habits start overriding chore-sequencing directives.",
+        "repair_guidance": "First put the record back in its job context of domestic crisis management with chronic emotional labor overload. That means restoring chore-sequencing directives, keeping care-check interruptions active, and making sure deadline reminders appears before any cosmetic line edits."
+    },
+    "role_context": "domestic crisis management with chronic emotional labor overload",
+    "schema_version": "library.voice-archetype-record.v1",
+    "silence_behavior": "When this record pauses, it does so to keep emotion from spilling while the duty list is reordered. Under pressure that quiet should bend toward 'Stress shortens patience into task lists, clipped reminders, and guilt flashes', not collapse into generic hesitation.",
+    "status_behavior": "Exercises status through routines that keep everyone fed, safe, and moving.",
+    "stress_shift": "Stress shortens patience into task lists, clipped reminders, and guilt flashes.",
+    "support_strength": "high"
 }

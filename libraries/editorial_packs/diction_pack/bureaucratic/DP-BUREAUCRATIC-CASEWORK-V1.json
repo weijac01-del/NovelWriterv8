@@ -1,128 +1,130 @@
 {
-  "authenticity_rules": [
-    "Name the exact document or eligibility criterion before denying or deferring an outcome.",
-    "Translate agency shorthand immediately when the affected character lacks institutional familiarity."
-  ],
-  "collocations": [
-    "pending review",
-    "submit verification",
-    "processing window"
-  ],
-  "confusable_terms": [
-    "appeal vs escalation",
-    "policy requirement vs legal mandate"
-  ],
+  "record_id": "DP-BUREAUCRATIC-CASEWORK-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "bureaucratic",
+  "subdomain": "casework_processing_and_eligibility",
+  "register_scope": "mid procedural register for intake, review windows, notice language, and administrative delay",
+  "reader_facing_goal": "Capture administrative casework language that governs eligibility, notice, and delay without drifting into legal doctrine or academic abstraction.",
+  "definition": "Bureaucratic-casework diction for scenes where institutions sort people through files, documents, verification, and policy queues rather than through advocacy or courtroom proof.",
   "core_terms": [
     "intake",
     "eligibility",
-    "case file",
-    "pending review",
-    "documentation",
-    "compliance"
+    "supporting document",
+    "notice of action",
+    "review window",
+    "case status"
   ],
-  "definition": "Casework diction for intake, eligibility review, and file-state transitions under policy constraints.",
-  "density_guidance": "balanced",
-  "dialogue_usage_pattern": [
-    "Dialogue should include scripted compliance phrases that protect staff from over-promising.",
-    "Applicants push for timeline certainty while staff responds with documented constraints.",
-    "Use repetition of form names and deadlines to show institutional rhythm."
+  "support_terms": [
+    "deficiency letter",
+    "processing queue",
+    "verification call",
+    "benefit period",
+    "supervisor signoff"
   ],
-  "domain": "bureaucratic",
-  "downstream_uses": [
-    {
-      "guidance": "Prompt beats around intake state transitions, required forms, and documented deferral language.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Flag legal-argument diction when the scene should stay in administrative process territory.",
-      "use_case": "constraint_enforcement"
-    },
-    {
-      "guidance": "Repair by adding explicit eligibility criteria and queue-state updates after each contested decision.",
-      "use_case": "repair"
-    }
+  "confusable_terms": [
+    "appeal lane vs service request",
+    "policy criterion vs legal entitlement"
   ],
-  "false_note_signals": [
-    "characters argue evidence like a courtroom motion hearing",
-    "no file-state vocabulary appears in casework scenes"
+  "terms_to_translate_for_reader": [
+    "adverse action notice",
+    "good-cause extension"
   ],
-  "family": "diction_pack",
-  "genre_bias": [
-    "institutional_drama",
-    "social_realism"
-  ],
-  "historical_or_period_notes": [
-    "Contemporary agency and nonprofit intake language."
+  "terms_to_avoid_or_limit": [
+    "evidentiary-doctrine jargon",
+    "reassurance that promises outcomes staff cannot authorize"
   ],
   "insider_usage_pattern": [
-    "Insiders talk in file states and deadlines: received, pending, deficient, routed.",
-    "Caseworkers frame refusals as missing documentation or policy mismatch rather than personal judgment.",
-    "Deferrals are explicit about next required document and review window."
+    "Insiders speak in states and timestamps: received, pending, deficient, verified, routed, closed.",
+    "Staff protect themselves with process verbs and document names rather than moral judgment or adversarial rhetoric.",
+    "Delay is explained through what is missing, who must review next, and when the file can move again."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should make rooms, counters, signatures, and waiting periods legible because bureaucracy is felt through sequence and suspension.",
+    "Translate official shorthand into what it means for housing, aid, travel, or family stability right now.",
+    "Keep pressure in the file path and human consequence, not in courtroom combat or theoretical framing."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should contain scripted compliance phrases, repeated form names, and cautious timeline estimates.",
+    "Applicants push for certainty; staff answer with document thresholds, queue states, and review windows.",
+    "Questions should sound like administrative navigation, not like cross-examination or seminar challenge."
+  ],
+  "density_guidance": "balanced",
+  "false_note_signals": [
+    "caseworkers argue like litigators or theorists instead of speaking in file movement and notice language",
+    "state encounters name institutions but never identify a document, status change, or review step"
+  ],
+  "authenticity_rules": [
+    "Name the exact document, notice, or verification threshold before deferring or denying an outcome.",
+    "Translate agency shorthand the moment a non-insider would feel its consequence in body, money, or time."
+  ],
+  "collocations": [
+    "pending verification",
+    "issue the notice",
+    "route to review"
+  ],
+  "status_markers": [
+    "queue stalled",
+    "eligibility reopened"
+  ],
+  "tone_variants": [
+    "scripted-neutral",
+    "worn-procedural"
+  ],
+  "genre_bias": [
+    "social_realism",
+    "institutional_drama"
+  ],
+  "historical_or_period_notes": [
+    "Built for contemporary and late-modern administrative scenes; rooted in public-facing casework rather than courtroom or policy-theory discourse."
   ],
   "linked_constructs": [
     {
       "family": "voice_pack",
-      "rationale": "Dispatch procedural cadence fits scripted compliance speech and handoff precision.",
       "record_id": "VP-CLP-DISPATCH-V1",
-      "relation": "tone_alignment"
+      "relation": "tone_alignment",
+      "rationale": "Dispatch voice supplies the controlled, bandwidth-managed phrasing that fits staff balancing policy scripts with real queue pressure."
     },
     {
       "family": "repair_precedents",
-      "rationale": "Medium exposition precedent helps rebalance process explanation without overloading policy text.",
-      "record_id": "PREC-EXPO-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-DICT-LOW-LOCAL-V1",
+      "relation": "repair_route",
+      "rationale": "Low-local diction repair is the right route when a single scene loses document and status specificity but the larger administrative arc still holds."
     }
   ],
-  "narrator_usage_pattern": [
-    "Narration should clarify process state changes so readers can follow administrative momentum.",
-    "Translate policy shorthand into concrete consequences like delayed aid or reopened intake.",
-    "Keep bureaucratic beats procedural, not adversarial-lawyerly."
+  "repair_implication": {
+    "downstream_use": "Use when scenes need to recover document-driven process speech, notice framing, and institutional delay logic.",
+    "failure_if_ignored": "Administrative beats become vague “official language,” leaving the state encounter emotionally loud but procedurally false.",
+    "repair_guidance": "Reinsert file states, missing-document thresholds, and notice consequences before revising scene tone; bureaucracy must move by process friction."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt casework scenes through intake state, required document, and next review handoff so delay feels procedural rather than arbitrary."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject bureaucratic passages that could pass as legal brief talk because they lack notice language, file states, or service-script caution."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "When casework prose drifts toward abstraction, restore queue vocabulary, document names, and the human cost of each stalled step."
+    }
   ],
+  "support_strength": "high",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct bureaucratic/casework_processing register behavior and overlap boundaries.",
-    "rights": "owned",
     "source": "repo_authored",
+    "rights": "owned",
+    "method": "staging_diction_casework_state_encounter_rewrite",
     "source_refs": [
       "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "reader_facing_goal": "Capture administrative process language that governs eligibility and delay without sounding like courtroom argument.",
-  "record_id": "DP-BUREAUCRATIC-CASEWORK-V1",
-  "register_scope": "mid procedural register focused on intake states and documentation flow",
-  "repair_implication": {
-    "downstream_use": "Use for intake desks, eligibility hearings, and administrative handoff scenes where process state is plot-critical.",
-    "failure_if_ignored": "Administrative scenes read as vague authority obstruction with no operational process logic.",
-    "repair_guidance": "Reinsert file-state verbs, documentation checkpoints, and compliance phrases tied to timing impacts."
-  },
-  "schema_version": "library.diction-domain-record.v1",
-  "status_markers": [
-    "caseworker neutral",
-    "supervisor escalation"
-  ],
-  "subdomain": "casework_processing",
-  "support_strength": "high",
-  "support_terms": [
-    "verification",
-    "deficiency notice",
-    "queue",
-    "escalation path",
-    "processing window"
-  ],
-  "terms_to_avoid_or_limit": [
-    "Kafkaesque meme language",
-    "legal cross-exam phrasing"
-  ],
-  "terms_to_translate_for_reader": [
-    "adverse action notice",
-    "conditional approval"
-  ],
-  "tone_variants": [
-    "procedural",
-    "patiently-deflecting"
-  ]
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/bureaucratic/DP-BUREAUCRATIC-CASEWORK-V1.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/candidate_records.json#dp_civic_memoir_citizenship_analysis_diction_v1"
+    ],
+    "notes": "Staging rewrite turns the civic-memoir candidate’s state-encounter pressure into real casework process diction and sharpens the line between document handling, legal proof, and analytic commentary."
+  }
 }

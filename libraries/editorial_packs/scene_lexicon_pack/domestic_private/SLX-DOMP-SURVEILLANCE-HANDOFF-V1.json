@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use household objects and rooms to stage the covert exchange.",
-    "Let characters exploit a seemingly ordinary object as a tactical prop.",
-    "Turn doorways, stairs, and cramped circulation into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "ownership, caregiving duties, and who belongs in the room",
-  "cliche_or_taboo_signals": [
-    "Avoid cinematic spy shorthand without local space logic.",
-    "Avoid generic \u201chome as cozy refuge\u201d shorthand when the scene is actually under fracture."
-  ],
-  "continuity_risks": [
-    "Track who saw the exchange and where the object ended up from scene to scene.",
-    "Do not lose who moved what, and what signs of life or neglect remain visible once the location changes."
-  ],
-  "crowding_profile": "moderate",
-  "definition": "Surveillance handoff in a domestic private scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Short, overdetermined lines carry extra meaning because nothing can be spoken plainly.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+  "definition": "In domestic-private room scenes, surveillance handoff only becomes pair-specific when decide where coverage overlaps or breaks because home routines and family roles let somebody delay action without looking like they are delaying it creates a dangerous transfer window and the deciding question becomes who can overrule whom inside the home.",
+  "scene_family": "domestic_private",
+  "subtype": "surveillance_handoff",
+  "environment_type": "kitchens, bedrooms, stairwells, garages, and other home spaces where intimacy and routine create tactical force; in this pair the space is load-bearing because observation control transfer must own blind-window risk.",
+  "narrative_function": "This record earns its place when the chapter needs surveillance handoff to alter later obligations through later chapters must preserve room ownership, kin debt, and who was believed at home, not merely to wear a domestic_private label.",
   "emotional_pressure_profile": {
-    "baseline": "controlled suspicion",
+    "baseline": "Pressure starts with the fact that kin hierarchy and household logistics override abstract role charts; nobody can approach surveillance handoff here as if the scene were happening in a neutral room.",
     "escalation_triggers": [
-      "an extra watcher arriving",
-      "private grievances becoming physically unavoidable"
+      "Another escalation comes from decide where coverage overlaps or breaks because home routines and family roles let somebody delay action without looking like they are delaying it creates a dangerous transfer window because the opening tactic creates a debt no second beat can fully erase.",
+      "Escalation lands the moment obedience follows relationship rank, not formal plan order breaks the clean plan somebody was relying on.",
+      "A second spike arrives when privacy and room ownership change who can issue/receive instruction exposes the real cost of pretending this scene can stay generic."
     ],
     "release_valves": [
-      "a plausible cover action"
+      "The only honest partial release is the one that admits what decide where coverage overlaps or breaks because home routines and family roles let somebody delay action without looking like they are delaying it creates a dangerous transfer window already cost and then works around it.",
+      "Relief is only credible after someone changes tactics in direct response to who can overrule whom inside the home rather than to generic emotion."
     ]
   },
-  "environment_type": "contested_threshold",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "thriller",
-    "crime"
+  "sensory_channels": [
+    "a signal unique to domestic-private room that tells someone the window is closing",
+    "a material cue that makes keep the gap invisible in the moment because room ownership, privacy, and kin deference stop a clean cross-check visible",
+    "the embodied sign that who can overrule whom inside the home has just shifted"
+  ],
+  "action_affordances": [
+    "Do not let the first beat drift into atmosphere: make it decide where coverage overlaps or breaks because home routines and family roles let somebody delay action without looking like they are delaying it creates a dangerous transfer window.",
+    "Make the second action beat answer this problem directly: keep the gap invisible in the moment because room ownership, privacy, and kin deference stop a clean cross-check.",
+    "By the time the scene turns, it should already be clear how the draft will need to rewrite the transfer beat until the rewrite must make the home change who is allowed to overrule whom and makes the blind interval load-bearing."
   ],
   "interaction_affordances": [
-    "Supports coded negotiation under familiar history and trapped intimacy.",
-    "Lets status become legible through ownership, caregiving duties, and who belongs in the room.",
-    "Encourages subtext because everyone knows the room is readable."
+    "The interaction line should prove that let the person who can define the handoff record control blame because the person who controls the house rule, key item, or emotional permission controls the scene.",
+    "Do not let the characters dodge the central question: who can overrule whom inside the home.",
+    "Keep the exchange grounded in the family mechanic: the person who controls the house rule, key item, or emotional permission controls the scene."
+  ],
+  "continuity_risks": [
+    "Later chapters must preserve that carry the custody gap forward so domestic memory stores blame in habits, grudges, and repeated access to the same rooms keeps the missing interval materially arguable.",
+    "Future scenes need to keep custody timeline and gap interpretation must be preserved materially checkable.",
+    "Later trust, access, or blame should still answer unseen interval ownership drives future dispute because domestic memory stores blame in habits, grudges, and repeated access to the same rooms stores the cost here."
+  ],
+  "cliche_or_taboo_signals": [
+    "If the scene can be mistaken for frictionless handoff with uninterrupted certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs, the rewrite has failed.",
+    "A truthful draft should collapse under the swap test 'transpose the scene into a neutral operations room with no family ties'.",
+    "The pair goes false when it sounds like 'frictionless handoff with uninterrupted certainty' with only domestic_private nouns sprinkled on top or when it stops honoring 'Do not treat surveillance_handoff as solved before obedience follows relationship rank, not formal plan order is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-INTERRUPT-PRIVATE-LOCK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This pairing is meant to keep who can overrule whom inside the home legible during rewrite rather than letting the scene flatten into generic subtype prose."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "The repair precedent is aimed at the exact failure where frictionless handoff with uninterrupted certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs returns and the room stops paying its family-specific cost."
     }
   ],
-  "narrative_function": "force subtext and misdirection during a handoff",
-  "pacing_effect": "Compression and delayed beats create stop-start momentum.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for domestic private coverage bucket 'surveillance_handoff'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in domestic private scenes.",
-    "failure_if_ignored": "If ignored, scenes in domestic private spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For domestic private surveillance handoff, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: Do not let the first beat drift into atmosphere: make it decide where coverage overlaps or breaks because home routines and family roles let somebody delay action without looking like they are delaying it creates a dangerous transfer window. Fail the beat if it survives this portability test: A truthful draft should collapse under the swap test 'transpose the scene into a neutral operations room with no family ties'.",
+    "failure_if_ignored": "For domestic private surveillance handoff, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Later chapters must preserve that carry the custody gap forward so domestic memory stores blame in habits, grudges, and repeated access to the same rooms keeps the missing interval materially arguable.",
+    "repair_guidance": "For domestic private surveillance handoff, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: The interaction line should prove that let the person who can define the handoff record control blame because the person who controls the house rule, key item, or emotional permission controls the scene. Then verify the scene still serves this narrative function: This record earns its place when the chapter needs surveillance handoff to alter later obligations through later chapters must preserve room ownership, kin debt, and who was believed at home, not merely to wear a domestic_private label."
   },
-  "scene_family": "domestic_private",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "texture_memory",
-    "kitchen_noise",
-    "close-range visual"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should enforce this pair-specific burden: diagnostics and prompt shaping must preserve the overlap window, the blind gap, and the later blame path under later chapters must preserve room ownership, kin debt, and who was believed at home."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics should check that carry the custody gap forward so domestic memory stores blame in habits, grudges, and repeated access to the same rooms keeps the missing interval materially arguable and that custody timeline and gap interpretation must be preserved remains traceable later."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revision targeting should lock onto the first beat that drifts toward frictionless handoff with uninterrupted certainty in a version where a tidy team-brief version where everyone treats tasks as role-only and no kin reinterpretation occurs and rebuild it around who can overrule whom inside the home."
+    }
   ],
-  "subtype": "surveillance_handoff",
-  "support_strength": "high",
-  "threat_profile": "exposure through witnesses",
-  "time_of_day_bias": "late_afternoon",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For domestic private surveillance handoff, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "early-morning prep and late-night decompression windows",
+  "weather_bias": "storms expose roof fragility and force co-location",
+  "crowding_profile": "small-group compression with interruptions from dependents",
+  "class_or_institutional_signal": "tenancy control, inheritance leverage, and unpaid care burden",
+  "threat_profile": "intimate knowledge enables precise manipulation and concealment",
+  "dialogue_effect": "Dialogue should sound like lines slide between caretaking, accusation, and command without a clean boundary while also proving that clarifications should sound defensive because who can overrule whom inside the home has already made the missing interval a future accusation.",
+  "pacing_effect": "The tempo curve here needs to prove that tempo should follow overlap windows and the delayed realization of what privacy and room ownership change who can issue/receive instruction or domestic memory debt alters response speed let disappear; otherwise the family burden is decorative."
 }

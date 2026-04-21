@@ -1,35 +1,35 @@
 {
-  "archetype_label": "Brittle intellectual \u2014 research lead",
+  "archetype_label": "Brittle intellectual — research lead",
   "cadence_profile": {
-    "interruption_style": "objects to imprecision",
-    "pause_style": "tiny pauses before refinement",
-    "sentence_shape": "precise clauses with corrective tags",
-    "turn_length_bias": "longer when cornered intellectually"
+    "interruption_style": "scope-limiting caveats interruptions under pressure",
+    "pause_style": "evidence-tier labeling pauses when recalibrating",
+    "sentence_shape": "method-first corrections with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
   },
-  "definition": "Brittle intellectual \u2014 research lead is a reusable voice-control record for seminars, research teams, and analytic confrontations with recognizable rhythm, status behavior, and failure modes.",
+  "definition": "Brittle intellectual — research lead is a reusable voice-control record for lab-team lead defending fragile findings against replication risk with distinct cadence, social pressure behavior, and failure modes.",
   "dialogue_markers": [
-    "framing corrections",
-    "term refinements",
-    "conditional rebuttals"
+    "method-first corrections",
+    "evidence-tier labeling",
+    "scope-limiting caveats"
   ],
-  "directness_profile": "Prefers exactness over comfort and corrects framing before content.",
+  "directness_profile": "Research-brittle voice: precision as social armor.",
   "downstream_uses": [
     {
-      "guidance": "Constrain dialogue and interiority generation to the archetype markers.",
+      "guidance": "Build fresh lines around method-first corrections, evidence-tier labeling, and scope-limiting caveats; this voice is doing lab-team lead defending fragile findings against replication risk, so if the exchange drifts toward premise-challenge openings or definition pinning it has crossed into the sibling lane.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check for false-note signals when characters lose archetype integrity.",
+      "guidance": "Flag the passage when method-first corrections and evidence-tier labeling vanish, the status move 'Claims status through method precision and gatekeeping evidentiary thresholds' drops out, or the speaker starts echoing premise-challenge openings/definition pinning; that combination means VP-BRT-RESEARCH-V1 has blurred into its sibling.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use the stress-shift and status behavior fields to repair flattened voice.",
+      "guidance": "Start revision by restoring method-first corrections and evidence-tier labeling; then reintroduce 'Stress increases citation density and defensive qualifiers around every inference' and finish by checking that 'Offers closeness by sharing uncertainty bands, not emotional reassurance' still shapes how the speaker reaches for closeness.",
       "use_case": "repair"
     }
   ],
   "false_note_signals": [
-    "effortless supergenius chatter",
-    "constant jargon without stakes"
+    "debate-club theatrics replacing method",
+    "fully certain claims without limits"
   ],
   "family": "voice_pack",
   "genre_overlays": [
@@ -37,56 +37,56 @@
     "thriller"
   ],
   "hedging_profile": "mid",
-  "humor_profile": "Varies by context but never overrides the core status behavior.",
+  "humor_profile": "Humor here comes out as dry method-room sarcasm used to expose shaky evidence thresholds. It works only when the speaker can keep control of lab-team lead defending fragile findings against replication risk; once pressure rises into 'Stress increases citation density and defensive qualifiers around every inference', the jokes tighten or vanish.",
   "idiolect": {
     "directness": "mid",
     "formality": "high",
     "hedging_rate": "mid",
     "metaphor_tendency": "low",
-    "verbosity": "mid"
+    "verbosity": "high"
   },
   "interiority_markers": [
-    "premise checking",
-    "self-critique",
-    "status anxiety"
+    "reproducibility anxiety",
+    "hypothesis branch pruning",
+    "peer-credibility calculus"
   ],
-  "interruption_behavior": "objects to imprecision",
-  "intimacy_behavior": "Shows care through rigor, often too late to feel warm.",
+  "interruption_behavior": "scope-limiting caveats interruptions under pressure",
+  "intimacy_behavior": "Offers closeness by sharing uncertainty bands, not emotional reassurance.",
   "lexical_preferences": {
     "avoided_terms": [
-      "obvious",
-      "simple"
+      "always",
+      "never"
     ],
     "preferred_terms": [
-      "claim",
-      "evidence",
-      "precision",
-      "structure",
-      "revision"
+      "dataset",
+      "control",
+      "variance",
+      "replicate",
+      "confidence"
     ],
     "taboo_phrases": [
-      "TV genius snark",
-      "quote-bank academic jargon"
+      "stock archetype monologues",
+      "genre cliche slogans"
     ]
   },
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "The diction record keeps the voice grounded in a matching register.",
-      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "rationale": "DP-ACADEMIC-THEORETICAL-V1 is the right register anchor because scenes in lab-team lead defending fragile findings against replication risk call for a lexicon that can carry terms like dataset, control, and variance without sounding imported from another family.",
+      "record_id": "DP-ACADEMIC-THEORETICAL-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Use the voice precedent when this archetype collapses into generic dialogue.",
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+      "rationale": "PREC-VOICE-MEDIUM-HOLDING-V1 is the repair route because when this voice breaks, the failure shows up as stress increases citation density and defensive qualifiers around every inference; that precedent already models how to diagnose the resulting drift in lab-team lead defending fragile findings against replication risk scenes.",
+      "record_id": "PREC-VOICE-MEDIUM-HOLDING-V1",
       "relation": "repair_route"
     }
   ],
   "metaphor_tendency": "low",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Brittle intellectual \u2014 research lead.",
+    "method": "staging_voice_pack_research_lead_shell_break",
+    "notes": "Rewrote this staged record to stop the pair from sharing a cleaned shell. The pass separated it from VP-BRT-SEMINAR-V1 by making method-first corrections/evidence-tier labeling explicit in guidance, replacing the stock repair sentence, and tying humor and silence to the pressure move 'Stress increases citation density and defensive qualifiers around every inference'.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,14 +99,14 @@
   },
   "record_id": "VP-BRT-RESEARCH-V1",
   "repair_implication": {
-    "downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
-    "failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior.",
-    "repair_guidance": "Rebuild cadence, markers, and stress shift before revising content-level beats."
+    "downstream_use": "Use this record when scene repair needs the speaker's interaction logic put back under lab-team lead defending fragile findings against replication risk; it is most useful once generic family language has started erasing method-first corrections and evidence-tier labeling.",
+    "failure_if_ignored": "If this record is ignored, scenes set in lab-team lead defending fragile findings against replication risk stop feeling governed by the right speaker logic; method-first corrections and evidence-tier labeling fall away, the pressure move 'Stress increases citation density and defensive qualifiers around every inference' thins out, and the line can be mistaken for the sibling variant built on premise-challenge openings.",
+    "repair_guidance": "Begin with method-first corrections; if that marker is missing, the whole record tilts. Rebuild toward evidence-tier labeling, let scope-limiting caveats arrive at the pressure point, and only then tune wording around 'Claims status through method precision and gatekeeping evidentiary thresholds' and 'Offers closeness by sharing uncertainty bands, not emotional reassurance'."
   },
-  "role_context": "seminars, research teams, and analytic confrontations",
+  "role_context": "lab-team lead defending fragile findings against replication risk",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is used strategically and should reflect the archetype\u2019s control pattern.",
-  "status_behavior": "Uses precision to defend rank or competence.",
-  "stress_shift": "Stress produces brittle overqualification and sharper corrective language.",
+  "silence_behavior": "Silence in this record works as a way to force others to show the weak premise before the correction lands. The pause should prepare method-first corrections or evidence-tier labeling, and under stress it needs to turn toward 'Stress increases citation density and defensive qualifiers around every inference' rather than the sibling's premise-challenge openings pattern.",
+  "status_behavior": "Claims status through method precision and gatekeeping evidentiary thresholds.",
+  "stress_shift": "Stress increases citation density and defensive qualifiers around every inference.",
   "support_strength": "high"
 }

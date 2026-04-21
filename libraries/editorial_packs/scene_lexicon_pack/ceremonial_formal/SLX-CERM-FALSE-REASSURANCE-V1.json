@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use ritual beats, entrances, and public vow points to stage stalling a necessary decision.",
-    "Let characters exploit tea, paperwork, touch, or ritual gesture as a tactical prop.",
-    "Turn procession order and sanctioned positions into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "rank, precedence, and who can break protocol",
-  "cliche_or_taboo_signals": [
-    "Avoid generic comfort beats that never cost anyone credibility.",
-    "Avoid \u201cformal event\u201d shorthand unless the ritual order changes what can be said or done."
-  ],
-  "continuity_risks": [
-    "Track what warning signs were minimized and by whom from scene to scene.",
-    "Do not lose ritual sequence, witnesses, and symbolic objects once the location changes."
-  ],
-  "crowding_profile": "sparse",
-  "definition": "False reassurance in a ceremonial / formal scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Reassurance repeats until a harder fact punctures it.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CERM-FALSE-REASSURANCE-V1",
+  "definition": "Ceremonial-formal false reassurance is a legitimacy maneuver: a sanctioned comfort claim secures public compliance before proof can be lawfully raised, creating precedent debt rather than temporary calm.",
+  "scene_family": "ceremonial_formal",
+  "subtype": "false_reassurance",
+  "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because safety claim must conflict with evidence and delay protective action.",
+  "narrative_function": "Use this pair when the scene must show public order outranking immediate verification. The first move is to lock sequence and witness assent; the first failure is that contradiction cannot be voiced without breach penalty.",
   "emotional_pressure_profile": {
-    "baseline": "manufactured calm",
+    "baseline": "Pressure starts as performative calm: everyone recognizes risk, but protocol makes contradiction punishable before it is hearable.",
     "escalation_triggers": [
-      "evidence refusing to cooperate with the reassurance",
-      "protocol failure turning symbolic order into open conflict"
+      "Escalation begins when a ranked speaker invokes order to freeze cross-examination and collect public assent to the reassurance line.",
+      "Escalation deepens when a lower-ranked witness has evidence but speaking now would count as ceremonial breach rather than correction.",
+      "Escalation peaks when the room records assent, converting a doubtful claim into precedent memory that later actors must answer to."
     ],
     "release_valves": [
-      "someone naming the hidden risk"
+      "Partial release only occurs when an authorized procedural exception opens a sanctioned verification slot.",
+      "A second release valve is reputational triage: name the reassurance as provisional on record so future correction does not read as rebellion."
     ]
   },
-  "environment_type": "unstable_calm_zone",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "family_drama",
-    "psychological"
+  "sensory_channels": [
+    "the first audible or visible proof that turn order governs who can challenge whom is about to matter",
+    "a tactile or spatial sign that unsanctioned speech carries public breach cost is reshaping choice",
+    "the moment the environment makes concessions become precedents under audience memory feel unavoidable"
+  ],
+  "action_affordances": [
+    "Open with a legitimacy act (oath, decree, formal blessing) that makes the comfort claim procedurally binding for the next beat.",
+    "Force the first verification attempt to fail on protocol grounds, not on lack of facts.",
+    "End the beat with a recorded assent or silence ledger that creates precedent cost for later chapters."
   ],
   "interaction_affordances": [
-    "Supports placating control under formality, audience judgment, and sacred or civic expectation.",
-    "Lets status become legible through rank, precedence, and who can break protocol.",
-    "Encourages subtext because the soothing move is also a power move."
+    "Leverage belongs to whoever controls speaking order, not whoever holds best evidence.",
+    "Allies can only challenge through sanctioned proxies, petitions, or delayed objections; direct interruption should worsen their position.",
+    "Witness memory becomes social leverage: everyone present can later cite who endorsed reassurance under ceremony."
+  ],
+  "continuity_risks": [
+    "Precedent memory risk: later scenes must carry that public assent was logged under ritual authority.",
+    "Liability risk: characters who stayed silent to preserve order now own part of the resulting harm.",
+    "Governance drift risk: if later chapters allow casual correction without breach cost, this record becomes false-portable."
+  ],
+  "cliche_or_taboo_signals": [
+    "Taboo: private heart-to-heart reassurance that works even if ceremonial rank and speaking order are removed.",
+    "Taboo: contradiction appears and everyone freely pivots with no procedural objection or reputational toll.",
+    "Taboo: aftermath treats the reassurance as mere misunderstanding instead of precedent that had public endorsers."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-REASSURE-HIDDEN-RESISTANCE-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-REASSURE-PUBLIC-REVEAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "The interaction pattern remains relevant here because formal order lets one speaker hold the floor long enough to redirect response becomes social pressure in this pair."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "This repair lane fits when the draft no longer proves that rewrite the first reassurance beat so the first public beat must change who may challenge and who must stay silent instead of letting the lie sit in generic dialogue."
     }
   ],
-  "narrative_function": "show fracture widening beneath a soothing surface",
-  "pacing_effect": "Slow surface beats hide a delayed snap.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for ceremonial / formal coverage bucket 'false_reassurance'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-CERM-FALSE-REASSURANCE-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in ceremonial / formal scenes.",
-    "failure_if_ignored": "If ignored, scenes in ceremonial / formal spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "Route to repair when reassurance succeeds without a legitimacy gate or when verification failure is emotional rather than procedural.",
+    "failure_if_ignored": "Ignoring this defect collapses ceremonial authority into generic dialogue, erasing breach cost and precedent memory.",
+    "repair_guidance": "Rewrite the first beat to include an explicit order-binding move, then add a failed challenge caused by protocol, and finally log who publicly assented or deferred."
   },
-  "scene_family": "ceremonial_formal",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "ritual_sound",
-    "dress_weight",
-    "staged_visibility"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Generate ceremonial beats as sequence-control events: reassurance is accepted because order compels assent before proof review."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Verify downstream chapters retain precedent memory (who assented, who was silenced, what correction route remained)."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Target scenes where contradiction appears but no procedural barrier or public-legitimacy cost blocks immediate correction."
+    }
   ],
-  "subtype": "false_reassurance",
-  "support_strength": "high",
-  "threat_profile": "delay disguised as kindness",
-  "time_of_day_bias": "late_night",
-  "weather_bias": "fog"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "Post-merge cleanup pass rewrote field architecture around public legitimacy, protocol failure, and precedent memory to eliminate reusable false-reassurance shell choreography."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "assembly windows and vow ceremonies near dusk",
+  "weather_bias": "weather buffered indoors but arrival rituals still expose delays",
+  "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
+  "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
+  "threat_profile": "symbolic error can trigger legal retaliation before physical force",
+  "dialogue_effect": "The dialogue field should reveal that reassurance lines should sound serviceable at first and then rotten once which participant can force action only because order legitimizes it decides who was protected by delay rather than defaulting to generic scene heat.",
+  "pacing_effect": "Pacing should follow the fact that tempo bends around turns of order, interruptions, and sanctioned pauses while the scene should spend borrowed time until the contradiction becomes unavoidable because unsanctioned speech carries public breach cost finally catches up."
 }

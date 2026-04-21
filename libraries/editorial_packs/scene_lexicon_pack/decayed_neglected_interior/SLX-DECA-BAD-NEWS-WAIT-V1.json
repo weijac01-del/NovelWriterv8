@@ -1,100 +1,106 @@
 {
-  "action_affordances": [
-    "Use unsafe footing, hidden corners, and broken utilities to stage waiting under false stillness.",
-    "Let characters exploit paperwork, phones, or a number ticket as a tactical prop.",
-    "Turn obstructed paths and collapse risk into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who can tolerate the ruin and who cannot",
-  "cliche_or_taboo_signals": [
-    "Avoid generic waiting-room grief without observable procedural cues.",
-    "Do not use ruin as texture wallpaper without operational hazards."
-  ],
-  "continuity_risks": [
-    "Track who already knows the truth and which promises were made from scene to scene.",
-    "Do not lose damage patterns, traces of prior occupants, and compromised exits once the location changes."
-  ],
-  "crowding_profile": "dense",
-  "definition": "Bad-news wait in a decayed / neglected interior scene turns anticipation before a result is spoken into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "People speak around the fact until one line finally names it.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DECA-BAD-NEWS-WAIT-V1",
+  "definition": "The non-portable version of bad-news wait here is the one where collapse, darkness, and failing utilities make bad choices look temporarily unavoidable shapes the first move, delay confirmation long enough to matter because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly shapes the second, and which option disappears first when infrastructure fails settles the result.",
+  "scene_family": "decayed_neglected_interior",
+  "subtype": "bad_news_wait",
+  "environment_type": "condemned rooms, abandoned service floors, failing basements, and neglected interiors where infrastructure cannot be trusted; in this pair the space is load-bearing because decisions under informational lag must carry real cost.",
+  "narrative_function": "This record earns its place when the chapter needs bad-news wait to alter later obligations through later chapters must inherit path failure, missing tools, and room-made scarcity, not merely to wear a decayed_neglected_interior label.",
   "emotional_pressure_profile": {
-    "baseline": "suppressed panic",
+    "baseline": "Pressure starts with the fact that pathing and timing obey structural risk; nobody can approach bad-news wait here as if the scene were happening in a neutral room.",
     "escalation_triggers": [
-      "someone emerging with partial information",
-      "the space threatening to expose what was buried"
+      "Another escalation comes from make somebody commit before certainty arrives because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable keeps the answer just out of reach because the opening tactic creates a debt no second beat can fully erase.",
+      "Escalation lands the moment pathing and timing obey structural risk breaks the clean plan somebody was relying on.",
+      "A second spike arrives when visibility/retrieval reliability drops under decay exposes the real cost of pretending this scene can stay generic."
     ],
     "release_valves": [
-      "a procedural update that narrows uncertainty"
+      "The only honest partial release is the one that admits what make somebody commit before certainty arrives because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable keeps the answer just out of reach already cost and then works around it.",
+      "Relief is only credible after someone changes tactics in direct response to which option disappears first when infrastructure fails rather than to generic emotion."
     ]
   },
-  "environment_type": "holding_area",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "drama"
+  "sensory_channels": [
+    "a signal unique to decayed-neglected interior that tells someone the window is closing",
+    "a material cue that makes delay confirmation long enough to matter because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly visible",
+    "the embodied sign that which option disappears first when infrastructure fails has just shifted"
+  ],
+  "action_affordances": [
+    "Do not let the first beat drift into atmosphere: make it make somebody commit before certainty arrives because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable keeps the answer just out of reach.",
+    "Make the second action beat answer this problem directly: delay confirmation long enough to matter because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly.",
+    "By the time the scene turns, it should already be clear how the draft will need to rewrite the earliest pre-confirmation choice until the rewrite must make the failing room change which tactic survives the next minute rather than leaving the wait atmospheric."
   ],
   "interaction_affordances": [
-    "Supports strained reassurance under shame, abandonment, and hidden history.",
-    "Lets status become legible through who can tolerate the ruin and who cannot.",
-    "Encourages subtext because everyone hears tone before content."
+    "The interaction line should prove that let the person who can force a pre-confirmation decision control the room because who knows the working route or surviving tool decides who can press the others.",
+    "Do not let the characters dodge the central question: which option disappears first when infrastructure fails.",
+    "Keep the exchange grounded in the family mechanic: who knows the working route or surviving tool decides who can press the others."
+  ],
+  "continuity_risks": [
+    "Later chapters must preserve that carry the promises made in ignorance so broken infrastructure stores cost in damaged access, lost time, and salvage scars keeps charging interest on them.",
+    "Future scenes need to keep pre-confirmation decisions must alter later options materially checkable.",
+    "Later trust, access, or blame should still answer uncertainty commitments must be honored or broken later because broken infrastructure stores cost in damaged access, lost time, and salvage scars stores the cost here."
+  ],
+  "cliche_or_taboo_signals": [
+    "If the scene can be mistaken for atmosphere-only waiting with no consequential choices in a version where a cosmetically grim scene where all tactics still work cleanly, the rewrite has failed.",
+    "A truthful draft should collapse under the swap test 'replace failing infrastructure with stable fully serviced interior'.",
+    "The pair goes false when it sounds like 'atmosphere-only waiting with no consequential choices' with only decayed_neglected_interior nouns sprinkled on top or when it stops honoring 'Do not treat bad_news_wait as solved before pathing and timing obey structural risk is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-REASSURE-MISREAD-SIGNAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-QUESTION-AFTERMATH-LEDGER-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This pairing is meant to keep which option disappears first when infrastructure fails legible during rewrite rather than letting the scene flatten into generic subtype prose."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-EXPO-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-PACE-MEDIUM-HOLDING-V1",
+      "relation": "failure_repair",
+      "rationale": "The repair precedent is aimed at the exact failure where atmosphere-only waiting with no consequential choices in a version where a cosmetically grim scene where all tactics still work cleanly returns and the room stops paying its family-specific cost."
     }
   ],
-  "narrative_function": "stretch dread while characters manage public composure",
-  "pacing_effect": "Long pauses sharpen the eventual turn.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for decayed / neglected interior coverage bucket 'bad_news_wait'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-DECA-BAD-NEWS-WAIT-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in decayed / neglected interior scenes.",
-    "failure_if_ignored": "If ignored, scenes in decayed / neglected interior spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For decayed neglected interior bad news wait, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: Do not let the first beat drift into atmosphere: make it make somebody commit before certainty arrives because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable keeps the answer just out of reach. Fail the beat if it survives this portability test: A truthful draft should collapse under the swap test 'replace failing infrastructure with stable fully serviced interior'.",
+    "failure_if_ignored": "For decayed neglected interior bad news wait, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Later chapters must preserve that carry the promises made in ignorance so broken infrastructure stores cost in damaged access, lost time, and salvage scars keeps charging interest on them.",
+    "repair_guidance": "For decayed neglected interior bad news wait, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: The interaction line should prove that let the person who can force a pre-confirmation decision control the room because who knows the working route or surviving tool decides who can press the others. Then verify the scene still serves this narrative function: This record earns its place when the chapter needs bad-news wait to alter later obligations through later chapters must inherit path failure, missing tools, and room-made scarcity, not merely to wear a decayed_neglected_interior label."
   },
-  "scene_family": "decayed_neglected_interior",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "dust",
-    "water_damage",
-    "structural_creak"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should enforce this pair-specific burden: prompt shaping and diagnostics must preserve the ignorance-era commitment, the blocked check, and the later cost under later chapters must inherit path failure, missing tools, and room-made scarcity."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics should check that carry the promises made in ignorance so broken infrastructure stores cost in damaged access, lost time, and salvage scars keeps charging interest on them and that pre-confirmation decisions must alter later options remains traceable later."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revision targeting should lock onto the first beat that drifts toward atmosphere-only waiting with no consequential choices in a version where a cosmetically grim scene where all tactics still work cleanly and rebuild it around which option disappears first when infrastructure fails."
+    }
   ],
-  "subtype": "bad_news_wait",
-  "support_strength": "high",
-  "threat_profile": "news landing in front of witnesses",
-  "time_of_day_bias": "evening",
-  "weather_bias": "rain"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For decayed neglected interior bad news wait, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "late afternoon light exposing structural damage otherwise hidden",
+  "weather_bias": "rain accelerates collapse risk and conceals sound",
+  "crowding_profile": "isolation punctuated by uncertain occupation nearby",
+  "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
+  "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
+  "dialogue_effect": "Dialogue should sound like speech is cut short by noise, distance, and the need to move before another failure while also proving that questions should function as bargaining over uncertainty instead of as filler once which option disappears first when infrastructure fails is active.",
+  "pacing_effect": "The tempo curve here needs to prove that tempo should hover and then lurch whenever pathing and timing obey structural risk or visibility/retrieval reliability drops under decay almost converts uncertainty into answer; otherwise the family burden is decorative."
 }

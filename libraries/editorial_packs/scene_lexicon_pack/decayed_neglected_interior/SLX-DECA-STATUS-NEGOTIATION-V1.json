@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use unsafe footing, hidden corners, and broken utilities to stage a test of place in the room.",
-    "Let characters exploit a chair, table edge, or line position as a tactical prop.",
-    "Turn obstructed paths and collapse risk into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who can tolerate the ruin and who cannot",
-  "cliche_or_taboo_signals": [
-    "Avoid writing power only as insults when ritual dominance is sharper.",
-    "Do not use ruin as texture wallpaper without operational hazards."
-  ],
-  "continuity_risks": [
-    "Track who conceded status and who noticed the reversal from scene to scene.",
-    "Do not lose damage patterns, traces of prior occupants, and compromised exits once the location changes."
-  ],
-  "crowding_profile": "sparse",
-  "definition": "Status negotiation in a decayed / neglected interior scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Polite phrasing carries threat through sequencing and omission.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DECA-STATUS-NEGOTIATION-V1",
+  "definition": "Status negotiation in decayed-neglected interior should read as impossible to transplant because pathing and timing obey structural risk changes the scene from the moment characters must rank shift requires enforceable concession artifact.",
+  "scene_family": "decayed_neglected_interior",
+  "subtype": "status_negotiation",
+  "environment_type": "condemned rooms, abandoned service floors, failing basements, and neglected interiors where infrastructure cannot be trusted; in this pair the space is load-bearing because rank shift requires enforceable concession artifact.",
+  "narrative_function": "Bring this pair in once the scene needs rank shift requires enforceable concession artifact but the room's real question is which option disappears first when infrastructure fails. If the swap 'replace failing infrastructure with stable fully serviced interior' leaves the same outcome standing, the draft is still fake-portable.",
   "emotional_pressure_profile": {
-    "baseline": "performative control",
+    "baseline": "Before anyone acts, the scene is already skewed: collapse, darkness, and failing utilities make bad choices look temporarily unavoidable, the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly, and which option disappears first when infrastructure fails are all operating before the dialogue begins.",
     "escalation_triggers": [
-      "a visible breach of etiquette",
-      "the space threatening to expose what was buried"
+      "The peak is when delays compound because tools/utilities fail makes the scene's decision survive into later chapters whether the characters like it or not.",
+      "Pressure turns irreversible once the scene discovers that keep the new hierarchy unstable until it is ratified because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly was not a temporary inconvenience but the actual structure of the problem.",
+      "The scene stops being reversible when which option disappears first when infrastructure fails decides who may press forward and who has to absorb the cost instead."
     ],
     "release_valves": [
-      "a ritualized concession"
+      "The only honest partial release is the one that admits what put a concession or proof token on the table because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable decides what rank movement even looks like already cost and then works around it.",
+      "Relief is only credible after someone changes tactics in direct response to which option disappears first when infrastructure fails rather than to generic emotion."
     ]
   },
-  "environment_type": "social_front",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "historical",
-    "social_drama"
+  "sensory_channels": [
+    "a signal unique to decayed-neglected interior that tells someone the window is closing",
+    "a material cue that makes keep the new hierarchy unstable until it is ratified because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly visible",
+    "the embodied sign that which option disappears first when infrastructure fails has just shifted"
+  ],
+  "action_affordances": [
+    "Start the scene where characters have to put a concession or proof token on the table because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable decides what rank movement even looks like, not where they merely describe the pressure.",
+    "The record fails if the draft skips the fact that keep the new hierarchy unstable until it is ratified because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly.",
+    "The scene's turn should leave behind a concrete defect unless the draft can already rewrite the concession beat until the rewrite must make the failing room change which tactic survives the next minute and makes the new terms cost-bearing."
   ],
   "interaction_affordances": [
-    "Supports courteous domination under shame, abandonment, and hidden history.",
-    "Lets status become legible through who can tolerate the ruin and who cannot.",
-    "Encourages subtext because protocol speaks as loudly as words."
+    "Let authority redistribute according to let the side who makes retraction most expensive control the bargain because who knows the working route or surviving tool decides who can press the others.",
+    "Write one interaction pivot that only works because the room keeps asking which option disappears first when infrastructure fails.",
+    "The social geometry is wrong unless the scene keeps proving that who knows the working route or surviving tool decides who can press the others."
+  ],
+  "continuity_risks": [
+    "The downstream book has to keep paying for this scene through the fact that carry the ratified terms forward so broken infrastructure stores cost in damaged access, lost time, and salvage scars keeps checking whether the status shift was real.",
+    "The story should still be able to verify that concession artifact and invocation rights must be tracked.",
+    "The long tail of the scene should be new precedent hardens future bargaining asymmetry, carried forward through broken infrastructure stores cost in damaged access, lost time, and salvage scars."
+  ],
+  "cliche_or_taboo_signals": [
+    "Reject the version that still reads like heated argument with no hierarchy term change in a version where a cosmetically grim scene where all tactics still work cleanly.",
+    "The swap 'replace failing infrastructure with stable fully serviced interior' should break causality here. If it does not, the pair is still portable.",
+    "Watch for Cliche drift risk: tone shift mislabeled as status shift plus a cosmetically grim scene where all tactics still work cleanly; it usually means the draft forgot 'Do not treat status_negotiation as solved before pathing and timing obey structural risk is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-ALIGN-STATUS-ASYMMETRY-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-QUESTION-AFTERMATH-LEDGER-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This pairing is meant to keep which option disappears first when infrastructure fails legible during rewrite rather than letting the scene flatten into generic subtype prose."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
+      "relation": "failure_repair",
+      "rationale": "The repair precedent is aimed at the exact failure where heated argument with no hierarchy term change in a version where a cosmetically grim scene where all tactics still work cleanly returns and the room stops paying its family-specific cost."
     }
   ],
-  "narrative_function": "surface hierarchy through access, seating, and interruption rights",
-  "pacing_effect": "Measured beats let every protocol choice register.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for decayed / neglected interior coverage bucket 'status_negotiation'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-DECA-STATUS-NEGOTIATION-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in decayed / neglected interior scenes.",
-    "failure_if_ignored": "If ignored, scenes in decayed / neglected interior spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For decayed neglected interior status negotiation, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: Start the scene where characters have to put a concession or proof token on the table because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable decides what rank movement even looks like, not where they merely describe the pressure. Fail the beat if it survives this portability test: The swap 'replace failing infrastructure with stable fully serviced interior' should break causality here.",
+    "failure_if_ignored": "For decayed neglected interior status negotiation, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: The downstream book has to keep paying for this scene through the fact that carry the ratified terms forward so broken infrastructure stores cost in damaged access, lost time, and salvage scars keeps checking whether the status shift was real.",
+    "repair_guidance": "For decayed neglected interior status negotiation, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: Let authority redistribute according to let the side who makes retraction most expensive control the bargain because who knows the working route or surviving tool decides who can press the others. Then verify the scene still serves this narrative function: Bring this pair in once the scene needs rank shift requires enforceable concession artifact but the room's real question is which option disappears first when infrastructure fails."
   },
-  "scene_family": "decayed_neglected_interior",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "dust",
-    "water_damage",
-    "structural_creak"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should enforce this pair-specific burden: editorial tools must preserve the ratified concession, the proof token, and the future tests of rank under later chapters must inherit path failure, missing tools, and room-made scarcity."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics should check that carry the ratified terms forward so broken infrastructure stores cost in damaged access, lost time, and salvage scars keeps checking whether the status shift was real and that concession artifact and invocation rights must be tracked remains traceable later."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revision targeting should lock onto the first beat that drifts toward heated argument with no hierarchy term change in a version where a cosmetically grim scene where all tactics still work cleanly and rebuild it around which option disappears first when infrastructure fails."
+    }
   ],
-  "subtype": "status_negotiation",
-  "support_strength": "high",
-  "threat_profile": "humiliation through public ranking",
-  "time_of_day_bias": "night",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For decayed neglected interior status negotiation, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "late afternoon light exposing structural damage otherwise hidden",
+  "weather_bias": "rain accelerates collapse risk and conceals sound",
+  "crowding_profile": "isolation punctuated by uncertain occupation nearby",
+  "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
+  "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
+  "dialogue_effect": "The dialogue field should reveal that status lines should sound quotable because which option disappears first when infrastructure fails turns wording into negotiable rank memory rather than defaulting to generic scene heat.",
+  "pacing_effect": "Pacing should follow the fact that tempo lurches whenever the room removes an option the characters were counting on while tempo should crawl during bargaining and jump only when delays compound because tools/utilities fail or the ratifying system makes one concession irreversible."
 }

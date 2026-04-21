@@ -1,112 +1,112 @@
 {
-  "archetype_label": "Warm pragmatist \u2014 family anchor",
-  "cadence_profile": {
-    "interruption_style": "only interrupts to steady chaos",
-    "pause_style": "steady pauses that invite response",
-    "sentence_shape": "clear medium lines with reassuring rhythm",
-    "turn_length_bias": "balanced"
-  },
-  "definition": "Warm pragmatist \u2014 family anchor is a reusable voice-control record for teams, families, and communities held together by practical care with recognizable rhythm, status behavior, and failure modes.",
-  "dialogue_markers": [
-    "grounding questions",
-    "plain reassurance",
-    "task-linked care"
-  ],
-  "directness_profile": "Names the workable next step without stripping emotion out of the room.",
-  "downstream_uses": [
-    {
-      "guidance": "Constrain dialogue and interiority generation to the archetype markers.",
-      "use_case": "controlled_generation"
+    "archetype_label": "Warm pragmatist — family caregiver",
+    "cadence_profile": {
+        "interruption_style": "step-by-step check-ins interruptions under pressure",
+        "pause_style": "practical comfort offers pauses when recalibrating",
+        "sentence_shape": "gentle redirects with clipped follow-through",
+        "turn_length_bias": "brief under urgency, extends only for risk framing"
     },
-    {
-      "guidance": "Check for false-note signals when characters lose archetype integrity.",
-      "use_case": "diagnostics"
+    "definition": "Warm pragmatist — family caregiver is a reusable voice-control record for everyday care coordination that keeps vulnerable people functional with distinct cadence, social pressure behavior, and failure modes.",
+    "dialogue_markers": [
+        "gentle redirects",
+        "practical comfort offers",
+        "step-by-step check-ins"
+    ],
+    "directness_profile": "Caregiver warm voice: compassionate logistics under strain.",
+    "downstream_uses": [
+        {
+            "guidance": "Anchor controlled generation in gentle redirects and practical comfort offers, then let step-by-step check-ins surface as the scene tightens. That mix keeps VP-WRM-CAREGIVER-V1 specific to everyday care coordination that keeps vulnerable people functional instead of collapsing into the paired record's task-coaching nudges reflex.",
+            "use_case": "controlled_generation"
+        },
+        {
+            "guidance": "The review pass should fail lines that skip step-by-step check-ins, ignore the status behavior 'Uses status gently by normalizing boundaries and concrete help steps', or swap this record's pressure behavior for the sibling's task-coaching nudges-driven version.",
+            "use_case": "diagnostics"
+        },
+        {
+            "guidance": "Fix drift by replanting practical comfort offers and step-by-step check-ins, then check whether the speaker still behaves according to 'Uses status gently by normalizing boundaries and concrete help steps'. If not, keep revising before touching plot exposition.",
+            "use_case": "repair"
+        }
+    ],
+    "false_note_signals": [
+        "crew-command bark replacing relational warmth",
+        "saccharine reassurance detached from tasks"
+    ],
+    "family": "voice_pack",
+    "genre_overlays": [
+        "family_drama",
+        "literary"
+    ],
+    "hedging_profile": "low",
+    "humor_profile": "Keep humor specific to the role: soft practical humor that protects dignity while redirecting panic. Once the scene starts borrowing the sibling's task-coaching nudges-style energy, the humor has already gone off-model.",
+    "idiolect": {
+        "directness": "mid",
+        "formality": "mid",
+        "hedging_rate": "low",
+        "metaphor_tendency": "low",
+        "verbosity": "mid"
     },
-    {
-      "guidance": "Use the stress-shift and status behavior fields to repair flattened voice.",
-      "use_case": "repair"
-    }
-  ],
-  "false_note_signals": [
-    "limitless emotional labor",
-    "platitude rain"
-  ],
-  "family": "voice_pack",
-  "genre_overlays": [
-    "family_drama",
-    "literary"
-  ],
-  "hedging_profile": "low",
-  "humor_profile": "Varies by context but never overrides the core status behavior.",
-  "idiolect": {
-    "directness": "mid",
-    "formality": "mid",
-    "hedging_rate": "low",
+    "interiority_markers": [
+        "care-load balancing",
+        "quiet worry containment",
+        "hope-maintenance routines"
+    ],
+    "interruption_behavior": "step-by-step check-ins interruptions under pressure",
+    "intimacy_behavior": "Builds intimacy through attentive noticing and low-drama reliability.",
+    "lexical_preferences": {
+        "avoided_terms": [
+            "always",
+            "never"
+        ],
+        "preferred_terms": [
+            "let us",
+            "one step",
+            "we can",
+            "rest",
+            "together"
+        ],
+        "taboo_phrases": [
+            "stock archetype monologues",
+            "genre cliche slogans"
+        ]
+    },
+    "linked_constructs": [
+        {
+            "family": "diction_pack",
+            "rationale": "DP-MEDICAL-TRIAGE-V1 supports the voice because its register can hold let us, one step, and we can while the speaker manages everyday care coordination that keeps vulnerable people functional; looser diction would blur this record into its pair.",
+            "record_id": "DP-MEDICAL-TRIAGE-V1",
+            "relation": "supports_register"
+        },
+        {
+            "family": "repair_precedents",
+            "rationale": "PREC-RELN-LOW-LOCAL-V1 is linked because drift in this record shows up as relational thinning: supportive check-ins become generic encouragement and practical boundary-setting disappears from the exchange.",
+            "record_id": "PREC-RELN-LOW-LOCAL-V1",
+            "relation": "repair_route"
+        }
+    ],
     "metaphor_tendency": "low",
-    "verbosity": "mid"
-  },
-  "interiority_markers": [
-    "body-state checks",
-    "resource prioritization",
-    "protective concern"
-  ],
-  "interruption_behavior": "only interrupts to steady chaos",
-  "intimacy_behavior": "Uses practical offers as emotional bridges.",
-  "lexical_preferences": {
-    "avoided_terms": [
-      "panic",
-      "dramatic absolutes"
-    ],
-    "preferred_terms": [
-      "need",
-      "steady",
-      "enough",
-      "next",
-      "hold"
-    ],
-    "taboo_phrases": [
-      "therapist-script clich\u00e9",
-      "saintly perfect comfort"
-    ]
-  },
-  "linked_constructs": [
-    {
-      "family": "diction_pack",
-      "rationale": "The diction record keeps the voice grounded in a matching register.",
-      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
-      "relation": "supports_register"
+    "provenance": {
+        "method": "staging_voice_pack_family_caregiver_shell_break",
+        "notes": "Stage corrective pass (2026-04-21): provenance note rewritten to capture this record's distinct maintenance work. The entry now references practical reassurance loops, boundary-normalizing care talk, and why prior shell-style wording obscured its local-support behavior.",
+        "rights": "owned",
+        "source": "repo_authored",
+        "source_refs": [
+            "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+            "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+            "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+            "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+            "docs/content_pipeline.md"
+        ]
     },
-    {
-      "family": "repair_precedents",
-      "rationale": "Use the voice precedent when this archetype collapses into generic dialogue.",
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
-    }
-  ],
-  "metaphor_tendency": "low",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Warm pragmatist \u2014 family anchor.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "VP-WRM-CAREGIVER-V1",
-  "repair_implication": {
-    "downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
-    "failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior.",
-    "repair_guidance": "Rebuild cadence, markers, and stress shift before revising content-level beats."
-  },
-  "role_context": "teams, families, and communities held together by practical care",
-  "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is used strategically and should reflect the archetype\u2019s control pattern.",
-  "status_behavior": "Earns authority by being reliable under strain.",
-  "stress_shift": "Under stress, warmth narrows but the voice stays task-oriented rather than cruel.",
-  "support_strength": "high"
+    "record_id": "VP-WRM-CAREGIVER-V1",
+    "repair_implication": {
+        "downstream_use": "Use this entry to repair passages that should carry everyday care coordination that keeps vulnerable people functional but instead slip into sibling-family phrasing. Its value is recovering step-by-step check-ins without losing the social stance 'Uses status gently by normalizing boundaries and concrete help steps'.",
+        "failure_if_ignored": "If no one repairs with VP-WRM-CAREGIVER-V1, the scene keeps the event sequence but drops the voice boundary: practical comfort offers disappears, the pressure behavior 'Stress trims warmth into brisk practicality but preserves nonjudgmental tone' blurs, and the sibling record's habits start overriding gentle redirects.",
+        "repair_guidance": "Rebuild the passage around how this speaker handles pressure: step-by-step check-ins should narrow the line, 'Uses status gently by normalizing boundaries and concrete help steps' should shape authority, and 'Builds intimacy through attentive noticing and low-drama reliability' should keep closeness from turning generic."
+    },
+    "role_context": "everyday care coordination that keeps vulnerable people functional",
+    "schema_version": "library.voice-archetype-record.v1",
+    "silence_behavior": "When this record pauses, it does so to give another person a breathable second before the next practical step. Under pressure that quiet should bend toward 'Stress trims warmth into brisk practicality but preserves nonjudgmental tone', not collapse into generic hesitation.",
+    "status_behavior": "Uses status gently by normalizing boundaries and concrete help steps.",
+    "stress_shift": "Stress trims warmth into brisk practicality but preserves nonjudgmental tone.",
+    "support_strength": "high"
 }

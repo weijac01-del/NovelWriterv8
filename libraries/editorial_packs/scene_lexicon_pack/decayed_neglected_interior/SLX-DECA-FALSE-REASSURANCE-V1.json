@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use unsafe footing, hidden corners, and broken utilities to stage stalling a necessary decision.",
-    "Let characters exploit tea, paperwork, touch, or ritual gesture as a tactical prop.",
-    "Turn obstructed paths and collapse risk into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who can tolerate the ruin and who cannot",
-  "cliche_or_taboo_signals": [
-    "Avoid generic comfort beats that never cost anyone credibility.",
-    "Do not use ruin as texture wallpaper without operational hazards."
-  ],
-  "continuity_risks": [
-    "Track what warning signs were minimized and by whom from scene to scene.",
-    "Do not lose damage patterns, traces of prior occupants, and compromised exits once the location changes."
-  ],
-  "crowding_profile": "sparse",
-  "definition": "False reassurance in a decayed / neglected interior scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Reassurance repeats until a harder fact punctures it.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-DECA-FALSE-REASSURANCE-V1",
+  "definition": "In decayed-neglected interior scenes, false reassurance only becomes pair-specific when launch the comfort claim through collapse, darkness, and failing utilities make bad choices look temporarily unavoidable so the wrong reassurance buys one usable beat and the deciding question becomes which option disappears first when infrastructure fails.",
+  "scene_family": "decayed_neglected_interior",
+  "subtype": "false_reassurance",
+  "environment_type": "condemned rooms, abandoned service floors, failing basements, and neglected interiors where infrastructure cannot be trusted; in this pair the space is load-bearing because safety claim must conflict with evidence and delay protective action.",
+  "narrative_function": "Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics. Here the scene only works once launch the comfort claim through collapse, darkness, and failing utilities make bad choices look temporarily unavoidable so the wrong reassurance buys one usable beat and make proof stall because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly both become visible on-page.",
   "emotional_pressure_profile": {
-    "baseline": "manufactured calm",
+    "baseline": "Baseline tension comes from collapse, darkness, and failing utilities make bad choices look temporarily unavoidable colliding with safety claim must conflict with evidence and delay protective action, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
-      "evidence refusing to cooperate with the reassurance",
-      "the space threatening to expose what was buried"
+      "The peak is when delays compound because tools/utilities fail makes the scene's decision survive into later chapters whether the characters like it or not.",
+      "Pressure turns irreversible once the scene discovers that make proof stall because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly was not a temporary inconvenience but the actual structure of the problem.",
+      "The scene stops being reversible when which option disappears first when infrastructure fails decides who may press forward and who has to absorb the cost instead."
     ],
     "release_valves": [
-      "someone naming the hidden risk"
+      "The only honest partial release is the one that admits what launch the comfort claim through collapse, darkness, and failing utilities make bad choices look temporarily unavoidable so the wrong reassurance buys one usable beat already cost and then works around it.",
+      "Relief is only credible after someone changes tactics in direct response to which option disappears first when infrastructure fails rather than to generic emotion."
     ]
   },
-  "environment_type": "unstable_calm_zone",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "family_drama",
-    "psychological"
+  "sensory_channels": [
+    "a signal unique to decayed-neglected interior that tells someone the window is closing",
+    "a material cue that makes make proof stall because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly visible",
+    "the embodied sign that which option disappears first when infrastructure fails has just shifted"
+  ],
+  "action_affordances": [
+    "The action field should open by proving that characters must launch the comfort claim through collapse, darkness, and failing utilities make bad choices look temporarily unavoidable so the wrong reassurance buys one usable beat.",
+    "The next beat has to show that make proof stall because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly.",
+    "The action line is not complete until the scene has forced a later rewrite target to rewrite the first reassurance beat so the rewrite must make the failing room change which tactic survives the next minute instead of letting the lie sit in generic dialogue."
   ],
   "interaction_affordances": [
-    "Supports placating control under shame, abandonment, and hidden history.",
-    "Lets status become legible through who can tolerate the ruin and who cannot.",
-    "Encourages subtext because the soothing move is also a power move."
+    "If the exchange stays generic, the pair has failed; the real pressure source is that let the calmer speaker control timing because who knows the working route or surviving tool decides who can press the others.",
+    "At least one beat should turn on which option disappears first when infrastructure fails rather than on free-floating emotion.",
+    "The room should keep redistributing who may interrupt, overrule, or withdraw because who knows the working route or surviving tool decides who can press the others."
+  ],
+  "continuity_risks": [
+    "Do not let the aftermath erase the fact that track who trusted the lie and how broken infrastructure stores cost in damaged access, lost time, and salvage scars later converts that trust into blame.",
+    "Continuity drifts if the narrative stops proving that reassurance claim must be testable against later evidence.",
+    "A truthful aftermath keeps trust placed in reassurance creates exposure liability live rather than treating the scene as disposable atmosphere."
+  ],
+  "cliche_or_taboo_signals": [
+    "Treat pep-talk reassurance with no contradiction cost in a version where a cosmetically grim scene where all tactics still work cleanly as a hard regression signal.",
+    "If 'replace failing infrastructure with stable fully serviced interior' leaves the same result standing, this record is still only decorated template prose.",
+    "Avoid Cliche drift risk: comfort line that cannot be falsified plus a cosmetically grim scene where all tactics still work cleanly, and keep the field answerable to 'Do not treat false_reassurance as solved before pathing and timing obey structural risk is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-REASSURE-HIDDEN-RESISTANCE-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-REASSURE-AFTERMATH-LEDGER-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This pairing is meant to keep which option disappears first when infrastructure fails legible during rewrite rather than letting the scene flatten into generic subtype prose."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "The repair precedent is aimed at the exact failure where pep-talk reassurance with no contradiction cost in a version where a cosmetically grim scene where all tactics still work cleanly returns and the room stops paying its family-specific cost."
     }
   ],
-  "narrative_function": "show fracture widening beneath a soothing surface",
-  "pacing_effect": "Slow surface beats hide a delayed snap.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for decayed / neglected interior coverage bucket 'false_reassurance'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-DECA-FALSE-REASSURANCE-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in decayed / neglected interior scenes.",
-    "failure_if_ignored": "If ignored, scenes in decayed / neglected interior spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For decayed neglected interior false reassurance, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: The action field should open by proving that characters must launch the comfort claim through collapse, darkness, and failing utilities make bad choices look temporarily unavoidable so the wrong reassurance buys one usable beat. Fail the beat if it survives this portability test: If 'replace failing infrastructure with stable fully serviced interior' leaves the same result standing, this record is still only decorated template prose.",
+    "failure_if_ignored": "For decayed neglected interior false reassurance, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Do not let the aftermath erase the fact that track who trusted the lie and how broken infrastructure stores cost in damaged access, lost time, and salvage scars later converts that trust into blame.",
+    "repair_guidance": "For decayed neglected interior false reassurance, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: If the exchange stays generic, the pair has failed; the real pressure source is that let the calmer speaker control timing because who knows the working route or surviving tool decides who can press the others. Then verify the scene still serves this narrative function: Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics."
   },
-  "scene_family": "decayed_neglected_interior",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "dust",
-    "water_damage",
-    "structural_creak"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should enforce this pair-specific burden: editorial consumers must preserve the trusted-false-claim path, the blocked verification, and the later blame trail under later chapters must inherit path failure, missing tools, and room-made scarcity."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics should check that track who trusted the lie and how broken infrastructure stores cost in damaged access, lost time, and salvage scars later converts that trust into blame and that reassurance claim must be testable against later evidence remains traceable later."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revision targeting should lock onto the first beat that drifts toward pep-talk reassurance with no contradiction cost in a version where a cosmetically grim scene where all tactics still work cleanly and rebuild it around which option disappears first when infrastructure fails."
+    }
   ],
-  "subtype": "false_reassurance",
-  "support_strength": "high",
-  "threat_profile": "delay disguised as kindness",
-  "time_of_day_bias": "late_night",
-  "weather_bias": "fog"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For decayed neglected interior false reassurance, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "late afternoon light exposing structural damage otherwise hidden",
+  "weather_bias": "rain accelerates collapse risk and conceals sound",
+  "crowding_profile": "isolation punctuated by uncertain occupation nearby",
+  "class_or_institutional_signal": "poverty, abandonment marks, and squatter adaptation visible in repairs",
+  "threat_profile": "floor collapse, toxic exposure, and hidden occupants",
+  "dialogue_effect": "Write the exchange so that reassurance lines should sound serviceable at first and then rotten once which option disappears first when infrastructure fails decides who was protected by delay; in decayed-neglected interior, speech should never feel detachable from the room's pressure system.",
+  "pacing_effect": "Let the scene's rhythm be controlled by tempo lurches whenever the room removes an option the characters were counting on and let the turn arrive when the scene should spend borrowed time until the contradiction becomes unavoidable because visibility/retrieval reliability drops under decay finally catches up."
 }

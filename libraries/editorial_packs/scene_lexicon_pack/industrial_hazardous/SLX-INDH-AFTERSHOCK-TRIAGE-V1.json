@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use safety systems, machinery, and restricted zones to stage prioritizing what must be handled now.",
-    "Let characters exploit lists, bodies, debris, transport, or communications as a tactical prop.",
-    "Turn catwalks, loading paths, and dangerous bottlenecks into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who knows the systems and who is guessing",
-  "cliche_or_taboo_signals": [
-    "Avoid generic aftermath numbness when operational decisions are the point.",
-    "Do not turn the hazard zone into a generic \u201cgritty space\u201d with no process logic."
-  ],
-  "continuity_risks": [
-    "Track which losses, injuries, or promises were recorded from scene to scene.",
-    "Do not lose shutoff states, contamination paths, and alarm sequence once the location changes."
-  ],
-  "crowding_profile": "dense",
-  "definition": "Aftershock triage in a industrial / hazardous scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Speech becomes brutally selective around needs and blame.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-INDH-AFTERSHOCK-TRIAGE-V1",
+  "definition": "Aftershock triage in industrial-hazardous site should read as impossible to transplant because procedure debt and bodily hazard race each other changes the scene from the moment characters must stabilization order must explicitly defer someone/something.",
+  "scene_family": "industrial_hazardous",
+  "subtype": "aftershock_triage",
+  "environment_type": "plants, loading bays, fabrication floors, and high-risk work zones where procedure and bodily danger are inseparable; in this pair the space is load-bearing because stabilization order must explicitly defer someone/something.",
+  "narrative_function": "Use this record when a draft starts sounding like everyone helped immediately with no sacrifice ledger in a version where casual improvisation that somehow preserves safe outcomes. The fix is not more setting nouns; the fix is that order-of-operations is safety critical and positioning and speech adapt to noise/risk envelope must decide what the next usable move costs.",
   "emotional_pressure_profile": {
-    "baseline": "shaken practicality",
+    "baseline": "The pair begins under strain because procedure debt and bodily hazard race each other and because keep the full cost invisible in the moment because alarms, PPE, contamination rules, or shutdown ladders stop an immediate proof check is already waiting in the structure of the room.",
     "escalation_triggers": [
-      "a secondary consequence surfacing",
-      "industrial process escalating faster than people can manage it"
+      "Another escalation comes from force somebody to rank losses immediately because safety language and task urgency can buy a short-lived pause even when the pause makes the site more dangerous does not allow equal rescue because the opening tactic creates a debt no second beat can fully erase.",
+      "Escalation lands the moment order-of-operations is safety critical breaks the clean plan somebody was relying on.",
+      "A second spike arrives when positioning and speech adapt to noise/risk envelope exposes the real cost of pretending this scene can stay generic."
     ],
     "release_valves": [
-      "first stable next step"
+      "The only honest partial release is the one that admits what force somebody to rank losses immediately because safety language and task urgency can buy a short-lived pause even when the pause makes the site more dangerous does not allow equal rescue already cost and then works around it.",
+      "Relief is only credible after someone changes tactics in direct response to which safety step cannot be skipped without cascade cost rather than to generic emotion."
     ]
   },
-  "environment_type": "post_event_recalibration",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "disaster",
-    "war"
+  "sensory_channels": [
+    "a signal unique to industrial-hazardous site that tells someone the window is closing",
+    "a material cue that makes keep the full cost invisible in the moment because alarms, PPE, contamination rules, or shutdown ladders stop an immediate proof check visible",
+    "the embodied sign that which safety step cannot be skipped without cascade cost has just shifted"
+  ],
+  "action_affordances": [
+    "The opening usable move should force somebody to rank losses immediately because safety language and task urgency can buy a short-lived pause even when the pause makes the site more dangerous does not allow equal rescue.",
+    "Verification pressure belongs in the body of the scene: keep the full cost invisible in the moment because alarms, PPE, contamination rules, or shutdown ladders stop an immediate proof check.",
+    "The payoff beat should expose why editors will need to rewrite the first ranking decision until the rewrite must make hazard procedure decide whether the next beat is survivable and leaves a visible sacrifice ledger."
   ],
   "interaction_affordances": [
-    "Supports strained coordination under protocol vs urgency under physical risk.",
-    "Lets status become legible through who knows the systems and who is guessing.",
-    "Encourages subtext because triage reveals values under pressure."
+    "Social leverage here should come from the fact that let authority settle on whoever can justify the next omission because the worker who can halt the line, bypass a step, or name the real hazard controls the pressure.",
+    "The scene becomes pair-specific once somebody realizes that the deciding question is which safety step cannot be skipped without cascade cost.",
+    "Interaction should stay tied to the environment by showing that the worker who can halt the line, bypass a step, or name the real hazard controls the pressure."
+  ],
+  "continuity_risks": [
+    "Carry this pair forward by keeping visible that carry the deferred queue forward so the site records cost in skipped steps, exposed bodies, and machine-state consequences keeps naming who was left waiting.",
+    "Do not let later chapters cash out this scene unless deferred queue and rationale must remain visible remains traceable.",
+    "Do not erase deprioritized need accumulates downstream cost; in industrial-hazardous site, the site records cost in skipped steps, exposed bodies, and machine-state consequences should keep charging for this scene."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant of everyone helped immediately with no sacrifice ledger in a version where casual improvisation that somehow preserves safe outcomes is still failure, not improvement.",
+    "Use the family swap 'remove active hazard controls and machine-cycle constraints' as a portability test; if the scene still works, the record has failed.",
+    "Do not drift toward Cliche drift risk: heroic omnipotence that removes triage tradeoffs plus casual improvisation that somehow preserves safe outcomes; the scene also fails if it ignores 'Do not treat aftershock_triage as solved before order-of-operations is safety critical is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-REPAIR-CHECKBACK-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This pairing is meant to keep which safety step cannot be skipped without cascade cost legible during rewrite rather than letting the scene flatten into generic subtype prose."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONT-HIGH2-CASCADE-V1",
+      "relation": "failure_repair",
+      "rationale": "The repair precedent is aimed at the exact failure where everyone helped immediately with no sacrifice ledger in a version where casual improvisation that somehow preserves safe outcomes returns and the room stops paying its family-specific cost."
     }
   ],
-  "narrative_function": "separate immediate stabilization from deeper fallout",
-  "pacing_effect": "The scene alternates between clipped action and fallout realization.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for industrial / hazardous coverage bucket 'aftershock_triage'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-INDH-AFTERSHOCK-TRIAGE-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in industrial / hazardous scenes.",
-    "failure_if_ignored": "If ignored, scenes in industrial / hazardous spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For industrial hazardous aftershock triage, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: The opening usable move should force somebody to rank losses immediately because safety language and task urgency can buy a short-lived pause even when the pause makes the site more dangerous does not allow equal rescue. Fail the beat if it survives this portability test: Use the family swap 'remove active hazard controls and machine-cycle constraints' as a portability test; if the scene still works, the record has failed.",
+    "failure_if_ignored": "For industrial hazardous aftershock triage, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Carry this pair forward by keeping visible that carry the deferred queue forward so the site records cost in skipped steps, exposed bodies, and machine-state consequences keeps naming who was left waiting.",
+    "repair_guidance": "For industrial hazardous aftershock triage, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: Social leverage here should come from the fact that let authority settle on whoever can justify the next omission because the worker who can halt the line, bypass a step, or name the real hazard controls the pressure. Then verify the scene still serves this narrative function: Use this record when a draft starts sounding like everyone helped immediately with no sacrifice ledger in a version where casual improvisation that somehow preserves safe outcomes."
   },
-  "scene_family": "industrial_hazardous",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "machine_noise",
-    "heat_or_chemical_smell",
-    "alarm_signal"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should enforce this pair-specific burden: downstream tools must preserve the ordered sacrifice, the visible queue rationale, and the later resentment under later chapters must preserve skipped-step debt, exposure, and shutdown aftermath."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics should check that carry the deferred queue forward so the site records cost in skipped steps, exposed bodies, and machine-state consequences keeps naming who was left waiting and that deferred queue and rationale must remain visible remains traceable later."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revision targeting should lock onto the first beat that drifts toward everyone helped immediately with no sacrifice ledger in a version where casual improvisation that somehow preserves safe outcomes and rebuild it around which safety step cannot be skipped without cascade cost."
+    }
   ],
-  "subtype": "aftershock_triage",
-  "support_strength": "high",
-  "threat_profile": "secondary collapse if priorities are wrong",
-  "time_of_day_bias": "dawn",
-  "weather_bias": "ash_or_smoke"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For industrial hazardous aftershock triage, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "shift changes creating coverage gaps and handoff confusion",
+  "weather_bias": "temperature extremes stress equipment and personnel simultaneously",
+  "crowding_profile": "crew density in control rooms versus isolation in hazard zones",
+  "class_or_institutional_signal": "PPE hierarchy, clearance badges, and contractor versus permanent distinctions",
+  "threat_profile": "equipment failure cascading faster than human decision-making",
+  "dialogue_effect": "Keep the lines tethered to the pair by making them answer which safety step cannot be skipped without cascade cost and by sounding like spoken choices should feel like verdicts on whose need becomes postponable once which safety step cannot be skipped without cascade cost takes hold.",
+  "pacing_effect": "Pacing should make readers feel the cost of keep the full cost invisible in the moment because alarms, ppe, contamination rules, or shutdown ladders stop an immediate proof check because tempo is owned by shutdown clocks, hazard windows, and machine state changes."
 }

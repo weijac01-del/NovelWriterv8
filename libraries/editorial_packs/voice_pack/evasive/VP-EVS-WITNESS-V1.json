@@ -1,35 +1,35 @@
 {
-  "archetype_label": "Evasive \u2014 compromised witness",
+  "archetype_label": "Evasive — compromised witness",
   "cadence_profile": {
-    "interruption_style": "deflects and redirects",
-    "pause_style": "hesitation before specifics",
-    "sentence_shape": "meandering with sudden corrections",
-    "turn_length_bias": "expands under scrutiny"
+    "interruption_style": "memory-distance phrasing interruptions under pressure",
+    "pause_style": "liability disclaimers pauses when recalibrating",
+    "sentence_shape": "scope-limited replies with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
   },
-  "definition": "Evasive \u2014 compromised witness is a reusable voice-control record for witnesses, suspects, and survivors dodging direct exposure with recognizable rhythm, status behavior, and failure modes.",
+  "definition": "Evasive — compromised witness is a reusable voice-control record for legal-risk testimony where self-protection and factual duty collide with distinct cadence, social pressure behavior, and failure modes.",
   "dialogue_markers": [
-    "qualifying openers",
-    "topic pivots",
-    "self-corrections"
+    "scope-limited replies",
+    "liability disclaimers",
+    "memory-distance phrasing"
   ],
-  "directness_profile": "Answers sideways and substitutes atmospherics for admissions.",
+  "directness_profile": "Witness evasive voice: liability-managed partial disclosure.",
   "downstream_uses": [
     {
-      "guidance": "Constrain dialogue and interiority generation to the archetype markers.",
+      "guidance": "Treat VP-EVS-WITNESS-V1 as a control record for legal-risk testimony where self-protection and factual duty collide: open on scope-limited replies, let liability disclaimers steer the turn, and let memory-distance phrasing arrive only when pressure is visible. Pulling in partial-memory qualifiers breaks the distinction.",
       "use_case": "controlled_generation"
     },
     {
-      "guidance": "Check for false-note signals when characters lose archetype integrity.",
+      "guidance": "Reviewers should treat VP-EVS-WITNESS-V1 as broken if the intimacy rule 'Uses politeness distance to avoid relational entanglement in testimony' is replaced by generic warmth, if the pressure response 'Stress produces legal hedges, self-corrections, and narrow answer framing' never arrives, or if the line borrows partial-memory qualifiers from the paired record.",
       "use_case": "diagnostics"
     },
     {
-      "guidance": "Use the stress-shift and status behavior fields to repair flattened voice.",
+      "guidance": "Repair this voice in layers: rebuild the line around scope-limited replies, keep memory-distance phrasing for the pressure beat, and make sure the social stance returns to 'Negotiates status through legal caution and strategic non-commitment' rather than the sibling's partial-memory qualifiers habits.",
       "use_case": "repair"
     }
   ],
   "false_note_signals": [
-    "cartoon slipperiness",
-    "omniscient liar perfection"
+    "trauma-fragment style unrelated to legal caution",
+    "openly accusatory certainty without protection logic"
   ],
   "family": "voice_pack",
   "genre_overlays": [
@@ -37,56 +37,56 @@
     "thriller"
   ],
   "hedging_profile": "high",
-  "humor_profile": "Varies by context but never overrides the core status behavior.",
+  "humor_profile": "Humor functions as cautious courtroom irony used to create distance from liability for this record. It belongs after the speaker has reasserted scope-limited replies or liability disclaimers, not as a substitute for those markers.",
   "idiolect": {
     "directness": "low",
     "formality": "mid",
     "hedging_rate": "high",
-    "metaphor_tendency": "mid",
+    "metaphor_tendency": "low",
     "verbosity": "mid"
   },
   "interiority_markers": [
-    "escape-route scanning",
-    "self-protective reframing",
-    "memory hedging"
+    "exposure-risk accounting",
+    "retaliation forecasting",
+    "statement-consistency rehearsal"
   ],
-  "interruption_behavior": "deflects and redirects",
-  "intimacy_behavior": "Offers partial truths as bargaining chips.",
+  "interruption_behavior": "memory-distance phrasing interruptions under pressure",
+  "intimacy_behavior": "Uses politeness distance to avoid relational entanglement in testimony.",
   "lexical_preferences": {
     "avoided_terms": [
-      "exactly",
-      "certainly"
+      "always",
+      "never"
     ],
     "preferred_terms": [
-      "suppose",
-      "remember",
-      "seemed",
-      "maybe",
-      "look"
+      "to my knowledge",
+      "as stated",
+      "cannot confirm",
+      "at that time",
+      "I observed"
     ],
     "taboo_phrases": [
-      "clean villain smirk lines",
-      "perfectly polished lies"
+      "stock archetype monologues",
+      "genre cliche slogans"
     ]
   },
   "linked_constructs": [
     {
       "family": "diction_pack",
-      "rationale": "The diction record keeps the voice grounded in a matching register.",
-      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "rationale": "Linking to DP-LEGAL-TRIAL-PREP-V1 keeps the vocabulary disciplined for legal-risk testimony where self-protection and factual duty collide. Without that register lane, scope-limited replies would still be present but the words around it would lose specificity.",
+      "record_id": "DP-LEGAL-TRIAL-PREP-V1",
       "relation": "supports_register"
     },
     {
       "family": "repair_precedents",
-      "rationale": "Use the voice precedent when this archetype collapses into generic dialogue.",
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+      "rationale": "PREC-CONTR-HIGH-PUBLIC-V1 fits this record's breakdown profile because the first visible damage is usually the loss of 'Uses politeness distance to avoid relational entanglement in testimony' under stress, followed by generic family language replacing memory-distance phrasing.",
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
       "relation": "repair_route"
     }
   ],
-  "metaphor_tendency": "mid",
+  "metaphor_tendency": "low",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Evasive \u2014 compromised witness.",
+    "method": "staging_voice_pack_witness_shell_break",
+    "notes": "This corrective rewrite focuses on staged-source distinctness rather than live promotion. It breaks the old template overlap with VP-EVS-SURVIVOR-V1 by giving VP-EVS-WITNESS-V1 its own downstream instructions around scope-limited replies and liability disclaimers, a provenance note that names legal-risk testimony where self-protection and factual duty collide, and linked-construct reasoning keyed to DP-LEGAL-TRIAL-PREP-V1 and PREC-CONTR-HIGH-PUBLIC-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -99,14 +99,14 @@
   },
   "record_id": "VP-EVS-WITNESS-V1",
   "repair_implication": {
-    "downstream_use": "Used for pack selection, prompt shaping, dialogue diagnostics, and revision repair.",
-    "failure_if_ignored": "If ignored, distinct speakers blur into the same line-level cadence and social behavior.",
-    "repair_guidance": "Rebuild cadence, markers, and stress shift before revising content-level beats."
+    "downstream_use": "The staged record is for corrections where role logic survives but voice control does not. It puts scope-limited replies, liability disclaimers, and 'Uses politeness distance to avoid relational entanglement in testimony' back in alignment for legal-risk testimony where self-protection and factual duty collide scenes.",
+    "failure_if_ignored": "When the corrective guidance is skipped, the line abandons 'Negotiates status through legal caution and strategic non-commitment' and 'Uses politeness distance to avoid relational entanglement in testimony', so the speaker reads as a generic archetype rather than a person managing legal-risk testimony where self-protection and factual duty collide; the beat will often reach for sibling tells such as partial-memory qualifiers.",
+    "repair_guidance": "Repair from the social mechanics inward: restore 'Negotiates status through legal caution and strategic non-commitment', make 'Uses politeness distance to avoid relational entanglement in testimony' visible in the contact beat, and then reseat scope-limited replies/liability disclaimers so the stress turn can land as 'Stress produces legal hedges, self-corrections, and narrow answer framing'."
   },
-  "role_context": "witnesses, suspects, and survivors dodging direct exposure",
+  "role_context": "legal-risk testimony where self-protection and factual duty collide",
   "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is used strategically and should reflect the archetype\u2019s control pattern.",
-  "status_behavior": "Tests whether the other speaker has enough leverage to force clarity.",
-  "stress_shift": "Stress makes the voice loop, contradict, and overexplain around the center point.",
+  "silence_behavior": "Silence is not neutral here; it is a way to calculate legal exposure before committing to the next fact. Keep it tied to legal-risk testimony where self-protection and factual duty collide and let the following line re-enter through scope-limited replies or liability disclaimers instead of sibling-family habits.",
+  "status_behavior": "Negotiates status through legal caution and strategic non-commitment.",
+  "stress_shift": "Stress produces legal hedges, self-corrections, and narrow answer framing.",
   "support_strength": "high"
 }

@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use navigation, shelter, and resource improvisation to stage stalling a necessary decision.",
-    "Let characters exploit tea, paperwork, touch, or ritual gesture as a tactical prop.",
-    "Turn terrain limits and line-of-sight vulnerability into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who reads the land correctly and who endangers the group",
-  "cliche_or_taboo_signals": [
-    "Avoid generic comfort beats that never cost anyone credibility.",
-    "Avoid making the outdoors \u201cbeautiful but generic\u201d when survival logic is the point."
-  ],
-  "continuity_risks": [
-    "Track what warning signs were minimized and by whom from scene to scene.",
-    "Do not lose route taken, weather progression, and dwindling supplies once the location changes."
-  ],
-  "crowding_profile": "sparse",
-  "definition": "False reassurance in a wilderness / exposure scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Reassurance repeats until a harder fact punctures it.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-WILD-FALSE-REASSURANCE-V1",
+  "definition": "In wilderness exposure terrain scenes, false reassurance only becomes pair-specific when launch the comfort claim through distance, weather noise, and terrain misread let a bad call look briefly plausible so the wrong reassurance buys one usable beat and the deciding question becomes how exposure clocks rewrite what is affordable.",
+  "scene_family": "wilderness_exposure",
+  "subtype": "false_reassurance",
+  "environment_type": "ridge lines, forests, shorelines, canyons, and open ground where weather, distance, and terrain stay load-bearing; in this pair the space is load-bearing because safety claim must conflict with evidence and delay protective action.",
+  "narrative_function": "This record earns its place when the chapter needs false reassurance to alter later obligations through later chapters must preserve route error, exposure debt, and who lost trust in the ground reader, not merely to wear a wilderness_exposure label.",
   "emotional_pressure_profile": {
-    "baseline": "manufactured calm",
+    "baseline": "Pressure starts with the fact that terrain, weather, and exposure keep changing what counts as a survivable decision; nobody can approach false reassurance here as if the scene were happening in a neutral room.",
     "escalation_triggers": [
-      "evidence refusing to cooperate with the reassurance",
-      "nature turning delay into danger"
+      "A second spike arrives when communication/navigation uncertainty changes coordination exposes the real cost of pretending this scene can stay generic.",
+      "The peak is when resource triage outranks preference makes the scene's decision survive into later chapters whether the characters like it or not.",
+      "Pressure turns irreversible once the scene discovers that make proof stall because sightlines, footing, and exposure keep proof partial until the cost is already arriving was not a temporary inconvenience but the actual structure of the problem."
     ],
     "release_valves": [
-      "someone naming the hidden risk"
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers make proof stall because sightlines, footing, and exposure keep proof partial until the cost is already arriving.",
+      "The only honest partial release is the one that admits what launch the comfort claim through distance, weather noise, and terrain misread let a bad call look briefly plausible so the wrong reassurance buys one usable beat already cost and then works around it."
     ]
   },
-  "environment_type": "unstable_calm_zone",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "family_drama",
-    "psychological"
+  "sensory_channels": [
+    "the first audible or visible proof that delay converts to exposure debt is about to matter",
+    "a tactile or spatial sign that communication/navigation uncertainty changes coordination is reshaping choice",
+    "the moment the environment makes resource triage outranks preference feel unavoidable"
+  ],
+  "action_affordances": [
+    "Do not let the first beat drift into atmosphere: make it launch the comfort claim through distance, weather noise, and terrain misread let a bad call look briefly plausible so the wrong reassurance buys one usable beat.",
+    "Make the second action beat answer this problem directly: make proof stall because sightlines, footing, and exposure keep proof partial until the cost is already arriving.",
+    "By the time the scene turns, it should already be clear how the draft will need to rewrite the first reassurance beat so the rewrite must make terrain or weather change the next available tactic instead of letting the lie sit in generic dialogue."
   ],
   "interaction_affordances": [
-    "Supports placating control under survival dependence and misread capability.",
-    "Lets status become legible through who reads the land correctly and who endangers the group.",
-    "Encourages subtext because the soothing move is also a power move."
+    "The interaction line should prove that let the calmer speaker control timing because the person who best reads ground, weather, or route viability controls the pressure.",
+    "Do not let the characters dodge the central question: how exposure clocks rewrite what is affordable.",
+    "Keep the exchange grounded in the family mechanic: the person who best reads ground, weather, or route viability controls the pressure."
+  ],
+  "continuity_risks": [
+    "Later chapters must preserve that track who trusted the lie and how exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain later converts that trust into blame.",
+    "Future scenes need to keep reassurance claim must be testable against later evidence materially checkable.",
+    "Later trust, access, or blame should still answer trust placed in reassurance creates exposure liability because exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain stores the cost here."
+  ],
+  "cliche_or_taboo_signals": [
+    "If the scene can be mistaken for pep-talk reassurance with no contradiction cost in a version where an exposed setting written like comfortable indoor dialogue, the rewrite has failed.",
+    "A truthful draft should collapse under the swap test 'relocate to controlled environment with immediate support access'.",
+    "The pair goes false when it sounds like 'pep-talk reassurance with no contradiction cost' with only wilderness_exposure nouns sprinkled on top or when it stops honoring 'Do not treat false_reassurance as solved before delay converts to exposure debt is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-REASSURE-HIDDEN-RESISTANCE-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-REASSURE-MISREAD-SIGNAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "The interaction pattern remains relevant here because distance, weather noise, and terrain misread let a bad call look briefly plausible becomes social pressure in this pair."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-SCENE-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONTR-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "This repair lane fits when the draft no longer proves that rewrite the first reassurance beat so the rewrite must make terrain or weather change the next available tactic instead of letting the lie sit in generic dialogue."
     }
   ],
-  "narrative_function": "show fracture widening beneath a soothing surface",
-  "pacing_effect": "Slow surface beats hide a delayed snap.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for wilderness / exposure coverage bucket 'false_reassurance'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-WILD-FALSE-REASSURANCE-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in wilderness / exposure scenes.",
-    "failure_if_ignored": "If ignored, scenes in wilderness / exposure spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For wilderness exposure false reassurance, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: Do not let the first beat drift into atmosphere: make it launch the comfort claim through distance, weather noise, and terrain misread let a bad call look briefly plausible so the wrong reassurance buys one usable beat. Fail the beat if it survives this portability test: A truthful draft should collapse under the swap test 'relocate to controlled environment with immediate support access'.",
+    "failure_if_ignored": "For wilderness exposure false reassurance, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Later chapters must preserve that track who trusted the lie and how exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain later converts that trust into blame.",
+    "repair_guidance": "For wilderness exposure false reassurance, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: The interaction line should prove that let the calmer speaker control timing because the person who best reads ground, weather, or route viability controls the pressure. Then verify the scene still serves this narrative function: This record earns its place when the chapter needs false reassurance to alter later obligations through later chapters must preserve route error, exposure debt, and who lost trust in the ground reader, not merely to wear a wilderness_exposure label."
   },
-  "scene_family": "wilderness_exposure",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "weather",
-    "distance",
-    "terrain_feedback"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Generated scene plans should keep how exposure clocks rewrite what is affordable as the deciding question and should not flatten the beat into pep-talk reassurance with no contradiction cost in a version where an exposed setting written like comfortable indoor dialogue."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm reassurance claim must be testable against later evidence and show how resource triage outranks preference altered later decisions."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Target the first paragraph that no longer proves launch the comfort claim through distance, weather noise, and terrain misread let a bad call look briefly plausible so the wrong reassurance buys one usable beat or make proof stall because sightlines, footing, and exposure keep proof partial until the cost is already arriving. That is where portability usually sneaks back in."
+    }
   ],
-  "subtype": "false_reassurance",
-  "support_strength": "high",
-  "threat_profile": "delay disguised as kindness",
-  "time_of_day_bias": "late_night",
-  "weather_bias": "fog"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For wilderness exposure false reassurance, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "daylight windows and temperature cycles creating hard limits",
+  "weather_bias": "weather is not atmosphere but active constraint on every decision",
+  "crowding_profile": "isolation making each person irreplaceable and suspect",
+  "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
+  "threat_profile": "distance from help making every injury potentially fatal",
+  "dialogue_effect": "Dialogue should sound like speech is reduced to what can survive fatigue, distance, and environmental noise while also proving that reassurance lines should sound serviceable at first and then rotten once how exposure clocks rewrite what is affordable decides who was protected by delay.",
+  "pacing_effect": "The tempo curve here needs to prove that the scene should spend borrowed time until the contradiction becomes unavoidable because communication/navigation uncertainty changes coordination finally catches up; otherwise the family burden is decorative."
 }

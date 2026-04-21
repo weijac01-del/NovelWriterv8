@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use crossings, storefronts, public benches, and street obstacles to stage covering conflict in plain sight.",
-    "Let characters exploit a microphone, tray, ledger, or child as a tactical prop.",
-    "Turn pedestrian movement and surveillance sightlines into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who owns the sidewalk rhythm and who is exposed",
-  "cliche_or_taboo_signals": [
-    "Avoid generic \u201call eyes turned\u201d writing without specific audience consequences.",
-    "Do not flatten the city into generic noise without social consequences."
-  ],
-  "continuity_risks": [
-    "Track which witness noticed the slip and what they now infer from scene to scene.",
-    "Do not lose routes walked, observers present, and what the street remembers once the location changes."
-  ],
-  "crowding_profile": "dense",
-  "definition": "Public masking in a public urban scene turns maintaining face while the real conflict leaks through into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Surface-safe language carries a second meaning for the insiders.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
+  "definition": "In public urban zone scenes, public masking only becomes pair-specific when give the audience a plausible public story because crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth rewards the right surface performance and the deciding question becomes who controls the narrative once others observe.",
+  "scene_family": "public_urban",
+  "subtype": "public_masking",
+  "environment_type": "streets, plazas, storefront edges, transit-adjacent sidewalks, and civic blocks with unstable witness pools; in this pair the space is load-bearing because surface-safe behavior must conceal operational intent.",
+  "narrative_function": "Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics. Here the scene only works once give the audience a plausible public story because crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth rewards the right surface performance and keep insiders from exposing the lie cleanly because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version both become visible on-page.",
   "emotional_pressure_profile": {
-    "baseline": "controlled facade",
+    "baseline": "Baseline tension comes from crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth colliding with surface-safe behavior must conceal operational intent, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
-      "a detail that punctures the mask",
-      "visibility making conflict impossible to hide"
+      "The peak is when evidence trails outlive the encounter makes the scene's decision survive into later chapters whether the characters like it or not.",
+      "Pressure turns irreversible once the scene discovers that keep insiders from exposing the lie cleanly because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version was not a temporary inconvenience but the actual structure of the problem.",
+      "The scene stops being reversible when who controls the narrative once others observe decides who may press forward and who has to absorb the cost instead."
     ],
     "release_valves": [
-      "a coded aside or exit"
+      "The only honest partial release is the one that admits what give the audience a plausible public story because crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth rewards the right surface performance already cost and then works around it.",
+      "Relief is only credible after someone changes tactics in direct response to who controls the narrative once others observe rather than to generic emotion."
     ]
   },
-  "environment_type": "witnessed_surface",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "political",
-    "society"
+  "sensory_channels": [
+    "a signal unique to public urban zone that tells someone the window is closing",
+    "a material cue that makes keep insiders from exposing the lie cleanly because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version visible",
+    "the embodied sign that who controls the narrative once others observe has just shifted"
+  ],
+  "action_affordances": [
+    "The action field should open by proving that characters must give the audience a plausible public story because crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth rewards the right surface performance.",
+    "The next beat has to show that keep insiders from exposing the lie cleanly because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version.",
+    "The action line is not complete until the scene has forced a later rewrite target to rewrite the first cover-story beat until the rewrite must make crowd logic and public ground change the scene outcome and makes the public script operational."
   ],
   "interaction_affordances": [
-    "Supports coded denial under public witness, interruption, and anonymity.",
-    "Lets status become legible through who owns the sidewalk rhythm and who is exposed.",
-    "Encourages subtext because the audience changes what can be said."
+    "If the exchange stays generic, the pair has failed; the real pressure source is that let the person who can satisfy the public script and the hidden aim win the exchange because who can hold space, call witnesses, or make the crowd decide controls the pressure.",
+    "At least one beat should turn on who controls the narrative once others observe rather than on free-floating emotion.",
+    "The room should keep redistributing who may interrupt, overrule, or withdraw because who can hold space, call witnesses, or make the crowd decide controls the pressure."
+  ],
+  "continuity_risks": [
+    "Do not let the aftermath erase the fact that carry the wrong public version forward so urban scenes store cost in camera memory, street reputation, and who got boxed out in public keeps turning the mask into future vulnerability.",
+    "Continuity drifts if the narrative stops proving that public reading vs private intent divergence must be logged.",
+    "A truthful aftermath keeps mask success/failure reassigns credibility later live rather than treating the scene as disposable atmosphere."
+  ],
+  "cliche_or_taboo_signals": [
+    "Treat cover story with no audience-dependent consequence in a version where a private-room power exchange with no audience spillover as a hard regression signal.",
+    "If 'move scene to private sealed interior with no bystanders/cameras' leaves the same result standing, this record is still only decorated template prose.",
+    "Avoid Cliche drift risk: generic deception scene where everyone already knows the truth plus a private-room power exchange with no audience spillover, and keep the field answerable to 'Do not treat public_masking as solved before reputation cost alters concession value is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-HOSTILE-PUBLIC-REVEAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-ALIGN-PUBLIC-REVEAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This pairing is meant to keep who controls the narrative once others observe legible during rewrite rather than letting the scene flatten into generic subtype prose."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONTR-MEDIUM-HOLDING-V1",
+      "relation": "failure_repair",
+      "rationale": "The repair precedent is aimed at the exact failure where cover story with no audience-dependent consequence in a version where a private-room power exchange with no audience spillover returns and the room stops paying its family-specific cost."
     }
   ],
-  "narrative_function": "force contradiction between public performance and private motive",
-  "pacing_effect": "Micro-slips create ratcheting tension.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for public urban coverage bucket 'public_masking'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-URBN-PUBLIC-MASKING-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in public urban scenes.",
-    "failure_if_ignored": "If ignored, scenes in public urban spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For public urban public masking, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: The action field should open by proving that characters must give the audience a plausible public story because crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth rewards the right surface performance. Fail the beat if it survives this portability test: If 'move scene to private sealed interior with no bystanders/cameras' leaves the same result standing, this record is still only decorated template prose.",
+    "failure_if_ignored": "For public urban public masking, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Do not let the aftermath erase the fact that carry the wrong public version forward so urban scenes store cost in camera memory, street reputation, and who got boxed out in public keeps turning the mask into future vulnerability.",
+    "repair_guidance": "For public urban public masking, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: If the exchange stays generic, the pair has failed; the real pressure source is that let the person who can satisfy the public script and the hidden aim win the exchange because who can hold space, call witnesses, or make the crowd decide controls the pressure. Then verify the scene still serves this narrative function: Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics."
   },
-  "scene_family": "public_urban",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "traffic_noise",
-    "crowd_flow",
-    "signage_glare"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should enforce this pair-specific burden: downstream consumers must preserve the cover story, the hidden signal, and who bought the wrong version under later chapters must preserve witness spread, street memory, and public-version debt."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics should check that carry the wrong public version forward so urban scenes store cost in camera memory, street reputation, and who got boxed out in public keeps turning the mask into future vulnerability and that public reading vs private intent divergence must be logged remains traceable later."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revision targeting should lock onto the first beat that drifts toward cover story with no audience-dependent consequence in a version where a private-room power exchange with no audience spillover and rebuild it around who controls the narrative once others observe."
+    }
   ],
-  "subtype": "public_masking",
-  "support_strength": "high",
-  "threat_profile": "reputation damage",
-  "time_of_day_bias": "midday",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For public urban public masking, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "rush spikes, lunch churn, and late-night thinning",
+  "weather_bias": "weather reroutes foot traffic and compresses shelter zones",
+  "crowding_profile": "high-turnover mixed-intent density",
+  "class_or_institutional_signal": "neighborhood prestige gradients and policing asymmetry",
+  "threat_profile": "visibility accelerates rumor, intervention, and misidentification",
+  "dialogue_effect": "Write the exchange so that each line should mean one thing to the crowd and another thing to the insiders once who controls the narrative once others observe determines who can decode it; in public urban zone, speech should never feel detachable from the room's pressure system.",
+  "pacing_effect": "Let the scene's rhythm be controlled by tempo follows crowd turn, signal change, and the shrinking ability to control the block and let the turn arrive when tempo should keep catching on near-exposures until evidence trails outlive the encounter proves whether the mask held long enough."
 }

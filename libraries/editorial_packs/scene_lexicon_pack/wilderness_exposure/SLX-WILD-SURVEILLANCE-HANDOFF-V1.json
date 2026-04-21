@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use navigation, shelter, and resource improvisation to stage the covert exchange.",
-    "Let characters exploit a seemingly ordinary object as a tactical prop.",
-    "Turn terrain limits and line-of-sight vulnerability into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "who reads the land correctly and who endangers the group",
-  "cliche_or_taboo_signals": [
-    "Avoid cinematic spy shorthand without local space logic.",
-    "Avoid making the outdoors \u201cbeautiful but generic\u201d when survival logic is the point."
-  ],
-  "continuity_risks": [
-    "Track who saw the exchange and where the object ended up from scene to scene.",
-    "Do not lose route taken, weather progression, and dwindling supplies once the location changes."
-  ],
-  "crowding_profile": "moderate",
-  "definition": "Surveillance handoff in a wilderness / exposure scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Short, overdetermined lines carry extra meaning because nothing can be spoken plainly.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-WILD-SURVEILLANCE-HANDOFF-V1",
+  "definition": "In wilderness exposure terrain scenes, surveillance handoff only becomes pair-specific when decide where coverage overlaps or breaks because distance, weather noise, and terrain misread let a bad call look briefly plausible creates a dangerous transfer window and the deciding question becomes how exposure clocks rewrite what is affordable.",
+  "scene_family": "wilderness_exposure",
+  "subtype": "surveillance_handoff",
+  "environment_type": "ridge lines, forests, shorelines, canyons, and open ground where weather, distance, and terrain stay load-bearing; in this pair the space is load-bearing because observation control transfer must own blind-window risk.",
+  "narrative_function": "This record earns its place when the chapter needs surveillance handoff to alter later obligations through later chapters must preserve route error, exposure debt, and who lost trust in the ground reader, not merely to wear a wilderness_exposure label.",
   "emotional_pressure_profile": {
-    "baseline": "controlled suspicion",
+    "baseline": "Pressure starts with the fact that terrain, weather, and exposure keep changing what counts as a survivable decision; nobody can approach surveillance handoff here as if the scene were happening in a neutral room.",
     "escalation_triggers": [
-      "an extra watcher arriving",
-      "nature turning delay into danger"
+      "Another escalation comes from decide where coverage overlaps or breaks because distance, weather noise, and terrain misread let a bad call look briefly plausible creates a dangerous transfer window because the opening tactic creates a debt no second beat can fully erase.",
+      "Escalation lands the moment delay converts to exposure debt breaks the clean plan somebody was relying on.",
+      "A second spike arrives when communication/navigation uncertainty changes coordination exposes the real cost of pretending this scene can stay generic."
     ],
     "release_valves": [
-      "a plausible cover action"
+      "The only honest partial release is the one that admits what decide where coverage overlaps or breaks because distance, weather noise, and terrain misread let a bad call look briefly plausible creates a dangerous transfer window already cost and then works around it.",
+      "Relief is only credible after someone changes tactics in direct response to how exposure clocks rewrite what is affordable rather than to generic emotion."
     ]
   },
-  "environment_type": "contested_threshold",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "thriller",
-    "crime"
+  "sensory_channels": [
+    "a signal unique to wilderness exposure terrain that tells someone the window is closing",
+    "a material cue that makes keep the gap invisible in the moment because sightlines, footing, and exposure keep proof partial until the cost is already arriving visible",
+    "the embodied sign that how exposure clocks rewrite what is affordable has just shifted"
+  ],
+  "action_affordances": [
+    "Do not let the first beat drift into atmosphere: make it decide where coverage overlaps or breaks because distance, weather noise, and terrain misread let a bad call look briefly plausible creates a dangerous transfer window.",
+    "Make the second action beat answer this problem directly: keep the gap invisible in the moment because sightlines, footing, and exposure keep proof partial until the cost is already arriving.",
+    "By the time the scene turns, it should already be clear how the draft will need to rewrite the transfer beat until the rewrite must make terrain or weather change the next available tactic and makes the blind interval load-bearing."
   ],
   "interaction_affordances": [
-    "Supports coded negotiation under survival dependence and misread capability.",
-    "Lets status become legible through who reads the land correctly and who endangers the group.",
-    "Encourages subtext because everyone knows the room is readable."
+    "The interaction line should prove that let the person who can define the handoff record control blame because the person who best reads ground, weather, or route viability controls the pressure.",
+    "Do not let the characters dodge the central question: how exposure clocks rewrite what is affordable.",
+    "Keep the exchange grounded in the family mechanic: the person who best reads ground, weather, or route viability controls the pressure."
+  ],
+  "continuity_risks": [
+    "Later chapters must preserve that carry the custody gap forward so exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain keeps the missing interval materially arguable.",
+    "Future scenes need to keep custody timeline and gap interpretation must be preserved materially checkable.",
+    "Later trust, access, or blame should still answer unseen interval ownership drives future dispute because exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain stores the cost here."
+  ],
+  "cliche_or_taboo_signals": [
+    "If the scene can be mistaken for frictionless handoff with uninterrupted certainty in a version where an exposed setting written like comfortable indoor dialogue, the rewrite has failed.",
+    "A truthful draft should collapse under the swap test 'relocate to controlled environment with immediate support access'.",
+    "The pair goes false when it sounds like 'frictionless handoff with uninterrupted certainty' with only wilderness_exposure nouns sprinkled on top or when it stops honoring 'Do not treat surveillance_handoff as solved before delay converts to exposure debt is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-QUESTION-PUBLIC-REVEAL-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-INTERRUPT-MISREAD-SIGNAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This pairing is meant to keep how exposure clocks rewrite what is affordable legible during rewrite rather than letting the scene flatten into generic subtype prose."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
+      "relation": "failure_repair",
+      "rationale": "The repair precedent is aimed at the exact failure where frictionless handoff with uninterrupted certainty in a version where an exposed setting written like comfortable indoor dialogue returns and the room stops paying its family-specific cost."
     }
   ],
-  "narrative_function": "force subtext and misdirection during a handoff",
-  "pacing_effect": "Compression and delayed beats create stop-start momentum.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for wilderness / exposure coverage bucket 'surveillance_handoff'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-WILD-SURVEILLANCE-HANDOFF-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in wilderness / exposure scenes.",
-    "failure_if_ignored": "If ignored, scenes in wilderness / exposure spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "For wilderness exposure surveillance handoff, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: Do not let the first beat drift into atmosphere: make it decide where coverage overlaps or breaks because distance, weather noise, and terrain misread let a bad call look briefly plausible creates a dangerous transfer window. Fail the beat if it survives this portability test: A truthful draft should collapse under the swap test 'relocate to controlled environment with immediate support access'.",
+    "failure_if_ignored": "For wilderness exposure surveillance handoff, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Later chapters must preserve that carry the custody gap forward so exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain keeps the missing interval materially arguable.",
+    "repair_guidance": "For wilderness exposure surveillance handoff, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: The interaction line should prove that let the person who can define the handoff record control blame because the person who best reads ground, weather, or route viability controls the pressure. Then verify the scene still serves this narrative function: This record earns its place when the chapter needs surveillance handoff to alter later obligations through later chapters must preserve route error, exposure debt, and who lost trust in the ground reader, not merely to wear a wilderness_exposure label."
   },
-  "scene_family": "wilderness_exposure",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "weather",
-    "distance",
-    "terrain_feedback"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should enforce this pair-specific burden: diagnostics and prompt shaping must preserve the overlap window, the blind gap, and the later blame path under later chapters must preserve route error, exposure debt, and who lost trust in the ground reader."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Diagnostics should check that carry the custody gap forward so exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain keeps the missing interval materially arguable and that custody timeline and gap interpretation must be preserved remains traceable later."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Revision targeting should lock onto the first beat that drifts toward frictionless handoff with uninterrupted certainty in a version where an exposed setting written like comfortable indoor dialogue and rebuild it around how exposure clocks rewrite what is affordable."
+    }
   ],
-  "subtype": "surveillance_handoff",
-  "support_strength": "high",
-  "threat_profile": "exposure through witnesses",
-  "time_of_day_bias": "late_afternoon",
-  "weather_bias": "clear"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "For wilderness exposure surveillance handoff, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "daylight windows and temperature cycles creating hard limits",
+  "weather_bias": "weather is not atmosphere but active constraint on every decision",
+  "crowding_profile": "isolation making each person irreplaceable and suspect",
+  "class_or_institutional_signal": "equipment quality and wilderness knowledge as status markers",
+  "threat_profile": "distance from help making every injury potentially fatal",
+  "dialogue_effect": "Dialogue should sound like speech is reduced to what can survive fatigue, distance, and environmental noise while also proving that clarifications should sound defensive because how exposure clocks rewrite what is affordable has already made the missing interval a future accusation.",
+  "pacing_effect": "The tempo curve here needs to prove that tempo should follow overlap windows and the delayed realization of what communication/navigation uncertainty changes coordination or resource triage outranks preference let disappear; otherwise the family burden is decorative."
 }

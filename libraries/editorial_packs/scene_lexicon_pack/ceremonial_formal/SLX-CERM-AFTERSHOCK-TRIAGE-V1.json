@@ -1,101 +1,106 @@
 {
-  "action_affordances": [
-    "Use ritual beats, entrances, and public vow points to stage prioritizing what must be handled now.",
-    "Let characters exploit lists, bodies, debris, transport, or communications as a tactical prop.",
-    "Turn procession order and sanctioned positions into a scene-level constraint or escape vector."
-  ],
-  "class_or_institutional_signal": "rank, precedence, and who can break protocol",
-  "cliche_or_taboo_signals": [
-    "Avoid generic aftermath numbness when operational decisions are the point.",
-    "Avoid \u201cformal event\u201d shorthand unless the ritual order changes what can be said or done."
-  ],
-  "continuity_risks": [
-    "Track which losses, injuries, or promises were recorded from scene to scene.",
-    "Do not lose ritual sequence, witnesses, and symbolic objects once the location changes."
-  ],
-  "crowding_profile": "dense",
-  "definition": "Aftershock triage in a ceremonial / formal scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "dialogue_effect": "Speech becomes brutally selective around needs and blame.",
-  "downstream_uses": [
-    {
-      "guidance": "Use the affordances and sensory channels to constrain the drafting prompt.",
-      "use_case": "prompt_shaping"
-    },
-    {
-      "guidance": "Check whether the scene keeps the named space-specific risks visible.",
-      "use_case": "continuity_diagnostics"
-    },
-    {
-      "guidance": "Retrieve by scene family and subtype when choosing setting support.",
-      "use_case": "retrieval_selection"
-    }
-  ],
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
+  "definition": "Ceremonial aftershock triage is priority assignment after a public disruption where aid order must respect legitimacy hierarchy and collective optics.",
+  "scene_family": "ceremonial_formal",
+  "subtype": "aftershock_triage",
+  "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because stabilization order must explicitly defer someone/something.",
+  "narrative_function": "Use when scene must force ranked rescue decisions that cannot be morally clean. Irreversible change is a visible aid order that reallocates trust and grievance.",
   "emotional_pressure_profile": {
-    "baseline": "shaken practicality",
+    "baseline": "The pair begins under strain because ritual sequence and witnessed legitimacy restrict improvisation and because keep the full cost invisible in the moment because challenging out of sequence creates its own public offense before truth can be checked is already waiting in the structure of the room.",
     "escalation_triggers": [
-      "a secondary consequence surfacing",
-      "protocol failure turning symbolic order into open conflict"
+      "Pressure turns irreversible once the scene discovers that keep the full cost invisible in the moment because challenging out of sequence creates its own public offense before truth can be checked was not a temporary inconvenience but the actual structure of the problem.",
+      "The scene stops being reversible when which participant can force action only because order legitimizes it decides who may press forward and who has to absorb the cost instead.",
+      "Another escalation comes from force somebody to rank losses immediately because formal order lets one speaker hold the floor long enough to redirect response does not allow equal rescue because the opening tactic creates a debt no second beat can fully erase."
     ],
     "release_valves": [
-      "first stable next step"
+      "Relief is only credible after someone changes tactics in direct response to which participant can force action only because order legitimizes it rather than to generic emotion.",
+      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers keep the full cost invisible in the moment because challenging out of sequence creates its own public offense before truth can be checked."
     ]
   },
-  "environment_type": "post_event_recalibration",
-  "family": "scene_lexicon_pack",
-  "genre_overlays": [
-    "disaster",
-    "war"
+  "sensory_channels": [
+    "one sensory cue that exposes how formal order lets one speaker hold the floor long enough to redirect response is buying time",
+    "a second cue showing why keep the full cost invisible in the moment because challenging out of sequence creates its own public offense before truth can be checked cannot be solved cleanly yet",
+    "the concrete trace that later allows the chapter to pay deprioritized need accumulates downstream cost"
+  ],
+  "action_affordances": [
+    "Open with competing casualty/asset priorities requiring formal triage declaration.",
+    "First failure is legitimacy backlash when practical urgency conflicts with expected rank-first aid order.",
+    "Close with a published triage ledger that names who was deferred and why."
   ],
   "interaction_affordances": [
-    "Supports strained coordination under formality, audience judgment, and sacred or civic expectation.",
-    "Lets status become legible through rank, precedence, and who can break protocol.",
-    "Encourages subtext because triage reveals values under pressure."
+    "Leverage lies with those empowered to define triage criteria in public view.",
+    "Participants contest criteria (rank, vulnerability, strategic value) rather than denying harm exists.",
+    "Bystanders become future witnesses to perceived fairness or betrayal of order."
+  ],
+  "continuity_risks": [
+    "Deferred parties carry grievance and can frame triage as political abandonment.",
+    "Aid-order rationale becomes precedent for future crises.",
+    "If later scenes erase the triage ledger, continuity loses accountability spine."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant of everyone helped immediately with no sacrifice ledger in a version where private-feeling confrontation with no ritual legitimacy pressure is still failure, not improvement.",
+    "Use the family swap 'strip ceremony and observer legitimacy from the encounter' as a portability test; if the scene still works, the record has failed.",
+    "Do not drift toward Cliche drift risk: heroic omnipotence that removes triage tradeoffs plus private-feeling confrontation with no ritual legitimacy pressure; the scene also fails if it ignores 'Do not treat aftershock_triage as solved before turn order governs who can challenge whom is dramatized'."
   ],
   "linked_constructs": [
     {
       "family": "phrase_pattern_pack",
-      "rationale": "The interaction pattern matches the scene pressure.",
-      "record_id": "PPP-HOSTILE-AFTERMATH-LEDGER-V1",
-      "relation": "supports_exchange_shape"
+      "record_id": "PPP-REPAIR-PUBLIC-REVEAL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "This phrase-pattern link is kept because it matches how let authority settle on whoever can justify the next omission because rank, witness memory, and sanctioned order decide who may force the next move."
     },
     {
       "family": "repair_precedents",
-      "rationale": "If the scene collapses, use the matching precedent.",
-      "record_id": "PREC-CONT-CRITICAL-GLOBAL-V1",
-      "relation": "repair_route"
+      "record_id": "PREC-CONT-HIGH2-CASCADE-V1",
+      "relation": "failure_repair",
+      "rationale": "This precedent remains the closest match because the real defect here is losing carry the deferred queue forward so audience memory turns this beat into precedent rather than private misjudgment keeps naming who was left waiting."
     }
   ],
-  "narrative_function": "separate immediate stabilization from deeper fallout",
-  "pacing_effect": "The scene alternates between clipped action and fallout realization.",
-  "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for ceremonial / formal coverage bucket 'aftershock_triage'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
   "repair_implication": {
-    "downstream_use": "Useful for prompt shaping, scene retrieval, and continuity diagnostics in ceremonial / formal scenes.",
-    "failure_if_ignored": "If ignored, scenes in ceremonial / formal spaces flatten into generic blocking and lose pressure specificity.",
-    "repair_guidance": "Re-state the affordances, pressure triggers, and continuity anchors before rewriting the scene."
+    "downstream_use": "Repair when triage is portrayed as neutral logistics with no legitimacy hierarchy pressure.",
+    "failure_if_ignored": "Subsequent trust fractures read unearned because no explicit deferment record exists.",
+    "repair_guidance": "Insert declared triage criteria, contested deferment, and documented aid order for downstream reckoning."
   },
-  "scene_family": "ceremonial_formal",
-  "schema_version": "library.scene-lexicon-record.v1",
-  "sensory_channels": [
-    "ritual_sound",
-    "dress_weight",
-    "staged_visibility"
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping must preserve how characters force somebody to rank losses immediately because formal order lets one speaker hold the floor long enough to redirect response does not allow equal rescue and then run into keep the full cost invisible in the moment because challenging out of sequence creates its own public offense before truth can be checked."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should fail when later chapters stop paying deprioritized need accumulates downstream cost or forget that audience memory turns this beat into precedent rather than private misjudgment stored this scene's cost."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect the locus where the first public beat must change who may challenge and who must stay silent ought to be changing the scene but currently is not."
+    }
   ],
-  "subtype": "aftershock_triage",
-  "support_strength": "high",
-  "threat_profile": "secondary collapse if priorities are wrong",
-  "time_of_day_bias": "dawn",
-  "weather_bias": "ash_or_smoke"
+  "support_strength": "medium",
+  "provenance": {
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
+    "rights": "owned",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "source_refs": [
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
+    ],
+    "notes": "Post-merge cleanup pass separated aftershock_triage architecture from forced_confession by centering ranked rescue allocation and grievance ledger carry-forward."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "mystery"
+  ],
+  "time_of_day_bias": "assembly windows and vow ceremonies near dusk",
+  "weather_bias": "weather buffered indoors but arrival rituals still expose delays",
+  "crowding_profile": "tiered audience with high-status witnesses and archival recorders",
+  "class_or_institutional_signal": "rank insignia, lineage seating, and speaking permissions",
+  "threat_profile": "symbolic error can trigger legal retaliation before physical force",
+  "dialogue_effect": "Keep the lines tethered to the pair by making them answer which participant can force action only because order legitimizes it and by sounding like spoken choices should feel like verdicts on whose need becomes postponable once which participant can force action only because order legitimizes it takes hold.",
+  "pacing_effect": "Pacing should make readers feel the cost of keep the full cost invisible in the moment because challenging out of sequence creates its own public offense before truth can be checked because tempo bends around turns of order, interruptions, and sanctioned pauses."
 }
