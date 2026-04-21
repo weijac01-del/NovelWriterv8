@@ -4,7 +4,9 @@ import json
 import shutil
 from pathlib import Path
 
-from novelwriter.library_content import validate_repo_library_content
+import pytest
+
+from novelwriter.library_content import validate_promoted_library_outputs
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 VOICE_REGRESSIONS_PATH = (
@@ -32,14 +34,13 @@ def _voice_record_path(repo_root: Path, record_id: str) -> Path:
     return matches[0]
 
 
-def test_voice_pack_regression_generation_shell_reuse_fails_pipeline_validation(tmp_path: Path) -> None:
+def test_voice_pack_staging_regression_mutation_fails_promoted_validation(tmp_path: Path) -> None:
     repo_root = _copy_library_repo(tmp_path)
     regressions = json.loads(VOICE_REGRESSIONS_PATH.read_text(encoding="utf-8"))
     case = regressions["bad_packwide_generation_shell_example"]
 
-    # Historical failure mode: generation guidance shell was reused pack-wide.
-    # Pipeline-level assertion here ensures central validation fails when those
-    # records also collapse to a single downstream use-case class.
+    # Apply the historical pack-wide generation-shell mutation with collapsed
+    # downstream use-case diversity so promoted payloads become incoherent.
     for record_id in [
         "VP-CMD-FIELD-LEADER-V1",
         "VP-CMD-SIEGE-CAPTAIN-V1",
@@ -50,18 +51,10 @@ def test_voice_pack_regression_generation_shell_reuse_fails_pipeline_validation(
         payload = json.loads(path.read_text(encoding="utf-8"))
         payload["downstream_uses"] = [
             {"use_case": "controlled_generation", "guidance": case["shell"]},
-            {
-                "use_case": "controlled_generation",
-                "guidance": f"{case['shell']} Mirror-check for {record_id}.",
-            },
+            {"use_case": "controlled_generation", "guidance": f"{case['shell']} ({record_id})"},
         ]
         path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
-    report = validate_repo_library_content(repo_root)
-    families = {item["family"]: item for item in report["families"]}
-
-    assert families["voice_pack"]["passed"] is False
-    assert any(
-        "does not vary downstream use cases" in reason
-        for reason in families["voice_pack"]["failure_reasons"]
-    )
+    # Central promoted-output validation must catch this as stale/incoherent.
+    with pytest.raises(RuntimeError, match="no longer validates cleanly|stale or incoherent"):
+        validate_promoted_library_outputs(repo_root)

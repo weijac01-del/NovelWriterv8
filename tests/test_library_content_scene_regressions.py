@@ -4,7 +4,9 @@ import json
 import shutil
 from pathlib import Path
 
-from novelwriter.library_content import validate_repo_library_content
+import pytest
+
+from novelwriter.library_content import validate_promoted_library_outputs
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCENE_REGRESSIONS_PATH = (
@@ -34,14 +36,13 @@ def _scene_record_path(repo_root: Path, record_id: str) -> Path:
     return matches[0]
 
 
-def test_scene_pack_regression_downstream_shell_reuse_fails_pipeline_validation(tmp_path: Path) -> None:
+def test_scene_pack_staging_regression_mutation_fails_promoted_validation(tmp_path: Path) -> None:
     repo_root = _copy_library_repo(tmp_path)
     regressions = json.loads(SCENE_REGRESSIONS_PATH.read_text(encoding="utf-8"))
     case = next(item for item in regressions["cases"] if item["id"] == "SLX-REG-006")
 
-    # Historical failure mode: downstream guidance shell reused between a pair.
-    # Pipeline-level assertion uses central validation and ensures failure once
-    # downstream uses no longer vary by use-case.
+    # Apply the staged downstream-shell collision to the regression pair and
+    # collapse downstream use-case diversity for promoted payload incoherence.
     for record_id in case["record_pair"]:
         path = _scene_record_path(repo_root, record_id)
         payload = json.loads(path.read_text(encoding="utf-8"))
@@ -57,11 +58,6 @@ def test_scene_pack_regression_downstream_shell_reuse_fails_pipeline_validation(
         ]
         path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
-    report = validate_repo_library_content(repo_root)
-    families = {item["family"]: item for item in report["families"]}
-
-    assert families["scene_lexicon_pack"]["passed"] is False
-    assert any(
-        "does not vary downstream use cases" in reason
-        for reason in families["scene_lexicon_pack"]["failure_reasons"]
-    )
+    # Central promoted-output validation must catch this as stale/incoherent.
+    with pytest.raises(RuntimeError, match="no longer validates cleanly|stale or incoherent"):
+        validate_promoted_library_outputs(repo_root)
