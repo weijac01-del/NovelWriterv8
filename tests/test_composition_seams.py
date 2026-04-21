@@ -3,6 +3,7 @@ from novelwriter.composition.provenance import (
     build_provenance_block_record,
 )
 from novelwriter.composition.read_models import compose_chapter_response
+from novelwriter.composition.stale_state import StaleStateClassifier
 from novelwriter.composition.versions import append_chapter_draft_version
 
 
@@ -76,3 +77,24 @@ def test_composition_record_builders_share_stable_contract_shape() -> None:
     assert block["document_type"] == "manuscript_provenance_block"
     assert response["operation_receipt_id"] == receipt["receipt_id"]
     assert block["operation_receipt_id"] == receipt["receipt_id"]
+
+
+def test_stale_state_classifier_detects_material_and_advisory_changes() -> None:
+    classifier = StaleStateClassifier()
+    result = classifier.classify(
+        draft_source="ai_composition",
+        snapshot={
+            "upstream_versions": {
+                "blueprint_revision_id": "SPEC-001",
+                "predraft:scene_plan": "PLAN-001",
+                "pack:voice_pack_id": "VP-001",
+            }
+        },
+        current_upstream_versions={
+            "blueprint_revision_id": "SPEC-001",
+            "predraft:scene_plan": "PLAN-002",
+            "pack:voice_pack_id": "VP-002",
+        },
+    )
+    assert result["state"] == "stale"
+    assert {change["impact_level"] for change in result["changes"]} == {"material", "advisory"}

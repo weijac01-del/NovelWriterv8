@@ -3677,3 +3677,142 @@ def test_compose_chapter_failed_run_has_receipt_but_no_provenance_block(tmp_path
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     assert receipt["status"] == "failed"
     assert receipt["version_id"] is None
+
+
+def test_stale_state_persists_after_downstream_driving_upstream_change(
+    tmp_path: Path, monkeypatch
+):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code == 200
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+    chapter_id = chapter["chapter_id"]
+    compose = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    )
+    assert compose.status_code == 200
+    assert compose.json()["status"] == "succeeded"
+
+    baseline_stale = client.get(
+        f"/api/planning-studio/chapters/{chapter_id}/stale-state",
+        params=ws_params,
+    ).json()
+    assert baseline_stale["state"] == "fresh"
+    assert baseline_stale["changes"] == []
+
+    original_context = app_module._project_governing_context
+
+    def changed_context(project_id: str):
+        context = original_context(project_id)
+        context["governed_revision"] = "SPEC-CHANGED-001"
+        context["predraft_refs"] = dict(context["predraft_refs"])
+        structure = dict(context["predraft_refs"]["structure_model"])
+        structure["revision_id"] = "STRUCT-CHANGED-001"
+        context["predraft_refs"]["structure_model"] = structure
+        return context
+
+    monkeypatch.setattr(app_module, "_project_governing_context", changed_context)
+    planning = client.get("/api/workstation/planning-grid", params=ws_params).json()
+    row_id = planning["rows"][0]["id"]
+    sync_resp = client.patch(
+        f"/api/workstation/planning-grid/{row_id}",
+        params=ws_params,
+        json={"notes": "Trigger upstream sync"},
+    )
+    assert sync_resp.status_code == 200
+
+    stale_state = client.get(
+        f"/api/planning-studio/chapters/{chapter_id}/stale-state",
+        params=ws_params,
+    )
+    assert stale_state.status_code == 200
+    stale_body = stale_state.json()
+    assert stale_body["state"] in {"stale", "conflicting"}
+    assert stale_body["changes"]
+
+    packet = client.get(
+        f"/api/workstation/chapter-packets/{chapter['packet_id']}",
+        params=ws_params,
+    ).json()["packet"]
+    assert packet["chapter_freshness_state"] == stale_body["state"]
+    active = next(
+        v
+        for v in packet["chapter_draft_versions"]
+        if v["version_id"] == packet["active_chapter_draft_version_id"]
+    )
+    assert active["freshness_state"] == stale_body["state"]
+
+
+def test_stale_queue_lists_only_impacted_ai_composed_chapters(tmp_path: Path, monkeypatch):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code == 200
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+    composed_chapter = chapters[0]
+    untouched_chapter = chapters[1]
+
+    assert (
+        client.post(
+            "/api/planning-studio/compose-chapter",
+            params=ws_params,
+            json={"chapter_id": composed_chapter["chapter_id"]},
+        ).status_code
+        == 200
+    )
+
+    original_context = app_module._project_governing_context
+
+    def advisory_context(project_id: str):
+        context = original_context(project_id)
+        controls = dict(context["runtime_controls"])
+        selected = dict(controls.get("selected_packs") or {})
+        selected["voice_pack_id"] = "VP-CHANGED-001"
+        controls["selected_packs"] = selected
+        context["runtime_controls"] = controls
+        return context
+
+    monkeypatch.setattr(app_module, "_project_governing_context", advisory_context)
+    queue = client.get("/api/planning-studio/stale-queue", params=ws_params)
+    assert queue.status_code == 200
+    body = queue.json()
+    assert body["count"] == 1
+    assert body["chapters"][0]["chapter_id"] == composed_chapter["chapter_id"]
+    assert body["chapters"][0]["state"] == "impacted"
+    assert body["chapters"][0]["changes"]
+    assert all(
+        chapter["chapter_id"] != untouched_chapter["chapter_id"] for chapter in body["chapters"]
+    )
+
+
+def test_manual_chapter_edits_do_not_enter_system_stale_queue(tmp_path: Path):
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code == 200
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+
+    save = client.patch(
+        f"/api/writing-studio/chapters/{chapter['chapter_id']}",
+        params=ws_params,
+        json={"prose": "<p>Manual draft text.</p>", "note": "Manual write"},
+    )
+    assert save.status_code == 200
+    queue = client.get("/api/planning-studio/stale-queue", params=ws_params)
+    assert queue.status_code == 200
+    assert queue.json()["count"] == 0

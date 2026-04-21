@@ -53,6 +53,7 @@ from novelwriter.composition.runs import (
     next_compose_seq,
 )
 from novelwriter.composition.snapshots import build_snapshot_record
+from novelwriter.composition.stale_state import StaleStateClassifier
 from novelwriter.composition.versions import append_chapter_draft_version
 from novelwriter.continuity_ledger import ContinuityLedgerV2
 from novelwriter.editorial import ContextBundleInspector, RunInspector
@@ -98,6 +99,7 @@ except Exception:  # pragma: no cover - optional dependency guard
     Queue = None
 
 logger = logging.getLogger(__name__)
+_STALE_STATE_CLASSIFIER = StaleStateClassifier()
 
 SOURCE_REPO_ROOT = Path(__file__).resolve().parents[3]
 REPO_ROOT = SOURCE_REPO_ROOT
@@ -9108,6 +9110,7 @@ def _persist_packet_revision(
         composition_metadata=composition_metadata,
         force_new_version=force_new_version,
     )
+    payload, _ = _apply_chapter_stale_state(payload)
     _build_chapter_packet(payload)
     _write_json(_artifact_path(next_id), payload)
 
@@ -9757,6 +9760,18 @@ def _sync_chapter_packets_from_predraft(
             note=note or "Pre-draft controls synchronized into chapter packet trace.",
         )
 
+    for packet in _list_chapter_packets(project_id):
+        refreshed_packet, stale_changed = _apply_chapter_stale_state(packet)
+        if not stale_changed:
+            continue
+        _persist_packet_revision(
+            refreshed_packet,
+            project_id=project_id,
+            updated_by="stale-state-sync",
+            note="Downstream stale-state refreshed after upstream governing change.",
+            force_new_version=False,
+        )
+
 
 def _sync_archive_siege_predraft_artifacts(
     project_id: str = ARCHIVE_SIEGE_DEMO_PROJECT_ID, note: str | None = None
@@ -10139,6 +10154,7 @@ def _build_composition_snapshot(
         pass
     selected_packs = controls.get("selected_packs") or {}
     pack_references: dict[str, str] = {key: str(val) for key, val in selected_packs.items() if val}
+    upstream_versions = _current_downstream_driving_upstream_versions(packet, controls)
     workflow_mode: str | None = packet.get("mode_metadata", {}).get("workflow_mode") or None
     now = datetime.now(tz=UTC).isoformat()
     record = build_snapshot_record(
@@ -10150,6 +10166,7 @@ def _build_composition_snapshot(
         planning_packet_revision_id=planning_packet_revision_id,
         workflow_mode=workflow_mode,
         pack_references=pack_references,
+        upstream_versions=upstream_versions,
     )
     _write_json(_artifact_path(snapshot_id), record)
     return record
@@ -10191,6 +10208,120 @@ def _list_composition_runs_for_chapter(project_id: str, chapter_id: str) -> list
         chapter_id=chapter_id,
         load_classified_json=_load_classified_json,
     )
+
+
+def _current_downstream_driving_upstream_versions(
+    packet: dict[str, Any],
+    runtime_controls: dict[str, Any] | None = None,
+) -> dict[str, str]:
+    versions: dict[str, str] = {}
+    project_id = str(
+        packet.get("trace_metadata", {}).get("project_id")
+        or packet.get("project_id")
+        or ""
+    )
+    context: dict[str, Any] = {}
+    if project_id:
+        try:
+            context = _project_governing_context(project_id)
+        except Exception:
+            context = {}
+
+    governed_revision = (
+        context.get("governed_revision")
+        if isinstance(context, dict)
+        else None
+    )
+    blueprint_revision = (
+        governed_revision
+        or packet.get("governed_by_spec_revision_id")
+        or packet.get("governing_matrix", {}).get("spec_revision_id")
+        or packet.get("spec_revision_id")
+    )
+    if blueprint_revision:
+        versions["blueprint_revision_id"] = str(blueprint_revision)
+    if governed_revision:
+        versions["governing_spec_revision_id"] = str(governed_revision)
+    elif packet.get("governing_matrix", {}).get("spec_revision_id"):
+        versions["governing_spec_revision_id"] = str(packet["governing_matrix"]["spec_revision_id"])
+    predraft_refs = (
+        context.get("predraft_refs", {}) if isinstance(context, dict) else {}
+    ) or packet.get("governing_matrix", {}).get("predraft_refs", {})
+    if isinstance(predraft_refs, dict):
+        for ref_name, ref in predraft_refs.items():
+            if not isinstance(ref, dict):
+                continue
+            revision_id = ref.get("revision_id")
+            if revision_id:
+                versions[f"predraft:{ref_name}"] = str(revision_id)
+    context_runtime = context.get("runtime_controls") if isinstance(context, dict) else None
+    controls = runtime_controls or context_runtime or packet.get("runtime_controls_snapshot") or {}
+    selected_packs = controls.get("selected_packs") if isinstance(controls, dict) else {}
+    if isinstance(selected_packs, dict):
+        for pack_key, pack_id in selected_packs.items():
+            if pack_id:
+                versions[f"pack:{pack_key}"] = str(pack_id)
+    return versions
+
+
+def _apply_chapter_stale_state(packet: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    updated = json.loads(json.dumps(packet))
+    versions = list(updated.get("chapter_draft_versions") or [])
+    current_upstream_versions = _current_downstream_driving_upstream_versions(updated)
+    stale_changed = False
+    latest_active_detail: dict[str, Any] = {"state": "fresh", "changes": []}
+    for version in versions:
+        snapshot_id = str(version.get("composition_snapshot_id") or "")
+        snapshot = _load_composition_snapshot(snapshot_id) if snapshot_id else None
+        stale_detail = _STALE_STATE_CLASSIFIER.classify(
+            draft_source=str(version.get("source") or ""),
+            snapshot=snapshot,
+            current_upstream_versions=current_upstream_versions,
+        )
+        next_state = str(stale_detail.get("state") or "fresh")
+        if str(version.get("freshness_state") or "fresh") != next_state:
+            version["freshness_state"] = next_state
+            stale_changed = True
+        if version.get("version_id") == updated.get("active_chapter_draft_version_id"):
+            latest_active_detail = stale_detail
+    updated["chapter_draft_versions"] = versions
+    active_state = str(latest_active_detail.get("state") or "fresh")
+    if str(updated.get("chapter_freshness_state") or "fresh") != active_state:
+        updated["chapter_freshness_state"] = active_state
+        stale_changed = True
+    return updated, stale_changed
+
+
+def _chapter_stale_state_payload(packet: dict[str, Any]) -> dict[str, Any]:
+    current_upstream_versions = _current_downstream_driving_upstream_versions(packet)
+    versions = list(packet.get("chapter_draft_versions") or [])
+    active_version = next(
+        (
+            version
+            for version in versions
+            if version.get("version_id") == packet.get("active_chapter_draft_version_id")
+        ),
+        None,
+    )
+    snapshot = None
+    stale_detail = {"state": "fresh", "changes": []}
+    if isinstance(active_version, dict):
+        snapshot_id = str(active_version.get("composition_snapshot_id") or "")
+        snapshot = _load_composition_snapshot(snapshot_id) if snapshot_id else None
+        stale_detail = _STALE_STATE_CLASSIFIER.classify(
+            draft_source=str(active_version.get("source") or ""),
+            snapshot=snapshot,
+            current_upstream_versions=current_upstream_versions,
+        )
+    return {
+        "project_id": packet.get("trace_metadata", {}).get("project_id"),
+        "chapter_id": packet.get("chapter_id"),
+        "packet_id": packet.get("packet_id"),
+        "state": packet.get("chapter_freshness_state", stale_detail.get("state", "fresh")),
+        "active_version": active_version,
+        "changes": stale_detail.get("changes", []),
+        "current_upstream_versions": current_upstream_versions,
+    }
 
 
 def _chapter_active_or_latest_composition_run(
@@ -13804,6 +13935,66 @@ def create_app() -> FastAPI:
             snapshot=snapshot,
             lookup_mode="running" if run.get("status") == "running" else "latest_terminal",
         )
+
+    @app.get("/api/planning-studio/chapters/{chapter_id}/stale-state")
+    def planning_studio_get_chapter_stale_state(
+        chapter_id: str, project_id: str | None = None
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
+        packet = _find_packet_for_chapter(project_id, chapter_id)
+        packet, stale_changed = _apply_chapter_stale_state(packet)
+        if stale_changed:
+            packet = _persist_packet_revision(
+                packet,
+                project_id=project_id,
+                updated_by="stale-state-read",
+                note="Stale-state read reconciled persisted chapter stale-state annotations.",
+            )
+        return _chapter_stale_state_payload(packet)
+
+    @app.get("/api/planning-studio/stale-queue")
+    def planning_studio_get_stale_queue(project_id: str | None = None) -> dict:
+        project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
+        queue_items: list[dict[str, Any]] = []
+        states = {"impacted", "stale", "conflicting"}
+        for packet in _list_chapter_packets(project_id):
+            packet, stale_changed = _apply_chapter_stale_state(packet)
+            if stale_changed:
+                packet = _persist_packet_revision(
+                    packet,
+                    project_id=project_id,
+                    updated_by="stale-queue-read",
+                    note="Stale queue read reconciled persisted chapter stale-state annotations.",
+                )
+            payload = _chapter_stale_state_payload(packet)
+            active_version = payload.get("active_version") or {}
+            if payload.get("state") not in states:
+                continue
+            if active_version.get("source") not in {"ai_composition", "ai_refresh"}:
+                continue
+            queue_items.append(
+                {
+                    "chapter_id": packet.get("chapter_id"),
+                    "packet_id": packet.get("packet_id"),
+                    "chapter_number": packet.get("chapter_number"),
+                    "title": packet.get("title"),
+                    "state": payload.get("state"),
+                    "active_version_id": active_version.get("version_id"),
+                    "active_version_source": active_version.get("source"),
+                    "changes": payload.get("changes", []),
+                    "queue_state": packet.get("queue_state"),
+                    "approval_status": packet.get("approval_status"),
+                }
+            )
+        queue_items.sort(
+            key=lambda item: (
+                {"conflicting": 0, "stale": 1, "impacted": 2}.get(str(item.get("state")), 3),
+                int(item.get("chapter_number") or 0),
+            )
+        )
+        return {"project_id": project_id, "count": len(queue_items), "chapters": queue_items}
 
     @app.patch("/api/workstation/chapter-packets/{packet_ref}")
     def workstation_update_chapter_packet(

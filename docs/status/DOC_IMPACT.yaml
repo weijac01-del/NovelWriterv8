@@ -1,23 +1,13 @@
-result: current_state_updated
-current_state_updated: true
+result: no_doc_impact
+current_state_updated: false
 active_issues_updated: false
-current_state_sections:
-  - Composition infrastructure implementation truth (first-pass serial backbone)
+current_state_sections: []
 active_issues_changes: []
 justification: >
-  Backend composition/domain seams were extracted from monolithic web/app.py helpers
-  into dedicated modules under src/novelwriter/composition while preserving compose,
-  compare/revert, and Writing Studio behavior. CURRENT_STATE now records the new
-  implementation boundary so contributor-facing implementation truth remains accurate.
+  This follow-up patch fixes stale-state correctness and test coverage defects in code
+  and tests only. It does not change documented implementation truth beyond what is
+  already captured in CURRENT_STATE.
 related_code_paths:
-  - docs/CURRENT_STATE.md
   - docs/status/DOC_IMPACT.yaml
-  - src/novelwriter/composition/contracts.py
-  - src/novelwriter/composition/runs.py
-  - src/novelwriter/composition/snapshots.py
-  - src/novelwriter/composition/provenance.py
-  - src/novelwriter/composition/versions.py
-  - src/novelwriter/composition/read_models.py
-  - src/novelwriter/composition/stale_state.py
-  - src/novelwriter/composition/refresh_runs.py
   - src/novelwriter/web/app.py
+  - tests/test_web_app.py

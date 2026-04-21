@@ -2503,6 +2503,13 @@ class CompositionSnapshotRecord(BaseModel):
         default_factory=dict,
         description="Pack IDs selected at snapshot time, keyed by pack family.",
     )
+    upstream_versions: dict[str, str] = Field(
+        default_factory=dict,
+        description=(
+            "Flattened downstream-driving upstream version map captured at snapshot time. "
+            "Used for durable stale-state classification."
+        ),
+    )
     description: str = Field(default="", description="Optional human-readable description.")
 
 

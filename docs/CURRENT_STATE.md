@@ -62,7 +62,10 @@ Use it for what is live now. Do not use it as architecture canon or historical a
   - `POST /api/planning-studio/compose-chapter?project_id=<PROJECT_ID>` — accepts `chapter_id` (preferred) or `packet_id` (migration compatibility mirror), with optional `note`. Enforces Blueprint lock, planning approval, and predraft gates. Persists snapshot first, then a `running` compose run record, then terminal records. On success: creates receipt and provenance block, persists composition linkage into the resulting `ChapterDraftVersionRecord` through `_persist_packet_revision` (forced new version per successful compose run), and returns `version_id` (canonical stable identifier), `packet_id`, and `writing_studio_path` (`/workstation?chapter_id=<ID>&compose_run_id=<RUN_ID>&focus=provenance`). On failure: records a `status: "failed"` terminal run and receipt, returns `version_id: null`, `writing_studio_path: null`.
   - `GET /api/planning-studio/compose-runs/{run_id}?project_id=<PROJECT_ID>` — retrieves run record with embedded snapshot. Enforces project ownership (403/403 if mismatched, 404 if absent).
   - `GET /api/planning-studio/chapters/{chapter_id}/compose-run?project_id=<PROJECT_ID>` — chapter-scoped discoverability/recovery endpoint. Returns the currently `running` run when present; otherwise returns the latest terminal run (`lookup_mode: running | latest_terminal`). This enables truthful polling and lost-response recovery without requiring the caller to already know `run_id`.
+  - `GET /api/planning-studio/chapters/{chapter_id}/stale-state?project_id=<PROJECT_ID>` — chapter-scoped stale-state read API. Reconciles and persists chapter/active-version stale annotations durably before returning canonical stale context.
+  - `GET /api/planning-studio/stale-queue?project_id=<PROJECT_ID>` — Planning Studio stale queue API for impacted/stale/conflicting AI-composed or AI-refreshed chapters. Returns chapter identity, active version source/id, stale state, and changed upstream references for truthful action/warning rendering.
   - Implementation is now split across dedicated backend seam modules under `src/novelwriter/composition/` (`contracts.py`, `runs.py`, `snapshots.py`, `provenance.py`, `versions.py`, `read_models.py`) with route orchestration retained in `src/novelwriter/web/app.py`. `_persist_packet_revision` delegates chapter-draft version persistence/linkage writes through the composition versions seam.
+  - Durable stale-state classification is now implemented in `src/novelwriter/composition/stale_state.py` and is wired into packet persistence plus the real predraft/governing sync path (`_sync_chapter_packets_from_predraft`) so upstream version promotions update downstream chapter stale annotations without silently rewriting chapter prose.
 
 - **Frontend shared contracts** (frozen canonical backbone shape):
   - `ComposeChapterRequest`, `ComposeChapterResponse`, `CompositionSnapshotRecord`, `CompositionRunRecord`, and `ChapterComposeRunLookupResponse` defined in `frontend/src/types/api.ts`.
@@ -70,7 +73,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
   - `CompositionRunRecord.status` is `'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'`.
   - `ComposeChapterResponse.version_id` is the canonical stable version identifier (not `chapter_draft_version_id`).
 
-- **Not yet implemented as part of this slice**: Flow Through / refresh (family 3), stale queue, automatic edit migration, partial-chapter composition, compose-chapter button enablement in Planning Studio UI, Writing Studio provenance panel UI.
+- **Not yet implemented as part of this slice**: Flow Through / refresh execution (family 3), automatic edit migration, partial-chapter composition, compose-chapter button enablement in Planning Studio UI, Writing Studio provenance panel UI.
 
 
 ### Writing Studio implementation truth

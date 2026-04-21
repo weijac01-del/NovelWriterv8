@@ -18,6 +18,7 @@ def build_snapshot_record(
     planning_packet_revision_id: str | None,
     workflow_mode: str | None,
     pack_references: dict[str, str],
+    upstream_versions: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     return {
         "document_type": COMPOSITION_SNAPSHOT_DOCUMENT_TYPE,
@@ -30,5 +31,6 @@ def build_snapshot_record(
         "planning_packet_revision_id": planning_packet_revision_id,
         "workflow_mode": workflow_mode,
         "pack_references": pack_references,
+        "upstream_versions": dict(upstream_versions or {}),
         "description": f"Composition snapshot for chapter {chapter_id} in project {project_id}.",
     }
