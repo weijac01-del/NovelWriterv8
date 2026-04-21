@@ -1,7 +1,7 @@
 {
-  "manifest_version": "10.6-scene-lexicon-readiness-completion-pass",
+  "manifest_version": "10.7-scene-lexicon-readiness-corrective-pass",
   "package": "scene_lexicon_pack",
-  "status": "pack_local_readiness_complete",
+  "status": "pack_local_readiness_blocked",
   "record_count": 100,
   "pass_type": "scene_lexicon_pack_local_readiness_completion",
   "objective": "Complete pack-local validator/evidence rerun and reconcile remaining scene-local readiness blockers",
@@ -24,9 +24,13 @@
     "material_difference_basis": "Staged records incorporate specific scene causality and field-level architecture divergence that is absent in the current live pack."
   },
   "readiness_posture": {
-    "readiness": "pack_local_ready_for_lock_pass",
-    "reason": "Pack-local validator rerun completed with zero flagged regression/collision cases. Remaining blockers are manual editorial audit and shared central integration wiring deferred by scope.",
+    "readiness": "withheld_pack_local_blockers_present",
+    "reason": "Corrected rerun now operationalizes scaffold/provenance repetition. Current staged pack still exceeds pack-local repetition thresholds in repair/provenance fields.",
     "unresolved_items": [
+      "Scaffold/provenance repetition exceeds threshold in repair_implication.downstream_use (max_repeat=24, threshold=12)",
+      "Scaffold/provenance repetition exceeds threshold in repair_implication.failure_if_ignored (max_repeat=30, threshold=12)",
+      "Scaffold/provenance repetition exceeds threshold in repair_implication.repair_guidance (max_repeat=30, threshold=12)",
+      "Scaffold/provenance repetition exceeds threshold in provenance.notes (max_repeat=8, threshold=6)",
       "Manual editorial distinctiveness audit still required",
       "Shared integration wiring/promoted-runtime refresh deferred to later central pass"
     ]
@@ -41,6 +45,12 @@
     "regression_cases_flagged": 0,
     "same_family_cross_subtype_flagged": 0,
     "same_subtype_cross_family_flagged": 0,
+    "scaffold_repetition_blockers": [
+      "Scaffold/provenance repetition exceeds threshold in repair_implication.downstream_use (max_repeat=24, threshold=12)",
+      "Scaffold/provenance repetition exceeds threshold in repair_implication.failure_if_ignored (max_repeat=30, threshold=12)",
+      "Scaffold/provenance repetition exceeds threshold in repair_implication.repair_guidance (max_repeat=30, threshold=12)",
+      "Scaffold/provenance repetition exceeds threshold in provenance.notes (max_repeat=8, threshold=6)"
+    ],
     "run_summary_artifact": "validator_run_summary.json"
   }
 }

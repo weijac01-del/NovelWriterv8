@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2026-04-21T04:24:43+00:00",
+  "run_at_utc": "2026-04-21T04:35:26+00:00",
   "pack": "scene_lexicon_pack",
   "record_count": 100,
   "parity": {
@@ -156,6 +156,9 @@
   "scaffold_repetition": [
     {
       "field": "repair_implication.downstream_use",
+      "threshold": 12,
+      "max_repeat": 24,
+      "blocker": true,
       "top_stems": [
         {
           "stem": "repair is required whenever the writer can delete",
@@ -173,6 +176,9 @@
     },
     {
       "field": "repair_implication.failure_if_ignored",
+      "threshold": 12,
+      "max_repeat": 30,
+      "blocker": true,
       "top_stems": [
         {
           "stem": "if ignored later chapters will lie about how",
@@ -190,6 +196,9 @@
     },
     {
       "field": "repair_implication.repair_guidance",
+      "threshold": 12,
+      "max_repeat": 30,
+      "blocker": true,
       "top_stems": [
         {
           "stem": "start repair at the first paragraph where the",
@@ -207,6 +216,9 @@
     },
     {
       "field": "provenance.notes",
+      "threshold": 6,
+      "max_repeat": 8,
+      "blocker": true,
       "top_stems": [
         {
           "stem": "this pr 7 corrective pass rewrote slx deca",
@@ -223,8 +235,18 @@
       ]
     }
   ],
-  "readiness_state": "pack_local_ready_for_lock_pass",
+  "scaffold_repetition_blockers": [
+    "Scaffold/provenance repetition exceeds threshold in repair_implication.downstream_use (max_repeat=24, threshold=12)",
+    "Scaffold/provenance repetition exceeds threshold in repair_implication.failure_if_ignored (max_repeat=30, threshold=12)",
+    "Scaffold/provenance repetition exceeds threshold in repair_implication.repair_guidance (max_repeat=30, threshold=12)",
+    "Scaffold/provenance repetition exceeds threshold in provenance.notes (max_repeat=8, threshold=6)"
+  ],
+  "readiness_state": "not_pack_locally_ready",
   "blockers": [
+    "Scaffold/provenance repetition exceeds threshold in repair_implication.downstream_use (max_repeat=24, threshold=12)",
+    "Scaffold/provenance repetition exceeds threshold in repair_implication.failure_if_ignored (max_repeat=30, threshold=12)",
+    "Scaffold/provenance repetition exceeds threshold in repair_implication.repair_guidance (max_repeat=30, threshold=12)",
+    "Scaffold/provenance repetition exceeds threshold in provenance.notes (max_repeat=8, threshold=6)",
     "Manual editorial distinctiveness audit still required",
     "Shared integration wiring/promoted-runtime refresh deferred to later central pass"
   ]

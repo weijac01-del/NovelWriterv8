@@ -19,10 +19,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[4]
 PACK_ROOT = ROOT / "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack"
 LIVE_ROOT = ROOT / "libraries/editorial_packs/scene_lexicon_pack"
-STAGED_ROOT = (
-    PACK_ROOT
-    / "prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack"
-)
+STAGED_ROOT = PACK_ROOT / "prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack"
 
 HIGH_RISK_FIELDS = [
     "definition",
@@ -45,6 +42,15 @@ SCAFFOLD_FIELDS = [
 
 SEQ_THRESHOLD = 0.88
 JACCARD_THRESHOLD = 0.82
+
+# If the top repeated stem count in these fields exceeds threshold,
+# pack-local readiness must fail open pending targeted de-templating.
+SCAFFOLD_BLOCKER_THRESHOLDS = {
+    "repair_implication.downstream_use": 12,
+    "repair_implication.failure_if_ignored": 12,
+    "repair_implication.repair_guidance": 12,
+    "provenance.notes": 6,
+}
 
 
 @dataclass
@@ -139,17 +145,30 @@ def _scaffold_repetition(records: dict[str, dict[str, Any]]) -> list[dict[str, A
             stem = " ".join(re.findall(r"[a-z0-9]+", text.lower())[:8])
             stems[stem] = stems.get(stem, 0) + 1
         top = sorted(stems.items(), key=lambda it: it[1], reverse=True)[:3]
+        top_stems = [{"stem": stem, "count": count} for stem, count in top if stem and count > 1]
+        threshold = SCAFFOLD_BLOCKER_THRESHOLDS[field]
+        max_repeat = max((item["count"] for item in top_stems), default=0)
         repeats.append(
             {
                 "field": field,
-                "top_stems": [
-                    {"stem": stem, "count": count}
-                    for stem, count in top
-                    if stem and count > 1
-                ],
+                "threshold": threshold,
+                "max_repeat": max_repeat,
+                "blocker": max_repeat > threshold,
+                "top_stems": top_stems,
             }
         )
     return repeats
+
+
+def _scaffold_blockers(scaffold_summary: list[dict[str, Any]]) -> list[str]:
+    blockers: list[str] = []
+    for item in scaffold_summary:
+        if item["blocker"]:
+            blockers.append(
+                "Scaffold/provenance repetition exceeds threshold in "
+                f"{item['field']} (max_repeat={item['max_repeat']}, threshold={item['threshold']})"
+            )
+    return blockers
 
 
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -169,21 +188,10 @@ def main() -> None:
             f"missing_live={missing_live} missing_staged={missing_staged}"
         )
 
-    parity_rows = []
     materially_different = 0
     for rid in sorted(live_records):
-        live_hash = _sha(live_records[rid])
-        staged_hash = _sha(staged_records[rid])
-        different = live_hash != staged_hash
-        materially_different += int(different)
-        parity_rows.append(
-            {
-                "record_id": rid,
-                "materially_different": different,
-                "live_hash": live_hash,
-                "staged_hash": staged_hash,
-            }
-        )
+        if _sha(live_records[rid]) != _sha(staged_records[rid]):
+            materially_different += 1
 
     regression = json.loads((PACK_ROOT / "test_regression_cases.json").read_text())
     case_results = []
@@ -219,10 +227,12 @@ def main() -> None:
     flagged_regression = [c for c in case_results if c["flagged_collision"]]
 
     scaffold_summary = _scaffold_repetition(staged_records)
+    scaffold_repeat_blockers = _scaffold_blockers(scaffold_summary)
 
     blockers = []
     if flagged_regression or flagged_same_family or flagged_same_subtype:
         blockers.append("Pack-local shell-reuse collisions still present in staged records")
+    blockers.extend(scaffold_repeat_blockers)
     blockers.append("Manual editorial distinctiveness audit still required")
     blockers.append("Shared integration wiring/promoted-runtime refresh deferred to later central pass")
 
@@ -253,6 +263,7 @@ def main() -> None:
             },
         },
         "scaffold_repetition": scaffold_summary,
+        "scaffold_repetition_blockers": scaffold_repeat_blockers,
         "readiness_state": readiness_state,
         "blockers": blockers,
     }
@@ -260,7 +271,7 @@ def main() -> None:
     _write_json(PACK_ROOT / "validator_run_summary.json", summary)
 
     live_audit = {
-        "audit_version": "10.6-scene-lexicon-readiness-rerun",
+        "audit_version": "10.7-scene-lexicon-readiness-rerun",
         "scope": "scene_lexicon_pack_staged_local_readiness_rerun",
         "run_at_utc": run_at,
         "record_count": len(staged_records),
@@ -284,6 +295,7 @@ def main() -> None:
             },
         },
         "scaffold_repetition_summary": scaffold_summary,
+        "scaffold_repetition_blockers": scaffold_repeat_blockers,
         "readiness": {
             "pack_local_readiness": readiness_state == "pack_local_ready_for_lock_pass",
             "integration_readiness": False,
@@ -294,7 +306,16 @@ def main() -> None:
     _write_json(PACK_ROOT / "live_pack_audit.json", live_audit)
 
     def _pair_line(s: PairScore) -> str:
-        return f"- `{s.left}` ↔ `{s.right}` — seq={s.seq_ratio:.4f}, jaccard={s.jaccard:.4f}, flagged={str(s.flagged).lower()}"
+        return (
+            f"- `{s.left}` ↔ `{s.right}` — seq={s.seq_ratio:.4f}, "
+            f"jaccard={s.jaccard:.4f}, flagged={str(s.flagged).lower()}"
+        )
+
+    scaffold_blocker_note = (
+        "Scaffold/provenance blocker(s) are active in validator_run_summary/live_pack_audit."
+        if scaffold_repeat_blockers
+        else "No scaffold/provenance repetition blocker crossed configured thresholds."
+    )
 
     (PACK_ROOT / "family_collision_map.md").write_text(
         "\n".join(
@@ -317,6 +338,7 @@ def main() -> None:
                     if not flagged_same_family
                     else "Flagged same-family pairs remain and block pack-local readiness."
                 ),
+                scaffold_blocker_note,
             ]
         )
         + "\n"
@@ -349,6 +371,7 @@ def main() -> None:
                     if not flagged_same_subtype
                     else "Flagged same-subtype pairs remain and block pack-local readiness."
                 ),
+                scaffold_blocker_note,
             ]
         )
         + "\n"

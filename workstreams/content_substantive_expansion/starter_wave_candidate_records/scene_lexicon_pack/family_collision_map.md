@@ -1,6 +1,6 @@
 # Family Collision Map — Scene Readiness Rerun
 
-Run timestamp (UTC): `2026-04-21T04:24:43+00:00`.
+Run timestamp (UTC): `2026-04-21T04:35:26+00:00`.
 
 This map reports **same-family cross-subtype** shell-reuse risk from staged source records.
 
@@ -23,3 +23,4 @@ This map reports **same-family cross-subtype** shell-reuse risk from staged sour
 
 ## Readiness implication
 No same-family cross-subtype pairs crossed the pack-local shell-reuse threshold in this rerun.
+Scaffold/provenance blocker(s) are active in validator_run_summary/live_pack_audit.

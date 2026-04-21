@@ -143,6 +143,23 @@ These are staging artifacts and must not be interpreted as runtime/promotion rea
 
 ---
 
+
+
+### Scaffold/provenance disposition rule (10.7 corrective)
+
+The rerun utility now treats scaffold/provenance repetition as an operational readiness gate, not informational output.
+
+- `repair_implication.downstream_use`: blocker when top repeated stem count `> 12`
+- `repair_implication.failure_if_ignored`: blocker when top repeated stem count `> 12`
+- `repair_implication.repair_guidance`: blocker when top repeated stem count `> 12`
+- `provenance.notes`: blocker when top repeated stem count `> 6`
+
+Disposition behavior:
+
+- If any scaffold/provenance threshold is exceeded, rerun emits explicit `scaffold_repetition_blockers`.
+- Any emitted scaffold/provenance blocker forces `readiness_state = not_pack_locally_ready`.
+- Readiness cannot be upgraded to lock-pass until those blocker classes are either fixed in staged records or explicitly re-thresholded with documented rationale in this file.
+
 ## Pack-local readiness rerun implementation (10.6)
 
 This pack now includes an executable pack-local rerun utility:
