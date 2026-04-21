@@ -712,6 +712,19 @@ def _architecture_failures(
             f"(threshold_roles={threshold_roles_left!r}, "
             f"implication_shape={implication_shape_ratio:.2f})."
         )
+    if (
+        same_category
+        and detection_shape_ratio >= 0.66
+        and threshold_shape_ratio >= 0.66
+        and threshold_roles_left == threshold_roles_right
+    ):
+        failures.append(
+            "Severity label changed but repair posture did not: "
+            f"{left.record_id} vs {right.record_id} "
+            f"(variant={variant_label}, detect_shape={detection_shape_ratio:.2f}, "
+            f"threshold_shape={threshold_shape_ratio:.2f}, "
+            f"threshold_roles={threshold_roles_left!r})."
+        )
     if same_category and detection_shape_ratio >= 0.66 and downstream_shape_ratio >= 0.66:
         failures.append(
             "Same-category cross-severity shell reuse persists: "
@@ -740,6 +753,34 @@ def _architecture_failures(
             "Same-severity cross-category shell reuse persists: "
             f"{left.record_id} vs {right.record_id} "
             f"(variant={variant_label}, detect_shape={detection_shape_ratio:.2f}, "
+            f"threshold_shape={threshold_shape_ratio:.2f})."
+        )
+    if (
+        not same_category
+        and left.repair_strategy == right.repair_strategy
+        and detection_shape_ratio >= 0.66
+        and downstream_shape_ratio >= 0.66
+    ):
+        failures.append(
+            "Defect category changed but repair logic did not: "
+            f"{left.record_id} vs {right.record_id} "
+            f"(variant={variant_label}, strategy={left.repair_strategy}, "
+            f"detect_shape={detection_shape_ratio:.2f}, "
+            f"down_shape={downstream_shape_ratio:.2f})."
+        )
+    if (
+        not same_category
+        and left.repair_strategy == right.repair_strategy
+        and detection_shape_ratio >= 0.66
+        and downstream_shape_ratio >= 0.66
+        and threshold_shape_ratio >= 0.66
+    ):
+        failures.append(
+            "Matrix-style noun-swapped pack behavior persists: "
+            f"{left.record_id} vs {right.record_id} "
+            f"(variant={variant_label}, strategy={left.repair_strategy}, "
+            f"detect_shape={detection_shape_ratio:.2f}, "
+            f"down_shape={downstream_shape_ratio:.2f}, "
             f"threshold_shape={threshold_shape_ratio:.2f})."
         )
     same_severity_overlap_count, same_severity_overlaps = _same_severity_component_overlap(metrics)
