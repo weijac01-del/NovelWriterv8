@@ -2022,6 +2022,8 @@ class ChapterDraftVersionRecord(BaseModel):
     composition_snapshot_id: str | None = None
     operation_receipt_id: str | None = None
     provenance_block_id: str | None = None
+    # Revert lineage — populated for revert sources to enable truthful provenance resolution.
+    reverted_to_version_id: str | None = None
 
 
 class ChapterDraftDocument(BaseModel):

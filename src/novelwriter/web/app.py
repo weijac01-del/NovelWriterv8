@@ -41,8 +41,16 @@ from novelwriter.composition.provenance import (
     build_provenance_block_record,
 )
 from novelwriter.composition.read_models import (
+    authorship_mix_for_provenance_records,
+    authorship_mix_for_version,
     compose_chapter_response,
     compose_run_lookup_response,
+    derive_authorship_mix,
+    derive_provenance_record_for_version,
+    operation_receipt_detail_response,
+    provenance_records_response,
+    provenance_summary_response,
+    summarized_granularity,
 )
 from novelwriter.composition.runs import (
     build_running_run_record,
@@ -9990,6 +9998,7 @@ def _update_packet_manuscript(
     chapter_draft_version_source: Literal[
         "manual_authoring", "ai_composition", "ai_refresh", "revert"
     ] = "manual_authoring",
+    composition_metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
     packet["manuscript_html"] = manuscript_html
@@ -10019,6 +10028,7 @@ def _update_packet_manuscript(
         updated_by=updated_by,
         chapter_draft_version_source=chapter_draft_version_source,
         note=note,
+        composition_metadata=composition_metadata,
     )
     _refresh_release_projection(project_id)
     return updated
@@ -10045,6 +10055,105 @@ def _find_packet_for_chapter(project_id: str, chapter_id: str) -> dict[str, Any]
     raise HTTPException(status_code=404, detail="Chapter is unavailable for this project.")
 
 
+def _select_chapter_version(
+    packet: dict[str, Any], *, version_id: str | None = None
+) -> tuple[dict[str, Any], str]:
+    versions = list(packet.get("chapter_draft_versions") or [])
+    if not versions:
+        raise HTTPException(status_code=404, detail="Chapter has no saved draft versions.")
+    active_version_id = str(packet.get("active_chapter_draft_version_id") or "")
+    selected_id = (version_id or "").strip() or active_version_id
+    if not selected_id:
+        raise HTTPException(status_code=404, detail="Chapter has no active draft version.")
+    selected = next((v for v in versions if v.get("version_id") == selected_id), None)
+    if selected is None:
+        raise HTTPException(
+            status_code=404, detail="Requested chapter draft version was not found."
+        )
+    return selected, selected_id
+
+
+def _load_provenance_block_for_version(
+    *,
+    project_id: str,
+    chapter_id: str,
+    version_id: str,
+    block_id: str | None,
+) -> dict[str, Any] | None:
+    if not block_id:
+        return None
+    path = _artifact_path(block_id)
+    if not path.exists():
+        return None
+    try:
+        block = _load_classified_json(
+            path, allow_non_live=False, context=f"Provenance block {block_id}"
+        )
+    except Exception:
+        return None
+    if block.get("document_type") != "manuscript_provenance_block":
+        return None
+    if block.get("project_id") != project_id or block.get("chapter_id") != chapter_id:
+        return None
+    if block.get("version_id") != version_id:
+        return None
+    return block
+
+
+def _list_provenance_blocks_for_version(
+    *,
+    project_id: str,
+    chapter_id: str,
+    version_id: str,
+) -> list[dict[str, Any]]:
+    records: list[dict[str, Any]] = []
+    for path in ARTIFACT_DIR.glob("PBLK-*.json"):
+        try:
+            block = _load_classified_json(
+                path, allow_non_live=False, context=f"Provenance block {path.stem}"
+            )
+        except Exception:
+            continue
+        if block.get("document_type") != "manuscript_provenance_block":
+            continue
+        if block.get("project_id") != project_id or block.get("chapter_id") != chapter_id:
+            continue
+        if block.get("version_id") != version_id:
+            continue
+        records.append(block)
+    records.sort(
+        key=lambda item: (str(item.get("created_at") or ""), str(item.get("block_id") or ""))
+    )
+    return records
+
+
+def _load_operation_receipt_for_version(
+    *,
+    project_id: str,
+    chapter_id: str,
+    version_id: str,
+    receipt_id: str | None,
+) -> dict[str, Any] | None:
+    if not receipt_id:
+        return None
+    path = _artifact_path(receipt_id)
+    if not path.exists():
+        return None
+    try:
+        receipt = _load_classified_json(
+            path, allow_non_live=False, context=f"Operation receipt {receipt_id}"
+        )
+    except Exception:
+        return None
+    if receipt.get("document_type") != "ai_operation_receipt":
+        return None
+    if receipt.get("project_id") != project_id or receipt.get("chapter_id") != chapter_id:
+        return None
+    if receipt.get("version_id") not in {None, version_id}:
+        return None
+    return receipt
+
+
 def _revert_packet_to_version(
     packet_ref: str,
     version_id: str,
@@ -10069,6 +10178,7 @@ def _revert_packet_to_version(
         project_id=project_id,
         updated_by=updated_by,
         chapter_draft_version_source="revert",
+        composition_metadata={"reverted_to_version_id": version_id},
     )
 
 
@@ -13733,6 +13843,155 @@ def create_app() -> FastAPI:
             note=request.note,
         )
         return {"ok": True}
+
+    @app.get("/api/writing-studio/chapters/{chapter_id}/provenance-summary")
+    def writing_studio_chapter_provenance_summary(
+        chapter_id: str,
+        project_id: str | None = None,
+        version_id: str | None = None,
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        packet = _find_packet_for_chapter(project_id, chapter_id)
+        selected_version, selected_version_id = _select_chapter_version(
+            packet, version_id=version_id
+        )
+        records = _list_provenance_blocks_for_version(
+            project_id=project_id,
+            chapter_id=chapter_id,
+            version_id=selected_version_id,
+        )
+        linked_block = _load_provenance_block_for_version(
+            project_id=project_id,
+            chapter_id=chapter_id,
+            version_id=selected_version_id,
+            block_id=selected_version.get("provenance_block_id"),
+        )
+        if linked_block is not None and all(
+            record.get("block_id") != linked_block.get("block_id") for record in records
+        ):
+            records.append(linked_block)
+            records.sort(
+                key=lambda item: (
+                    str(item.get("created_at") or ""),
+                    str(item.get("block_id") or ""),
+                )
+            )
+        receipt = _load_operation_receipt_for_version(
+            project_id=project_id,
+            chapter_id=chapter_id,
+            version_id=selected_version_id,
+            receipt_id=selected_version.get("operation_receipt_id"),
+        )
+        primary_block = linked_block or (records[-1] if records else None)
+        all_versions = list(packet.get("chapter_draft_versions") or [])
+        authorship_mix = (
+            authorship_mix_for_provenance_records(records)
+            if records
+            else derive_authorship_mix(selected_version, all_versions=all_versions)
+        )
+        return provenance_summary_response(
+            project_id=project_id,
+            chapter_id=chapter_id,
+            packet_id=str(packet.get("packet_id") or ""),
+            active_version_id=packet.get("active_chapter_draft_version_id"),
+            selected_version_id=selected_version_id,
+            version_source=str(selected_version.get("source") or "manual_authoring"),
+            provenance_granularity=summarized_granularity(records),
+            authorship_mix=authorship_mix,
+            operation_family=(receipt or {}).get("operation_family"),
+            composition_run_id=(primary_block or {}).get("composition_run_id")
+            or selected_version.get("composition_run_id"),
+            composition_snapshot_id=(primary_block or {}).get("composition_snapshot_id")
+            or selected_version.get("composition_snapshot_id"),
+            operation_receipt_id=(receipt or {}).get("receipt_id")
+            or selected_version.get("operation_receipt_id"),
+            provenance_block_id=(primary_block or {}).get("block_id")
+            or selected_version.get("provenance_block_id"),
+        )
+
+    @app.get("/api/writing-studio/chapters/{chapter_id}/provenance-records")
+    def writing_studio_chapter_provenance_records(
+        chapter_id: str,
+        project_id: str | None = None,
+        version_id: str | None = None,
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        packet = _find_packet_for_chapter(project_id, chapter_id)
+        selected_version, selected_version_id = _select_chapter_version(
+            packet, version_id=version_id
+        )
+        records = _list_provenance_blocks_for_version(
+            project_id=project_id,
+            chapter_id=chapter_id,
+            version_id=selected_version_id,
+        )
+        linked_block = _load_provenance_block_for_version(
+            project_id=project_id,
+            chapter_id=chapter_id,
+            version_id=selected_version_id,
+            block_id=selected_version.get("provenance_block_id"),
+        )
+        if linked_block is not None and all(
+            record.get("block_id") != linked_block.get("block_id") for record in records
+        ):
+            records.append(linked_block)
+            records.sort(
+                key=lambda item: (
+                    str(item.get("created_at") or ""),
+                    str(item.get("block_id") or ""),
+                )
+            )
+        if not records:
+            all_versions = list(packet.get("chapter_draft_versions") or [])
+            records = [
+                derive_provenance_record_for_version(
+                    selected_version,
+                    all_versions=all_versions,
+                    chapter_id=chapter_id,
+                    project_id=project_id,
+                )
+            ]
+        return provenance_records_response(
+            project_id=project_id,
+            chapter_id=chapter_id,
+            selected_version_id=selected_version_id,
+            provenance_records=records,
+        )
+
+    @app.get("/api/writing-studio/chapters/{chapter_id}/operation-receipt")
+    def writing_studio_chapter_operation_receipt(
+        chapter_id: str,
+        project_id: str | None = None,
+        version_id: str | None = None,
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        packet = _find_packet_for_chapter(project_id, chapter_id)
+        selected_version, selected_version_id = _select_chapter_version(
+            packet, version_id=version_id
+        )
+        receipt_id = selected_version.get("operation_receipt_id")
+        if not receipt_id:
+            records = _list_provenance_blocks_for_version(
+                project_id=project_id,
+                chapter_id=chapter_id,
+                version_id=selected_version_id,
+            )
+            for record in records:
+                if record.get("operation_receipt_id"):
+                    receipt_id = record.get("operation_receipt_id")
+                    break
+        receipt = _load_operation_receipt_for_version(
+            project_id=project_id,
+            chapter_id=chapter_id,
+            version_id=selected_version_id,
+            receipt_id=receipt_id,
+        )
+        return operation_receipt_detail_response(
+            project_id=project_id,
+            chapter_id=chapter_id,
+            selected_version_id=selected_version_id,
+            operation_receipt=receipt,
+        )
 
     # -----------------------------------------------------------------------
     # Planning Studio — Chapter Composition endpoints (first-pass serial

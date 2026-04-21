@@ -56,6 +56,7 @@ def append_chapter_draft_version(
             "composition_snapshot_id": (composition_metadata or {}).get("composition_snapshot_id"),
             "operation_receipt_id": (composition_metadata or {}).get("operation_receipt_id"),
             "provenance_block_id": (composition_metadata or {}).get("provenance_block_id"),
+            "reverted_to_version_id": (composition_metadata or {}).get("reverted_to_version_id"),
         }
     )
     if len(chapter_draft_versions) > max_chapter_draft_versions:

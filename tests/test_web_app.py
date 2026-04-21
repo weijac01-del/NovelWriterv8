@@ -3677,6 +3677,7 @@ def test_compose_chapter_failed_run_has_receipt_but_no_provenance_block(tmp_path
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     assert receipt["status"] == "failed"
     assert receipt["version_id"] is None
+    assert receipt["version_id"] is None
 
 
 def test_stale_state_persists_after_downstream_driving_upstream_change(
@@ -3816,3 +3817,675 @@ def test_manual_chapter_edits_do_not_enter_system_stale_queue(tmp_path: Path):
     queue = client.get("/api/planning-studio/stale-queue", params=ws_params)
     assert queue.status_code == 200
     assert queue.json()["count"] == 0
+
+def test_writing_studio_provenance_summary_manual_version(tmp_path: Path):
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+    chapter_id = chapters[0]["chapter_id"]
+    assert (
+        client.patch(
+            f"/api/writing-studio/chapters/{chapter_id}",
+            params=ws_params,
+            json={"prose": "<p>Manual provenance summary text.</p>"},
+        ).status_code
+        == 200
+    )
+
+    summary_resp = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-summary",
+        params=ws_params,
+    )
+    assert summary_resp.status_code == 200
+    summary = summary_resp.json()
+    assert summary["version_source"] == "manual_authoring"
+    assert summary["authorship_mix"] == {"ai_generated": 0, "human_authored": 1, "unknown": 0}
+    assert summary["operation_receipt_id"] is None
+    assert summary["provenance_granularity"] == "chapter"
+    records_resp = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-records",
+        params=ws_params,
+    )
+    assert records_resp.status_code == 200
+    records = records_resp.json()["provenance_records"]
+    assert len(records) == 1
+    assert records[0]["document_type"] == "manuscript_provenance_record_view"
+    assert records[0]["authorship_type"] == "human_authored"
+
+
+def test_writing_studio_provenance_summary_ai_composition_version(tmp_path: Path, monkeypatch):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+    chapter_id = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0][
+        "chapter_id"
+    ]
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    compose = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    )
+    assert compose.status_code == 200
+    composed = compose.json()
+    assert composed["status"] == "succeeded"
+
+    summary = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-summary",
+        params=ws_params,
+        # active version is composition version
+    ).json()
+    assert summary["version_source"] == "ai_composition"
+    assert summary["authorship_mix"] == {"ai_generated": 1, "human_authored": 0, "unknown": 0}
+    assert summary["operation_family"] == "chapter_composition"
+    assert summary["composition_run_id"] == composed["run_id"]
+    assert summary["composition_snapshot_id"] == composed["snapshot_id"]
+    assert summary["operation_receipt_id"] == composed["operation_receipt_id"]
+
+
+def test_writing_studio_provenance_summary_ai_refresh_when_records_exist(
+    tmp_path: Path, monkeypatch
+):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+
+    original_persist = app_module._persist_packet_revision
+    refresh_run_id = "CRUN-ARCHIVE-SIEGE-DEMO-CH-ARCHIVE-003-REFRESH-001"
+    refresh_snapshot_id = "CSNAP-ARCHIVE-SIEGE-DEMO-CH-ARCHIVE-003-REFRESH-001"
+    refresh_receipt_id = "OREC-CRUN-ARCHIVE-SIEGE-DEMO-CH-ARCHIVE-003-REFRESH-001"
+    refresh_block_id = "PBLK-CRUN-ARCHIVE-SIEGE-DEMO-CH-ARCHIVE-003-REFRESH-001-001"
+
+    def persist_with_refresh_linkage(*args, **kwargs):
+        if kwargs.get("chapter_draft_version_source") == "ai_refresh":
+            kwargs["composition_metadata"] = {
+                "composition_run_id": refresh_run_id,
+                "composition_snapshot_id": refresh_snapshot_id,
+                "operation_receipt_id": refresh_receipt_id,
+                "provenance_block_id": refresh_block_id,
+            }
+            kwargs["force_new_version"] = True
+        return original_persist(*args, **kwargs)
+
+    monkeypatch.setattr(app_module, "_persist_packet_revision", persist_with_refresh_linkage)
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    regenerated = client.post(
+        "/api/workstation/chapter-packets/CHPK-ARCHIVE-003/regenerate",
+        params=ws_params,
+    )
+    assert regenerated.status_code == 200
+    refreshed_packet = regenerated.json()["packet"]
+    refreshed_version = refreshed_packet["chapter_draft_versions"][-1]
+    assert refreshed_version["source"] == "ai_refresh"
+
+    app_module._write_json(
+        app_module._artifact_path(refresh_receipt_id),
+        {
+            "document_type": "ai_operation_receipt",
+            "receipt_id": refresh_receipt_id,
+            "operation_family": "chapter_refresh",
+            "run_id": refresh_run_id,
+            "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID,
+            "chapter_id": refreshed_packet["chapter_id"],
+            "version_id": refreshed_version["version_id"],
+            "initiating_writer": "planning-studio",
+            "initiated_at": refreshed_version["created_at"],
+            "completed_at": refreshed_version["created_at"],
+            "status": "succeeded",
+            "model_provider": "local",
+            "model_name": "chapter-factory-refresh",
+            "prompt_version_id": "v1.0",
+            "pack_references": {},
+            "error": None,
+        },
+    )
+    app_module._write_json(
+        app_module._artifact_path(refresh_block_id),
+        {
+            "document_type": "manuscript_provenance_block",
+            "block_id": refresh_block_id,
+            "version_id": refreshed_version["version_id"],
+            "chapter_id": refreshed_packet["chapter_id"],
+            "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID,
+            "authorship_type": "ai_generated",
+            "granularity": "chapter",
+            "operation_receipt_id": refresh_receipt_id,
+            "composition_run_id": refresh_run_id,
+            "composition_snapshot_id": refresh_snapshot_id,
+            "pack_references": {},
+            "created_at": refreshed_version["created_at"],
+        },
+    )
+
+    summary = client.get(
+        f"/api/writing-studio/chapters/{refreshed_packet['chapter_id']}/provenance-summary",
+        params=ws_params,
+    ).json()
+    assert summary["version_source"] == "ai_refresh"
+    assert summary["operation_family"] == "chapter_refresh"
+    assert summary["composition_run_id"] == refresh_run_id
+    assert summary["operation_receipt_id"] == refresh_receipt_id
+
+
+def test_writing_studio_provenance_records_return_all_stored_blocks_for_version(
+    tmp_path: Path, monkeypatch
+):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+    chapter_id = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0][
+        "chapter_id"
+    ]
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+    composed = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    ).json()
+    assert composed["status"] == "succeeded"
+
+    second_block_id = f"PBLK-{composed['run_id']}-B002"
+    app_module._write_json(
+        app_module._artifact_path(second_block_id),
+        {
+            "document_type": "manuscript_provenance_block",
+            "block_id": second_block_id,
+            "version_id": composed["version_id"],
+            "chapter_id": chapter_id,
+            "project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID,
+            "authorship_type": "human_authored",
+            "granularity": "block",
+            "operation_receipt_id": composed["operation_receipt_id"],
+            "composition_run_id": composed["run_id"],
+            "composition_snapshot_id": composed["snapshot_id"],
+            "pack_references": {},
+            "created_at": datetime.now(tz=UTC).isoformat(),
+        },
+    )
+
+    records_resp = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-records",
+        params={**ws_params, "version_id": composed["version_id"]},
+    )
+    assert records_resp.status_code == 200
+    records = records_resp.json()["provenance_records"]
+    assert len(records) == 2
+    block_ids = {record["block_id"] for record in records}
+    assert composed["operation_receipt_id"].replace("OREC-", "PBLK-") + "-001" in block_ids
+    assert second_block_id in block_ids
+
+    summary = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-summary",
+        params={**ws_params, "version_id": composed["version_id"]},
+    ).json()
+    assert summary["provenance_granularity"] == "mixed"
+    assert summary["authorship_mix"] == {"ai_generated": 1, "human_authored": 1, "unknown": 0}
+
+
+def test_writing_studio_operation_receipt_detail_for_selected_version(tmp_path: Path, monkeypatch):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+    chapter_id = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0][
+        "chapter_id"
+    ]
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    composed = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    ).json()
+    receipt_resp = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/operation-receipt",
+        params={**ws_params, "version_id": composed["version_id"]},
+    )
+    assert receipt_resp.status_code == 200
+    receipt_body = receipt_resp.json()
+    assert receipt_body["selected_version_id"] == composed["version_id"]
+    assert receipt_body["operation_receipt"] is not None
+    assert receipt_body["operation_receipt"]["receipt_id"] == composed["operation_receipt_id"]
+
+
+def test_writing_studio_provenance_endpoints_do_not_regress_chapter_reads(tmp_path: Path):
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+
+    chapters_before = client.get("/api/writing-studio/chapters", params=ws_params)
+    assert chapters_before.status_code == 200
+    first = chapters_before.json()["chapters"][0]
+    assert (
+        client.patch(
+            f"/api/writing-studio/chapters/{first['chapter_id']}",
+            params=ws_params,
+            json={"prose": "<p>Baseline manual chapter text for read non-regression.</p>"},
+        ).status_code
+        == 200
+    )
+
+    summary = client.get(
+        f"/api/writing-studio/chapters/{first['chapter_id']}/provenance-summary",
+        params=ws_params,
+    )
+    records = client.get(
+        f"/api/writing-studio/chapters/{first['chapter_id']}/provenance-records",
+        params=ws_params,
+    )
+    receipt = client.get(
+        f"/api/writing-studio/chapters/{first['chapter_id']}/operation-receipt",
+        params=ws_params,
+    )
+    assert summary.status_code == 200
+    assert records.status_code == 200
+    assert receipt.status_code == 200
+
+    chapters_after = client.get("/api/writing-studio/chapters", params=ws_params)
+    assert chapters_after.status_code == 200
+    assert len(chapters_after.json()["chapters"]) == len(chapters_before.json()["chapters"])
+    assert chapters_after.json()["chapters"][0]["chapter_id"] == first["chapter_id"]
+
+
+# ---------------------------------------------------------------------------
+# New tests required by PR feedback: truthful provenance derivation for
+# ai_composition / ai_refresh / revert / manual_authoring when no stored
+# provenance blocks exist, plus consistency between summary and records.
+# ---------------------------------------------------------------------------
+
+
+def test_writing_studio_provenance_records_ai_composition_no_stored_block_is_truthful(
+    tmp_path: Path, monkeypatch
+):
+    """provenance-records and provenance-summary agree on ai_generated for an
+    ai_composition version when no stored provenance block can be read."""
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+    chapter_id = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0][
+        "chapter_id"
+    ]
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    composed = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    ).json()
+    assert composed["status"] == "succeeded"
+    version_id = composed["version_id"]
+
+    # Delete / corrupt the stored provenance block so there are no readable blocks.
+    block_path = app_module._artifact_path(
+        app_module._provenance_block_id(composed["run_id"])
+    )
+    if block_path.exists():
+        block_path.unlink()
+
+    summary = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-summary",
+        params={**ws_params, "version_id": version_id},
+    ).json()
+    records_resp = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-records",
+        params={**ws_params, "version_id": version_id},
+    ).json()
+
+    # Summary must report ai_generated, not human_authored.
+    assert summary["version_source"] == "ai_composition"
+    assert summary["authorship_mix"] == {"ai_generated": 1, "human_authored": 0, "unknown": 0}
+
+    # Records endpoint must agree — derived record must be ai_generated.
+    assert len(records_resp["provenance_records"]) == 1
+    derived = records_resp["provenance_records"][0]
+    assert derived["document_type"] == "manuscript_provenance_record_view"
+    assert derived["authorship_type"] == "ai_generated"
+    assert derived.get("derived") is True
+
+    # Summary and records must agree on authorship.
+    assert summary["authorship_mix"]["ai_generated"] == 1
+    assert derived["authorship_type"] == "ai_generated"
+
+
+def test_writing_studio_provenance_records_ai_refresh_no_stored_block_is_truthful(
+    tmp_path: Path, monkeypatch
+):
+    """provenance-records and provenance-summary agree on ai_generated for an
+    ai_refresh version when no stored provenance block can be read."""
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+
+    original_persist = app_module._persist_packet_revision
+    refresh_run_id = "CRUN-ARCHIVE-SIEGE-DEMO-CH-ARCHIVE-003-REFRESH-002"
+
+    def persist_with_refresh_linkage_no_block(*args, **kwargs):
+        if kwargs.get("chapter_draft_version_source") == "ai_refresh":
+            kwargs["composition_metadata"] = {
+                "composition_run_id": refresh_run_id,
+                "composition_snapshot_id": "CSNAP-REFRESH-002",
+                "operation_receipt_id": f"OREC-{refresh_run_id}",
+                # Deliberately omit provenance_block_id to simulate missing block.
+            }
+            kwargs["force_new_version"] = True
+        return original_persist(*args, **kwargs)
+
+    monkeypatch.setattr(app_module, "_persist_packet_revision", persist_with_refresh_linkage_no_block)
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    regenerated = client.post(
+        "/api/workstation/chapter-packets/CHPK-ARCHIVE-003/regenerate",
+        params=ws_params,
+    )
+    assert regenerated.status_code == 200
+    refreshed_packet = regenerated.json()["packet"]
+    refreshed_version = refreshed_packet["chapter_draft_versions"][-1]
+    assert refreshed_version["source"] == "ai_refresh"
+    version_id = refreshed_version["version_id"]
+
+    summary = client.get(
+        f"/api/writing-studio/chapters/{refreshed_packet['chapter_id']}/provenance-summary",
+        params={**ws_params, "version_id": version_id},
+    ).json()
+    records_resp = client.get(
+        f"/api/writing-studio/chapters/{refreshed_packet['chapter_id']}/provenance-records",
+        params={**ws_params, "version_id": version_id},
+    ).json()
+
+    # Summary must report ai_generated.
+    assert summary["version_source"] == "ai_refresh"
+    assert summary["authorship_mix"] == {"ai_generated": 1, "human_authored": 0, "unknown": 0}
+
+    # Records must agree — derived record is ai_generated.
+    assert len(records_resp["provenance_records"]) == 1
+    derived = records_resp["provenance_records"][0]
+    assert derived["authorship_type"] == "ai_generated"
+    assert derived.get("derived") is True
+
+    # Endpoints must agree.
+    assert summary["authorship_mix"]["ai_generated"] == 1
+
+
+def test_writing_studio_provenance_revert_to_ai_version_not_reported_as_human(
+    tmp_path: Path, monkeypatch
+):
+    """A revert that restores a previously AI-composed version must not be
+    reported as human_authored; it must inherit the AI authorship from the
+    reverted-to version's lineage."""
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+    chapter_id = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0][
+        "chapter_id"
+    ]
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    # Step 1: Compose an AI version.
+    composed = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    ).json()
+    assert composed["status"] == "succeeded"
+    ai_version_id = composed["version_id"]
+
+    # Step 2: Do a manual edit so the AI version is no longer active.
+    assert (
+        client.patch(
+            f"/api/writing-studio/chapters/{chapter_id}",
+            params=ws_params,
+            json={"prose": "<p>Manual overwrite after AI composition.</p>"},
+        ).status_code
+        == 200
+    )
+
+    # Step 3: Revert back to the AI version.
+    assert (
+        client.post(
+            f"/api/writing-studio/chapters/{chapter_id}/revert",
+            params=ws_params,
+            json={"version_id": ai_version_id},
+        ).status_code
+        == 200
+    )
+
+    # The active version is now the revert version.
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+    chapter = next(c for c in chapters if c["chapter_id"] == chapter_id)
+    revert_version_id = chapter["active_version_id"]
+    revert_version = next(
+        v for v in chapter["versions"] if v["version_id"] == revert_version_id
+    )
+    assert revert_version["source"] == "revert"
+    assert revert_version["reverted_to_version_id"] == ai_version_id
+
+    # provenance-summary must NOT report human_authored; must report unknown or ai_generated.
+    summary = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-summary",
+        params=ws_params,
+    ).json()
+    assert summary["version_source"] == "revert"
+    # The revert restored an ai_composition version — authorship must inherit AI.
+    assert summary["authorship_mix"]["human_authored"] == 0
+    assert summary["authorship_mix"]["ai_generated"] == 1
+
+    # provenance-records must agree with summary.
+    records_resp = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-records",
+        params=ws_params,
+    ).json()
+    derived = records_resp["provenance_records"][0]
+    assert derived["authorship_type"] != "human_authored"
+    assert derived["authorship_type"] == "ai_generated"
+
+    # Endpoints must agree with each other.
+    summary_ai = summary["authorship_mix"]["ai_generated"]
+    record_ai = 1 if derived["authorship_type"] == "ai_generated" else 0
+    assert summary_ai == record_ai
+
+
+def test_writing_studio_provenance_revert_unresolvable_target_returns_unknown(
+    tmp_path: Path, monkeypatch
+):
+    """A revert where the reverted-to version cannot be resolved must return
+    unknown authorship (fail open) rather than falsely asserting human_authored."""
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+    chapter_id = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0][
+        "chapter_id"
+    ]
+
+    # Create a manual version V1 to revert TO later.
+    assert (
+        client.patch(
+            f"/api/writing-studio/chapters/{chapter_id}",
+            params=ws_params,
+            json={"prose": "<p>Manual version that will be reverted to.</p>"},
+        ).status_code
+        == 200
+    )
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+    chapter = next(c for c in chapters if c["chapter_id"] == chapter_id)
+    target_version_id = chapter["active_version_id"]
+
+    # Create a second manual version V2 with different content so V1 != active.
+    assert (
+        client.patch(
+            f"/api/writing-studio/chapters/{chapter_id}",
+            params=ws_params,
+            json={"prose": "<p>Second manual version — different content.</p>"},
+        ).status_code
+        == 200
+    )
+
+    # Now revert to V1; this creates a new revert version V3 with different content.
+    assert (
+        client.post(
+            f"/api/writing-studio/chapters/{chapter_id}/revert",
+            params=ws_params,
+            json={"version_id": target_version_id},
+        ).status_code
+        == 200
+    )
+
+    # Confirm a revert version was created.
+    packet = app_module._find_packet_for_chapter(ARCHIVE_SIEGE_DEMO_PROJECT_ID, chapter_id)
+    revert_version_id = packet.get("active_chapter_draft_version_id")
+    versions = list(packet.get("chapter_draft_versions") or [])
+    revert_version = next((v for v in versions if v.get("version_id") == revert_version_id), None)
+    assert revert_version is not None
+    assert revert_version["source"] == "revert"
+    assert revert_version.get("reverted_to_version_id") == target_version_id
+
+    # Corrupt the reverted_to_version_id so the lineage cannot be resolved.
+    for v in versions:
+        if v.get("version_id") == revert_version_id:
+            v["reverted_to_version_id"] = "CDV-NONEXISTENT-999"
+            break
+    packet["chapter_draft_versions"] = versions
+    app_module._write_json(
+        app_module._artifact_path(packet["revision_id"]),
+        packet,
+    )
+
+    summary = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-summary",
+        params=ws_params,
+    ).json()
+    records_resp = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-records",
+        params=ws_params,
+    ).json()
+
+    # Must fail open: unknown, not human_authored.
+    assert summary["authorship_mix"]["human_authored"] == 0
+    assert summary["authorship_mix"]["unknown"] == 1
+
+    derived = records_resp["provenance_records"][0]
+    assert derived["authorship_type"] == "unknown"
+
+    # Both endpoints must agree.
+    assert summary["authorship_mix"]["unknown"] == 1
+    assert derived["authorship_type"] == "unknown"
+
+
+def test_writing_studio_provenance_manual_authoring_no_stored_block_returns_human_authored(
+    tmp_path: Path,
+):
+    """A manual_authoring version with no stored provenance block must still
+    return truthful human_authored derived fallback — not unknown."""
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+    chapter_id = chapters[0]["chapter_id"]
+    assert (
+        client.patch(
+            f"/api/writing-studio/chapters/{chapter_id}",
+            params=ws_params,
+            json={"prose": "<p>Human-authored manual text.</p>"},
+        ).status_code
+        == 200
+    )
+
+    summary = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-summary",
+        params=ws_params,
+    ).json()
+    records_resp = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-records",
+        params=ws_params,
+    ).json()
+
+    # Summary must be human_authored.
+    assert summary["version_source"] == "manual_authoring"
+    assert summary["authorship_mix"] == {"ai_generated": 0, "human_authored": 1, "unknown": 0}
+
+    # Records must agree.
+    assert len(records_resp["provenance_records"]) == 1
+    derived = records_resp["provenance_records"][0]
+    assert derived["authorship_type"] == "human_authored"
+    assert derived.get("derived") is True
+
+    # Endpoints must be consistent.
+    assert summary["authorship_mix"]["human_authored"] == 1
+    assert derived["authorship_type"] == "human_authored"
