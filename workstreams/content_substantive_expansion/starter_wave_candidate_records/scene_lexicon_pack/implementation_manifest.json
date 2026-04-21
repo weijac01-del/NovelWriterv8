@@ -276,6 +276,7 @@
     "family_collision_map.md",
     "subtype_collision_map.md",
     "test_regression_cases.json",
+    "record_parity_classification.md",
     "prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack/**"
   ],
   "readiness_notes": [

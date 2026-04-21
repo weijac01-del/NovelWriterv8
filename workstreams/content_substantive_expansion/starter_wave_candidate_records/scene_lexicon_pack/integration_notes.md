@@ -33,3 +33,9 @@ The previously improved pairs remained untouched in their corrected posture:
 - No changes under `src/novelwriter/library_content/`.
 - No changes under `tests/`.
 - No readiness claim upgrade until independent validator rerun + manual review confirms post-rewrite collision posture.
+
+## Remaining items before implementation-ready
+
+- [ ] Independent validator rerun to confirm collision deltas.
+- [ ] Manual audit of all 100 staged records for final quality sign-off.
+- [ ] Integration verification in development environment.

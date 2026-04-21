@@ -2,6 +2,7 @@
   "audit_version": "10.4-postmerge-hard-corrective-pass",
   "scope": "scene_lexicon_pack_pr9_post_merge_remaining_hotspots",
   "record_count": 100,
+  "parity_summary": "100/100 records materially different; 0/100 identical; 0 missing live; 0 missing staged. See record_parity_classification.md for details.",
   "method": "targeted hard-corrective rewrite audit on previously unresolved same-subtype and same-family hotspots plus preservation spot-checks",
   "required_fields_audited": [
     "definition",
