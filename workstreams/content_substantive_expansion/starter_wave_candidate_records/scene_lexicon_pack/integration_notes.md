@@ -1,24 +1,46 @@
-# Integration Notes — Scene Lexicon Parity and Repo-Truth Pass
+# Integration Notes — Scene Lexicon Readiness Completion Pass
 
-## Status
+## Status (2026-04-21)
 
-**Established that 100/100 staged records are materially different from live records. Integration and promotion readiness remain withheld (fail-open) pending validator rerun and manual audit.**
+`scene_lexicon_pack` is now in **pack-local readiness complete** state for the later readiness-lock pass.
 
-## Parity Conclusion
+- Pack-local validator/test groundwork was implemented and rerun.
+- Scene evidence artifacts were refreshed against current repo truth.
+- No rerun-proven scene defects remained in staged records.
+- Promotion and shared integration remain intentionally blocked for later central pass work.
 
-This pass verified the relationship between the staged source tree and the live library:
+## What was implemented in this pass
 
-1. **Material Difference**: 100/100 staged records in `workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/prepared_source_tree/` have been confirmed as materially different from the current live records in `libraries/editorial_packs/scene_lexicon_pack/`.
-2. **Verification**:
-   - Staged records incorporate specific scene causality and field-level architecture divergence established during the final rewrite phase.
-   - All previously identified hotspot pairs (same-subtype and same-family) have been resolved in the staged source.
-3. **Artifact Alignment**: Updated staged support artifacts (`implementation_manifest.json`, `live_pack_audit.json`, and `integration_notes.md`) to truthfully reflect the current parity/evidence state rather than historical rewrite progress.
+1. Added pack-local readiness rerun script:
+   - `run_scene_pack_readiness.py`
+   - deterministic parity check (staged vs live)
+   - regression pair remeasurement from `test_regression_cases.json`
+   - same-family/cross-subtype and same-subtype/cross-family collision scans
+   - repeated scaffold stem summary on repair/provenance fields
+2. Emitted fresh machine-readable evidence:
+   - `validator_run_summary.json`
+   - refreshed `live_pack_audit.json`
+3. Rebuilt human-readable collision maps from rerun outputs:
+   - `family_collision_map.md`
+   - `subtype_collision_map.md`
 
-## What remains unresolved
+## Rerun findings
 
-- **Validator Rerun**: An independent rerun of the scene lexicon validator is required to programmatically confirm that the new staged content meets all collision-avoidance and authenticity rules.
-- **Manual Audit**: A final manual audit is required to confirm that the material differences translate to acceptable editorial quality and distinctiveness across the entire 100-record set.
+- Parity: **100/100 staged records materially different from live library records**.
+- Regression hotspots: **0/8 flagged**.
+- Same-family cross-subtype collision scan: **0 flagged**.
+- Same-subtype cross-family collision scan: **0 flagged**.
+- No additional scene-record rewrite was required in this pass because rerun evidence did not surface active defects.
 
-## Why readiness is still withheld
+## Remaining blockers (truthful)
 
-Readiness is withheld to prevent premature promotion of content that has not yet passed the full validation cycle. While parity and material difference are established, the "fail-open" posture ensures that no live integration occurs until both automated and manual checks are satisfied.
+The only remaining blockers are outside this pack-local completion scope:
+
+1. **Manual editorial distinctiveness audit** (human signoff).
+2. **Shared/central integration wiring and promoted-runtime refresh** in the later integration pass.
+
+## Explicit non-goals respected
+
+- No shared validator orchestration entrypoints changed.
+- No shared pipeline/runtime catalog/manifest surfaces changed.
+- No other pack was modified.

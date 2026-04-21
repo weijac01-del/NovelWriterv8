@@ -1,6 +1,6 @@
 {
-  "test_version": "10.4-postmerge-hard-corrective-pass",
-  "purpose": "regression cases to catch deep shell reuse in staged scene_lexicon_pack",
+  "test_version": "10.6-scene-readiness-rerun-basis",
+  "purpose": "pack-local regression hotspot set consumed by run_scene_pack_readiness.py for shell-reuse rerun checks",
   "policy": {
     "fail_open": true,
     "on_unknown": "manual_review_required"

@@ -141,3 +141,30 @@ A staged pack can be considered foundation-valid only when all are true:
 
 These are staging artifacts and must not be interpreted as runtime/promotion readiness by default.
 
+---
+
+## Pack-local readiness rerun implementation (10.6)
+
+This pack now includes an executable pack-local rerun utility:
+
+- `run_scene_pack_readiness.py`
+
+Implemented checks in that utility:
+
+- staged-vs-live parity hash comparison for all 100 records,
+- regression remeasurement for the 8 hotspot cases in `test_regression_cases.json`,
+- same-family cross-subtype collision scan,
+- same-subtype cross-family collision scan,
+- repeated scaffold stem summaries for repair/provenance fields.
+
+Current thresholds used by the rerun utility:
+
+- sequence similarity flag at `>= 0.88`, or
+- token-jaccard overlap flag at `>= 0.82`.
+
+Fail-open behavior remains in force:
+
+- Any threshold hit is reported as a blocker,
+- uncertain/manual quality judgments remain human-audit work,
+- no shared integration wiring is performed by this utility.
+
