@@ -1,13 +1,25 @@
-result: no_doc_impact
-current_state_updated: false
+result: doc_impact
+current_state_updated: true
 active_issues_updated: false
-current_state_sections: []
+current_state_sections:
+  - "Composition infrastructure implementation truth (first-pass serial backbone)"
 active_issues_changes: []
 justification: >
-  This follow-up patch fixes stale-state correctness and test coverage defects in code
-  and tests only. It does not change documented implementation truth beyond what is
-  already captured in CURRENT_STATE.
+  This PR adds durable stale-state classification, persistence, and two new stale-state
+  endpoints. docs/CURRENT_STATE.md was updated to record these as implemented:
+  (1) GET /api/planning-studio/chapters/{chapter_id}/stale-state — chapter-scoped
+  stale-state read API that reconciles and persists stale annotations before returning
+  canonical stale context; (2) GET /api/planning-studio/stale-queue — Planning Studio
+  stale queue API returning impacted/stale/conflicting AI-composed or AI-refreshed
+  chapters; (3) durable stale-state classification wired into packet persistence and the
+  predraft sync path via src/novelwriter/composition/stale_state.py. The "stale queue"
+  entry was also removed from the "not yet implemented as part of this slice" list.
 related_code_paths:
+  - docs/CURRENT_STATE.md
   - docs/status/DOC_IMPACT.yaml
+  - src/novelwriter/composition/stale_state.py
+  - src/novelwriter/composition/snapshots.py
+  - src/novelwriter/models.py
   - src/novelwriter/web/app.py
+  - tests/test_composition_seams.py
   - tests/test_web_app.py
