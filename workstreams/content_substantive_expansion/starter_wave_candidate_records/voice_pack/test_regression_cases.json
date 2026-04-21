@@ -30,7 +30,7 @@
             "test_live_records_fail_staged_records_pass"
         ],
         "corrective_pass_note": "Corrective pass 2026-04-21: test count raised from 18 to 23. Added: test_packwide_exact_two_record_duplicate_detected (covers 2-record exact shell reuse \u2014 previously escaped due to _PACKWIDE_EXACT_MAX=2 bug); test_optional_field_metaphor_tendency_invariance_detected and test_optional_field_hedging_profile_invariance_detected (cover free-text optional fields previously wrongly labelled enum-like); test_runtime_summary_good_pair_passes and test_runtime_summary_duplication_detected (cover runtime_records path with real RuntimeOptionRecord fixtures).",
-        "staged_failure_count_note": "Corrected post-corrective-pass: 14 failures total (9 linked-construct rationale + 3 provenance + 2 repair-downstream-use). Previous draft stated 11 linked-construct failures; actual validator count is 9 (2 exact-match groups + 7 high-similarity pair failures). See staged_pack_verification.json all_failures list for full per-failure details."
+        "staged_failure_count_note": "Post-targeted corrective pass (2026-04-21): staged validator failures are now 0. Previously listed 14 residual failures were cleared via staged-record rewrites in linked_constructs[*].rationale, provenance.notes, and repair_implication.downstream_use."
     },
     "bad_archetype_family_template_example": {
         "description": "Pair differs only in label/overlay while core behavioral fields match.",

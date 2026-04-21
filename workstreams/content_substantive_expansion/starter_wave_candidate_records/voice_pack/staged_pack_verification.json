@@ -1,167 +1,32 @@
 {
-    "generated_at": "2026-04-21T03:12:00.000000+00:00",
+    "generated_at": "2026-04-21T05:39:10.285536+00:00",
     "based_on": "staged_source_tree",
     "staging_path": "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/prepared_source_tree/libraries/editorial_packs/voice_pack",
     "record_count": 24,
     "validator": "src/novelwriter/library_content/voice_pack_validator.py",
-    "validator_version_note": "Run with corrected validator (post corrective pass 2026-04-21): _PACKWIDE_EXACT_MAX=1 (catches 2-record exact duplicates), optional-field invariance covers all five free-text optional fields (humor_profile, silence_behavior, interruption_behavior, metaphor_tendency, hedging_profile), runtime-summary path exercised by real RuntimeOptionRecord fixtures in tests.",
     "validator_run_against_staged": true,
-    "validator_passed_staged": false,
-    "validator_failure_count": 14,
-    "failure_breakdown": {
-        "pack_wide_linked_construct_rationale_shell_reuse": {
-            "total": 9,
-            "exact_match_groups": 2,
-            "high_similarity_pairs": 7
-        },
-        "pack_wide_provenance_note_template_reuse": 3,
-        "pack_wide_repair_downstream_use_shell_reuse": 2
-    },
-    "all_failures": [
-        "[pack_wide_linked_construct_rationale_shell_reuse] Exact shell reuse in 'linked_constructs[].rationale' (4 records share identical normalized text): ['VP-CLP-DETECTIVE-V1[PREC-CONTR-MEDIUM-HOLDING-V1]', 'VP-EXH-HOUSEHOLD-V1[PREC-PACE-MEDIUM-HOLDING-V1]', 'VP-MSC-CULT-V1[PREC-RELN-HIGH2-CASCADE-V1]', 'VP-WRM-CAREGIVER-V1[PREC-RELN-LOW-LOCAL-V1]']. Signature excerpt: 'the repair precedent is __LINKEDID__ because it covers the kind of collapse this'.",
-        "[pack_wide_linked_construct_rationale_shell_reuse] Exact shell reuse in 'linked_constructs[].rationale' (4 records share identical normalized text): ['VP-CLP-DISPATCH-V1[PREC-PACE-HIGH-PUBLIC-V1]', 'VP-EXH-MEDIC-V1[PREC-VOICE-CRITICAL-GLOBAL-V1]', 'VP-MSC-PATRON-V1[PREC-VOICE-HIGH2-CASCADE-V1]', 'VP-WRM-CREW-CHIEF-V1[PREC-PACE-HIGH-PUBLIC-V1]']. Signature excerpt: 'when __VPID__ drifts the scene does not merely lose flavor it loses its governin'.",
-        "[pack_wide_linked_construct_rationale_shell_reuse] High-similarity shell reuse in 'linked_constructs[].rationale': 'VP-BRT-SEMINAR-V1[DP-ACADEMIC-THEORETICAL-V1]' vs 'VP-CMD-SIEGE-CAPTAIN-V1[DP-MILITARY-COMMAND-BRIEF-V1]' (trigram_jaccard=0.76). Signatures: 'the diction link points to __LINKEDID__ so this record can s' | 'the diction link points to __LINKEDID__ so this record can s'.",
-        "[pack_wide_linked_construct_rationale_shell_reuse] High-similarity shell reuse in 'linked_constructs[].rationale': 'VP-BRT-SEMINAR-V1[DP-ACADEMIC-THEORETICAL-V1]' vs 'VP-GRD-SECOND-V1[DP-BUREAUCRATIC-CASEWORK-V1]' (trigram_jaccard=0.76). Signatures: 'the diction link points to __LINKEDID__ so this record can s' | 'the diction link points to __LINKEDID__ so this record can s'.",
-        "[pack_wide_linked_construct_rationale_shell_reuse] High-similarity shell reuse in 'linked_constructs[].rationale': 'VP-BRT-SEMINAR-V1[DP-ACADEMIC-THEORETICAL-V1]' vs 'VP-SPR-VOWED-V1[DP-RELIGIOUS-DEVOTIONAL-V1]' (trigram_jaccard=0.76). Signatures: 'the diction link points to __LINKEDID__ so this record can s' | 'the diction link points to __LINKEDID__ so this record can s'.",
-        "[pack_wide_linked_construct_rationale_shell_reuse] High-similarity shell reuse in 'linked_constructs[].rationale': 'VP-CHR-STAR-V1[DP-STREET-INFORMAL-POWER-V1]' vs 'VP-VOL-WARLORD-V1[DP-MILITARY-COMMAND-BRIEF-V1]' (trigram_jaccard=0.72). Signatures: 'linking to __LINKEDID__ keeps the vocabulary disciplined for' | 'linking to __LINKEDID__ keeps the vocabulary disciplined for'.",
-        "[pack_wide_linked_construct_rationale_shell_reuse] High-similarity shell reuse in 'linked_constructs[].rationale': 'VP-CMD-SIEGE-CAPTAIN-V1[DP-MILITARY-COMMAND-BRIEF-V1]' vs 'VP-GRD-SECOND-V1[DP-BUREAUCRATIC-CASEWORK-V1]' (trigram_jaccard=0.76). Signatures: 'the diction link points to __LINKEDID__ so this record can s' | 'the diction link points to __LINKEDID__ so this record can s'.",
-        "[pack_wide_linked_construct_rationale_shell_reuse] High-similarity shell reuse in 'linked_constructs[].rationale': 'VP-CMD-SIEGE-CAPTAIN-V1[DP-MILITARY-COMMAND-BRIEF-V1]' vs 'VP-SPR-VOWED-V1[DP-RELIGIOUS-DEVOTIONAL-V1]' (trigram_jaccard=0.76). Signatures: 'the diction link points to __LINKEDID__ so this record can s' | 'the diction link points to __LINKEDID__ so this record can s'.",
-        "[pack_wide_linked_construct_rationale_shell_reuse] High-similarity shell reuse in 'linked_constructs[].rationale': 'VP-GRD-SECOND-V1[DP-BUREAUCRATIC-CASEWORK-V1]' vs 'VP-SPR-VOWED-V1[DP-RELIGIOUS-DEVOTIONAL-V1]' (trigram_jaccard=0.76). Signatures: 'the diction link points to __LINKEDID__ so this record can s' | 'the diction link points to __LINKEDID__ so this record can s'.",
-        "[pack_wide_provenance_note_template_reuse] High-similarity shell reuse in 'provenance.notes': 'VP-CMD-FIELD-LEADER-V1' vs 'VP-IDF-JUDGE-V1' (trigram_jaccard=0.74). Signatures: 'this staged source file was rewritten to survive shell level' | 'this staged source file was rewritten to survive shell level'.",
-        "[pack_wide_provenance_note_template_reuse] High-similarity shell reuse in 'provenance.notes': 'VP-CMD-FIELD-LEADER-V1' vs 'VP-WRM-CAREGIVER-V1' (trigram_jaccard=0.76). Signatures: 'this staged source file was rewritten to survive shell level' | 'this staged source file was rewritten to survive shell level'.",
-        "[pack_wide_provenance_note_template_reuse] High-similarity shell reuse in 'provenance.notes': 'VP-IDF-JUDGE-V1' vs 'VP-WRM-CAREGIVER-V1' (trigram_jaccard=0.74). Signatures: 'this staged source file was rewritten to survive shell level' | 'this staged source file was rewritten to survive shell level'.",
-        "[pack_wide_repair_downstream_use_shell_reuse] High-similarity shell reuse in 'repair_implication.downstream_use': 'VP-CHR-POLITICIAN-V1' vs 'VP-EVS-SURVIVOR-V1' (trigram_jaccard=0.73). Signatures: 'reach for __VPID__ whenever a scene still knows the plot bea' | 'reach for __VPID__ whenever a scene still knows the plot bea'.",
-        "[pack_wide_repair_downstream_use_shell_reuse] High-similarity shell reuse in 'repair_implication.downstream_use': 'VP-EVS-SURVIVOR-V1' vs 'VP-VOL-GANG-V1' (trigram_jaccard=0.73). Signatures: 'reach for __VPID__ whenever a scene still knows the plot bea' | 'reach for __VPID__ whenever a scene still knows the plot bea'."
-    ],
-    "historical_context": {
-        "note": "The 2026-04-20 staged_pack_verification.json used simplified exact-match-only comparison. The corrected validator adds trigram Jaccard similarity (threshold=0.72) and exact-duplicate detection down to 2-record pairs (_PACKWIDE_EXACT_MAX=1). The pre-corrective-pass artifact incorrectly described 11 linked-construct rationale failures; the actual count as run by the corrected validator is 9 (2 exact-match groups + 7 high-similarity pairs)."
-    },
-    "shell_patterns_removed_in_prior_rewrite": [
-        "controlled_generation guidance shell built as 'When generating new lines, enforce ... turn-shape and lexical boundaries ...' with only context substitutions",
-        "diagnostics guidance shell built as 'During review, flag passages where VP-... stops signaling ... or substitutes sibling-family reflexes.'",
-        "repair guidance shell built as 'For revision passes, restore stress-shift progression ... then re-check ...'",
-        "repair_implication.downstream_use shell built as 'Used to recover voice fidelity in ... scenes where dialogue drift flattens role-specific control patterns.'",
-        "repair_implication.failure_if_ignored shell built as 'If ignored in ... beats, the speaker collapses into generic archetype voice ...'",
-        "repair_implication.repair_guidance shell built as 'Repair by reestablishing this record's cadence markers, status/intimacy stance, and stress adaptation before touching plot phrasing.'",
-        "provenance note shell built as 'Second-pass staging rewrite emphasizing pack-wide scaffold diversity: ...'",
-        "linked diction rationale shell built as 'VP-... needs this diction lane to keep lexical choices consistent with ...'",
-        "linked repair-route rationale shell built as 'VP-... routes to PREC-... because failures in ... scenes present as this precedent's diagnostic signature.'",
-        "humor_profile pair shell with a shared lead sentence plus 'In this variant (...)' tail",
-        "silence_behavior pair shell with a shared lead sentence plus 'In this variant (...)' tail"
-    ],
+    "validator_passed_staged": true,
+    "validator_failure_count": 0,
+    "failure_breakdown": {},
+    "all_failures": [],
     "checks": {
-        "pairwise_stress_shift_duplication": {
+        "pack_wide_linked_construct_rationale_shell_reuse": {
             "passed": true,
-            "pairs": [
-                {
-                    "pair": [
-                        "VP-BRT-RESEARCH-V1",
-                        "VP-BRT-SEMINAR-V1"
-                    ],
-                    "stress_shift_same": false,
-                    "dialogue_markers_same": false,
-                    "interiority_markers_same": false
-                },
-                {
-                    "pair": [
-                        "VP-CHR-POLITICIAN-V1",
-                        "VP-CHR-STAR-V1"
-                    ],
-                    "stress_shift_same": false,
-                    "dialogue_markers_same": false,
-                    "interiority_markers_same": false
-                },
-                {
-                    "pair": [
-                        "VP-CLP-DETECTIVE-V1",
-                        "VP-CLP-DISPATCH-V1"
-                    ],
-                    "stress_shift_same": false,
-                    "dialogue_markers_same": false,
-                    "interiority_markers_same": false
-                },
-                {
-                    "pair": [
-                        "VP-CMD-FIELD-LEADER-V1",
-                        "VP-CMD-SIEGE-CAPTAIN-V1"
-                    ],
-                    "stress_shift_same": false,
-                    "dialogue_markers_same": false,
-                    "interiority_markers_same": false
-                },
-                {
-                    "pair": [
-                        "VP-EVS-SURVIVOR-V1",
-                        "VP-EVS-WITNESS-V1"
-                    ],
-                    "stress_shift_same": false,
-                    "dialogue_markers_same": false,
-                    "interiority_markers_same": false
-                },
-                {
-                    "pair": [
-                        "VP-EXH-HOUSEHOLD-V1",
-                        "VP-EXH-MEDIC-V1"
-                    ],
-                    "stress_shift_same": false,
-                    "dialogue_markers_same": false,
-                    "interiority_markers_same": false
-                },
-                {
-                    "pair": [
-                        "VP-GRD-DETAIL-V1",
-                        "VP-GRD-SECOND-V1"
-                    ],
-                    "stress_shift_same": false,
-                    "dialogue_markers_same": false,
-                    "interiority_markers_same": false
-                },
-                {
-                    "pair": [
-                        "VP-IDF-JUDGE-V1",
-                        "VP-IDF-REFORMER-V1"
-                    ],
-                    "stress_shift_same": false,
-                    "dialogue_markers_same": false,
-                    "interiority_markers_same": false
-                },
-                {
-                    "pair": [
-                        "VP-MSC-CULT-V1",
-                        "VP-MSC-PATRON-V1"
-                    ],
-                    "stress_shift_same": false,
-                    "dialogue_markers_same": false,
-                    "interiority_markers_same": false
-                },
-                {
-                    "pair": [
-                        "VP-SPR-CONFESSOR-V1",
-                        "VP-SPR-VOWED-V1"
-                    ],
-                    "stress_shift_same": false,
-                    "dialogue_markers_same": false,
-                    "interiority_markers_same": false
-                },
-                {
-                    "pair": [
-                        "VP-VOL-GANG-V1",
-                        "VP-VOL-WARLORD-V1"
-                    ],
-                    "stress_shift_same": false,
-                    "dialogue_markers_same": false,
-                    "interiority_markers_same": false
-                },
-                {
-                    "pair": [
-                        "VP-WRM-CAREGIVER-V1",
-                        "VP-WRM-CREW-CHIEF-V1"
-                    ],
-                    "stress_shift_same": false,
-                    "dialogue_markers_same": false,
-                    "interiority_markers_same": false
-                }
-            ]
+            "exact_normalized_collisions": [],
+            "high_similarity_pairs": []
+        },
+        "pack_wide_provenance_note_template_reuse": {
+            "passed": true,
+            "exact_normalized_collisions": [],
+            "high_similarity_pairs": []
+        },
+        "pack_wide_repair_downstream_use_shell_reuse": {
+            "passed": true,
+            "exact_normalized_collisions": [],
+            "high_similarity_pairs": []
+        },
+        "pairwise_stress_shift_duplication": {
+            "passed": true
         },
         "pairwise_dialogue_marker_duplication": {
             "passed": true
@@ -172,178 +37,51 @@
         "pairwise_repair_implication_duplication": {
             "passed": true
         },
+        "pairwise_runtime_summary_duplication": {
+            "passed": true
+        },
+        "pairwise_linked_construct_rationale_duplication": {
+            "passed": true
+        },
         "archetype_same_skeleton_fingerprint": {
             "passed": true
         },
         "pack_wide_downstream_generation_shell_reuse": {
-            "passed": true,
-            "exact_normalized_collisions": [],
-            "high_similarity_pairs": []
+            "passed": true
         },
         "pack_wide_downstream_diagnostics_shell_reuse": {
-            "passed": true,
-            "exact_normalized_collisions": [],
-            "high_similarity_pairs": []
+            "passed": true
         },
         "pack_wide_downstream_repair_shell_reuse": {
-            "passed": true,
-            "exact_normalized_collisions": [],
-            "high_similarity_pairs": []
-        },
-        "pack_wide_repair_guidance_shell_reuse": {
-            "passed": true,
-            "exact_normalized_collisions": [],
-            "high_similarity_pairs": []
-        },
-        "pack_wide_repair_downstream_use_shell_reuse": {
-            "passed": false,
-            "exact_normalized_collisions": [],
-            "high_similarity_pairs": [
-                {
-                    "pair": [
-                        "VP-CHR-POLITICIAN-V1",
-                        "VP-EVS-SURVIVOR-V1"
-                    ],
-                    "trigram_jaccard": 0.73,
-                    "signature_excerpt": "reach for __VPID__ whenever a scene still knows the plot bea\u2026"
-                },
-                {
-                    "pair": [
-                        "VP-EVS-SURVIVOR-V1",
-                        "VP-VOL-GANG-V1"
-                    ],
-                    "trigram_jaccard": 0.73,
-                    "signature_excerpt": "reach for __VPID__ whenever a scene still knows the plot bea\u2026"
-                }
-            ]
+            "passed": true
         },
         "pack_wide_repair_failure_shell_reuse": {
-            "passed": true,
-            "exact_normalized_collisions": [],
-            "high_similarity_pairs": []
+            "passed": true
         },
-        "pack_wide_provenance_note_template_reuse": {
-            "passed": false,
-            "exact_normalized_collisions": [],
-            "high_similarity_pairs": [
-                {
-                    "pair": [
-                        "VP-CMD-FIELD-LEADER-V1",
-                        "VP-IDF-JUDGE-V1"
-                    ],
-                    "trigram_jaccard": 0.74,
-                    "signature_excerpt": "this staged source file was rewritten to survive shell level\u2026"
-                },
-                {
-                    "pair": [
-                        "VP-CMD-FIELD-LEADER-V1",
-                        "VP-WRM-CAREGIVER-V1"
-                    ],
-                    "trigram_jaccard": 0.76,
-                    "signature_excerpt": "this staged source file was rewritten to survive shell level\u2026"
-                },
-                {
-                    "pair": [
-                        "VP-IDF-JUDGE-V1",
-                        "VP-WRM-CAREGIVER-V1"
-                    ],
-                    "trigram_jaccard": 0.74,
-                    "signature_excerpt": "this staged source file was rewritten to survive shell level\u2026"
-                }
-            ]
-        },
-        "pack_wide_linked_construct_rationale_shell_reuse": {
-            "passed": false,
-            "exact_normalized_collisions": [
-                {
-                    "count": 4,
-                    "records": [
-                        "VP-CLP-DETECTIVE-V1[PREC-CONTR-MEDIUM-HOLDING-V1]",
-                        "VP-EXH-HOUSEHOLD-V1[PREC-PACE-MEDIUM-HOLDING-V1]",
-                        "VP-MSC-CULT-V1[PREC-RELN-HIGH2-CASCADE-V1]",
-                        "VP-WRM-CAREGIVER-V1[PREC-RELN-LOW-LOCAL-V1]"
-                    ],
-                    "signature_excerpt": "the repair precedent is __LINKEDID__ because it covers the kind of collapse this record suffers\u2026"
-                },
-                {
-                    "count": 4,
-                    "records": [
-                        "VP-CLP-DISPATCH-V1[PREC-PACE-HIGH-PUBLIC-V1]",
-                        "VP-EXH-MEDIC-V1[PREC-VOICE-CRITICAL-GLOBAL-V1]",
-                        "VP-MSC-PATRON-V1[PREC-VOICE-HIGH2-CASCADE-V1]",
-                        "VP-WRM-CREW-CHIEF-V1[PREC-PACE-HIGH-PUBLIC-V1]"
-                    ],
-                    "signature_excerpt": "when __VPID__ drifts the scene does not merely lose flavor it loses its governing social logic\u2026"
-                }
-            ],
-            "high_similarity_pairs": [
-                {
-                    "pair": [
-                        "VP-BRT-SEMINAR-V1[DP-ACADEMIC-THEORETICAL-V1]",
-                        "VP-CMD-SIEGE-CAPTAIN-V1[DP-MILITARY-COMMAND-BRIEF-V1]"
-                    ],
-                    "trigram_jaccard": 0.76,
-                    "signature_excerpt": "the diction link points to __LINKEDID__ so this record can s\u2026"
-                },
-                {
-                    "pair": [
-                        "VP-BRT-SEMINAR-V1[DP-ACADEMIC-THEORETICAL-V1]",
-                        "VP-GRD-SECOND-V1[DP-BUREAUCRATIC-CASEWORK-V1]"
-                    ],
-                    "trigram_jaccard": 0.76,
-                    "signature_excerpt": "the diction link points to __LINKEDID__ so this record can s\u2026"
-                },
-                {
-                    "pair": [
-                        "VP-BRT-SEMINAR-V1[DP-ACADEMIC-THEORETICAL-V1]",
-                        "VP-SPR-VOWED-V1[DP-RELIGIOUS-DEVOTIONAL-V1]"
-                    ],
-                    "trigram_jaccard": 0.76,
-                    "signature_excerpt": "the diction link points to __LINKEDID__ so this record can s\u2026"
-                },
-                {
-                    "pair": [
-                        "VP-CHR-STAR-V1[DP-STREET-INFORMAL-POWER-V1]",
-                        "VP-VOL-WARLORD-V1[DP-MILITARY-COMMAND-BRIEF-V1]"
-                    ],
-                    "trigram_jaccard": 0.72,
-                    "signature_excerpt": "linking to __LINKEDID__ keeps the vocabulary disciplined for\u2026"
-                },
-                {
-                    "pair": [
-                        "VP-CMD-SIEGE-CAPTAIN-V1[DP-MILITARY-COMMAND-BRIEF-V1]",
-                        "VP-GRD-SECOND-V1[DP-BUREAUCRATIC-CASEWORK-V1]"
-                    ],
-                    "trigram_jaccard": 0.76,
-                    "signature_excerpt": "the diction link points to __LINKEDID__ so this record can s\u2026"
-                },
-                {
-                    "pair": [
-                        "VP-CMD-SIEGE-CAPTAIN-V1[DP-MILITARY-COMMAND-BRIEF-V1]",
-                        "VP-SPR-VOWED-V1[DP-RELIGIOUS-DEVOTIONAL-V1]"
-                    ],
-                    "trigram_jaccard": 0.76,
-                    "signature_excerpt": "the diction link points to __LINKEDID__ so this record can s\u2026"
-                },
-                {
-                    "pair": [
-                        "VP-GRD-SECOND-V1[DP-BUREAUCRATIC-CASEWORK-V1]",
-                        "VP-SPR-VOWED-V1[DP-RELIGIOUS-DEVOTIONAL-V1]"
-                    ],
-                    "trigram_jaccard": 0.76,
-                    "signature_excerpt": "the diction link points to __LINKEDID__ so this record can s\u2026"
-                }
-            ]
+        "pack_wide_repair_guidance_shell_reuse": {
+            "passed": true
         },
         "optional_field_humor_profile_shell_reuse": {
-            "passed": true,
-            "exact_normalized_collisions": [],
-            "high_similarity_pairs": []
+            "passed": true
         },
         "optional_field_silence_behavior_shell_reuse": {
-            "passed": true,
-            "exact_normalized_collisions": [],
-            "high_similarity_pairs": []
+            "passed": true
+        },
+        "optional_field_invariance_scaffold_check": {
+            "passed": true
+        },
+        "generic_role_context_and_behavior_text_check": {
+            "passed": true
         }
+    },
+    "post_fix_summary": {
+        "residual_failure_target_from_previous_run": 14,
+        "residual_failures_cleared": true,
+        "edited_field_families": [
+            "linked_constructs[*].rationale",
+            "provenance.notes",
+            "repair_implication.downstream_use"
+        ],
+        "ready_for_later_central_integration_pass": true
     }
 }

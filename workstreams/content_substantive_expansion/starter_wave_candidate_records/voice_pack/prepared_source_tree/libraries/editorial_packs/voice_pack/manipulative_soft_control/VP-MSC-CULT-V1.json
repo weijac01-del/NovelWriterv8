@@ -1,112 +1,112 @@
 {
-  "archetype_label": "Manipulative soft-control — inner-circle shepherd",
-  "cadence_profile": {
-    "interruption_style": "obedience-framed reassurances interruptions under pressure",
-    "pause_style": "belonging tests pauses when recalibrating",
-    "sentence_shape": "love-bomb pivots with clipped follow-through",
-    "turn_length_bias": "brief under urgency, extends only for risk framing"
-  },
-  "definition": "Manipulative soft-control — inner-circle shepherd is a reusable voice-control record for insular group control through dependency grooming and belonging tests with distinct cadence, social pressure behavior, and failure modes.",
-  "dialogue_markers": [
-    "love-bomb pivots",
-    "belonging tests",
-    "obedience-framed reassurances"
-  ],
-  "directness_profile": "Cult soft-control voice: intimacy weaponized for obedience.",
-  "downstream_uses": [
-    {
-      "guidance": "Build fresh lines around love-bomb pivots, belonging tests, and obedience-framed reassurances; this voice is doing insular group control through dependency grooming and belonging tests, so if the exchange drifts toward favor-accounting reminders or access-gate hints it has crossed into the sibling lane.",
-      "use_case": "controlled_generation"
+    "archetype_label": "Manipulative soft-control — inner-circle shepherd",
+    "cadence_profile": {
+        "interruption_style": "obedience-framed reassurances interruptions under pressure",
+        "pause_style": "belonging tests pauses when recalibrating",
+        "sentence_shape": "love-bomb pivots with clipped follow-through",
+        "turn_length_bias": "brief under urgency, extends only for risk framing"
     },
-    {
-      "guidance": "Flag the passage when love-bomb pivots and belonging tests vanish, the status move 'Masks status as benevolent guidance while tightening obedience boundaries' drops out, or the speaker starts echoing favor-accounting reminders/access-gate hints; that combination means VP-MSC-CULT-V1 has blurred into its sibling.",
-      "use_case": "diagnostics"
+    "definition": "Manipulative soft-control — inner-circle shepherd is a reusable voice-control record for insular group control through dependency grooming and belonging tests with distinct cadence, social pressure behavior, and failure modes.",
+    "dialogue_markers": [
+        "love-bomb pivots",
+        "belonging tests",
+        "obedience-framed reassurances"
+    ],
+    "directness_profile": "Cult soft-control voice: intimacy weaponized for obedience.",
+    "downstream_uses": [
+        {
+            "guidance": "Build fresh lines around love-bomb pivots, belonging tests, and obedience-framed reassurances; this voice is doing insular group control through dependency grooming and belonging tests, so if the exchange drifts toward favor-accounting reminders or access-gate hints it has crossed into the sibling lane.",
+            "use_case": "controlled_generation"
+        },
+        {
+            "guidance": "Flag the passage when love-bomb pivots and belonging tests vanish, the status move 'Masks status as benevolent guidance while tightening obedience boundaries' drops out, or the speaker starts echoing favor-accounting reminders/access-gate hints; that combination means VP-MSC-CULT-V1 has blurred into its sibling.",
+            "use_case": "diagnostics"
+        },
+        {
+            "guidance": "Start revision by restoring love-bomb pivots and belonging tests; then reintroduce 'Stress drops warmth and reveals conditional acceptance plus punishment cues' and finish by checking that 'Uses intimacy as leverage, rewarding disclosure that increases control' still shapes how the speaker reaches for closeness.",
+            "use_case": "repair"
+        }
+    ],
+    "false_note_signals": [
+        "patronage-contract language instead of belonging pressure",
+        "open coercion too early in grooming arc"
+    ],
+    "family": "voice_pack",
+    "genre_overlays": [
+        "gothic",
+        "psychological"
+    ],
+    "hedging_profile": "mid",
+    "humor_profile": "Keep humor specific to the role: syrupy teasing that rewards compliance while tightening dependence. Once the scene starts borrowing the sibling's favor-accounting reminders-style energy, the humor has already gone off-model.",
+    "idiolect": {
+        "directness": "low",
+        "formality": "mid",
+        "hedging_rate": "mid",
+        "metaphor_tendency": "low",
+        "verbosity": "mid"
     },
-    {
-      "guidance": "Start revision by restoring love-bomb pivots and belonging tests; then reintroduce 'Stress drops warmth and reveals conditional acceptance plus punishment cues' and finish by checking that 'Uses intimacy as leverage, rewarding disclosure that increases control' still shapes how the speaker reaches for closeness.",
-      "use_case": "repair"
-    }
-  ],
-  "false_note_signals": [
-    "patronage-contract language instead of belonging pressure",
-    "open coercion too early in grooming arc"
-  ],
-  "family": "voice_pack",
-  "genre_overlays": [
-    "gothic",
-    "psychological"
-  ],
-  "hedging_profile": "mid",
-  "humor_profile": "Keep humor specific to the role: syrupy teasing that rewards compliance while tightening dependence. Once the scene starts borrowing the sibling's favor-accounting reminders-style energy, the humor has already gone off-model.",
-  "idiolect": {
-    "directness": "low",
-    "formality": "mid",
-    "hedging_rate": "mid",
+    "interiority_markers": [
+        "defection paranoia",
+        "influence-saturation tracking",
+        "punishment calibration"
+    ],
+    "interruption_behavior": "obedience-framed reassurances interruptions under pressure",
+    "intimacy_behavior": "Uses intimacy as leverage, rewarding disclosure that increases control.",
+    "lexical_preferences": {
+        "avoided_terms": [
+            "always",
+            "never"
+        ],
+        "preferred_terms": [
+            "belong",
+            "chosen",
+            "trust me",
+            "safe here",
+            "devotion"
+        ],
+        "taboo_phrases": [
+            "stock archetype monologues",
+            "genre cliche slogans"
+        ]
+    },
+    "linked_constructs": [
+        {
+            "family": "diction_pack",
+            "rationale": "DP-RELIGIOUS-DEVOTIONAL-V1 supports the voice because its register can hold belong, chosen, and trust me while the speaker manages insular group control through dependency grooming and belonging tests; looser diction would blur this record into its pair.",
+            "record_id": "DP-RELIGIOUS-DEVOTIONAL-V1",
+            "relation": "supports_register"
+        },
+        {
+            "family": "repair_precedents",
+            "rationale": "PREC-RELN-HIGH2-CASCADE-V1 fits because this manipulator breaks by escalating belonging tests too fast—approval turns coercive without transition, exposing the conditional-acceptance machinery instead of masking it.",
+            "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
+            "relation": "repair_route"
+        }
+    ],
     "metaphor_tendency": "low",
-    "verbosity": "mid"
-  },
-  "interiority_markers": [
-    "defection paranoia",
-    "influence-saturation tracking",
-    "punishment calibration"
-  ],
-  "interruption_behavior": "obedience-framed reassurances interruptions under pressure",
-  "intimacy_behavior": "Uses intimacy as leverage, rewarding disclosure that increases control.",
-  "lexical_preferences": {
-    "avoided_terms": [
-      "always",
-      "never"
-    ],
-    "preferred_terms": [
-      "belong",
-      "chosen",
-      "trust me",
-      "safe here",
-      "devotion"
-    ],
-    "taboo_phrases": [
-      "stock archetype monologues",
-      "genre cliche slogans"
-    ]
-  },
-  "linked_constructs": [
-    {
-      "family": "diction_pack",
-      "rationale": "DP-RELIGIOUS-DEVOTIONAL-V1 supports the voice because its register can hold belong, chosen, and trust me while the speaker manages insular group control through dependency grooming and belonging tests; looser diction would blur this record into its pair.",
-      "record_id": "DP-RELIGIOUS-DEVOTIONAL-V1",
-      "relation": "supports_register"
+    "provenance": {
+        "method": "staging_voice_pack_inner_circle_shepherd_shell_break",
+        "notes": "Rewrote this staged record to stop the pair from sharing a cleaned shell. The pass separated it from VP-MSC-PATRON-V1 by making love-bomb pivots/belonging tests explicit in guidance, replacing the stock repair sentence, and tying humor and silence to the pressure move 'Stress drops warmth and reveals conditional acceptance plus punishment cues'.",
+        "rights": "owned",
+        "source": "repo_authored",
+        "source_refs": [
+            "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+            "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+            "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+            "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+            "docs/content_pipeline.md"
+        ]
     },
-    {
-      "family": "repair_precedents",
-      "rationale": "The repair precedent is PREC-RELN-HIGH2-CASCADE-V1 because it covers the kind of collapse this record suffers—specific markers disappear, insular group control through dependency grooming and belonging tests becomes non-credible, and the paired record's habits start reading as acceptable.",
-      "record_id": "PREC-RELN-HIGH2-CASCADE-V1",
-      "relation": "repair_route"
-    }
-  ],
-  "metaphor_tendency": "low",
-  "provenance": {
-    "method": "staging_voice_pack_inner_circle_shepherd_shell_break",
-    "notes": "Rewrote this staged record to stop the pair from sharing a cleaned shell. The pass separated it from VP-MSC-PATRON-V1 by making love-bomb pivots/belonging tests explicit in guidance, replacing the stock repair sentence, and tying humor and silence to the pressure move 'Stress drops warmth and reveals conditional acceptance plus punishment cues'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "VP-MSC-CULT-V1",
-  "repair_implication": {
-    "downstream_use": "Use this entry to repair passages that should carry insular group control through dependency grooming and belonging tests but instead slip into sibling-family phrasing. Its value is recovering obedience-framed reassurances without losing the social stance 'Masks status as benevolent guidance while tightening obedience boundaries'.",
-    "failure_if_ignored": "If no one repairs with VP-MSC-CULT-V1, the scene keeps the event sequence but drops the voice boundary: belonging tests disappears, the pressure behavior 'Stress drops warmth and reveals conditional acceptance plus punishment cues' blurs, and the sibling record's habits start overriding love-bomb pivots.",
-    "repair_guidance": "Begin with love-bomb pivots; if that marker is missing, the whole record tilts. Rebuild toward belonging tests, let obedience-framed reassurances arrive at the pressure point, and only then tune wording around 'Masks status as benevolent guidance while tightening obedience boundaries' and 'Uses intimacy as leverage, rewarding disclosure that increases control'."
-  },
-  "role_context": "insular group control through dependency grooming and belonging tests",
-  "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "When this record pauses, it does so to make the target fill the air with devotion and self-exposure. Under pressure that quiet should bend toward 'Stress drops warmth and reveals conditional acceptance plus punishment cues', not collapse into generic hesitation.",
-  "status_behavior": "Masks status as benevolent guidance while tightening obedience boundaries.",
-  "stress_shift": "Stress drops warmth and reveals conditional acceptance plus punishment cues.",
-  "support_strength": "high"
+    "record_id": "VP-MSC-CULT-V1",
+    "repair_implication": {
+        "downstream_use": "Use this entry to repair passages that should carry insular group control through dependency grooming and belonging tests but instead slip into sibling-family phrasing. Its value is recovering obedience-framed reassurances without losing the social stance 'Masks status as benevolent guidance while tightening obedience boundaries'.",
+        "failure_if_ignored": "If no one repairs with VP-MSC-CULT-V1, the scene keeps the event sequence but drops the voice boundary: belonging tests disappears, the pressure behavior 'Stress drops warmth and reveals conditional acceptance plus punishment cues' blurs, and the sibling record's habits start overriding love-bomb pivots.",
+        "repair_guidance": "Begin with love-bomb pivots; if that marker is missing, the whole record tilts. Rebuild toward belonging tests, let obedience-framed reassurances arrive at the pressure point, and only then tune wording around 'Masks status as benevolent guidance while tightening obedience boundaries' and 'Uses intimacy as leverage, rewarding disclosure that increases control'."
+    },
+    "role_context": "insular group control through dependency grooming and belonging tests",
+    "schema_version": "library.voice-archetype-record.v1",
+    "silence_behavior": "When this record pauses, it does so to make the target fill the air with devotion and self-exposure. Under pressure that quiet should bend toward 'Stress drops warmth and reveals conditional acceptance plus punishment cues', not collapse into generic hesitation.",
+    "status_behavior": "Masks status as benevolent guidance while tightening obedience boundaries.",
+    "stress_shift": "Stress drops warmth and reveals conditional acceptance plus punishment cues.",
+    "support_strength": "high"
 }

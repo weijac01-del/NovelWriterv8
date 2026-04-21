@@ -24,49 +24,31 @@ Validation requirements for integrating staged `voice_pack` records into live so
    Build fingerprint over role_context + status_behavior + intimacy_behavior + stress_shift + cadence + preferred_terms; fail on sibling fingerprint collision.
 
 ## Pack-wide shell and boilerplate checks
-9. **pack_wide_downstream_generation_shell_reuse**  
-   Inspect `downstream_uses[use_case=controlled_generation].guidance`; fail when normalized scaffolds differ only by record IDs, linked IDs, or role-context slot substitution.
-10. **pack_wide_downstream_diagnostics_shell_reuse**  
-    Inspect `downstream_uses[use_case=diagnostics].guidance`; fail when diagnostics language reuses the same sentence frame with only sibling or role substitutions.
-11. **pack_wide_downstream_repair_shell_reuse**  
-    Inspect `downstream_uses[use_case=repair].guidance`; fail when revision guidance reuses the same repair-order shell across records.
-12. **pack_wide_repair_downstream_use_shell_reuse**  
-    Inspect `repair_implication.downstream_use`; fail when role-context substitution is the only substantive difference.
-13. **pack_wide_repair_failure_shell_reuse**  
-    Inspect `repair_implication.failure_if_ignored`; fail when collapse/failure consequences share the same scaffold across records.
-14. **pack_wide_repair_guidance_shell_reuse**  
-    Inspect `repair_implication.repair_guidance`; fail when records share the same repair-order sentence shell.
-15. **pack_wide_provenance_note_template_reuse**  
-    Inspect `provenance.notes`; fail on rewrite-receipt templates that only swap record IDs, sibling IDs, or role-context phrases.
-16. **pack_wide_linked_construct_rationale_shell_reuse**  
-    Inspect every `linked_constructs[].rationale`; fail when diction or repair-route rationales reuse the same scaffold across unrelated records.
-17. **optional_field_humor_profile_shell_reuse**  
-    Inspect `humor_profile`; fail when lead sentences or pressure clauses collapse into shared pair shells.
-18. **optional_field_silence_behavior_shell_reuse**  
-    Inspect `silence_behavior`; fail when pause semantics are expressed with reusable family scaffolds rather than record-specific logic.
-19. **optional_field_invariance_scaffold_check**  
-    For any other optional string field present across many records, fail if uniqueness ratio is low and semantic variance is weak.
-20. **generic_role_context_and_behavior_text_check**  
-    Fail records with generic role/status/intimacy text via denylist, low-specificity token counts, and low unique-content ratio.
+9. **pack_wide_downstream_generation_shell_reuse**
+10. **pack_wide_downstream_diagnostics_shell_reuse**
+11. **pack_wide_downstream_repair_shell_reuse**
+12. **pack_wide_repair_downstream_use_shell_reuse**
+13. **pack_wide_repair_failure_shell_reuse**
+14. **pack_wide_repair_guidance_shell_reuse**
+15. **pack_wide_provenance_note_template_reuse**
+16. **pack_wide_linked_construct_rationale_shell_reuse**
+17. **optional_field_humor_profile_shell_reuse**
+18. **optional_field_silence_behavior_shell_reuse**
+19. **optional_field_invariance_scaffold_check**
+20. **generic_role_context_and_behavior_text_check**
 
 ## Detection rules
 - Normalize with lowercase, punctuation stripping, whitespace folding, record-ID placeholder replacement, linked-ID placeholder replacement, and family-label placeholder replacement.
-- Run both:
-  - exact normalized collision checks
-  - similarity checks over token trigrams or 4-grams with a configurable threshold
+- Run both exact normalized collision checks and trigram similarity checks.
 - Treat sibling-pair shell reuse and pack-wide shell reuse as separate failure classes; both must report.
-- Keep check names stable so a later integration PR can wire them directly into repo validation.
+- Keep check names stable so the central integration PR can wire them directly into repo validation.
 
 ## Failure reporting contract
 - Report failing check name.
 - Report exact staged file path(s) and record ID(s).
-- Report offending field path(s) (for example `downstream_uses[1].guidance`).
+- Report offending field path(s).
 - Report normalized-signature excerpt and similarity score.
-- Report whether failure is:
-  - pairwise duplicate
-  - pack-wide shell reuse
-  - optional-field invariance
-  - schema/model failure
+- Report failure class (pairwise duplicate, pack-wide shell reuse, optional-field invariance, or schema/model failure).
 - Fail open: no silent demotion to warnings for staged-source validation failures.
 
 ## Execution order
@@ -76,19 +58,12 @@ Validation requirements for integrating staged `voice_pack` records into live so
 4. optional-field invariance checks
 5. explicit staged-source-tree verification report emission
 
-Run all staged-source checks before promotion manifest/runtime regeneration so weak scaffolds cannot propagate forward.
-
 ## Implementation status (2026-04-21)
 
-**Validator**: `src/novelwriter/library_content/voice_pack_validator.py` — all 20 rules implemented. Corrective pass (2026-04-21) fixed: exact-dup detection lowered to 2-record pairs (`_PACKWIDE_EXACT_MAX=1`), optional-field invariance expanded to all five free-text optional fields (`humor_profile`, `silence_behavior`, `interruption_behavior`, `metaphor_tendency`, `hedging_profile`), runtime-summary path now exercised by real test fixtures.
+**Validator**: `src/novelwriter/library_content/voice_pack_validator.py` — all 20 rules implemented (including corrected two-record exact-duplicate detection and full optional free-text coverage).
 
-**Tests**: `tests/test_voice_pack_validator.py` — 23 regression tests, all passing. (Raised from 18 in corrective pass: added two-record exact-dup test, metaphor_tendency/hedging_profile invariance tests, runtime-summary pass/fail tests.)
+**Tests**: `tests/test_voice_pack_validator.py` — 23 regression tests, passing.
 
-**Pipeline wiring**: NOT done. `pipeline._score_thickness()` in `src/novelwriter/library_content/pipeline.py` does not yet call the voice_pack validator. This is a blocked surface for this workstream; wiring belongs to the central integration pass.
+**Pipeline wiring**: NOT done. `pipeline._score_thickness()` in `src/novelwriter/library_content/pipeline.py` does not yet call the voice_pack validator. This remains a central-pass task.
 
-**Staged source result**: Corrected validator run against `prepared_source_tree` finds **14 failures** across three check categories:
-- `pack_wide_linked_construct_rationale_shell_reuse`: 9 failures (2 exact-match groups of 4 records each; 7 high-similarity pairs at trigram Jaccard ≥ 0.72)
-- `pack_wide_provenance_note_template_reuse`: 3 failures (high-similarity pairs)
-- `pack_wide_repair_downstream_use_shell_reuse`: 2 failures (high-similarity pairs)
-
-These must be resolved in the staged source before central integration proceeds. See `staged_pack_verification.json` and `integration_notes.md` for full details.
+**Current staged source result**: Post-targeted corrective pass validator run against `prepared_source_tree` reports **0 failures**. The prior residual set (9 linked-construct rationale + 3 provenance + 2 repair downstream-use) is cleared. See `staged_pack_verification.json` for current evidence.

@@ -1,112 +1,112 @@
 {
-  "archetype_label": "Evasive — traumatized survivor",
-  "cadence_profile": {
-    "interruption_style": "permission-seeking pauses interruptions under pressure",
-    "pause_style": "topic sidesteps pauses when recalibrating",
-    "sentence_shape": "partial-memory qualifiers with clipped follow-through",
-    "turn_length_bias": "brief under urgency, extends only for risk framing"
-  },
-  "definition": "Evasive — traumatized survivor is a reusable voice-control record for post-incident recounting while avoiding sensory trigger collapse with distinct cadence, social pressure behavior, and failure modes.",
-  "dialogue_markers": [
-    "partial-memory qualifiers",
-    "topic sidesteps",
-    "permission-seeking pauses"
-  ],
-  "directness_profile": "Survivor evasive voice: trauma-gated disclosure.",
-  "downstream_uses": [
-    {
-      "guidance": "Build fresh lines around partial-memory qualifiers, topic sidesteps, and permission-seeking pauses; this voice is doing post-incident recounting while avoiding sensory trigger collapse, so if the exchange drifts toward scope-limited replies or liability disclaimers it has crossed into the sibling lane.",
-      "use_case": "controlled_generation"
+    "archetype_label": "Evasive — traumatized survivor",
+    "cadence_profile": {
+        "interruption_style": "permission-seeking pauses interruptions under pressure",
+        "pause_style": "topic sidesteps pauses when recalibrating",
+        "sentence_shape": "partial-memory qualifiers with clipped follow-through",
+        "turn_length_bias": "brief under urgency, extends only for risk framing"
     },
-    {
-      "guidance": "Flag the passage when partial-memory qualifiers and topic sidesteps vanish, the status move 'Minimizes status claims and seeks permission before disclosing critical details' drops out, or the speaker starts echoing scope-limited replies/liability disclaimers; that combination means VP-EVS-SURVIVOR-V1 has blurred into its sibling.",
-      "use_case": "diagnostics"
+    "definition": "Evasive — traumatized survivor is a reusable voice-control record for post-incident recounting while avoiding sensory trigger collapse with distinct cadence, social pressure behavior, and failure modes.",
+    "dialogue_markers": [
+        "partial-memory qualifiers",
+        "topic sidesteps",
+        "permission-seeking pauses"
+    ],
+    "directness_profile": "Survivor evasive voice: trauma-gated disclosure.",
+    "downstream_uses": [
+        {
+            "guidance": "Build fresh lines around partial-memory qualifiers, topic sidesteps, and permission-seeking pauses; this voice is doing post-incident recounting while avoiding sensory trigger collapse, so if the exchange drifts toward scope-limited replies or liability disclaimers it has crossed into the sibling lane.",
+            "use_case": "controlled_generation"
+        },
+        {
+            "guidance": "Flag the passage when partial-memory qualifiers and topic sidesteps vanish, the status move 'Minimizes status claims and seeks permission before disclosing critical details' drops out, or the speaker starts echoing scope-limited replies/liability disclaimers; that combination means VP-EVS-SURVIVOR-V1 has blurred into its sibling.",
+            "use_case": "diagnostics"
+        },
+        {
+            "guidance": "Start revision by restoring partial-memory qualifiers and topic sidesteps; then reintroduce 'Stress fragments chronology, swaps pronouns, and retreats into sensory shards' and finish by checking that 'Intimacy is selective and contingent on perceived safety signals' still shapes how the speaker reaches for closeness.",
+            "use_case": "repair"
+        }
+    ],
+    "false_note_signals": [
+        "smooth courtroom certainty under duress",
+        "performative mystery with no trauma logic"
+    ],
+    "family": "voice_pack",
+    "genre_overlays": [
+        "drama",
+        "psychological"
+    ],
+    "hedging_profile": "high",
+    "humor_profile": "If this speaker jokes at all, the joke lands as fragile deflection that tests whether a listener is safe. The beat should still sound native to post-incident recounting while avoiding sensory trigger collapse and should never erase the pressure cue 'Stress fragments chronology, swaps pronouns, and retreats into sensory shards'.",
+    "idiolect": {
+        "directness": "low",
+        "formality": "mid",
+        "hedging_rate": "high",
+        "metaphor_tendency": "low",
+        "verbosity": "mid"
     },
-    {
-      "guidance": "Start revision by restoring partial-memory qualifiers and topic sidesteps; then reintroduce 'Stress fragments chronology, swaps pronouns, and retreats into sensory shards' and finish by checking that 'Intimacy is selective and contingent on perceived safety signals' still shapes how the speaker reaches for closeness.",
-      "use_case": "repair"
-    }
-  ],
-  "false_note_signals": [
-    "smooth courtroom certainty under duress",
-    "performative mystery with no trauma logic"
-  ],
-  "family": "voice_pack",
-  "genre_overlays": [
-    "drama",
-    "psychological"
-  ],
-  "hedging_profile": "high",
-  "humor_profile": "If this speaker jokes at all, the joke lands as fragile deflection that tests whether a listener is safe. The beat should still sound native to post-incident recounting while avoiding sensory trigger collapse and should never erase the pressure cue 'Stress fragments chronology, swaps pronouns, and retreats into sensory shards'.",
-  "idiolect": {
-    "directness": "low",
-    "formality": "mid",
-    "hedging_rate": "high",
+    "interiority_markers": [
+        "trigger-avoidance scanning",
+        "self-blame interruption",
+        "memory-gap dread"
+    ],
+    "interruption_behavior": "permission-seeking pauses interruptions under pressure",
+    "intimacy_behavior": "Intimacy is selective and contingent on perceived safety signals.",
+    "lexical_preferences": {
+        "avoided_terms": [
+            "always",
+            "never"
+        ],
+        "preferred_terms": [
+            "I think",
+            "then maybe",
+            "not sure",
+            "after that",
+            "please"
+        ],
+        "taboo_phrases": [
+            "stock archetype monologues",
+            "genre cliche slogans"
+        ]
+    },
+    "linked_constructs": [
+        {
+            "family": "diction_pack",
+            "rationale": "This voice leans on DP-MEDICAL-TRIAGE-V1 to keep its language honest. The record's preferred terms—I think, then maybe, not sure—fit post-incident recounting while avoiding sensory trigger collapse and keep the scene out of generic archetype territory.",
+            "record_id": "DP-MEDICAL-TRIAGE-V1",
+            "relation": "supports_register"
+        },
+        {
+            "family": "repair_precedents",
+            "rationale": "Route repair to PREC-RELN-MEDIUM-HOLDING-V1: once post-incident recounting while avoiding sensory trigger collapse stops sounding governed, the damage pattern looks like missing topic sidesteps, weakened pressure behavior, and sibling bleed from scope-limited replies.",
+            "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
+            "relation": "repair_route"
+        }
+    ],
     "metaphor_tendency": "low",
-    "verbosity": "mid"
-  },
-  "interiority_markers": [
-    "trigger-avoidance scanning",
-    "self-blame interruption",
-    "memory-gap dread"
-  ],
-  "interruption_behavior": "permission-seeking pauses interruptions under pressure",
-  "intimacy_behavior": "Intimacy is selective and contingent on perceived safety signals.",
-  "lexical_preferences": {
-    "avoided_terms": [
-      "always",
-      "never"
-    ],
-    "preferred_terms": [
-      "I think",
-      "then maybe",
-      "not sure",
-      "after that",
-      "please"
-    ],
-    "taboo_phrases": [
-      "stock archetype monologues",
-      "genre cliche slogans"
-    ]
-  },
-  "linked_constructs": [
-    {
-      "family": "diction_pack",
-      "rationale": "This voice leans on DP-MEDICAL-TRIAGE-V1 to keep its language honest. The record's preferred terms—I think, then maybe, not sure—fit post-incident recounting while avoiding sensory trigger collapse and keep the scene out of generic archetype territory.",
-      "record_id": "DP-MEDICAL-TRIAGE-V1",
-      "relation": "supports_register"
+    "provenance": {
+        "method": "staging_voice_pack_survivor_shell_break",
+        "notes": "Rewrote this staged record to stop the pair from sharing a cleaned shell. The pass separated it from VP-EVS-WITNESS-V1 by making partial-memory qualifiers/topic sidesteps explicit in guidance, replacing the stock repair sentence, and tying humor and silence to the pressure move 'Stress fragments chronology, swaps pronouns, and retreats into sensory shards'.",
+        "rights": "owned",
+        "source": "repo_authored",
+        "source_refs": [
+            "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+            "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+            "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+            "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+            "docs/content_pipeline.md"
+        ]
     },
-    {
-      "family": "repair_precedents",
-      "rationale": "Route repair to PREC-RELN-MEDIUM-HOLDING-V1: once post-incident recounting while avoiding sensory trigger collapse stops sounding governed, the damage pattern looks like missing topic sidesteps, weakened pressure behavior, and sibling bleed from scope-limited replies.",
-      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
-      "relation": "repair_route"
-    }
-  ],
-  "metaphor_tendency": "low",
-  "provenance": {
-    "method": "staging_voice_pack_survivor_shell_break",
-    "notes": "Rewrote this staged record to stop the pair from sharing a cleaned shell. The pass separated it from VP-EVS-WITNESS-V1 by making partial-memory qualifiers/topic sidesteps explicit in guidance, replacing the stock repair sentence, and tying humor and silence to the pressure move 'Stress fragments chronology, swaps pronouns, and retreats into sensory shards'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "VP-EVS-SURVIVOR-V1",
-  "repair_implication": {
-    "downstream_use": "Reach for VP-EVS-SURVIVOR-V1 whenever a scene still knows the plot beat but no longer sounds like someone operating inside post-incident recounting while avoiding sensory trigger collapse; the record reasserts topic sidesteps and the right pressure response.",
-    "failure_if_ignored": "Ignoring the record leaves the scene with plot coverage but no credible speaker identity. post-incident recounting while avoiding sensory trigger collapse gets flattened, permission-seeking pauses loses force, and the family pair starts sounding interchangeable because scope-limited replies can replace partial-memory qualifiers without resistance.",
-    "repair_guidance": "Begin with partial-memory qualifiers; if that marker is missing, the whole record tilts. Rebuild toward topic sidesteps, let permission-seeking pauses arrive at the pressure point, and only then tune wording around 'Minimizes status claims and seeks permission before disclosing critical details' and 'Intimacy is selective and contingent on perceived safety signals'."
-  },
-  "role_context": "post-incident recounting while avoiding sensory trigger collapse",
-  "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "This voice goes quiet in order to hold off sensory overload while deciding whether disclosure is survivable. The silence should sharpen the next move around permission-seeking pauses and maintain the record's own intimacy rule: 'Intimacy is selective and contingent on perceived safety signals'.",
-  "status_behavior": "Minimizes status claims and seeks permission before disclosing critical details.",
-  "stress_shift": "Stress fragments chronology, swaps pronouns, and retreats into sensory shards.",
-  "support_strength": "high"
+    "record_id": "VP-EVS-SURVIVOR-V1",
+    "repair_implication": {
+        "downstream_use": "Apply VP-EVS-SURVIVOR-V1 when testimony beats must carry trauma-avoidant cognition; this repair restores fragmented chronology, guarded qualifiers, and sidestep tactics that show a speaker trying to stay functional without re-entering the full memory.",
+        "failure_if_ignored": "Ignoring the record leaves the scene with plot coverage but no credible speaker identity. post-incident recounting while avoiding sensory trigger collapse gets flattened, permission-seeking pauses loses force, and the family pair starts sounding interchangeable because scope-limited replies can replace partial-memory qualifiers without resistance.",
+        "repair_guidance": "Begin with partial-memory qualifiers; if that marker is missing, the whole record tilts. Rebuild toward topic sidesteps, let permission-seeking pauses arrive at the pressure point, and only then tune wording around 'Minimizes status claims and seeks permission before disclosing critical details' and 'Intimacy is selective and contingent on perceived safety signals'."
+    },
+    "role_context": "post-incident recounting while avoiding sensory trigger collapse",
+    "schema_version": "library.voice-archetype-record.v1",
+    "silence_behavior": "This voice goes quiet in order to hold off sensory overload while deciding whether disclosure is survivable. The silence should sharpen the next move around permission-seeking pauses and maintain the record's own intimacy rule: 'Intimacy is selective and contingent on perceived safety signals'.",
+    "status_behavior": "Minimizes status claims and seeks permission before disclosing critical details.",
+    "stress_shift": "Stress fragments chronology, swaps pronouns, and retreats into sensory shards.",
+    "support_strength": "high"
 }

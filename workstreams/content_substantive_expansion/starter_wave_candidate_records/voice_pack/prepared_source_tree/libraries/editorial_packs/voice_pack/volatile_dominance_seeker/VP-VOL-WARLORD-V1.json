@@ -1,112 +1,112 @@
 {
-  "archetype_label": "Volatile dominance-seeker — fracturing warlord",
-  "cadence_profile": {
-    "interruption_style": "victory-prophecy bursts interruptions under pressure",
-    "pause_style": "oath-demand decrees pauses when recalibrating",
-    "sentence_shape": "purge insinuations with clipped follow-through",
-    "turn_length_bias": "brief under urgency, extends only for risk framing"
-  },
-  "definition": "Volatile dominance-seeker — fracturing warlord is a reusable voice-control record for militia command with unstable coalition loyalty and looming coup risk with distinct cadence, social pressure behavior, and failure modes.",
-  "dialogue_markers": [
-    "purge insinuations",
-    "oath-demand decrees",
-    "victory-prophecy bursts"
-  ],
-  "directness_profile": "Warlord volatile voice: paranoid supremacy under faction decay.",
-  "downstream_uses": [
-    {
-      "guidance": "Use VP-VOL-WARLORD-V1 to govern scene-level phrasing for militia command with unstable coalition loyalty and looming coup risk. The voice should keep purge insinuations and oath-demand decrees active, reveal pressure through victory-prophecy bursts, and avoid the sibling's challenge calls/face-saving boasts habits.",
-      "use_case": "controlled_generation"
+    "archetype_label": "Volatile dominance-seeker — fracturing warlord",
+    "cadence_profile": {
+        "interruption_style": "victory-prophecy bursts interruptions under pressure",
+        "pause_style": "oath-demand decrees pauses when recalibrating",
+        "sentence_shape": "purge insinuations with clipped follow-through",
+        "turn_length_bias": "brief under urgency, extends only for risk framing"
     },
-    {
-      "guidance": "Call out any beat where VP-VOL-WARLORD-V1 stops enacting the status behavior 'Asserts status through fear architecture and selective reward violence', treats intimacy in some other way than 'Uses intimacy as faction-binding oath theater rather than affection', or sounds closer to challenge calls than purge insinuations.",
-      "use_case": "diagnostics"
+    "definition": "Volatile dominance-seeker — fracturing warlord is a reusable voice-control record for militia command with unstable coalition loyalty and looming coup risk with distinct cadence, social pressure behavior, and failure modes.",
+    "dialogue_markers": [
+        "purge insinuations",
+        "oath-demand decrees",
+        "victory-prophecy bursts"
+    ],
+    "directness_profile": "Warlord volatile voice: paranoid supremacy under faction decay.",
+    "downstream_uses": [
+        {
+            "guidance": "Use VP-VOL-WARLORD-V1 to govern scene-level phrasing for militia command with unstable coalition loyalty and looming coup risk. The voice should keep purge insinuations and oath-demand decrees active, reveal pressure through victory-prophecy bursts, and avoid the sibling's challenge calls/face-saving boasts habits.",
+            "use_case": "controlled_generation"
+        },
+        {
+            "guidance": "Call out any beat where VP-VOL-WARLORD-V1 stops enacting the status behavior 'Asserts status through fear architecture and selective reward violence', treats intimacy in some other way than 'Uses intimacy as faction-binding oath theater rather than affection', or sounds closer to challenge calls than purge insinuations.",
+            "use_case": "diagnostics"
+        },
+        {
+            "guidance": "Treat repair as a re-sequencing job. Put purge insinuations back in the opening move, reassert 'Uses intimacy as faction-binding oath theater rather than affection' during contact moments, and let 'Stress toggles between paranoid purges and grand strategic proclamations' narrow the diction instead of reaching for sibling defaults.",
+            "use_case": "repair"
+        }
+    ],
+    "false_note_signals": [
+        "street-slang bravado replacing regime paranoia",
+        "stable bureaucratic calm with no volatility"
+    ],
+    "family": "voice_pack",
+    "genre_overlays": [
+        "fantasy",
+        "war"
+    ],
+    "hedging_profile": "low",
+    "humor_profile": "Humor functions as victory-boast humor that doubles as a loyalty test for this record. It belongs after the speaker has reasserted purge insinuations or oath-demand decrees, not as a substitute for those markers.",
+    "idiolect": {
+        "directness": "high",
+        "formality": "low",
+        "hedging_rate": "low",
+        "metaphor_tendency": "mid",
+        "verbosity": "mid"
     },
-    {
-      "guidance": "Treat repair as a re-sequencing job. Put purge insinuations back in the opening move, reassert 'Uses intimacy as faction-binding oath theater rather than affection' during contact moments, and let 'Stress toggles between paranoid purges and grand strategic proclamations' narrow the diction instead of reaching for sibling defaults.",
-      "use_case": "repair"
-    }
-  ],
-  "false_note_signals": [
-    "street-slang bravado replacing regime paranoia",
-    "stable bureaucratic calm with no volatility"
-  ],
-  "family": "voice_pack",
-  "genre_overlays": [
-    "fantasy",
-    "war"
-  ],
-  "hedging_profile": "low",
-  "humor_profile": "Humor functions as victory-boast humor that doubles as a loyalty test for this record. It belongs after the speaker has reasserted purge insinuations or oath-demand decrees, not as a substitute for those markers.",
-  "idiolect": {
-    "directness": "high",
-    "formality": "low",
-    "hedging_rate": "low",
+    "interiority_markers": [
+        "coup-risk obsession",
+        "resource-hoarding paranoia",
+        "legacy delusion management"
+    ],
+    "interruption_behavior": "victory-prophecy bursts interruptions under pressure",
+    "intimacy_behavior": "Uses intimacy as faction-binding oath theater rather than affection.",
+    "lexical_preferences": {
+        "avoided_terms": [
+            "always",
+            "never"
+        ],
+        "preferred_terms": [
+            "tribute",
+            "loyalty oath",
+            "purge",
+            "campaign",
+            "spoils"
+        ],
+        "taboo_phrases": [
+            "stock archetype monologues",
+            "genre cliche slogans"
+        ]
+    },
+    "linked_constructs": [
+        {
+            "family": "diction_pack",
+            "rationale": "DP-MILITARY-COMMAND-BRIEF-V1 is linked to the warlord variant so threats land as command doctrine, not random rage; campaign terms make coercion feel organized and therefore believable to subordinates.",
+            "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+            "relation": "supports_register"
+        },
+        {
+            "family": "repair_precedents",
+            "rationale": "PREC-WORLD-HIGH2-CASCADE-V1 fits this record's breakdown profile because the first visible damage is usually the loss of 'Uses intimacy as faction-binding oath theater rather than affection' under stress, followed by generic family language replacing victory-prophecy bursts.",
+            "record_id": "PREC-WORLD-HIGH2-CASCADE-V1",
+            "relation": "repair_route"
+        }
+    ],
     "metaphor_tendency": "mid",
-    "verbosity": "mid"
-  },
-  "interiority_markers": [
-    "coup-risk obsession",
-    "resource-hoarding paranoia",
-    "legacy delusion management"
-  ],
-  "interruption_behavior": "victory-prophecy bursts interruptions under pressure",
-  "intimacy_behavior": "Uses intimacy as faction-binding oath theater rather than affection.",
-  "lexical_preferences": {
-    "avoided_terms": [
-      "always",
-      "never"
-    ],
-    "preferred_terms": [
-      "tribute",
-      "loyalty oath",
-      "purge",
-      "campaign",
-      "spoils"
-    ],
-    "taboo_phrases": [
-      "stock archetype monologues",
-      "genre cliche slogans"
-    ]
-  },
-  "linked_constructs": [
-    {
-      "family": "diction_pack",
-      "rationale": "Linking to DP-MILITARY-COMMAND-BRIEF-V1 keeps the vocabulary disciplined for militia command with unstable coalition loyalty and looming coup risk. Without that register lane, purge insinuations would still be present but the words around it would lose specificity.",
-      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
-      "relation": "supports_register"
+    "provenance": {
+        "method": "staging_voice_pack_fracturing_warlord_shell_break",
+        "notes": "Updated after staged-pack shell review. The new wording ties generation, diagnostics, repair, humor, and silence directly to purge insinuations, oath-demand decrees, the status behavior 'Asserts status through fear architecture and selective reward violence', and the sibling boundary marked by challenge calls.",
+        "rights": "owned",
+        "source": "repo_authored",
+        "source_refs": [
+            "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+            "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+            "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+            "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+            "docs/content_pipeline.md"
+        ]
     },
-    {
-      "family": "repair_precedents",
-      "rationale": "PREC-WORLD-HIGH2-CASCADE-V1 fits this record's breakdown profile because the first visible damage is usually the loss of 'Uses intimacy as faction-binding oath theater rather than affection' under stress, followed by generic family language replacing victory-prophecy bursts.",
-      "record_id": "PREC-WORLD-HIGH2-CASCADE-V1",
-      "relation": "repair_route"
-    }
-  ],
-  "metaphor_tendency": "mid",
-  "provenance": {
-    "method": "staging_voice_pack_fracturing_warlord_shell_break",
-    "notes": "Updated after staged-pack shell review. The new wording ties generation, diagnostics, repair, humor, and silence directly to purge insinuations, oath-demand decrees, the status behavior 'Asserts status through fear architecture and selective reward violence', and the sibling boundary marked by challenge calls.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "VP-VOL-WARLORD-V1",
-  "repair_implication": {
-    "downstream_use": "The staged record is for corrections where role logic survives but voice control does not. It puts purge insinuations, oath-demand decrees, and 'Uses intimacy as faction-binding oath theater rather than affection' back in alignment for militia command with unstable coalition loyalty and looming coup risk scenes.",
-    "failure_if_ignored": "When the corrective guidance is skipped, the line abandons 'Asserts status through fear architecture and selective reward violence' and 'Uses intimacy as faction-binding oath theater rather than affection', so the speaker reads as a generic archetype rather than a person managing militia command with unstable coalition loyalty and looming coup risk; the beat will often reach for sibling tells such as challenge calls.",
-    "repair_guidance": "The fastest truthful repair is to re-open with purge insinuations, keep oath-demand decrees in the interaction loop, and check whether the line still performs militia command with unstable coalition loyalty and looming coup risk instead of drifting toward challenge calls-style delivery."
-  },
-  "role_context": "militia command with unstable coalition loyalty and looming coup risk",
-  "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "Silence is not neutral here; it is a way to make subordinates sit inside fear before the decree arrives. Keep it tied to militia command with unstable coalition loyalty and looming coup risk and let the following line re-enter through purge insinuations or oath-demand decrees instead of sibling-family habits.",
-  "status_behavior": "Asserts status through fear architecture and selective reward violence.",
-  "stress_shift": "Stress toggles between paranoid purges and grand strategic proclamations.",
-  "support_strength": "high"
+    "record_id": "VP-VOL-WARLORD-V1",
+    "repair_implication": {
+        "downstream_use": "The staged record is for corrections where role logic survives but voice control does not. It puts purge insinuations, oath-demand decrees, and 'Uses intimacy as faction-binding oath theater rather than affection' back in alignment for militia command with unstable coalition loyalty and looming coup risk scenes.",
+        "failure_if_ignored": "When the corrective guidance is skipped, the line abandons 'Asserts status through fear architecture and selective reward violence' and 'Uses intimacy as faction-binding oath theater rather than affection', so the speaker reads as a generic archetype rather than a person managing militia command with unstable coalition loyalty and looming coup risk; the beat will often reach for sibling tells such as challenge calls.",
+        "repair_guidance": "The fastest truthful repair is to re-open with purge insinuations, keep oath-demand decrees in the interaction loop, and check whether the line still performs militia command with unstable coalition loyalty and looming coup risk instead of drifting toward challenge calls-style delivery."
+    },
+    "role_context": "militia command with unstable coalition loyalty and looming coup risk",
+    "schema_version": "library.voice-archetype-record.v1",
+    "silence_behavior": "Silence is not neutral here; it is a way to make subordinates sit inside fear before the decree arrives. Keep it tied to militia command with unstable coalition loyalty and looming coup risk and let the following line re-enter through purge insinuations or oath-demand decrees instead of sibling-family habits.",
+    "status_behavior": "Asserts status through fear architecture and selective reward violence.",
+    "stress_shift": "Stress toggles between paranoid purges and grand strategic proclamations.",
+    "support_strength": "high"
 }

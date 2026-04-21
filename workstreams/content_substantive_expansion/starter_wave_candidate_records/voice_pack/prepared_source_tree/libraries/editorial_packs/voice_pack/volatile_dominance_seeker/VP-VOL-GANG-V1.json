@@ -1,112 +1,112 @@
 {
-  "archetype_label": "Volatile dominance-seeker — neighborhood enforcer",
-  "cadence_profile": {
-    "interruption_style": "threat-laced joking interruptions under pressure",
-    "pause_style": "face-saving boasts pauses when recalibrating",
-    "sentence_shape": "challenge calls with clipped follow-through",
-    "turn_length_bias": "brief under urgency, extends only for risk framing"
-  },
-  "definition": "Volatile dominance-seeker — neighborhood enforcer is a reusable voice-control record for street hierarchy contests where face and deterrence are constantly tested with distinct cadence, social pressure behavior, and failure modes.",
-  "dialogue_markers": [
-    "challenge calls",
-    "face-saving boasts",
-    "threat-laced joking"
-  ],
-  "directness_profile": "Gang volatile voice: face defense through impulsive dominance.",
-  "downstream_uses": [
-    {
-      "guidance": "Draft this speaker from the marker set first: challenge calls, face-saving boasts, threat-laced joking. Those cues should make the line feel native to street hierarchy contests where face and deterrence are constantly tested; if the cadence starts resembling purge insinuations, regenerate before continuing.",
-      "use_case": "controlled_generation"
+    "archetype_label": "Volatile dominance-seeker — neighborhood enforcer",
+    "cadence_profile": {
+        "interruption_style": "threat-laced joking interruptions under pressure",
+        "pause_style": "face-saving boasts pauses when recalibrating",
+        "sentence_shape": "challenge calls with clipped follow-through",
+        "turn_length_bias": "brief under urgency, extends only for risk framing"
     },
-    {
-      "guidance": "Check for three misses at once: loss of challenge calls, loss of the pressure turn 'Stress spikes into taunts, overpromises, and sudden status panic', and substitution of purge insinuations or oath-demand decrees. If those appear, the record has been overwritten by family boilerplate.",
-      "use_case": "diagnostics"
+    "definition": "Volatile dominance-seeker — neighborhood enforcer is a reusable voice-control record for street hierarchy contests where face and deterrence are constantly tested with distinct cadence, social pressure behavior, and failure modes.",
+    "dialogue_markers": [
+        "challenge calls",
+        "face-saving boasts",
+        "threat-laced joking"
+    ],
+    "directness_profile": "Gang volatile voice: face defense through impulsive dominance.",
+    "downstream_uses": [
+        {
+            "guidance": "Draft this speaker from the marker set first: challenge calls, face-saving boasts, threat-laced joking. Those cues should make the line feel native to street hierarchy contests where face and deterrence are constantly tested; if the cadence starts resembling purge insinuations, regenerate before continuing.",
+            "use_case": "controlled_generation"
+        },
+        {
+            "guidance": "Check for three misses at once: loss of challenge calls, loss of the pressure turn 'Stress spikes into taunts, overpromises, and sudden status panic', and substitution of purge insinuations or oath-demand decrees. If those appear, the record has been overwritten by family boilerplate.",
+            "use_case": "diagnostics"
+        },
+        {
+            "guidance": "Rebuild from the pressure spine outward: make threat-laced joking land correctly, restore challenge calls, and confirm that 'Performs status through immediate retaliation signals and public daring' still governs the social hierarchy before line edits get fancy.",
+            "use_case": "repair"
+        }
+    ],
+    "false_note_signals": [
+        "warlord strategic patience language in street flare-ups",
+        "calm administrative tone during public challenge"
+    ],
+    "family": "voice_pack",
+    "genre_overlays": [
+        "crime",
+        "urban_drama"
+    ],
+    "hedging_profile": "low",
+    "humor_profile": "If this speaker jokes at all, the joke lands as taunting bravado that can flip into menace mid-line. The beat should still sound native to street hierarchy contests where face and deterrence are constantly tested and should never erase the pressure cue 'Stress spikes into taunts, overpromises, and sudden status panic'.",
+    "idiolect": {
+        "directness": "high",
+        "formality": "low",
+        "hedging_rate": "low",
+        "metaphor_tendency": "mid",
+        "verbosity": "mid"
     },
-    {
-      "guidance": "Rebuild from the pressure spine outward: make threat-laced joking land correctly, restore challenge calls, and confirm that 'Performs status through immediate retaliation signals and public daring' still governs the social hierarchy before line edits get fancy.",
-      "use_case": "repair"
-    }
-  ],
-  "false_note_signals": [
-    "warlord strategic patience language in street flare-ups",
-    "calm administrative tone during public challenge"
-  ],
-  "family": "voice_pack",
-  "genre_overlays": [
-    "crime",
-    "urban_drama"
-  ],
-  "hedging_profile": "low",
-  "humor_profile": "If this speaker jokes at all, the joke lands as taunting bravado that can flip into menace mid-line. The beat should still sound native to street hierarchy contests where face and deterrence are constantly tested and should never erase the pressure cue 'Stress spikes into taunts, overpromises, and sudden status panic'.",
-  "idiolect": {
-    "directness": "high",
-    "formality": "low",
-    "hedging_rate": "low",
+    "interiority_markers": [
+        "respect-loss dread",
+        "impulse-versus-survival tug",
+        "audience reaction scanning"
+    ],
+    "interruption_behavior": "threat-laced joking interruptions under pressure",
+    "intimacy_behavior": "Intimacy appears as possessive loyalty tests among close allies.",
+    "lexical_preferences": {
+        "avoided_terms": [
+            "always",
+            "never"
+        ],
+        "preferred_terms": [
+            "respect",
+            "run it",
+            "watch",
+            "mine",
+            "prove"
+        ],
+        "taboo_phrases": [
+            "stock archetype monologues",
+            "genre cliche slogans"
+        ]
+    },
+    "linked_constructs": [
+        {
+            "family": "diction_pack",
+            "rationale": "This voice leans on DP-CRIMINAL-STREET-DEAL-V1 to keep its language honest. The record's preferred terms—respect, run it, watch—fit street hierarchy contests where face and deterrence are constantly tested and keep the scene out of generic archetype territory.",
+            "record_id": "DP-CRIMINAL-STREET-DEAL-V1",
+            "relation": "supports_register"
+        },
+        {
+            "family": "repair_precedents",
+            "rationale": "Route repair to PREC-VOICE-HIGH-PUBLIC-V1: once street hierarchy contests where face and deterrence are constantly tested stops sounding governed, the damage pattern looks like missing face-saving boasts, weakened pressure behavior, and sibling bleed from purge insinuations.",
+            "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
+            "relation": "repair_route"
+        }
+    ],
     "metaphor_tendency": "mid",
-    "verbosity": "mid"
-  },
-  "interiority_markers": [
-    "respect-loss dread",
-    "impulse-versus-survival tug",
-    "audience reaction scanning"
-  ],
-  "interruption_behavior": "threat-laced joking interruptions under pressure",
-  "intimacy_behavior": "Intimacy appears as possessive loyalty tests among close allies.",
-  "lexical_preferences": {
-    "avoided_terms": [
-      "always",
-      "never"
-    ],
-    "preferred_terms": [
-      "respect",
-      "run it",
-      "watch",
-      "mine",
-      "prove"
-    ],
-    "taboo_phrases": [
-      "stock archetype monologues",
-      "genre cliche slogans"
-    ]
-  },
-  "linked_constructs": [
-    {
-      "family": "diction_pack",
-      "rationale": "This voice leans on DP-CRIMINAL-STREET-DEAL-V1 to keep its language honest. The record's preferred terms—respect, run it, watch—fit street hierarchy contests where face and deterrence are constantly tested and keep the scene out of generic archetype territory.",
-      "record_id": "DP-CRIMINAL-STREET-DEAL-V1",
-      "relation": "supports_register"
+    "provenance": {
+        "method": "staging_voice_pack_neighborhood_enforcer_shell_break",
+        "notes": "Audit-driven rewrite for the staged tree. The revision removed stock guidance language, clarified how street hierarchy contests where face and deterrence are constantly tested differs from VP-VOL-WARLORD-V1 through challenge calls and threat-laced joking, and grounded optional-field behavior in this record's actual pressure move 'Stress spikes into taunts, overpromises, and sudden status panic'.",
+        "rights": "owned",
+        "source": "repo_authored",
+        "source_refs": [
+            "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+            "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+            "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+            "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+            "docs/content_pipeline.md"
+        ]
     },
-    {
-      "family": "repair_precedents",
-      "rationale": "Route repair to PREC-VOICE-HIGH-PUBLIC-V1: once street hierarchy contests where face and deterrence are constantly tested stops sounding governed, the damage pattern looks like missing face-saving boasts, weakened pressure behavior, and sibling bleed from purge insinuations.",
-      "record_id": "PREC-VOICE-HIGH-PUBLIC-V1",
-      "relation": "repair_route"
-    }
-  ],
-  "metaphor_tendency": "mid",
-  "provenance": {
-    "method": "staging_voice_pack_neighborhood_enforcer_shell_break",
-    "notes": "Audit-driven rewrite for the staged tree. The revision removed stock guidance language, clarified how street hierarchy contests where face and deterrence are constantly tested differs from VP-VOL-WARLORD-V1 through challenge calls and threat-laced joking, and grounded optional-field behavior in this record's actual pressure move 'Stress spikes into taunts, overpromises, and sudden status panic'.",
-    "rights": "owned",
-    "source": "repo_authored",
-    "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
-    ]
-  },
-  "record_id": "VP-VOL-GANG-V1",
-  "repair_implication": {
-    "downstream_use": "Reach for VP-VOL-GANG-V1 whenever a scene still knows the plot beat but no longer sounds like someone operating inside street hierarchy contests where face and deterrence are constantly tested; the record reasserts face-saving boasts and the right pressure response.",
-    "failure_if_ignored": "Ignoring the record leaves the scene with plot coverage but no credible speaker identity. street hierarchy contests where face and deterrence are constantly tested gets flattened, threat-laced joking loses force, and the family pair starts sounding interchangeable because purge insinuations can replace challenge calls without resistance.",
-    "repair_guidance": "Treat voice repair as choreography, not copyedit. Put threat-laced joking at the escalation beat, recover 'Performs status through immediate retaliation signals and public daring' in the hierarchy move, and let 'Intimacy appears as possessive loyalty tests among close allies' govern the vulnerable moment."
-  },
-  "role_context": "street hierarchy contests where face and deterrence are constantly tested",
-  "schema_version": "library.voice-archetype-record.v1",
-  "silence_behavior": "This voice goes quiet in order to destabilise the room before the next challenge or boast lands. The silence should sharpen the next move around threat-laced joking and maintain the record's own intimacy rule: 'Intimacy appears as possessive loyalty tests among close allies'.",
-  "status_behavior": "Performs status through immediate retaliation signals and public daring.",
-  "stress_shift": "Stress spikes into taunts, overpromises, and sudden status panic.",
-  "support_strength": "high"
+    "record_id": "VP-VOL-GANG-V1",
+    "repair_implication": {
+        "downstream_use": "Choose VP-VOL-GANG-V1 for confrontations where deterrence politics have gone bland; it reintroduces face-saving boasts, volatile challenge language, and status panic swings that govern neighborhood-hierarchy survival talk.",
+        "failure_if_ignored": "Ignoring the record leaves the scene with plot coverage but no credible speaker identity. street hierarchy contests where face and deterrence are constantly tested gets flattened, threat-laced joking loses force, and the family pair starts sounding interchangeable because purge insinuations can replace challenge calls without resistance.",
+        "repair_guidance": "Treat voice repair as choreography, not copyedit. Put threat-laced joking at the escalation beat, recover 'Performs status through immediate retaliation signals and public daring' in the hierarchy move, and let 'Intimacy appears as possessive loyalty tests among close allies' govern the vulnerable moment."
+    },
+    "role_context": "street hierarchy contests where face and deterrence are constantly tested",
+    "schema_version": "library.voice-archetype-record.v1",
+    "silence_behavior": "This voice goes quiet in order to destabilise the room before the next challenge or boast lands. The silence should sharpen the next move around threat-laced joking and maintain the record's own intimacy rule: 'Intimacy appears as possessive loyalty tests among close allies'.",
+    "status_behavior": "Performs status through immediate retaliation signals and public daring.",
+    "stress_shift": "Stress spikes into taunts, overpromises, and sudden status panic.",
+    "support_strength": "high"
 }
