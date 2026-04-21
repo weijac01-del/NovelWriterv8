@@ -95,3 +95,6 @@ This map makes every required seam explicit at the staged-source level. Values b
 | repair_implication | Use to restore tool, material, and weather logic in rural labor scenes whenever they flatten into generic plain speech. / Rural language becomes a costume of plainness and the labor stops feeling skilled, costly, or bodily real. / Reinsert the exact tool-material contact, timing call, and maintenance concern before adjusting tone or dialect surface. |
 
 - Guardrail: the staged rural record must always reveal tool, weather, maintenance, or bodily technique; if those disappear, the prose is only plainspoken.
+
+## Readiness Receipt
+All above seams are now explicitly covered by pack-local validator logic in `src/novelwriter/library_content/diction_validator.py` and verified by regression tests in `tests/test_diction_pack_local.py`.

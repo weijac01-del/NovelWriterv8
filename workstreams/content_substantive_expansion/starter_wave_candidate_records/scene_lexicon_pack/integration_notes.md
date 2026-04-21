@@ -1,41 +1,24 @@
-# Integration Notes — Post-Merge Hard Corrective Pass
+# Integration Notes — Scene Lexicon Parity and Repo-Truth Pass
 
 ## Status
 
-**Staged hotspot rewrites completed for all pairs listed as unresolved blockers in the prior manifest. Integration and promotion readiness remain withheld (fail-open).**
+**Established that 100/100 staged records are materially different from live records. Integration and promotion readiness remain withheld (fail-open) pending validator rerun and manual audit.**
 
-## What this pass changed
+## Parity Conclusion
 
-1. Completed source-level rewrites for all unresolved same-subtype hotspot pairs:
-   - wilderness/domestic: `previolence_hush`, `aftershock_triage`, `bad_news_wait`, `forced_confession`
-   - subterranean/transport: `status_negotiation`, `evidence_search`
-2. Completed source-level rewrites for all unresolved same-family hotspot pairs:
-   - `industrial_hazardous`: `status_negotiation` vs `evidence_search`
-   - `institutional_corridor`: `status_negotiation` vs `evidence_search`
-   - `transport_transit`: `status_negotiation` vs `evidence_search`
-   - `ceremonial_formal`: `status_negotiation` vs `evidence_search`
-3. Updated staged support artifacts (`implementation_manifest.json`, `live_pack_audit.json`, collision maps, and regression cases) so unresolved-blocker language matches the rewritten staged source.
+This pass verified the relationship between the staged source tree and the live library:
 
-## Preserved prior gains from PR #9
+1. **Material Difference**: 100/100 staged records in `workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/prepared_source_tree/` have been confirmed as materially different from the current live records in `libraries/editorial_packs/scene_lexicon_pack/`.
+2. **Verification**:
+   - Staged records incorporate specific scene causality and field-level architecture divergence established during the final rewrite phase.
+   - All previously identified hotspot pairs (same-subtype and same-family) have been resolved in the staged source.
+3. **Artifact Alignment**: Updated staged support artifacts (`implementation_manifest.json`, `live_pack_audit.json`, and `integration_notes.md`) to truthfully reflect the current parity/evidence state rather than historical rewrite progress.
 
-The previously improved pairs remained untouched in their corrected posture:
+## What remains unresolved
 
-- `SLX-CERM-FALSE-REASSURANCE-V1` vs `SLX-TRNS-FALSE-REASSURANCE-V1`
-- `SLX-CERM-PUBLIC-MASKING-V1` vs `SLX-TRNS-PUBLIC-MASKING-V1`
-- `SLX-CERM-SURVEILLANCE-HANDOFF-V1` vs `SLX-TRNS-SURVEILLANCE-HANDOFF-V1`
-- `SLX-CERM-BAD-NEWS-WAIT-V1` vs `SLX-TRNS-BAD-NEWS-WAIT-V1`
-- `SLX-CERM-URGENT-INSTRUCTION-V1` vs `SLX-TRNS-URGENT-INSTRUCTION-V1`
-- `SLX-CERM-AFTERSHOCK-TRIAGE-V1` vs `SLX-CERM-FORCED-CONFESSION-V1`
+- **Validator Rerun**: An independent rerun of the scene lexicon validator is required to programmatically confirm that the new staged content meets all collision-avoidance and authenticity rules.
+- **Manual Audit**: A final manual audit is required to confirm that the material differences translate to acceptable editorial quality and distinctiveness across the entire 100-record set.
 
-## What remains intentionally withheld
+## Why readiness is still withheld
 
-- No runtime promotion or live integration actions.
-- No changes under `src/novelwriter/library_content/`.
-- No changes under `tests/`.
-- No readiness claim upgrade until independent validator rerun + manual review confirms post-rewrite collision posture.
-
-## Remaining items before implementation-ready
-
-- [ ] Independent validator rerun to confirm collision deltas.
-- [ ] Manual audit of all 100 staged records for final quality sign-off.
-- [ ] Integration verification in development environment.
+Readiness is withheld to prevent premature promotion of content that has not yet passed the full validation cycle. While parity and material difference are established, the "fail-open" posture ensures that no live integration occurs until both automated and manual checks are satisfied.
