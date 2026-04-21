@@ -3,20 +3,7 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-<<<<<<< copilot/complete-diction-staging-package
-justification: "Staging-only corrective pass for diction_pack. This pass created the missing staging package artifacts, wrote a full 12-record prepared_source_tree under the workstream staging path, and added audit/collision/validator/regression documentation for later integration. No live source under libraries/editorial_packs/diction_pack, promoted runtime outputs, tests/, CURRENT_STATE, or content_pipeline docs were modified."
-related_code_paths:
-  - docs/status/DOC_IMPACT.yaml
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/README.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/implementation_manifest.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/live_pack_audit.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/collision_map.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/validator_design.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/integration_notes.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/test_regression_cases.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/prepared_source_tree/libraries/editorial_packs/diction_pack
-=======
-justification: "PR #7 deeper corrective pass updates staging-only scene_lexicon_pack records and staging audit/support artifacts. No live runtime, promotion outputs, docs/CURRENT_STATE.md, or docs/ACTIVE_ISSUES.md truth changed."
+justification: "Post-merge cleanup updated staged scene_lexicon_pack records and staging support artifacts only; no live runtime/promoted files or status-truth docs were changed."
 related_code_paths:
   - docs/status/DOC_IMPACT.yaml
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/live_pack_audit.json
@@ -26,4 +13,3 @@ related_code_paths:
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/subtype_collision_map.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/test_regression_cases.json
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack
->>>>>>> main

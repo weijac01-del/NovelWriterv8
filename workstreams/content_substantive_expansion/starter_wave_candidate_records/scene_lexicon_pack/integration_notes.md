@@ -1,24 +1,26 @@
-# Integration Notes — PR #7 Deeper Corrective Rewrite
+# Integration Notes — Post-Merge Cleanup After PR #7
 
 ## Status
 
-**Staged source correction complete. Integration and promotion claims remain withheld pending human review.**
+**Staged cleanup applied. Integration and promotion readiness remain withheld.**
 
-## What changed in this pass
+## What this cleanup changed
 
-1. Re-audited the full 100-record staged tree for deeper same-subtype and same-family shell reuse, not only for surface phrasing overlap.
-2. Rebuilt the records so the first usable move, verification failure, social leverage, continuity debt, repair route, and downstream editorial use differ by pair instead of following one reusable field choreography.
-3. Preserved the earlier honesty fixes: hotspot artifacts still fail open to manual review and readiness remains withheld.
-4. Updated the staging audit, collision maps, and regression basis to reflect the deeper corrective pass.
+1. Re-audited all 100 staged records for deep field choreography reuse (not noun-only overlap).
+2. Reworked the required merged hotspots directly, including:
+   - `SLX-CERM-FALSE-REASSURANCE-V1` vs `SLX-TRNS-FALSE-REASSURANCE-V1`
+   - `public_masking`, `surveillance_handoff`, `bad_news_wait`, `urgent_instruction` ceremonial/transit pairs
+   - strongest same-family merged pair `SLX-CERM-AFTERSHOCK-TRIAGE-V1` vs `SLX-CERM-FORCED-CONFESSION-V1`
+3. Updated staging audit/collision/regression artifacts to reflect the post-merge state truthfully.
 
 ## What remains out of scope
 
-- No live runtime files changed.
-- No promoted runtime outputs changed.
-- No tests were added or modified.
+- No runtime promotion or live integration actions.
+- No changes under `src/novelwriter/library_content/`.
+- No test-suite or validator implementation changes.
 
-## Readiness posture
+## Remaining blockers
 
-- Final staged rewrite: complete for staged-source corrective scope
-- Integration readiness: withheld pending human review
-- Promotion readiness: withheld pending human review and later live pass
+- High-similarity same-subtype lanes still exist (notably wilderness/domestic pairs).
+- High-similarity same-family status/evidence shells still exist across several families.
+- Additional staged rewrites are still required before integration readiness can be reconsidered.

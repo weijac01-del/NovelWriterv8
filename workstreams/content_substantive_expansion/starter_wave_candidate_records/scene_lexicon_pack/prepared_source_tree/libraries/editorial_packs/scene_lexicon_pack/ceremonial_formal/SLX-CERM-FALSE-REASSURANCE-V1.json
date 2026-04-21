@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-FALSE-REASSURANCE-V1",
-  "definition": "False reassurance in ceremonial-formal space should read as impossible to transplant because ritual sequence and witnessed legitimacy restrict improvisation changes the scene from the moment characters must safety claim must conflict with evidence and delay protective action.",
+  "definition": "Ceremonial-formal false reassurance is a legitimacy maneuver: a sanctioned comfort claim secures public compliance before proof can be lawfully raised, creating precedent debt rather than temporary calm.",
   "scene_family": "ceremonial_formal",
   "subtype": "false_reassurance",
   "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because safety claim must conflict with evidence and delay protective action.",
-  "narrative_function": "Bring this pair in once the scene needs safety claim must conflict with evidence and delay protective action but the room's real question is which participant can force action only because order legitimizes it. If the swap 'strip ceremony and observer legitimacy from the encounter' leaves the same outcome standing, the draft is still fake-portable.",
+  "narrative_function": "Use this pair when the scene must show public order outranking immediate verification. The first move is to lock sequence and witness assent; the first failure is that contradiction cannot be voiced without breach penalty.",
   "emotional_pressure_profile": {
-    "baseline": "Before anyone acts, the scene is already skewed: formal order lets one speaker hold the floor long enough to redirect response, challenging out of sequence creates its own public offense before truth can be checked, and which participant can force action only because order legitimizes it are all operating before the dialogue begins.",
+    "baseline": "Pressure starts as performative calm: everyone recognizes risk, but protocol makes contradiction punishable before it is hearable.",
     "escalation_triggers": [
-      "The scene stops being reversible when which participant can force action only because order legitimizes it decides who may press forward and who has to absorb the cost instead.",
-      "Another escalation comes from launch the comfort claim through formal order lets one speaker hold the floor long enough to redirect response so the wrong reassurance buys one usable beat because the opening tactic creates a debt no second beat can fully erase.",
-      "Escalation lands the moment turn order governs who can challenge whom breaks the clean plan somebody was relying on."
+      "Escalation begins when a ranked speaker invokes order to freeze cross-examination and collect public assent to the reassurance line.",
+      "Escalation deepens when a lower-ranked witness has evidence but speaking now would count as ceremonial breach rather than correction.",
+      "Escalation peaks when the room records assent, converting a doubtful claim into precedent memory that later actors must answer to."
     ],
     "release_valves": [
-      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers make proof stall because challenging out of sequence creates its own public offense before truth can be checked.",
-      "The only honest partial release is the one that admits what launch the comfort claim through formal order lets one speaker hold the floor long enough to redirect response so the wrong reassurance buys one usable beat already cost and then works around it."
+      "Partial release only occurs when an authorized procedural exception opens a sanctioned verification slot.",
+      "A second release valve is reputational triage: name the reassurance as provisional on record so future correction does not read as rebellion."
     ]
   },
   "sensory_channels": [
@@ -25,24 +25,24 @@
     "the moment the environment makes concessions become precedents under audience memory feel unavoidable"
   ],
   "action_affordances": [
-    "Start the scene where characters have to launch the comfort claim through formal order lets one speaker hold the floor long enough to redirect response so the wrong reassurance buys one usable beat, not where they merely describe the pressure.",
-    "The record fails if the draft skips the fact that make proof stall because challenging out of sequence creates its own public offense before truth can be checked.",
-    "The scene's turn should leave behind a concrete defect unless the draft can already rewrite the first reassurance beat so the first public beat must change who may challenge and who must stay silent instead of letting the lie sit in generic dialogue."
+    "Open with a legitimacy act (oath, decree, formal blessing) that makes the comfort claim procedurally binding for the next beat.",
+    "Force the first verification attempt to fail on protocol grounds, not on lack of facts.",
+    "End the beat with a recorded assent or silence ledger that creates precedent cost for later chapters."
   ],
   "interaction_affordances": [
-    "Let authority redistribute according to let the calmer speaker control timing because rank, witness memory, and sanctioned order decide who may force the next move.",
-    "Write one interaction pivot that only works because the room keeps asking which participant can force action only because order legitimizes it.",
-    "The social geometry is wrong unless the scene keeps proving that rank, witness memory, and sanctioned order decide who may force the next move."
+    "Leverage belongs to whoever controls speaking order, not whoever holds best evidence.",
+    "Allies can only challenge through sanctioned proxies, petitions, or delayed objections; direct interruption should worsen their position.",
+    "Witness memory becomes social leverage: everyone present can later cite who endorsed reassurance under ceremony."
   ],
   "continuity_risks": [
-    "The downstream book has to keep paying for this scene through the fact that track who trusted the lie and how audience memory turns this beat into precedent rather than private misjudgment later converts that trust into blame.",
-    "The story should still be able to verify that reassurance claim must be testable against later evidence.",
-    "The long tail of the scene should be trust placed in reassurance creates exposure liability, carried forward through audience memory turns this beat into precedent rather than private misjudgment."
+    "Precedent memory risk: later scenes must carry that public assent was logged under ritual authority.",
+    "Liability risk: characters who stayed silent to preserve order now own part of the resulting harm.",
+    "Governance drift risk: if later chapters allow casual correction without breach cost, this record becomes false-portable."
   ],
   "cliche_or_taboo_signals": [
-    "Reject the version that still reads like pep-talk reassurance with no contradiction cost in a version where private-feeling confrontation with no ritual legitimacy pressure.",
-    "The swap 'strip ceremony and observer legitimacy from the encounter' should break causality here. If it does not, the pair is still portable.",
-    "Watch for Cliche drift risk: comfort line that cannot be falsified plus private-feeling confrontation with no ritual legitimacy pressure; it usually means the draft forgot 'Do not treat false_reassurance as solved before turn order governs who can challenge whom is dramatized'."
+    "Taboo: private heart-to-heart reassurance that works even if ceremonial rank and speaking order are removed.",
+    "Taboo: contradiction appears and everyone freely pivots with no procedural objection or reputational toll.",
+    "Taboo: aftermath treats the reassurance as mere misunderstanding instead of precedent that had public endorsers."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Treat the record as broken if the family swap test leaves safety claim must conflict with evidence and delay protective action functioning the same way.",
-    "failure_if_ignored": "Unrepaired, the story will stop paying trust placed in reassurance creates exposure liability even though audience memory turns this beat into precedent rather than private misjudgment should still be carrying it.",
-    "repair_guidance": "Rewrite the beat flagged by 'Rewrite when the first decisive beat ignores that unsanctioned speech carries public breach cost while safety claim must conflict with evidence and delay protective action is still presented as solved'. Put the burden back on launch the comfort claim through formal order lets one speaker hold the floor long enough to redirect response so the wrong reassurance buys one usable beat and make proof stall because challenging out of sequence creates its own public offense before truth can be checked so the room, not just the wording, changes outcome."
+    "downstream_use": "Route to repair when reassurance succeeds without a legitimacy gate or when verification failure is emotional rather than procedural.",
+    "failure_if_ignored": "Ignoring this defect collapses ceremonial authority into generic dialogue, erasing breach cost and precedent memory.",
+    "repair_guidance": "Rewrite the first beat to include an explicit order-binding move, then add a failed challenge caused by protocol, and finally log who publicly assented or deferred."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Generated scene plans should keep which participant can force action only because order legitimizes it as the deciding question and should not flatten the beat into pep-talk reassurance with no contradiction cost in a version where private-feeling confrontation with no ritual legitimacy pressure."
+      "guidance": "Generate ceremonial beats as sequence-control events: reassurance is accepted because order compels assent before proof review."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Diagnostics must preserve the carry-forward burden described here: Downstream check for this pair: confirm reassurance claim must be testable against later evidence and show how concessions become precedents under audience memory altered later decisions."
+      "guidance": "Verify downstream chapters retain precedent memory (who assented, who was silenced, what correction route remained)."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Target the first paragraph that no longer proves launch the comfort claim through formal order lets one speaker hold the floor long enough to redirect response so the wrong reassurance buys one usable beat or make proof stall because challenging out of sequence creates its own public offense before truth can be checked. That is where portability usually sneaks back in."
+      "guidance": "Target scenes where contradiction appears but no procedural barrier or public-legitimacy cost blocks immediate correction."
     }
   ],
   "support_strength": "medium",
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Current pass for SLX-CERM-FALSE-REASSURANCE-V1: re-audited deeper shell reuse, then rewrote the record so the verification failure now turns on make proof stall because challenging out of sequence creates its own public offense before tru\u2026 and the downstream debt turns on track who trusted the lie and how audience memory turns this beat into precedent rather than p\u2026."
+    "notes": "Post-merge cleanup pass rewrote field architecture around public legitimacy, protocol failure, and precedent memory to eliminate reusable false-reassurance shell choreography."
   },
   "genre_overlays": [
     "literary_realism",

@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-PUBLIC-MASKING-V1",
-  "definition": "Public masking in transport-transit node should read as impossible to transplant because route clock and confined movement windows control escalation timing changes the scene from the moment characters must surface-safe behavior must conceal operational intent.",
+  "definition": "Transit public masking is crowd-flow camouflage: characters hide intent by blending with route behavior while using movement segmentation to prevent full-context scrutiny.",
   "scene_family": "transport_transit",
   "subtype": "public_masking",
   "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure; in this pair the space is load-bearing because surface-safe behavior must conceal operational intent.",
-  "narrative_function": "Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics. Here the scene only works once give the audience a plausible public story because departures, arrivals, and car splits let somebody exploit a short-lived movement window rewards the right surface performance and keep insiders from exposing the lie cleanly because the next stop, platform split, or closed door keeps the truth from being tested in the same beat both become visible on-page.",
+  "narrative_function": "Use when the scene forces a mask that survives only while bodies keep moving. The key burden is maintaining a plausible travel narrative across checkpoints.",
   "emotional_pressure_profile": {
     "baseline": "Baseline tension comes from departures, arrivals, and car splits let somebody exploit a short-lived movement window colliding with surface-safe behavior must conceal operational intent, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
@@ -25,14 +25,14 @@
     "the concrete trace that later allows the chapter to pay mask success/failure reassigns credibility later"
   ],
   "action_affordances": [
-    "The action field should open by proving that characters must give the audience a plausible public story because departures, arrivals, and car splits let somebody exploit a short-lived movement window rewards the right surface performance.",
-    "The next beat has to show that keep insiders from exposing the lie cleanly because the next stop, platform split, or closed door keeps the truth from being tested in the same beat.",
-    "The action line is not complete until the scene has forced a later rewrite target to rewrite the first cover-story beat until the rewrite must make the next threshold or departure change the outcome and makes the public script operational."
+    "Open with a plausible commuter/traveler behavior that grants passage through the first checkpoint.",
+    "Make first exposure risk operational: a transfer mismatch, fare anomaly, or wrong-platform linger that would trigger scrutiny.",
+    "End with segmented alibis spread across stops so no single witness owns the full timeline."
   ],
   "interaction_affordances": [
-    "If the exchange stays generic, the pair has failed; the real pressure source is that let the person who can satisfy the public script and the hidden aim win the exchange because the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure.",
-    "At least one beat should turn on what changes when the next stop arrives rather than on free-floating emotion.",
-    "The room should keep redistributing who may interrupt, overrule, or withdraw because the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure."
+    "Leverage comes from checkpoint familiarity (who knows inspection rhythms, blind cameras, and choke points).",
+    "Allies can protect the mask by distributing themselves across cars/platforms to normalize suspicious timing.",
+    "Opponents attack by forcing convergence—keeping parties in view long enough to collapse segmented cover stories."
   ],
   "continuity_risks": [
     "Do not let the aftermath erase the fact that carry the wrong public version forward so transit stores cost in missed windows, rotating witnesses, and the route that kept moving keeps turning the mask into future vulnerability.",
@@ -59,9 +59,9 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send this draft to repair if the first usable move can be transplanted out of transport-transit node without altering consequence.",
-    "failure_if_ignored": "Leaving the defect in place creates a false downstream world where public reading vs private intent divergence must be logged can vanish with no contradiction.",
-    "repair_guidance": "Repair this pair by making the next scene beat answer the rewrite must make the next threshold or departure change the outcome and by preserving public reading vs private intent divergence must be logged for later use."
+    "downstream_use": "Repair when masking can succeed without checkpoint behavior, segmented observation, or route-consistent cover actions.",
+    "failure_if_ignored": "Ignoring defect turns transit masking into static lying and drops movement-structured plausibility tests.",
+    "repair_guidance": "Add checkpoint-specific behavior tests and ensure cover story fragments are tied to stop-by-stop witness slices."
   },
   "downstream_uses": [
     {
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "PR #7 deeper corrective rewrite for SLX-TRNS-PUBLIC-MASKING-V1: rebuilt the record around pair-specific first-move, verification, leverage, continuity, repair, and downstream logic while preserving the earlier honesty downgrade on readiness. First move now centers on give the audience a plausible public story because departures, arrivals, and car splits l\u2026."
+    "notes": "Post-merge cleanup pass replaced shared masking shell with transit-specific checkpoint and segmented-witness architecture."
   },
   "genre_overlays": [
     "literary_realism",

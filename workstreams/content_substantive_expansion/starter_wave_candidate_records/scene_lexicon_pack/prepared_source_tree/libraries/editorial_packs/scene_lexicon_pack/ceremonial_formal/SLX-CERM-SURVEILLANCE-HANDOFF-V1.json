@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Surveillance handoff in ceremonial-formal space should read as impossible to transplant because ritual sequence and witnessed legitimacy restrict improvisation changes the scene from the moment characters must observation control transfer must own blind-window risk.",
+  "definition": "Ceremonial surveillance handoff is custodial transfer under protocol: oversight shifts through formal authority channels where chain-of-custody legitimacy matters as much as evidence itself.",
   "scene_family": "ceremonial_formal",
   "subtype": "surveillance_handoff",
   "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because observation control transfer must own blind-window risk.",
-  "narrative_function": "Bring this pair in once the scene needs observation control transfer must own blind-window risk but the room's real question is which participant can force action only because order legitimizes it. If the swap 'strip ceremony and observer legitimacy from the encounter' leaves the same outcome standing, the draft is still fake-portable.",
+  "narrative_function": "Use when scene objective is to force a recognized watcher transition. The failure mode is illegitimate handoff, not mere missed observation.",
   "emotional_pressure_profile": {
     "baseline": "Before anyone acts, the scene is already skewed: formal order lets one speaker hold the floor long enough to redirect response, challenging out of sequence creates its own public offense before truth can be checked, and which participant can force action only because order legitimizes it are all operating before the dialogue begins.",
     "escalation_triggers": [
@@ -25,14 +25,14 @@
     "the embodied sign that which participant can force action only because order legitimizes it has just shifted"
   ],
   "action_affordances": [
-    "Start the scene where characters have to decide where coverage overlaps or breaks because formal order lets one speaker hold the floor long enough to redirect response creates a dangerous transfer window, not where they merely describe the pressure.",
-    "The record fails if the draft skips the fact that keep the gap invisible in the moment because challenging out of sequence creates its own public offense before truth can be checked.",
-    "The scene's turn should leave behind a concrete defect unless the draft can already rewrite the transfer beat until the first public beat must change who may challenge and who must stay silent and makes the blind interval load-bearing."
+    "Start with explicit designation of watcher authority before any transfer occurs.",
+    "First failure should be credential/ritual invalidation (wrong witness rank, missing seal, unsanctioned relay).",
+    "Close with a documented custody shift that can later be challenged as valid or void."
   ],
   "interaction_affordances": [
-    "Let authority redistribute according to let the person who can define the handoff record control blame because rank, witness memory, and sanctioned order decide who may force the next move.",
-    "Write one interaction pivot that only works because the room keeps asking which participant can force action only because order legitimizes it.",
-    "The social geometry is wrong unless the scene keeps proving that rank, witness memory, and sanctioned order decide who may force the next move."
+    "Control sits with those who can certify legitimacy of transfer, including scribes and ritual officers.",
+    "Participants can stall handoff by demanding procedural completeness rather than disputing facts.",
+    "Social leverage comes from threat of declaring a transfer null and exposing all actions taken under it."
   ],
   "continuity_risks": [
     "The downstream book has to keep paying for this scene through the fact that carry the custody gap forward so audience memory turns this beat into precedent rather than private misjudgment keeps the missing interval materially arguable.",
@@ -59,9 +59,9 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Treat the record as broken if the family swap test leaves observation control transfer must own blind-window risk functioning the same way.",
-    "failure_if_ignored": "If ignored, later chapters will lie about how carry the custody gap forward so audience memory turns this beat into precedent rather than private misjudgment keeps the missing interval materially arguable.",
-    "repair_guidance": "Start repair at the first paragraph where the scene stops proving which participant can force action only because order legitimizes it. Rebuild it until the draft can rewrite the transfer beat until the first public beat must change who may challenge and who must stay silent and makes the blind interval load-bearing."
+    "downstream_use": "Repair when handoff is represented as casual info-sharing without legitimacy chain consequences.",
+    "failure_if_ignored": "Breaks continuity of who had sanctioned watch authority, weakening later accountability scenes.",
+    "repair_guidance": "Rebuild handoff as credentialed transfer with explicit legitimacy checks and recorded custody state."
   },
   "downstream_uses": [
     {
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "This PR #7 corrective pass rewrote SLX-CERM-SURVEILLANCE-HANDOFF-V1 after hotspot review showed shell reuse. The authored logic now turns on which participant can force action only because order legitimizes it, with pair-specific repair and downstream behavior replacing the earlier scaffold."
+    "notes": "Post-merge cleanup pass moved surveillance_handoff away from generic relay prose to ceremonial custody-legitimacy architecture."
   },
   "genre_overlays": [
     "literary_realism",

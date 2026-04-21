@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-STATUS-NEGOTIATION-V1",
-  "definition": "This pair stops being a noun-swapped shell when keep the new hierarchy unstable until it is ratified because challenging out of sequence creates its own public offense before truth can be checked and which participant can force action only because order legitimizes it decides whether the scene can stay stable.",
+  "definition": "Ceremonial status negotiation is rank repositioning through visible protocol acts: parties trade deference, recognition, and precedence rights under audience memory.",
   "scene_family": "ceremonial_formal",
   "subtype": "status_negotiation",
   "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because rank shift requires enforceable concession artifact.",
-  "narrative_function": "Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics. Here the scene only works once put a concession or proof token on the table because formal order lets one speaker hold the floor long enough to redirect response decides what rank movement even looks like and keep the new hierarchy unstable until it is ratified because challenging out of sequence creates its own public offense before truth can be checked both become visible on-page.",
+  "narrative_function": "Use when scene objective is to rebalance hierarchy without open revolt. The irreversible change is public precedence assignment, not private sentiment shift.",
   "emotional_pressure_profile": {
     "baseline": "Baseline tension comes from formal order lets one speaker hold the floor long enough to redirect response colliding with rank shift requires enforceable concession artifact, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
@@ -25,19 +25,19 @@
     "the moment the environment makes concessions become precedents under audience memory feel unavoidable"
   ],
   "action_affordances": [
-    "The action field should open by proving that characters must put a concession or proof token on the table because formal order lets one speaker hold the floor long enough to redirect response decides what rank movement even looks like.",
-    "The next beat has to show that keep the new hierarchy unstable until it is ratified because challenging out of sequence creates its own public offense before truth can be checked.",
-    "The action line is not complete until the scene has forced a later rewrite target to rewrite the concession beat until the first public beat must change who may challenge and who must stay silent and makes the new terms cost-bearing."
+    "Open with a precedence contest (seating, procession order, speaking sequence).",
+    "First failure is protocol misplay that publicly concedes rank.",
+    "Close with a ratified order change (or refusal) that later institutions must treat as reference."
   ],
   "interaction_affordances": [
-    "If the exchange stays generic, the pair has failed; the real pressure source is that let the side who makes retraction most expensive control the bargain because rank, witness memory, and sanctioned order decide who may force the next move.",
-    "At least one beat should turn on which participant can force action only because order legitimizes it rather than on free-floating emotion.",
-    "The room should keep redistributing who may interrupt, overrule, or withdraw because rank, witness memory, and sanctioned order decide who may force the next move."
+    "Leverage is symbolic but binding: titles, honorific grants, witness-visible concessions.",
+    "Negotiation tools are ritual gestures, sponsorship declarations, and reciprocal obligations.",
+    "Failure mode is humiliation on record, producing factional realignment debt."
   ],
   "continuity_risks": [
-    "Do not let the aftermath erase the fact that carry the ratified terms forward so audience memory turns this beat into precedent rather than private misjudgment keeps checking whether the status shift was real.",
-    "Continuity drifts if the narrative stops proving that concession artifact and invocation rights must be tracked.",
-    "A truthful aftermath keeps new precedent hardens future bargaining asymmetry live rather than treating the scene as disposable atmosphere."
+    "Precedence ledger must persist in future gatherings and decision rights.",
+    "Unresolved humiliation generates retaliatory coalition behavior.",
+    "If later chapters ignore witness memory of concessions, status logic collapses."
   ],
   "cliche_or_taboo_signals": [
     "Treat heated argument with no hierarchy term change in a version where private-feeling confrontation with no ritual legitimacy pressure as a hard regression signal.",
@@ -59,9 +59,9 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send this draft to repair if the first usable move can be transplanted out of ceremonial-formal space without altering consequence.",
-    "failure_if_ignored": "Unrepaired, the story will stop paying new precedent hardens future bargaining asymmetry even though audience memory turns this beat into precedent rather than private misjudgment should still be carrying it.",
-    "repair_guidance": "Rewrite the beat flagged by 'Rewrite when the first decisive beat ignores that unsanctioned speech carries public breach cost while rank shift requires enforceable concession artifact is still presented as solved'. Put the burden back on put a concession or proof token on the table because formal order lets one speaker hold the floor long enough to redirect response decides what rank movement even looks like and keep the new hierarchy unstable until it is ratified because challenging out of sequence creates its own public offense before truth can be checked so the room, not just the wording, changes outcome."
+    "downstream_use": "Repair when status negotiation is written as generic argument and not precedence transaction.",
+    "failure_if_ignored": "Future power scenes lack anchor events showing why hierarchy changed.",
+    "repair_guidance": "Add concrete precedence token exchange and record audience-observed concession terms."
   },
   "downstream_uses": [
     {
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Current pass for SLX-CERM-STATUS-NEGOTIATION-V1: re-audited deeper shell reuse, then rewrote the record so the verification failure now turns on keep the new hierarchy unstable until it is ratified because challenging out of sequence creat\u2026 and the downstream debt turns on carry the ratified terms forward so audience memory turns this beat into precedent rather than\u2026."
+    "notes": "Post-merge cleanup pass detached status_negotiation from evidence-search shell by centering precedence transactions and audience-memory rank debt."
   },
   "genre_overlays": [
     "literary_realism",

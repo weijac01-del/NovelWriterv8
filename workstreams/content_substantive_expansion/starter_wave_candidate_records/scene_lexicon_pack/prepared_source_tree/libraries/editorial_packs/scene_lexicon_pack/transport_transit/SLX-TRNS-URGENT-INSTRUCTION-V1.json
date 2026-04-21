@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-URGENT-INSTRUCTION-V1",
-  "definition": "This pair stops being a noun-swapped shell when make echo-back or comprehension partial because the next stop, platform split, or closed door keeps the truth from being tested in the same beat and what changes when the next stop arrives decides whether the scene can stay stable.",
+  "definition": "Transit urgent instruction is split-second routing under moving constraints: commands must account for vehicle state, stop windows, and crowd momentum.",
   "scene_family": "transport_transit",
   "subtype": "urgent_instruction",
   "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure; in this pair the space is load-bearing because time-critical instruction must survive receiver-specific reinterpretation.",
-  "narrative_function": "Bring this pair in once the scene needs time-critical instruction must survive receiver-specific reinterpretation but the room's real question is what changes when the next stop arrives. If the swap 'freeze events in a static room without arrivals/departures' leaves the same outcome standing, the draft is still fake-portable.",
+  "narrative_function": "Use when urgency depends on directing motion before a threshold passes. Distinct burden is whether instructions are executable in current segment geometry.",
   "emotional_pressure_profile": {
     "baseline": "Before anyone acts, the scene is already skewed: departures, arrivals, and car splits let somebody exploit a short-lived movement window, the next stop, platform split, or closed door keeps the truth from being tested in the same beat, and what changes when the next stop arrives are all operating before the dialogue begins.",
     "escalation_triggers": [
@@ -25,14 +25,14 @@
     "the concrete trace that later allows the chapter to pay misheard command branch creates future blame path"
   ],
   "action_affordances": [
-    "Start the scene where characters have to split the order into relay steps because departures, arrivals, and car splits let somebody exploit a short-lived movement window prevents one clean command from landing everywhere, not where they merely describe the pressure.",
-    "The record fails if the draft skips the fact that make echo-back or comprehension partial because the next stop, platform split, or closed door keeps the truth from being tested in the same beat.",
-    "The scene's turn should leave behind a concrete defect unless the draft can already rewrite the first relay failure until the rewrite must make the next threshold or departure change the outcome and makes translation rather than volume decide success."
+    "Open with a command tied to an immediate movement threshold (brace now, exit this door, change platform before closure).",
+    "First failure is physical non-executability: instruction arrives too late for current speed, door state, or crowd density.",
+    "End with measurable movement outcome (successful reroute, trampling risk, stranded group) tied to instruction timing."
   ],
   "interaction_affordances": [
-    "Let authority redistribute according to let the best translator rather than the loudest speaker control compliance because the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure.",
-    "Write one interaction pivot that only works because the room keeps asking what changes when the next stop arrives.",
-    "The social geometry is wrong unless the scene keeps proving that the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure."
+    "Leverage belongs to whoever can convert instructions into coordinated motion (crew authority, local route expertise, crowd trust).",
+    "Competing instructions create branching flows; scene should track which cohort follows which voice.",
+    "Witness churn means command credibility must be re-earned at each node."
   ],
   "continuity_risks": [
     "The downstream book has to keep paying for this scene through the fact that carry the misheard branch forward so transit stores cost in missed windows, rotating witnesses, and the route that kept moving keeps charging the wrong relay decision.",
@@ -59,9 +59,9 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Treat the record as broken if the family swap test leaves time-critical instruction must survive receiver-specific reinterpretation functioning the same way.",
-    "failure_if_ignored": "Leaving the defect in place creates a false downstream world where command transmission chain must remain auditable can vanish with no contradiction.",
-    "repair_guidance": "Repair this pair by making the next scene beat answer the rewrite must make the next threshold or departure change the outcome and by preserving command transmission chain must remain auditable for later use."
+    "downstream_use": "Repair when urgent instruction is detached from moving-threshold executability.",
+    "failure_if_ignored": "Removes causal link between instruction timing and movement outcome, flattening transit urgency.",
+    "repair_guidance": "Bind each instruction to a concrete threshold and show whether recipients could physically comply in time."
   },
   "downstream_uses": [
     {
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "PR #7 deeper corrective rewrite for SLX-TRNS-URGENT-INSTRUCTION-V1: rebuilt the record around pair-specific first-move, verification, leverage, continuity, repair, and downstream logic while preserving the earlier honesty downgrade on readiness. First move now centers on split the order into relay steps because departures, arrivals, and car splits let somebod\u2026."
+    "notes": "Post-merge cleanup pass replaced shared urgent-instruction chassis with movement-threshold executability architecture."
   },
   "genre_overlays": [
     "literary_realism",

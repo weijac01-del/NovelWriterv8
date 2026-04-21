@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-FALSE-REASSURANCE-V1",
-  "definition": "Write false reassurance in transport-transit node as a scene where launch the comfort claim through departures, arrivals, and car splits let somebody exploit a short-lived movement window so the wrong reassurance buys one usable beat; otherwise the family burden never actually changes outcome.",
+  "definition": "Transport-transit false reassurance is a movement trap: a comfort claim is timed to a route window so people keep moving past the last easy verification point.",
   "scene_family": "transport_transit",
   "subtype": "false_reassurance",
   "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure; in this pair the space is load-bearing because safety claim must conflict with evidence and delay protective action.",
-  "narrative_function": "Bring this pair in once the scene needs safety claim must conflict with evidence and delay protective action but the room's real question is what changes when the next stop arrives. If the swap 'freeze events in a static room without arrivals/departures' leaves the same outcome standing, the draft is still fake-portable.",
+  "narrative_function": "Use when reassurance must weaponize timetable pressure. The first move is to keep bodies in motion toward a threshold; the first failure is that evidence cannot be checked before doors, gates, or departures close.",
   "emotional_pressure_profile": {
-    "baseline": "Before anyone acts, the scene is already skewed: departures, arrivals, and car splits let somebody exploit a short-lived movement window, the next stop, platform split, or closed door keeps the truth from being tested in the same beat, and what changes when the next stop arrives are all operating before the dialogue begins.",
+    "baseline": "Pressure begins as kinetic urgency: people must choose while changing platforms, boarding, or transferring with incomplete certainty.",
     "escalation_triggers": [
-      "Escalation lands the moment choices become irreversible at stop thresholds breaks the clean plan somebody was relying on.",
-      "A second spike arrives when exit/interrupt options depend on carriage geometry exposes the real cost of pretending this scene can stay generic.",
-      "The peak is when witness set rotates by route timing makes the scene's decision survive into later chapters whether the characters like it or not."
+      "Escalation starts when the reassurance line buys just enough compliance to cross a gate or board the wrong segment.",
+      "Escalation sharpens when witness sets rotate at stops, so the people who heard the first claim are no longer co-located to compare notes.",
+      "Escalation peaks when the missed window stores cost in distance, fare class, or forced disembarkation."
     ],
     "release_valves": [
-      "Relief is only credible after someone changes tactics in direct response to what changes when the next stop arrives rather than to generic emotion.",
-      "A release valve appears when the scene stops hiding behind atmosphere and explicitly answers make proof stall because the next stop, platform split, or closed door keeps the truth from being tested in the same beat."
+      "Relief comes only through interception at a later node (dispatch call, platform hold, emergency stop).",
+      "A weaker valve is route improvisation that recovers safety but cannot erase schedule, exposure, or witness-rotation cost."
     ]
   },
   "sensory_channels": [
@@ -25,24 +25,24 @@
     "the concrete trace that later allows the chapter to pay trust placed in reassurance creates exposure liability"
   ],
   "action_affordances": [
-    "Start the scene where characters have to launch the comfort claim through departures, arrivals, and car splits let somebody exploit a short-lived movement window so the wrong reassurance buys one usable beat, not where they merely describe the pressure.",
-    "The record fails if the draft skips the fact that make proof stall because the next stop, platform split, or closed door keeps the truth from being tested in the same beat.",
-    "The scene's turn should leave behind a concrete defect unless the draft can already rewrite the first reassurance beat so the rewrite must make the next threshold or departure change the outcome instead of letting the lie sit in generic dialogue."
+    "Stage the first move at a threshold (closing doors, final boarding call, transfer countdown), not in static conversation space.",
+    "Make first verification failure temporal: the check exists but is now unreachable before movement commits the group.",
+    "Conclude with transit-stored debt (missed connection, stranded ally, redirected cargo/person) that later chapters must repay."
   ],
   "interaction_affordances": [
-    "Let authority redistribute according to let the calmer speaker control timing because the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure.",
-    "Write one interaction pivot that only works because the room keeps asking what changes when the next stop arrives.",
-    "The social geometry is wrong unless the scene keeps proving that the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure."
+    "Leverage belongs to whoever controls movement access: tickets, gates, door timing, or route knowledge.",
+    "Social pressure comes from rotating witnesses; each segment hears only part of the truth, allowing selective storytelling.",
+    "Characters can force compliance by framing hesitation as missed-window harm to others."
   ],
   "continuity_risks": [
-    "The downstream book has to keep paying for this scene through the fact that track who trusted the lie and how transit stores cost in missed windows, rotating witnesses, and the route that kept moving later converts that trust into blame.",
-    "The story should still be able to verify that reassurance claim must be testable against later evidence.",
-    "The long tail of the scene should be trust placed in reassurance creates exposure liability, carried forward through transit stores cost in missed windows, rotating witnesses, and the route that kept moving."
+    "Route debt risk: later chapters must carry the exact missed window and resulting option loss.",
+    "Witness-fragment risk: testimony is split across vehicles/stops, enabling contradictory recollections that must be reconciled.",
+    "Transit-cost risk: reassurance fallout persists as fares, delays, reroutes, or exposure created by forced movement."
   ],
   "cliche_or_taboo_signals": [
-    "Reject the version that still reads like pep-talk reassurance with no contradiction cost in a version where an off-route conversation where timing stakes stay unchanged.",
-    "The swap 'freeze events in a static room without arrivals/departures' should break causality here. If it does not, the pair is still portable.",
-    "Watch for Cliche drift risk: comfort line that cannot be falsified plus an off-route conversation where timing stakes stay unchanged; it usually means the draft forgot 'Do not treat false_reassurance as solved before choices become irreversible at stop thresholds is dramatized'."
+    "Taboo: reassurance scene could occur unchanged in a living room with no threshold timing.",
+    "Taboo: contradiction appears but nothing is lost by pausing to verify before moving.",
+    "Taboo: aftermath ignores witness rotation and treats everyone as if they observed the same beat."
   ],
   "linked_constructs": [
     {
@@ -59,22 +59,22 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Treat the record as broken if the family swap test leaves safety claim must conflict with evidence and delay protective action functioning the same way.",
-    "failure_if_ignored": "Leaving the defect in place creates a false downstream world where reassurance claim must be testable against later evidence can vanish with no contradiction.",
-    "repair_guidance": "Repair this pair by making the next scene beat answer the rewrite must make the next threshold or departure change the outcome and by preserving reassurance claim must be testable against later evidence for later use."
+    "downstream_use": "Route to repair when the reassurance beat lacks threshold timing or when movement commitment does not change available options.",
+    "failure_if_ignored": "Ignoring this defect turns transit pressure into decorative backdrop and removes route-window causality.",
+    "repair_guidance": "Anchor the reassurance at a closing window, force a missed verification due to movement, then log concrete transit-stored cost."
   },
   "downstream_uses": [
     {
       "use_case": "scene_engine_prompt_shaping",
-      "guidance": "Prompt shaping must preserve how characters launch the comfort claim through departures, arrivals, and car splits let somebody exploit a short-lived movement window so the wrong reassurance buys one usable beat and then run into make proof stall because the next stop, platform split, or closed door keeps the truth from being tested in the same beat."
+      "guidance": "Prompt for threshold-bound beats where reassurance advances people past a check they cannot revisit without penalty."
     },
     {
       "use_case": "continuity_diagnostics",
-      "guidance": "Continuity review should fail when later chapters stop paying trust placed in reassurance creates exposure liability or forget that transit stores cost in missed windows, rotating witnesses, and the route that kept moving stored this scene's cost."
+      "guidance": "Track missed windows, rotated witnesses, and forced reroutes as durable continuity obligations."
     },
     {
       "use_case": "editorial_revision_targeting",
-      "guidance": "Editorial revision should inspect the locus where the rewrite must make the next threshold or departure change the outcome ought to be changing the scene but currently is not."
+      "guidance": "Flag any transit reassurance beat where pausing for verification would not materially change outcome."
     }
   ],
   "support_strength": "medium",
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "PR #7 deeper corrective rewrite for SLX-TRNS-FALSE-REASSURANCE-V1: rebuilt the record around pair-specific first-move, verification, leverage, continuity, repair, and downstream logic while preserving the earlier honesty downgrade on readiness. First move now centers on launch the comfort claim through departures, arrivals, and car splits let somebody exploi\u2026."
+    "notes": "Post-merge cleanup pass rebuilt architecture around route windows, threshold lock-in, rotating witnesses, and transit-stored debt so it cannot reuse ceremonial-formal false-reassurance scaffolds."
   },
   "genre_overlays": [
     "literary_realism",

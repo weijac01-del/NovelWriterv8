@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-BAD-NEWS-WAIT-V1",
-  "definition": "In ceremonial-formal space scenes, bad-news wait only becomes pair-specific when make somebody commit before certainty arrives because formal order lets one speaker hold the floor long enough to redirect response keeps the answer just out of reach and the deciding question becomes which participant can force action only because order legitimizes it.",
+  "definition": "Ceremonial bad-news wait is sanctioned delay before public disclosure: people are forced to hold truth until protocol allows announcement, trading compassion for order stability.",
   "scene_family": "ceremonial_formal",
   "subtype": "bad_news_wait",
   "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because decisions under informational lag must carry real cost.",
-  "narrative_function": "Use this record when a draft starts sounding like atmosphere-only waiting with no consequential choices in a version where private-feeling confrontation with no ritual legitimacy pressure. The fix is not more setting nouns; the fix is that turn order governs who can challenge whom and unsanctioned speech carries public breach cost must decide what the next usable move costs.",
+  "narrative_function": "Use when the scene must force characters to maintain form while carrying known harm. Distinct burden is the ethics of authorized silence under witness scrutiny.",
   "emotional_pressure_profile": {
     "baseline": "The pair begins under strain because ritual sequence and witnessed legitimacy restrict improvisation and because delay confirmation long enough to matter because challenging out of sequence creates its own public offense before truth can be checked is already waiting in the structure of the room.",
     "escalation_triggers": [
@@ -25,14 +25,14 @@
     "the moment the environment makes concessions become precedents under audience memory feel unavoidable"
   ],
   "action_affordances": [
-    "The opening usable move should make somebody commit before certainty arrives because formal order lets one speaker hold the floor long enough to redirect response keeps the answer just out of reach.",
-    "Verification pressure belongs in the body of the scene: delay confirmation long enough to matter because challenging out of sequence creates its own public offense before truth can be checked.",
-    "The payoff beat should expose why editors will need to rewrite the earliest pre-confirmation choice until the first public beat must change who may challenge and who must stay silent rather than leaving the wait atmospheric."
+    "Begin with explicit instruction or custom requiring delayed disclosure until proper sequence.",
+    "First failure manifests as breach temptation: someone almost tells early but is blocked by role duty or ceremony timing.",
+    "Close by recording who enforced silence and who absorbed avoidable harm because of it."
   ],
   "interaction_affordances": [
-    "Social leverage here should come from the fact that let the person who can force a pre-confirmation decision control the room because rank, witness memory, and sanctioned order decide who may force the next move.",
-    "The scene becomes pair-specific once somebody realizes that the deciding question is which participant can force action only because order legitimizes it.",
-    "Interaction should stay tied to the environment by showing that rank, witness memory, and sanctioned order decide who may force the next move."
+    "Status hierarchy determines who is allowed to know, who may speak, and who must perform calm.",
+    "Characters bargain over disclosure timing by invoking precedent and institutional fallout, not convenience.",
+    "Witnesses evaluate loyalty through composure under withheld truth, creating long-term alliance consequences."
   ],
   "continuity_risks": [
     "Carry this pair forward by keeping visible that carry the promises made in ignorance so audience memory turns this beat into precedent rather than private misjudgment keeps charging interest on them.",
@@ -59,9 +59,9 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Repair is required whenever the writer can delete the family mechanic and still preserve which participant can force action only because order legitimizes it as the same deciding question.",
-    "failure_if_ignored": "Unrepaired, the story will stop paying uncertainty commitments must be honored or broken later even though audience memory turns this beat into precedent rather than private misjudgment should still be carrying it.",
-    "repair_guidance": "Rewrite the beat flagged by 'Rewrite when the first decisive beat ignores that unsanctioned speech carries public breach cost while decisions under informational lag must carry real cost is still presented as solved'. Put the burden back on make somebody commit before certainty arrives because formal order lets one speaker hold the floor long enough to redirect response keeps the answer just out of reach and delay confirmation long enough to matter because challenging out of sequence creates its own public offense before truth can be checked so the room, not just the wording, changes outcome."
+    "downstream_use": "Repair when wait beat lacks sanctioned silence rules or when disclosure timing has no governance consequences.",
+    "failure_if_ignored": "Future chapters lose moral and political debt created by ordered delay.",
+    "repair_guidance": "Add protocol-bound delay mechanism and ensure disclosure timing alters reputations and obligations."
   },
   "downstream_uses": [
     {
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Current pass for SLX-CERM-BAD-NEWS-WAIT-V1: re-audited deeper shell reuse, then rewrote the record so the verification failure now turns on delay confirmation long enough to matter because challenging out of sequence creates its own p\u2026 and the downstream debt turns on carry the promises made in ignorance so audience memory turns this beat into precedent rather \u2026."
+    "notes": "Post-merge cleanup pass rebuilt bad_news_wait around sanctioned silence and order-vs-compassion debt."
   },
   "genre_overlays": [
     "literary_realism",

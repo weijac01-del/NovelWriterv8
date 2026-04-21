@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-URGENT-INSTRUCTION-V1",
-  "definition": "In ceremonial-formal space scenes, urgent instruction only becomes pair-specific when split the order into relay steps because formal order lets one speaker hold the floor long enough to redirect response prevents one clean command from landing everywhere and the deciding question becomes which participant can force action only because order legitimizes it.",
+  "definition": "Ceremonial urgent instruction is emergency direction constrained by rank and rite: fast orders must still pass through sanctioned channels to be obeyable.",
   "scene_family": "ceremonial_formal",
   "subtype": "urgent_instruction",
   "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because time-critical instruction must survive receiver-specific reinterpretation.",
-  "narrative_function": "Bring this pair in once the scene needs time-critical instruction must survive receiver-specific reinterpretation but the room's real question is which participant can force action only because order legitimizes it. If the swap 'strip ceremony and observer legitimacy from the encounter' leaves the same outcome standing, the draft is still fake-portable.",
+  "narrative_function": "Use when urgency collides with protocol. The scene forces a choice between lawful command path and speed, with legitimacy loss as the penalty for bypass.",
   "emotional_pressure_profile": {
     "baseline": "Before anyone acts, the scene is already skewed: formal order lets one speaker hold the floor long enough to redirect response, challenging out of sequence creates its own public offense before truth can be checked, and which participant can force action only because order legitimizes it are all operating before the dialogue begins.",
     "escalation_triggers": [
@@ -25,14 +25,14 @@
     "the moment the environment makes concessions become precedents under audience memory feel unavoidable"
   ],
   "action_affordances": [
-    "Start the scene where characters have to split the order into relay steps because formal order lets one speaker hold the floor long enough to redirect response prevents one clean command from landing everywhere, not where they merely describe the pressure.",
-    "The record fails if the draft skips the fact that make echo-back or comprehension partial because challenging out of sequence creates its own public offense before truth can be checked.",
-    "The scene's turn should leave behind a concrete defect unless the draft can already rewrite the first relay failure until the first public beat must change who may challenge and who must stay silent and makes translation rather than volume decide success."
+    "Open by identifying who is authorized to issue immediate directives in this ritual context.",
+    "First failure is command latency caused by required confirmation, countersign, or ritual wording.",
+    "Conclude with either sanctioned acceleration (exception invoked) or costly delay that preserves legitimacy."
   ],
   "interaction_affordances": [
-    "Let authority redistribute according to let the best translator rather than the loudest speaker control compliance because rank, witness memory, and sanctioned order decide who may force the next move.",
-    "Write one interaction pivot that only works because the room keeps asking which participant can force action only because order legitimizes it.",
-    "The social geometry is wrong unless the scene keeps proving that rank, witness memory, and sanctioned order decide who may force the next move."
+    "Influence comes from command legitimacy, not volume or panic.",
+    "Subordinates can resist unsafe orders by demanding proper authority markers.",
+    "Observers convert command irregularities into later political ammunition."
   ],
   "continuity_risks": [
     "The downstream book has to keep paying for this scene through the fact that carry the misheard branch forward so audience memory turns this beat into precedent rather than private misjudgment keeps charging the wrong relay decision.",
@@ -59,9 +59,9 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Treat the record as broken if the family swap test leaves time-critical instruction must survive receiver-specific reinterpretation functioning the same way.",
-    "failure_if_ignored": "Unrepaired, the story will stop paying misheard command branch creates future blame path even though audience memory turns this beat into precedent rather than private misjudgment should still be carrying it.",
-    "repair_guidance": "Rewrite the beat flagged by 'Rewrite when the first decisive beat ignores that unsanctioned speech carries public breach cost while time-critical instruction must survive receiver-specific reinterpretation is still presented as solved'. Put the burden back on split the order into relay steps because formal order lets one speaker hold the floor long enough to redirect response prevents one clean command from landing everywhere and make echo-back or comprehension partial because challenging out of sequence creates its own public offense before truth can be checked so the room, not just the wording, changes outcome."
+    "downstream_use": "Repair when urgent instruction behaves like generic shouting and not authority-gated command execution.",
+    "failure_if_ignored": "Later obedience patterns become inconsistent because command legitimacy groundwork is missing.",
+    "repair_guidance": "Define authority gate, show latency/failure at that gate, and record who accepted or contested emergency override."
   },
   "downstream_uses": [
     {
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Current pass for SLX-CERM-URGENT-INSTRUCTION-V1: re-audited deeper shell reuse, then rewrote the record so the verification failure now turns on make echo-back or comprehension partial because challenging out of sequence creates its own pu\u2026 and the downstream debt turns on carry the misheard branch forward so audience memory turns this beat into precedent rather tha\u2026."
+    "notes": "Post-merge cleanup pass reframed urgent_instruction around authority gates and emergency override legitimacy costs."
   },
   "genre_overlays": [
     "literary_realism",

@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-PUBLIC-MASKING-V1",
-  "definition": "The non-portable version of public masking here is the one where formal order lets one speaker hold the floor long enough to redirect response shapes the first move, keep insiders from exposing the lie cleanly because challenging out of sequence creates its own public offense before truth can be checked shapes the second, and which participant can force action only because order legitimizes it settles the result.",
+  "definition": "Ceremonial public masking is reputation governance: characters preserve institutional legitimacy by performing an approved public script while hiding breach signals in plain sight.",
   "scene_family": "ceremonial_formal",
   "subtype": "public_masking",
   "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because surface-safe behavior must conceal operational intent.",
-  "narrative_function": "Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics. Here the scene only works once give the audience a plausible public story because formal order lets one speaker hold the floor long enough to redirect response rewards the right surface performance and keep insiders from exposing the lie cleanly because challenging out of sequence creates its own public offense before truth can be checked both become visible on-page.",
+  "narrative_function": "Use when scene intent is to force a legitimacy-preserving façade, not just concealment. The subtype burden is who must publicly validate the mask and what precedent that validation creates.",
   "emotional_pressure_profile": {
     "baseline": "Baseline tension comes from formal order lets one speaker hold the floor long enough to redirect response colliding with surface-safe behavior must conceal operational intent, which means even calm beats are already loading future cost.",
     "escalation_triggers": [
@@ -25,14 +25,14 @@
     "the moment the environment makes concessions become precedents under audience memory feel unavoidable"
   ],
   "action_affordances": [
-    "The action field should open by proving that characters must give the audience a plausible public story because formal order lets one speaker hold the floor long enough to redirect response rewards the right surface performance.",
-    "The next beat has to show that keep insiders from exposing the lie cleanly because challenging out of sequence creates its own public offense before truth can be checked.",
-    "The action line is not complete until the scene has forced a later rewrite target to rewrite the first cover-story beat until the first public beat must change who may challenge and who must stay silent and makes the public script operational."
+    "Begin with role-assigned script performance (toast, statement, blessing) that crowds can audit for compliance.",
+    "Make failure first appear as protocol mismatch (wrong title, omitted acknowledgment, improper sequence) rather than emotional tell.",
+    "Lock outcome through official acknowledgement that cements the masked version as the temporary public record."
   ],
   "interaction_affordances": [
-    "If the exchange stays generic, the pair has failed; the real pressure source is that let the person who can satisfy the public script and the hidden aim win the exchange because rank, witness memory, and sanctioned order decide who may force the next move.",
-    "At least one beat should turn on which participant can force action only because order legitimizes it rather than on free-floating emotion.",
-    "The room should keep redistributing who may interrupt, overrule, or withdraw because rank, witness memory, and sanctioned order decide who may force the next move."
+    "Power belongs to script arbiters (masters of ceremony, clerks, ranking elders), not merely good liars.",
+    "Counterplay requires procedural judo: asking clarifying ritual questions that expose inconsistency without open accusation.",
+    "Spectators are memory amplifiers; every public nod becomes future leverage for allies or rivals."
   ],
   "continuity_risks": [
     "Do not let the aftermath erase the fact that carry the wrong public version forward so audience memory turns this beat into precedent rather than private misjudgment keeps turning the mask into future vulnerability.",
@@ -59,9 +59,9 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send this draft to repair if the first usable move can be transplanted out of ceremonial-formal space without altering consequence.",
-    "failure_if_ignored": "Unrepaired, the story will stop paying mask success/failure reassigns credibility later even though audience memory turns this beat into precedent rather than private misjudgment should still be carrying it.",
-    "repair_guidance": "Rewrite the beat flagged by 'Rewrite when the first decisive beat ignores that unsanctioned speech carries public breach cost while surface-safe behavior must conceal operational intent is still presented as solved'. Put the burden back on give the audience a plausible public story because formal order lets one speaker hold the floor long enough to redirect response rewards the right surface performance and keep insiders from exposing the lie cleanly because challenging out of sequence creates its own public offense before truth can be checked so the room, not just the wording, changes outcome."
+    "downstream_use": "Repair when masking is treated as private deception instead of publicly ratified script management.",
+    "failure_if_ignored": "If ignored, later status conflicts lose their documented public baseline and feel retrofitted.",
+    "repair_guidance": "Insert explicit role-script constraints, then show how official acknowledgment hardens the mask into precedent."
   },
   "downstream_uses": [
     {
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Current pass for SLX-CERM-PUBLIC-MASKING-V1: re-audited deeper shell reuse, then rewrote the record so the verification failure now turns on keep insiders from exposing the lie cleanly because challenging out of sequence creates its ow\u2026 and the downstream debt turns on carry the wrong public version forward so audience memory turns this beat into precedent rathe\u2026."
+    "notes": "Post-merge cleanup pass shifted public_masking architecture to script arbitration and public-record ratification, replacing reusable generic shell language."
   },
   "genre_overlays": [
     "literary_realism",

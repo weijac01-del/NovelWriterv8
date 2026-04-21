@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-FORCED-CONFESSION-V1",
-  "definition": "The non-portable version of forced confession here is the one where formal order lets one speaker hold the floor long enough to redirect response shapes the first move, make sincerity impossible to test cleanly because challenging out of sequence creates its own public offense before truth can be checked shapes the second, and which participant can force action only because order legitimizes it settles the result.",
+  "definition": "Ceremonial forced confession is compelled admission under legitimized questioning where refusal itself becomes punishable public defiance.",
   "scene_family": "ceremonial_formal",
   "subtype": "forced_confession",
   "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because speech is extracted by leverage under constrained alternatives.",
-  "narrative_function": "Use this record when a draft starts sounding like therapeutic release masquerading as coercion in a version where private-feeling confrontation with no ritual legitimacy pressure. The fix is not more setting nouns; the fix is that turn order governs who can challenge whom and unsanctioned speech carries public breach cost must decide what the next usable move costs.",
+  "narrative_function": "Use when the scene forces truth extraction through sanctioned authority, not private intimidation. The irreversible change is confession entering official memory with enforceable consequences.",
   "emotional_pressure_profile": {
     "baseline": "The pair begins under strain because ritual sequence and witnessed legitimacy restrict improvisation and because make sincerity impossible to test cleanly because challenging out of sequence creates its own public offense before truth can be checked is already waiting in the structure of the room.",
     "escalation_triggers": [
@@ -25,14 +25,14 @@
     "the moment the environment makes concessions become precedents under audience memory feel unavoidable"
   ],
   "action_affordances": [
-    "The opening usable move should close the speaker's cleaner exits by turning formal order lets one speaker hold the floor long enough to redirect response into leverage instead of threat display.",
-    "Verification pressure belongs in the body of the scene: make sincerity impossible to test cleanly because challenging out of sequence creates its own public offense before truth can be checked.",
-    "The payoff beat should expose why editors will need to rewrite the coercive exchange until the first public beat must change who may challenge and who must stay silent and changes the price of silence."
+    "Open with lawful demand format that limits refusal options.",
+    "First failure is a confession attempt invalidated for improper form, forcing restatement under stricter terms.",
+    "Close with accepted confession language that binds penalties, reparations, or vows."
   ],
   "interaction_affordances": [
-    "Social leverage here should come from the fact that put pressure on the listener's alternatives because rank, witness memory, and sanctioned order decide who may force the next move decides whether silence can survive.",
-    "The scene becomes pair-specific once somebody realizes that the deciding question is which participant can force action only because order legitimizes it.",
-    "Interaction should stay tied to the environment by showing that rank, witness memory, and sanctioned order decide who may force the next move."
+    "Questioning authority controls admissibility and can redefine what counts as evasion.",
+    "Confessor seeks damage control through wording that narrows scope while preserving compliance.",
+    "Audience reaction determines whether confession restores order or triggers legitimacy crisis."
   ],
   "continuity_risks": [
     "Carry this pair forward by keeping visible that carry forward the admission terms so audience memory turns this beat into precedent rather than private misjudgment keeps the confession weaponizable.",
@@ -59,9 +59,9 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Repair is required whenever the writer can delete the family mechanic and still preserve which participant can force action only because order legitimizes it as the same deciding question.",
-    "failure_if_ignored": "Unrepaired, the story will stop paying confession terms create repayable or weaponizable obligation even though audience memory turns this beat into precedent rather than private misjudgment should still be carrying it.",
-    "repair_guidance": "Rewrite the beat flagged by 'Rewrite when the first decisive beat ignores that unsanctioned speech carries public breach cost while speech is extracted by leverage under constrained alternatives is still presented as solved'. Put the burden back on close the speaker's cleaner exits by turning formal order lets one speaker hold the floor long enough to redirect response into leverage instead of threat display and make sincerity impossible to test cleanly because challenging out of sequence creates its own public offense before truth can be checked so the room, not just the wording, changes outcome."
+    "downstream_use": "Repair when confession is obtained through generic emotional pressure without admissibility structure.",
+    "failure_if_ignored": "Confession consequences later feel arbitrary because no official memory entry was established.",
+    "repair_guidance": "Rebuild interrogation as sanctioned format with admissibility stakes and recorded consequence terms."
   },
   "downstream_uses": [
     {
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Current pass for SLX-CERM-FORCED-CONFESSION-V1: re-audited deeper shell reuse, then rewrote the record so the verification failure now turns on make sincerity impossible to test cleanly because challenging out of sequence creates its own \u2026 and the downstream debt turns on carry forward the admission terms so audience memory turns this beat into precedent rather tha\u2026."
+    "notes": "Post-merge cleanup pass rewired forced_confession around admissibility and official-memory binding to separate it from same-family triage and negotiation shells."
   },
   "genre_overlays": [
     "literary_realism",

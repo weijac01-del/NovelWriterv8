@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-BAD-NEWS-WAIT-V1",
-  "definition": "This pair stops being a noun-swapped shell when delay confirmation long enough to matter because the next stop, platform split, or closed door keeps the truth from being tested in the same beat and what changes when the next stop arrives decides whether the scene can stay stable.",
+  "definition": "Transit bad-news wait is delay under motion: truth is withheld until arrival, connection, or safe stop because disclosure mid-route would trigger dangerous or irreversible movement reactions.",
   "scene_family": "transport_transit",
   "subtype": "bad_news_wait",
   "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure; in this pair the space is load-bearing because decisions under informational lag must carry real cost.",
-  "narrative_function": "Use this record when a draft starts sounding like atmosphere-only waiting with no consequential choices in a version where an off-route conversation where timing stakes stay unchanged. The fix is not more setting nouns; the fix is that choices become irreversible at stop thresholds and exit/interrupt options depend on carriage geometry must decide what the next usable move costs.",
+  "narrative_function": "Use when scene must trap characters between urgency to tell and transport safety constraints. Distinct burden is deciding which stop is the first survivable disclosure point.",
   "emotional_pressure_profile": {
     "baseline": "The pair begins under strain because route clock and confined movement windows control escalation timing and because delay confirmation long enough to matter because the next stop, platform split, or closed door keeps the truth from being tested in the same beat is already waiting in the structure of the room.",
     "escalation_triggers": [
@@ -25,14 +25,14 @@
     "the concrete trace that later allows the chapter to pay uncertainty commitments must be honored or broken later"
   ],
   "action_affordances": [
-    "The opening usable move should make somebody commit before certainty arrives because departures, arrivals, and car splits let somebody exploit a short-lived movement window keeps the answer just out of reach.",
-    "Verification pressure belongs in the body of the scene: delay confirmation long enough to matter because the next stop, platform split, or closed door keeps the truth from being tested in the same beat.",
-    "The payoff beat should expose why editors will need to rewrite the earliest pre-confirmation choice until the rewrite must make the next threshold or departure change the outcome rather than leaving the wait atmospheric."
+    "Open with an explicit no-disclosure window tied to current segment risk (takeoff, tunnel, open water, high-speed leg).",
+    "First failure is choosing the wrong disclosure timing and triggering panic, missed transfer, or unsafe movement.",
+    "Close with a specific deferred-stop decision that later chapters can evaluate as humane or negligent."
   ],
   "interaction_affordances": [
-    "Social leverage here should come from the fact that let the person who can force a pre-confirmation decision control the room because the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure.",
-    "The scene becomes pair-specific once somebody realizes that the deciding question is what changes when the next stop arrives.",
-    "Interaction should stay tied to the environment by showing that the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure."
+    "Leverage goes to actors controlling stop timing and passenger flow (crew, conductors, route leaders).",
+    "Characters negotiate disclosure by calculating collateral risk to bystanders sharing the vehicle/segment.",
+    "Rotating fellow travelers alter social pressure: anonymity can delay truth, known companions can force it sooner."
   ],
   "continuity_risks": [
     "Carry this pair forward by keeping visible that carry the promises made in ignorance so transit stores cost in missed windows, rotating witnesses, and the route that kept moving keeps charging interest on them.",
@@ -59,9 +59,9 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Repair is required whenever the writer can delete the family mechanic and still preserve what changes when the next stop arrives as the same deciding question.",
-    "failure_if_ignored": "Leaving the defect in place creates a false downstream world where pre-confirmation decisions must alter later options can vanish with no contradiction.",
-    "repair_guidance": "Repair this pair by making the next scene beat answer the rewrite must make the next threshold or departure change the outcome and by preserving pre-confirmation decisions must alter later options for later use."
+    "downstream_use": "Repair when waiting has no route-safety rationale or when any stop would do equally well.",
+    "failure_if_ignored": "Erases movement-linked ethics and makes delayed disclosure feel melodramatic rather than constrained.",
+    "repair_guidance": "Tie delay to concrete segment hazards and mark the selected disclosure node plus its tradeoff cost."
   },
   "downstream_uses": [
     {
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "PR #7 deeper corrective rewrite for SLX-TRNS-BAD-NEWS-WAIT-V1: rebuilt the record around pair-specific first-move, verification, leverage, continuity, repair, and downstream logic while preserving the earlier honesty downgrade on readiness. First move now centers on make somebody commit before certainty arrives because departures, arrivals, and car split\u2026."
+    "notes": "Post-merge cleanup pass replaced generic waiting shell with route-safety disclosure-node architecture."
   },
   "genre_overlays": [
     "literary_realism",

@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
-  "definition": "In ceremonial-formal space scenes, aftershock triage only becomes pair-specific when force somebody to rank losses immediately because formal order lets one speaker hold the floor long enough to redirect response does not allow equal rescue and the deciding question becomes which participant can force action only because order legitimizes it.",
+  "definition": "Ceremonial aftershock triage is priority assignment after a public disruption where aid order must respect legitimacy hierarchy and collective optics.",
   "scene_family": "ceremonial_formal",
   "subtype": "aftershock_triage",
   "environment_type": "oath halls, reception chambers, funeral aisles, and protocol stages where legitimacy is performed in public; in this pair the space is load-bearing because stabilization order must explicitly defer someone/something.",
-  "narrative_function": "Use this record when a draft starts sounding like everyone helped immediately with no sacrifice ledger in a version where private-feeling confrontation with no ritual legitimacy pressure. The fix is not more setting nouns; the fix is that turn order governs who can challenge whom and unsanctioned speech carries public breach cost must decide what the next usable move costs.",
+  "narrative_function": "Use when scene must force ranked rescue decisions that cannot be morally clean. Irreversible change is a visible aid order that reallocates trust and grievance.",
   "emotional_pressure_profile": {
     "baseline": "The pair begins under strain because ritual sequence and witnessed legitimacy restrict improvisation and because keep the full cost invisible in the moment because challenging out of sequence creates its own public offense before truth can be checked is already waiting in the structure of the room.",
     "escalation_triggers": [
@@ -25,19 +25,19 @@
     "the concrete trace that later allows the chapter to pay deprioritized need accumulates downstream cost"
   ],
   "action_affordances": [
-    "The opening usable move should force somebody to rank losses immediately because formal order lets one speaker hold the floor long enough to redirect response does not allow equal rescue.",
-    "Verification pressure belongs in the body of the scene: keep the full cost invisible in the moment because challenging out of sequence creates its own public offense before truth can be checked.",
-    "The payoff beat should expose why editors will need to rewrite the first ranking decision until the first public beat must change who may challenge and who must stay silent and leaves a visible sacrifice ledger."
+    "Open with competing casualty/asset priorities requiring formal triage declaration.",
+    "First failure is legitimacy backlash when practical urgency conflicts with expected rank-first aid order.",
+    "Close with a published triage ledger that names who was deferred and why."
   ],
   "interaction_affordances": [
-    "Social leverage here should come from the fact that let authority settle on whoever can justify the next omission because rank, witness memory, and sanctioned order decide who may force the next move.",
-    "The scene becomes pair-specific once somebody realizes that the deciding question is which participant can force action only because order legitimizes it.",
-    "Interaction should stay tied to the environment by showing that rank, witness memory, and sanctioned order decide who may force the next move."
+    "Leverage lies with those empowered to define triage criteria in public view.",
+    "Participants contest criteria (rank, vulnerability, strategic value) rather than denying harm exists.",
+    "Bystanders become future witnesses to perceived fairness or betrayal of order."
   ],
   "continuity_risks": [
-    "Carry this pair forward by keeping visible that carry the deferred queue forward so audience memory turns this beat into precedent rather than private misjudgment keeps naming who was left waiting.",
-    "Do not let later chapters cash out this scene unless deferred queue and rationale must remain visible remains traceable.",
-    "Do not erase deprioritized need accumulates downstream cost; in ceremonial-formal space, audience memory turns this beat into precedent rather than private misjudgment should keep charging for this scene."
+    "Deferred parties carry grievance and can frame triage as political abandonment.",
+    "Aid-order rationale becomes precedent for future crises.",
+    "If later scenes erase the triage ledger, continuity loses accountability spine."
   ],
   "cliche_or_taboo_signals": [
     "A polished variant of everyone helped immediately with no sacrifice ledger in a version where private-feeling confrontation with no ritual legitimacy pressure is still failure, not improvement.",
@@ -59,9 +59,9 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Repair is required whenever the writer can delete the family mechanic and still preserve which participant can force action only because order legitimizes it as the same deciding question.",
-    "failure_if_ignored": "Leaving the defect in place creates a false downstream world where deferred queue and rationale must remain visible can vanish with no contradiction.",
-    "repair_guidance": "Repair this pair by making the next scene beat answer the first public beat must change who may challenge and who must stay silent and by preserving deferred queue and rationale must remain visible for later use."
+    "downstream_use": "Repair when triage is portrayed as neutral logistics with no legitimacy hierarchy pressure.",
+    "failure_if_ignored": "Subsequent trust fractures read unearned because no explicit deferment record exists.",
+    "repair_guidance": "Insert declared triage criteria, contested deferment, and documented aid order for downstream reckoning."
   },
   "downstream_uses": [
     {
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "PR #7 deeper corrective rewrite for SLX-CERM-AFTERSHOCK-TRIAGE-V1: rebuilt the record around pair-specific first-move, verification, leverage, continuity, repair, and downstream logic while preserving the earlier honesty downgrade on readiness. First move now centers on force somebody to rank losses immediately because formal order lets one speaker hold the \u2026."
+    "notes": "Post-merge cleanup pass separated aftershock_triage architecture from forced_confession by centering ranked rescue allocation and grievance ledger carry-forward."
   },
   "genre_overlays": [
     "literary_realism",

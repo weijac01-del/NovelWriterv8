@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "family": "scene_lexicon_pack",
   "record_id": "SLX-TRNS-SURVEILLANCE-HANDOFF-V1",
-  "definition": "Write surveillance handoff in transport-transit node as a scene where decide where coverage overlaps or breaks because departures, arrivals, and car splits let somebody exploit a short-lived movement window creates a dangerous transfer window; otherwise the family burden never actually changes outcome.",
+  "definition": "Transit surveillance handoff is tracking continuity across moving zones: watch responsibility transfers at route boundaries where blind intervals and jurisdiction changes create exploitable gaps.",
   "scene_family": "transport_transit",
   "subtype": "surveillance_handoff",
   "environment_type": "stations, platforms, terminals, train cars, ferries, and boarding corridors under timetable pressure; in this pair the space is load-bearing because observation control transfer must own blind-window risk.",
-  "narrative_function": "Bring this pair in once the scene needs observation control transfer must own blind-window risk but the room's real question is what changes when the next stop arrives. If the swap 'freeze events in a static room without arrivals/departures' leaves the same outcome standing, the draft is still fake-portable.",
+  "narrative_function": "Use when scene must force surveillance continuity during movement. Core burden is managing gap risk at interline transfers, not formal approval rituals.",
   "emotional_pressure_profile": {
     "baseline": "Before anyone acts, the scene is already skewed: departures, arrivals, and car splits let somebody exploit a short-lived movement window, the next stop, platform split, or closed door keeps the truth from being tested in the same beat, and what changes when the next stop arrives are all operating before the dialogue begins.",
     "escalation_triggers": [
@@ -25,14 +25,14 @@
     "the moment the environment makes witness set rotates by route timing feel unavoidable"
   ],
   "action_affordances": [
-    "Start the scene where characters have to decide where coverage overlaps or breaks because departures, arrivals, and car splits let somebody exploit a short-lived movement window creates a dangerous transfer window, not where they merely describe the pressure.",
-    "The record fails if the draft skips the fact that keep the gap invisible in the moment because the next stop, platform split, or closed door keeps the truth from being tested in the same beat.",
-    "The scene's turn should leave behind a concrete defect unless the draft can already rewrite the transfer beat until the rewrite must make the next threshold or departure change the outcome and makes the blind interval load-bearing."
+    "Open at boundary crossing (station handoff, vehicle swap, tunnel dead zone) where surveillance ownership changes.",
+    "First failure is a coverage gap caused by timing mismatch between outgoing and incoming watchers.",
+    "End with either recovered track continuity or a logged blind interval that adversaries exploit later."
   ],
   "interaction_affordances": [
-    "Let authority redistribute according to let the person who can define the handoff record control blame because the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure.",
-    "Write one interaction pivot that only works because the room keeps asking what changes when the next stop arrives.",
-    "The social geometry is wrong unless the scene keeps proving that the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure."
+    "Leverage belongs to whoever can shorten or widen blind intervals (dispatch, driver, control room, platform marshals).",
+    "Characters pressure others by threatening to strand targets outside current watch jurisdiction.",
+    "Rotating observer cohorts create conflicting confidence levels that must be negotiated in real time."
   ],
   "continuity_risks": [
     "The downstream book has to keep paying for this scene through the fact that carry the custody gap forward so transit stores cost in missed windows, rotating witnesses, and the route that kept moving keeps the missing interval materially arguable.",
@@ -59,9 +59,9 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Treat the record as broken if the family swap test leaves observation control transfer must own blind-window risk functioning the same way.",
-    "failure_if_ignored": "Unrepaired, the story will stop paying unseen interval ownership drives future dispute even though transit stores cost in missed windows, rotating witnesses, and the route that kept moving should still be carrying it.",
-    "repair_guidance": "Rewrite the beat flagged by 'Rewrite when the first decisive beat ignores that exit/interrupt options depend on carriage geometry while observation control transfer must own blind-window risk is still presented as solved'. Put the burden back on decide where coverage overlaps or breaks because departures, arrivals, and car splits let somebody exploit a short-lived movement window creates a dangerous transfer window and keep the gap invisible in the moment because the next stop, platform split, or closed door keeps the truth from being tested in the same beat so the room, not just the wording, changes outcome."
+    "downstream_use": "Repair when handoff lacks route-boundary mechanics or when no blind-interval debt is created.",
+    "failure_if_ignored": "Removes transit-specific surveillance stakes and makes pursuit/escape outcomes feel arbitrary.",
+    "repair_guidance": "Insert concrete boundary transition, quantify the blind interval, and tie later consequences to that gap."
   },
   "downstream_uses": [
     {
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "Current pass for SLX-TRNS-SURVEILLANCE-HANDOFF-V1: re-audited deeper shell reuse, then rewrote the record so the verification failure now turns on keep the gap invisible in the moment because the next stop, platform split, or closed door kee\u2026 and the downstream debt turns on carry the custody gap forward so transit stores cost in missed windows, rotating witnesses, an\u2026."
+    "notes": "Post-merge cleanup pass recast surveillance_handoff around route-boundary gap management and rotating-watch jurisdiction."
   },
   "genre_overlays": [
     "literary_realism",
