@@ -33,7 +33,9 @@ MANIFEST_PATH = (
     / "repair_precedents"
     / "implementation_manifest.json"
 )
-RUNTIME_ROOT = REPO_ROOT / "libraries" / "repair_precedents" / "promoted_runtime" / "repair_precedents"
+RUNTIME_ROOT = (
+    REPO_ROOT / "libraries" / "repair_precedents" / "promoted_runtime" / "repair_precedents"
+)
 
 
 def _load_live_records() -> list[RepairPrecedentRecord]:
@@ -67,7 +69,9 @@ def test_repair_precedent_regression_fixtures_fail_as_expected() -> None:
         for expected in case["expected_failure_substrings"]:
             assert expected in joined, (case["name"], report.failure_reasons)
     for case in fixtures["runtime_cases"]:
-        runtime_records = [RuntimeOptionRecord.model_validate(item) for item in case["runtime_records"]]
+        runtime_records = [
+            RuntimeOptionRecord.model_validate(item) for item in case["runtime_records"]
+        ]
         report = validate_repair_precedents(_load_live_records(), runtime_records)
         assert report.passed is False, case["name"]
         joined = "\n".join(report.failure_reasons)
@@ -77,9 +81,13 @@ def test_repair_precedent_regression_fixtures_fail_as_expected() -> None:
 
 def test_prepared_source_tree_matches_live_repair_precedent_pack() -> None:
     live_root = REPO_ROOT / "libraries" / "repair_precedents"
-    staged_paths = sorted(path.relative_to(PREPARED_SOURCE_ROOT) for path in PREPARED_SOURCE_ROOT.glob("*/*.json"))
+    staged_paths = sorted(
+        path.relative_to(PREPARED_SOURCE_ROOT) for path in PREPARED_SOURCE_ROOT.glob("*/*.json")
+    )
     live_paths = sorted(
-        path.relative_to(live_root) for path in live_root.glob("*/*.json") if "promoted_runtime" not in path.parts
+        path.relative_to(live_root)
+        for path in live_root.glob("*/*.json")
+        if "promoted_runtime" not in path.parts
     )
     assert staged_paths == live_paths
     for relative_path in staged_paths:
