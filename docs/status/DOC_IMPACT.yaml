@@ -6,25 +6,30 @@ current_state_sections:
   - "Writing Studio implementation truth"
 active_issues_changes: []
 justification: >
-  This PR adds Writing Studio provenance read-model endpoints with truthful fallback
-  derivation, plus durable stale-state classification, persistence, and two new
-  stale-state endpoints. Writing Studio provenance: provenance-summary and
-  provenance-records now share a single centralized derivation path (manual_authoring
-  → human_authored; ai_composition/ai_refresh → ai_generated; revert → follows
-  reverted_to_version_id to inherit the reverted-to version's source; unresolvable
-  revert → unknown/fail open). ChapterDraftVersionRecord stores reverted_to_version_id
-  for revert sources. Stale-state: (1) GET
-  /api/planning-studio/chapters/{chapter_id}/stale-state — chapter-scoped stale-state
-  read API; (2) GET /api/planning-studio/stale-queue — Planning Studio stale queue API;
-  (3) durable stale-state classification wired into packet persistence and the predraft
-  sync path via src/novelwriter/composition/stale_state.py.
+  This PR consolidates two feature slices: (1) Family 3 Chapter Refresh / Flow Through
+  backend execution — prior_version_id is a canonically modeled field on
+  AIOperationReceiptRecord; manual-edit-loss preflight uses a word-delta threshold
+  (SequenceMatcher added-word count >= 20) rather than total chapter word count;
+  post-persist derivative work (_refresh_release_projection) is fail-open so a committed
+  refresh version is never flipped to a failed run state. (2) Writing Studio provenance
+  read-model endpoints with truthful fallback derivation, plus durable stale-state
+  classification, persistence, and stale-state endpoints. Provenance: provenance-summary
+  and provenance-records share a single centralized derivation path (manual_authoring →
+  human_authored; ai_composition/ai_refresh → ai_generated; revert → follows
+  reverted_to_version_id; unresolvable revert → unknown/fail open). Stale-state:
+  GET /api/planning-studio/chapters/{chapter_id}/stale-state and
+  GET /api/planning-studio/stale-queue are live. CURRENT_STATE was updated to reflect
+  all live endpoints and revised refresh/preflight semantics.
 related_code_paths:
   - docs/CURRENT_STATE.md
   - docs/status/DOC_IMPACT.yaml
+  - src/novelwriter/composition/contracts.py
+  - src/novelwriter/composition/provenance.py
   - src/novelwriter/composition/read_models.py
-  - src/novelwriter/composition/versions.py
-  - src/novelwriter/composition/stale_state.py
+  - src/novelwriter/composition/runs.py
   - src/novelwriter/composition/snapshots.py
+  - src/novelwriter/composition/stale_state.py
+  - src/novelwriter/composition/versions.py
   - src/novelwriter/models.py
   - src/novelwriter/web/app.py
   - tests/test_composition_seams.py

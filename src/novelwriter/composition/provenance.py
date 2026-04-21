@@ -21,11 +21,13 @@ def build_operation_receipt_record(
     status: str,
     pack_references: dict[str, str],
     error: str | None,
+    operation_family: str = COMPOSITION_OPERATION_FAMILY,
+    prior_version_id: str | None = None,
 ) -> dict[str, Any]:
     return {
         "document_type": AI_OPERATION_RECEIPT_DOCUMENT_TYPE,
         "receipt_id": receipt_id,
-        "operation_family": COMPOSITION_OPERATION_FAMILY,
+        "operation_family": operation_family,
         "run_id": run_id,
         "project_id": project_id,
         "chapter_id": chapter_id,
@@ -39,6 +41,7 @@ def build_operation_receipt_record(
         "prompt_version_id": "v1.0",
         "pack_references": pack_references,
         "error": error,
+        **({"prior_version_id": prior_version_id} if prior_version_id is not None else {}),
     }
 
 
@@ -53,6 +56,7 @@ def build_provenance_block_record(
     snapshot_id: str,
     pack_references: dict[str, str],
     created_at: str,
+    authorship_type: str = "ai_generated",
 ) -> dict[str, Any]:
     return {
         "document_type": MANUSCRIPT_PROVENANCE_BLOCK_DOCUMENT_TYPE,
@@ -60,7 +64,7 @@ def build_provenance_block_record(
         "version_id": version_id,
         "chapter_id": chapter_id,
         "project_id": project_id,
-        "authorship_type": "ai_generated",
+        "authorship_type": authorship_type,
         "granularity": "chapter",
         "operation_receipt_id": receipt_id,
         "composition_run_id": run_id,

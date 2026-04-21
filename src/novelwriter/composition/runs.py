@@ -26,6 +26,7 @@ def build_running_run_record(
     packet_id: str,
     receipt_id: str,
     initiated_at: str,
+    operation_family: str = COMPOSITION_OPERATION_FAMILY,
 ) -> dict[str, Any]:
     return {
         "document_type": COMPOSITION_RUN_DOCUMENT_TYPE,
@@ -34,7 +35,7 @@ def build_running_run_record(
         "project_id": project_id,
         "chapter_id": chapter_id,
         "packet_id": packet_id,
-        "operation_family": COMPOSITION_OPERATION_FAMILY,
+        "operation_family": operation_family,
         "status": "running",
         "version_id": None,
         "operation_receipt_id": receipt_id,

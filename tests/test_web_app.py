@@ -3677,7 +3677,392 @@ def test_compose_chapter_failed_run_has_receipt_but_no_provenance_block(tmp_path
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     assert receipt["status"] == "failed"
     assert receipt["version_id"] is None
+
+
+
+
+def test_refresh_chapter_success_creates_snapshot_run_receipt_and_new_version(
+    tmp_path: Path, monkeypatch
+):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code == 200
+
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+    chapter_id = chapter["chapter_id"]
+    prior_version_id = chapter["active_version_id"]
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+    refreshed = client.post(
+        "/api/planning-studio/refresh-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id, "note": "Flow Through refresh."},
+    )
+    assert refreshed.status_code == 200
+    body = refreshed.json()
+    assert body["status"] == "succeeded"
+    assert body["run_id"].startswith("RRUN-")
+    assert body["version_id"] is not None
+    assert body["version_id"] != prior_version_id
+
+    run = client.get(f"/api/planning-studio/refresh-runs/{body['run_id']}", params=ws_params).json()
+    assert run["operation_family"] == "chapter_refresh"
+    assert run["status"] == "succeeded"
+    assert run["snapshot"]["description"].startswith("Snapshot for chapter_refresh")
+
+    chapter_after = next(
+        ch
+        for ch in client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+        if ch["chapter_id"] == chapter_id
+    )
+    latest = chapter_after["versions"][-1]
+    assert latest["source"] == "ai_refresh"
+    assert latest["version_id"] == body["version_id"]
+    assert chapter_after["active_version_id"] == body["version_id"]
+    if prior_version_id:
+        assert any(version["version_id"] == prior_version_id for version in chapter_after["versions"])
+
+
+def test_refresh_chapter_failed_run_does_not_mutate_current_version(tmp_path: Path):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code == 200
+
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+    chapter_id = chapter["chapter_id"]
+    prior_active = chapter["active_version_id"]
+
+    failed = client.post(
+        "/api/planning-studio/refresh-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    )
+    assert failed.status_code == 200
+    failed_body = failed.json()
+    assert failed_body["status"] == "failed"
+    assert failed_body["version_id"] is None
+
+    run = client.get(
+        f"/api/planning-studio/refresh-runs/{failed_body['run_id']}",
+        params=ws_params,
+    ).json()
+    assert run["status"] == "failed"
+    assert run["operation_family"] == "chapter_refresh"
+
+    receipt_path = app_module._artifact_path(failed_body["operation_receipt_id"])
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    assert receipt["status"] == "failed"
     assert receipt["version_id"] is None
+
+    chapter_after = next(
+        ch
+        for ch in client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+        if ch["chapter_id"] == chapter_id
+    )
+    assert chapter_after["active_version_id"] == prior_active
+
+
+def test_refresh_run_lookup_recovery_by_chapter(tmp_path: Path, monkeypatch):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code == 200
+    chapter_id = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0][
+        "chapter_id"
+    ]
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+    started = client.post(
+        "/api/planning-studio/refresh-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    ).json()
+
+    recovered = client.get(
+        f"/api/planning-studio/chapters/{chapter_id}/refresh-run",
+        params=ws_params,
+    )
+    assert recovered.status_code == 200
+    body = recovered.json()
+    assert body["lookup_mode"] == "latest_terminal"
+    assert body["run_id"] == started["run_id"]
+    assert body["operation_family"] == "chapter_refresh"
+
+
+def test_refresh_preflight_warns_for_manual_content_layered_on_ai(tmp_path: Path, monkeypatch):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code == 200
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+    chapter_id = chapter["chapter_id"]
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+    assert (
+        client.post(
+            "/api/planning-studio/compose-chapter",
+            params=ws_params,
+            json={"chapter_id": chapter_id},
+        ).status_code
+        == 200
+    )
+    manual_text = "<p>" + "word " * 70 + "</p>"
+    assert (
+        client.patch(
+            f"/api/writing-studio/chapters/{chapter_id}",
+            params=ws_params,
+            json={"prose": manual_text, "note": "manual rewrite"},
+        ).status_code
+        == 200
+    )
+
+    preflight = client.get(
+        f"/api/planning-studio/chapters/{chapter_id}/refresh-preflight",
+        params=ws_params,
+    )
+    assert preflight.status_code == 200
+    body = preflight.json()
+    assert body["requires_manual_edit_loss_warning"] is True
+    assert body["manual_word_count"] >= 50
+    assert body["ai_base_version_id"] is not None
+
+
+def test_refresh_snapshot_id_does_not_collide_with_existing_compose_snapshot(
+    tmp_path: Path, monkeypatch
+):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code == 200
+    chapter_id = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0][
+        "chapter_id"
+    ]
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    composed = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    ).json()
+    refreshed = client.post(
+        "/api/planning-studio/refresh-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    ).json()
+
+    assert composed["snapshot_id"] != refreshed["snapshot_id"]
+
+
+def test_refresh_preflight_no_warning_without_ai_ancestor(tmp_path: Path):
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code == 200
+    chapter_id = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0][
+        "chapter_id"
+    ]
+
+    manual_text = "<p>" + "manual " * 80 + "</p>"
+    assert (
+        client.patch(
+            f"/api/writing-studio/chapters/{chapter_id}",
+            params=ws_params,
+            json={"prose": manual_text, "note": "manual only"},
+        ).status_code
+        == 200
+    )
+
+    preflight = client.get(
+        f"/api/planning-studio/chapters/{chapter_id}/refresh-preflight",
+        params=ws_params,
+    )
+    assert preflight.status_code == 200
+    body = preflight.json()
+    assert body["requires_manual_edit_loss_warning"] is False
+    assert body["ai_base_version_id"] is None
+
+
+def test_refresh_preflight_no_warning_for_trivial_manual_tweak_on_ai_base(
+    tmp_path: Path, monkeypatch
+):
+    """A trivial manual tweak (few added words) on top of an AI base must NOT trigger a warning."""
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    bootstrap = client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+    assert bootstrap.status_code == 200
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+    chapter_id = chapter["chapter_id"]
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+    assert (
+        client.post(
+            "/api/planning-studio/compose-chapter",
+            params=ws_params,
+            json={"chapter_id": chapter_id},
+        ).status_code
+        == 200
+    )
+
+    # Get the current AI-composed prose and append only 3 words — a trivial delta.
+    chapter_after_compose = next(
+        ch
+        for ch in client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+        if ch["chapter_id"] == chapter_id
+    )
+    ai_prose = chapter_after_compose["prose"] or "<p>base text</p>"
+    trivial_edit = ai_prose + " Minor note here."
+
+    assert (
+        client.patch(
+            f"/api/writing-studio/chapters/{chapter_id}",
+            params=ws_params,
+            json={"prose": trivial_edit, "note": "trivial correction"},
+        ).status_code
+        == 200
+    )
+
+    preflight = client.get(
+        f"/api/planning-studio/chapters/{chapter_id}/refresh-preflight",
+        params=ws_params,
+    )
+    assert preflight.status_code == 200
+    body = preflight.json()
+    # Trivial change (3 words added) is below the material delta threshold → no warning.
+    assert body["requires_manual_edit_loss_warning"] is False
+    assert body["ai_base_version_id"] is not None
+    assert body["manual_added_words"] < 20
+
+
+def test_refresh_preflight_warns_for_substantive_manual_rewrite_on_ai_base(
+    tmp_path: Path, monkeypatch
+):
+    """A substantive manual rewrite (many changed words) on an AI base MUST trigger a warning."""
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    bootstrap = client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+    assert bootstrap.status_code == 200
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+    chapter_id = chapter["chapter_id"]
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+    assert (
+        client.post(
+            "/api/planning-studio/compose-chapter",
+            params=ws_params,
+            json={"chapter_id": chapter_id},
+        ).status_code
+        == 200
+    )
+
+    # Replace the prose with 80 completely different words — clearly substantive.
+    substantive_text = "<p>" + "rewritten " * 80 + "</p>"
+    assert (
+        client.patch(
+            f"/api/writing-studio/chapters/{chapter_id}",
+            params=ws_params,
+            json={"prose": substantive_text, "note": "full manual rewrite"},
+        ).status_code
+        == 200
+    )
+
+    preflight = client.get(
+        f"/api/planning-studio/chapters/{chapter_id}/refresh-preflight",
+        params=ws_params,
+    )
+    assert preflight.status_code == 200
+    body = preflight.json()
+    # Substantive rewrite (80 fully different words) exceeds the material delta threshold → warning.
+    assert body["requires_manual_edit_loss_warning"] is True
+    assert body["manual_added_words"] >= 20
+    assert body["ai_base_version_id"] is not None
+
+
+def test_refresh_post_persist_failure_run_still_succeeds(tmp_path: Path, monkeypatch):
+    """When a post-persist derivative (e.g. release projection) raises, the run must still
+    succeed and the new ai_refresh version must remain committed — no false failure state."""
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    bootstrap = client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
+    assert bootstrap.status_code == 200
+
+    chapter = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]
+    chapter_id = chapter["chapter_id"]
+    prior_version_id = chapter["active_version_id"]
+
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    def _failing_projection(*args: object, **kwargs: object) -> None:
+        raise RuntimeError("simulated post-persist failure")
+
+    # Simulate _refresh_release_projection failing after version has been persisted.
+    monkeypatch.setattr(app_module, "_refresh_release_projection", _failing_projection)
+
+    result = client.post(
+        "/api/planning-studio/refresh-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id, "note": "post-persist failure test"},
+    )
+    assert result.status_code == 200
+    body = result.json()
+
+    # The refresh must be recorded as succeeded — the version was committed before the error.
+    assert body["status"] == "succeeded", f"Expected succeeded, got: {body.get('status')}"
+    assert body["version_id"] is not None
+    assert body["version_id"] != prior_version_id
+
+    # The run record must reflect the success.
+    run = client.get(
+        f"/api/planning-studio/refresh-runs/{body['run_id']}", params=ws_params
+    ).json()
+    assert run["status"] == "succeeded"
+    assert run["operation_family"] == "chapter_refresh"
+
+    # The chapter's active version must have changed to the new ai_refresh version.
+    chapter_after = next(
+        ch
+        for ch in client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+        if ch["chapter_id"] == chapter_id
+    )
+    assert chapter_after["active_version_id"] == body["version_id"]
+    latest = chapter_after["versions"][-1]
+    assert latest["source"] == "ai_refresh"
+
+
 
 
 def test_stale_state_persists_after_downstream_driving_upstream_change(

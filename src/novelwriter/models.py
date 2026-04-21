@@ -2537,9 +2537,9 @@ class CompositionRunRecord(BaseModel):
     packet_id: str | None = Field(
         default=None, description="Chapter packet identifier (compatibility mirror)."
     )
-    operation_family: Literal["chapter_composition"] = Field(
+    operation_family: Literal["chapter_composition", "chapter_refresh"] = Field(
         default="chapter_composition",
-        description="AI operation family (ADR 0003 family 2).",
+        description="AI operation family (ADR 0003 families 2 and 3).",
     )
     status: Literal["queued", "running", "succeeded", "failed", "cancelled"] = Field(
         description="Run lifecycle status."
@@ -2611,6 +2611,13 @@ class AIOperationReceiptRecord(BaseModel):
         description="Pack IDs that contributed to the operation, keyed by pack family.",
     )
     error: str | None = Field(default=None, description="Error detail if operation failed.")
+    prior_version_id: str | None = Field(
+        default=None,
+        description=(
+            "Chapter draft version replaced by this operation "
+            "(populated for chapter_refresh family only)."
+        ),
+    )
 
 
 class ManuscriptProvenanceBlockRecord(BaseModel):

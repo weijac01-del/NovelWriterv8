@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from copy import deepcopy
 from datetime import UTC, datetime
-from difflib import unified_diff
+from difflib import SequenceMatcher, unified_diff
 from functools import cache, lru_cache
 from html import unescape
 from pathlib import Path
@@ -31,10 +31,13 @@ from novelwriter.content_pipeline.access import (
     load_surface_bundle,
 )
 from novelwriter.composition.contracts import (
+    COMPOSITION_OPERATION_FAMILY,
+    REFRESH_OPERATION_FAMILY,
     composition_run_id as _composition_run_id_value,
     composition_snapshot_id as _composition_snapshot_id_value,
     operation_receipt_id as _operation_receipt_id_value,
     provenance_block_id as _provenance_block_id_value,
+    refresh_run_id as _refresh_run_id_value,
 )
 from novelwriter.composition.provenance import (
     build_operation_receipt_record,
@@ -118,6 +121,10 @@ ARTIFACT_DIR = REPO_ROOT / "pipeline" / "06_EXPORTS" / "artifacts"
 WEB_STATIC_DIR = Path(__file__).resolve().parent / "static"
 FRONTEND_DIST_DIR = REPO_ROOT / "frontend" / "dist"
 EXAMPLE_DIR = REPO_ROOT / "pipeline" / "03_PIPELINE" / "schemas" / "examples"
+# Minimum number of words added or replaced (vs AI base) that constitutes a materially
+# significant manual layer.  Below this threshold the preflight heuristic treats the edit
+# as trivial and suppresses the manual-edit-loss warning.
+PREFLIGHT_MANUAL_DELTA_WORD_THRESHOLD = 20
 ARTIFACT_METADATA_FIELDS = {
     "lock_owner",
     "lock_reason",
@@ -3851,6 +3858,16 @@ class ComposeChapterRequest(BaseModel):
     note: str | None = Field(
         default=None, description="Optional note recorded in the composition run audit trail."
     )
+
+
+class RefreshChapterRequest(BaseModel):
+    """Request body for POST /api/planning-studio/refresh-chapter."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    chapter_id: str | None = Field(default=None)
+    packet_id: str | None = Field(default=None)
+    note: str | None = Field(default=None)
 
 
 class PlanningDocumentNotesUpdateRequest(BaseModel):
@@ -10220,12 +10237,26 @@ def _next_compose_seq(project_id: str, chapter_id: str) -> int:
     return next_compose_seq(ARTIFACT_DIR, project_id, chapter_id)
 
 
+def _next_snapshot_seq(project_id: str, chapter_id: str) -> int:
+    prefix = f"CSNAP-{project_id}-{chapter_id}-"
+    return len(list(ARTIFACT_DIR.glob(f"{prefix}*.json"))) + 1
+
+
+def _next_refresh_seq(project_id: str, chapter_id: str) -> int:
+    prefix = f"RRUN-{project_id}-{chapter_id}-"
+    return len(list(ARTIFACT_DIR.glob(f"{prefix}*.json"))) + 1
+
+
 def _composition_snapshot_id(project_id: str, chapter_id: str, seq: int) -> str:
     return _composition_snapshot_id_value(project_id, chapter_id, seq)
 
 
 def _composition_run_id(project_id: str, chapter_id: str, seq: int) -> str:
     return _composition_run_id_value(project_id, chapter_id, seq)
+
+
+def _refresh_run_id(project_id: str, chapter_id: str, seq: int) -> str:
+    return _refresh_run_id_value(project_id, chapter_id, seq)
 
 
 def _operation_receipt_id(run_id: str) -> str:
@@ -10241,6 +10272,7 @@ def _build_composition_snapshot(
     chapter_id: str,
     packet: dict[str, Any],
     seq: int,
+    operation_family: str = COMPOSITION_OPERATION_FAMILY,
 ) -> dict[str, Any]:
     """Build and persist a composition snapshot capturing current upstream state."""
     snapshot_id = _composition_snapshot_id(project_id, chapter_id, seq)
@@ -10276,6 +10308,7 @@ def _build_composition_snapshot(
         planning_packet_revision_id=planning_packet_revision_id,
         workflow_mode=workflow_mode,
         pack_references=pack_references,
+        operation_family=operation_family,
         upstream_versions=upstream_versions,
     )
     _write_json(_artifact_path(snapshot_id), record)
@@ -10446,6 +10479,33 @@ def _chapter_active_or_latest_composition_run(
     )
 
 
+def _list_refresh_runs_for_chapter(project_id: str, chapter_id: str) -> list[dict[str, Any]]:
+    prefix = f"RRUN-{project_id}-{chapter_id}-"
+    records: list[tuple[int, dict[str, Any]]] = []
+    for path in ARTIFACT_DIR.glob(f"{prefix}*.json"):
+        run_id = path.stem
+        match = re.fullmatch(rf"{re.escape(prefix)}(\d+)", run_id)
+        if not match:
+            continue
+        try:
+            record = _load_classified_json(
+                path,
+                allow_non_live=False,
+                context=f"Refresh run {run_id}",
+            )
+        except Exception:
+            continue
+        if (
+            record.get("document_type") == "composition_run"
+            and record.get("project_id") == project_id
+            and record.get("chapter_id") == chapter_id
+            and record.get("operation_family") == REFRESH_OPERATION_FAMILY
+        ):
+            records.append((int(match.group(1)), record))
+    records.sort(key=lambda item: item[0])
+    return [record for _, record in records]
+
+
 def _compose_chapter_from_planning_studio(
     packet_ref: str,
     project_id: str,
@@ -10520,6 +10580,139 @@ def _compose_chapter_from_planning_studio(
     )
     _refresh_release_projection(project_id)
     return updated
+
+
+def _refresh_chapter_from_planning_studio(
+    packet_ref: str,
+    project_id: str,
+    *,
+    run_id: str,
+    note: str | None = None,
+    composition_metadata: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Execute writer-initiated chapter refresh (Flow Through family 3)."""
+    packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
+    row = _project_scene_plan_row_for_packet(project_id, packet)
+    _sync_packet_governing_evidence(packet, row=row)
+    controls = _project_runtime_controls_payload(project_id)
+    scene_lexicon = _scene_lexicon_for_controls(controls)
+    scene_lexicon_pack_id = scene_lexicon.get("record_id") or ""
+    packet["manuscript_html"] = _generated_packet_draft_html(
+        packet, scene_lexicon=scene_lexicon, regenerated=True
+    )
+    packet.setdefault("trace_metadata", {})["refresh_execution"] = {
+        "mode": "planning-studio-refresh",
+        "generated_at": datetime.now(tz=UTC).isoformat(),
+        "composition_run_id": run_id,
+        "active_controls": controls,
+        "scene_lexicon_pack_id": scene_lexicon_pack_id,
+        "governing_spec_revision_id": packet.get("governing_matrix", {}).get("spec_revision_id"),
+        "predraft_revision_ids": packet.get("trace_metadata", {})
+        .get("predraft_refs", {})
+        .get("predraft_revision_ids", {}),
+    }
+    packet["approval_status"] = "pending"
+    packet["queue_state"] = "continuity_review"
+    packet["continuity_proposals"] = _build_pending_continuity_proposals(packet)
+    packet["qa_gate_results"] = _qa_gate_payloads(
+        "continuity_review",
+        packet["chapter_number"],
+        packet.get("trace_metadata", {}).get("framework_id"),
+        packet["title"],
+        packet.get("governing_matrix"),
+    )
+    packet["revision_tasks"] = []
+    packet["revision_lane_summary"] = _revision_lane_summary([])
+    _sync_packet_governing_evidence(packet, row=row)
+    packet["blocking_reasons"] = _packet_blocking_reasons(
+        packet["queue_state"],
+        packet["continuity_proposals"],
+        packet["qa_gate_results"],
+        packet["revision_tasks"],
+    )
+    _append_state_history(
+        packet,
+        "continuity_review",
+        note or "Chapter refreshed from Planning Studio; continuity review required.",
+    )
+    updated = _persist_packet_revision(
+        packet,
+        project_id=project_id,
+        updated_by="planning-studio-refresh",
+        chapter_draft_version_source="ai_refresh",
+        note=note or "Refreshed from Planning Studio.",
+        composition_metadata=composition_metadata,
+        force_new_version=True,
+    )
+    # Derivative artifact update: non-authoritative for the refresh lifecycle.
+    # If this fails the committed version is still valid; we tolerate the error
+    # rather than flipping a succeeded refresh into a failed one.
+    try:
+        _refresh_release_projection(project_id)
+    except Exception as exc:
+        logger.warning("Release projection update failed after refresh (non-fatal): %s", exc)
+    return updated
+
+
+def _refresh_manual_edit_preflight(packet: dict[str, Any]) -> dict[str, Any]:
+    versions = list(packet.get("chapter_draft_versions") or [])
+    by_id = {str(version.get("version_id")): version for version in versions if version.get("version_id")}
+    active_id = packet.get("active_chapter_draft_version_id")
+    active = next((v for v in versions if v.get("version_id") == active_id), None)
+    if not isinstance(active, dict):
+        return {
+            "requires_manual_edit_loss_warning": False,
+            "manual_word_count": 0,
+            "reason": "No active chapter draft version exists.",
+        }
+    active_source = str(active.get("source") or "")
+    prose = re.sub(r"<[^>]+>", " ", str(active.get("manuscript_html") or ""))
+    prose_word_count = len([token for token in prose.split() if token.strip()])
+    ai_ancestor: dict[str, Any] | None = None
+    cursor = str(active.get("parent_version_id") or "")
+    while cursor:
+        candidate = by_id.get(cursor)
+        if not isinstance(candidate, dict):
+            break
+        if str(candidate.get("source") or "") in {"ai_composition", "ai_refresh"}:
+            ai_ancestor = candidate
+            break
+        cursor = str(candidate.get("parent_version_id") or "")
+    ai_ancestor_id = str(ai_ancestor.get("version_id") or "") if isinstance(ai_ancestor, dict) else ""
+    active_words = " ".join(prose.split()).split()
+    ai_base_words: list[str] = []
+    if isinstance(ai_ancestor, dict):
+        ai_base_raw = re.sub(r"<[^>]+>", " ", str(ai_ancestor.get("manuscript_html") or ""))
+        ai_base_words = " ".join(ai_base_raw.split()).split()
+    # Compute the number of words that are new/changed in the manual version vs the AI base.
+    # Using SequenceMatcher opcodes: count words in 'insert' and 'replace' blocks of the
+    # active word list that are not present in the AI base at those positions.
+    # This distinguishes a trivial tweak (few added words) from a substantive rewrite (many).
+    manual_added_words = 0
+    if active_source == "manual_authoring" and ai_base_words:
+        sm = SequenceMatcher(None, ai_base_words, active_words, autojunk=False)
+        manual_added_words = sum(
+            j2 - j1 for tag, _i1, _i2, j1, j2 in sm.get_opcodes() if tag in ("insert", "replace")
+        )
+    requires_warning = (
+        active_source == "manual_authoring"
+        and bool(ai_ancestor_id)
+        and manual_added_words >= PREFLIGHT_MANUAL_DELTA_WORD_THRESHOLD
+    )
+    reason = (
+        "Active draft contains meaningful manual-authored prose layered onto an AI base version."
+        if requires_warning
+        else "No meaningful manual-on-AI layer detected for active draft."
+    )
+    return {
+        "requires_manual_edit_loss_warning": requires_warning,
+        "manual_word_count": prose_word_count if active_source == "manual_authoring" else 0,
+        "manual_added_words": manual_added_words,
+        "active_version_source": active_source,
+        "active_version_id": active_id,
+        "ai_base_version_id": ai_ancestor_id or None,
+        "reason": reason,
+    }
 
 
 def _draft_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
@@ -14042,13 +14235,14 @@ def create_app() -> FastAPI:
 
         now = datetime.now(tz=UTC).isoformat()
         seq = _next_compose_seq(project_id, chapter_id)
+        snapshot_seq = _next_snapshot_seq(project_id, chapter_id)
         run_id = _composition_run_id(project_id, chapter_id, seq)
-        snapshot_id = _composition_snapshot_id(project_id, chapter_id, seq)
+        snapshot_id = _composition_snapshot_id(project_id, chapter_id, snapshot_seq)
         receipt_id = _operation_receipt_id(run_id)
         block_id = _provenance_block_id(run_id)
 
         # Always build and persist the snapshot before attempting composition.
-        snapshot = _build_composition_snapshot(project_id, chapter_id, packet, seq)
+        snapshot = _build_composition_snapshot(project_id, chapter_id, packet, snapshot_seq)
 
         running_record = build_running_run_record(
             run_id=run_id,
@@ -14194,6 +14388,186 @@ def create_app() -> FastAPI:
             snapshot=snapshot,
             lookup_mode="running" if run.get("status") == "running" else "latest_terminal",
         )
+
+    @app.post("/api/planning-studio/refresh-chapter")
+    def planning_studio_refresh_chapter(
+        request: RefreshChapterRequest,
+        project_id: str | None = None,
+    ) -> dict:
+        """Initiate truthful chapter refresh (Flow Through family 3) from Planning Studio."""
+        project_id = _require_project_id(project_id)
+        chapter_id = (request.chapter_id or "").strip()
+        packet_id_hint = (request.packet_id or "").strip()
+        if not chapter_id and not packet_id_hint:
+            raise HTTPException(status_code=400, detail="chapter_id or packet_id is required.")
+
+        _bootstrap_chapter_packets(project_id)
+        if chapter_id:
+            packet = _find_packet_for_chapter(project_id, chapter_id)
+        else:
+            packet = _load_chapter_packet(packet_id_hint, project_id)
+            chapter_id = str(packet.get("chapter_id") or packet_id_hint)
+
+        packet_id = str(packet.get("packet_id") or packet_id_hint)
+        note = request.note
+        now = datetime.now(tz=UTC).isoformat()
+        seq = _next_refresh_seq(project_id, chapter_id)
+        snapshot_seq = _next_snapshot_seq(project_id, chapter_id)
+        run_id = _refresh_run_id(project_id, chapter_id, seq)
+        snapshot_id = _composition_snapshot_id(project_id, chapter_id, snapshot_seq)
+        receipt_id = _operation_receipt_id(run_id)
+        block_id = _provenance_block_id(run_id)
+
+        snapshot = _build_composition_snapshot(
+            project_id,
+            chapter_id,
+            packet,
+            snapshot_seq,
+            operation_family=REFRESH_OPERATION_FAMILY,
+        )
+        running_record = build_running_run_record(
+            run_id=run_id,
+            snapshot_id=snapshot_id,
+            project_id=project_id,
+            chapter_id=chapter_id,
+            packet_id=packet_id,
+            receipt_id=receipt_id,
+            initiated_at=now,
+            operation_family=REFRESH_OPERATION_FAMILY,
+        )
+        _save_composition_run(running_record)
+
+        status = "succeeded"
+        error: str | None = None
+        version_id: str | None = None
+        prior_version_id = packet.get("active_chapter_draft_version_id")
+
+        try:
+            _require_chapter_factory_upstream_gates(project_id)
+            comp_meta: dict[str, Any] = {
+                "composition_run_id": run_id,
+                "composition_snapshot_id": snapshot_id,
+                "operation_receipt_id": receipt_id,
+                "provenance_block_id": block_id,
+            }
+            updated = _refresh_chapter_from_planning_studio(
+                packet_id,
+                project_id,
+                run_id=run_id,
+                note=note,
+                composition_metadata=comp_meta,
+            )
+            version_id = updated.get("active_chapter_draft_version_id")
+        except HTTPException as exc:
+            status = "failed"
+            error = str(exc.detail)
+        except Exception as exc:
+            status = "failed"
+            error = str(exc)
+
+        completed_at = datetime.now(tz=UTC).isoformat()
+        receipt_record = build_operation_receipt_record(
+            receipt_id=receipt_id,
+            run_id=run_id,
+            project_id=project_id,
+            chapter_id=chapter_id,
+            version_id=version_id,
+            initiated_at=now,
+            completed_at=completed_at,
+            status=status,
+            pack_references=snapshot.get("pack_references", {}),
+            error=error,
+            operation_family=REFRESH_OPERATION_FAMILY,
+            prior_version_id=prior_version_id if prior_version_id else None,
+        )
+        _write_json(_artifact_path(receipt_id), receipt_record)
+
+        if status == "succeeded" and version_id:
+            block_record = build_provenance_block_record(
+                block_id=block_id,
+                version_id=version_id,
+                chapter_id=chapter_id,
+                project_id=project_id,
+                receipt_id=receipt_id,
+                run_id=run_id,
+                snapshot_id=snapshot_id,
+                pack_references=snapshot.get("pack_references", {}),
+                created_at=completed_at,
+                authorship_type="ai_generated",
+            )
+            _write_json(_artifact_path(block_id), block_record)
+
+        writing_studio_path: str | None = None
+        if status == "succeeded" and version_id:
+            writing_studio_path = (
+                f"/workstation?chapter_id={chapter_id}"
+                f"&refresh_run_id={run_id}&focus=provenance&compare_to={prior_version_id or ''}"
+            )
+
+        run_record = build_terminal_run_record(
+            running_record=running_record,
+            status=status,
+            version_id=version_id,
+            completed_at=completed_at,
+            error=error,
+            writing_studio_path=writing_studio_path,
+        )
+        _save_composition_run(run_record)
+        return compose_chapter_response(
+            run_id=run_id,
+            snapshot_id=snapshot_id,
+            project_id=project_id,
+            chapter_id=chapter_id,
+            packet_id=packet_id,
+            status=status,
+            version_id=version_id,
+            operation_receipt_id=receipt_id,
+            initiated_at=now,
+            completed_at=completed_at,
+            error=error,
+            writing_studio_path=writing_studio_path,
+        )
+
+    @app.get("/api/planning-studio/refresh-runs/{run_id}")
+    def planning_studio_get_refresh_run(run_id: str, project_id: str | None = None) -> dict:
+        project_id = _require_project_id(project_id)
+        run = _load_composition_run(run_id, project_id)
+        if run.get("operation_family") != REFRESH_OPERATION_FAMILY:
+            raise HTTPException(status_code=404, detail="Refresh run not found.")
+        snapshot = _load_composition_snapshot(run.get("snapshot_id", ""))
+        return compose_run_lookup_response(run=run, snapshot=snapshot)
+
+    @app.get("/api/planning-studio/chapters/{chapter_id}/refresh-run")
+    def planning_studio_get_chapter_refresh_run(
+        chapter_id: str, project_id: str | None = None
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
+        _find_packet_for_chapter(project_id, chapter_id)
+        refresh_runs = _list_refresh_runs_for_chapter(project_id, chapter_id)
+        if not refresh_runs:
+            raise HTTPException(status_code=404, detail="No refresh run exists for this chapter.")
+        running = [run for run in refresh_runs if run.get("status") == "running"]
+        run = running[-1] if running else refresh_runs[-1]
+        snapshot = _load_composition_snapshot(run.get("snapshot_id", ""))
+        return compose_run_lookup_response(
+            run=run,
+            snapshot=snapshot,
+            lookup_mode="running" if run.get("status") == "running" else "latest_terminal",
+        )
+
+    @app.get("/api/planning-studio/chapters/{chapter_id}/refresh-preflight")
+    def planning_studio_refresh_preflight(chapter_id: str, project_id: str | None = None) -> dict:
+        project_id = _require_project_id(project_id)
+        _bootstrap_chapter_packets(project_id)
+        packet = _find_packet_for_chapter(project_id, chapter_id)
+        preflight = _refresh_manual_edit_preflight(packet)
+        return {
+            "project_id": project_id,
+            "chapter_id": chapter_id,
+            "packet_id": packet.get("packet_id"),
+            **preflight,
+        }
 
     @app.get("/api/planning-studio/chapters/{chapter_id}/stale-state")
     def planning_studio_get_chapter_stale_state(

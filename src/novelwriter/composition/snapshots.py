@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from novelwriter.composition.contracts import (
+    COMPOSITION_OPERATION_FAMILY,
     COMPOSITION_INITIATOR,
     COMPOSITION_SNAPSHOT_DOCUMENT_TYPE,
 )
@@ -18,6 +19,7 @@ def build_snapshot_record(
     planning_packet_revision_id: str | None,
     workflow_mode: str | None,
     pack_references: dict[str, str],
+    operation_family: str = COMPOSITION_OPERATION_FAMILY,
     upstream_versions: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     return {
@@ -32,5 +34,7 @@ def build_snapshot_record(
         "workflow_mode": workflow_mode,
         "pack_references": pack_references,
         "upstream_versions": dict(upstream_versions or {}),
-        "description": f"Composition snapshot for chapter {chapter_id} in project {project_id}.",
+        "description": (
+            f"Snapshot for {operation_family} on chapter {chapter_id} in project {project_id}."
+        ),
     }
