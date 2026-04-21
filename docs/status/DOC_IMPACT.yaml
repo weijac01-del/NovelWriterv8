@@ -1,5 +1,5 @@
 result: no_doc_impact
-current_state_updated: true
+current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
@@ -9,3 +9,4 @@ related_code_paths:
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/live_pack_audit.json
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/integration_notes.md
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/record_parity_classification.md
