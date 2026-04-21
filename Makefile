@@ -2,7 +2,7 @@ PYTHON ?= python
 PIP ?= $(PYTHON) -m pip
 NPM ?= npm
 
-.PHONY: install install-backend install-frontend backend frontend dev test test-frontend smoke lint clean
+.PHONY: install install-backend install-frontend backend frontend dev test test-frontend smoke lint clean test-guardrails
 
 # ---- Windows note ----
 # This Makefile requires a Unix-like shell (bash/zsh/Git Bash).
@@ -43,6 +43,9 @@ smoke:
 lint:
 	ruff check src tests
 	black --check src tests
+
+test-guardrails:
+	pytest tests/guardrails/ -v
 
 clean:
 	rm -rf .pytest_cache .ruff_cache .tox build dist *.egg-info
