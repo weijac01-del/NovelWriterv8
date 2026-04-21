@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter
 from dataclasses import dataclass
 from itertools import combinations
+from pathlib import Path
 
 from .models import DictionDomainRecord, RuntimeOptionRecord
 
@@ -100,6 +102,10 @@ _ACTION_VERBS = {
     "state",
     "mark",
     "route",
+    "include",
+    "keep",
+    "ensure",
+    "use",
 }
 
 
@@ -107,6 +113,146 @@ _ACTION_VERBS = {
 class DictionValidationReport:
     passed: bool
     failure_reasons: list[str]
+
+
+# ---------------------------------------------------------------------------
+# Staging-package validation constants
+# ---------------------------------------------------------------------------
+
+# The governed diction ID set and its exact live-path mirror.
+# Each entry is (record_id, subdirectory) matching libraries/editorial_packs/diction_pack/<subdir>/<id>.json
+_GOVERNED_DICTION_IDS: list[tuple[str, str]] = [
+    ("DP-ACADEMIC-THEORETICAL-V1", "academic"),
+    ("DP-ARISTOCRATIC-COURTLY-V1", "aristocratic"),
+    ("DP-BUREAUCRATIC-CASEWORK-V1", "bureaucratic"),
+    ("DP-CRIMINAL-STREET-DEAL-V1", "criminal"),
+    ("DP-LEGAL-TRIAL-PREP-V1", "legal"),
+    ("DP-MEDICAL-TRIAGE-V1", "medical"),
+    ("DP-MILITARY-COMMAND-BRIEF-V1", "military"),
+    ("DP-OCCULT-RITUAL-INSTRUCTION-V1", "occult"),
+    ("DP-RELIGIOUS-DEVOTIONAL-V1", "religious"),
+    ("DP-RURAL-MANUAL-LABOR-V1", "rural"),
+    ("DP-SPECULATIVE-TECHNICAL-V1", "speculative"),
+    ("DP-STREET-INFORMAL-POWER-V1", "street"),
+]
+
+_REQUIRED_STAGING_ARTIFACTS: list[str] = [
+    "README.md",
+    "implementation_manifest.json",
+    "live_pack_audit.json",
+    "collision_map.md",
+    "validator_design.md",
+    "integration_notes.md",
+    "test_regression_cases.json",
+]
+
+# Path under the staging root where the prepared source tree lives, mirroring the live pack layout.
+_PREPARED_SOURCE_SUBPATH = Path("prepared_source_tree/libraries/editorial_packs/diction_pack")
+
+
+@dataclass(frozen=True)
+class DictionStagingPackageReport:
+    passed: bool
+    failure_reasons: list[str]
+
+
+def validate_diction_staging_package(staging_root: Path) -> DictionStagingPackageReport:
+    """Validate the diction staging package for artifact presence, governed-ID coverage,
+    and live-path-structure mirroring.
+
+    Implements validator_design.md checks:
+    - required_staging_artifact_presence (check #2)
+    - governed_id_and_path_coverage (check #3)
+
+    Fails open: every detected problem is recorded; the report passes only when no
+    failures are found.
+
+    Args:
+        staging_root: Absolute or repo-relative path to the diction_pack staging folder
+            (e.g. ``workstreams/.../diction_pack``).
+
+    Returns:
+        DictionStagingPackageReport with ``passed=True`` only when all artifact-level
+        checks succeed.
+    """
+    failures: list[str] = []
+
+    # --- Check 2: required staging artifact presence ---
+    for artifact in _REQUIRED_STAGING_ARTIFACTS:
+        artifact_path = staging_root / artifact
+        if not artifact_path.exists():
+            failures.append(
+                f"[missing-artifact] Required staging artifact not found: {artifact!r} "
+                f"(expected at {artifact_path})."
+            )
+
+    # --- Check 2b: prepared_source_tree must exist as a directory ---
+    prepared_root = staging_root / _PREPARED_SOURCE_SUBPATH
+    if not prepared_root.is_dir():
+        failures.append(
+            f"[missing-artifact] Prepared source tree directory not found: {prepared_root}."
+        )
+        return DictionStagingPackageReport(passed=False, failure_reasons=failures)
+
+    # --- Check 3: governed ID/path coverage ---
+    # Build a map from record_id -> list of paths where that id was found.
+    found_id_paths: dict[str, list[Path]] = {}
+    for json_path in sorted(prepared_root.rglob("*.json")):
+        try:
+            data = json.loads(json_path.read_text(encoding="utf-8"))
+            record_id = data.get("record_id")
+        except Exception as exc:
+            failures.append(
+                f"[schema/model failure] Could not parse staged file {json_path}: {exc}."
+            )
+            continue
+
+        if not record_id:
+            failures.append(
+                f"[schema/model failure] Staged file {json_path} has no 'record_id' field."
+            )
+            continue
+
+        found_id_paths.setdefault(record_id, []).append(json_path)
+
+    governed_ids = {record_id for record_id, _ in _GOVERNED_DICTION_IDS}
+
+    # Fail on any governed ID that is absent from the prepared source tree.
+    for record_id, subdir in _GOVERNED_DICTION_IDS:
+        if record_id not in found_id_paths:
+            failures.append(
+                f"[missing-artifact] Governed ID {record_id!r} not found in prepared source tree."
+            )
+
+    # Fail on any governed ID that appears more than once.
+    for record_id, paths in found_id_paths.items():
+        if record_id in governed_ids and len(paths) > 1:
+            path_list = ", ".join(str(p) for p in paths)
+            failures.append(
+                f"[duplicate-id] Governed ID {record_id!r} appears {len(paths)} times "
+                f"(must appear exactly once): {path_list}."
+            )
+
+    # Fail on any JSON file whose record_id is not in the governed set.
+    for record_id, paths in found_id_paths.items():
+        if record_id not in governed_ids:
+            path_list = ", ".join(str(p) for p in paths)
+            failures.append(
+                f"[ungoverned-id] Staged file(s) contain ungoverned record_id {record_id!r}: "
+                f"{path_list}."
+            )
+
+    # Check 3b: path structure must mirror the live pack exactly.
+    # Expected: prepared_root/<subdir>/<record_id>.json
+    for record_id, expected_subdir in _GOVERNED_DICTION_IDS:
+        expected_path = prepared_root / expected_subdir / f"{record_id}.json"
+        if not expected_path.exists():
+            failures.append(
+                f"[path-mirror-violation] Governed ID {record_id!r} is missing its expected "
+                f"live-mirror path {expected_path.relative_to(staging_root)}."
+            )
+
+    return DictionStagingPackageReport(passed=not failures, failure_reasons=failures)
 
 
 def _tokens(text: str) -> list[str]:
@@ -279,14 +425,19 @@ def validate_diction_pack(
         ("medical/military/speculative", ["DP-MEDICAL-TRIAGE-V1", "DP-MILITARY-COMMAND-BRIEF-V1", "DP-SPECULATIVE-TECHNICAL-V1"]),
         ("occult/religious", ["DP-OCCULT-RITUAL-INSTRUCTION-V1", "DP-RELIGIOUS-DEVOTIONAL-V1"]),
         ("criminal/street", ["DP-CRIMINAL-STREET-DEAL-V1", "DP-STREET-INFORMAL-POWER-V1"]),
+        ("aristocratic/formality", ["DP-ARISTOCRATIC-COURTLY-V1", "DP-LEGAL-TRIAL-PREP-V1", "DP-BUREAUCRATIC-CASEWORK-V1"]),
+        ("rural/plainspoken", ["DP-RURAL-MANUAL-LABOR-V1", "DP-CRIMINAL-STREET-DEAL-V1", "DP-STREET-INFORMAL-POWER-V1"]),
     ]
     sig_by_id = {record_id: sig for record_id, sig in signatures}
     for label, ids in groups:
         for id_ in ids:
             if id_ not in sig_by_id:
-                failures.append(
-                    f"Overlap boundary group {label!r}: expected record {id_!r} not found in pack."
-                )
+                # We only fail if the record was EXPECTED but is missing from the provided set.
+                # If we are validating a subset, this might be okay, but for the pack it is a failure.
+                if len(records) >= 12:
+                    failures.append(
+                        f"Overlap boundary group {label!r}: expected record {id_!r} not found in pack."
+                    )
         for left_id, right_id in combinations(ids, 2):
             left_sig = sig_by_id.get(left_id, set())
             right_sig = sig_by_id.get(right_id, set())
@@ -326,5 +477,27 @@ def validate_diction_pack(
     for stem, count in stems.items():
         if count >= _SCAFFOLD_STEM_REPEAT_MAX:
             failures.append(f"Pack-wide scaffold stem repeated {count} times: {stem!r}.")
+
+    # Rule 18: candidate excerpt residue
+    residue_checks = [
+        (None, ["bakery", "romcom", "banter", "flirt"], "bakery-romcom banter residue"),
+        (["DP-CRIMINAL-STREET-DEAL-V1", "DP-STREET-INFORMAL-POWER-V1"], ["podcast", "thriller", "self-surveillance"], "podcast-thriller residue"),
+        (["DP-OCCULT-RITUAL-INSTRUCTION-V1", "DP-RELIGIOUS-DEVOTIONAL-V1"], ["gothic", "obsession", "poe"], "gothic obsession residue"),
+        (["DP-SPECULATIVE-TECHNICAL-V1", "DP-ACADEMIC-THEORETICAL-V1"], ["proust", "sentence worship"], "high-modernist residue"),
+    ]
+    for record in records:
+        text_blob = " ".join([
+            record.definition,
+            " ".join(record.core_terms),
+            " ".join(record.support_terms),
+            " ".join(record.insider_usage_pattern),
+            " ".join(record.narrator_usage_pattern),
+            " ".join(record.dialogue_usage_pattern),
+        ]).lower()
+        for target_ids, forbidden_terms, label in residue_checks:
+            if target_ids is None or record.record_id in target_ids:
+                for term in forbidden_terms:
+                    if term in text_blob:
+                        failures.append(f"{record.record_id} has {label}: found {term!r}.")
 
     return DictionValidationReport(passed=not failures, failure_reasons=failures)

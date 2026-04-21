@@ -78,7 +78,8 @@
       "candidate_sources_that_could_help": [
         "dp_civic_memoir_citizenship_analysis_diction_v1"
       ],
-      "can_current_live_record_survive": "rewrite",
+      "can_current_live_record_survive": "no_materially_different",
+      "staged_live_parity": "materially_different",
       "key_boilerplate_seams": [
         "provenance note template repeats the same corrective-pass shell across the live pack",
         "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
@@ -97,7 +98,8 @@
       "candidate_sources_that_could_help": [
         "dp_wilde_fairytale_satiric_gloss_diction_v1"
       ],
-      "can_current_live_record_survive": "rewrite",
+      "can_current_live_record_survive": "no_materially_different",
+      "staged_live_parity": "materially_different",
       "key_boilerplate_seams": [
         "provenance note template repeats the same corrective-pass shell across the live pack",
         "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
@@ -116,7 +118,8 @@
       "candidate_sources_that_could_help": [
         "dp_civic_memoir_citizenship_analysis_diction_v1"
       ],
-      "can_current_live_record_survive": "rewrite",
+      "can_current_live_record_survive": "no_materially_different",
+      "staged_live_parity": "materially_different",
       "key_boilerplate_seams": [
         "provenance note template repeats the same corrective-pass shell across the live pack",
         "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
@@ -133,7 +136,8 @@
       "current_live_unique_promise": "Keep deal scenes compressed, distrustful, and logistics-aware without swagger caricature.",
       "nearest_overlap": "DP-STREET-INFORMAL-POWER-V1",
       "candidate_sources_that_could_help": [],
-      "can_current_live_record_survive": "rewrite",
+      "can_current_live_record_survive": "no_materially_different",
+      "staged_live_parity": "materially_different",
       "key_boilerplate_seams": [
         "provenance note template repeats the same corrective-pass shell across the live pack",
         "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
@@ -150,7 +154,8 @@
       "current_live_unique_promise": "Preserve trial-prep leverage talk and admissibility timing without bureaucratic process drift.",
       "nearest_overlap": "DP-BUREAUCRATIC-CASEWORK-V1 / DP-ACADEMIC-THEORETICAL-V1",
       "candidate_sources_that_could_help": [],
-      "can_current_live_record_survive": "rewrite",
+      "can_current_live_record_survive": "no_materially_different",
+      "staged_live_parity": "materially_different",
       "key_boilerplate_seams": [
         "provenance note template repeats the same corrective-pass shell across the live pack",
         "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
@@ -167,7 +172,8 @@
       "current_live_unique_promise": "Keep triage talk precise on status and handoff urgency while translating stakes for non-clinicians.",
       "nearest_overlap": "DP-MILITARY-COMMAND-BRIEF-V1 / DP-SPECULATIVE-TECHNICAL-V1",
       "candidate_sources_that_could_help": [],
-      "can_current_live_record_survive": "rewrite",
+      "can_current_live_record_survive": "no_materially_different",
+      "staged_live_parity": "materially_different",
       "key_boilerplate_seams": [
         "provenance note template repeats the same corrective-pass shell across the live pack",
         "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
@@ -186,7 +192,8 @@
       "candidate_sources_that_could_help": [
         "dp_waugh_elevated_plainspoken_war_retreat_diction_v1"
       ],
-      "can_current_live_record_survive": "rewrite",
+      "can_current_live_record_survive": "no_materially_different",
+      "staged_live_parity": "materially_different",
       "key_boilerplate_seams": [
         "provenance note template repeats the same corrective-pass shell across the live pack",
         "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
@@ -205,7 +212,8 @@
       "candidate_sources_that_could_help": [
         "dp_yoruba_mythic_maritime_ritual_diction_v1"
       ],
-      "can_current_live_record_survive": "rewrite",
+      "can_current_live_record_survive": "no_materially_different",
+      "staged_live_parity": "materially_different",
       "key_boilerplate_seams": [
         "provenance note template repeats the same corrective-pass shell across the live pack",
         "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
@@ -222,7 +230,8 @@
       "current_live_unique_promise": "Keep devotional language sincere, communal, and morally framed without ritual-procedure fetish.",
       "nearest_overlap": "DP-OCCULT-RITUAL-INSTRUCTION-V1",
       "candidate_sources_that_could_help": [],
-      "can_current_live_record_survive": "rewrite",
+      "can_current_live_record_survive": "no_materially_different",
+      "staged_live_parity": "materially_different",
       "key_boilerplate_seams": [
         "provenance note template repeats the same corrective-pass shell across the live pack",
         "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
@@ -239,7 +248,8 @@
       "current_live_unique_promise": "Keep labor-shaped rural diction concrete and unsentimental, driven by tool/material knowledge.",
       "nearest_overlap": "generic plainspoken roughness (no governed sibling, but criminal/street/rural plainness can blur)",
       "candidate_sources_that_could_help": [],
-      "can_current_live_record_survive": "rewrite",
+      "can_current_live_record_survive": "no_materially_different",
+      "staged_live_parity": "materially_different",
       "key_boilerplate_seams": [
         "provenance note template repeats the same corrective-pass shell across the live pack",
         "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
@@ -256,7 +266,8 @@
       "current_live_unique_promise": "Keep systems-talk precise on calibration and failure modes without becoming military command cadence.",
       "nearest_overlap": "DP-MILITARY-COMMAND-BRIEF-V1 / DP-ACADEMIC-THEORETICAL-V1 / DP-MEDICAL-TRIAGE-V1",
       "candidate_sources_that_could_help": [],
-      "can_current_live_record_survive": "rewrite",
+      "can_current_live_record_survive": "no_materially_different",
+      "staged_live_parity": "materially_different",
       "key_boilerplate_seams": [
         "provenance note template repeats the same corrective-pass shell across the live pack",
         "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",
@@ -273,7 +284,8 @@
       "current_live_unique_promise": "Capture informal power brokerage through introductions, obligations, and status names without criminal deal compression.",
       "nearest_overlap": "DP-CRIMINAL-STREET-DEAL-V1",
       "candidate_sources_that_could_help": [],
-      "can_current_live_record_survive": "rewrite",
+      "can_current_live_record_survive": "no_materially_different",
+      "staged_live_parity": "materially_different",
       "key_boilerplate_seams": [
         "provenance note template repeats the same corrective-pass shell across the live pack",
         "downstream use triplet stays locked to prompt_shaping / constraint_enforcement / repair with near-identical sentence posture",

@@ -3,6 +3,14 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
+justification: "Corrective pass closed the readiness overclaim from the initial diction-pack PR. Added validate_diction_staging_package() implementing artifact-presence and governed-ID-coverage checks; extended tests/test_diction_pack_local.py with 8 new artifact-level and failure-case tests; corrected the validator_design.md readiness receipt to distinguish implemented vs. pending checks; updated implementation_manifest.json to list which rules are implemented in which function. No shared runtime or status-truth docs changed."
+related_code_paths:
+  - docs/status/DOC_IMPACT.yaml
+  - src/novelwriter/library_content/diction_validator.py
+  - tests/test_diction_pack_local.py
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/implementation_manifest.json
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/integration_notes.md
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/validator_design.md
 justification: "Repair precedents pack-scoped readiness pass updated pack-local validator/tests/manifests/audit/notes and doc-impact receipt only; no shared runtime/status docs changed."
 related_code_paths:
   - docs/status/DOC_IMPACT.yaml
