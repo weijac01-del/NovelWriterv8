@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Charismatic performer \u2014 fading star",
+  "label": "Charismatic performer \u2014 celebrity star",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Charismatic performer \u2014 fading star.",
+    "method": "staging_voice_pack_celebrity_star_shell_break",
+    "notes": "Second corrective staging pass: this entry now names its own failure signs through flashbulb quips/brand-safe gratitude loops, points at DP-STREET-INFORMAL-POWER-V1 and PREC-EXPO-HIGH-PUBLIC-V1 for record-specific reasons, and no longer shares the old pack-wide rewrite receipt used across sibling files such as VP-CHR-POLITICIAN-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-CHR-STAR-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "audience turns",
-    "image-rich persuasion",
-    "crowd reading",
-    "Moves directly at emotion even when the factual line stays slippery."
+    "flashbulb quips",
+    "brand-safe gratitude loops",
+    "image-collapse fear",
+    "Star charisma voice: persona curation under exposure pressure."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/charismatic_performer/VP-CHR-STAR-V1.json",
-  "summary": "Stress causes the performance to fray into repetition, overreach, or sudden naked honesty.",
+  "summary": "Stress causes brand-protective evasions, abrupt candor spikes, then self-myth repair.",
   "support_strength": "high"
 }

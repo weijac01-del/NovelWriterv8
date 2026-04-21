@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Idealistic formalist \u2014 civic judge",
+  "label": "Idealistic formalist \u2014 appellate judge",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Idealistic formalist \u2014 civic judge.",
+    "method": "staging_voice_pack_appellate_judge_shell_break",
+    "notes": "Stage corrective pass (2026-04-21): replaced template provenance language with adjudication-specific history. This note now records that the rewrite centered standard-of-review signaling, procedural legitimacy framing, and anti-drift boundaries against reformist sibling rhetoric.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-IDF-JUDGE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "appeals to standard",
-    "balanced objections",
-    "duty-accounting",
-    "Frames conflict through standards, duty, and what should govern conduct."
+    "issue-framing clauses",
+    "standard-of-review signals",
+    "precedent consistency checks",
+    "Judicial formalist voice: principle through procedural rigor."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/idealistic_formalist/VP-IDF-JUDGE-V1.json",
-  "summary": "Stress hardens principle into rigidity or cracks it into private shame.",
+  "summary": "Stress tightens language into doctrine-first holdings with reduced narrative latitude.",
   "support_strength": "high"
 }

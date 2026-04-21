@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "diction_pack",
-  "label": "Speculative \u2014 advanced systems operations",
+  "label": "Speculative \u2014 advanced systems operations and failure analysis",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct speculative/advanced_systems_operations register behavior and overlap boundaries.",
+    "method": "staging_diction_speculative_mechanism_rewrite",
+    "notes": "Staging rewrite preserves the speculative slot and hardens it around operator diagnostics, thresholds, and containment so it cannot borrow military or academic skeletons.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,18 +17,19 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/speculative/DP-SPECULATIVE-TECHNICAL-V1.json"
     ]
   },
   "record_id": "DP-SPECULATIVE-TECHNICAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
+    "baseline",
     "calibration",
-    "feedback loop",
-    "technical lines sound like arbitrary sci-fi jargon clusters",
+    "speculative technical scenes rely on cool-sounding jargon with no threshold, reading, or mechanism attached",
     "layered"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/speculative/DP-SPECULATIVE-TECHNICAL-V1.json",
-  "summary": "Keep systems-talk precise on calibration and failure modes without becoming military command cadence.",
+  "summary": "Keep systems-talk precise on baseline, calibration, and failure modes so speculative technical scenes do not read like military orders or academic abstraction.",
   "support_strength": "high"
 }

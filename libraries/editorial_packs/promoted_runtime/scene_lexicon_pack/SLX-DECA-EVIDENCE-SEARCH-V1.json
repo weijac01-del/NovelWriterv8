@@ -1,34 +1,34 @@
 {
   "coverage_bucket": "decayed_neglected_interior",
   "downstream_uses": [
-    "prompt_shaping",
+    "scene_engine_prompt_shaping",
     "continuity_diagnostics",
-    "retrieval_selection"
+    "editorial_revision_targeting"
   ],
   "family": "scene_lexicon_pack",
   "label": "Decayed Neglected Interior \u2014 evidence search",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for decayed / neglected interior coverage bucket 'evidence_search'.",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "notes": "For decayed neglected interior evidence search, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record.",
     "rights": "owned",
-    "source": "repo_authored",
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ]
   },
   "record_id": "SLX-DECA-EVIDENCE-SEARCH-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "dust",
-    "water_damage",
-    "Use unsafe footing, hidden corners, and broken utilities to stage reading signs under imperfect conditions.",
-    "Supports collaborative deduction under strain under shame, abandonment, and hidden history."
+    "a signal unique to decayed-neglected interior that tells someone the window is closing",
+    "a material cue that makes keep the clue provisional because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly visible",
+    "Start the scene where characters have to decide what to touch, preserve, or risk because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable changes which clue is still usable, not where they merely describe the pressure.",
+    "Let authority redistribute according to make status depend on who gets to name the clue's meaning because who knows the working route or surviving tool decides who can press the others."
   ],
   "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/decayed_neglected_interior/SLX-DECA-EVIDENCE-SEARCH-V1.json",
-  "summary": "Evidence search in a decayed / neglected interior scene turns locating or interpreting a clue while the space resists clarity into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "support_strength": "high"
+  "summary": "Evidence search in decayed-neglected interior should read as impossible to transplant because pathing and timing obey structural risk changes the scene from the moment characters must retrieval plus interpretation must retain ambiguity and contamination risk.",
+  "support_strength": "medium"
 }

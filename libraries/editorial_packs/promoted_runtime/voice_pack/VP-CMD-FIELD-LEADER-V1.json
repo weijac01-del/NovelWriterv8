@@ -8,8 +8,8 @@
   "family": "voice_pack",
   "label": "Commanding \u2014 field leader",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Commanding \u2014 field leader.",
+    "method": "staging_voice_pack_field_leader_shell_break",
+    "notes": "Stage corrective pass (2026-04-21): rewrote this record's provenance note and high-risk link rationales after validator flagged shell similarity. The updated text now documents field-command specifics\u2014clock-check cadence, fallback branch language, and route-fragment authority\u2014rather than a generic rewrite receipt.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-CMD-FIELD-LEADER-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "goal-first wording",
-    "checkback questions",
-    "risk triage",
-    "States objective first and rarely softens imperatives."
+    "clock checks",
+    "route-fragment commands",
+    "map-risk recalculation",
+    "Field command voice: distributed control and branch planning."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/commanding/VP-CMD-FIELD-LEADER-V1.json",
-  "summary": "Under stress, sentences get even shorter and checks replace explanation.",
+  "summary": "Under pressure, compresses to time stamps and fallback branches instead of motivational talk.",
   "support_strength": "high"
 }

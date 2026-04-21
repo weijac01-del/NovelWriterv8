@@ -1,34 +1,34 @@
 {
   "coverage_bucket": "subterranean_enclosed",
   "downstream_uses": [
-    "prompt_shaping",
+    "scene_engine_prompt_shaping",
     "continuity_diagnostics",
-    "retrieval_selection"
+    "editorial_revision_targeting"
   ],
   "family": "scene_lexicon_pack",
   "label": "Subterranean Enclosed \u2014 previolence hush",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for subterranean / enclosed coverage bucket 'previolence_hush'.",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "notes": "For subterranean enclosed previolence hush, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record.",
     "rights": "owned",
-    "source": "repo_authored",
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ]
   },
   "record_id": "SLX-SUBE-PREVIOLENCE-HUSH-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "echo",
-    "air_pressure",
-    "Use tight turns, choke points, and improvised wayfinding to stage reading who commits first.",
-    "Supports threat calibration under claustrophobia, mistrust, and dependence on guidance."
+    "one sensory cue that exposes how darkness, echo, and constrained routes let the wrong tactic survive just long enough to become costly is buying time",
+    "a second cue showing why prevent a clean read of intent because limited light, broken orientation, and chokepoints keep proof partial and delayed cannot be solved cleanly yet",
+    "Do not let the first beat drift into atmosphere: make it treat the silence as actionable data because darkness, echo, and constrained routes let the wrong tactic survive just long enough to become costly hides danger inside stillness.",
+    "The interaction line should prove that shift authority toward whoever reads the warning fastest because who knows the route, holds the light, or can deny the exit controls the social pressure."
   ],
   "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/subterranean_enclosed/SLX-SUBE-PREVIOLENCE-HUSH-V1.json",
-  "summary": "Pre-violence hush in a subterranean / enclosed scene turns the moment before force becomes unavoidable into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "support_strength": "high"
+  "summary": "Write previolence hush in subterranean enclosed space as a scene where treat the silence as actionable data because darkness, echo, and constrained routes let the wrong tactic survive just long enough to become costly hides danger inside stillness; otherwise the family burden never actually changes outcome.",
+  "support_strength": "medium"
 }

@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "diction_pack",
-  "label": "Academic \u2014 intellectual debate",
+  "label": "Academic \u2014 intellectual theory and argument",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct academic/intellectual_debate register behavior and overlap boundaries.",
+    "method": "staging_diction_academic_boundary_rewrite",
+    "notes": "Staging rewrite preserves the governed academic ID but rewires it around theory-specific boundary work so it cannot blur into bureaucratic or legal formality; the citizenship-essay candidate informed public-theory vocabulary without becoming memoir prose.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,18 +17,20 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/academic/DP-ACADEMIC-THEORETICAL-V1.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/candidate_records.json#dp_civic_memoir_citizenship_analysis_diction_v1"
     ]
   },
   "record_id": "DP-ACADEMIC-THEORETICAL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "framework",
-    "claim",
-    "arguments conclude with absolute certainty language",
-    "balanced"
+    "premise",
+    "counterexample",
+    "theory talk resolves into slogans or universal truths with no stated limit",
+    "layered"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/academic/DP-ACADEMIC-THEORETICAL-V1.json",
-  "summary": "Keep abstract argument legible by showing how claims are bounded, sourced, and revised under critique.",
+  "summary": "Keep abstract argument legible by tying claims to premises, counterexamples, and stakes in a live debate rather than to generic authority.",
   "support_strength": "high"
 }

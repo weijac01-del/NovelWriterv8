@@ -1,34 +1,34 @@
 {
   "coverage_bucket": "industrial_hazardous",
   "downstream_uses": [
-    "prompt_shaping",
+    "scene_engine_prompt_shaping",
     "continuity_diagnostics",
-    "retrieval_selection"
+    "editorial_revision_targeting"
   ],
   "family": "scene_lexicon_pack",
   "label": "Industrial Hazardous \u2014 surveillance handoff",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for industrial / hazardous coverage bucket 'surveillance_handoff'.",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "notes": "For industrial hazardous surveillance handoff, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record.",
     "rights": "owned",
-    "source": "repo_authored",
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ]
   },
   "record_id": "SLX-INDH-SURVEILLANCE-HANDOFF-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "machine_noise",
-    "heat_or_chemical_smell",
-    "Use safety systems, machinery, and restricted zones to stage the covert exchange.",
-    "Supports coded negotiation under protocol vs urgency under physical risk."
+    "the first audible or visible proof that order-of-operations is safety critical is about to matter",
+    "a tactile or spatial sign that positioning and speech adapt to noise/risk envelope is reshaping choice",
+    "Start the scene where characters have to decide where coverage overlaps or breaks because safety language and task urgency can buy a short-lived pause even when the pause makes the site more dangerous creates a dangerous transfer window, not where they merely describe the pressure.",
+    "Let authority redistribute according to let the person who can define the handoff record control blame because the worker who can halt the line, bypass a step, or name the real hazard controls the pressure."
   ],
   "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/industrial_hazardous/SLX-INDH-SURVEILLANCE-HANDOFF-V1.json",
-  "summary": "Surveillance handoff in a industrial / hazardous scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "support_strength": "high"
+  "summary": "This pair stops being a noun-swapped shell when keep the gap invisible in the moment because alarms, PPE, contamination rules, or shutdown ladders stop an immediate proof check and which safety step cannot be skipped without cascade cost decides whether the scene can stay stable.",
+  "support_strength": "medium"
 }

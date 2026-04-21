@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "diction_pack",
-  "label": "Legal \u2014 trial prep corridor talk",
+  "label": "Legal \u2014 trial prep corridor and strategy",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct legal/trial_prep_corridor_talk register behavior and overlap boundaries.",
+    "method": "staging_diction_trial_prep_boundary_rewrite",
+    "notes": "Staging rewrite keeps the live legal slot but concentrates it on witness utility, evidentiary sequence, and burden language so it stays separate from administrative and academic diction.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,18 +17,19 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/legal/DP-LEGAL-TRIAL-PREP-V1.json"
     ]
   },
   "record_id": "DP-LEGAL-TRIAL-PREP-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "admissibility",
-    "witness prep",
-    "arguments read like closing speeches before trial begins",
-    "balanced"
+    "record",
+    "foundation",
+    "legal scenes use notice-of-action or intake vocabulary instead of evidentiary timing and witness utility",
+    "layered"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/legal/DP-LEGAL-TRIAL-PREP-V1.json",
-  "summary": "Preserve trial-prep leverage talk and admissibility timing without bureaucratic process drift.",
+  "summary": "Preserve trial-prep leverage talk and evidentiary timing so legal scenes sound like strategy under rules, not like administration or theory.",
   "support_strength": "high"
 }

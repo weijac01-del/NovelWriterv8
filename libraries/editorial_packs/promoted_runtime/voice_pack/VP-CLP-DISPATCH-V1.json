@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Clipped procedural \u2014 dispatch lead",
+  "label": "Clipped procedural \u2014 dispatch controller",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Clipped procedural \u2014 dispatch lead.",
+    "method": "staging_voice_pack_dispatch_controller_shell_break",
+    "notes": "Updated after staged-pack shell review. The new wording ties generation, diagnostics, repair, humor, and silence directly to channel handoffs, protocol code bursts, the status behavior 'Status is operational bandwidth control across competing inbound priorities', and the sibling boundary marked by timeline pinning.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-CLP-DISPATCH-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "fact checks",
-    "sequence commands",
-    "procedure recall",
-    "Prioritizes the next reliable fact or action over rapport."
+    "channel handoffs",
+    "protocol code bursts",
+    "queue saturation monitoring",
+    "Dispatch clipped voice: bandwidth governance in real time."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/clipped_procedural/VP-CLP-DISPATCH-V1.json",
-  "summary": "Stress makes the voice hyper-sequential and impatient with emotional improvisation.",
+  "summary": "Stress compresses into protocol codes, queue triage, and repeat-back discipline.",
   "support_strength": "high"
 }

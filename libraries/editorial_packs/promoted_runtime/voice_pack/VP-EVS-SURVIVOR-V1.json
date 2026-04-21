@@ -8,8 +8,8 @@
   "family": "voice_pack",
   "label": "Evasive \u2014 traumatized survivor",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Evasive \u2014 traumatized survivor.",
+    "method": "staging_voice_pack_survivor_shell_break",
+    "notes": "Rewrote this staged record to stop the pair from sharing a cleaned shell. The pass separated it from VP-EVS-WITNESS-V1 by making partial-memory qualifiers/topic sidesteps explicit in guidance, replacing the stock repair sentence, and tying humor and silence to the pressure move 'Stress fragments chronology, swaps pronouns, and retreats into sensory shards'.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-EVS-SURVIVOR-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "qualifying openers",
-    "topic pivots",
-    "escape-route scanning",
-    "Answers sideways and substitutes atmospherics for admissions."
+    "partial-memory qualifiers",
+    "topic sidesteps",
+    "trigger-avoidance scanning",
+    "Survivor evasive voice: trauma-gated disclosure."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/evasive/VP-EVS-SURVIVOR-V1.json",
-  "summary": "Stress makes the voice loop, contradict, and overexplain around the center point.",
+  "summary": "Stress fragments chronology, swaps pronouns, and retreats into sensory shards.",
   "support_strength": "high"
 }

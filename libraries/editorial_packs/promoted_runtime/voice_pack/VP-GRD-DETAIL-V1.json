@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Guarded loyalist \u2014 security detail",
+  "label": "Guarded loyalist \u2014 protective detail",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Guarded loyalist \u2014 security detail.",
+    "method": "staging_voice_pack_protective_detail_shell_break",
+    "notes": "Audit-driven rewrite for the staged tree. The revision removed stock guidance language, clarified how close-protection operations requiring threat scanning and discretion differs from VP-GRD-SECOND-V1 through perimeter checks and threat-proximity alerts, and grounded optional-field behavior in this record's actual pressure move 'Stress hardens into territorial directives and preemptive boundary setting'.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-GRD-DETAIL-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "protective refusals",
-    "territorial brevity",
-    "threat scanning",
-    "Says enough to protect someone, rarely enough to feel easy."
+    "perimeter checks",
+    "movement vetoes",
+    "threat-vector parsing",
+    "Detail loyalist voice: vigilant protection with guarded access."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/guarded_loyalist/VP-GRD-DETAIL-V1.json",
-  "summary": "Stress makes the voice harsher, more territorial, and less willing to explain itself.",
+  "summary": "Stress hardens into territorial directives and preemptive boundary setting.",
   "support_strength": "high"
 }

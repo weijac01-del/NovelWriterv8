@@ -1,34 +1,34 @@
 {
   "coverage_bucket": "transport_transit",
   "downstream_uses": [
-    "prompt_shaping",
+    "scene_engine_prompt_shaping",
     "continuity_diagnostics",
-    "retrieval_selection"
+    "editorial_revision_targeting"
   ],
   "family": "scene_lexicon_pack",
   "label": "Transport Transit \u2014 urgent instruction",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for transport / transit coverage bucket 'urgent_instruction'.",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "notes": "Post-merge cleanup pass replaced shared urgent-instruction chassis with movement-threshold executability architecture.",
     "rights": "owned",
-    "source": "repo_authored",
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ]
   },
   "record_id": "SLX-TRNS-URGENT-INSTRUCTION-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "engine_vibration",
-    "public_announcements",
-    "Use boarding, transfers, exits, and seat positioning to stage triaging the next move.",
-    "Supports directive command under shared space with limited privacy and ticking routes."
+    "one sensory cue that exposes how departures, arrivals, and car splits let somebody exploit a short-lived movement window is buying time",
+    "a second cue showing why make echo-back or comprehension partial because the next stop, platform split, or closed door keeps the truth from being tested in the same beat cannot be solved cleanly yet",
+    "Open with a command tied to an immediate movement threshold (brace now, exit this door, change platform before closure).",
+    "Leverage belongs to whoever can convert instructions into coordinated motion (crew authority, local route expertise, crowd trust)."
   ],
   "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-URGENT-INSTRUCTION-V1.json",
-  "summary": "Urgent instruction in a transport / transit scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "support_strength": "high"
+  "summary": "Transit urgent instruction is split-second routing under moving constraints: commands must account for vehicle state, stop windows, and crowd momentum.",
+  "support_strength": "medium"
 }

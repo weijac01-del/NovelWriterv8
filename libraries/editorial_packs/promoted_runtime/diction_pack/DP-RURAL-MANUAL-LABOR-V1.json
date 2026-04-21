@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "diction_pack",
-  "label": "Rural \u2014 manual labor pragmatics",
+  "label": "Rural \u2014 manual labor pragmatics and weather",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct rural/manual_labor_pragmatics register behavior and overlap boundaries.",
+    "method": "staging_diction_rural_work_knowledge_rewrite",
+    "notes": "Staging rewrite preserves the rural slot but hardens it around tool, weather, and maintenance knowledge so it cannot be mistaken for generic plainspoken roughness.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,18 +17,19 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/rural/DP-RURAL-MANUAL-LABOR-V1.json"
     ]
   },
   "record_id": "DP-RURAL-MANUAL-LABOR-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "grain",
     "fence line",
-    "rural speech rendered as generic rough slang",
+    "feed run",
+    "rural scenes sound rough or colloquial but never name tools, materials, maintenance, or weather windows",
     "balanced"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/rural/DP-RURAL-MANUAL-LABOR-V1.json",
-  "summary": "Keep labor-shaped rural diction concrete and unsentimental, driven by tool/material knowledge.",
+  "summary": "Keep labor-shaped rural diction concrete, unsentimental, and tool-aware so it never collapses into generic plainspoken roughness.",
   "support_strength": "high"
 }

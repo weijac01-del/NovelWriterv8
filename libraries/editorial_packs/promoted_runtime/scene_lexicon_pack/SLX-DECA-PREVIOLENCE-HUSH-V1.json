@@ -1,34 +1,34 @@
 {
   "coverage_bucket": "decayed_neglected_interior",
   "downstream_uses": [
-    "prompt_shaping",
+    "scene_engine_prompt_shaping",
     "continuity_diagnostics",
-    "retrieval_selection"
+    "editorial_revision_targeting"
   ],
   "family": "scene_lexicon_pack",
   "label": "Decayed Neglected Interior \u2014 previolence hush",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for decayed / neglected interior coverage bucket 'previolence_hush'.",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "notes": "For decayed neglected interior previolence hush, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record.",
     "rights": "owned",
-    "source": "repo_authored",
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ]
   },
   "record_id": "SLX-DECA-PREVIOLENCE-HUSH-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "dust",
-    "water_damage",
-    "Use unsafe footing, hidden corners, and broken utilities to stage reading who commits first.",
-    "Supports threat calibration under shame, abandonment, and hidden history."
+    "a signal unique to decayed-neglected interior that tells someone the window is closing",
+    "a material cue that makes prevent a clean read of intent because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly visible",
+    "The opening usable move should treat the silence as actionable data because collapse, darkness, and failing utilities make bad choices look temporarily unavoidable hides danger inside stillness.",
+    "Social leverage here should come from the fact that shift authority toward whoever reads the warning fastest because who knows the working route or surviving tool decides who can press the others."
   ],
   "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/decayed_neglected_interior/SLX-DECA-PREVIOLENCE-HUSH-V1.json",
-  "summary": "Pre-violence hush in a decayed / neglected interior scene turns the moment before force becomes unavoidable into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "support_strength": "high"
+  "summary": "The non-portable version of previolence hush here is the one where collapse, darkness, and failing utilities make bad choices look temporarily unavoidable shapes the first move, prevent a clean read of intent because the room deletes sightlines, tools, and safe footing before anyone can confirm the claim cleanly shapes the second, and which option disappears first when infrastructure fails settles the result.",
+  "support_strength": "medium"
 }

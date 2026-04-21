@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Guarded loyalist \u2014 sworn second",
+  "label": "Guarded loyalist \u2014 embattled second",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Guarded loyalist \u2014 sworn second.",
+    "method": "staging_voice_pack_embattled_second_shell_break",
+    "notes": "Updated after staged-pack shell review. The new wording ties generation, diagnostics, repair, humor, and silence directly to leader-intent reframes, quiet warning asides, the status behavior 'Claims status by translating leader intent into survivable team directives', and the sibling boundary marked by perimeter checks.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-GRD-SECOND-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "protective refusals",
-    "territorial brevity",
-    "threat scanning",
-    "Says enough to protect someone, rarely enough to feel easy."
+    "leader-intent reframes",
+    "quiet warning asides",
+    "betrayal-risk mapping",
+    "Second loyalist voice: loyalty mediation under faction strain."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/guarded_loyalist/VP-GRD-SECOND-V1.json",
-  "summary": "Stress makes the voice harsher, more territorial, and less willing to explain itself.",
+  "summary": "Stress creates terse mediation language and loyalty tests for wavering allies.",
   "support_strength": "high"
 }

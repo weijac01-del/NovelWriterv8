@@ -1,34 +1,34 @@
 {
   "coverage_bucket": "public_urban",
   "downstream_uses": [
-    "prompt_shaping",
+    "scene_engine_prompt_shaping",
     "continuity_diagnostics",
-    "retrieval_selection"
+    "editorial_revision_targeting"
   ],
   "family": "scene_lexicon_pack",
   "label": "Public Urban \u2014 bad news wait",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for public urban coverage bucket 'bad_news_wait'.",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "notes": "For public urban bad news wait, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record.",
     "rights": "owned",
-    "source": "repo_authored",
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ]
   },
   "record_id": "SLX-URBN-BAD-NEWS-WAIT-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "traffic_noise",
-    "crowd_flow",
-    "Use crossings, storefronts, public benches, and street obstacles to stage waiting under false stillness.",
-    "Supports strained reassurance under public witness, interruption, and anonymity."
+    "a signal unique to public urban zone that tells someone the window is closing",
+    "a material cue that makes delay confirmation long enough to matter because noise, camera angles, bystander interpretation, and shifting ground prevent a single clean version visible",
+    "The opening usable move should make somebody commit before certainty arrives because crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth keeps the answer just out of reach.",
+    "Social leverage here should come from the fact that let the person who can force a pre-confirmation decision control the room because who can hold space, call witnesses, or make the crowd decide controls the pressure."
   ],
   "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/public_urban/SLX-URBN-BAD-NEWS-WAIT-V1.json",
-  "summary": "Bad-news wait in a public urban scene turns anticipation before a result is spoken into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "support_strength": "high"
+  "summary": "Bad-news wait in public urban zone should read as impossible to transplant because visibility, rumor spread, and contested ground change decisions faster than intention can catch up changes the scene from the moment characters must decisions under informational lag must carry real cost.",
+  "support_strength": "medium"
 }

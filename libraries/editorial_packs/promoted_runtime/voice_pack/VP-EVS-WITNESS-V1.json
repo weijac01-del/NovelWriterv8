@@ -8,8 +8,8 @@
   "family": "voice_pack",
   "label": "Evasive \u2014 compromised witness",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Evasive \u2014 compromised witness.",
+    "method": "staging_voice_pack_witness_shell_break",
+    "notes": "This corrective rewrite focuses on staged-source distinctness rather than live promotion. It breaks the old template overlap with VP-EVS-SURVIVOR-V1 by giving VP-EVS-WITNESS-V1 its own downstream instructions around scope-limited replies and liability disclaimers, a provenance note that names legal-risk testimony where self-protection and factual duty collide, and linked-construct reasoning keyed to DP-LEGAL-TRIAL-PREP-V1 and PREC-CONTR-HIGH-PUBLIC-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-EVS-WITNESS-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "qualifying openers",
-    "topic pivots",
-    "escape-route scanning",
-    "Answers sideways and substitutes atmospherics for admissions."
+    "scope-limited replies",
+    "liability disclaimers",
+    "exposure-risk accounting",
+    "Witness evasive voice: liability-managed partial disclosure."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/evasive/VP-EVS-WITNESS-V1.json",
-  "summary": "Stress makes the voice loop, contradict, and overexplain around the center point.",
+  "summary": "Stress produces legal hedges, self-corrections, and narrow answer framing.",
   "support_strength": "high"
 }

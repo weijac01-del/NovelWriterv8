@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Manipulative soft-control \u2014 patron",
+  "label": "Manipulative soft-control \u2014 elite patron",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Manipulative soft-control \u2014 patron.",
+    "method": "staging_voice_pack_elite_patron_shell_break",
+    "notes": "This corrective rewrite focuses on staged-source distinctness rather than live promotion. It breaks the old template overlap with VP-MSC-CULT-V1 by giving VP-MSC-PATRON-V1 its own downstream instructions around favor-accounting reminders and access-gate hints, a provenance note that names resource-gatekeeping relationships framed as mentorship or sponsorship, and linked-construct reasoning keyed to DP-ARISTOCRATIC-COURTLY-V1 and PREC-VOICE-HIGH2-CASCADE-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-MSC-PATRON-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "reframed choices",
-    "false reassurance",
-    "control calculus",
-    "Uses soft framing to make compliance seem self-authored."
+    "favor-accounting reminders",
+    "access-gate hints",
+    "dependency leverage tracking",
+    "Patron soft-control voice: transactional warmth with hidden invoices."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/manipulative_soft_control/VP-MSC-PATRON-V1.json",
-  "summary": "Stress strips away some softness and reveals more explicit ownership language.",
+  "summary": "Stress reveals transactional scorekeeping and threat of withdrawal.",
   "support_strength": "high"
 }

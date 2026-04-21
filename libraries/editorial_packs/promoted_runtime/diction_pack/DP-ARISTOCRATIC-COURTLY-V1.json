@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "diction_pack",
-  "label": "Aristocratic \u2014 courtly restraint",
+  "label": "Aristocratic \u2014 courtly restraint and precedence",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct aristocratic/courtly_restraint register behavior and overlap boundaries.",
+    "method": "staging_diction_courtly_satire_rewrite",
+    "notes": "Staging rewrite preserves the governed aristocratic slot while borrowing the candidate\u2019s ornamental hypocrisy logic to keep courtliness distinct from neutral formality.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,18 +17,20 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/aristocratic/DP-ARISTOCRATIC-COURTLY-V1.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/candidate_records.json#dp_wilde_fairytale_satiric_gloss_diction_v1"
     ]
   },
   "record_id": "DP-ARISTOCRATIC-COURTLY-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "your grace",
     "audience",
-    "every speaker sounds openly blunt regardless of rank",
-    "balanced"
+    "favor",
+    "everyone speaks like a modern executive with titles pasted on top",
+    "layered"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/aristocratic/DP-ARISTOCRATIC-COURTLY-V1.json",
-  "summary": "Preserve rank rituals and decorous threat-work without collapsing into generic formal prose.",
+  "summary": "Preserve courtly status choreography so politeness, ornament, and precedence signal coercion rather than generic formality.",
   "support_strength": "high"
 }

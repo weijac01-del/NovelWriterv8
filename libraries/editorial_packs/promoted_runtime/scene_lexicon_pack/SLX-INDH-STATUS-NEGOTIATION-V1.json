@@ -1,34 +1,34 @@
 {
   "coverage_bucket": "industrial_hazardous",
   "downstream_uses": [
-    "prompt_shaping",
+    "scene_engine_prompt_shaping",
     "continuity_diagnostics",
-    "retrieval_selection"
+    "editorial_revision_targeting"
   ],
   "family": "scene_lexicon_pack",
   "label": "Industrial Hazardous \u2014 status negotiation",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for industrial / hazardous coverage bucket 'status_negotiation'.",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "notes": "Hard corrective pass: separated from INDH evidence shell by making permit-authority exchange and liability ratification the forced change.",
     "rights": "owned",
-    "source": "repo_authored",
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ]
   },
   "record_id": "SLX-INDH-STATUS-NEGOTIATION-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "machine_noise",
-    "heat_or_chemical_smell",
-    "Use safety systems, machinery, and restricted zones to stage a test of place in the room.",
-    "Supports courteous domination under protocol vs urgency under physical risk."
+    "one sensory cue that exposes how safety language and task urgency can buy a short-lived pause even when the pause makes the site more dangerous is buying time",
+    "a second cue showing why keep the new hierarchy unstable until it is ratified because alarms, PPE, contamination rules, or shutdown ladders stop an immediate proof check cannot be solved cleanly yet",
+    "First move: invoke or challenge a safety stop permit as the status token.",
+    "Leverage model: procedural liability and shutdown authority."
   ],
   "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/industrial_hazardous/SLX-INDH-STATUS-NEGOTIATION-V1.json",
-  "summary": "Status negotiation in a industrial / hazardous scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "support_strength": "high"
+  "summary": "Industrial-hazardous status negotiation is permit authority bargaining: rank shifts when someone can lawfully stop, vent, or restart dangerous systems.",
+  "support_strength": "medium"
 }

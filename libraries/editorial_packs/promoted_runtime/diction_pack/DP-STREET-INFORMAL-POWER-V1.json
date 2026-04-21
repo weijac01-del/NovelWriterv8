@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "diction_pack",
-  "label": "Street \u2014 informal power brokerage",
+  "label": "Street \u2014 informal power brokerage and access",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct street/informal_power_brokerage register behavior and overlap boundaries.",
+    "method": "staging_diction_street_access_rewrite",
+    "notes": "Staging rewrite preserves the street-power slot and centers it on introductions, callbacks, and face so it no longer shadows criminal transaction diction.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,18 +17,19 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/street/DP-STREET-INFORMAL-POWER-V1.json"
     ]
   },
   "record_id": "DP-STREET-INFORMAL-POWER-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "connect",
-    "name-drop",
-    "street scenes read as drug-deal bargaining by default",
+    "put in a word",
+    "owed face",
+    "street-power scenes default to drug-deal vocabulary instead of names, access, callbacks, or public acknowledgment",
     "balanced"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/street/DP-STREET-INFORMAL-POWER-V1.json",
-  "summary": "Capture informal power brokerage through introductions, obligations, and status names without criminal deal compression.",
+  "summary": "Capture informal power brokerage through introductions, obligations, and public acknowledgment without collapsing into criminal transaction talk.",
   "support_strength": "high"
 }

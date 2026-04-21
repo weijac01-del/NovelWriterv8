@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "diction_pack",
-  "label": "Occult \u2014 ritual instruction",
+  "label": "Occult \u2014 ritual instruction and taboo sequence",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct occult/ritual_instruction register behavior and overlap boundaries.",
+    "method": "staging_diction_occult_cosmology_rewrite",
+    "notes": "Staging rewrite preserves the occult slot and responsibly reuses the Yoruba-inflected ritual candidate as source pressure for named-force confidence, sea/body materiality, and anti-vibe procedural rigor.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,18 +17,20 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/occult/DP-OCCULT-RITUAL-INSTRUCTION-V1.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/candidate_records.json#dp_yoruba_mythic_maritime_ritual_diction_v1"
     ]
   },
   "record_id": "DP-OCCULT-RITUAL-INSTRUCTION-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "ward",
     "seal",
-    "ritual speech sounds like generic prayer or inspirational sermon",
+    "ward",
+    "occult scenes sound like generic prayer meetings with no taboo, sequence, or named-force discipline",
     "layered"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/occult/DP-OCCULT-RITUAL-INSTRUCTION-V1.json",
-  "summary": "Keep ritual instruction procedural and consequence-bound without collapsing into devotional consolation.",
+  "summary": "Keep ritual instruction procedural, taboo-aware, and materially anchored so occult scenes sound like rule-bound practice rather than generic spirituality.",
   "support_strength": "high"
 }

@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Exhausted caretaker \u2014 field medic",
+  "label": "Exhausted caretaker \u2014 triage medic",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Exhausted caretaker \u2014 field medic.",
+    "method": "staging_voice_pack_triage_medic_shell_break",
+    "notes": "Second corrective staging pass: this entry now names its own failure signs through triage category calls/stabilize-and-move commands, points at DP-MEDICAL-TRIAGE-V1 and PREC-VOICE-CRITICAL-GLOBAL-V1 for record-specific reasons, and no longer shares the old pack-wide rewrite receipt used across sibling files such as VP-EXH-HOUSEHOLD-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-EXH-MEDIC-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "practical reminders",
-    "fatigued corrections",
-    "body-counting exhaustion",
-    "Direct when safety is at stake, soft only when time allows."
+    "triage category calls",
+    "stabilize-and-move commands",
+    "resource scarcity grief",
+    "Medic exhausted voice: protocol care under impossible load."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/exhausted_caretaker/VP-EXH-MEDIC-V1.json",
-  "summary": "Stress strips patience first, leaving a raw but still responsible edge.",
+  "summary": "Stress shifts to clipped triage calls and moral-injury aftershocks between tasks.",
   "support_strength": "high"
 }

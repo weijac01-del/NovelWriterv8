@@ -1,34 +1,34 @@
 {
   "coverage_bucket": "ceremonial_formal",
   "downstream_uses": [
-    "prompt_shaping",
+    "scene_engine_prompt_shaping",
     "continuity_diagnostics",
-    "retrieval_selection"
+    "editorial_revision_targeting"
   ],
   "family": "scene_lexicon_pack",
   "label": "Ceremonial Formal \u2014 false reassurance",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for ceremonial / formal coverage bucket 'false_reassurance'.",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "notes": "Post-merge cleanup pass rewrote field architecture around public legitimacy, protocol failure, and precedent memory to eliminate reusable false-reassurance shell choreography.",
     "rights": "owned",
-    "source": "repo_authored",
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ]
   },
   "record_id": "SLX-CERM-FALSE-REASSURANCE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "ritual_sound",
-    "dress_weight",
-    "Use ritual beats, entrances, and public vow points to stage stalling a necessary decision.",
-    "Supports placating control under formality, audience judgment, and sacred or civic expectation."
+    "the first audible or visible proof that turn order governs who can challenge whom is about to matter",
+    "a tactile or spatial sign that unsanctioned speech carries public breach cost is reshaping choice",
+    "Open with a legitimacy act (oath, decree, formal blessing) that makes the comfort claim procedurally binding for the next beat.",
+    "Leverage belongs to whoever controls speaking order, not whoever holds best evidence."
   ],
   "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-FALSE-REASSURANCE-V1.json",
-  "summary": "False reassurance in a ceremonial / formal scene turns comfort language used to suppress the real danger into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "support_strength": "high"
+  "summary": "Ceremonial-formal false reassurance is a legitimacy maneuver: a sanctioned comfort claim secures public compliance before proof can be lawfully raised, creating precedent debt rather than temporary calm.",
+  "support_strength": "medium"
 }

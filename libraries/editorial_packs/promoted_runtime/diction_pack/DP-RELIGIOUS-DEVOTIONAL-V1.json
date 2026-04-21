@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "diction_pack",
-  "label": "Religious \u2014 devotional and pastoral",
+  "label": "Religious \u2014 devotional and pastoral guidance",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct religious/devotional_and_pastoral register behavior and overlap boundaries.",
+    "method": "staging_diction_devotional_boundary_rewrite",
+    "notes": "Staging rewrite preserves the devotional slot and hardens the witness-and-pastoral lane so sacred speech remains distinct from taboo procedure and other formal registers.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,7 +17,8 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/religious/DP-RELIGIOUS-DEVOTIONAL-V1.json"
     ]
   },
   "record_id": "DP-RELIGIOUS-DEVOTIONAL-V1",
@@ -25,10 +26,10 @@
   "selection_cues": [
     "grace",
     "witness",
-    "devotional scenes mimic occult step-by-step command syntax",
+    "devotional scenes mimic occult instruction with steps, seals, or taboo permissions as their primary engine",
     "balanced"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/religious/DP-RELIGIOUS-DEVOTIONAL-V1.json",
-  "summary": "Keep devotional language sincere, communal, and morally framed without ritual-procedure fetish.",
+  "summary": "Keep devotional language sincere, communal, and morally situated so sacred speech remains pastoral rather than procedural or occult.",
   "support_strength": "high"
 }

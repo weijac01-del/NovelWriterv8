@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Volatile dominance-seeker \u2014 brittle warlord",
+  "label": "Volatile dominance-seeker \u2014 fracturing warlord",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Volatile dominance-seeker \u2014 brittle warlord.",
+    "method": "staging_voice_pack_fracturing_warlord_shell_break",
+    "notes": "Updated after staged-pack shell review. The new wording ties generation, diagnostics, repair, humor, and silence directly to purge insinuations, oath-demand decrees, the status behavior 'Asserts status through fear architecture and selective reward violence', and the sibling boundary marked by challenge calls.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-VOL-WARLORD-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "challenge openings",
-    "ownership language",
-    "status panic",
-    "Uses directness as force and tests whether anyone will resist it."
+    "purge insinuations",
+    "oath-demand decrees",
+    "coup-risk obsession",
+    "Warlord volatile voice: paranoid supremacy under faction decay."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/volatile_dominance_seeker/VP-VOL-WARLORD-V1.json",
-  "summary": "Stress pushes the voice toward reckless overcommitment and abrupt humiliation spirals.",
+  "summary": "Stress toggles between paranoid purges and grand strategic proclamations.",
   "support_strength": "high"
 }

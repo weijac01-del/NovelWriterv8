@@ -8,8 +8,8 @@
   "family": "voice_pack",
   "label": "Charismatic performer \u2014 campaign persuader",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Charismatic performer \u2014 campaign persuader.",
+    "method": "staging_voice_pack_campaign_persuader_shell_break",
+    "notes": "The record was revised again after audit showed shell reuse. Changes in this pass make the diagnostics, repair path, and optional fields answer to call-and-response prompts, opponent-contrast refrains, the intimacy rule 'Manufactures intimacy through inclusive pronouns and ritual recognition', and the pressure behavior 'Stress adds slogan recursion and selective personal disclosure to retain coalition' instead of a family boilerplate sentence.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-CHR-POLITICIAN-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "audience turns",
-    "image-rich persuasion",
-    "crowd reading",
-    "Moves directly at emotion even when the factual line stays slippery."
+    "call-and-response prompts",
+    "future-tense promises",
+    "poll-volatility scanning",
+    "Campaign charisma voice: collective mandate performance."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/charismatic_performer/VP-CHR-POLITICIAN-V1.json",
-  "summary": "Stress causes the performance to fray into repetition, overreach, or sudden naked honesty.",
+  "summary": "Stress adds slogan recursion and selective personal disclosure to retain coalition.",
   "support_strength": "high"
 }

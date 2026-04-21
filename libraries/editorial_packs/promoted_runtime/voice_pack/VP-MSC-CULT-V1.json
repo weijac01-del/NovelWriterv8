@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Manipulative soft-control \u2014 intimate leader",
+  "label": "Manipulative soft-control \u2014 inner-circle shepherd",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Manipulative soft-control \u2014 intimate leader.",
+    "method": "staging_voice_pack_inner_circle_shepherd_shell_break",
+    "notes": "Rewrote this staged record to stop the pair from sharing a cleaned shell. The pass separated it from VP-MSC-PATRON-V1 by making love-bomb pivots/belonging tests explicit in guidance, replacing the stock repair sentence, and tying humor and silence to the pressure move 'Stress drops warmth and reveals conditional acceptance plus punishment cues'.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-MSC-CULT-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "reframed choices",
-    "false reassurance",
-    "control calculus",
-    "Uses soft framing to make compliance seem self-authored."
+    "love-bomb pivots",
+    "belonging tests",
+    "defection paranoia",
+    "Cult soft-control voice: intimacy weaponized for obedience."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/manipulative_soft_control/VP-MSC-CULT-V1.json",
-  "summary": "Stress strips away some softness and reveals more explicit ownership language.",
+  "summary": "Stress drops warmth and reveals conditional acceptance plus punishment cues.",
   "support_strength": "high"
 }

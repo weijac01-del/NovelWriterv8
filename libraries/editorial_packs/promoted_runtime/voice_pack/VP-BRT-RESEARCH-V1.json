@@ -8,8 +8,8 @@
   "family": "voice_pack",
   "label": "Brittle intellectual \u2014 research lead",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Brittle intellectual \u2014 research lead.",
+    "method": "staging_voice_pack_research_lead_shell_break",
+    "notes": "Rewrote this staged record to stop the pair from sharing a cleaned shell. The pass separated it from VP-BRT-SEMINAR-V1 by making method-first corrections/evidence-tier labeling explicit in guidance, replacing the stock repair sentence, and tying humor and silence to the pressure move 'Stress increases citation density and defensive qualifiers around every inference'.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-BRT-RESEARCH-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "framing corrections",
-    "term refinements",
-    "premise checking",
-    "Prefers exactness over comfort and corrects framing before content."
+    "method-first corrections",
+    "evidence-tier labeling",
+    "reproducibility anxiety",
+    "Research-brittle voice: precision as social armor."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/brittle_intellectual/VP-BRT-RESEARCH-V1.json",
-  "summary": "Stress produces brittle overqualification and sharper corrective language.",
+  "summary": "Stress increases citation density and defensive qualifiers around every inference.",
   "support_strength": "high"
 }

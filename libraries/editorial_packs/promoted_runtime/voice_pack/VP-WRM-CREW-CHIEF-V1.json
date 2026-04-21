@@ -8,8 +8,8 @@
   "family": "voice_pack",
   "label": "Warm pragmatist \u2014 crew chief",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Warm pragmatist \u2014 crew chief.",
+    "method": "staging_voice_pack_crew_chief_shell_break",
+    "notes": "Corrective rewrite of the staged record only: the pass preserves the same ID and construct targets while replacing family-template guidance with text grounded in team lead maintaining morale and output in rough operational conditions, task-coaching nudges, the intimacy rule 'Intimacy shows as camaraderie, banter, and direct praise after hard shifts', and the record's own stress response 'Stress sharpens into no-nonsense coaching and triaged encouragement'.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-WRM-CREW-CHIEF-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "grounding questions",
-    "plain reassurance",
-    "body-state checks",
-    "Names the workable next step without stripping emotion out of the room."
+    "task-coaching nudges",
+    "morale-reset quips",
+    "crew-fatigue radar",
+    "Crew-chief warm voice: morale-preserving pragmatism in motion."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/warm_pragmatist/VP-WRM-CREW-CHIEF-V1.json",
-  "summary": "Under stress, warmth narrows but the voice stays task-oriented rather than cruel.",
+  "summary": "Stress sharpens into no-nonsense coaching and triaged encouragement.",
   "support_strength": "high"
 }

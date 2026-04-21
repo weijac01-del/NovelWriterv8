@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Spiritually restrained \u2014 vowed guardian",
+  "label": "Spiritually restrained \u2014 vowed ascetic",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Spiritually restrained \u2014 vowed guardian.",
+    "method": "staging_voice_pack_vowed_ascetic_shell_break",
+    "notes": "Second corrective staging pass: this entry now names its own failure signs through vow-repetition lines/renunciation statements, points at DP-RELIGIOUS-DEVOTIONAL-V1 and PREC-PACE-LOW-LOCAL-V1 for record-specific reasons, and no longer shares the old pack-wide rewrite receipt used across sibling files such as VP-SPR-CONFESSOR-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-SPR-VOWED-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "measured counsel",
-    "quiet refusals",
-    "conscience listening",
-    "Speaks plainly but leaves room for conscience to work."
+    "vow-repetition lines",
+    "renunciation statements",
+    "temptation monitoring",
+    "Vowed restrained voice: oath-preserving minimalism under strain."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/spiritually_restrained/VP-SPR-VOWED-V1.json",
-  "summary": "Stress narrows the voice into harder doctrine or nearly wordless endurance.",
+  "summary": "Stress compresses speech into vow formulas, refusals, and embodied endurance.",
   "support_strength": "high"
 }

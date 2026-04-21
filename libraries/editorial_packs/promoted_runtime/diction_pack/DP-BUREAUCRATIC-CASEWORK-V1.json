@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "diction_pack",
-  "label": "Bureaucratic \u2014 casework processing",
+  "label": "Bureaucratic \u2014 casework processing and eligibility",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct bureaucratic/casework_processing register behavior and overlap boundaries.",
+    "method": "staging_diction_casework_state_encounter_rewrite",
+    "notes": "Staging rewrite turns the civic-memoir candidate\u2019s state-encounter pressure into real casework process diction and sharpens the line between document handling, legal proof, and analytic commentary.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,7 +17,9 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/bureaucratic/DP-BUREAUCRATIC-CASEWORK-V1.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/candidate_records.json#dp_civic_memoir_citizenship_analysis_diction_v1"
     ]
   },
   "record_id": "DP-BUREAUCRATIC-CASEWORK-V1",
@@ -25,10 +27,10 @@
   "selection_cues": [
     "intake",
     "eligibility",
-    "characters argue evidence like a courtroom motion hearing",
+    "caseworkers argue like litigators or theorists instead of speaking in file movement and notice language",
     "balanced"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/bureaucratic/DP-BUREAUCRATIC-CASEWORK-V1.json",
-  "summary": "Capture administrative process language that governs eligibility and delay without sounding like courtroom argument.",
+  "summary": "Capture administrative casework language that governs eligibility, notice, and delay without drifting into legal doctrine or academic abstraction.",
   "support_strength": "high"
 }

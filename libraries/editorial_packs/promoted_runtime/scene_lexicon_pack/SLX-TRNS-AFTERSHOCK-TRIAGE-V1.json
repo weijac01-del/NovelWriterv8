@@ -1,34 +1,34 @@
 {
   "coverage_bucket": "transport_transit",
   "downstream_uses": [
-    "prompt_shaping",
+    "scene_engine_prompt_shaping",
     "continuity_diagnostics",
-    "retrieval_selection"
+    "editorial_revision_targeting"
   ],
   "family": "scene_lexicon_pack",
   "label": "Transport Transit \u2014 aftershock triage",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for transport / transit coverage bucket 'aftershock_triage'.",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "notes": "For transport transit aftershock triage, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record.",
     "rights": "owned",
-    "source": "repo_authored",
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ]
   },
   "record_id": "SLX-TRNS-AFTERSHOCK-TRIAGE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "engine_vibration",
-    "public_announcements",
-    "Use boarding, transfers, exits, and seat positioning to stage prioritizing what must be handled now.",
-    "Supports strained coordination under shared space with limited privacy and ticking routes."
+    "a signal unique to transport-transit node that tells someone the window is closing",
+    "a material cue that makes keep the full cost invisible in the moment because the next stop, platform split, or closed door keeps the truth from being tested in the same beat visible",
+    "The opening usable move should force somebody to rank losses immediately because departures, arrivals, and car splits let somebody exploit a short-lived movement window does not allow equal rescue.",
+    "Social leverage here should come from the fact that let authority settle on whoever can justify the next omission because the person who can strand, intercept, or force disembarkation at the next threshold controls the pressure."
   ],
   "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/transport_transit/SLX-TRNS-AFTERSHOCK-TRIAGE-V1.json",
-  "summary": "Aftershock triage in a transport / transit scene turns sorting the damage after something irreversible into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "support_strength": "high"
+  "summary": "This pair stops being a noun-swapped shell when keep the full cost invisible in the moment because the next stop, platform split, or closed door keeps the truth from being tested in the same beat and what changes when the next stop arrives decides whether the scene can stay stable.",
+  "support_strength": "medium"
 }

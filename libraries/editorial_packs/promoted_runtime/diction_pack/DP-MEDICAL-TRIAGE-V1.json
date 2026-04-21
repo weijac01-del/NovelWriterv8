@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "diction_pack",
-  "label": "Medical \u2014 emergency triage",
+  "label": "Medical \u2014 emergency triage and handoff",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct medical/emergency_triage register behavior and overlap boundaries.",
+    "method": "staging_diction_medical_handoff_rewrite",
+    "notes": "Staging rewrite preserves the governed medical slot and strengthens its patient-state, uncertainty, and handoff identity so it cannot be mistaken for military command or speculative systems talk.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,7 +17,8 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/medical/DP-MEDICAL-TRIAGE-V1.json"
     ]
   },
   "record_id": "DP-MEDICAL-TRIAGE-V1",
@@ -25,10 +26,10 @@
   "selection_cues": [
     "airway",
     "vitals",
-    "staff speak in heroic certainty despite incomplete data",
+    "medical scenes sound like mission briefings with objective language but no patient-state qualifiers",
     "balanced"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/medical/DP-MEDICAL-TRIAGE-V1.json",
-  "summary": "Keep triage talk precise on status and handoff urgency while translating stakes for non-clinicians.",
+  "summary": "Keep triage talk precise on body state, urgency sorting, and handoff thresholds while translating stakes for non-clinicians.",
   "support_strength": "high"
 }

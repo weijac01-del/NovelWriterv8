@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "diction_pack",
-  "label": "Criminal \u2014 street level dealmaking",
+  "label": "Criminal \u2014 street level dealmaking and liability",
   "provenance": {
-    "method": "field_audit_manual_authoring",
-    "notes": "April 2026 corrective pass: rewritten for distinct criminal/street_level_dealmaking register behavior and overlap boundaries.",
+    "method": "staging_diction_criminal_liability_rewrite",
+    "notes": "Staging rewrite keeps the governed criminal slot but sharpens it around quantity, route, and enforcement liability so it no longer shadows the street-informal-power lane.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -17,7 +17,8 @@
       "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
       "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
       "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "docs/content_pipeline.md",
+      "libraries/editorial_packs/diction_pack/criminal/DP-CRIMINAL-STREET-DEAL-V1.json"
     ]
   },
   "record_id": "DP-CRIMINAL-STREET-DEAL-V1",
@@ -25,10 +26,10 @@
   "selection_cues": [
     "drop",
     "weight",
-    "everyone delivers witty banter while danger stays abstract",
+    "criminal scenes rely on attitude slang while never naming route, weight, cash state, or exposure risk",
     "lean"
   ],
   "source_record_path": "libraries/editorial_packs/diction_pack/criminal/DP-CRIMINAL-STREET-DEAL-V1.json",
-  "summary": "Keep deal scenes compressed, distrustful, and logistics-aware without swagger caricature.",
+  "summary": "Keep deal scenes compressed, distrustful, and logistics-aware so criminal exchange stays about liability and movement, not generic swagger.",
   "support_strength": "high"
 }

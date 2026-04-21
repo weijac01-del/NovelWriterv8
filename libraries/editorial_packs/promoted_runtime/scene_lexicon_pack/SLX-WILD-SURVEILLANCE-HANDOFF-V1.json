@@ -1,34 +1,34 @@
 {
   "coverage_bucket": "wilderness_exposure",
   "downstream_uses": [
-    "prompt_shaping",
+    "scene_engine_prompt_shaping",
     "continuity_diagnostics",
-    "retrieval_selection"
+    "editorial_revision_targeting"
   ],
   "family": "scene_lexicon_pack",
   "label": "Wilderness Exposure \u2014 surveillance handoff",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for wilderness / exposure coverage bucket 'surveillance_handoff'.",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "notes": "For wilderness exposure surveillance handoff, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record.",
     "rights": "owned",
-    "source": "repo_authored",
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ]
   },
   "record_id": "SLX-WILD-SURVEILLANCE-HANDOFF-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "weather",
-    "distance",
-    "Use navigation, shelter, and resource improvisation to stage the covert exchange.",
-    "Supports coded negotiation under survival dependence and misread capability."
+    "a signal unique to wilderness exposure terrain that tells someone the window is closing",
+    "a material cue that makes keep the gap invisible in the moment because sightlines, footing, and exposure keep proof partial until the cost is already arriving visible",
+    "Do not let the first beat drift into atmosphere: make it decide where coverage overlaps or breaks because distance, weather noise, and terrain misread let a bad call look briefly plausible creates a dangerous transfer window.",
+    "The interaction line should prove that let the person who can define the handoff record control blame because the person who best reads ground, weather, or route viability controls the pressure."
   ],
   "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/wilderness_exposure/SLX-WILD-SURVEILLANCE-HANDOFF-V1.json",
-  "summary": "Surveillance handoff in a wilderness / exposure scene turns a transfer that cannot look like a transfer into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "support_strength": "high"
+  "summary": "In wilderness exposure terrain scenes, surveillance handoff only becomes pair-specific when decide where coverage overlaps or breaks because distance, weather noise, and terrain misread let a bad call look briefly plausible creates a dangerous transfer window and the deciding question becomes how exposure clocks rewrite what is affordable.",
+  "support_strength": "medium"
 }

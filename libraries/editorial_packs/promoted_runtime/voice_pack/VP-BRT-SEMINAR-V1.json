@@ -8,8 +8,8 @@
   "family": "voice_pack",
   "label": "Brittle intellectual \u2014 seminar duelist",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Brittle intellectual \u2014 seminar duelist.",
+    "method": "staging_voice_pack_seminar_duelist_shell_break",
+    "notes": "This corrective rewrite focuses on staged-source distinctness rather than live promotion. It breaks the old template overlap with VP-BRT-RESEARCH-V1 by giving VP-BRT-SEMINAR-V1 its own downstream instructions around premise-challenge openings and definition pinning, a provenance note that names public seminar combat where status is won through live conceptual reframing, and linked-construct reasoning keyed to DP-ACADEMIC-THEORETICAL-V1 and PREC-DICT-HIGH-PUBLIC-V1.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-BRT-SEMINAR-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "framing corrections",
-    "term refinements",
-    "premise checking",
-    "Prefers exactness over comfort and corrects framing before content."
+    "premise-challenge openings",
+    "definition pinning",
+    "humiliation avoidance loops",
+    "Seminar-brittle voice: status contest through conceptual combat."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/brittle_intellectual/VP-BRT-SEMINAR-V1.json",
-  "summary": "Stress produces brittle overqualification and sharper corrective language.",
+  "summary": "Stress sharpens into rhetorical traps, clipped concessions, and pointed irony.",
   "support_strength": "high"
 }

@@ -8,8 +8,8 @@
   "family": "voice_pack",
   "label": "Spiritually restrained \u2014 confessor",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Spiritually restrained \u2014 confessor.",
+    "method": "staging_voice_pack_confessor_shell_break",
+    "notes": "The record was revised again after audit showed shell reuse. Changes in this pass make the diagnostics, repair path, and optional fields answer to ritualized prompts, penance-structure guidance, the intimacy rule 'Invites intimacy through patient silence and calibrated absolution language', and the pressure behavior 'Stress narrows into doctrine recitation and reduced empathic paraphrase' instead of a family boilerplate sentence.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-SPR-CONFESSOR-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "measured counsel",
-    "quiet refusals",
-    "conscience listening",
-    "Speaks plainly but leaves room for conscience to work."
+    "ritualized prompts",
+    "mercy-qualified admonitions",
+    "mercy-versus-discipline weighing",
+    "Confessor restrained voice: guided absolution under doctrinal guardrails."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/spiritually_restrained/VP-SPR-CONFESSOR-V1.json",
-  "summary": "Stress narrows the voice into harder doctrine or nearly wordless endurance.",
+  "summary": "Stress narrows into doctrine recitation and reduced empathic paraphrase.",
   "support_strength": "high"
 }

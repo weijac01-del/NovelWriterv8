@@ -1,34 +1,34 @@
 {
   "coverage_bucket": "ceremonial_formal",
   "downstream_uses": [
-    "prompt_shaping",
+    "scene_engine_prompt_shaping",
     "continuity_diagnostics",
-    "retrieval_selection"
+    "editorial_revision_targeting"
   ],
   "family": "scene_lexicon_pack",
   "label": "Ceremonial Formal \u2014 status negotiation",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for ceremonial / formal coverage bucket 'status_negotiation'.",
+    "method": "manual_reauthoring_against_pair_matrix_with_deeper_shell_reuse_correction",
+    "notes": "Hard corrective pass: strengthened same-family split by making ceremonial status about witnessed precedence ratification and honor-debt continuity.",
     "rights": "owned",
-    "source": "repo_authored",
+    "source": "scene_lexicon_pack_pr7_deeper_corrective_rewrite",
     "source_refs": [
-      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
-      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
-      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
-      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
-      "docs/content_pipeline.md"
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/pair_brief_matrix.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/anti_pattern_inventory.json",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/field_authoring_guide.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
+      "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ]
   },
   "record_id": "SLX-CERM-STATUS-NEGOTIATION-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "ritual_sound",
-    "dress_weight",
-    "Use ritual beats, entrances, and public vow points to stage a test of place in the room.",
-    "Supports courteous domination under formality, audience judgment, and sacred or civic expectation."
+    "the first audible or visible proof that turn order governs who can challenge whom is about to matter",
+    "a tactile or spatial sign that unsanctioned speech carries public breach cost is reshaping choice",
+    "First move: stage a precedence token exchange (invitation order, seating grant, speaking right).",
+    "Leverage model: ritual legitimacy and audience memory."
   ],
   "source_record_path": "libraries/editorial_packs/scene_lexicon_pack/ceremonial_formal/SLX-CERM-STATUS-NEGOTIATION-V1.json",
-  "summary": "Status negotiation in a ceremonial / formal scene turns who outranks whom in a supposedly polite exchange into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-  "support_strength": "high"
+  "summary": "Ceremonial status negotiation is precedence bargaining under witness memory, where rank shifts require visible ritual concession.",
+  "support_strength": "medium"
 }

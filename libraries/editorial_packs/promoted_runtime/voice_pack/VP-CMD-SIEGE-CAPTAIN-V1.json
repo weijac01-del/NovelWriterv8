@@ -8,8 +8,8 @@
   "family": "voice_pack",
   "label": "Commanding \u2014 siege captain",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Commanding \u2014 siege captain.",
+    "method": "staging_voice_pack_siege_captain_shell_break",
+    "notes": "Corrective rewrite of the staged record only: the pass preserves the same ID and construct targets while replacing family-template guidance with text grounded in static perimeter command where attrition and morale management run in parallel, supply-led directives, the intimacy rule 'Signals care through ration transparency and guarded admissions of cost', and the record's own stress response 'Stress pushes toward ledger language, ration math, and explicit sacrifice ordering'.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-CMD-SIEGE-CAPTAIN-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "goal-first wording",
-    "checkback questions",
-    "risk triage",
-    "States objective first and rarely softens imperatives."
+    "supply-led directives",
+    "watch-rotation decrees",
+    "attrition accounting",
+    "Siege command voice: endurance governance under fixed pressure."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/commanding/VP-CMD-SIEGE-CAPTAIN-V1.json",
-  "summary": "Under stress, sentences get even shorter and checks replace explanation.",
+  "summary": "Stress pushes toward ledger language, ration math, and explicit sacrifice ordering.",
   "support_strength": "high"
 }

@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Exhausted caretaker \u2014 household steward",
+  "label": "Exhausted caretaker \u2014 family anchor",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Exhausted caretaker \u2014 household steward.",
+    "method": "staging_voice_pack_family_anchor_shell_break",
+    "notes": "The record was revised again after audit showed shell reuse. Changes in this pass make the diagnostics, repair path, and optional fields answer to chore-sequencing directives, deadline reminders, the intimacy rule 'Intimacy surfaces as practical noticing rather than elaborate reassurance', and the pressure behavior 'Stress shortens patience into task lists, clipped reminders, and guilt flashes' instead of a family boilerplate sentence.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-EXH-HOUSEHOLD-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "practical reminders",
-    "fatigued corrections",
-    "body-counting exhaustion",
-    "Direct when safety is at stake, soft only when time allows."
+    "chore-sequencing directives",
+    "care-check interruptions",
+    "burnout self-monitoring",
+    "Household exhausted voice: care through routine under depletion."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/exhausted_caretaker/VP-EXH-HOUSEHOLD-V1.json",
-  "summary": "Stress strips patience first, leaving a raw but still responsible edge.",
+  "summary": "Stress shortens patience into task lists, clipped reminders, and guilt flashes.",
   "support_strength": "high"
 }

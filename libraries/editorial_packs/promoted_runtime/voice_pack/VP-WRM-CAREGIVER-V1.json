@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Warm pragmatist \u2014 family anchor",
+  "label": "Warm pragmatist \u2014 family caregiver",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Warm pragmatist \u2014 family anchor.",
+    "method": "staging_voice_pack_family_caregiver_shell_break",
+    "notes": "Stage corrective pass (2026-04-21): provenance note rewritten to capture this record's distinct maintenance work. The entry now references practical reassurance loops, boundary-normalizing care talk, and why prior shell-style wording obscured its local-support behavior.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-WRM-CAREGIVER-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "grounding questions",
-    "plain reassurance",
-    "body-state checks",
-    "Names the workable next step without stripping emotion out of the room."
+    "gentle redirects",
+    "practical comfort offers",
+    "care-load balancing",
+    "Caregiver warm voice: compassionate logistics under strain."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/warm_pragmatist/VP-WRM-CAREGIVER-V1.json",
-  "summary": "Under stress, warmth narrows but the voice stays task-oriented rather than cruel.",
+  "summary": "Stress trims warmth into brisk practicality but preserves nonjudgmental tone.",
   "support_strength": "high"
 }

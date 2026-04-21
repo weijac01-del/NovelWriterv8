@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Idealistic formalist \u2014 reform advocate",
+  "label": "Idealistic formalist \u2014 civic reform architect",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Idealistic formalist \u2014 reform advocate.",
+    "method": "staging_voice_pack_reform_architect_shell_break",
+    "notes": "Corrective rewrite of the staged record only: the pass preserves the same ID and construct targets while replacing family-template guidance with text grounded in institutional reform advocacy constrained by policy drafting realities, principle-to-policy bridges, the intimacy rule 'Invites intimacy through shared civic aspiration and concrete accountability promises', and the record's own stress response 'Stress shifts toward uncompromising clauses and impatience with symbolic gestures'.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-IDF-REFORMER-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "appeals to standard",
-    "balanced objections",
-    "duty-accounting",
-    "Frames conflict through standards, duty, and what should govern conduct."
+    "principle-to-policy bridges",
+    "implementation checkpoint calls",
+    "ideal-compromise ledgering",
+    "Reformer formalist voice: ideals operationalized as enforceable design."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/idealistic_formalist/VP-IDF-REFORMER-V1.json",
-  "summary": "Stress hardens principle into rigidity or cracks it into private shame.",
+  "summary": "Stress shifts toward uncompromising clauses and impatience with symbolic gestures.",
   "support_strength": "high"
 }

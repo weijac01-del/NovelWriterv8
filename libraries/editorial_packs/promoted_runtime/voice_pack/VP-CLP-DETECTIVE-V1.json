@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Clipped procedural \u2014 detective",
+  "label": "Clipped procedural \u2014 field detective",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Clipped procedural \u2014 detective.",
+    "method": "staging_voice_pack_field_detective_shell_break",
+    "notes": "Audit-driven rewrite for the staged tree. The revision removed stock guidance language, clarified how on-scene investigative interviews with evolving evidence constraints differs from VP-CLP-DISPATCH-V1 through timeline pinning and contradiction callbacks, and grounded optional-field behavior in this record's actual pressure move 'Stress narrows utterances to timestamps, verbs, and contradiction checks'.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-CLP-DETECTIVE-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "fact checks",
-    "sequence commands",
-    "procedure recall",
-    "Prioritizes the next reliable fact or action over rapport."
+    "timeline pinning",
+    "fact-only followups",
+    "pattern-fit testing",
+    "Detective clipped voice: investigative sequence dominance."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/clipped_procedural/VP-CLP-DETECTIVE-V1.json",
-  "summary": "Stress makes the voice hyper-sequential and impatient with emotional improvisation.",
+  "summary": "Stress narrows utterances to timestamps, verbs, and contradiction checks.",
   "support_strength": "high"
 }

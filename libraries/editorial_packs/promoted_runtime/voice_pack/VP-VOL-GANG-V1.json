@@ -6,10 +6,10 @@
     "repair"
   ],
   "family": "voice_pack",
-  "label": "Volatile dominance-seeker \u2014 neighborhood tyrant",
+  "label": "Volatile dominance-seeker \u2014 neighborhood enforcer",
   "provenance": {
-    "method": "matrix_driven_substantive_authoring",
-    "notes": "Authored for voice archetype Volatile dominance-seeker \u2014 neighborhood tyrant.",
+    "method": "staging_voice_pack_neighborhood_enforcer_shell_break",
+    "notes": "Audit-driven rewrite for the staged tree. The revision removed stock guidance language, clarified how street hierarchy contests where face and deterrence are constantly tested differs from VP-VOL-WARLORD-V1 through challenge calls and threat-laced joking, and grounded optional-field behavior in this record's actual pressure move 'Stress spikes into taunts, overpromises, and sudden status panic'.",
     "rights": "owned",
     "source": "repo_authored",
     "source_refs": [
@@ -23,12 +23,12 @@
   "record_id": "VP-VOL-GANG-V1",
   "schema_version": "library.runtime-option-record.v1",
   "selection_cues": [
-    "challenge openings",
-    "ownership language",
-    "status panic",
-    "Uses directness as force and tests whether anyone will resist it."
+    "challenge calls",
+    "face-saving boasts",
+    "respect-loss dread",
+    "Gang volatile voice: face defense through impulsive dominance."
   ],
   "source_record_path": "libraries/editorial_packs/voice_pack/volatile_dominance_seeker/VP-VOL-GANG-V1.json",
-  "summary": "Stress pushes the voice toward reckless overcommitment and abrupt humiliation spirals.",
+  "summary": "Stress spikes into taunts, overpromises, and sudden status panic.",
   "support_strength": "high"
 }
