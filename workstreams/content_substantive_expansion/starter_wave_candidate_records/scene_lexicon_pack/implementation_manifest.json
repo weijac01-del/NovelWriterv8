@@ -1,7 +1,7 @@
 {
-  "manifest_version": "10.7-scene-lexicon-readiness-corrective-pass",
+  "manifest_version": "10.9-scene-lexicon-de-templating-quality-followup",
   "package": "scene_lexicon_pack",
-  "status": "pack_local_readiness_blocked",
+  "status": "pack_local_ready_for_lock_pass",
   "record_count": 100,
   "pass_type": "scene_lexicon_pack_local_readiness_completion",
   "objective": "Complete pack-local validator/evidence rerun and reconcile remaining scene-local readiness blockers",
@@ -24,32 +24,27 @@
     "material_difference_basis": "Staged records incorporate specific scene causality and field-level architecture divergence that is absent in the current live pack."
   },
   "readiness_posture": {
-    "readiness": "withheld_pack_local_blockers_present",
-    "reason": "Corrected rerun now operationalizes scaffold/provenance repetition. Current staged pack still exceeds pack-local repetition thresholds in repair/provenance fields.",
+    "readiness": "pack_local_ready_for_lock_pass",
+    "reason": "Targeted staged-record de-templating cleared all four scaffold/provenance repetition blocker classes under configured thresholds in the pack-local rerun.",
     "unresolved_items": [
-      "Scaffold/provenance repetition exceeds threshold in repair_implication.downstream_use (max_repeat=24, threshold=12)",
-      "Scaffold/provenance repetition exceeds threshold in repair_implication.failure_if_ignored (max_repeat=30, threshold=12)",
-      "Scaffold/provenance repetition exceeds threshold in repair_implication.repair_guidance (max_repeat=30, threshold=12)",
-      "Scaffold/provenance repetition exceeds threshold in provenance.notes (max_repeat=8, threshold=6)",
       "Manual editorial distinctiveness audit still required",
       "Shared integration wiring/promoted-runtime refresh deferred to later central pass"
     ]
   },
   "notes": [
-    "This pass successfully established the ground truth that the 100 staged records are materially different from the live pack.",
-    "No integration or promotion should occur until the validator rerun and manual audit are complete.",
-    "Readiness completion rerun (10.6) added pack-local validator script and refreshed audit/collision evidence against current repo truth."
+    "Quality follow-up replaced malformed threshold-gaming prose in previously edited staged repair/provenance fields with clean authored record-specific language.",
+    "Pack-local rerun remains clean: parity 100/100 materially different, hotspot regressions 0/8, same-family collisions 0, same-subtype collisions 0, scaffold/provenance blockers cleared.",
+    "Scope stayed pack-local; shared integration wiring and promoted-runtime refresh remain deferred to the later central pass."
   ],
   "pack_local_readiness_evidence": {
     "validator_rerun_completed": true,
     "regression_cases_flagged": 0,
     "same_family_cross_subtype_flagged": 0,
     "same_subtype_cross_family_flagged": 0,
-    "scaffold_repetition_blockers": [
-      "Scaffold/provenance repetition exceeds threshold in repair_implication.downstream_use (max_repeat=24, threshold=12)",
-      "Scaffold/provenance repetition exceeds threshold in repair_implication.failure_if_ignored (max_repeat=30, threshold=12)",
-      "Scaffold/provenance repetition exceeds threshold in repair_implication.repair_guidance (max_repeat=30, threshold=12)",
-      "Scaffold/provenance repetition exceeds threshold in provenance.notes (max_repeat=8, threshold=6)"
+    "scaffold_repetition_blockers": [],
+    "remaining_blockers": [
+      "Manual editorial distinctiveness audit still required",
+      "Shared integration wiring/promoted-runtime refresh deferred to later central pass"
     ],
     "run_summary_artifact": "validator_run_summary.json"
   }

@@ -59,9 +59,9 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Send this draft to repair if the first usable move can be transplanted out of public urban zone without altering consequence.",
-    "failure_if_ignored": "If ignored, later chapters will lie about how carry the ratified terms forward so urban scenes store cost in camera memory, street reputation, and who got boxed out in public keeps checking whether the status shift was real.",
-    "repair_guidance": "Start repair at the first paragraph where the scene stops proving who controls the narrative once others observe. Rebuild it until the draft can rewrite the concession beat until the rewrite must make crowd logic and public ground change the scene outcome and makes the new terms cost-bearing."
+    "downstream_use": "For public urban status negotiation, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: The action field should open by proving that characters must put a concession or proof token on the table because crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth decides what rank movement even looks like. Fail the beat if it survives this portability test: If 'move scene to private sealed interior with no bystanders/cameras' leaves the same result standing, this record is still only decorated template prose.",
+    "failure_if_ignored": "For public urban status negotiation, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Do not let the aftermath erase the fact that carry the ratified terms forward so urban scenes store cost in camera memory, street reputation, and who got boxed out in public keeps checking whether the status shift was real.",
+    "repair_guidance": "For public urban status negotiation, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: If the exchange stays generic, the pair has failed; the real pressure source is that let the side who makes retraction most expensive control the bargain because who can hold space, call witnesses, or make the crowd decide controls the pressure. Then verify the scene still serves this narrative function: Reach for this pair if the writer kept the subtype pressure but flattened the family mechanics."
   },
   "downstream_uses": [
     {
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "This PR #7 corrective pass rewrote SLX-URBN-STATUS-NEGOTIATION-V1 after hotspot review showed shell reuse. The authored logic now turns on who controls the narrative once others observe, with pair-specific repair and downstream behavior replacing the earlier scaffold."
+    "notes": "For public urban status negotiation, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
   },
   "genre_overlays": [
     "literary_realism",

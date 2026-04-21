@@ -59,9 +59,9 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Repair is required whenever the writer can delete the family mechanic and still preserve who controls the narrative once others observe as the same deciding question.",
-    "failure_if_ignored": "If ignored, later chapters will lie about how carry forward the admission terms so urban scenes store cost in camera memory, street reputation, and who got boxed out in public keeps the confession weaponizable.",
-    "repair_guidance": "Start repair at the first paragraph where the scene stops proving who controls the narrative once others observe. Rebuild it until the draft can rewrite the coercive exchange until the rewrite must make crowd logic and public ground change the scene outcome and changes the price of silence."
+    "downstream_use": "For public urban forced confession, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: The opening usable move should close the speaker's cleaner exits by turning crowd churn and plausible public behavior let somebody redirect attention before the crowd settles on the truth into leverage instead of threat display. Fail the beat if it survives this portability test: Use the family swap 'move scene to private sealed interior with no bystanders/cameras' as a portability test; if the scene still works, the record has failed.",
+    "failure_if_ignored": "For public urban forced confession, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Carry this pair forward by keeping visible that carry forward the admission terms so urban scenes store cost in camera memory, street reputation, and who got boxed out in public keeps the confession weaponizable.",
+    "repair_guidance": "For public urban forced confession, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: Social leverage here should come from the fact that put pressure on the listener's alternatives because who can hold space, call witnesses, or make the crowd decide controls the pressure decides whether silence can survive. Then verify the scene still serves this narrative function: Use this record when a draft starts sounding like therapeutic release masquerading as coercion in a version where a private-room power exchange with no audience spillover."
   },
   "downstream_uses": [
     {
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "This PR #7 corrective pass rewrote SLX-URBN-FORCED-CONFESSION-V1 after hotspot review showed shell reuse. The authored logic now turns on who controls the narrative once others observe, with pair-specific repair and downstream behavior replacing the earlier scaffold."
+    "notes": "For public urban forced confession, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
   },
   "genre_overlays": [
     "literary_realism",

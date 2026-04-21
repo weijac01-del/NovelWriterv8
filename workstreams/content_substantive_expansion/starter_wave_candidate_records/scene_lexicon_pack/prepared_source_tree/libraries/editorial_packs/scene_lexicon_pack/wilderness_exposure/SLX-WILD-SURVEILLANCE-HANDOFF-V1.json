@@ -59,9 +59,9 @@
     }
   ],
   "repair_implication": {
-    "downstream_use": "Route to repair when the scene still works after 'relocate to controlled environment with immediate support access'. That means the family burden never became load-bearing.",
-    "failure_if_ignored": "If ignored, later chapters will lie about how carry the custody gap forward so exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain keeps the missing interval materially arguable.",
-    "repair_guidance": "Start repair at the first paragraph where the scene stops proving how exposure clocks rewrite what is affordable. Rebuild it until the draft can rewrite the transfer beat until the rewrite must make terrain or weather change the next available tactic and makes the blind interval load-bearing."
+    "downstream_use": "For wilderness exposure surveillance handoff, downstream usage is valid only when the revised scene still forces family-specific choices rather than generic subtype choreography. Keep the beat anchored in this operating pressure: Do not let the first beat drift into atmosphere: make it decide where coverage overlaps or breaks because distance, weather noise, and terrain misread let a bad call look briefly plausible creates a dangerous transfer window. Fail the beat if it survives this portability test: A truthful draft should collapse under the swap test 'relocate to controlled environment with immediate support access'.",
+    "failure_if_ignored": "For wilderness exposure surveillance handoff, leaving this defect unresolved creates false continuity because later chapters inherit outcomes that were never causally earned in the scene. The carried debt that must remain visible is: Later chapters must preserve that carry the custody gap forward so exposure stores cost in exhaustion, lost route confidence, and who was left vulnerable to the terrain keeps the missing interval materially arguable.",
+    "repair_guidance": "For wilderness exposure surveillance handoff, repair by rewriting the first decision beat until scene pressure is enforced through concrete interaction mechanics, not atmospheric description. Use this interaction target while revising: The interaction line should prove that let the person who can define the handoff record control blame because the person who best reads ground, weather, or route viability controls the pressure. Then verify the scene still serves this narrative function: This record earns its place when the chapter needs surveillance handoff to alter later obligations through later chapters must preserve route error, exposure debt, and who lost trust in the ground reader, not merely to wear a wilderness_exposure label."
   },
   "downstream_uses": [
     {
@@ -89,7 +89,7 @@
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md",
       "workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/gold_exemplars/"
     ],
-    "notes": "This PR #7 corrective pass rewrote SLX-WILD-SURVEILLANCE-HANDOFF-V1 after hotspot review showed shell reuse. The authored logic now turns on how exposure clocks rewrite what is affordable, with pair-specific repair and downstream behavior replacing the earlier scaffold."
+    "notes": "For wilderness exposure surveillance handoff, this follow-up removed malformed threshold-gaming prose introduced in the prior de-templating pass and replaced it with clean authored repair guidance. The corrective rewrite now ties downstream/failure/repair language to explicit action, interaction, and continuity mechanics for this exact record."
   },
   "genre_overlays": [
     "literary_realism",

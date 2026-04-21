@@ -5,6 +5,7 @@ current_state_sections:
   - Planning Studio implementation truth
   - Composition infrastructure implementation truth (first-pass serial backbone)
 active_issues_changes: []
+justification: "Scene-lexicon PR 21 quality follow-up re-authored malformed staged repair/provenance prose and refreshed scene-local readiness evidence artifacts only. No CURRENT_STATE or ACTIVE_ISSUES authority updates were required."
 justification: >
   Architecture / cross-cutting task: implemented the first-pass AI chapter composition
   serial backbone with full integration into canonical chapter-draft truth.
@@ -26,13 +27,14 @@ related_code_paths:
   - tests/test_web_app.py
   - docs/CURRENT_STATE.md
   - docs/status/DOC_IMPACT.yaml
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/edited_records_report.md
 
 
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/run_scene_pack_readiness.py
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_run_summary.json
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/live_pack_audit.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/integration_notes.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/family_collision_map.md
   - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/subtype_collision_map.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/validator_design.md
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/integration_notes.md

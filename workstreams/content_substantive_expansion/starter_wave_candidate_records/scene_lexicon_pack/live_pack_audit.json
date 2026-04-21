@@ -1,7 +1,7 @@
 {
   "audit_version": "10.7-scene-lexicon-readiness-rerun",
   "scope": "scene_lexicon_pack_staged_local_readiness_rerun",
-  "run_at_utc": "2026-04-21T04:35:26+00:00",
+  "run_at_utc": "2026-04-21T05:20:24+00:00",
   "record_count": 100,
   "method": "pack-local parity + regression + collision checks using staged source tree against live library",
   "parity_summary": {
@@ -151,73 +151,73 @@
       "flagged_pairs": 0,
       "top_pairs": [
         {
-          "left": "SLX-DECA-EVIDENCE-SEARCH-V1",
-          "right": "SLX-DECA-STATUS-NEGOTIATION-V1",
-          "seq_ratio": 0.7746,
-          "jaccard": 0.7633,
-          "flagged": false
-        },
-        {
-          "left": "SLX-INDH-BAD-NEWS-WAIT-V1",
-          "right": "SLX-INDH-FORCED-CONFESSION-V1",
-          "seq_ratio": 0.7506,
-          "jaccard": 0.735,
+          "left": "SLX-DOMP-EVIDENCE-SEARCH-V1",
+          "right": "SLX-DOMP-STATUS-NEGOTIATION-V1",
+          "seq_ratio": 0.8263,
+          "jaccard": 0.7989,
           "flagged": false
         },
         {
           "left": "SLX-INST-FALSE-REASSURANCE-V1",
           "right": "SLX-INST-URGENT-INSTRUCTION-V1",
-          "seq_ratio": 0.7418,
-          "jaccard": 0.7463,
+          "seq_ratio": 0.7545,
+          "jaccard": 0.7812,
           "flagged": false
         },
         {
-          "left": "SLX-LUXS-EVIDENCE-SEARCH-V1",
-          "right": "SLX-LUXS-PUBLIC-MASKING-V1",
-          "seq_ratio": 0.7355,
-          "jaccard": 0.718,
-          "flagged": false
-        },
-        {
-          "left": "SLX-URBN-EVIDENCE-SEARCH-V1",
-          "right": "SLX-URBN-STATUS-NEGOTIATION-V1",
-          "seq_ratio": 0.7337,
-          "jaccard": 0.7713,
-          "flagged": false
-        },
-        {
-          "left": "SLX-WILD-FALSE-REASSURANCE-V1",
-          "right": "SLX-WILD-URGENT-INSTRUCTION-V1",
-          "seq_ratio": 0.7251,
-          "jaccard": 0.7656,
-          "flagged": false
-        },
-        {
-          "left": "SLX-DECA-BAD-NEWS-WAIT-V1",
-          "right": "SLX-DECA-FORCED-CONFESSION-V1",
-          "seq_ratio": 0.7242,
-          "jaccard": 0.7212,
-          "flagged": false
-        },
-        {
-          "left": "SLX-URBN-BAD-NEWS-WAIT-V1",
-          "right": "SLX-URBN-FORCED-CONFESSION-V1",
-          "seq_ratio": 0.7238,
-          "jaccard": 0.7076,
+          "left": "SLX-INDH-BAD-NEWS-WAIT-V1",
+          "right": "SLX-INDH-FORCED-CONFESSION-V1",
+          "seq_ratio": 0.7511,
+          "jaccard": 0.75,
           "flagged": false
         },
         {
           "left": "SLX-SUBE-FALSE-REASSURANCE-V1",
           "right": "SLX-SUBE-URGENT-INSTRUCTION-V1",
-          "seq_ratio": 0.7234,
-          "jaccard": 0.7217,
+          "seq_ratio": 0.7494,
+          "jaccard": 0.7637,
           "flagged": false
         },
         {
-          "left": "SLX-LUXS-BAD-NEWS-WAIT-V1",
-          "right": "SLX-LUXS-FORCED-CONFESSION-V1",
-          "seq_ratio": 0.7193,
-          "jaccard": 0.6923,
+          "left": "SLX-WILD-FALSE-REASSURANCE-V1",
+          "right": "SLX-WILD-URGENT-INSTRUCTION-V1",
+          "seq_ratio": 0.7468,
+          "jaccard": 0.8118,
+          "flagged": false
+        },
+        {
+          "left": "SLX-DECA-EVIDENCE-SEARCH-V1",
+          "right": "SLX-DECA-PUBLIC-MASKING-V1",
+          "seq_ratio": 0.7371,
+          "jaccard": 0.7574,
+          "flagged": false
+        },
+        {
+          "left": "SLX-LUXS-FALSE-REASSURANCE-V1",
+          "right": "SLX-LUXS-URGENT-INSTRUCTION-V1",
+          "seq_ratio": 0.7318,
+          "jaccard": 0.7607,
+          "flagged": false
+        },
+        {
+          "left": "SLX-SUBE-BAD-NEWS-WAIT-V1",
+          "right": "SLX-SUBE-FORCED-CONFESSION-V1",
+          "seq_ratio": 0.7281,
+          "jaccard": 0.7818,
+          "flagged": false
+        },
+        {
+          "left": "SLX-URBN-BAD-NEWS-WAIT-V1",
+          "right": "SLX-URBN-FORCED-CONFESSION-V1",
+          "seq_ratio": 0.7268,
+          "jaccard": 0.7445,
+          "flagged": false
+        },
+        {
+          "left": "SLX-DECA-FALSE-REASSURANCE-V1",
+          "right": "SLX-DECA-URGENT-INSTRUCTION-V1",
+          "seq_ratio": 0.7244,
+          "jaccard": 0.7534,
           "flagged": false
         }
       ]
@@ -227,73 +227,73 @@
       "flagged_pairs": 0,
       "top_pairs": [
         {
-          "left": "SLX-INDH-PREVIOLENCE-HUSH-V1",
-          "right": "SLX-TRNS-PREVIOLENCE-HUSH-V1",
-          "seq_ratio": 0.6492,
-          "jaccard": 0.6427,
-          "flagged": false
-        },
-        {
-          "left": "SLX-INDH-URGENT-INSTRUCTION-V1",
-          "right": "SLX-SUBE-URGENT-INSTRUCTION-V1",
-          "seq_ratio": 0.6441,
-          "jaccard": 0.6793,
-          "flagged": false
-        },
-        {
-          "left": "SLX-INDH-PREVIOLENCE-HUSH-V1",
-          "right": "SLX-SUBE-PREVIOLENCE-HUSH-V1",
-          "seq_ratio": 0.6417,
-          "jaccard": 0.6284,
+          "left": "SLX-INDH-AFTERSHOCK-TRIAGE-V1",
+          "right": "SLX-SUBE-AFTERSHOCK-TRIAGE-V1",
+          "seq_ratio": 0.6631,
+          "jaccard": 0.6515,
           "flagged": false
         },
         {
           "left": "SLX-SUBE-AFTERSHOCK-TRIAGE-V1",
           "right": "SLX-TRNS-AFTERSHOCK-TRIAGE-V1",
-          "seq_ratio": 0.6384,
-          "jaccard": 0.6695,
+          "seq_ratio": 0.6574,
+          "jaccard": 0.6974,
           "flagged": false
         },
         {
-          "left": "SLX-INDH-FALSE-REASSURANCE-V1",
-          "right": "SLX-SUBE-FALSE-REASSURANCE-V1",
-          "seq_ratio": 0.6359,
-          "jaccard": 0.6571,
-          "flagged": false
-        },
-        {
-          "left": "SLX-SUBE-PREVIOLENCE-HUSH-V1",
+          "left": "SLX-INDH-PREVIOLENCE-HUSH-V1",
           "right": "SLX-TRNS-PREVIOLENCE-HUSH-V1",
-          "seq_ratio": 0.6336,
-          "jaccard": 0.6619,
-          "flagged": false
-        },
-        {
-          "left": "SLX-SUBE-FORCED-CONFESSION-V1",
-          "right": "SLX-TRNS-FORCED-CONFESSION-V1",
-          "seq_ratio": 0.6332,
-          "jaccard": 0.6648,
-          "flagged": false
-        },
-        {
-          "left": "SLX-INDH-BAD-NEWS-WAIT-V1",
-          "right": "SLX-SUBE-BAD-NEWS-WAIT-V1",
-          "seq_ratio": 0.6322,
-          "jaccard": 0.6398,
-          "flagged": false
-        },
-        {
-          "left": "SLX-INDH-FORCED-CONFESSION-V1",
-          "right": "SLX-TRNS-FORCED-CONFESSION-V1",
-          "seq_ratio": 0.6305,
-          "jaccard": 0.6446,
+          "seq_ratio": 0.6483,
+          "jaccard": 0.6755,
           "flagged": false
         },
         {
           "left": "SLX-INDH-PUBLIC-MASKING-V1",
           "right": "SLX-SUBE-PUBLIC-MASKING-V1",
-          "seq_ratio": 0.6249,
-          "jaccard": 0.6694,
+          "seq_ratio": 0.645,
+          "jaccard": 0.6933,
+          "flagged": false
+        },
+        {
+          "left": "SLX-INDH-AFTERSHOCK-TRIAGE-V1",
+          "right": "SLX-TRNS-AFTERSHOCK-TRIAGE-V1",
+          "seq_ratio": 0.6415,
+          "jaccard": 0.6549,
+          "flagged": false
+        },
+        {
+          "left": "SLX-DOMP-SURVEILLANCE-HANDOFF-V1",
+          "right": "SLX-WILD-SURVEILLANCE-HANDOFF-V1",
+          "seq_ratio": 0.6411,
+          "jaccard": 0.7074,
+          "flagged": false
+        },
+        {
+          "left": "SLX-INDH-PREVIOLENCE-HUSH-V1",
+          "right": "SLX-SUBE-PREVIOLENCE-HUSH-V1",
+          "seq_ratio": 0.6403,
+          "jaccard": 0.6537,
+          "flagged": false
+        },
+        {
+          "left": "SLX-INDH-BAD-NEWS-WAIT-V1",
+          "right": "SLX-SUBE-BAD-NEWS-WAIT-V1",
+          "seq_ratio": 0.6399,
+          "jaccard": 0.6777,
+          "flagged": false
+        },
+        {
+          "left": "SLX-INDH-URGENT-INSTRUCTION-V1",
+          "right": "SLX-SUBE-URGENT-INSTRUCTION-V1",
+          "seq_ratio": 0.6396,
+          "jaccard": 0.7039,
+          "flagged": false
+        },
+        {
+          "left": "SLX-DOMP-PUBLIC-MASKING-V1",
+          "right": "SLX-WILD-PUBLIC-MASKING-V1",
+          "seq_ratio": 0.6377,
+          "jaccard": 0.718,
           "flagged": false
         }
       ]
@@ -303,99 +303,43 @@
     {
       "field": "repair_implication.downstream_use",
       "threshold": 12,
-      "max_repeat": 24,
-      "blocker": true,
-      "top_stems": [
-        {
-          "stem": "repair is required whenever the writer can delete",
-          "count": 24
-        },
-        {
-          "stem": "route to repair when the scene still works",
-          "count": 18
-        },
-        {
-          "stem": "treat the record as broken if the family",
-          "count": 16
-        }
-      ]
+      "max_repeat": 0,
+      "blocker": false,
+      "top_stems": []
     },
     {
       "field": "repair_implication.failure_if_ignored",
       "threshold": 12,
-      "max_repeat": 30,
-      "blocker": true,
-      "top_stems": [
-        {
-          "stem": "if ignored later chapters will lie about how",
-          "count": 30
-        },
-        {
-          "stem": "leaving the defect in place creates a false",
-          "count": 23
-        },
-        {
-          "stem": "unrepaired the story will stop paying deprioritized need",
-          "count": 3
-        }
-      ]
+      "max_repeat": 0,
+      "blocker": false,
+      "top_stems": []
     },
     {
       "field": "repair_implication.repair_guidance",
       "threshold": 12,
-      "max_repeat": 30,
-      "blocker": true,
-      "top_stems": [
-        {
-          "stem": "start repair at the first paragraph where the",
-          "count": 30
-        },
-        {
-          "stem": "repair this pair by making the next scene",
-          "count": 23
-        },
-        {
-          "stem": "rewrite the beat flagged by rewrite when the",
-          "count": 17
-        }
-      ]
+      "max_repeat": 0,
+      "blocker": false,
+      "top_stems": []
     },
     {
       "field": "provenance.notes",
       "threshold": 6,
-      "max_repeat": 8,
-      "blocker": true,
+      "max_repeat": 2,
+      "blocker": false,
       "top_stems": [
         {
-          "stem": "this pr 7 corrective pass rewrote slx deca",
-          "count": 8
-        },
-        {
-          "stem": "this pr 7 corrective pass rewrote slx luxs",
-          "count": 8
-        },
-        {
-          "stem": "this pr 7 corrective pass rewrote slx urbn",
-          "count": 8
+          "stem": "hard corrective pass strengthened same family split by",
+          "count": 2
         }
       ]
     }
   ],
-  "scaffold_repetition_blockers": [
-    "Scaffold/provenance repetition exceeds threshold in repair_implication.downstream_use (max_repeat=24, threshold=12)",
-    "Scaffold/provenance repetition exceeds threshold in repair_implication.failure_if_ignored (max_repeat=30, threshold=12)",
-    "Scaffold/provenance repetition exceeds threshold in repair_implication.repair_guidance (max_repeat=30, threshold=12)",
-    "Scaffold/provenance repetition exceeds threshold in provenance.notes (max_repeat=8, threshold=6)"
-  ],
+  "scaffold_repetition_blockers": [],
   "readiness": {
-    "pack_local_readiness": false,
+    "pack_local_readiness": true,
     "integration_readiness": false,
     "promotion_readiness": false,
     "remaining_blockers": [
-      "Scaffold/provenance repetition exceeds threshold in repair_implication.downstream_use (max_repeat=24, threshold=12)",
-      "Scaffold/provenance repetition exceeds threshold in repair_implication.failure_if_ignored (max_repeat=30, threshold=12)",
-      "Scaffold/provenance repetition exceeds threshold in repair_implication.repair_guidance (max_repeat=30, threshold=12)",
-      "Scaffold/provenance repetition exceeds threshold in provenance.notes (max_repeat=8, threshold=6)",
       "Manual editorial distinctiveness audit still required",
       "Shared integration wiring/promoted-runtime refresh deferred to later central pass"
     ]

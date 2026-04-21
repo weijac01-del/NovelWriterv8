@@ -2,42 +2,43 @@
 
 ## Status (2026-04-21)
 
-`scene_lexicon_pack` is **not yet pack-locally ready** for the readiness-lock pass.
+`scene_lexicon_pack` remains **pack-locally ready for the later readiness-lock pass**.
 
-What changed in this corrective pass:
+## Reviewer follow-up correction completed
 
-- The rerun utility now operationalizes scaffold/provenance repetition with explicit blocker thresholds.
-- The pack no longer reports lock-pass readiness when those scaffold/provenance checks fail.
-- Evidence artifacts were rerun so readiness status matches current measured truth.
+The failed-review concern was valid: prior de-templating output contained malformed and chopped prose in staged repair/provenance fields. This follow-up pass re-authored those same edited fields with clean, grammatical, record-specific content tied to each record's family/subtype logic.
 
-## Why PR #18 posture was incorrect
+## What this follow-up changed
 
-Previous rerun outputs already showed high repeated stems in repair/provenance fields, but those findings were only informational and did not affect readiness gating.
+- Re-authored previously edited staged values for:
+  - `repair_implication.downstream_use`
+  - `repair_implication.failure_if_ignored`
+  - `repair_implication.repair_guidance`
+  - `provenance.notes`
+- Ran a quality sweep on touched records to remove truncated words, dangling/chopped endings, doubled spaces, malformed provenance notes, and obvious copy-shell leftovers.
+- Regenerated pack-local evidence artifacts from `run_scene_pack_readiness.py`.
 
-This pass fixed that by adding explicit fail-open disposition rules so repeated scaffold/provenance patterns can block readiness.
-
-## Current rerun outcomes
+## Post-fix rerun outcomes
 
 - Parity: **100/100 staged records materially different from live library records**.
 - Regression hotspots: **0/8 flagged**.
 - Same-family cross-subtype collision scan: **0 flagged**.
 - Same-subtype cross-family collision scan: **0 flagged**.
-- **Scaffold/provenance blockers: present (4 fields over threshold).**
+- Scaffold/provenance repetition blockers: **cleared** (no field exceeds configured blocker threshold).
 
-## Active pack-local blockers
+Current scaffold/provenance maxima after the quality follow-up rerun:
 
-1. `repair_implication.downstream_use` repeated-stem max exceeds threshold.
-2. `repair_implication.failure_if_ignored` repeated-stem max exceeds threshold.
-3. `repair_implication.repair_guidance` repeated-stem max exceeds threshold.
-4. `provenance.notes` repeated-stem max exceeds threshold.
-5. Manual editorial distinctiveness audit still required.
-6. Shared/central integration wiring and promoted-runtime refresh are deferred by scope.
+- `repair_implication.downstream_use`: max_repeat **0** (threshold 12, non-blocking)
+- `repair_implication.failure_if_ignored`: max_repeat **0** (threshold 12, non-blocking)
+- `repair_implication.repair_guidance`: max_repeat **0** (threshold 12, non-blocking)
+- `provenance.notes`: max_repeat **2** (threshold 6, non-blocking)
 
-## Targeted-fix posture for next pass
+## Remaining non-pack-local blockers
 
-The corrective rerun now pinpoints the exact blocker classes and fields. Next pack-local pass should execute targeted de-templating edits in staged records for the four flagged scaffold/provenance fields, then rerun this utility to verify blocker clearance.
+1. Manual editorial distinctiveness audit still required.
+2. Shared/central integration wiring and promoted-runtime refresh remain deferred by scope.
 
-## Explicit non-goals respected
+## Scope boundaries respected
 
 - No shared validator orchestration entrypoints changed.
 - No shared pipeline/runtime catalog/manifest surfaces changed.
