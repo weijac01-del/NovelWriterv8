@@ -84,8 +84,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
   - `CompositionRunRecord.status` is `'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'`.
   - `ComposeChapterResponse.version_id` is the canonical stable version identifier (not `chapter_draft_version_id`).
 
-- **Not yet implemented as part of this slice**: automatic edit migration, partial-chapter composition, batch refresh execution, Writing Studio provenance panel UI.
-- **Not yet implemented as part of this slice**: automatic edit migration, partial-chapter composition, batch refresh execution, compose-chapter button enablement in Planning Studio UI.
+- **Not yet implemented as part of this slice**: automatic edit migration, partial-chapter composition, batch refresh execution.
 
 
 ### Writing Studio implementation truth
