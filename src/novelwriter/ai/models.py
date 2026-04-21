@@ -42,8 +42,8 @@ class StageConfig(BaseModel):
     max_tokens: int = Field(default=4096, ge=1)
     top_p: float = Field(default=1.0, ge=0.0, le=1.0)
     fallback_to_mock: bool = Field(
-        default=True,
-        description="Whether to fall back to mock provider on failure.",
+        default=False,
+        description="Whether to fall back to mock provider on failure. Must be explicitly enabled.",
     )
     output_parser: str = Field(
         default="text",
@@ -146,7 +146,9 @@ class AILayerConfig(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    mode: AIMode = Field(default=AIMode.mock, description="Execution mode.")
+    mode: AIMode = Field(
+        description="Execution mode. Must be explicitly configured to avoid implicit mock execution.",
+    )
     default_model: str = Field(
         default="gpt-4o-mini",
         description="Default model when stage config does not specify one.",

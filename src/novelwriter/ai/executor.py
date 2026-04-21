@@ -67,7 +67,7 @@ class AIExecutor:
         provider_registry: AIProviderRegistry | None = None,
         prompt_registry: PromptRegistry | None = None,
     ) -> None:
-        self._config = config or AILayerConfig()
+        self._config = config or AILayerConfig(mode=AIMode.mock)
         self._records: list[InferenceRecord] = []
         if provider_registry is not None:
             self._providers = provider_registry
@@ -328,13 +328,24 @@ class AIExecutor:
     ) -> tuple[str, str]:
         """Resolve and render a prompt from the registry.
 
-        If the prompt is not registered, builds a minimal inline prompt
-        from the stage name so the executor never fails on missing prompts.
+        Raises an error if the prompt is not registered in real mode.
+        In mock/offline mode, falls back to a minimal inline prompt.
         """
         try:
             return self._prompts.render(prompt_id, variables)
         except KeyError:
-            logger.debug("Prompt '%s' not found in registry; using inline fallback.", prompt_id)
+            if self._config.mode == AIMode.real:
+                raise ValueError(
+                    f"Prompt '{prompt_id}' is not registered in the prompt registry. "
+                    f"In real execution mode, all prompts must be explicitly defined. "
+                    f"Stage: {stage_name}"
+                )
+            # In mock/offline mode, provide a fallback for testing
+            logger.warning(
+                "Prompt '%s' not found in registry; using inline fallback in %s mode.",
+                prompt_id,
+                self._config.mode.value,
+            )
             system = f"You are an expert novel-writing assistant. Current stage: {stage_name}."
             user = "\n".join(f"{k}: {v}" for k, v in variables.items())
             return system, user
@@ -452,5 +463,10 @@ class AIExecutor:
                 record.model_dump_json(indent=2),
                 encoding="utf-8",
             )
-        except Exception:
-            logger.debug("Failed to persist record %s", record.record_id, exc_info=True)
+        except Exception as exc:
+            logger.warning(
+                "Failed to persist inference record %s to %s: %s",
+                record.record_id,
+                self._config.records_dir,
+                exc,
+            )

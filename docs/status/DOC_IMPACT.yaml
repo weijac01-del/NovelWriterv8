@@ -1,18 +1,25 @@
-result: current_state_updated
-current_state_updated: true
+result: no_doc_impact
+current_state_updated: false
 active_issues_updated: false
-current_state_sections:
-  - "Composition infrastructure implementation truth (Frontend shared contracts / deferred scope notes)"
+current_state_sections: []
 active_issues_changes: []
-justification: "This PR changed live Planning Studio writer-facing copy to explicitly surface deferred Flow Through/partial-compose behavior and updated CURRENT_STATE to reflect that truth; integration and UI tests were also added/updated."
+justification: "This PR fixed internal implementation defects that masked degradation and corruption, making previously hidden degradation visible through new status fields and logging. No existing product-visible truth was changed."
 related_code_paths:
-  - "docs/CURRENT_STATE.md"
-  - "frontend/src/pages/PlanningHubPage.tsx"
-  - "frontend/src/test/planning-stale-flow-through.test.tsx"
-  - "tests/test_stale_flow_integration.py"
+  - src/novelwriter/orchestrator.py
+  - src/novelwriter/artifacts.py
+  - src/novelwriter/golden_path.py
+  - src/novelwriter/pipeline_analytics.py
+  - src/novelwriter/governance/persistence.py
+  - src/novelwriter/ai/models.py
+  - src/novelwriter/ai/executor.py
+  - src/novelwriter/web/app.py
+  - src/novelwriter/web/workflow_jobs.py
+  - src/novelwriter/editorial_intelligence.py
+  - tests/test_ai_layer.py
 verification_summary:
-  - "pytest tests/test_stale_flow_integration.py -q"
-  - "pytest tests/test_web_app.py -k \"compose or refresh or stale_queue or stale_state or provenance or revert\" -q"
-  - "npm test --prefix frontend -- src/test/planning-stale-flow-through.test.tsx src/test/workstation-deeplink.test.tsx src/test/workstation-page.test.tsx"
-  - "Manual QA: not performed in this pass; no manual integrated QA completion is claimed."
-  - "python scripts/check_doc_impact.py"
+  - Verified all silent fallback behaviors now surface degradation via logging and status fields
+  - Verified analytics degradation is truthfully reported in results
+  - Verified corruption is distinguishable from absence in analytics and governance state
+  - Verified AI execution requires explicit mode configuration
+  - Verified prompt failures raise errors in real mode
+  - Verified persistence failures surface at warning level

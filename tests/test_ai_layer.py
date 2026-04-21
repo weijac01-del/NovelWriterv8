@@ -101,7 +101,7 @@ class TestModels:
         assert "number" in pd.variables
 
     def test_ai_layer_config_defaults(self):
-        cfg = AILayerConfig()
+        cfg = AILayerConfig(mode=AIMode.mock)
         assert cfg.mode == AIMode.mock
         assert cfg.default_model == "gpt-4o-mini"
         assert cfg.persist_records is True

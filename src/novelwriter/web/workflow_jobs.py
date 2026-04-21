@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import json
+import logging
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from novelwriter.golden_path import GoldenPathResult, GoldenPathRunner, PreparedSpecRun
+
+logger = logging.getLogger(__name__)
 
 
 def _session_path(checkpoint_dir: str, run_id: str) -> Path:
@@ -25,9 +28,22 @@ def _now() -> str:
 
 
 def _load_json(path: Path) -> dict[str, Any]:
+    """Load JSON from file with load status tracking.
+
+    Returns a dict with 'data' key for the loaded content and 'load_status' key
+    indicating the load state: 'clean', 'missing', 'corrupt', or 'missing_unexpected'.
+    """
     if not path.exists():
-        return {}
-    return json.loads(path.read_text(encoding="utf-8"))
+        return {"data": {}, "load_status": "missing"}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {"data": data, "load_status": "clean"}
+    except json.JSONDecodeError as exc:
+        logger.warning("File is corrupt (invalid JSON): %s", path)
+        return {"data": {}, "load_status": "corrupt", "load_error": str(exc)}
+    except Exception as exc:
+        logger.warning("Failed to load file: %s: %s", path, exc)
+        return {"data": {}, "load_status": "corrupt", "load_error": str(exc)}
 
 
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -205,14 +221,14 @@ def execute_locked_spec_job(
 
     state_path = _workflow_state_path(checkpoint_dir, run_id)
     existing_state = _load_json(state_path)
-    resolved_queue_mode = queue_mode if queue_mode is not None else existing_state.get("queue_mode")
-    resolved_execution_mode = execution_mode or existing_state.get("execution_mode") or "unknown"
+    resolved_queue_mode = queue_mode if queue_mode is not None else existing_state.get("data", {}).get("queue_mode")
+    resolved_execution_mode = execution_mode or existing_state.get("data", {}).get("execution_mode") or "unknown"
     resolved_runtime_origin = (
-        runtime_origin or existing_state.get("runtime_origin") or "golden_path_session"
+        runtime_origin or existing_state.get("data", {}).get("runtime_origin") or "golden_path_session"
     )
-    resolved_seeded = seeded or bool(existing_state.get("seeded"))
+    resolved_seeded = seeded or bool(existing_state.get("data", {}).get("seeded"))
     resolved_queue_error = (
-        queue_error if queue_error is not None else existing_state.get("queue_error")
+        queue_error if queue_error is not None else existing_state.get("data", {}).get("queue_error")
     )
 
     def _persist_progress(progress_result: GoldenPathResult) -> None:
@@ -229,10 +245,13 @@ def execute_locked_spec_job(
         _append_event(checkpoint_dir, run_id, "workflow_progress", payload)
 
         session_path = _session_path(checkpoint_dir, run_id)
-        session = _load_json(session_path)
+        session_result = _load_json(session_path)
+        session = session_result.get("data", {})
         session["status"] = "running"
         session["updated_at"] = _now()
         session["result"] = progress_result.model_dump(mode="json")
+        session["load_status"] = session_result.get("load_status")
+        session["load_error"] = session_result.get("load_error")
         _write_json(session_path, session)
 
     result = runner.complete_from_locked_spec(spec_run, progress_callback=_persist_progress)
@@ -249,10 +268,13 @@ def execute_locked_spec_job(
     _append_event(checkpoint_dir, run_id, "workflow_completed", final_payload)
 
     session_path = _session_path(checkpoint_dir, run_id)
-    session = _load_json(session_path)
+    session_result = _load_json(session_path)
+    session = session_result.get("data", {})
     session["status"] = "completed" if result.success else "failed"
     session["updated_at"] = _now()
     session["result"] = result.model_dump(mode="json")
+    session["load_status"] = session_result.get("load_status")
+    session["load_error"] = session_result.get("load_error")
     _write_json(session_path, session)
 
     return {"run_id": run_id, "success": result.success, "status": final_payload["status"]}

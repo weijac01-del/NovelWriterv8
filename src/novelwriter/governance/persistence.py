@@ -12,6 +12,7 @@ Environment variable:
 from __future__ import annotations
 
 import json
+import logging
 import os
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -21,6 +22,7 @@ if TYPE_CHECKING:
 
 from .models import DependencyEdge, ImpactReport, ReconcileRecord
 
+logger = logging.getLogger(__name__)
 
 def _default_data_dir() -> Path:
     env = os.environ.get("NOVELWRITER_GOVERNANCE_DATA_DIR", "")
@@ -57,20 +59,39 @@ class GovernancePersistenceAdapter:
         Restores both the dependency graph edges and the engine state
         (impact reports, reconcile records, record metadata) so that the
         full governance context survives process restarts.
+
+        Returns load status and corruption information via engine attributes.
         """
         if not self._state_file.exists():
+            engine._governance_load_status = "none"
+            engine._governance_load_error = None
             return
+
         try:
             raw = json.loads(self._state_file.read_text(encoding="utf-8"))
-        except Exception:  # noqa: BLE001 — corrupt file; start fresh
+        except Exception as exc:  # noqa: BLE001 — corrupt file
+            engine._governance_load_status = "corrupt"
+            engine._governance_load_error = f"Failed to parse governance state file: {exc}"
+            logger.warning(
+                "Governance state file is corrupt or unreadable at %s: %s",
+                self._state_file,
+                exc,
+            )
             return
+
+        # Track dropped entities for degraded-state reporting
+        dropped_edges = 0
+        dropped_reports = 0
+        dropped_records = 0
+        dropped_meta = 0
 
         # --- 1. Restore dependency graph edges ---
         for edata in raw.get("dependency_edges", []):
             try:
                 engine._graph.add_edge(DependencyEdge.model_validate(edata))
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as exc:  # noqa: BLE001
+                dropped_edges += 1
+                logger.warning("Failed to restore dependency edge: %s", exc)
 
         # --- 2. Restore engine state ---
         reports = raw.get("impact_reports", {})
@@ -80,18 +101,49 @@ class GovernancePersistenceAdapter:
         for report_id, rdata in reports.items():
             try:
                 engine._impact_reports[report_id] = ImpactReport.model_validate(rdata)
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as exc:  # noqa: BLE001
+                dropped_reports += 1
+                logger.warning("Failed to restore impact report %s: %s", report_id, exc)
 
         for record_id, rdata in records.items():
             try:
                 engine._reconcile_records[record_id] = ReconcileRecord.model_validate(rdata)
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as exc:  # noqa: BLE001
+                dropped_records += 1
+                logger.warning("Failed to restore reconcile record %s: %s", record_id, exc)
 
         for record_id, meta in record_meta.items():
-            if isinstance(meta, list) and len(meta) == 2:  # type: ignore[arg-type]
-                engine._record_meta[record_id] = (meta[0], meta[1])
+            try:
+                if isinstance(meta, list) and len(meta) == 2:  # type: ignore[arg-type]
+                    engine._record_meta[record_id] = (meta[0], meta[1])
+                else:
+                    dropped_meta += 1
+                    logger.warning("Invalid record_meta format for %s", record_id)
+            except Exception as exc:  # noqa: BLE001
+                dropped_meta += 1
+                logger.warning("Failed to restore record_meta for %s: %s", record_id, exc)
+
+        # Set load status based on whether any entities were dropped
+        total_dropped = dropped_edges + dropped_reports + dropped_records + dropped_meta
+        if total_dropped > 0:
+            engine._governance_load_status = "partial"
+            engine._governance_load_error = (
+                f"Partial restore: dropped {dropped_edges} edges, "
+                f"{dropped_reports} reports, {dropped_records} records, "
+                f"{dropped_meta} metadata entries"
+            )
+            logger.warning(
+                "Governance state partially restored: %d entities dropped. "
+                "Edges: %d, Reports: %d, Records: %d, Meta: %d",
+                total_dropped,
+                dropped_edges,
+                dropped_reports,
+                dropped_records,
+                dropped_meta,
+            )
+        else:
+            engine._governance_load_status = "clean"
+            engine._governance_load_error = None
 
     def save_from(self, engine: ImpactPropagationEngine) -> None:
         """Persist current *engine* state (graph edges + engine records) to disk."""

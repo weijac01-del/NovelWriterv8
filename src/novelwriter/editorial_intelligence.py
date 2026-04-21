@@ -557,7 +557,7 @@ class EditorialIntelligenceEngine:
         decision_log: EditorialDecisionLog | None = None,
         policy: GatekeeperPolicy | None = None,
     ) -> None:
-        self._executor = executor or AIExecutor(AILayerConfig())
+        self._executor = executor or AIExecutor(AILayerConfig(mode=AIMode.mock))
         self._gatekeeper = gatekeeper or EditorialGatekeeper(policy)
         self._decision_log = decision_log or EditorialDecisionLog()
         self._style_analyzer = StyleConsistencyAnalyzer(self._executor)

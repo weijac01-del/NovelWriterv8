@@ -16,6 +16,7 @@ Every stage produces real, inspectable artifacts.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import secrets
 from collections.abc import Callable
@@ -64,6 +65,8 @@ from novelwriter.models import (
 )
 from novelwriter.pipeline_analytics import PipelineAnalytics
 from novelwriter.semantic_overrides import fallback_characters, fallback_setting, fallback_themes
+
+logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -356,6 +359,14 @@ class GoldenPathResult(BaseModel):
     export: ExportBundle | None = None
     success: bool = False
     error: str | None = None
+    analytics_degraded: bool = Field(
+        default=False,
+        description="True if analytics recording failed or degraded during the run.",
+    )
+    analytics_error: str | None = Field(
+        default=None,
+        description="Error message from analytics recording if it failed.",
+    )
 
 
 class PreparedConceptRun(BaseModel):
@@ -2609,8 +2620,18 @@ class GoldenPathRunner:
             analytics_dir = self.output_dir or Path.cwd()
             analytics = PipelineAnalytics(data_dir=analytics_dir)
             analytics.record_run(result)
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as exc:  # noqa: BLE001
+            logger.warning(
+                "Analytics recording failed for run %s: %s",
+                result.run_id,
+                exc,
+            )
+            result = result.model_copy(
+                update={
+                    "analytics_degraded": True,
+                    "analytics_error": str(exc),
+                }
+            )
 
         return result
 
@@ -2941,8 +2962,18 @@ class GoldenPathRunner:
             analytics_dir = self.output_dir or Path.cwd()
             analytics = PipelineAnalytics(data_dir=analytics_dir)
             analytics.record_run(result)
-        except Exception:  # noqa: BLE001 — analytics must not break the pipeline
-            pass
+        except Exception as exc:  # noqa: BLE001 — analytics must not break the pipeline
+            logger.warning(
+                "Analytics recording failed for run %s: %s",
+                result.run_id,
+                exc,
+            )
+            result = result.model_copy(
+                update={
+                    "analytics_degraded": True,
+                    "analytics_error": str(exc),
+                }
+            )
 
         return result
 

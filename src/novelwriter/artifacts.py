@@ -365,6 +365,14 @@ class StepRecord(BaseModel):
     cost_estimate: float | None = None
     error_message: str | None = None
     human_approval_required: bool = False
+    preferred_provider: str | None = Field(
+        default=None,
+        description="The provider preference from step definition, if any.",
+    )
+    provider_fallback_occurred: bool = Field(
+        default=False,
+        description="True if preferred provider was unavailable and task-based routing was used.",
+    )
 
 
 class CheckpointState(BaseModel):

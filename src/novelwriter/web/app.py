@@ -10292,11 +10292,7 @@ def _build_composition_snapshot(
 ) -> dict[str, Any]:
     """Build and persist a composition snapshot capturing current upstream state."""
     snapshot_id = _composition_snapshot_id(project_id, chapter_id, seq)
-    spec: dict[str, Any] = {}
-    try:
-        spec = _project_spec_payload(project_id) or {}
-    except Exception:
-        pass
+    spec = _project_spec_payload(project_id)
     blueprint_revision_id: str | None = (
         # `revision_id` is present on post-lock spec revisions; `lock_revision_id` is
         # the fallback captured at lock time on older schema versions.
@@ -10305,11 +10301,7 @@ def _build_composition_snapshot(
         or None
     )
     planning_packet_revision_id: str | None = packet.get("revision_id") or None
-    controls: dict[str, Any] = {}
-    try:
-        controls = _project_runtime_controls_payload(project_id) or {}
-    except Exception:
-        pass
+    controls = _project_runtime_controls_payload(project_id)
     selected_packs = controls.get("selected_packs") or {}
     pack_references: dict[str, str] = {key: str(val) for key, val in selected_packs.items() if val}
     upstream_versions = _current_downstream_driving_upstream_versions(packet, controls)

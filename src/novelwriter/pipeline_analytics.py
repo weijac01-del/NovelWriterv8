@@ -15,6 +15,7 @@ Usage::
 from __future__ import annotations
 
 import json
+import logging
 import statistics
 from datetime import UTC, datetime
 from pathlib import Path
@@ -54,6 +55,14 @@ class QAMetric(BaseModel):
     revision_cycles: int = 0
     post_revision_status: str | None = None
     revision_effectiveness: float | None = None
+    checks_parse_status: str = Field(
+        default="parsed",
+        description="Status of checks parsing: parsed, failed, missing",
+    )
+    narrative_score_parse_status: str = Field(
+        default="parsed",
+        description="Status of narrative score parsing: parsed, failed, missing",
+    )
 
 
 class RunMetrics(BaseModel):
@@ -149,17 +158,45 @@ class PipelineAnalytics:
         self._data_dir = data_dir
         self._data_dir.mkdir(parents=True, exist_ok=True)
         self._data_path = self._data_dir / self._FILENAME
+        self._load_status: str = "none"  # none, clean, corrupt, partial
+        self._load_error: str | None = None
         self._runs: list[RunMetrics] = self._load()
 
     # -- persistence --------------------------------------------------------
 
     def _load(self) -> list[RunMetrics]:
         if not self._data_path.exists():
+            self._load_status = "none"
             return []
         try:
             raw = json.loads(self._data_path.read_text(encoding="utf-8"))
-            return [RunMetrics.model_validate(r) for r in raw]
-        except (json.JSONDecodeError, ValueError, OSError):
+            runs: list[RunMetrics] = []
+            parse_errors: list[str] = []
+            for r in raw:
+                try:
+                    runs.append(RunMetrics.model_validate(r))
+                except Exception as exc:
+                    parse_errors.append(f"Failed to validate record: {exc}")
+            if parse_errors:
+                self._load_status = "partial"
+                self._load_error = f"Partially loaded: {len(parse_errors)} records failed validation"
+                logging.warning(
+                    "Analytics file partially loaded: %d of %d records failed validation. First error: %s",
+                    len(parse_errors),
+                    len(raw),
+                    parse_errors[0] if parse_errors else "unknown",
+                )
+            else:
+                self._load_status = "clean"
+            return runs
+        except (json.JSONDecodeError, ValueError, OSError) as exc:
+            self._load_status = "corrupt"
+            self._load_error = f"Failed to load analytics file: {exc}"
+            logging.warning(
+                "Analytics file is corrupt or unreadable at %s: %s",
+                self._data_path,
+                exc,
+            )
             return []
 
     def _save(self) -> None:
@@ -251,24 +288,38 @@ class PipelineAnalytics:
         summary = qa_stage.summary
         checks_passed = 0
         checks_total = 0
+        checks_parse_status = "missing"
         if "/" in summary:
             try:
                 parts = summary.split(":")[-1].strip().split("/")
                 checks_passed = int(parts[0].strip())
                 checks_total = int(parts[1].split()[0].strip())
-            except (ValueError, IndexError):
-                pass
+                checks_parse_status = "parsed"
+            except (ValueError, IndexError) as exc:
+                checks_parse_status = "failed"
+                logging.warning(
+                    "Failed to parse QA check counts from summary: %s. Error: %s",
+                    summary[:100],
+                    exc,
+                )
 
         overall_status = "pass" if "PASS" in summary.upper() else "fail"
 
         # Check for narrative score in summary
         narrative_score = None
+        narrative_score_parse_status = "missing"
         if "narrative score:" in summary.lower():
             try:
                 score_part = summary.lower().split("narrative score:")[1]
                 narrative_score = float(score_part.split(")")[0].strip())
-            except (ValueError, IndexError):
-                pass
+                narrative_score_parse_status = "parsed"
+            except (ValueError, IndexError) as exc:
+                narrative_score_parse_status = "failed"
+                logging.warning(
+                    "Failed to parse narrative score from summary: %s. Error: %s",
+                    summary[:100],
+                    exc,
+                )
 
         # Check for revision
         revision_log = getattr(result, "revision_log", None)
@@ -296,6 +347,8 @@ class PipelineAnalytics:
             revision_cycles=revision_cycles,
             post_revision_status=post_revision_status,
             revision_effectiveness=revision_effectiveness,
+            checks_parse_status=checks_parse_status,
+            narrative_score_parse_status=narrative_score_parse_status,
         )
 
     # -- analysis -----------------------------------------------------------

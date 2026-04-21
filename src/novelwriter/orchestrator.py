@@ -8,6 +8,7 @@ for common pipeline configurations.
 from __future__ import annotations
 
 import json
+import logging
 import secrets
 import time
 from datetime import UTC, date, datetime
@@ -25,6 +26,8 @@ from novelwriter.models import (
     ProvenanceSource,
 )
 from novelwriter.providers import ProviderRegistry, ProviderResponse
+
+logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -523,11 +526,12 @@ class ExecutionEngine:
         last_error: str | None = None
         step_started = self._timestamp()
 
+        provider, fallback_occurred = self._resolve_provider(step_def)
+
         while attempts <= step_def.retry_limit:
             attempts += 1
             t0 = time.monotonic()
             try:
-                provider = self._resolve_provider(step_def)
                 prompt = self._render_prompt(step_def.prompt_template, context)
                 response: ProviderResponse = provider.generate(prompt, step_def.task_type)
                 elapsed = time.monotonic() - t0
@@ -545,6 +549,8 @@ class ExecutionEngine:
                     provider_used=response.provider_id,
                     token_count=response.tokens_used,
                     cost_estimate=response.cost_estimate,
+                    preferred_provider=step_def.provider_preference,
+                    provider_fallback_occurred=fallback_occurred,
                 )
             except Exception as exc:  # noqa: BLE001
                 last_error = f"Attempt {attempts}: {exc}"
@@ -557,6 +563,8 @@ class ExecutionEngine:
             completed_at=self._timestamp(),
             duration_seconds=None,
             error_message=last_error,
+            preferred_provider=step_def.provider_preference,
+            provider_fallback_occurred=fallback_occurred,
         )
 
     # -- provider resolution ------------------------------------------------
@@ -564,15 +572,23 @@ class ExecutionEngine:
     def _resolve_provider(self, step_def: StepDefinition):
         """Return the provider for *step_def*, honouring preferences.
 
+        Returns a tuple of (provider, fallback_occurred).
         Falls back to task-based routing when the preferred provider is
-        not registered.
+        not registered, logging the degradation.
         """
         if step_def.provider_preference:
             try:
-                return self._registry.get(step_def.provider_preference)
+                return self._registry.get(step_def.provider_preference), False
             except KeyError:
-                pass
-        return self._registry.get_best_for_task(step_def.task_type)
+                logger.warning(
+                    "Step '%s' preferred provider '%s' is not registered; "
+                    "falling back to task-based routing for task_type '%s'.",
+                    step_def.step_id,
+                    step_def.provider_preference,
+                    step_def.task_type,
+                )
+                return self._registry.get_best_for_task(step_def.task_type), True
+        return self._registry.get_best_for_task(step_def.task_type), False
 
     # -- prompt rendering ---------------------------------------------------
 
