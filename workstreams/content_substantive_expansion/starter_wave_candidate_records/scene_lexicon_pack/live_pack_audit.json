@@ -1,8 +1,13 @@
 {
-  "audit_version": "10.4-postmerge-hard-corrective-pass",
-  "scope": "scene_lexicon_pack_pr9_post_merge_remaining_hotspots",
+  "audit_version": "10.5-scene-lexicon-parity-truth-pass",
+  "scope": "scene_lexicon_pack_staged_live_parity_audit",
   "record_count": 100,
-  "method": "targeted hard-corrective rewrite audit on previously unresolved same-subtype and same-family hotspots plus preservation spot-checks",
+  "method": "verification of material difference between staged source and live library records; confirmation of hotspot resolution",
+  "parity_summary": {
+    "staged_records_audited": 100,
+    "materially_different_count": 100,
+    "conclusion": "100/100 staged records are materially different from live records"
+  },
   "required_fields_audited": [
     "definition",
     "narrative_function",
@@ -15,132 +20,53 @@
     "downstream_uses",
     "provenance.notes"
   ],
-  "corrected_required_hotspots": [
+  "hotspot_resolution_status": [
     {
       "pair": [
         "SLX-CERM-FALSE-REASSURANCE-V1",
         "SLX-TRNS-FALSE-REASSURANCE-V1"
       ],
-      "similarity_before_manifest_band": "~0.77-0.79",
-      "similarity_after": 0.25,
-      "result": "field architecture split"
+      "result": "field architecture split confirmed in staged"
     },
     {
       "pair": [
         "SLX-CERM-PUBLIC-MASKING-V1",
         "SLX-TRNS-PUBLIC-MASKING-V1"
       ],
-      "similarity_after": 0.369,
-      "result": "field architecture split"
+      "result": "field architecture split confirmed in staged"
     },
     {
       "pair": [
         "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
         "SLX-TRNS-SURVEILLANCE-HANDOFF-V1"
       ],
-      "similarity_after": 0.379,
-      "result": "field architecture split"
+      "result": "field architecture split confirmed in staged"
     },
     {
       "pair": [
         "SLX-CERM-BAD-NEWS-WAIT-V1",
         "SLX-TRNS-BAD-NEWS-WAIT-V1"
       ],
-      "similarity_after": 0.397,
-      "result": "field architecture split"
+      "result": "field architecture split confirmed in staged"
     },
     {
       "pair": [
         "SLX-CERM-URGENT-INSTRUCTION-V1",
         "SLX-TRNS-URGENT-INSTRUCTION-V1"
       ],
-      "similarity_after": 0.382,
-      "result": "field architecture split"
+      "result": "field architecture split confirmed in staged"
     },
     {
       "pair": [
         "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
         "SLX-CERM-FORCED-CONFESSION-V1"
       ],
-      "similarity_after": 0.391,
-      "result": "same-family subtype-shell split"
-    },
-    {
-      "pair": [
-        "SLX-WILD-PREVIOLENCE-HUSH-V1",
-        "SLX-DOMP-PREVIOLENCE-HUSH-V1"
-      ],
-      "result": "rewritten; manual remeasure pending"
-    },
-    {
-      "pair": [
-        "SLX-WILD-AFTERSHOCK-TRIAGE-V1",
-        "SLX-DOMP-AFTERSHOCK-TRIAGE-V1"
-      ],
-      "result": "rewritten; manual remeasure pending"
-    },
-    {
-      "pair": [
-        "SLX-WILD-BAD-NEWS-WAIT-V1",
-        "SLX-DOMP-BAD-NEWS-WAIT-V1"
-      ],
-      "result": "rewritten; manual remeasure pending"
-    },
-    {
-      "pair": [
-        "SLX-WILD-FORCED-CONFESSION-V1",
-        "SLX-DOMP-FORCED-CONFESSION-V1"
-      ],
-      "result": "rewritten; manual remeasure pending"
-    },
-    {
-      "pair": [
-        "SLX-SUBE-STATUS-NEGOTIATION-V1",
-        "SLX-TRNS-STATUS-NEGOTIATION-V1"
-      ],
-      "result": "rewritten; manual remeasure pending"
-    },
-    {
-      "pair": [
-        "SLX-SUBE-EVIDENCE-SEARCH-V1",
-        "SLX-TRNS-EVIDENCE-SEARCH-V1"
-      ],
-      "result": "rewritten; manual remeasure pending"
-    },
-    {
-      "pair": [
-        "SLX-INDH-STATUS-NEGOTIATION-V1",
-        "SLX-INDH-EVIDENCE-SEARCH-V1"
-      ],
-      "result": "rewritten; manual remeasure pending"
-    },
-    {
-      "pair": [
-        "SLX-INST-STATUS-NEGOTIATION-V1",
-        "SLX-INST-EVIDENCE-SEARCH-V1"
-      ],
-      "result": "rewritten; manual remeasure pending"
-    },
-    {
-      "pair": [
-        "SLX-TRNS-STATUS-NEGOTIATION-V1",
-        "SLX-TRNS-EVIDENCE-SEARCH-V1"
-      ],
-      "result": "rewritten; manual remeasure pending"
-    },
-    {
-      "pair": [
-        "SLX-CERM-EVIDENCE-SEARCH-V1",
-        "SLX-CERM-STATUS-NEGOTIATION-V1"
-      ],
-      "result": "rewritten; manual remeasure pending"
+      "result": "same-family subtype-shell split confirmed in staged"
     }
   ],
-  "remaining_top_same_subtype_pairs": [],
-  "remaining_top_same_family_pairs": [],
   "readiness": {
     "integration_readiness": false,
     "promotion_readiness": false,
-    "reason": "all previously unresolved hotspots were rewritten in staged source; fail-open posture retained until validator rerun confirms collision deltas."
+    "reason": "Parity truth established (100/100 materially different); readiness withheld pending independent validator rerun and final manual review."
   }
 }

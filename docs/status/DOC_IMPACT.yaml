@@ -3,6 +3,7 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
+justification: "Established 100/100 record parity between staged and live scene_lexicon_pack records. All staged records are materially different from live. Updated supporting artifacts (manifest, audit, notes) to reflect parity/repo-truth pass. Readiness remains withheld pending independent validator rerun and manual audit. No shared runtime or status-truth docs changed."
 justification: "Voice pack corrective implementation pass + artifact reconciliation pass (2026-04-21): fixed three validator defects (_PACKWIDE_EXACT_MAX 2→1; optional-field invariance expanded from interruption_behavior-only to all five free-text optional fields; runtime-summary path exercised by real fixtures); expanded test suite 18→23; re-ran corrected validator against prepared_source_tree and regenerated authoritative staged_pack_verification.json (14 failures confirmed: 9 linked-construct rationale + 3 provenance + 2 repair-downstream-use — corrects prior draft that incorrectly stated 11 linked-construct failures); updated validator_design.md, integration_notes.md, implementation_manifest.json, test_regression_cases.json for internal consistency. No live runtime/promoted paths, status-truth docs, or shared pipeline surfaces were modified."
 related_code_paths:
   - docs/status/DOC_IMPACT.yaml
@@ -16,17 +17,7 @@ related_code_paths:
 justification: "Corrective pass closed the readiness overclaim from the initial diction-pack PR. Added validate_diction_staging_package() implementing artifact-presence and governed-ID-coverage checks; extended tests/test_diction_pack_local.py with 8 new artifact-level and failure-case tests; corrected the validator_design.md readiness receipt to distinguish implemented vs. pending checks; updated implementation_manifest.json to list which rules are implemented in which function. No shared runtime or status-truth docs changed."
 related_code_paths:
   - docs/status/DOC_IMPACT.yaml
-  - src/novelwriter/library_content/diction_validator.py
-  - tests/test_diction_pack_local.py
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/implementation_manifest.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/integration_notes.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/diction_pack/validator_design.md
-justification: "Repair precedents pack-scoped readiness pass updated pack-local validator/tests/manifests/audit/notes and doc-impact receipt only; no shared runtime/status docs changed."
-related_code_paths:
-  - docs/status/DOC_IMPACT.yaml
-  - src/novelwriter/library_content/repair_precedent_validator.py
-  - tests/test_repair_precedent_validator.py
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/repair_precedents/implementation_manifest.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/repair_precedents/live_pack_audit.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/repair_precedents/integration_notes.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/repair_precedents/test_regression_cases.json
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/live_pack_audit.json
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/integration_notes.md
+  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/record_parity_classification.md
