@@ -526,7 +526,7 @@
         "label": "Save the Cat",
         "artifact_id": "save-the-cat",
         "revision_id": "save-the-cat",
-        "summary": "A premise-driven beat sheet emphasizing setup, break, midpoint escalation, collapse, and finale.",
+        "summary": "Beat-explicit commercial framework with catalyst, midpoint reversal, all-is-lost, and finale checkpoints.",
         "governance_mode": "direct-structured",
         "rights_posture": "owned"
       },
@@ -551,13 +551,43 @@
         "rights_posture": "owned"
       },
       {
+        "ref_id": "runtime:runtime_controls.selected_packs.voice_pack_id",
+        "ref_type": "runtime_control",
+        "label": "Dialogue behavior aggregate",
+        "artifact_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+        "revision_id": "VP-DIALOGUE-BEHAVIOR-AGG-V1",
+        "summary": "Stabilize dialogue rhythm and intent across chapter packets.",
+        "governance_mode": "direct-structured",
+        "rights_posture": "owned"
+      },
+      {
+        "ref_id": "runtime:runtime_controls.selected_packs.diction_pack_id",
+        "ref_type": "runtime_control",
+        "label": "Preserve crisp, suspense-forward diction in revision and drafting.",
+        "artifact_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+        "revision_id": "DP-GLOBAL-DICTION-SIGNALS-V1",
+        "summary": "Preserve crisp, suspense-forward diction in revision and drafting.",
+        "governance_mode": "direct-structured",
+        "rights_posture": "owned"
+      },
+      {
         "ref_id": "runtime:runtime_controls.selected_packs.scene_lexicon_pack_id",
         "ref_type": "runtime_control",
-        "label": "Industrial Hazardous \u2014 urgent instruction",
-        "artifact_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
-        "revision_id": "SLX-INDH-URGENT-INSTRUCTION-V1",
-        "summary": "Urgent instruction in a industrial / hazardous scene turns orders that must be understood on first pass into a pressure system that shapes movement, dialogue, concealment, and continuity tracking.",
-        "governance_mode": "validated-promoted",
+        "label": "Institutional-memory conflict beat",
+        "artifact_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+        "revision_id": "SLX-GLOBAL-SCENE-SIGNALS-V1",
+        "summary": "Keep conflict grounded in record-control stakes.",
+        "governance_mode": "direct-structured",
+        "rights_posture": "owned"
+      },
+      {
+        "ref_id": "runtime:runtime_controls.selected_packs.phrase_pattern_pack_id",
+        "ref_type": "runtime_control",
+        "label": "scene_move_aggregate",
+        "artifact_id": "PPP-SCENE-MOVE-AGG-V1",
+        "revision_id": "PPP-SCENE-MOVE-AGG-V1",
+        "summary": "Encourage clear scene turns and restrained repetition.",
+        "governance_mode": "direct-structured",
         "rights_posture": "owned"
       },
       {
@@ -593,5 +623,10 @@
   "runtime_origin": "seeded_flagship",
   "seeded": true,
   "degraded_fallback_active": false,
-  "queue_error": null
+  "queue_error": null,
+  "_classification": {
+    "is_live_runtime_state": false,
+    "scope": "fixture_or_example_only",
+    "requires_explicit_demo_or_test_opt_in": true
+  }
 }

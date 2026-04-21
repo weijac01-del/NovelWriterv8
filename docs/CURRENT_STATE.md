@@ -51,22 +51,25 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 ### Composition infrastructure implementation truth (first-pass serial backbone)
 
 - **New first-class schema entities** are defined in `src/novelwriter/models.py`:
-  - `CompositionSnapshotRecord` — immutable upstream-state capture taken at compose initiation.
-  - `CompositionRunRecord` — record of one Chapter Composition operation family 2 run (ADR 0003).
+  - `CompositionSnapshotRecord` — immutable upstream-state capture taken at compose initiation (before gates run).
+  - `CompositionRunRecord` — record of one Chapter Composition operation family 2 run (ADR 0003). Full lifecycle states: `queued | running | succeeded | failed | cancelled`. First-pass serial backbone immediately transitions to terminal state.
   - `AIOperationReceiptRecord` — immutable receipt for any AI operation that produces or modifies manuscript text.
   - `ManuscriptProvenanceBlockRecord` — immutable authorship record for a manuscript text range.
-  - All four are registered in `SCHEMA_MODEL_REGISTRY`.
+  - `ChapterDraftVersionRecord` — extended with composition linkage fields (`composition_run_id`, `composition_snapshot_id`, `operation_receipt_id`, `provenance_block_id`) that are populated for `ai_composition` and `ai_refresh` sources. Provenance is attached directly to canonical chapter-draft truth, not only in sidecar records.
+  - All four composition entities registered in `SCHEMA_MODEL_REGISTRY`.
 
 - **Backend composition endpoint (canonical initiation path)**:
-  - `POST /api/planning-studio/compose-chapter?project_id=<PROJECT_ID>` — initiates Chapter Composition. Enforces Blueprint lock, planning approval, and predraft gates. On success, creates all four first-class records (snapshot, run, receipt, provenance block) and lands the result as a new `ai_composition`-sourced chapter draft version in the normal chapter-draft/version system. On gate failure or composition error, records a `failed` run and receipt and returns a 200 response with `status: "failed"` — never a misleading 409 or fake success path.
-  - `GET /api/planning-studio/compose-runs/{run_id}?project_id=<PROJECT_ID>` — retrieves a composition run record with its embedded snapshot. Enforces project membership (403 if mismatched, 404 if absent).
-  - Implementation: `src/novelwriter/web/app.py` functions `_compose_chapter_from_planning_studio`, `_build_composition_snapshot`, `_save_composition_run`, `_load_composition_run`, `_load_composition_snapshot`, and helpers.
+  - `POST /api/planning-studio/compose-chapter?project_id=<PROJECT_ID>` — accepts `chapter_id` (preferred) or `packet_id` (migration compatibility mirror), with optional `note`. Enforces Blueprint lock, planning approval, and predraft gates. On success: creates snapshot, run record, receipt, and provenance block; persists composition linkage into the resulting `ChapterDraftVersionRecord` through `_persist_packet_revision`; returns `version_id` (canonical stable identifier), `packet_id`, and `writing_studio_path` (`/workstation?chapter_id=<ID>&compose_run_id=<RUN_ID>&focus=provenance`). On failure: records a `status: "failed"` run and receipt, returns `version_id: null`, `writing_studio_path: null`.
+  - `GET /api/planning-studio/compose-runs/{run_id}?project_id=<PROJECT_ID>` — retrieves run record with embedded snapshot. Enforces project ownership (403/403 if mismatched, 404 if absent).
+  - Implementation: `src/novelwriter/web/app.py` helpers `_compose_chapter_from_planning_studio`, `_build_composition_snapshot`, `_persist_packet_revision` (extended with `composition_metadata` parameter), and all storage helpers.
 
-- **Frontend shared contracts**:
-  - `ComposeChapterRequest`, `ComposeChapterResponse`, `CompositionSnapshotRecord`, `CompositionRunRecord` are defined in `frontend/src/types/api.ts`.
-  - `composeChapter(projectId, body)` and `getComposeRun(runId, projectId)` are defined in `frontend/src/api/client.ts`.
+- **Frontend shared contracts** (frozen canonical backbone shape):
+  - `ComposeChapterRequest`, `ComposeChapterResponse`, `CompositionSnapshotRecord`, `CompositionRunRecord` defined in `frontend/src/types/api.ts`.
+  - `composeChapter(projectId, body)` and `getComposeRun(runId, projectId)` defined in `frontend/src/api/client.ts`.
+  - `CompositionRunRecord.status` is `'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'`.
+  - `ComposeChapterResponse.version_id` is the canonical stable version identifier (not `chapter_draft_version_id`).
 
-- **Not yet implemented as part of this slice**: Flow Through / refresh (family 3), stale queue, automatic edit migration, partial-chapter composition, compose-chapter button enablement in Planning Studio UI, Writing Studio deep-link provenance panel UI.
+- **Not yet implemented as part of this slice**: Flow Through / refresh (family 3), stale queue, automatic edit migration, partial-chapter composition, compose-chapter button enablement in Planning Studio UI, Writing Studio provenance panel UI.
 
 
 ### Writing Studio implementation truth

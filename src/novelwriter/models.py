@@ -2001,7 +2001,12 @@ class ChapterBriefDocument(BaseModel):
 
 
 class ChapterDraftVersionRecord(BaseModel):
-    """Persisted chapter draft version entry used for compare and revert."""
+    """Persisted chapter draft version entry used for compare and revert.
+
+    When ``source`` is ``"ai_composition"`` the composition linkage fields are
+    populated so provenance is attached directly to the chapter-draft truth, not
+    only in sidecar records.
+    """
 
     model_config = ConfigDict(extra="forbid")
 
@@ -2012,6 +2017,11 @@ class ChapterDraftVersionRecord(BaseModel):
     freshness_state: Literal["fresh", "impacted", "stale", "conflicting"] = "fresh"
     note: str | None = None
     manuscript_html: str = ""
+    # Composition linkage — populated for ai_composition and ai_refresh sources.
+    composition_run_id: str | None = None
+    composition_snapshot_id: str | None = None
+    operation_receipt_id: str | None = None
+    provenance_block_id: str | None = None
 
 
 class ChapterDraftDocument(BaseModel):
@@ -2502,6 +2512,10 @@ class CompositionRunRecord(BaseModel):
     A composition run is initiated by the writer through the Planning Studio compose
     action.  Every run has a snapshot, an operation receipt, and — on success — a
     resulting chapter draft version.  Runs are immutable once terminated.
+
+    Lifecycle states: queued → running → succeeded | failed | cancelled.
+    The serial (first-pass) backbone immediately transitions to a terminal state
+    (succeeded or failed) without persisting intermediate queued/running states.
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -2511,19 +2525,36 @@ class CompositionRunRecord(BaseModel):
     snapshot_id: str = Field(description="Composition snapshot this run was executed against.")
     project_id: str = Field(description="Project this run belongs to.")
     chapter_id: str = Field(description="Target chapter for this run.")
+    packet_id: str | None = Field(
+        default=None, description="Chapter packet identifier (compatibility mirror)."
+    )
     operation_family: Literal["chapter_composition"] = Field(
         default="chapter_composition",
         description="AI operation family (ADR 0003 family 2).",
     )
-    status: Literal["succeeded", "failed"] = Field(description="Terminal run status.")
-    chapter_draft_version_id: str | None = Field(
+    status: Literal["queued", "running", "succeeded", "failed", "cancelled"] = Field(
+        description="Run lifecycle status."
+    )
+    version_id: str | None = Field(
         default=None,
-        description="Resulting chapter draft version ID (populated on success).",
+        description=(
+            "Resulting chapter draft version ID (populated on success). "
+            "This is the canonical stable identifier used by Writing Studio."
+        ),
     )
     operation_receipt_id: str = Field(description="Associated operation receipt identifier.")
     initiated_at: str = Field(description="ISO 8601 initiation timestamp.")
-    completed_at: str = Field(description="ISO 8601 completion timestamp.")
+    completed_at: str | None = Field(
+        default=None, description="ISO 8601 completion timestamp (null until terminal)."
+    )
     error: str | None = Field(default=None, description="Error detail if run failed.")
+    writing_studio_path: str | None = Field(
+        default=None,
+        description=(
+            "Deep-link path into Writing Studio for the composed chapter version. "
+            "Populated on success."
+        ),
+    )
 
 
 class AIOperationReceiptRecord(BaseModel):
@@ -2553,7 +2584,7 @@ class AIOperationReceiptRecord(BaseModel):
     )
     project_id: str = Field(description="Project this receipt belongs to.")
     chapter_id: str = Field(description="Target chapter.")
-    chapter_draft_version_id: str | None = Field(
+    version_id: str | None = Field(
         default=None,
         description="Resulting chapter draft version ID (populated on success).",
     )
@@ -2588,7 +2619,7 @@ class ManuscriptProvenanceBlockRecord(BaseModel):
 
     document_type: Literal["manuscript_provenance_block"] = "manuscript_provenance_block"
     block_id: str = Field(description="Stable provenance block identifier.")
-    chapter_draft_version_id: str = Field(description="Chapter draft version this block covers.")
+    version_id: str = Field(description="Chapter draft version this block covers.")
     chapter_id: str = Field(description="Target chapter.")
     project_id: str = Field(description="Project this block belongs to.")
     authorship_type: Literal[

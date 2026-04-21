@@ -3795,13 +3795,25 @@ class ComposeChapterRequest(BaseModel):
 
     Planning Studio is the only canonical initiation surface for Chapter Composition
     (ADR 0003 Section 4.4 and doc 14 Section 6.2).
+
+    Either ``chapter_id`` or ``packet_id`` must be provided.  ``chapter_id`` is
+    preferred; ``packet_id`` is accepted as a compatibility mirror during migration.
     """
 
     model_config = ConfigDict(extra="forbid")
 
-    chapter_id: str = Field(description="Chapter to compose.  Must belong to the project.")
-    initiator_note: str | None = Field(
-        default=None, description="Optional note recorded in the composition run."
+    chapter_id: str | None = Field(
+        default=None, description="Chapter to compose.  Must belong to the project."
+    )
+    packet_id: str | None = Field(
+        default=None,
+        description=(
+            "Chapter packet identifier.  Used when chapter_id is not yet available. "
+            "Either chapter_id or packet_id must be provided."
+        ),
+    )
+    note: str | None = Field(
+        default=None, description="Optional note recorded in the composition run audit trail."
     )
 
 
@@ -9046,6 +9058,7 @@ def _persist_packet_revision(
         "manual_authoring", "ai_composition", "ai_refresh", "revert"
     ] = "manual_authoring",
     note: str | None = None,
+    composition_metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     current_id = packet.get("metadata", {}).get("id")
     history = list(packet.get("revision_history", []))
@@ -9092,6 +9105,11 @@ def _persist_packet_revision(
                 "freshness_state": payload.get("chapter_freshness_state", "fresh"),
                 "note": note or "Chapter draft revision captured from Writing Studio.",
                 "manuscript_html": manuscript_html,
+                # Composition linkage — attaches AI provenance directly to the version record.
+                "composition_run_id": (composition_metadata or {}).get("composition_run_id"),
+                "composition_snapshot_id": (composition_metadata or {}).get("composition_snapshot_id"),
+                "operation_receipt_id": (composition_metadata or {}).get("operation_receipt_id"),
+                "provenance_block_id": (composition_metadata or {}).get("provenance_block_id"),
             }
         )
         if len(chapter_draft_versions) > max_chapter_draft_versions:
@@ -10193,6 +10211,7 @@ def _compose_chapter_from_planning_studio(
     *,
     run_id: str,
     note: str | None = None,
+    composition_metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Execute a chapter composition run from Planning Studio.
 
@@ -10203,6 +10222,9 @@ def _compose_chapter_from_planning_studio(
 
     The `run_id` is recorded in the trace metadata so the resulting draft version is
     traceable back to the composition run record.
+
+    ``composition_metadata`` is written into the resulting ``ChapterDraftVersionRecord``
+    so provenance is attached directly to chapter-draft truth, not only in sidecar records.
     """
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
     row = _project_scene_plan_row_for_packet(project_id, packet)
@@ -10254,6 +10276,7 @@ def _compose_chapter_from_planning_studio(
         updated_by="planning-studio-compose",
         chapter_draft_version_source="ai_composition",
         note=note or "Composed from Planning Studio.",
+        composition_metadata=composition_metadata,
     )
     _refresh_release_projection(project_id)
     return updated
@@ -13606,15 +13629,31 @@ def create_app() -> FastAPI:
 
         A failed gate or composition error is recorded in the run record and returned
         as a succeeded HTTP response with ``status: "failed"``.  The chapter draft is
-        not modified on failure.
+        not modified on failure.  The composition linkage is embedded in the resulting
+        ChapterDraftVersionRecord so provenance is attached to canonical chapter-draft
+        truth, not only in sidecar records.
         """
         project_id = _require_project_id(project_id)
+
+        # Resolve chapter: prefer chapter_id, fall back to packet_id.
         chapter_id = (request.chapter_id or "").strip()
-        if not chapter_id:
-            raise HTTPException(status_code=400, detail="chapter_id is required.")
+        packet_id_hint = (request.packet_id or "").strip()
+        if not chapter_id and not packet_id_hint:
+            raise HTTPException(
+                status_code=400, detail="chapter_id or packet_id is required."
+            )
 
         _bootstrap_chapter_packets(project_id)
-        packet = _find_packet_for_chapter(project_id, chapter_id)
+
+        if chapter_id:
+            packet = _find_packet_for_chapter(project_id, chapter_id)
+        else:
+            # Resolve chapter_id from packet_id hint.
+            packet = _load_chapter_packet(packet_id_hint, project_id)
+            chapter_id = str(packet.get("chapter_id") or packet_id_hint)
+
+        packet_id = str(packet.get("packet_id") or packet_id_hint)
+        note = request.note
 
         now = datetime.now(tz=UTC).isoformat()
         seq = _next_compose_seq(project_id, chapter_id)
@@ -13629,15 +13668,23 @@ def create_app() -> FastAPI:
         status = "succeeded"
         error: str | None = None
         version_id: str | None = None
-        completed_at = now
 
         try:
             _require_chapter_factory_upstream_gates(project_id)
+            # Composition metadata is threaded through to _persist_packet_revision
+            # so the resulting ChapterDraftVersionRecord carries the provenance linkage.
+            comp_meta: dict[str, Any] = {
+                "composition_run_id": run_id,
+                "composition_snapshot_id": snapshot_id,
+                "operation_receipt_id": receipt_id,
+                "provenance_block_id": block_id,
+            }
             updated = _compose_chapter_from_planning_studio(
-                packet["packet_id"],
+                packet_id,
                 project_id,
                 run_id=run_id,
-                note=request.initiator_note,
+                note=note,
+                composition_metadata=comp_meta,
             )
             version_id = updated.get("active_chapter_draft_version_id")
         except HTTPException as exc:
@@ -13657,7 +13704,7 @@ def create_app() -> FastAPI:
             "run_id": run_id,
             "project_id": project_id,
             "chapter_id": chapter_id,
-            "chapter_draft_version_id": version_id,
+            "version_id": version_id,
             "initiating_writer": "planning-studio",
             "initiated_at": now,
             "completed_at": completed_at,
@@ -13676,7 +13723,7 @@ def create_app() -> FastAPI:
             block_record: dict[str, Any] = {
                 "document_type": "manuscript_provenance_block",
                 "block_id": block_id,
-                "chapter_draft_version_id": version_id,
+                "version_id": version_id,
                 "chapter_id": chapter_id,
                 "project_id": project_id,
                 "authorship_type": "ai_generated",
@@ -13689,6 +13736,14 @@ def create_app() -> FastAPI:
             }
             _write_json(_artifact_path(block_id), block_record)
 
+        # Writing Studio deep-link path (populated on success).
+        writing_studio_path: str | None = None
+        if status == "succeeded" and version_id:
+            writing_studio_path = (
+                f"/workstation?chapter_id={chapter_id}"
+                f"&compose_run_id={run_id}&focus=provenance"
+            )
+
         # Persist composition run record (immutable once terminal).
         run_record: dict[str, Any] = {
             "document_type": "composition_run",
@@ -13696,13 +13751,15 @@ def create_app() -> FastAPI:
             "snapshot_id": snapshot_id,
             "project_id": project_id,
             "chapter_id": chapter_id,
+            "packet_id": packet_id,
             "operation_family": "chapter_composition",
             "status": status,
-            "chapter_draft_version_id": version_id,
+            "version_id": version_id,
             "operation_receipt_id": receipt_id,
             "initiated_at": now,
             "completed_at": completed_at,
             "error": error,
+            "writing_studio_path": writing_studio_path,
         }
         _save_composition_run(run_record)
 
@@ -13711,12 +13768,14 @@ def create_app() -> FastAPI:
             "snapshot_id": snapshot_id,
             "project_id": project_id,
             "chapter_id": chapter_id,
+            "packet_id": packet_id,
             "status": status,
-            "chapter_draft_version_id": version_id,
+            "version_id": version_id,
             "operation_receipt_id": receipt_id,
             "initiated_at": now,
             "completed_at": completed_at,
             "error": error,
+            "writing_studio_path": writing_studio_path,
         }
 
     @app.get("/api/planning-studio/compose-runs/{run_id}")

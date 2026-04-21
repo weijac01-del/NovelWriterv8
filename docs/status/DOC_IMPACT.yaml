@@ -6,15 +6,17 @@ current_state_sections:
   - Composition infrastructure implementation truth (first-pass serial backbone)
 active_issues_changes: []
 justification: >
-  Architecture / cross-cutting task: implemented the first-pass AI chapter composition serial backbone.
-  Four new first-class schema entities added to models.py (CompositionSnapshotRecord,
-  CompositionRunRecord, AIOperationReceiptRecord, ManuscriptProvenanceBlockRecord).
-  Two new backend endpoints added to app.py: POST /api/planning-studio/compose-chapter and
-  GET /api/planning-studio/compose-runs/{run_id}. Frontend shared contracts added to
-  frontend/src/types/api.ts and frontend/src/api/client.ts. Ten new backend tests in
-  tests/test_web_app.py verify success path, failure path, persistence, distinct IDs,
-  snapshot capture, and all error guard cases. docs/CURRENT_STATE.md updated to reflect
-  live composition infrastructure truth.
+  Architecture / cross-cutting task: implemented the first-pass AI chapter composition
+  serial backbone with full integration into canonical chapter-draft truth.
+  ChapterDraftVersionRecord extended with composition linkage fields so provenance
+  lives in canonical chapter-draft data, not only sidecar records.
+  CompositionRunRecord updated with full lifecycle status (queued/running/succeeded/failed/cancelled).
+  Canonical API contract preserved: compose initiation accepts chapter_id or packet_id,
+  response exposes version_id (not chapter_draft_version_id), writing_studio_path,
+  and packet_id.  _persist_packet_revision extended with composition_metadata parameter.
+  Pipeline checkpoint scope drift reverted.  11 backend tests verify all contract
+  requirements including version-record linkage, packet_id resolution, writing_studio_path,
+  and graceful failure behavior.  docs/CURRENT_STATE.md updated to reflect live truth.
 related_code_paths:
   - src/novelwriter/models.py
   - src/novelwriter/web/app.py
@@ -23,4 +25,5 @@ related_code_paths:
   - tests/test_web_app.py
   - docs/CURRENT_STATE.md
   - docs/status/DOC_IMPACT.yaml
+
 
