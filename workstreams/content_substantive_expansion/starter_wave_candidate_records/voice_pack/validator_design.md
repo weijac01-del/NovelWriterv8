@@ -77,3 +77,18 @@ Validation requirements for integrating staged `voice_pack` records into live so
 5. explicit staged-source-tree verification report emission
 
 Run all staged-source checks before promotion manifest/runtime regeneration so weak scaffolds cannot propagate forward.
+
+## Implementation status (2026-04-21)
+
+**Validator**: `src/novelwriter/library_content/voice_pack_validator.py` — all 20 rules implemented. Corrective pass (2026-04-21) fixed: exact-dup detection lowered to 2-record pairs (`_PACKWIDE_EXACT_MAX=1`), optional-field invariance expanded to all five free-text optional fields (`humor_profile`, `silence_behavior`, `interruption_behavior`, `metaphor_tendency`, `hedging_profile`), runtime-summary path now exercised by real test fixtures.
+
+**Tests**: `tests/test_voice_pack_validator.py` — 23 regression tests, all passing. (Raised from 18 in corrective pass: added two-record exact-dup test, metaphor_tendency/hedging_profile invariance tests, runtime-summary pass/fail tests.)
+
+**Pipeline wiring**: NOT done. `pipeline._score_thickness()` in `src/novelwriter/library_content/pipeline.py` does not yet call the voice_pack validator. This is a blocked surface for this workstream; wiring belongs to the central integration pass.
+
+**Staged source result**: Corrected validator run against `prepared_source_tree` finds **14 failures** across three check categories:
+- `pack_wide_linked_construct_rationale_shell_reuse`: 9 failures (2 exact-match groups of 4 records each; 7 high-similarity pairs at trigram Jaccard ≥ 0.72)
+- `pack_wide_provenance_note_template_reuse`: 3 failures (high-similarity pairs)
+- `pack_wide_repair_downstream_use_shell_reuse`: 2 failures (high-similarity pairs)
+
+These must be resolved in the staged source before central integration proceeds. See `staged_pack_verification.json` and `integration_notes.md` for full details.
