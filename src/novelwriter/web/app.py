@@ -30,6 +30,30 @@ from novelwriter.content_pipeline.access import (
     load_asset_payload,
     load_surface_bundle,
 )
+from novelwriter.composition.contracts import (
+    composition_run_id as _composition_run_id_value,
+    composition_snapshot_id as _composition_snapshot_id_value,
+    operation_receipt_id as _operation_receipt_id_value,
+    provenance_block_id as _provenance_block_id_value,
+)
+from novelwriter.composition.provenance import (
+    build_operation_receipt_record,
+    build_provenance_block_record,
+)
+from novelwriter.composition.read_models import (
+    compose_chapter_response,
+    compose_run_lookup_response,
+)
+from novelwriter.composition.runs import (
+    build_running_run_record,
+    build_terminal_run_record,
+    chapter_active_or_latest_run,
+    list_runs_for_chapter,
+    load_run_record,
+    next_compose_seq,
+)
+from novelwriter.composition.snapshots import build_snapshot_record
+from novelwriter.composition.versions import append_chapter_draft_version
 from novelwriter.continuity_ledger import ContinuityLedgerV2
 from novelwriter.editorial import ContextBundleInspector, RunInspector
 from novelwriter.eval_engine import BenchmarkFixtures, EvalHarness, EvaluatorRegistry
@@ -9071,54 +9095,19 @@ def _persist_packet_revision(
     payload["updated_at"] = datetime.now(tz=UTC).isoformat()
     if note:
         payload["revision_note"] = note
-    max_chapter_draft_versions = 50
-    chapter_draft_versions = list(payload.get("chapter_draft_versions") or [])
     manuscript_html = payload.get("manuscript_html", "")
     active_version_id = payload.get("active_chapter_draft_version_id")
-    active_version = next(
-        (
-            version
-            for version in chapter_draft_versions
-            if version.get("version_id") == active_version_id
-        ),
-        None,
+    payload = append_chapter_draft_version(
+        payload=payload,
+        packet_id=packet["packet_id"],
+        updated_at=payload["updated_at"],
+        source=chapter_draft_version_source,
+        note=note or "Chapter draft revision captured from Writing Studio.",
+        manuscript_html=manuscript_html,
+        active_version_id=active_version_id,
+        composition_metadata=composition_metadata,
+        force_new_version=force_new_version,
     )
-    active_manuscript_html = ""
-    if isinstance(active_version, dict):
-        active_manuscript_html = active_version.get("manuscript_html", "")
-    should_create_version = bool(manuscript_html) and (
-        force_new_version or manuscript_html != active_manuscript_html
-    )
-    if should_create_version:
-        version_sequence = 0
-        version_id_pattern = re.compile(rf"CDV-{re.escape(packet['packet_id'])}-(\d+)")
-        for version in chapter_draft_versions:
-            match = version_id_pattern.fullmatch(str(version.get("version_id", "")))
-            if match:
-                version_sequence = max(version_sequence, int(match.group(1)))
-        version_id = f"CDV-{packet['packet_id']}-{version_sequence + 1:03d}"
-        chapter_draft_versions.append(
-            {
-                "version_id": version_id,
-                "parent_version_id": active_version_id,
-                "created_at": payload["updated_at"],
-                "source": chapter_draft_version_source,
-                "freshness_state": payload.get("chapter_freshness_state", "fresh"),
-                "note": note or "Chapter draft revision captured from Writing Studio.",
-                "manuscript_html": manuscript_html,
-                # Composition linkage — attaches AI provenance directly to the version record.
-                "composition_run_id": (composition_metadata or {}).get("composition_run_id"),
-                "composition_snapshot_id": (composition_metadata or {}).get(
-                    "composition_snapshot_id"
-                ),
-                "operation_receipt_id": (composition_metadata or {}).get("operation_receipt_id"),
-                "provenance_block_id": (composition_metadata or {}).get("provenance_block_id"),
-            }
-        )
-        if len(chapter_draft_versions) > max_chapter_draft_versions:
-            chapter_draft_versions = chapter_draft_versions[-max_chapter_draft_versions:]
-        payload["chapter_draft_versions"] = chapter_draft_versions
-        payload["active_chapter_draft_version_id"] = version_id
     _build_chapter_packet(payload)
     _write_json(_artifact_path(next_id), payload)
 
@@ -10103,25 +10092,23 @@ def _update_packet_planning(
 
 def _next_compose_seq(project_id: str, chapter_id: str) -> int:
     """Return the next composition-run sequence number for this project + chapter."""
-    prefix = f"CRUN-{project_id}-{chapter_id}-"
-    existing = list(ARTIFACT_DIR.glob(f"{prefix}*.json"))
-    return len(existing) + 1
+    return next_compose_seq(ARTIFACT_DIR, project_id, chapter_id)
 
 
 def _composition_snapshot_id(project_id: str, chapter_id: str, seq: int) -> str:
-    return f"CSNAP-{project_id}-{chapter_id}-{seq:03d}"
+    return _composition_snapshot_id_value(project_id, chapter_id, seq)
 
 
 def _composition_run_id(project_id: str, chapter_id: str, seq: int) -> str:
-    return f"CRUN-{project_id}-{chapter_id}-{seq:03d}"
+    return _composition_run_id_value(project_id, chapter_id, seq)
 
 
 def _operation_receipt_id(run_id: str) -> str:
-    return f"OREC-{run_id}"
+    return _operation_receipt_id_value(run_id)
 
 
 def _provenance_block_id(run_id: str) -> str:
-    return f"PBLK-{run_id}-001"
+    return _provenance_block_id_value(run_id)
 
 
 def _build_composition_snapshot(
@@ -10154,19 +10141,16 @@ def _build_composition_snapshot(
     pack_references: dict[str, str] = {key: str(val) for key, val in selected_packs.items() if val}
     workflow_mode: str | None = packet.get("mode_metadata", {}).get("workflow_mode") or None
     now = datetime.now(tz=UTC).isoformat()
-    record: dict[str, Any] = {
-        "document_type": "composition_snapshot",
-        "snapshot_id": snapshot_id,
-        "project_id": project_id,
-        "chapter_id": chapter_id,
-        "created_at": now,
-        "initiated_by": "planning-studio",
-        "blueprint_revision_id": blueprint_revision_id,
-        "planning_packet_revision_id": planning_packet_revision_id,
-        "workflow_mode": workflow_mode,
-        "pack_references": pack_references,
-        "description": (f"Composition snapshot for chapter {chapter_id} in project {project_id}."),
-    }
+    record = build_snapshot_record(
+        snapshot_id=snapshot_id,
+        project_id=project_id,
+        chapter_id=chapter_id,
+        created_at=now,
+        blueprint_revision_id=blueprint_revision_id,
+        planning_packet_revision_id=planning_packet_revision_id,
+        workflow_mode=workflow_mode,
+        pack_references=pack_references,
+    )
     _write_json(_artifact_path(snapshot_id), record)
     return record
 
@@ -10176,17 +10160,12 @@ def _save_composition_run(run_record: dict[str, Any]) -> None:
 
 
 def _load_composition_run(run_id: str, project_id: str) -> dict[str, Any]:
-    path = _artifact_path(run_id)
-    if not path.exists():
-        raise HTTPException(status_code=404, detail="Composition run not found.")
-    record = _load_classified_json(path, allow_non_live=False, context=f"Composition run {run_id}")
-    if record.get("document_type") != "composition_run":
-        raise HTTPException(status_code=404, detail="Composition run not found.")
-    if record.get("project_id") != project_id:
-        raise HTTPException(
-            status_code=403, detail="Composition run does not belong to this project."
-        )
-    return record
+    return load_run_record(
+        run_id=run_id,
+        project_id=project_id,
+        artifact_path=_artifact_path,
+        load_classified_json=_load_classified_json,
+    )
 
 
 def _load_composition_snapshot(snapshot_id: str) -> dict[str, Any] | None:
@@ -10206,42 +10185,24 @@ def _load_composition_snapshot(snapshot_id: str) -> dict[str, Any] | None:
 
 def _list_composition_runs_for_chapter(project_id: str, chapter_id: str) -> list[dict[str, Any]]:
     """Return all composition runs for a project/chapter ordered by sequence ascending."""
-    prefix = f"CRUN-{project_id}-{chapter_id}-"
-    records: list[tuple[int, dict[str, Any]]] = []
-    for path in ARTIFACT_DIR.glob(f"{prefix}*.json"):
-        run_id = path.stem
-        seq_match = re.fullmatch(rf"{re.escape(prefix)}(\d+)", run_id)
-        if not seq_match:
-            continue
-        try:
-            record = _load_classified_json(
-                path,
-                allow_non_live=False,
-                context=f"Composition run {run_id}",
-            )
-        except Exception:
-            continue
-        if (
-            record.get("document_type") == "composition_run"
-            and record.get("project_id") == project_id
-            and record.get("chapter_id") == chapter_id
-        ):
-            records.append((int(seq_match.group(1)), record))
-    records.sort(key=lambda item: item[0])
-    return [record for _, record in records]
+    return list_runs_for_chapter(
+        artifact_dir=ARTIFACT_DIR,
+        project_id=project_id,
+        chapter_id=chapter_id,
+        load_classified_json=_load_classified_json,
+    )
 
 
 def _chapter_active_or_latest_composition_run(
     project_id: str, chapter_id: str
 ) -> dict[str, Any] | None:
     """Return a chapter's currently running compose run, else latest terminal run."""
-    runs = _list_composition_runs_for_chapter(project_id, chapter_id)
-    if not runs:
-        return None
-    running = [run for run in runs if run.get("status") == "running"]
-    if running:
-        return running[-1]
-    return runs[-1]
+    return chapter_active_or_latest_run(
+        artifact_dir=ARTIFACT_DIR,
+        project_id=project_id,
+        chapter_id=chapter_id,
+        load_classified_json=_load_classified_json,
+    )
 
 
 def _compose_chapter_from_planning_studio(
@@ -13699,22 +13660,15 @@ def create_app() -> FastAPI:
         # Always build and persist the snapshot before attempting composition.
         snapshot = _build_composition_snapshot(project_id, chapter_id, packet, seq)
 
-        running_record: dict[str, Any] = {
-            "document_type": "composition_run",
-            "run_id": run_id,
-            "snapshot_id": snapshot_id,
-            "project_id": project_id,
-            "chapter_id": chapter_id,
-            "packet_id": packet_id,
-            "operation_family": "chapter_composition",
-            "status": "running",
-            "version_id": None,
-            "operation_receipt_id": receipt_id,
-            "initiated_at": now,
-            "completed_at": None,
-            "error": None,
-            "writing_studio_path": None,
-        }
+        running_record = build_running_run_record(
+            run_id=run_id,
+            snapshot_id=snapshot_id,
+            project_id=project_id,
+            chapter_id=chapter_id,
+            packet_id=packet_id,
+            receipt_id=receipt_id,
+            initiated_at=now,
+        )
         _save_composition_run(running_record)
 
         status = "succeeded"
@@ -13749,43 +13703,34 @@ def create_app() -> FastAPI:
         completed_at = datetime.now(tz=UTC).isoformat()
 
         # Persist operation receipt.
-        receipt_record: dict[str, Any] = {
-            "document_type": "ai_operation_receipt",
-            "receipt_id": receipt_id,
-            "operation_family": "chapter_composition",
-            "run_id": run_id,
-            "project_id": project_id,
-            "chapter_id": chapter_id,
-            "version_id": version_id,
-            "initiating_writer": "planning-studio",
-            "initiated_at": now,
-            "completed_at": completed_at,
-            "status": status,
-            "model_provider": "local",
-            "model_name": "chapter-factory-draft",
-            "prompt_version_id": "v1.0",
-            "pack_references": snapshot.get("pack_references", {}),
-            "error": error,
-        }
+        receipt_record = build_operation_receipt_record(
+            receipt_id=receipt_id,
+            run_id=run_id,
+            project_id=project_id,
+            chapter_id=chapter_id,
+            version_id=version_id,
+            initiated_at=now,
+            completed_at=completed_at,
+            status=status,
+            pack_references=snapshot.get("pack_references", {}),
+            error=error,
+        )
         _write_json(_artifact_path(receipt_id), receipt_record)
 
         # Persist provenance block (only on success — no manuscript text was
         # committed on failure, so there is nothing to attribute).
         if status == "succeeded" and version_id:
-            block_record: dict[str, Any] = {
-                "document_type": "manuscript_provenance_block",
-                "block_id": block_id,
-                "version_id": version_id,
-                "chapter_id": chapter_id,
-                "project_id": project_id,
-                "authorship_type": "ai_generated",
-                "granularity": "chapter",
-                "operation_receipt_id": receipt_id,
-                "composition_run_id": run_id,
-                "composition_snapshot_id": snapshot_id,
-                "pack_references": snapshot.get("pack_references", {}),
-                "created_at": completed_at,
-            }
+            block_record = build_provenance_block_record(
+                block_id=block_id,
+                version_id=version_id,
+                chapter_id=chapter_id,
+                project_id=project_id,
+                receipt_id=receipt_id,
+                run_id=run_id,
+                snapshot_id=snapshot_id,
+                pack_references=snapshot.get("pack_references", {}),
+                created_at=completed_at,
+            )
             _write_json(_artifact_path(block_id), block_record)
 
         # Writing Studio deep-link path (populated on success).
@@ -13796,38 +13741,30 @@ def create_app() -> FastAPI:
             )
 
         # Persist composition run record (immutable once terminal).
-        run_record: dict[str, Any] = {
-            "document_type": "composition_run",
-            "run_id": run_id,
-            "snapshot_id": snapshot_id,
-            "project_id": project_id,
-            "chapter_id": chapter_id,
-            "packet_id": packet_id,
-            "operation_family": "chapter_composition",
-            "status": status,
-            "version_id": version_id,
-            "operation_receipt_id": receipt_id,
-            "initiated_at": now,
-            "completed_at": completed_at,
-            "error": error,
-            "writing_studio_path": writing_studio_path,
-        }
+        run_record = build_terminal_run_record(
+            running_record=running_record,
+            status=status,
+            version_id=version_id,
+            completed_at=completed_at,
+            error=error,
+            writing_studio_path=writing_studio_path,
+        )
         _save_composition_run(run_record)
 
-        return {
-            "run_id": run_id,
-            "snapshot_id": snapshot_id,
-            "project_id": project_id,
-            "chapter_id": chapter_id,
-            "packet_id": packet_id,
-            "status": status,
-            "version_id": version_id,
-            "operation_receipt_id": receipt_id,
-            "initiated_at": now,
-            "completed_at": completed_at,
-            "error": error,
-            "writing_studio_path": writing_studio_path,
-        }
+        return compose_chapter_response(
+            run_id=run_id,
+            snapshot_id=snapshot_id,
+            project_id=project_id,
+            chapter_id=chapter_id,
+            packet_id=packet_id,
+            status=status,
+            version_id=version_id,
+            operation_receipt_id=receipt_id,
+            initiated_at=now,
+            completed_at=completed_at,
+            error=error,
+            writing_studio_path=writing_studio_path,
+        )
 
     @app.get("/api/planning-studio/compose-runs/{run_id}")
     def planning_studio_get_compose_run(run_id: str, project_id: str | None = None) -> dict:
@@ -13840,7 +13777,7 @@ def create_app() -> FastAPI:
         project_id = _require_project_id(project_id)
         run = _load_composition_run(run_id, project_id)
         snapshot = _load_composition_snapshot(run.get("snapshot_id", ""))
-        return {**run, "snapshot": snapshot}
+        return compose_run_lookup_response(run=run, snapshot=snapshot)
 
     @app.get("/api/planning-studio/chapters/{chapter_id}/compose-run")
     def planning_studio_get_chapter_compose_run(
@@ -13862,11 +13799,11 @@ def create_app() -> FastAPI:
                 status_code=404, detail="No composition run exists for this chapter."
             )
         snapshot = _load_composition_snapshot(run.get("snapshot_id", ""))
-        return {
-            **run,
-            "snapshot": snapshot,
-            "lookup_mode": "running" if run.get("status") == "running" else "latest_terminal",
-        }
+        return compose_run_lookup_response(
+            run=run,
+            snapshot=snapshot,
+            lookup_mode="running" if run.get("status") == "running" else "latest_terminal",
+        )
 
     @app.patch("/api/workstation/chapter-packets/{packet_ref}")
     def workstation_update_chapter_packet(

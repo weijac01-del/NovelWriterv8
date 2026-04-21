@@ -1,33 +1,23 @@
-result: no_doc_impact
-current_state_updated: false
+result: current_state_updated
+current_state_updated: true
 active_issues_updated: false
-current_state_sections: []
+current_state_sections:
+  - Composition infrastructure implementation truth (first-pass serial backbone)
 active_issues_changes: []
-integration_outcomes:
-  source_replaced:
-    - pack: scene_lexicon_pack
-      evidence:
-        - "git commit 5b13670: Replace editorial pack live trees from prepared source snapshots"
-        - "git commit e17c8f4: rebuilt promoted runtime outputs from replaced source trees"
-    - pack: diction_pack
-      evidence:
-        - "git commit 5b13670: Replace editorial pack live trees from prepared source snapshots"
-        - "git commit e17c8f4: rebuilt promoted runtime outputs from replaced source trees"
-    - pack: voice_pack
-      evidence:
-        - "git commit 5b13670: Replace editorial pack live trees from prepared source snapshots"
-        - "git commit 9792899: cleared staged residual shell-reuse blockers"
-        - "git commit e17c8f4: rebuilt promoted runtime outputs from replaced source trees"
-  reconciliation_only:
-    - pack: phrase_pattern_pack
-      evidence:
-        - "No source-tree replacement commit in the A–D integration sequence; treated as validator/regression alignment only"
-    - pack: repair_precedents
-      evidence:
-        - "No source-tree replacement commit in the A–D integration sequence; treated as validator/regression alignment only"
 justification: >
-  Final sequencing documentation-only pass completed after A–D merge. This update normalizes
-  DOC_IMPACT.yaml into a single coherent YAML structure and records actual pack integration outcomes.
-  No live runtime behavior changed in this pass, so CURRENT_STATE and ACTIVE_ISSUES remain unchanged.
+  Backend composition/domain seams were extracted from monolithic web/app.py helpers
+  into dedicated modules under src/novelwriter/composition while preserving compose,
+  compare/revert, and Writing Studio behavior. CURRENT_STATE now records the new
+  implementation boundary so contributor-facing implementation truth remains accurate.
 related_code_paths:
+  - docs/CURRENT_STATE.md
   - docs/status/DOC_IMPACT.yaml
+  - src/novelwriter/composition/contracts.py
+  - src/novelwriter/composition/runs.py
+  - src/novelwriter/composition/snapshots.py
+  - src/novelwriter/composition/provenance.py
+  - src/novelwriter/composition/versions.py
+  - src/novelwriter/composition/read_models.py
+  - src/novelwriter/composition/stale_state.py
+  - src/novelwriter/composition/refresh_runs.py
+  - src/novelwriter/web/app.py
