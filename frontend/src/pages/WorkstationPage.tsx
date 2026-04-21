@@ -7,7 +7,12 @@ import {
   getArtifacts,
   getArtifactDetail,
   getChapterPackets,
+  getPlanningStudioChapterStaleState,
+  getPlanningStudioRefreshPreflight,
+  getWritingStudioOperationReceipt,
   getWritingStudioChapters,
+  getWritingStudioProvenanceRecords,
+  getWritingStudioProvenanceSummary,
   getPlanningGrid,
   listChildDocuments,
   revertWritingStudioChapter,
@@ -31,7 +36,7 @@ import {
 } from '../utils/workstationReferences';
 import { useGovernedContent } from '../hooks/useGovernedContentContext';
 import { extractWritingCues } from '../hooks/useGovernedContent';
-import type { WritingStudioChapter } from '../types/api';
+import type { WritingStudioChapter, WritingStudioProvenanceSummaryResponse, WritingStudioProvenanceRecord, WritingStudioOperationReceiptRecord } from '../types/api';
 import { buildLegacyBlueprintSectionFallbacks } from '../utils/legacyBlueprintFallbacks';
 import { buildProjectPath } from '../utils/projectRoutes';
 
@@ -82,18 +87,70 @@ function formatChapterState(value: WritingStudioChapter['chapter_state']): strin
   }
 }
 
+function formatAuthorshipSummary(summary: WritingStudioProvenanceSummaryResponse | null): string {
+  if (!summary) return 'No provenance summary available';
+  const mix = summary.authorship_mix;
+  const total = mix.ai_generated + mix.human_authored + mix.unknown;
+  if (total <= 0) return `Granularity: ${summary.provenance_granularity}`;
+  const ai = Math.round((mix.ai_generated / total) * 100);
+  const human = Math.round((mix.human_authored / total) * 100);
+  return `AI ${ai}% · Human ${human}% · ${summary.provenance_granularity}`;
+}
+
+function renderSourceLabel(source: string | null | undefined): string {
+  switch (source) {
+    case 'manual_authoring':
+      return 'Manual';
+    case 'ai_composition':
+      return 'AI composed';
+    case 'ai_refresh':
+      return 'AI refreshed';
+    case 'revert':
+      return 'Revert';
+    default:
+      return source || 'Unknown';
+  }
+}
+
+function toPlainText(value: string): string {
+  return value
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&#160;/g, ' ')
+    .replace(/\u00a0/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function ChapterEditorPanel({
   chapter,
   projectId,
   onClose,
   onSave,
   onRevert,
+  provenanceSummary,
+  provenanceRecords,
+  operationReceipt,
+  refreshPreflight,
+  reviewCompareVersionId,
+  provenanceSummaryError,
+  provenanceRecordsError,
+  operationReceiptError,
+  refreshPreflightError,
 }: {
   chapter: WritingStudioChapter;
   projectId: string;
   onClose: () => void;
   onSave: (content: string, source: 'manual' | 'autosave') => Promise<unknown>;
   onRevert: (versionId: string) => Promise<unknown>;
+  provenanceSummary: WritingStudioProvenanceSummaryResponse | null;
+  provenanceRecords: WritingStudioProvenanceRecord[];
+  operationReceipt: WritingStudioOperationReceiptRecord | null;
+  refreshPreflight: { requires_manual_edit_loss_warning: boolean; reason: string; manual_word_count: number; manual_added_words?: number } | null;
+  reviewCompareVersionId: string | null;
+  provenanceSummaryError?: string | null;
+  provenanceRecordsError?: string | null;
+  operationReceiptError?: string | null;
+  refreshPreflightError?: string | null;
 }) {
   const [editorContent, setEditorContent] = useState(chapter.prose ?? '');
   const [lastSavedContent, setLastSavedContent] = useState(chapter.prose ?? '');
@@ -252,6 +309,11 @@ function ChapterEditorPanel({
   ]);
 
   const selectedCompareVersion = chapterVersions.find((version) => version.version_id === compareVersionId) ?? null;
+  const reviewVersion = reviewCompareVersionId
+    ? chapterVersions.find((version) => version.version_id === reviewCompareVersionId) ?? null
+    : null;
+  const activePlainText = toPlainText(chapter.prose ?? '');
+  const reviewPlainText = toPlainText(reviewVersion?.manuscript_html ?? '');
 
   const saveStateLabel = isSaveInFlight
     ? 'Saving…'
@@ -373,6 +435,122 @@ function ChapterEditorPanel({
           )}
         </div>
       </div>
+
+      <div className="card" style={{ marginTop: '0.75rem' }} data-testid="writing-studio-provenance-summary-card">
+        <div className="card-header">
+          <h4 className="card-title">Provenance Summary</h4>
+        </div>
+        <div className="card-body">
+          {provenanceSummaryError ? (
+            <div className="text-xs" data-testid="writing-studio-provenance-summary-error">
+              Provenance summary unavailable: {provenanceSummaryError}
+            </div>
+          ) : provenanceSummary ? (
+            <>
+              <div className="text-sm" data-testid="writing-studio-provenance-summary-text">{formatAuthorshipSummary(provenanceSummary)}</div>
+              <div className="text-xs text-muted" style={{ marginTop: '0.4rem' }}>
+                Source: {renderSourceLabel(provenanceSummary.version_source)} · Family: {provenanceSummary.operation_family ?? 'none'}
+              </div>
+            </>
+          ) : (
+            <div className="text-xs text-muted">No provenance summary is available for this chapter version.</div>
+          )}
+        </div>
+      </div>
+
+      <div className="card" style={{ marginTop: '0.75rem' }} data-testid="writing-studio-receipt-card">
+        <div className="card-header">
+          <h4 className="card-title">Operation Receipt Detail</h4>
+        </div>
+        <div className="card-body">
+          {operationReceiptError ? (
+            <div className="text-xs" data-testid="writing-studio-operation-receipt-error">
+              Operation receipt unavailable: {operationReceiptError}
+            </div>
+          ) : operationReceipt ? (
+            <div className="text-xs" data-testid="writing-studio-operation-receipt-detail">
+              <div>Receipt: {operationReceipt.receipt_id}</div>
+              <div>Status: {operationReceipt.status}</div>
+              <div>Family: {operationReceipt.operation_family}</div>
+              <div>Run: {operationReceipt.run_id}</div>
+              {operationReceipt.prior_version_id ? <div>Prior version: {operationReceipt.prior_version_id}</div> : null}
+            </div>
+          ) : (
+            <div className="text-xs text-muted">No operation receipt is linked to the selected chapter version.</div>
+          )}
+          <div style={{ marginTop: '0.5rem' }} data-testid="writing-studio-provenance-record-list">
+            {provenanceRecordsError ? (
+              <div className="text-xs" data-testid="writing-studio-provenance-record-error">
+                Provenance records unavailable: {provenanceRecordsError}
+              </div>
+            ) : provenanceRecords.length > 0 ? provenanceRecords.map((record, index) => (
+              <div key={`${record.block_id ?? record.version_id ?? 'record'}-${index}`} className="text-xs text-muted">
+                {record.granularity ?? 'chapter'} · {record.authorship_type ?? 'unknown'} · {record.commit_state ?? 'derived'}
+              </div>
+            )) : (
+              <div className="text-xs text-muted">No provenance records are available.</div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {reviewVersion ? (
+        <div className="card" style={{ marginTop: '0.75rem' }} data-testid="writing-studio-refresh-review-card">
+          <div className="card-header">
+            <h4 className="card-title">Refresh Review</h4>
+          </div>
+          <div className="card-body">
+            <div className="text-xs text-muted">
+              Compare refreshed draft ({chapter.active_version_id ?? 'active'}) against prior version ({reviewVersion.version_id}).
+            </div>
+            <div className="text-xs" style={{ marginTop: '0.45rem' }}>
+              Refreshed draft words: {countWordsFromHtml(chapter.prose ?? '')} · Prior version words: {countWordsFromHtml(reviewVersion.manuscript_html ?? '')}
+            </div>
+            <div className="grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginTop: '0.5rem' }}>
+              <div className="card" data-testid="writing-studio-refresh-review-prior">
+                <div className="card-header"><h5 className="card-title">Prior ({reviewVersion.version_id})</h5></div>
+                <div className="card-body text-xs">{reviewPlainText || '[No prose]'}</div>
+              </div>
+              <div className="card" data-testid="writing-studio-refresh-review-current">
+                <div className="card-header"><h5 className="card-title">Refreshed ({chapter.active_version_id ?? 'active'})</h5></div>
+                <div className="card-body text-xs">{activePlainText || '[No prose]'}</div>
+              </div>
+            </div>
+            {reviewVersion.source === 'manual_authoring' ? (
+              <div className="text-xs" style={{ marginTop: '0.45rem' }} data-testid="writing-studio-manual-edit-warning">
+                Warning: Refresh replaced a manual-authored version. Review carefully before keeping this refreshed draft.
+              </div>
+            ) : null}
+            {refreshPreflight?.requires_manual_edit_loss_warning ? (
+              <div className="text-xs" style={{ marginTop: '0.45rem' }} data-testid="writing-studio-manual-edit-preflight-warning">
+                Manual-edit-loss risk was detected before refresh ({refreshPreflight.manual_added_words ?? 0} changed words).
+              </div>
+            ) : null}
+            {refreshPreflightError ? (
+              <div className="text-xs" style={{ marginTop: '0.45rem' }} data-testid="writing-studio-manual-edit-preflight-error">
+                Manual-edit-loss preflight unavailable: {refreshPreflightError}
+              </div>
+            ) : refreshPreflight?.reason ? (
+              <div className="text-xs text-muted" style={{ marginTop: '0.45rem' }}>
+                Preflight note: {refreshPreflight.reason}
+              </div>
+            ) : null}
+            <div style={{ marginTop: '0.6rem' }}>
+              <button
+                className="btn btn-ghost btn-sm"
+                type="button"
+                disabled={isSaveInFlight}
+                onClick={async () => {
+                  if (!window.confirm('Revert to the prior version from refresh review?')) return;
+                  await onRevert(reviewVersion.version_id);
+                }}
+              >
+                Revert refresh to prior version
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       <ChapterDraftImportModal
         open={importModalOpen}
@@ -513,6 +691,8 @@ export function WorkstationPage() {
   const deepLinkedChapterId = searchParams.get('chapter_id');
   const deepLinkedPacketId = searchParams.get('packet_id');
   const deepLinkedArtifactId = searchParams.get('artifact_id');
+  const refreshRunId = searchParams.get('refresh_run_id');
+  const compareToVersionId = searchParams.get('compare_to');
   const requestedDeepLinkId = deepLinkedChapterId ?? deepLinkedPacketId ?? deepLinkedArtifactId;
   const requestedDeepLinkType = deepLinkedChapterId
     ? 'chapter_id'
@@ -668,6 +848,64 @@ export function WorkstationPage() {
       addToast('Chapter reverted to selected version.', 'success');
     },
     onError: (error: Error) => addToast(describeApiError(error, error.message), 'error'),
+  });
+
+  const staleStateQueries = useQueries({
+    queries: chapters.map((chapter) => ({
+      queryKey: ['writing-studio-stale-state', currentProjectId, chapter.chapter_id],
+      queryFn: () => getPlanningStudioChapterStaleState(chapter.chapter_id, currentProjectId),
+      enabled: hasProject,
+      retry: false,
+    })),
+  });
+  const staleStateByChapterId = useMemo(() => {
+    const map = new Map<string, ReturnType<typeof getPlanningStudioChapterStaleState> extends Promise<infer T> ? T : never>();
+    staleStateQueries.forEach((query, index) => {
+      const chapter = chapters[index];
+      if (!chapter || !query.data) return;
+      map.set(chapter.chapter_id, query.data);
+    });
+    return map;
+  }, [chapters, staleStateQueries]);
+
+  const chapterProvenanceSummaryQueries = useQueries({
+    queries: chapters.map((chapter) => ({
+      queryKey: ['writing-studio-provenance-summary', currentProjectId, chapter.chapter_id, chapter.active_version_id],
+      queryFn: () => getWritingStudioProvenanceSummary(chapter.chapter_id, { projectId: currentProjectId }),
+      enabled: hasProject,
+      retry: false,
+    })),
+  });
+  const provenanceSummaryByChapterId = useMemo(() => {
+    const map = new Map<string, WritingStudioProvenanceSummaryResponse>();
+    chapterProvenanceSummaryQueries.forEach((query, index) => {
+      const chapter = chapters[index];
+      if (!chapter || !query.data) return;
+      map.set(chapter.chapter_id, query.data);
+    });
+    return map;
+  }, [chapterProvenanceSummaryQueries, chapters]);
+
+  const activeProvenanceSummaryQuery = useQuery({
+    queryKey: ['writing-studio-active-provenance-summary', currentProjectId, selectedChapter?.chapter_id, selectedChapter?.active_version_id],
+    queryFn: () => getWritingStudioProvenanceSummary(selectedChapter!.chapter_id, { projectId: currentProjectId }),
+    enabled: Boolean(selectedChapter && currentProjectId),
+  });
+  const activeProvenanceRecordsQuery = useQuery({
+    queryKey: ['writing-studio-active-provenance-records', currentProjectId, selectedChapter?.chapter_id, selectedChapter?.active_version_id],
+    queryFn: () => getWritingStudioProvenanceRecords(selectedChapter!.chapter_id, { projectId: currentProjectId }),
+    enabled: Boolean(selectedChapter && currentProjectId),
+  });
+  const activeOperationReceiptQuery = useQuery({
+    queryKey: ['writing-studio-active-operation-receipt', currentProjectId, selectedChapter?.chapter_id, selectedChapter?.active_version_id],
+    queryFn: () => getWritingStudioOperationReceipt(selectedChapter!.chapter_id, { projectId: currentProjectId }),
+    enabled: Boolean(selectedChapter && currentProjectId),
+  });
+  const refreshPreflightQuery = useQuery({
+    queryKey: ['writing-studio-refresh-preflight', currentProjectId, selectedChapter?.chapter_id],
+    queryFn: () => getPlanningStudioRefreshPreflight(selectedChapter!.chapter_id, currentProjectId),
+    enabled: Boolean(selectedChapter && currentProjectId && refreshRunId),
+    retry: false,
   });
 
   useEffect(() => {
@@ -840,9 +1078,18 @@ export function WorkstationPage() {
               <div className="card-body">
                 {!selectedChapter ? (
                   <div className="writing-studio-chapter-list" data-testid="writing-studio-chapter-list">
-                    {chapters.map((chapter) => {
+                    {chapters.map((chapter, index) => {
                       const proseWords = countWordsFromHtml(chapter.prose ?? '');
-                      const draftingState = formatChapterState(chapter.chapter_state);
+                      const staleQuery = staleStateQueries[index];
+                      const staleState = staleStateByChapterId.get(chapter.chapter_id);
+                      const draftingState = staleQuery?.isError
+                        ? 'Needs review'
+                        : formatChapterState(staleState?.state ?? chapter.chapter_state);
+                      const chapterSummaryQuery = chapterProvenanceSummaryQueries[index];
+                      const provenanceSummary = provenanceSummaryByChapterId.get(chapter.chapter_id) ?? null;
+                      const provenanceLabel = chapterSummaryQuery?.isError
+                        ? 'Provenance unavailable'
+                        : formatAuthorshipSummary(provenanceSummary);
                       return (
                       <button
                         key={chapter.chapter_id}
@@ -862,6 +1109,9 @@ export function WorkstationPage() {
                             <span className="writing-studio-signal-chip" data-testid={`writing-studio-signal-state-${chapter.chapter_id}`}>
                               {draftingState}
                             </span>
+                            <span className="writing-studio-signal-chip" data-testid={`writing-studio-signal-provenance-${chapter.chapter_id}`}>
+                              {provenanceLabel}
+                            </span>
                             <span className="writing-studio-signal-chip" data-testid={`writing-studio-signal-words-${chapter.chapter_id}`}>
                               {proseWords} words
                             </span>
@@ -877,6 +1127,15 @@ export function WorkstationPage() {
                       key={selectedChapter.chapter_id}
                       chapter={selectedChapter}
                       projectId={currentProjectId ?? ''}
+                      provenanceSummary={activeProvenanceSummaryQuery.data ?? null}
+                      provenanceRecords={activeProvenanceRecordsQuery.data?.provenance_records ?? []}
+                      operationReceipt={activeOperationReceiptQuery.data?.operation_receipt ?? null}
+                      refreshPreflight={refreshPreflightQuery.data ?? null}
+                      reviewCompareVersionId={compareToVersionId}
+                      provenanceSummaryError={activeProvenanceSummaryQuery.isError ? describeApiError(activeProvenanceSummaryQuery.error as Error, 'Request failed') : null}
+                      provenanceRecordsError={activeProvenanceRecordsQuery.isError ? describeApiError(activeProvenanceRecordsQuery.error as Error, 'Request failed') : null}
+                      operationReceiptError={activeOperationReceiptQuery.isError ? describeApiError(activeOperationReceiptQuery.error as Error, 'Request failed') : null}
+                      refreshPreflightError={refreshPreflightQuery.isError ? describeApiError(refreshPreflightQuery.error as Error, 'Request failed') : null}
                       onClose={() => {
                         setSelectedChapterId(null);
                         setSelectedReferenceId(null);

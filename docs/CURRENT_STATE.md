@@ -81,7 +81,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
   - `CompositionRunRecord.status` is `'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'`.
   - `ComposeChapterResponse.version_id` is the canonical stable version identifier (not `chapter_draft_version_id`).
 
-- **Not yet implemented as part of this slice**: automatic edit migration, partial-chapter composition, batch refresh execution, compose-chapter button enablement in Planning Studio UI, Writing Studio provenance panel UI.
+- **Not yet implemented as part of this slice**: automatic edit migration, partial-chapter composition, batch refresh execution, compose-chapter button enablement in Planning Studio UI.
 
 
 ### Writing Studio implementation truth
@@ -90,6 +90,11 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 - Writing Studio reference entries now include explicit owner-surface route-outs (Blueprint/Planning Studio) while keeping reference content read-only.
 - Writing Studio fail-closed behavior includes explicit retry/blocked messaging when required chapter, planning, Blueprint, or reference data fails.
 - Writing Studio now uses chapter-oriented surface endpoints (`/api/writing-studio/chapters*`) for live chapter list/save/revert behavior. Persistence currently maps through the chapter-packet backend bridge during migration.
+- Writing Studio chapter list now renders stale/freshness status from the backend stale-state contract (`GET /api/planning-studio/chapters/{chapter_id}/stale-state`) and shows per-chapter provenance summary chips from `GET /api/writing-studio/chapters/{chapter_id}/provenance-summary`.
+- Writing Studio chapter editor now exposes provenance summary, provenance record inspection, and operation-receipt detail (`provenance-summary`, `provenance-records`, `operation-receipt`) for the active chapter version.
+- Writing Studio now supports truthful refresh-review landing context from refresh deep links (`refresh_run_id`, `compare_to`) by showing compare context against the prior version and using the existing chapter version-history revert path (`POST /api/writing-studio/chapters/{chapter_id}/revert`) without a parallel review stack.
+- Writing Studio refresh-review context now surfaces manual-edit-loss warning signals truthfully from backend preflight (`GET /api/planning-studio/chapters/{chapter_id}/refresh-preflight`) when available and preserves explicit warning copy when the replaced version is manual-authored.
+- Writing Studio provenance/staleness review cards and chapter-list signals now fail closed with explicit "unavailable" messaging when provenance/stale/preflight contracts cannot be read, rather than silently pretending data is known.
 - Writing Studio version history is persisted with deduplication: a new version is only created when `manuscript_html` content changes versus the currently active version. Versions are capped at 50 per chapter packet using `chapter_draft_versions[-50:]`.
 - Chapter prose provenance is now written consistently at version creation time across save/revert routes: manual prose saves produce `source = "manual_authoring"` and reverts produce `source = "revert"` with a `reverted_to_version_id` field pointing to the version that was restored. This enables truthful revert-lineage resolution in provenance endpoints: a revert that restores an AI-composed version inherits AI authorship rather than being mislabelled as human-authored.
 - `compareVersionId` resets to the active version when the user switches between chapters/packets, and also resets if the selected version no longer exists in the current version list.

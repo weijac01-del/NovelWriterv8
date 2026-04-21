@@ -61,6 +61,52 @@ vi.mock('../api/client', () => ({
     ],
     release_state: { ready: false, approved_count: 0, total_count: 1, blockers: [] },
   }),
+  getWritingStudioChapters: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    chapters: [{
+      chapter_id: 'CH-1',
+      packet_id: 'CHPK-1',
+      chapter_number: 1,
+      title: 'Opening Move',
+      prose: '<p>Chapter one prose.</p>',
+      active_version_id: 'VER-1',
+      versions: [{ version_id: 'VER-1', source: 'manual_authoring', freshness_state: 'fresh', created_at: '2026-04-21T00:00:00Z', manuscript_html: '<p>Chapter one prose.</p>' }],
+      chapter_state: 'fresh',
+    }],
+  }),
+  getPlanningStudioChapterStaleState: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    chapter_id: 'CH-1',
+    packet_id: 'CHPK-1',
+    state: 'fresh',
+    active_version: { version_id: 'VER-1', source: 'manual_authoring', freshness_state: 'fresh' },
+    changes: [],
+  }),
+  getWritingStudioProvenanceSummary: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    chapter_id: 'CH-1',
+    packet_id: 'CHPK-1',
+    active_version_id: 'VER-1',
+    selected_version_id: 'VER-1',
+    version_source: 'manual_authoring',
+    provenance_granularity: 'chapter',
+    authorship_mix: { ai_generated: 0, human_authored: 1, unknown: 0 },
+    operation_family: null,
+    composition_run_id: null,
+    composition_snapshot_id: null,
+    operation_receipt_id: null,
+    provenance_block_id: null,
+  }),
+  getWritingStudioProvenanceRecords: vi.fn().mockResolvedValue({ project_id: 'PROJ-001', chapter_id: 'CH-1', selected_version_id: 'VER-1', provenance_records: [] }),
+  getWritingStudioOperationReceipt: vi.fn().mockResolvedValue({ project_id: 'PROJ-001', chapter_id: 'CH-1', selected_version_id: 'VER-1', operation_receipt: null }),
+  getPlanningStudioRefreshPreflight: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    chapter_id: 'CH-1',
+    packet_id: 'CHPK-1',
+    requires_manual_edit_loss_warning: false,
+    manual_word_count: 0,
+    reason: 'No meaningful manual-on-AI layer detected for active draft.',
+  }),
   getPlanningGrid: vi.fn().mockResolvedValue({
     project_id: 'PROJ-001',
     spec_id: 'SPEC-001',
@@ -81,7 +127,8 @@ vi.mock('../api/client', () => ({
     documents: [{ document_type: 'story_structure', act_summaries: ['Act I'], midpoint_turn: 'Reveal' }],
     total: 1,
   }),
-  updateChapterPacket: vi.fn().mockResolvedValue({ ok: true, packet: {}, release_state: {} }),
+  saveWritingStudioChapter: vi.fn().mockResolvedValue({ ok: true }),
+  revertWritingStudioChapter: vi.fn().mockResolvedValue({ ok: true }),
   getProjectHandoffState: vi.fn().mockResolvedValue({
     spec_locked: true,
     planning_ready: true,
@@ -146,7 +193,7 @@ describe('Writing Studio boundary enforcement', () => {
   it('shows chapter prose editor when a chapter is selected — not planning fields', async () => {
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(await screen.findByTestId('writing-studio-open-CH-1'));
     expect(screen.getByTestId('writing-studio-chapter-editor')).toBeInTheDocument();
     expect(screen.getByTestId('tiptap-editor')).toBeInTheDocument();
     // Planning fields must NOT appear in Writing Studio
@@ -160,7 +207,7 @@ describe('Writing Studio boundary enforcement', () => {
   it('returns to chapter list on close without saving', async () => {
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(await screen.findByTestId('writing-studio-open-CH-1'));
     await user.click(screen.getByRole('button', { name: 'Back to chapter list' }));
     expect(screen.getByTestId('writing-studio-chapter-list')).toBeInTheDocument();
     expect(screen.queryByTestId('writing-studio-chapter-editor')).not.toBeInTheDocument();
@@ -175,7 +222,7 @@ describe('Writing Studio boundary enforcement', () => {
   });
 
   it('clicking a planning reference shows reference-only preview and does not mutate chapter state', async () => {
-    const { updateChapterPacket } = await import('../api/client');
+    const { saveWritingStudioChapter } = await import('../api/client');
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     const planningRef = await screen.findByTestId('reference-item-chapter-packet:CHPK-1');
@@ -185,7 +232,7 @@ describe('Writing Studio boundary enforcement', () => {
     // Must not offer any mutation action
     expect(screen.queryByRole('button', { name: /^Save/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Edit/i })).not.toBeInTheDocument();
-    expect(vi.mocked(updateChapterPacket)).not.toHaveBeenCalled();
+    expect(vi.mocked(saveWritingStudioChapter)).not.toHaveBeenCalled();
   });
 
   it('does not render any save/edit control for Blueprint or planning references', async () => {
@@ -213,12 +260,8 @@ describe('Writing Studio boundary enforcement', () => {
   });
 
   it('shows empty state when no chapters exist and directs to Planning Studio — not inline planning edit', async () => {
-    const { getChapterPackets } = await import('../api/client');
-    vi.mocked(getChapterPackets).mockResolvedValueOnce({
-      project_id: 'PROJ-001',
-      packets: [],
-      release_state: { ready: false, approved_count: 0, total_count: 0, blockers: [] },
-    } as never);
+    const { getWritingStudioChapters } = await import('../api/client');
+    vi.mocked(getWritingStudioChapters).mockResolvedValueOnce({ project_id: 'PROJ-001', chapters: [] } as never);
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     await waitFor(() => expect(screen.getByText('No chapters ready yet')).toBeInTheDocument());
     expect(screen.getByRole('button', { name: 'Open Planning Studio' })).toBeInTheDocument();

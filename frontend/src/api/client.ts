@@ -63,6 +63,11 @@ import type {
   ComposeChapterResponse,
   ChapterComposeRunLookupResponse,
   CompositionRunRecord,
+  WritingStudioProvenanceSummaryResponse,
+  WritingStudioProvenanceRecordsResponse,
+  WritingStudioOperationReceiptResponse,
+  ChapterStaleStateResponse,
+  RefreshPreflightResponse,
 } from '../types/api';
 
 import type { ChildDocumentType } from '../types/api';
@@ -520,6 +525,80 @@ export const revertWritingStudioChapter = (
       method: 'POST',
       body: JSON.stringify(payload),
     },
+  );
+};
+
+export const getWritingStudioProvenanceSummary = (
+  chapterId: string,
+  params?: { projectId?: string | null; versionId?: string | null },
+) => {
+  const projectId = requireProjectId(
+    params?.projectId,
+    `/api/writing-studio/chapters/${encodeURIComponent(chapterId)}/provenance-summary`,
+  );
+  const query = new URLSearchParams();
+  query.set('project_id', projectId);
+  if (params?.versionId) query.set('version_id', params.versionId);
+  return request<WritingStudioProvenanceSummaryResponse>(
+    `/api/writing-studio/chapters/${encodeURIComponent(chapterId)}/provenance-summary?${query.toString()}`,
+  );
+};
+
+export const getWritingStudioProvenanceRecords = (
+  chapterId: string,
+  params?: { projectId?: string | null; versionId?: string | null },
+) => {
+  const projectId = requireProjectId(
+    params?.projectId,
+    `/api/writing-studio/chapters/${encodeURIComponent(chapterId)}/provenance-records`,
+  );
+  const query = new URLSearchParams();
+  query.set('project_id', projectId);
+  if (params?.versionId) query.set('version_id', params.versionId);
+  return request<WritingStudioProvenanceRecordsResponse>(
+    `/api/writing-studio/chapters/${encodeURIComponent(chapterId)}/provenance-records?${query.toString()}`,
+  );
+};
+
+export const getWritingStudioOperationReceipt = (
+  chapterId: string,
+  params?: { projectId?: string | null; versionId?: string | null },
+) => {
+  const projectId = requireProjectId(
+    params?.projectId,
+    `/api/writing-studio/chapters/${encodeURIComponent(chapterId)}/operation-receipt`,
+  );
+  const query = new URLSearchParams();
+  query.set('project_id', projectId);
+  if (params?.versionId) query.set('version_id', params.versionId);
+  return request<WritingStudioOperationReceiptResponse>(
+    `/api/writing-studio/chapters/${encodeURIComponent(chapterId)}/operation-receipt?${query.toString()}`,
+  );
+};
+
+export const getPlanningStudioChapterStaleState = (
+  chapterId: string,
+  projectId?: string | null,
+) => {
+  const resolvedProjectId = requireProjectId(
+    projectId,
+    `/api/planning-studio/chapters/${encodeURIComponent(chapterId)}/stale-state`,
+  );
+  return request<ChapterStaleStateResponse>(
+    `/api/planning-studio/chapters/${encodeURIComponent(chapterId)}/stale-state?project_id=${encodeURIComponent(resolvedProjectId)}`,
+  );
+};
+
+export const getPlanningStudioRefreshPreflight = (
+  chapterId: string,
+  projectId?: string | null,
+) => {
+  const resolvedProjectId = requireProjectId(
+    projectId,
+    `/api/planning-studio/chapters/${encodeURIComponent(chapterId)}/refresh-preflight`,
+  );
+  return request<RefreshPreflightResponse>(
+    `/api/planning-studio/chapters/${encodeURIComponent(chapterId)}/refresh-preflight?project_id=${encodeURIComponent(resolvedProjectId)}`,
   );
 };
 

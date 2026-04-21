@@ -66,6 +66,52 @@ vi.mock('../api/client', () => ({
     ],
     release_state: { ready: false, approved_count: 0, total_count: 1, blockers: [] },
   }),
+  getWritingStudioChapters: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    chapters: [{
+      chapter_id: 'CH-1',
+      packet_id: 'CHPK-1',
+      chapter_number: 1,
+      title: 'Opening Move',
+      prose: '<p>Chapter prose here.</p>',
+      active_version_id: 'VER-1',
+      versions: [{ version_id: 'VER-1', source: 'manual_authoring', freshness_state: 'fresh', created_at: '2026-04-21T00:00:00Z', manuscript_html: '<p>Chapter prose here.</p>' }],
+      chapter_state: 'fresh',
+    }],
+  }),
+  getPlanningStudioChapterStaleState: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    chapter_id: 'CH-1',
+    packet_id: 'CHPK-1',
+    state: 'fresh',
+    active_version: { version_id: 'VER-1', source: 'manual_authoring', freshness_state: 'fresh' },
+    changes: [],
+  }),
+  getWritingStudioProvenanceSummary: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    chapter_id: 'CH-1',
+    packet_id: 'CHPK-1',
+    active_version_id: 'VER-1',
+    selected_version_id: 'VER-1',
+    version_source: 'manual_authoring',
+    provenance_granularity: 'chapter',
+    authorship_mix: { ai_generated: 0, human_authored: 1, unknown: 0 },
+    operation_family: null,
+    composition_run_id: null,
+    composition_snapshot_id: null,
+    operation_receipt_id: null,
+    provenance_block_id: null,
+  }),
+  getWritingStudioProvenanceRecords: vi.fn().mockResolvedValue({ project_id: 'PROJ-001', chapter_id: 'CH-1', selected_version_id: 'VER-1', provenance_records: [] }),
+  getWritingStudioOperationReceipt: vi.fn().mockResolvedValue({ project_id: 'PROJ-001', chapter_id: 'CH-1', selected_version_id: 'VER-1', operation_receipt: null }),
+  getPlanningStudioRefreshPreflight: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    chapter_id: 'CH-1',
+    packet_id: 'CHPK-1',
+    requires_manual_edit_loss_warning: false,
+    manual_word_count: 0,
+    reason: 'No meaningful manual-on-AI layer detected for active draft.',
+  }),
   getPlanningGrid: vi.fn().mockResolvedValue({
     project_id: 'PROJ-001',
     spec_id: 'SPEC-001',
@@ -86,7 +132,8 @@ vi.mock('../api/client', () => ({
     documents: [{ document_type: 'story_structure', act_summaries: ['Act I'] }],
     total: 1,
   }),
-  updateChapterPacket: vi.fn().mockResolvedValue({ ok: true, packet: {}, release_state: {} }),
+  saveWritingStudioChapter: vi.fn().mockResolvedValue({ ok: true }),
+  revertWritingStudioChapter: vi.fn().mockResolvedValue({ ok: true }),
   getProjectHandoffState: vi.fn().mockResolvedValue({
     spec_locked: true,
     planning_ready: true,
@@ -126,7 +173,7 @@ describe('Writing Studio editor contract', () => {
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
     await screen.findByTestId('writing-studio-chapter-list');
     // Chapter 1 entry must appear
-    expect(screen.getByTestId('writing-studio-open-CHPK-1')).toBeInTheDocument();
+    expect(screen.getByTestId('writing-studio-open-CH-1')).toBeInTheDocument();
     // Blueprint artifact types must NOT appear as actionable items in the chapter list
     expect(screen.queryByText(/Novel Blueprint/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/story_structure/i)).not.toBeInTheDocument();
@@ -136,7 +183,7 @@ describe('Writing Studio editor contract', () => {
   it('opening a chapter renders the TiptapManuscriptEditor for prose — not JSON forms or Monaco', async () => {
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(await screen.findByTestId('writing-studio-open-CH-1'));
     // Prose editor must be present
     expect(screen.getByTestId('manuscript-editor-surface')).toBeInTheDocument();
     // JSON forms or Monaco must NOT appear
@@ -147,7 +194,7 @@ describe('Writing Studio editor contract', () => {
   it('prose editor shows manuscript_html — not planning_notes', async () => {
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(await screen.findByTestId('writing-studio-open-CH-1'));
     // Manuscript content is passed to the prose editor
     const editorSurface = screen.getByTestId('manuscript-editor-surface');
     expect(editorSurface.textContent).toContain('Chapter prose here.');
@@ -155,16 +202,16 @@ describe('Writing Studio editor contract', () => {
     expect(within(editorSurface).queryByText('Packet notes only for planning.')).not.toBeInTheDocument();
   });
 
-  it('saves updateChapterPacket with manuscriptHtml — not planning fields', async () => {
-    const { updateChapterPacket } = await import('../api/client');
+  it('saves prose through Writing Studio chapter save endpoint — not planning fields', async () => {
+    const { saveWritingStudioChapter } = await import('../api/client');
     const user = userEvent.setup();
     renderWithRoute(<WorkstationPage />, '/workstation', '/workstation');
-    await user.click(await screen.findByTestId('writing-studio-open-CHPK-1'));
+    await user.click(await screen.findByTestId('writing-studio-open-CH-1'));
     await user.click(screen.getByText('update-manuscript'));
     await user.click(screen.getByRole('button', { name: 'Save' }));
-    await waitFor(() => expect(vi.mocked(updateChapterPacket)).toHaveBeenCalled());
-    const [, payload] = vi.mocked(updateChapterPacket).mock.calls[0];
-    expect(payload).toHaveProperty('manuscriptHtml');
+    await waitFor(() => expect(vi.mocked(saveWritingStudioChapter)).toHaveBeenCalled());
+    const [, payload] = vi.mocked(saveWritingStudioChapter).mock.calls[0];
+    expect(payload).toHaveProperty('prose');
     expect(payload).not.toHaveProperty('planningNotes');
     expect(payload).not.toHaveProperty('title');
   });

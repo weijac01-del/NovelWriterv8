@@ -1,14 +1,19 @@
-result: no_doc_impact
-current_state_updated: false
+result: current_state_updated
+current_state_updated: true
 active_issues_updated: false
-current_state_sections: []
+current_state_sections:
+  - "Composition infrastructure implementation truth (Writing Studio provenance/read-model endpoints)"
+  - "Writing Studio implementation truth"
 active_issues_changes: []
 justification: >
-  This cleanup fixes a read-path inconsistency in staged refresh residual-state
-  normalization (`committed_pending_finalization`) without changing the documented
-  external contract. CURRENT_STATE already specifies the intended behavior and
-  remains accurate after this fix.
+  Writing Studio frontend behavior changed materially: chapter-list stale markers
+  now come from the stale-state API, per-chapter provenance summary is visible,
+  operation-receipt/provenance detail inspection is available in-editor, and
+  refresh-review compare/revert/manual-loss warning context is now surfaced using
+  live backend contracts. CURRENT_STATE was updated to reflect this implemented truth.
 related_code_paths:
-  - src/novelwriter/web/app.py
-  - tests/test_web_app.py
+  - frontend/src/pages/WorkstationPage.tsx
+  - frontend/src/api/client.ts
+  - frontend/src/types/api.ts
+  - frontend/src/test/workstation-page.test.tsx
   - docs/status/DOC_IMPACT.yaml

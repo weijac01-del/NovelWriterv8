@@ -843,6 +843,106 @@ export interface WritingStudioChapterListResponse {
   chapters: WritingStudioChapter[];
 }
 
+export interface WritingStudioProvenanceSummaryResponse {
+  project_id: string;
+  chapter_id: string;
+  packet_id: string;
+  active_version_id: string | null;
+  selected_version_id: string;
+  version_source: 'manual_authoring' | 'ai_composition' | 'ai_refresh' | 'revert' | string;
+  provenance_granularity: 'chapter' | 'block' | 'span' | 'mixed' | string;
+  authorship_mix: {
+    ai_generated: number;
+    human_authored: number;
+    unknown: number;
+  };
+  operation_family: 'chapter_composition' | 'chapter_refresh' | string | null;
+  composition_run_id: string | null;
+  composition_snapshot_id: string | null;
+  operation_receipt_id: string | null;
+  provenance_block_id: string | null;
+}
+
+export interface WritingStudioProvenanceRecord {
+  document_type?: string;
+  derived?: boolean;
+  block_id?: string;
+  version_id?: string;
+  chapter_id?: string;
+  project_id?: string;
+  authorship_type?: string;
+  granularity?: 'chapter' | 'block' | 'span' | string;
+  operation_receipt_id?: string | null;
+  composition_run_id?: string | null;
+  composition_snapshot_id?: string | null;
+  created_at?: string;
+  source?: string;
+  note?: string;
+  commit_state?: 'pending_commit' | 'committed' | 'commit_failed' | 'committed_pending_finalization' | string;
+  pack_references?: Record<string, string>;
+}
+
+export interface WritingStudioProvenanceRecordsResponse {
+  project_id: string;
+  chapter_id: string;
+  selected_version_id: string;
+  provenance_records: WritingStudioProvenanceRecord[];
+}
+
+export interface WritingStudioOperationReceiptRecord {
+  receipt_id: string;
+  run_id: string;
+  project_id: string;
+  chapter_id: string;
+  version_id: string | null;
+  initiated_at: string;
+  completed_at: string | null;
+  status: 'running' | 'succeeded' | 'failed' | 'cancelled' | 'committed_pending_finalization' | string;
+  pack_references: Record<string, string>;
+  error: string | null;
+  operation_family: 'chapter_composition' | 'chapter_refresh' | string;
+  prior_version_id?: string | null;
+}
+
+export interface WritingStudioOperationReceiptResponse {
+  project_id: string;
+  chapter_id: string;
+  selected_version_id: string;
+  operation_receipt: WritingStudioOperationReceiptRecord | null;
+}
+
+export interface ChapterStaleStateResponse {
+  project_id: string;
+  chapter_id: string;
+  packet_id: string;
+  state: 'fresh' | 'impacted' | 'stale' | 'conflicting';
+  active_version: {
+    version_id: string | null;
+    source: 'manual_authoring' | 'ai_composition' | 'ai_refresh' | 'revert' | string | null;
+    freshness_state: 'fresh' | 'impacted' | 'stale' | 'conflicting' | string | null;
+  };
+  changes: Array<{
+    document_type?: string;
+    impact?: string;
+    description?: string;
+    from_revision_id?: string | null;
+    to_revision_id?: string | null;
+  }>;
+}
+
+export interface RefreshPreflightResponse {
+  project_id: string;
+  chapter_id: string;
+  packet_id: string;
+  requires_manual_edit_loss_warning: boolean;
+  manual_word_count: number;
+  manual_added_words?: number;
+  active_version_source?: string;
+  active_version_id?: string;
+  ai_base_version_id?: string | null;
+  reason: string;
+}
+
 export interface ChapterPacketActionResponse {
   ok: boolean;
   packet: ChapterPacket;
@@ -1599,7 +1699,7 @@ export interface CompositionRunRecord {
   chapter_id: string;
   /** Chapter packet identifier (compatibility mirror). */
   packet_id: string | null;
-  operation_family: 'chapter_composition';
+  operation_family: 'chapter_composition' | 'chapter_refresh';
   /** Run lifecycle status. */
   status: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled';
   /**
