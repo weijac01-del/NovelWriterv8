@@ -355,6 +355,65 @@ def test_create_run_and_artifacts_endpoint(tmp_path: Path):
     assert "run_completed" in events
 
 
+def test_runtime_run_lifecycle_persists_queued_running_succeeded(
+    tmp_path: Path, monkeypatch
+) -> None:
+    client = _build_client(tmp_path)
+    monkeypatch.setattr(web_app_module, "RUN_EXECUTOR", _InlineExecutor())
+
+    created = client.post("/api/runs", json={"pipeline": "chapter", "project_id": "TEST-PROJ"})
+    assert created.status_code == 200
+    run_id = created.json()["run_id"]
+
+    detail = client.get(f"/api/runs/{run_id}")
+    assert detail.status_code == 200
+    payload = detail.json()
+    assert payload["status"] == "succeeded"
+    assert [entry["status"] for entry in payload["lifecycle_history"]] == [
+        "queued",
+        "running",
+        "succeeded",
+    ]
+
+
+def test_runtime_run_lifecycle_persists_failed_without_fake_success(
+    tmp_path: Path, monkeypatch
+) -> None:
+    client = _build_client(tmp_path)
+    monkeypatch.setattr(web_app_module, "RUN_EXECUTOR", _InlineExecutor())
+
+    class _FailingEngine:
+        def execute(self, *args, **kwargs):
+            raise RuntimeError("boom")
+
+    monkeypatch.setattr(web_app_module, "_make_engine", lambda: _FailingEngine())
+    created = client.post("/api/runs", json={"pipeline": "chapter", "project_id": "TEST-PROJ"})
+    run_id = created.json()["run_id"]
+
+    detail = client.get(f"/api/runs/{run_id}")
+    payload = detail.json()
+    assert payload["status"] == "failed"
+    assert [entry["status"] for entry in payload["lifecycle_history"]] == [
+        "queued",
+        "running",
+        "failed",
+    ]
+
+
+def test_runtime_run_cancel_persists_cancelled_state(tmp_path: Path) -> None:
+    client = _build_client(tmp_path)
+    created = client.post("/api/runs", json={"pipeline": "chapter", "project_id": "TEST-PROJ"})
+    run_id = created.json()["run_id"]
+
+    cancelled = client.post(f"/api/runs/{run_id}/cancel")
+    assert cancelled.status_code == 200
+    assert cancelled.json()["status"] == "cancelled"
+
+    detail = client.get(f"/api/runs/{run_id}")
+    assert detail.status_code == 200
+    assert detail.json()["status"] == "cancelled"
+
+
 def test_runs_filtered_by_project_id(tmp_path: Path):
     client = _build_client(tmp_path)
     _seed_checkpoint(web_app_module.CHECKPOINT_DIR, project_id="PROJ-ALPHA")

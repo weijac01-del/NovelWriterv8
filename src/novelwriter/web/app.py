@@ -4554,6 +4554,48 @@ def _list_runtime_runs(
             continue
         rows.append(enriched)
 
+    for path in CHECKPOINT_DIR.glob("runtime-run-*.json"):
+        run_id = path.stem.replace("runtime-run-", "")
+        runtime_run = _load_runtime_run_if_present(run_id)
+        if runtime_run is None:
+            continue
+        lifecycle_status = str(runtime_run.get("status") or "queued")
+        normalized_status = (
+            "completed"
+            if lifecycle_status == "succeeded"
+            else ("pending" if lifecycle_status == "queued" else lifecycle_status)
+        )
+        enriched = {
+            "checkpoint_id": run_id,
+            "run_id": run_id,
+            "project_id": runtime_run.get("project_id"),
+            "project_title": _project_title(str(runtime_run.get("project_id") or "")),
+            "created_at": runtime_run.get("created_at"),
+            "updated_at": runtime_run.get("updated_at"),
+            "step_count": None,
+            "status": normalized_status,
+            "lifecycle_status": lifecycle_status,
+            "run_type": "runtime",
+            "runtime_origin": "api_run",
+            "seeded": False,
+            "providers": [],
+            "token_total": 0,
+            "cost_total": 0.0,
+            "artifact_count": 0,
+            "warning_count": 0,
+            "title": None,
+            "genre": None,
+            "queue_mode": _queue_mode(),
+            "execution_mode": runtime_run.get("execution_mode"),
+            "degraded_fallback_active": False,
+            "queue_error": runtime_run.get("error"),
+        }
+        if status and enriched["status"] != status and enriched["lifecycle_status"] != status:
+            continue
+        if project_id and enriched["project_id"] != project_id:
+            continue
+        rows.append(enriched)
+
     rows.sort(
         key=lambda item: (item.get("updated_at") or item.get("created_at") or ""),
         reverse=True,
@@ -5226,6 +5268,63 @@ class EventBus:
 
 EVENT_BUS = EventBus()
 RUN_EXECUTOR = ThreadPoolExecutor(max_workers=2, thread_name_prefix="novelwriter-runner")
+
+RUNTIME_RUN_TERMINAL_STATUSES = {"succeeded", "failed", "cancelled"}
+
+
+def _runtime_run_path(run_id: str) -> Path:
+    return CHECKPOINT_DIR / f"runtime-run-{run_id}.json"
+
+
+def _load_runtime_run_if_present(run_id: str) -> dict[str, Any] | None:
+    path = _runtime_run_path(run_id)
+    if not path.exists():
+        return None
+    try:
+        payload = _read_json(path, allow_non_live=False, context=f"Runtime run {run_id}")
+    except (OSError, json.JSONDecodeError, ValueError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def _save_runtime_run(payload: dict[str, Any]) -> None:
+    run_id = str(payload.get("run_id") or "").strip()
+    if not run_id:
+        return
+    now = datetime.now(tz=UTC).isoformat()
+    history = payload.get("lifecycle_history")
+    if not isinstance(history, list):
+        history = []
+    status = str(payload.get("status") or "queued")
+    if not history:
+        history.append({"status": status, "timestamp": now})
+    payload["lifecycle_history"] = history
+    payload.setdefault("created_at", now)
+    payload["updated_at"] = now
+    _write_json(_runtime_run_path(run_id), payload)
+
+
+def _record_runtime_run_transition(
+    run_id: str,
+    status: str,
+    *,
+    error: str | None = None,
+) -> dict[str, Any] | None:
+    payload = _load_runtime_run_if_present(run_id)
+    if payload is None:
+        return None
+    now = datetime.now(tz=UTC).isoformat()
+    history = payload.setdefault("lifecycle_history", [])
+    if not history or history[-1].get("status") != status:
+        history.append({"status": status, "timestamp": now})
+    payload["status"] = status
+    payload["updated_at"] = now
+    if status in RUNTIME_RUN_TERMINAL_STATUSES:
+        payload["completed_at"] = now
+    if error:
+        payload["error"] = error
+    _write_json(_runtime_run_path(run_id), payload)
+    return payload
 
 
 def _load_graph(pipeline: str):
@@ -12320,6 +12419,17 @@ def create_app() -> FastAPI:
         # a string literal.  The engine always uses MockProvider in this environment;
         # be explicit that this is a mock-only path and not live AI execution.
         execution_mode = MockProvider.EXECUTION_MODE
+        _save_runtime_run(
+            {
+                "run_id": run_id,
+                "pipeline": request.pipeline,
+                "project_id": request.project_id,
+                "status": "queued",
+                "resume_from": request.resume_from,
+                "execution_mode": execution_mode,
+                "cancel_requested": False,
+            }
+        )
         EVENT_BUS.publish(
             run_id,
             {
@@ -12333,6 +12443,22 @@ def create_app() -> FastAPI:
         )
 
         def _execute() -> None:
+            runtime_run = _load_runtime_run_if_present(run_id)
+            if runtime_run is not None and runtime_run.get("status") == "cancelled":
+                EVENT_BUS.publish(
+                    run_id,
+                    {
+                        "type": "run_completed",
+                        "run_id": run_id,
+                        "success": False,
+                        "cancelled": True,
+                        "execution_mode": execution_mode,
+                        "timestamp": datetime.now(tz=UTC).isoformat(),
+                    },
+                )
+                return
+
+            _record_runtime_run_transition(run_id, "running")
             EVENT_BUS.publish(
                 run_id,
                 {
@@ -12351,6 +12477,7 @@ def create_app() -> FastAPI:
                     resume_from=request.resume_from,
                 )
             except Exception as exc:
+                _record_runtime_run_transition(run_id, "failed", error=str(exc))
                 EVENT_BUS.publish(
                     run_id,
                     {
@@ -12359,6 +12486,21 @@ def create_app() -> FastAPI:
                         "success": False,
                         "failure_step": "engine_unavailable",
                         "error": str(exc),
+                        "execution_mode": execution_mode,
+                        "timestamp": datetime.now(tz=UTC).isoformat(),
+                    },
+                )
+                return
+
+            runtime_run = _load_runtime_run_if_present(run_id)
+            if runtime_run is not None and runtime_run.get("status") == "cancelled":
+                EVENT_BUS.publish(
+                    run_id,
+                    {
+                        "type": "run_completed",
+                        "run_id": run_id,
+                        "success": False,
+                        "cancelled": True,
                         "execution_mode": execution_mode,
                         "timestamp": datetime.now(tz=UTC).isoformat(),
                     },
@@ -12378,6 +12520,8 @@ def create_app() -> FastAPI:
                         "timestamp": datetime.now(tz=UTC).isoformat(),
                     },
                 )
+            final_status = "succeeded" if trace.success else "failed"
+            _record_runtime_run_transition(run_id, final_status, error=trace.failure_step)
             EVENT_BUS.publish(
                 run_id,
                 {
@@ -12401,6 +12545,31 @@ def create_app() -> FastAPI:
             ),
         }
 
+    @app.post("/api/runs/{run_id}/cancel")
+    def cancel_run(run_id: str) -> dict:
+        runtime_run = _load_runtime_run_if_present(run_id)
+        if runtime_run is None:
+            raise HTTPException(status_code=404, detail="Run not found")
+        if runtime_run.get("status") in RUNTIME_RUN_TERMINAL_STATUSES:
+            return {
+                "run_id": run_id,
+                "status": runtime_run.get("status"),
+                "ok": False,
+                "message": "Run is already in a terminal state.",
+            }
+        runtime_run["cancel_requested"] = True
+        _save_runtime_run(runtime_run)
+        _record_runtime_run_transition(run_id, "cancelled")
+        EVENT_BUS.publish(
+            run_id,
+            {
+                "type": "run_cancelled",
+                "run_id": run_id,
+                "timestamp": datetime.now(tz=UTC).isoformat(),
+            },
+        )
+        return {"run_id": run_id, "status": "cancelled", "ok": True}
+
     @app.get("/api/runs/{run_id}/events")
     def run_events_stream(run_id: str) -> StreamingResponse:
         if _load_golden_path_session_if_present(run_id) is not None:
@@ -12414,7 +12583,9 @@ def create_app() -> FastAPI:
                 events, index = EVENT_BUS.get_since(run_id, index)
                 for event in events:
                     yield f"data: {json.dumps(event)}\n\n"
-                if events and any(e.get("type") == "run_completed" for e in events):
+                if events and any(
+                    e.get("type") in {"run_completed", "run_cancelled"} for e in events
+                ):
                     break
                 if time.monotonic() - stream_started > 120:
                     yield 'event: timeout\ndata: {"reason":"stream_timeout"}\n\n'
@@ -12428,6 +12599,22 @@ def create_app() -> FastAPI:
 
     @app.get("/api/runs/{checkpoint_id}")
     def run_detail(checkpoint_id: str) -> dict:
+        runtime_run = _load_runtime_run_if_present(checkpoint_id)
+        if runtime_run is not None:
+            return {
+                "run_type": "runtime",
+                "run_id": checkpoint_id,
+                "project_id": runtime_run.get("project_id"),
+                "pipeline": runtime_run.get("pipeline"),
+                "status": runtime_run.get("status"),
+                "execution_mode": runtime_run.get("execution_mode"),
+                "created_at": runtime_run.get("created_at"),
+                "updated_at": runtime_run.get("updated_at"),
+                "completed_at": runtime_run.get("completed_at"),
+                "error": runtime_run.get("error"),
+                "lifecycle_history": runtime_run.get("lifecycle_history", []),
+            }
+
         inspector = RunInspector(CHECKPOINT_DIR)
         cp = inspector.load_checkpoint(checkpoint_id)
         if cp is None:
