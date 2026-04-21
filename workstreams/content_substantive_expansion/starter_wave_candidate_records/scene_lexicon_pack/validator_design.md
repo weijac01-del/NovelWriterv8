@@ -141,3 +141,47 @@ A staged pack can be considered foundation-valid only when all are true:
 
 These are staging artifacts and must not be interpreted as runtime/promotion readiness by default.
 
+---
+
+
+
+### Scaffold/provenance disposition rule (10.7 corrective)
+
+The rerun utility now treats scaffold/provenance repetition as an operational readiness gate, not informational output.
+
+- `repair_implication.downstream_use`: blocker when top repeated stem count `> 12`
+- `repair_implication.failure_if_ignored`: blocker when top repeated stem count `> 12`
+- `repair_implication.repair_guidance`: blocker when top repeated stem count `> 12`
+- `provenance.notes`: blocker when top repeated stem count `> 6`
+
+Disposition behavior:
+
+- If any scaffold/provenance threshold is exceeded, rerun emits explicit `scaffold_repetition_blockers`.
+- Any emitted scaffold/provenance blocker forces `readiness_state = not_pack_locally_ready`.
+- Readiness cannot be upgraded to lock-pass until those blocker classes are either fixed in staged records or explicitly re-thresholded with documented rationale in this file.
+
+## Pack-local readiness rerun implementation (10.6)
+
+This pack now includes an executable pack-local rerun utility:
+
+- `run_scene_pack_readiness.py`
+
+Implemented checks in that utility:
+
+- staged-vs-live parity hash comparison for all 100 records,
+- regression remeasurement for the 8 hotspot cases in `test_regression_cases.json`,
+- same-family cross-subtype collision scan,
+- same-subtype cross-family collision scan,
+- repeated scaffold stem summaries for repair/provenance fields.
+
+Current thresholds used by the rerun utility:
+
+- sequence similarity flag at `>= 0.88`, or
+- token-jaccard overlap flag at `>= 0.82`.
+
+Fail-open behavior remains in force:
+
+- Any threshold hit is reported as a blocker,
+- uncertain/manual quality judgments remain human-audit work,
+- no shared integration wiring is performed by this utility.
+

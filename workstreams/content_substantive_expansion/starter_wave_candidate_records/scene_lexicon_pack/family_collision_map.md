@@ -1,27 +1,26 @@
-# Family Collision Map — Post-Merge Cleanup Corrective Pass
+# Family Collision Map — Scene Readiness Rerun
 
-Manual review still required, but the previously unresolved **same-family status_negotiation vs evidence_search hotspots** were rewritten in source records during this pass.
+Run timestamp (UTC): `2026-04-21T04:35:26+00:00`.
 
-## Previously unresolved same-family hotspot set (now rewritten in staged source)
+This map reports **same-family cross-subtype** shell-reuse risk from staged source records.
 
-- `SLX-INDH-STATUS-NEGOTIATION-V1` vs `SLX-INDH-EVIDENCE-SEARCH-V1` (`industrial_hazardous`) — rewritten with split forced-change model:
-  - status path now forces permit/liability ratification,
-  - evidence path now forces machine-state forensic reconstruction.
-- `SLX-INST-STATUS-NEGOTIATION-V1` vs `SLX-INST-EVIDENCE-SEARCH-V1` (`institutional_corridor`) — rewritten with split forced-change model:
-  - status path now forces credential/priority reassignment,
-  - evidence path now forces partitioned-record reconciliation.
-- `SLX-TRNS-STATUS-NEGOTIATION-V1` vs `SLX-TRNS-EVIDENCE-SEARCH-V1` (`transport_transit`) — rewritten with split forced-change model:
-  - status path now forces threshold/timetable authority commitments,
-  - evidence path now forces moving-custody capture tradeoffs.
-- `SLX-CERM-STATUS-NEGOTIATION-V1` vs `SLX-CERM-EVIDENCE-SEARCH-V1` (`ceremonial_formal`) — rewritten with split forced-change model:
-  - status path now forces witnessed precedence reallocation,
-  - evidence path now forces admissibility choreography under protocol sequence.
+- Pairs scanned: **450**
+- Flagged pairs: **0** (threshold: seq >= 0.88 or jaccard >= 0.82)
 
-## Additional high-similarity watchlist (not promoted, still fail-open)
+## Top collision-risk pairs (by sequence ratio/jaccard)
+- `SLX-DECA-EVIDENCE-SEARCH-V1` ↔ `SLX-DECA-STATUS-NEGOTIATION-V1` — seq=0.7746, jaccard=0.7633, flagged=false
+- `SLX-INDH-BAD-NEWS-WAIT-V1` ↔ `SLX-INDH-FORCED-CONFESSION-V1` — seq=0.7506, jaccard=0.7350, flagged=false
+- `SLX-INST-FALSE-REASSURANCE-V1` ↔ `SLX-INST-URGENT-INSTRUCTION-V1` — seq=0.7418, jaccard=0.7463, flagged=false
+- `SLX-LUXS-EVIDENCE-SEARCH-V1` ↔ `SLX-LUXS-PUBLIC-MASKING-V1` — seq=0.7355, jaccard=0.7180, flagged=false
+- `SLX-URBN-EVIDENCE-SEARCH-V1` ↔ `SLX-URBN-STATUS-NEGOTIATION-V1` — seq=0.7337, jaccard=0.7713, flagged=false
+- `SLX-WILD-FALSE-REASSURANCE-V1` ↔ `SLX-WILD-URGENT-INSTRUCTION-V1` — seq=0.7251, jaccard=0.7656, flagged=false
+- `SLX-DECA-BAD-NEWS-WAIT-V1` ↔ `SLX-DECA-FORCED-CONFESSION-V1` — seq=0.7242, jaccard=0.7212, flagged=false
+- `SLX-URBN-BAD-NEWS-WAIT-V1` ↔ `SLX-URBN-FORCED-CONFESSION-V1` — seq=0.7238, jaccard=0.7076, flagged=false
+- `SLX-SUBE-FALSE-REASSURANCE-V1` ↔ `SLX-SUBE-URGENT-INSTRUCTION-V1` — seq=0.7234, jaccard=0.7217, flagged=false
+- `SLX-LUXS-BAD-NEWS-WAIT-V1` ↔ `SLX-LUXS-FORCED-CONFESSION-V1` — seq=0.7193, jaccard=0.6923, flagged=false
+- `SLX-LUXS-EVIDENCE-SEARCH-V1` ↔ `SLX-LUXS-STATUS-NEGOTIATION-V1` — seq=0.7184, jaccard=0.7667, flagged=false
+- `SLX-SUBE-BAD-NEWS-WAIT-V1` ↔ `SLX-SUBE-FORCED-CONFESSION-V1` — seq=0.7125, jaccard=0.7412, flagged=false
 
-- `SLX-URBN-EVIDENCE-SEARCH-V1` vs `SLX-URBN-STATUS-NEGOTIATION-V1` (`public_urban`) — remains a watch candidate pending future pass.
-- `SLX-SUBE-EVIDENCE-SEARCH-V1` vs `SLX-SUBE-STATUS-NEGOTIATION-V1` (`subterranean_enclosed`) — remains a watch candidate pending future pass.
-
-## Preserved prior gain
-
-- `SLX-CERM-AFTERSHOCK-TRIAGE-V1` vs `SLX-CERM-FORCED-CONFESSION-V1` remains in resolved state from PR #9 cleanup and was not regressed in this pass.
+## Readiness implication
+No same-family cross-subtype pairs crossed the pack-local shell-reuse threshold in this rerun.
+Scaffold/provenance blocker(s) are active in validator_run_summary/live_pack_audit.

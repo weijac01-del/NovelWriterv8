@@ -84,6 +84,8 @@
     "rural manual labor vs generic plainspoken roughness"
   ],
   "required_validator_rules_for_integration": [
+    "required_staging_artifact_presence",
+    "governed_id_and_path_coverage",
     "staged_diction_pack_source_tree_validation",
     "reject_word_list_only_diction_records",
     "reject_interchangeable_usage_patterns",
@@ -100,6 +102,33 @@
     "resolve_aristocratic_generic_formality_overlap",
     "resolve_rural_plainspoken_overlap"
   ],
+  "validator_rules_implemented_in_code": {
+    "validate_diction_staging_package": [
+      "required_staging_artifact_presence",
+      "governed_id_and_path_coverage"
+    ],
+    "validate_diction_pack": [
+      "staged_diction_pack_source_tree_validation",
+      "reject_word_list_only_diction_records",
+      "reject_interchangeable_usage_patterns",
+      "reject_domain_swapped_template_shells",
+      "reject_repair_scaffold_shell_reuse",
+      "reject_downstream_use_shell_reuse",
+      "reject_linked_construct_rationale_shell_reuse",
+      "reject_weak_confusable_translate_avoid_systems",
+      "reject_lazy_provenance_templates",
+      "resolve_legal_bureaucratic_academic_overlap",
+      "resolve_medical_military_speculative_overlap",
+      "resolve_occult_religious_overlap",
+      "resolve_criminal_street_overlap",
+      "resolve_aristocratic_generic_formality_overlap",
+      "resolve_rural_plainspoken_overlap",
+      "reject_candidate_excerpt_residue"
+    ]
+  },
+  "validator_rules_remaining_for_later_integration_pass": [
+    "explicit_verification_report_emission"
+  ],
   "unresolved_link_target_limitations_remain": false,
   "unresolved_link_target_limitations": [],
   "artifact_inventory": [
@@ -112,5 +141,6 @@
     "test_regression_cases.json",
     "prepared_source_tree/libraries/editorial_packs/diction_pack/**/*.json"
   ],
-  "notes": "This is a staging-only package. Live source, promoted runtime outputs, tests, and manifests remain untouched by design."
+  "staged_live_parity": "materially_different_all_12_require_replacement",
+  "notes": "This is a staging-ready package. All 12 governed records have been rewritten in staging and are materially different from live source. Staged source tree is ready for live replacement during the central integration pass. Artifact-level validation (required_staging_artifact_presence, governed_id_and_path_coverage) is now implemented in validate_diction_staging_package() and confirmed by tests/test_diction_pack_local.py."
 }

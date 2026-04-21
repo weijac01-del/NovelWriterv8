@@ -1,277 +1,396 @@
 {
-  "family": "voice_pack",
-  "final_staged_record_count": 24,
-  "notes": "Staging-only package corrected for shell-level reuse in staged source records; live runtime/manifests remain untouched.",
-  "pack_wide_boilerplate_seams_found": [
-    "controlled_generation guidance shell reuse",
-    "diagnostics guidance shell reuse",
-    "repair guidance shell reuse",
-    "repair implication downstream/failure shell reuse",
-    "repeated linked_construct rationale language",
-    "templated provenance notes",
-    "optional-field lead-sentence shells in humor_profile and silence_behavior"
-  ],
-  "pairwise_duplications_found": {
-    "brittle intellectual": [
-      "cadence_profile",
-      "directness_profile",
-      "downstream_uses",
-      "false_note_signals",
-      "idiolect",
-      "interiority_markers",
-      "intimacy_behavior",
-      "lexical_preferences",
-      "linked_constructs",
-      "repair_implication",
-      "role_context",
-      "status_behavior",
-      "stress_shift",
-      "dialogue_markers"
+    "family": "voice_pack",
+    "final_staged_record_count": 24,
+    "notes": "Staging-only package corrected for shell-level reuse in staged source records; live runtime/manifests remain untouched.",
+    "pack_wide_boilerplate_seams_found": [
+        "controlled_generation guidance shell reuse",
+        "diagnostics guidance shell reuse",
+        "repair guidance shell reuse",
+        "repair implication downstream/failure shell reuse",
+        "repeated linked_construct rationale language",
+        "templated provenance notes",
+        "optional-field lead-sentence shells in humor_profile and silence_behavior"
     ],
-    "charismatic performer": [
-      "cadence_profile",
-      "directness_profile",
-      "downstream_uses",
-      "false_note_signals",
-      "idiolect",
-      "interiority_markers",
-      "intimacy_behavior",
-      "lexical_preferences",
-      "linked_constructs",
-      "repair_implication",
-      "role_context",
-      "status_behavior",
-      "stress_shift",
-      "dialogue_markers"
+    "pairwise_duplications_found": {
+        "brittle intellectual": [
+            "cadence_profile",
+            "directness_profile",
+            "downstream_uses",
+            "false_note_signals",
+            "idiolect",
+            "interiority_markers",
+            "intimacy_behavior",
+            "lexical_preferences",
+            "linked_constructs",
+            "repair_implication",
+            "role_context",
+            "status_behavior",
+            "stress_shift",
+            "dialogue_markers"
+        ],
+        "charismatic performer": [
+            "cadence_profile",
+            "directness_profile",
+            "downstream_uses",
+            "false_note_signals",
+            "idiolect",
+            "interiority_markers",
+            "intimacy_behavior",
+            "lexical_preferences",
+            "linked_constructs",
+            "repair_implication",
+            "role_context",
+            "status_behavior",
+            "stress_shift",
+            "dialogue_markers"
+        ],
+        "clipped procedural": [
+            "cadence_profile",
+            "directness_profile",
+            "downstream_uses",
+            "false_note_signals",
+            "idiolect",
+            "interiority_markers",
+            "intimacy_behavior",
+            "lexical_preferences",
+            "linked_constructs",
+            "repair_implication",
+            "role_context",
+            "status_behavior",
+            "stress_shift",
+            "dialogue_markers"
+        ],
+        "commanding": [
+            "cadence_profile",
+            "directness_profile",
+            "downstream_uses",
+            "false_note_signals",
+            "idiolect",
+            "interiority_markers",
+            "intimacy_behavior",
+            "lexical_preferences",
+            "linked_constructs",
+            "repair_implication",
+            "role_context",
+            "status_behavior",
+            "stress_shift",
+            "dialogue_markers"
+        ],
+        "evasive": [
+            "cadence_profile",
+            "directness_profile",
+            "downstream_uses",
+            "false_note_signals",
+            "idiolect",
+            "interiority_markers",
+            "intimacy_behavior",
+            "lexical_preferences",
+            "linked_constructs",
+            "repair_implication",
+            "role_context",
+            "status_behavior",
+            "stress_shift",
+            "dialogue_markers"
+        ],
+        "exhausted caretaker": [
+            "cadence_profile",
+            "directness_profile",
+            "downstream_uses",
+            "false_note_signals",
+            "idiolect",
+            "interiority_markers",
+            "intimacy_behavior",
+            "lexical_preferences",
+            "linked_constructs",
+            "repair_implication",
+            "role_context",
+            "status_behavior",
+            "stress_shift",
+            "dialogue_markers"
+        ],
+        "guarded loyalist": [
+            "cadence_profile",
+            "directness_profile",
+            "downstream_uses",
+            "false_note_signals",
+            "idiolect",
+            "interiority_markers",
+            "intimacy_behavior",
+            "lexical_preferences",
+            "linked_constructs",
+            "repair_implication",
+            "role_context",
+            "status_behavior",
+            "stress_shift",
+            "dialogue_markers"
+        ],
+        "idealistic formalist": [
+            "cadence_profile",
+            "directness_profile",
+            "downstream_uses",
+            "false_note_signals",
+            "idiolect",
+            "interiority_markers",
+            "intimacy_behavior",
+            "lexical_preferences",
+            "repair_implication",
+            "role_context",
+            "status_behavior",
+            "stress_shift",
+            "dialogue_markers"
+        ],
+        "manipulative soft-control": [
+            "cadence_profile",
+            "directness_profile",
+            "downstream_uses",
+            "false_note_signals",
+            "idiolect",
+            "interiority_markers",
+            "intimacy_behavior",
+            "lexical_preferences",
+            "linked_constructs",
+            "repair_implication",
+            "role_context",
+            "status_behavior",
+            "stress_shift",
+            "dialogue_markers"
+        ],
+        "spiritually restrained": [
+            "cadence_profile",
+            "directness_profile",
+            "downstream_uses",
+            "false_note_signals",
+            "idiolect",
+            "interiority_markers",
+            "intimacy_behavior",
+            "lexical_preferences",
+            "linked_constructs",
+            "repair_implication",
+            "role_context",
+            "status_behavior",
+            "stress_shift",
+            "dialogue_markers"
+        ],
+        "volatile dominance-seeker": [
+            "cadence_profile",
+            "directness_profile",
+            "downstream_uses",
+            "false_note_signals",
+            "idiolect",
+            "interiority_markers",
+            "intimacy_behavior",
+            "lexical_preferences",
+            "linked_constructs",
+            "repair_implication",
+            "role_context",
+            "status_behavior",
+            "stress_shift",
+            "dialogue_markers"
+        ],
+        "warm pragmatist": [
+            "cadence_profile",
+            "directness_profile",
+            "downstream_uses",
+            "false_note_signals",
+            "idiolect",
+            "interiority_markers",
+            "intimacy_behavior",
+            "lexical_preferences",
+            "linked_constructs",
+            "repair_implication",
+            "role_context",
+            "status_behavior",
+            "stress_shift",
+            "dialogue_markers"
+        ]
+    },
+    "record_decisions": {
+        "kept_reused": [],
+        "replaced": [],
+        "rewritten": [
+            "VP-BRT-RESEARCH-V1",
+            "VP-BRT-SEMINAR-V1",
+            "VP-CHR-POLITICIAN-V1",
+            "VP-CHR-STAR-V1",
+            "VP-CLP-DETECTIVE-V1",
+            "VP-CLP-DISPATCH-V1",
+            "VP-CMD-FIELD-LEADER-V1",
+            "VP-CMD-SIEGE-CAPTAIN-V1",
+            "VP-EVS-SURVIVOR-V1",
+            "VP-EVS-WITNESS-V1",
+            "VP-EXH-HOUSEHOLD-V1",
+            "VP-EXH-MEDIC-V1",
+            "VP-GRD-DETAIL-V1",
+            "VP-GRD-SECOND-V1",
+            "VP-IDF-JUDGE-V1",
+            "VP-IDF-REFORMER-V1",
+            "VP-MSC-CULT-V1",
+            "VP-MSC-PATRON-V1",
+            "VP-SPR-CONFESSOR-V1",
+            "VP-SPR-VOWED-V1",
+            "VP-VOL-GANG-V1",
+            "VP-VOL-WARLORD-V1",
+            "VP-WRM-CAREGIVER-V1",
+            "VP-WRM-CREW-CHIEF-V1"
+        ]
+    },
+    "required_validator_rules_for_integration": [
+        "staged_voice_pack_source_tree_validation",
+        "pairwise_runtime_summary_duplication",
+        "pairwise_stress_shift_duplication",
+        "pairwise_repair_implication_duplication",
+        "pairwise_dialogue_marker_duplication",
+        "pairwise_interiority_marker_duplication",
+        "pairwise_linked_construct_rationale_duplication",
+        "archetype_same_skeleton_fingerprint",
+        "pack_wide_downstream_generation_shell_reuse",
+        "pack_wide_downstream_diagnostics_shell_reuse",
+        "pack_wide_downstream_repair_shell_reuse",
+        "pack_wide_repair_downstream_use_shell_reuse",
+        "pack_wide_repair_failure_shell_reuse",
+        "pack_wide_repair_guidance_shell_reuse",
+        "pack_wide_provenance_note_template_reuse",
+        "pack_wide_linked_construct_rationale_shell_reuse",
+        "optional_field_humor_profile_shell_reuse",
+        "optional_field_silence_behavior_shell_reuse",
+        "optional_field_invariance_scaffold_check",
+        "generic_role_context_and_behavior_text_check"
     ],
-    "clipped procedural": [
-      "cadence_profile",
-      "directness_profile",
-      "downstream_uses",
-      "false_note_signals",
-      "idiolect",
-      "interiority_markers",
-      "intimacy_behavior",
-      "lexical_preferences",
-      "linked_constructs",
-      "repair_implication",
-      "role_context",
-      "status_behavior",
-      "stress_shift",
-      "dialogue_markers"
-    ],
-    "commanding": [
-      "cadence_profile",
-      "directness_profile",
-      "downstream_uses",
-      "false_note_signals",
-      "idiolect",
-      "interiority_markers",
-      "intimacy_behavior",
-      "lexical_preferences",
-      "linked_constructs",
-      "repair_implication",
-      "role_context",
-      "status_behavior",
-      "stress_shift",
-      "dialogue_markers"
-    ],
-    "evasive": [
-      "cadence_profile",
-      "directness_profile",
-      "downstream_uses",
-      "false_note_signals",
-      "idiolect",
-      "interiority_markers",
-      "intimacy_behavior",
-      "lexical_preferences",
-      "linked_constructs",
-      "repair_implication",
-      "role_context",
-      "status_behavior",
-      "stress_shift",
-      "dialogue_markers"
-    ],
-    "exhausted caretaker": [
-      "cadence_profile",
-      "directness_profile",
-      "downstream_uses",
-      "false_note_signals",
-      "idiolect",
-      "interiority_markers",
-      "intimacy_behavior",
-      "lexical_preferences",
-      "linked_constructs",
-      "repair_implication",
-      "role_context",
-      "status_behavior",
-      "stress_shift",
-      "dialogue_markers"
-    ],
-    "guarded loyalist": [
-      "cadence_profile",
-      "directness_profile",
-      "downstream_uses",
-      "false_note_signals",
-      "idiolect",
-      "interiority_markers",
-      "intimacy_behavior",
-      "lexical_preferences",
-      "linked_constructs",
-      "repair_implication",
-      "role_context",
-      "status_behavior",
-      "stress_shift",
-      "dialogue_markers"
-    ],
-    "idealistic formalist": [
-      "cadence_profile",
-      "directness_profile",
-      "downstream_uses",
-      "false_note_signals",
-      "idiolect",
-      "interiority_markers",
-      "intimacy_behavior",
-      "lexical_preferences",
-      "repair_implication",
-      "role_context",
-      "status_behavior",
-      "stress_shift",
-      "dialogue_markers"
-    ],
-    "manipulative soft-control": [
-      "cadence_profile",
-      "directness_profile",
-      "downstream_uses",
-      "false_note_signals",
-      "idiolect",
-      "interiority_markers",
-      "intimacy_behavior",
-      "lexical_preferences",
-      "linked_constructs",
-      "repair_implication",
-      "role_context",
-      "status_behavior",
-      "stress_shift",
-      "dialogue_markers"
-    ],
-    "spiritually restrained": [
-      "cadence_profile",
-      "directness_profile",
-      "downstream_uses",
-      "false_note_signals",
-      "idiolect",
-      "interiority_markers",
-      "intimacy_behavior",
-      "lexical_preferences",
-      "linked_constructs",
-      "repair_implication",
-      "role_context",
-      "status_behavior",
-      "stress_shift",
-      "dialogue_markers"
-    ],
-    "volatile dominance-seeker": [
-      "cadence_profile",
-      "directness_profile",
-      "downstream_uses",
-      "false_note_signals",
-      "idiolect",
-      "interiority_markers",
-      "intimacy_behavior",
-      "lexical_preferences",
-      "linked_constructs",
-      "repair_implication",
-      "role_context",
-      "status_behavior",
-      "stress_shift",
-      "dialogue_markers"
-    ],
-    "warm pragmatist": [
-      "cadence_profile",
-      "directness_profile",
-      "downstream_uses",
-      "false_note_signals",
-      "idiolect",
-      "interiority_markers",
-      "intimacy_behavior",
-      "lexical_preferences",
-      "linked_constructs",
-      "repair_implication",
-      "role_context",
-      "status_behavior",
-      "stress_shift",
-      "dialogue_markers"
+    "parity_status": {
+        "live_records_stale": true,
+        "all_24_live_records_differ_from_staged": true,
+        "staged_ahead_of_live": true,
+        "central_pass_must_replace_all_live_records": true
+    },
+    "validator_readiness": {
+        "file": "src/novelwriter/library_content/voice_pack_validator.py",
+        "rules_implemented": 20,
+        "pipeline_wiring_done": false,
+        "pipeline_wiring_blocked_surface": "src/novelwriter/library_content/pipeline.py",
+        "pipeline_wiring_belongs_to": "central integration pass",
+        "corrective_pass_note": "Corrective pass (2026-04-21): (1) _PACKWIDE_EXACT_MAX reduced from 2 to 1 \u2014 2-record exact duplicates now caught. (2) optional_field_invariance_scaffold_check expanded to cover all five free-text optional fields (humor_profile, silence_behavior, interruption_behavior, metaphor_tendency, hedging_profile); threshold lowered from >4 to >1. (3) runtime-summary path now exercised by real RuntimeOptionRecord fixtures in tests."
+    },
+    "test_readiness": {
+        "file": "tests/test_voice_pack_validator.py",
+        "test_count": 23,
+        "all_passing": true,
+        "run_command": "uv run python -m pytest tests/test_voice_pack_validator.py",
+        "corrective_pass_note": "Test count raised from 18 to 23 in corrective pass (2026-04-21): added test_packwide_exact_two_record_duplicate_detected, test_optional_field_metaphor_tendency_invariance_detected, test_optional_field_hedging_profile_invariance_detected, test_runtime_summary_good_pair_passes, test_runtime_summary_duplication_detected."
+    },
+    "staged_residual_failures": {
+        "total": 14,
+        "detected_by": "voice_pack_validator.py (corrected 2026-04-21: _PACKWIDE_EXACT_MAX=1, all five optional free-text fields covered, runtime-summary path tested) \u2014 re-run against prepared_source_tree confirmed 14 failures.",
+        "must_resolve_before_central_integration": true,
+        "by_check": {
+            "pack_wide_linked_construct_rationale_shell_reuse": {
+                "count": 9,
+                "exact_shells": [
+                    {
+                        "shell": "the repair precedent is __LINKEDID__ because it covers the kind of collapse this record suffers\u2026",
+                        "records": [
+                            "VP-CLP-DETECTIVE-V1",
+                            "VP-EXH-HOUSEHOLD-V1",
+                            "VP-MSC-CULT-V1",
+                            "VP-WRM-CAREGIVER-V1"
+                        ]
+                    },
+                    {
+                        "shell": "when __VPID__ drifts the scene does not merely lose flavor it loses its governing social logic\u2026",
+                        "records": [
+                            "VP-CLP-DISPATCH-V1",
+                            "VP-EXH-MEDIC-V1",
+                            "VP-MSC-PATRON-V1",
+                            "VP-WRM-CREW-CHIEF-V1"
+                        ]
+                    }
+                ],
+                "high_similarity_pairs": [
+                    {
+                        "records": [
+                            "VP-BRT-SEMINAR-V1",
+                            "VP-CMD-SIEGE-CAPTAIN-V1",
+                            "VP-GRD-SECOND-V1",
+                            "VP-SPR-VOWED-V1"
+                        ],
+                        "shell": "the diction link points to __LINKEDID__ so this record can s\u2026",
+                        "jaccard": 0.76
+                    },
+                    {
+                        "records": [
+                            "VP-CHR-STAR-V1",
+                            "VP-VOL-WARLORD-V1"
+                        ],
+                        "shell": "linking to __LINKEDID__ keeps the vocabulary disciplined for\u2026",
+                        "jaccard": 0.72
+                    }
+                ],
+                "count_note": "2 exact-match groups (each reported as 1 failure covering 4 records) + 7 high-similarity pair failures (C(4,2)=6 from the 4-record diction-link cluster VP-BRT-SEMINAR-V1/VP-CMD-SIEGE-CAPTAIN-V1/VP-GRD-SECOND-V1/VP-SPR-VOWED-V1, plus 1 from the 2-record cluster VP-CHR-STAR-V1/VP-VOL-WARLORD-V1) = 9 total. Previous draft incorrectly stated 11 (counted group members instead of validator-reported failures)."
+            },
+            "pack_wide_provenance_note_template_reuse": {
+                "count": 3,
+                "high_similarity_pairs": [
+                    {
+                        "pair": [
+                            "VP-CMD-FIELD-LEADER-V1",
+                            "VP-IDF-JUDGE-V1"
+                        ],
+                        "jaccard": 0.74
+                    },
+                    {
+                        "pair": [
+                            "VP-CMD-FIELD-LEADER-V1",
+                            "VP-WRM-CAREGIVER-V1"
+                        ],
+                        "jaccard": 0.76
+                    },
+                    {
+                        "pair": [
+                            "VP-IDF-JUDGE-V1",
+                            "VP-WRM-CAREGIVER-V1"
+                        ],
+                        "jaccard": 0.74
+                    }
+                ],
+                "shared_shell": "this staged source file was rewritten to survive shell level\u2026"
+            },
+            "pack_wide_repair_downstream_use_shell_reuse": {
+                "count": 2,
+                "high_similarity_pairs": [
+                    {
+                        "pair": [
+                            "VP-CHR-POLITICIAN-V1",
+                            "VP-EVS-SURVIVOR-V1"
+                        ],
+                        "jaccard": 0.73
+                    },
+                    {
+                        "pair": [
+                            "VP-EVS-SURVIVOR-V1",
+                            "VP-VOL-GANG-V1"
+                        ],
+                        "jaccard": 0.73
+                    }
+                ],
+                "shared_shell": "reach for __VPID__ whenever a scene still knows the plot bea\u2026"
+            }
+        }
+    },
+    "staging_path": "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack",
+    "unresolved_link_target_limitations": [],
+    "staged_source_tree_verification_artifact": "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/staged_pack_verification.json",
+    "staged_source_tree_verification_checks": [
+        "pairwise_stress_shift_duplication",
+        "pairwise_dialogue_marker_duplication",
+        "pairwise_interiority_marker_duplication",
+        "pack_wide_downstream_generation_shell_reuse",
+        "pack_wide_downstream_diagnostics_shell_reuse",
+        "pack_wide_downstream_repair_shell_reuse",
+        "pack_wide_repair_downstream_use_shell_reuse",
+        "pack_wide_repair_failure_shell_reuse",
+        "pack_wide_repair_guidance_shell_reuse",
+        "pack_wide_provenance_note_template_reuse",
+        "pack_wide_linked_construct_rationale_shell_reuse",
+        "optional_field_humor_profile_shell_reuse",
+        "optional_field_silence_behavior_shell_reuse"
     ]
-  },
-  "record_decisions": {
-    "kept_reused": [],
-    "replaced": [],
-    "rewritten": [
-      "VP-BRT-RESEARCH-V1",
-      "VP-BRT-SEMINAR-V1",
-      "VP-CHR-POLITICIAN-V1",
-      "VP-CHR-STAR-V1",
-      "VP-CLP-DETECTIVE-V1",
-      "VP-CLP-DISPATCH-V1",
-      "VP-CMD-FIELD-LEADER-V1",
-      "VP-CMD-SIEGE-CAPTAIN-V1",
-      "VP-EVS-SURVIVOR-V1",
-      "VP-EVS-WITNESS-V1",
-      "VP-EXH-HOUSEHOLD-V1",
-      "VP-EXH-MEDIC-V1",
-      "VP-GRD-DETAIL-V1",
-      "VP-GRD-SECOND-V1",
-      "VP-IDF-JUDGE-V1",
-      "VP-IDF-REFORMER-V1",
-      "VP-MSC-CULT-V1",
-      "VP-MSC-PATRON-V1",
-      "VP-SPR-CONFESSOR-V1",
-      "VP-SPR-VOWED-V1",
-      "VP-VOL-GANG-V1",
-      "VP-VOL-WARLORD-V1",
-      "VP-WRM-CAREGIVER-V1",
-      "VP-WRM-CREW-CHIEF-V1"
-    ]
-  },
-  "required_validator_rules_for_integration": [
-    "staged_voice_pack_source_tree_validation",
-    "pairwise_runtime_summary_duplication",
-    "pairwise_stress_shift_duplication",
-    "pairwise_repair_implication_duplication",
-    "pairwise_dialogue_marker_duplication",
-    "pairwise_interiority_marker_duplication",
-    "pairwise_linked_construct_rationale_duplication",
-    "archetype_same_skeleton_fingerprint",
-    "pack_wide_downstream_generation_shell_reuse",
-    "pack_wide_downstream_diagnostics_shell_reuse",
-    "pack_wide_downstream_repair_shell_reuse",
-    "pack_wide_repair_downstream_use_shell_reuse",
-    "pack_wide_repair_failure_shell_reuse",
-    "pack_wide_repair_guidance_shell_reuse",
-    "pack_wide_provenance_note_template_reuse",
-    "pack_wide_linked_construct_rationale_shell_reuse",
-    "optional_field_humor_profile_shell_reuse",
-    "optional_field_silence_behavior_shell_reuse",
-    "optional_field_invariance_scaffold_check",
-    "generic_role_context_and_behavior_text_check"
-  ],
-  "staging_path": "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack",
-  "unresolved_link_target_limitations": [],
-  "staged_source_tree_verification_artifact": "workstreams/content_substantive_expansion/starter_wave_candidate_records/voice_pack/staged_pack_verification.json",
-  "staged_source_tree_verification_checks": [
-    "pairwise_stress_shift_duplication",
-    "pairwise_dialogue_marker_duplication",
-    "pairwise_interiority_marker_duplication",
-    "pack_wide_downstream_generation_shell_reuse",
-    "pack_wide_downstream_diagnostics_shell_reuse",
-    "pack_wide_downstream_repair_shell_reuse",
-    "pack_wide_repair_downstream_use_shell_reuse",
-    "pack_wide_repair_failure_shell_reuse",
-    "pack_wide_repair_guidance_shell_reuse",
-    "pack_wide_provenance_note_template_reuse",
-    "pack_wide_linked_construct_rationale_shell_reuse",
-    "optional_field_humor_profile_shell_reuse",
-    "optional_field_silence_behavior_shell_reuse"
-  ]
 }
