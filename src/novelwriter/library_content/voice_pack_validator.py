@@ -238,8 +238,6 @@ def _check_packwide_shell(
 def validate_voice_pack(
     records: list[VoiceArchetypeRecord],
     runtime_records: list[RuntimeOptionRecord] | None = None,
-    *,
-    include_static_quality_checks: bool = True,
 ) -> VoiceValidationReport:
     """
     Validate a loaded voice_pack record set against all rules from validator_design.md.
@@ -258,27 +256,6 @@ def validate_voice_pack(
 
     if not records:
         return VoiceValidationReport(False, ["voice_pack is empty"])
-
-    if not include_static_quality_checks:
-        if runtime_records:
-            source_ids = {record.record_id for record in records}
-            runtime_ids = [item.record_id for item in runtime_records]
-            if len(runtime_ids) != len(set(runtime_ids)):
-                failures.append("Runtime voice record set contains duplicate record_ids.")
-            for runtime_record in runtime_records:
-                if runtime_record.record_id not in source_ids:
-                    failures.append(
-                        f"Runtime voice record {runtime_record.record_id!r} has no source match."
-                    )
-                if not runtime_record.summary.strip():
-                    failures.append(
-                        f"Runtime voice record {runtime_record.record_id!r} has an empty summary."
-                    )
-                if not runtime_record.selection_cues:
-                    failures.append(
-                        f"Runtime voice record {runtime_record.record_id!r} has no selection cues."
-                    )
-        return VoiceValidationReport(passed=not failures, failure_reasons=sorted(set(failures)))
 
     # -----------------------------------------------------------------------
     # 1. Denylist pattern scan

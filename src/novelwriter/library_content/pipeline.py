@@ -245,7 +245,7 @@ def _score_thickness(records: list[LoadedRecord]) -> tuple[int, list[str]]:
         voice_records = [
             loaded.record for loaded in records if isinstance(loaded.record, VoiceArchetypeRecord)
         ]
-        voice_report = validate_voice_pack(voice_records, include_static_quality_checks=False)
+        voice_report = validate_voice_pack(voice_records)
         failures.extend(voice_report.failure_reasons)
     if records and records[0].family == "scene_lexicon_pack":
         scene_records = [
@@ -797,7 +797,6 @@ def validate_promoted_library_outputs(repo_root: Path | None = None) -> dict[str
             voice_report = validate_voice_pack(
                 voice_records,
                 runtime_records=runtime_records,
-                include_static_quality_checks=False,
             )
             if voice_report.failure_reasons:
                 raise LibraryContentError(
