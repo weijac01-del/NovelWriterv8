@@ -90,7 +90,8 @@ class AIExecutor:
             registry.register(MockAIProvider(), default=True)
 
         elif self._config.mode == AIMode.real:
-            # Register real provider first; mock as fallback
+            # Real mode must remain real-only unless a caller explicitly
+            # provides a custom registry that includes additional providers.
             gh = GitHubModelsProvider(
                 token_env=self._config.github_token_env,
                 api_base_url=self._config.api_base_url,
@@ -99,8 +100,6 @@ class AIExecutor:
                 max_retries=self._config.max_retries,
             )
             registry.register(gh, default=True)
-            # Always register mock for fallback
-            registry.register(MockAIProvider())
 
         elif self._config.mode == AIMode.offline:
             registry.register(MockAIProvider(), default=True)
@@ -156,9 +155,25 @@ class AIExecutor:
         record_id = f"inf-{uuid.uuid4().hex[:12]}"
 
         # Resolve prompt — use registry if available, else build inline
-        system_msg, user_msg = self._resolve_prompt(
-            stage_config.prompt_id, stage_config.stage_name, variables
-        )
+        try:
+            system_msg, user_msg = self._resolve_prompt(
+                stage_config.prompt_id, stage_config.stage_name, variables
+            )
+        except RuntimeError as exc:
+            record = InferenceRecord(
+                record_id=record_id,
+                run_id=run_id,
+                stage_name=stage_config.stage_name,
+                provider_id="none",
+                model_name=stage_config.model_id,
+                prompt_id=stage_config.prompt_id,
+                input_payload="",
+                status=InferenceStatus.inference_failure,
+                error_message=str(exc),
+            )
+            self._records.append(record)
+            self._maybe_persist(record)
+            return record
 
         # Try primary provider
         provider = self._providers.get_available()
@@ -193,28 +208,34 @@ class AIExecutor:
             and stage_config.fallback_to_mock
             and provider.provider_id != "mock-ai"
         ):
-            logger.warning(
-                "Stage '%s' failed with %s on %s — falling back to mock.",
-                stage_config.stage_name,
-                record.status.value,
-                provider.provider_id,
-            )
-            mock_ids = self._providers.list_ids()
-            mock = self._providers.get("mock-ai") if "mock-ai" in mock_ids else None
-            if mock is not None:
-                fallback_record = self._call_provider(
-                    provider=mock,
-                    stage_config=stage_config,
-                    system_msg=system_msg,
-                    user_msg=user_msg,
-                    record_id=f"inf-{uuid.uuid4().hex[:12]}",
-                    run_id=run_id,
+            if self._config.mode == AIMode.real:
+                logger.warning(
+                    "Stage '%s' requested mock fallback in real mode; refusing downgrade.",
+                    stage_config.stage_name,
                 )
-                if fallback_record.status == InferenceStatus.success:
-                    fallback_record.status = InferenceStatus.fallback_used
-                self._records.append(record)  # keep the failed attempt
-                self._maybe_persist(record)
-                record = fallback_record
+            else:
+                logger.warning(
+                    "Stage '%s' failed with %s on %s — falling back to mock.",
+                    stage_config.stage_name,
+                    record.status.value,
+                    provider.provider_id,
+                )
+                mock_ids = self._providers.list_ids()
+                mock = self._providers.get("mock-ai") if "mock-ai" in mock_ids else None
+                if mock is not None:
+                    fallback_record = self._call_provider(
+                        provider=mock,
+                        stage_config=stage_config,
+                        system_msg=system_msg,
+                        user_msg=user_msg,
+                        record_id=f"inf-{uuid.uuid4().hex[:12]}",
+                        run_id=run_id,
+                    )
+                    if fallback_record.status == InferenceStatus.success:
+                        fallback_record.status = InferenceStatus.fallback_used
+                    self._records.append(record)  # keep the failed attempt
+                    self._maybe_persist(record)
+                    record = fallback_record
 
         self._records.append(record)
         self._maybe_persist(record)
@@ -334,6 +355,10 @@ class AIExecutor:
         try:
             return self._prompts.render(prompt_id, variables)
         except KeyError:
+            if self._config.mode == AIMode.real:
+                raise RuntimeError(
+                    f"Prompt '{prompt_id}' is not registered for stage '{stage_name}'."
+                ) from None
             logger.debug("Prompt '%s' not found in registry; using inline fallback.", prompt_id)
             system = f"You are an expert novel-writing assistant. Current stage: {stage_name}."
             user = "\n".join(f"{k}: {v}" for k, v in variables.items())
@@ -452,5 +477,7 @@ class AIExecutor:
                 record.model_dump_json(indent=2),
                 encoding="utf-8",
             )
-        except Exception:
-            logger.debug("Failed to persist record %s", record.record_id, exc_info=True)
+        except Exception as exc:
+            record.audit_persisted = False
+            record.audit_persistence_error = str(exc)
+            logger.warning("Failed to persist record %s: %s", record.record_id, exc)

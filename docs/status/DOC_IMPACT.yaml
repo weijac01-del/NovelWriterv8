@@ -2,17 +2,21 @@ result: current_state_updated
 current_state_updated: true
 active_issues_updated: false
 current_state_sections:
-  - "Composition infrastructure implementation truth (Frontend shared contracts / deferred scope notes)"
+  - "Fail-closed and governance-safety behavior"
+  - "Writing Studio implementation truth"
 active_issues_changes: []
-justification: "This PR changed live Planning Studio writer-facing copy to explicitly surface deferred Flow Through/partial-compose behavior and updated CURRENT_STATE to reflect that truth; integration and UI tests were also added/updated."
+justification: "Truthfulness audit-and-fix pass changed runtime guardrail behavior (provider routing warnings, analytics/governance load health signaling, AI mock fallback defaults, and snapshot degraded-load surfacing), so CURRENT_STATE was updated to reflect live behavior."
 related_code_paths:
   - "docs/CURRENT_STATE.md"
-  - "frontend/src/pages/PlanningHubPage.tsx"
-  - "frontend/src/test/planning-stale-flow-through.test.tsx"
-  - "tests/test_stale_flow_integration.py"
+  - "src/novelwriter/orchestrator.py"
+  - "src/novelwriter/pipeline_analytics.py"
+  - "src/novelwriter/governance/persistence.py"
+  - "src/novelwriter/ai/models.py"
+  - "src/novelwriter/ai/executor.py"
+  - "src/novelwriter/golden_path.py"
+  - "src/novelwriter/web/app.py"
+  - "src/novelwriter/web/workflow_jobs.py"
 verification_summary:
-  - "pytest tests/test_stale_flow_integration.py -q"
-  - "pytest tests/test_web_app.py -k \"compose or refresh or stale_queue or stale_state or provenance or revert\" -q"
-  - "npm test --prefix frontend -- src/test/planning-stale-flow-through.test.tsx src/test/workstation-deeplink.test.tsx src/test/workstation-page.test.tsx"
-  - "Manual QA: not performed in this pass; no manual integrated QA completion is claimed."
+  - "pytest tests/test_truthfulness_guardrails.py -q"
+  - "pytest tests/test_ai_layer.py -q"
   - "python scripts/check_doc_impact.py"

@@ -54,6 +54,7 @@ class QAMetric(BaseModel):
     revision_cycles: int = 0
     post_revision_status: str | None = None
     revision_effectiveness: float | None = None
+    parse_warnings: list[str] = Field(default_factory=list)
 
 
 class RunMetrics(BaseModel):
@@ -130,6 +131,17 @@ class AnalyticsSummary(BaseModel):
     most_common_failure_stage: str | None = None
     last_updated: str = ""
     metrics_completeness: float | None = None
+    data_health: str = "healthy"
+    data_warnings: list[str] = Field(default_factory=list)
+
+
+class AnalyticsLoadStatus(BaseModel):
+    """Health status for analytics persistence loading/parsing."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    state: str
+    warnings: list[str] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -149,17 +161,56 @@ class PipelineAnalytics:
         self._data_dir = data_dir
         self._data_dir.mkdir(parents=True, exist_ok=True)
         self._data_path = self._data_dir / self._FILENAME
+        self._load_status = AnalyticsLoadStatus(state="uninitialized")
         self._runs: list[RunMetrics] = self._load()
+
+    @property
+    def load_status(self) -> AnalyticsLoadStatus:
+        return self._load_status
 
     # -- persistence --------------------------------------------------------
 
     def _load(self) -> list[RunMetrics]:
         if not self._data_path.exists():
+            self._load_status = AnalyticsLoadStatus(state="no_analytics_yet")
             return []
         try:
             raw = json.loads(self._data_path.read_text(encoding="utf-8"))
-            return [RunMetrics.model_validate(r) for r in raw]
-        except (json.JSONDecodeError, ValueError, OSError):
+            if not isinstance(raw, list):
+                self._load_status = AnalyticsLoadStatus(
+                    state="corrupt",
+                    warnings=["Analytics payload root must be an array of run records."],
+                )
+                return []
+            runs: list[RunMetrics] = []
+            warnings: list[str] = []
+            for idx, run in enumerate(raw):
+                try:
+                    runs.append(RunMetrics.model_validate(run))
+                except ValueError as exc:
+                    warnings.append(f"Skipped invalid analytics record at index {idx}: {exc}")
+            self._load_status = AnalyticsLoadStatus(
+                state="partial" if warnings else "loaded",
+                warnings=warnings,
+            )
+            return runs
+        except json.JSONDecodeError as exc:
+            self._load_status = AnalyticsLoadStatus(
+                state="corrupt",
+                warnings=[f"Analytics JSON decode failed: {exc}"],
+            )
+            return []
+        except OSError as exc:
+            self._load_status = AnalyticsLoadStatus(
+                state="unreadable",
+                warnings=[f"Analytics file unreadable: {exc}"],
+            )
+            return []
+        except ValueError as exc:
+            self._load_status = AnalyticsLoadStatus(
+                state="corrupt",
+                warnings=[f"Analytics validation failed: {exc}"],
+            )
             return []
 
     def _save(self) -> None:
@@ -251,13 +302,14 @@ class PipelineAnalytics:
         summary = qa_stage.summary
         checks_passed = 0
         checks_total = 0
+        parse_warnings: list[str] = []
         if "/" in summary:
             try:
                 parts = summary.split(":")[-1].strip().split("/")
                 checks_passed = int(parts[0].strip())
                 checks_total = int(parts[1].split()[0].strip())
             except (ValueError, IndexError):
-                pass
+                parse_warnings.append(f"Unable to parse checks summary from: {summary}")
 
         overall_status = "pass" if "PASS" in summary.upper() else "fail"
 
@@ -268,7 +320,7 @@ class PipelineAnalytics:
                 score_part = summary.lower().split("narrative score:")[1]
                 narrative_score = float(score_part.split(")")[0].strip())
             except (ValueError, IndexError):
-                pass
+                parse_warnings.append(f"Unable to parse narrative score from: {summary}")
 
         # Check for revision
         revision_log = getattr(result, "revision_log", None)
@@ -296,6 +348,7 @@ class PipelineAnalytics:
             revision_cycles=revision_cycles,
             post_revision_status=post_revision_status,
             revision_effectiveness=revision_effectiveness,
+            parse_warnings=parse_warnings,
         )
 
     # -- analysis -----------------------------------------------------------
@@ -305,7 +358,11 @@ class PipelineAnalytics:
         source_runs = list(runs) if runs is not None else list(self._runs)
 
         if not source_runs:
-            return AnalyticsSummary(last_updated=datetime.now(UTC).isoformat())
+            return AnalyticsSummary(
+                last_updated=datetime.now(UTC).isoformat(),
+                data_health=self._load_status.state,
+                data_warnings=list(self._load_status.warnings),
+            )
 
         total = len(source_runs)
         successful = sum(1 for r in source_runs if r.success)
@@ -369,6 +426,8 @@ class PipelineAnalytics:
             most_common_failure_stage=most_common_failure,
             last_updated=datetime.now(UTC).isoformat(),
             metrics_completeness=metrics_completeness,
+            data_health=self._load_status.state,
+            data_warnings=list(self._load_status.warnings),
         )
 
     def _compute_stage_aggregates(

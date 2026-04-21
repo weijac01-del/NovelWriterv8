@@ -10292,11 +10292,12 @@ def _build_composition_snapshot(
 ) -> dict[str, Any]:
     """Build and persist a composition snapshot capturing current upstream state."""
     snapshot_id = _composition_snapshot_id(project_id, chapter_id, seq)
+    load_warnings: list[str] = []
     spec: dict[str, Any] = {}
     try:
         spec = _project_spec_payload(project_id) or {}
-    except Exception:
-        pass
+    except Exception as exc:
+        load_warnings.append(f"spec_load_failed:{exc}")
     blueprint_revision_id: str | None = (
         # `revision_id` is present on post-lock spec revisions; `lock_revision_id` is
         # the fallback captured at lock time on older schema versions.
@@ -10308,8 +10309,8 @@ def _build_composition_snapshot(
     controls: dict[str, Any] = {}
     try:
         controls = _project_runtime_controls_payload(project_id) or {}
-    except Exception:
-        pass
+    except Exception as exc:
+        load_warnings.append(f"runtime_controls_load_failed:{exc}")
     selected_packs = controls.get("selected_packs") or {}
     pack_references: dict[str, str] = {key: str(val) for key, val in selected_packs.items() if val}
     upstream_versions = _current_downstream_driving_upstream_versions(packet, controls)
@@ -10327,6 +10328,11 @@ def _build_composition_snapshot(
         operation_family=operation_family,
         upstream_versions=upstream_versions,
     )
+    if load_warnings:
+        record["load_health"] = "degraded"
+        record["load_warnings"] = load_warnings
+    else:
+        record["load_health"] = "loaded"
     _write_json(_artifact_path(snapshot_id), record)
     return record
 

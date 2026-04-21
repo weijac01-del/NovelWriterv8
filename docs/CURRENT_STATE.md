@@ -101,6 +101,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 - Writing Studio refresh-review context now surfaces manual-edit-loss warning signals truthfully from backend preflight (`GET /api/planning-studio/chapters/{chapter_id}/refresh-preflight`) when available and preserves explicit warning copy when the replaced version is manual-authored.
 - Writing Studio refresh-review provenance context now fetches and displays both prior-version and refreshed-version provenance/receipt truth through version-scoped contracts (`version_id` query parameter on provenance summary/records/operation-receipt endpoints).
 - Writing Studio provenance/staleness review cards and chapter-list signals now fail closed with explicit "unavailable" messaging when provenance/stale/preflight contracts cannot be read, rather than silently pretending data is known.
+- Composition snapshot persistence now records explicit `load_health` / `load_warnings` when required spec or runtime-control reads fail during chapter compose/refresh snapshot capture, instead of silently coercing failed required reads into fake-empty upstream truth.
 - Writing Studio version history is persisted with deduplication: a new version is only created when `manuscript_html` content changes versus the currently active version. Versions are capped at 50 per chapter packet using `chapter_draft_versions[-50:]`.
 - Chapter prose provenance is now written consistently at version creation time across save/revert routes: manual prose saves produce `source = "manual_authoring"` and reverts produce `source = "revert"` with a `reverted_to_version_id` field pointing to the version that was restored. This enables truthful revert-lineage resolution in provenance endpoints: a revert that restores an AI-composed version inherits AI authorship rather than being mislabelled as human-authored.
 - `compareVersionId` resets to the active version when the user switches between chapters/packets, and also resets if the selected version no longer exists in the current version list.
@@ -114,6 +115,10 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 - Mode hydration avoids marking fallback assumptions as fully hydrated canonical mode truth.
 - Editor rendering blocks guided editing when required source/editor contracts are invalid or missing.
 - Governance badges treat unknown freshness/reconcile/severity values as warning-level urgency.
+- Orchestrator preferred-provider routing misses are now surfaced on step records (warning detail retained in execution truth) instead of silently downgrading to task routing with no trace.
+- Golden Path analytics remains non-blocking, but analytics write failures now surface as explicit run warnings rather than being silently swallowed.
+- AI layer defaults now require explicit mock intent (`AILayerConfig.mode` defaults to `real`; `StageConfig.fallback_to_mock` defaults to `False`), real mode no longer auto-registers mock fallback, and missing prompt definitions in real mode fail explicitly instead of silently using generic inline prompts.
+- Governance persistence and pipeline analytics loading now expose explicit load-health states (absent vs loaded vs partial vs corrupt/unreadable) with warnings so corrupt state is not silently represented as clean empty state.
 
 ### Project-context and state authority behavior
 - Project context resolution avoids treating string-only provisional project context as fully resolved project records.

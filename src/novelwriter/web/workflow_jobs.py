@@ -30,6 +30,18 @@ def _load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _load_json_with_health(path: Path) -> tuple[dict[str, Any], str]:
+    if not path.exists():
+        return {}, "absent"
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}, "corrupt"
+    if not isinstance(payload, dict):
+        return {}, "invalid_root"
+    return payload, "loaded"
+
+
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
@@ -204,7 +216,7 @@ def execute_locked_spec_job(
     spec_run = PreparedSpecRun.model_validate(spec_run_payload)
 
     state_path = _workflow_state_path(checkpoint_dir, run_id)
-    existing_state = _load_json(state_path)
+    existing_state, existing_state_health = _load_json_with_health(state_path)
     resolved_queue_mode = queue_mode if queue_mode is not None else existing_state.get("queue_mode")
     resolved_execution_mode = execution_mode or existing_state.get("execution_mode") or "unknown"
     resolved_runtime_origin = (
@@ -229,10 +241,12 @@ def execute_locked_spec_job(
         _append_event(checkpoint_dir, run_id, "workflow_progress", payload)
 
         session_path = _session_path(checkpoint_dir, run_id)
-        session = _load_json(session_path)
+        session, session_health = _load_json_with_health(session_path)
         session["status"] = "running"
         session["updated_at"] = _now()
         session["result"] = progress_result.model_dump(mode="json")
+        session["session_state_health"] = session_health
+        payload["workflow_state_health"] = existing_state_health
         _write_json(session_path, session)
 
     result = runner.complete_from_locked_spec(spec_run, progress_callback=_persist_progress)
@@ -249,10 +263,12 @@ def execute_locked_spec_job(
     _append_event(checkpoint_dir, run_id, "workflow_completed", final_payload)
 
     session_path = _session_path(checkpoint_dir, run_id)
-    session = _load_json(session_path)
+    session, session_health = _load_json_with_health(session_path)
     session["status"] = "completed" if result.success else "failed"
     session["updated_at"] = _now()
     session["result"] = result.model_dump(mode="json")
+    session["session_state_health"] = session_health
+    final_payload["workflow_state_health"] = existing_state_health
     _write_json(session_path, session)
 
     return {"run_id": run_id, "success": result.success, "status": final_payload["status"]}

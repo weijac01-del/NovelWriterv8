@@ -42,7 +42,7 @@ class StageConfig(BaseModel):
     max_tokens: int = Field(default=4096, ge=1)
     top_p: float = Field(default=1.0, ge=0.0, le=1.0)
     fallback_to_mock: bool = Field(
-        default=True,
+        default=False,
         description="Whether to fall back to mock provider on failure.",
     )
     output_parser: str = Field(
@@ -80,6 +80,14 @@ class InferenceRecord(BaseModel):
     output_tokens: int = Field(default=0, description="Tokens in the response.")
     total_tokens: int = Field(default=0, description="Total tokens consumed.")
     cost_estimate_usd: float = Field(default=0.0, description="Estimated cost in USD.")
+    audit_persisted: bool = Field(
+        default=True,
+        description="Whether inference audit record persistence completed successfully.",
+    )
+    audit_persistence_error: str | None = Field(
+        default=None,
+        description="Persistence failure detail when audit_persisted is false.",
+    )
     timestamp: str = Field(
         default_factory=lambda: datetime.now(tz=UTC).isoformat(),
         description="ISO 8601 timestamp.",
@@ -146,7 +154,7 @@ class AILayerConfig(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    mode: AIMode = Field(default=AIMode.mock, description="Execution mode.")
+    mode: AIMode = Field(default=AIMode.real, description="Execution mode.")
     default_model: str = Field(
         default="gpt-4o-mini",
         description="Default model when stage config does not specify one.",

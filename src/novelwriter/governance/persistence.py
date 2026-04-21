@@ -16,6 +16,8 @@ import os
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from pydantic import BaseModel, ConfigDict, Field
+
 if TYPE_CHECKING:
     from .propagation_engine import ImpactPropagationEngine
 
@@ -46,12 +48,17 @@ class GovernancePersistenceAdapter:
         self._data_dir = data_dir or _default_data_dir()
         self._project_dir = self._data_dir / project_id
         self._state_file = self._project_dir / "governance_state.json"
+        self._last_load_status = GovernanceLoadStatus(state="uninitialized")
+
+    @property
+    def last_load_status(self) -> GovernanceLoadStatus:
+        return self._last_load_status
 
     # ------------------------------------------------------------------
     # Public API
     # ------------------------------------------------------------------
 
-    def load_into(self, engine: ImpactPropagationEngine) -> None:
+    def load_into(self, engine: ImpactPropagationEngine) -> GovernanceLoadStatus:
         """Load persisted state into *engine*, if a state file exists.
 
         Restores both the dependency graph edges and the engine state
@@ -59,18 +66,24 @@ class GovernancePersistenceAdapter:
         full governance context survives process restarts.
         """
         if not self._state_file.exists():
-            return
+            self._last_load_status = GovernanceLoadStatus(state="absent")
+            return self._last_load_status
         try:
             raw = json.loads(self._state_file.read_text(encoding="utf-8"))
-        except Exception:  # noqa: BLE001 — corrupt file; start fresh
-            return
+        except Exception as exc:  # noqa: BLE001
+            self._last_load_status = GovernanceLoadStatus(
+                state="corrupt",
+                warnings=[f"Failed to parse governance state JSON: {exc}"],
+            )
+            return self._last_load_status
 
         # --- 1. Restore dependency graph edges ---
-        for edata in raw.get("dependency_edges", []):
+        warnings: list[str] = []
+        for index, edata in enumerate(raw.get("dependency_edges", [])):
             try:
                 engine._graph.add_edge(DependencyEdge.model_validate(edata))
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as exc:  # noqa: BLE001
+                warnings.append(f"Invalid dependency edge[{index}] skipped: {exc}")
 
         # --- 2. Restore engine state ---
         reports = raw.get("impact_reports", {})
@@ -80,18 +93,25 @@ class GovernancePersistenceAdapter:
         for report_id, rdata in reports.items():
             try:
                 engine._impact_reports[report_id] = ImpactReport.model_validate(rdata)
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as exc:  # noqa: BLE001
+                warnings.append(f"Invalid impact report '{report_id}' skipped: {exc}")
 
         for record_id, rdata in records.items():
             try:
                 engine._reconcile_records[record_id] = ReconcileRecord.model_validate(rdata)
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as exc:  # noqa: BLE001
+                warnings.append(f"Invalid reconcile record '{record_id}' skipped: {exc}")
 
         for record_id, meta in record_meta.items():
             if isinstance(meta, list) and len(meta) == 2:  # type: ignore[arg-type]
                 engine._record_meta[record_id] = (meta[0], meta[1])
+            else:
+                warnings.append(f"Invalid record_meta '{record_id}' skipped: expected [state, ts].")
+        self._last_load_status = GovernanceLoadStatus(
+            state="partial" if warnings else "loaded",
+            warnings=warnings,
+        )
+        return self._last_load_status
 
     def save_from(self, engine: ImpactPropagationEngine) -> None:
         """Persist current *engine* state (graph edges + engine records) to disk."""
@@ -111,3 +131,10 @@ class GovernancePersistenceAdapter:
         }
 
         self._state_file.write_text(json.dumps(state, indent=2), encoding="utf-8")
+
+
+class GovernanceLoadStatus(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    state: str
+    warnings: list[str] = Field(default_factory=list)

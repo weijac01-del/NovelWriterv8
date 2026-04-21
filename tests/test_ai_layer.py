@@ -47,7 +47,7 @@ class TestModels:
         sc = StageConfig(stage_name="drafting", model_id="gpt-4o-mini", prompt_id="drafting")
         assert sc.temperature == 0.7
         assert sc.max_tokens == 4096
-        assert sc.fallback_to_mock is True
+        assert sc.fallback_to_mock is False
         assert sc.output_parser == "text"
 
     def test_stage_config_custom(self):
@@ -102,7 +102,7 @@ class TestModels:
 
     def test_ai_layer_config_defaults(self):
         cfg = AILayerConfig()
-        assert cfg.mode == AIMode.mock
+        assert cfg.mode == AIMode.real
         assert cfg.default_model == "gpt-4o-mini"
         assert cfg.persist_records is True
         assert cfg.timeout_seconds == 120
@@ -353,9 +353,9 @@ class TestAIExecutor:
 
     def test_create_with_defaults(self):
         executor = AIExecutor()
-        assert executor.config.mode == AIMode.mock
+        assert executor.config.mode == AIMode.real
         assert len(executor.providers) >= 1
-        assert "mock-ai" in executor.providers.list_ids()
+        assert "github-models" in executor.providers.list_ids()
 
     def test_create_with_mock_mode(self):
         config = AILayerConfig(mode=AIMode.mock)
@@ -363,11 +363,11 @@ class TestAIExecutor:
         assert executor.providers.get_default().provider_id == "mock-ai"
 
     def test_create_with_real_mode(self):
-        """In real mode, both github-models and mock-ai should be registered."""
+        """In real mode, only the real provider should be auto-registered."""
         config = AILayerConfig(mode=AIMode.real)
         executor = AIExecutor(config)
         assert "github-models" in executor.providers.list_ids()
-        assert "mock-ai" in executor.providers.list_ids()
+        assert "mock-ai" not in executor.providers.list_ids()
 
     def test_create_with_offline_mode(self):
         config = AILayerConfig(mode=AIMode.offline)
@@ -450,9 +450,9 @@ class TestAIExecutor:
         assert "drafting" in summary.stage_breakdown
         assert "planning" in summary.stage_breakdown
 
-    def test_prompt_not_found_uses_fallback(self):
-        """If a prompt_id is not in the registry, executor uses inline fallback."""
-        config = AILayerConfig(mode=AIMode.mock, persist_records=False)
+    def test_prompt_not_found_fails_in_real_mode(self):
+        """Missing prompt IDs fail in real mode instead of silently falling back."""
+        config = AILayerConfig(mode=AIMode.real, persist_records=False)
         executor = AIExecutor(config)
         sc = StageConfig(
             stage_name="custom_stage",
@@ -460,7 +460,7 @@ class TestAIExecutor:
             prompt_id="nonexistent_prompt",
         )
         record = executor.run_stage(sc, variables={"key": "value"})
-        assert record.status == InferenceStatus.success
+        assert record.status == InferenceStatus.inference_failure
 
     def test_persist_records_to_disk(self, tmp_path: Path):
         config = AILayerConfig(

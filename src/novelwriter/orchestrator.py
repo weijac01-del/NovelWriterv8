@@ -522,12 +522,13 @@ class ExecutionEngine:
         attempts = 0
         last_error: str | None = None
         step_started = self._timestamp()
+        routing_warning: str | None = None
 
         while attempts <= step_def.retry_limit:
             attempts += 1
             t0 = time.monotonic()
             try:
-                provider = self._resolve_provider(step_def)
+                provider, routing_warning = self._resolve_provider(step_def)
                 prompt = self._render_prompt(step_def.prompt_template, context)
                 response: ProviderResponse = provider.generate(prompt, step_def.task_type)
                 elapsed = time.monotonic() - t0
@@ -545,6 +546,7 @@ class ExecutionEngine:
                     provider_used=response.provider_id,
                     token_count=response.tokens_used,
                     cost_estimate=response.cost_estimate,
+                    error_message=routing_warning,
                 )
             except Exception as exc:  # noqa: BLE001
                 last_error = f"Attempt {attempts}: {exc}"
@@ -562,17 +564,24 @@ class ExecutionEngine:
     # -- provider resolution ------------------------------------------------
 
     def _resolve_provider(self, step_def: StepDefinition):
-        """Return the provider for *step_def*, honouring preferences.
+        """Return provider + routing warning for *step_def*.
 
-        Falls back to task-based routing when the preferred provider is
-        not registered.
+        Preferred-provider misses are surfaced as routing warnings so
+        execution semantics never downgrade silently.
         """
+        warning: str | None = None
         if step_def.provider_preference:
             try:
-                return self._registry.get(step_def.provider_preference)
-            except KeyError:
-                pass
-        return self._registry.get_best_for_task(step_def.task_type)
+                return self._registry.get(step_def.provider_preference), warning
+            except KeyError as exc:
+                warning = (
+                    "Preferred provider "
+                    f"'{step_def.provider_preference}' unavailable; "
+                    f"used task routing for '{step_def.task_type}'."
+                )
+                last_error = str(exc)
+                warning = f"{warning} Registry detail: {last_error}"
+        return self._registry.get_best_for_task(step_def.task_type), warning
 
     # -- prompt rendering ---------------------------------------------------
 

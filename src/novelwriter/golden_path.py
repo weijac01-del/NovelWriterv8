@@ -356,6 +356,7 @@ class GoldenPathResult(BaseModel):
     export: ExportBundle | None = None
     success: bool = False
     error: str | None = None
+    warnings: list[str] = Field(default_factory=list)
 
 
 class PreparedConceptRun(BaseModel):
@@ -2605,12 +2606,16 @@ class GoldenPathRunner:
             publish_progress()
 
         # Record pipeline analytics (best-effort)
+        analytics_warning: str | None = None
         try:
             analytics_dir = self.output_dir or Path.cwd()
             analytics = PipelineAnalytics(data_dir=analytics_dir)
             analytics.record_run(result)
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as exc:  # noqa: BLE001
+            analytics_warning = f"Pipeline analytics degraded: {exc}"
+
+        if analytics_warning:
+            result = result.model_copy(update={"warnings": [*result.warnings, analytics_warning]})
 
         return result
 
@@ -2937,12 +2942,16 @@ class GoldenPathRunner:
             )
 
         # Record pipeline analytics (best-effort, never blocks the pipeline)
+        analytics_warning: str | None = None
         try:
             analytics_dir = self.output_dir or Path.cwd()
             analytics = PipelineAnalytics(data_dir=analytics_dir)
             analytics.record_run(result)
-        except Exception:  # noqa: BLE001 — analytics must not break the pipeline
-            pass
+        except Exception as exc:  # noqa: BLE001 — analytics must not break the pipeline
+            analytics_warning = f"Pipeline analytics degraded: {exc}"
+
+        if analytics_warning:
+            result = result.model_copy(update={"warnings": [*result.warnings, analytics_warning]})
 
         return result
 
