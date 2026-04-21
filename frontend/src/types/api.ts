@@ -1512,3 +1512,78 @@ export interface GovernedFrameworkRegistry {
   frameworks: GovernedFrameworkEntry[];
   legacy_id_map: Record<string, string>;
 }
+
+// ---------------------------------------------------------------------------
+// Composition infrastructure — first-class types for AI chapter composition
+// initiated from Planning Studio (ADR 0003, docs 13-15).
+// ---------------------------------------------------------------------------
+
+/** Request body for POST /api/planning-studio/compose-chapter. */
+export interface ComposeChapterRequest {
+  /** Chapter to compose.  Must belong to the project. */
+  chapter_id: string;
+  /** Optional note recorded in the composition run audit trail. */
+  initiator_note?: string | null;
+}
+
+/**
+ * Response from POST /api/planning-studio/compose-chapter.
+ *
+ * A failed gateway check or composition error is returned as a 200 response
+ * with status: "failed".  The chapter draft is not modified on failure.
+ */
+export interface ComposeChapterResponse {
+  run_id: string;
+  snapshot_id: string;
+  project_id: string;
+  chapter_id: string;
+  /** Terminal status of the composition run. */
+  status: 'succeeded' | 'failed';
+  /** Resulting chapter draft version ID — populated on success, null on failure. */
+  chapter_draft_version_id: string | null;
+  operation_receipt_id: string;
+  initiated_at: string;
+  completed_at: string;
+  /** Error detail if status is "failed", otherwise null. */
+  error: string | null;
+}
+
+/** Immutable snapshot of upstream document versions captured at compose initiation. */
+export interface CompositionSnapshotRecord {
+  document_type: 'composition_snapshot';
+  snapshot_id: string;
+  project_id: string;
+  chapter_id: string;
+  created_at: string;
+  initiated_by: string;
+  blueprint_revision_id: string | null;
+  planning_packet_revision_id: string | null;
+  workflow_mode: string | null;
+  /** Pack IDs selected at snapshot time, keyed by pack family. */
+  pack_references: Record<string, string>;
+  description: string;
+}
+
+/**
+ * Record of one Chapter Composition run.
+ *
+ * Returned by GET /api/planning-studio/compose-runs/{run_id}, augmented with
+ * the associated snapshot.
+ */
+export interface CompositionRunRecord {
+  document_type: 'composition_run';
+  run_id: string;
+  snapshot_id: string;
+  project_id: string;
+  chapter_id: string;
+  operation_family: 'chapter_composition';
+  status: 'succeeded' | 'failed';
+  chapter_draft_version_id: string | null;
+  operation_receipt_id: string;
+  initiated_at: string;
+  completed_at: string;
+  error: string | null;
+  /** Full snapshot record embedded for convenience. */
+  snapshot: CompositionSnapshotRecord | null;
+}
+

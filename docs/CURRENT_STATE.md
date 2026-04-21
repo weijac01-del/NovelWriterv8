@@ -11,9 +11,9 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 
 ## Last verified
 
-- Branch: codex/complete-full-pre-ai-alignment-implementation
-- Verified on: 2026-04-19
-- Basis: direct repo inspection of `frontend/src`, `src/novelwriter`, `src/novelwriter/library_content`, `src/novelwriter/repair/precedents.py`, `tests/test_content_pipeline.py`, `tests/test_library_content.py`, `tests/test_repair_precedent_planner.py`, `tests/test_web_app.py`, and active docs.
+- Branch: copilot/implement-serial-backbone-infrastructure
+- Verified on: 2026-04-21
+- Basis: direct repo inspection of `frontend/src`, `src/novelwriter`, `src/novelwriter/models.py`, `src/novelwriter/web/app.py`, `tests/test_web_app.py`, and active docs.
 
 ## What is true now
 
@@ -42,11 +42,32 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 
 ### Planning Studio implementation truth
 - Planning Studio is implemented as list-plus-editor planning workflow.
-- Planning Studio is the future initiation surface for Compose Chapter and Flow Through. Disabled-but-present "Compose Chapter" and "Flow Through" affordances are shown in the Chapter Packet editor with clear explanatory text that these require Blueprint lock and will be enabled in the AI phase. This is an honest ownership posture, not fake functionality.
+- Planning Studio is the **canonical and only** initiation surface for Compose Chapter (ADR 0003). The backend composition endpoint `POST /api/planning-studio/compose-chapter` is live and enforces this contract. The Compose Chapter UI affordance in the Chapter Packet editor remains present-but-disabled with explanatory text until the full upstream gate conditions are met.
 - Canonical live planning types are present as editable planning documents: Chapter Packets, Scene Cards, Sequence Notes, Planning Notes.
 - Chapter Packets are treated as operational drafting briefs; lighter planning note types remain bounded to planning use.
 - Planning completeness/readiness semantics are type-aware with tighter semantic boundaries: Chapter Packets require non-trivial title AND >50 words of notes to be "ready" (title-only is "in_progress"); Scene Cards require scene intent/purpose content (title-only is "not_started"); Planning Notes surface a bounded-scope note when content exceeds 2000 words.
 - Chapter Packet AI-import controls are explicitly disabled in-product during the pre-AI alignment phase to prevent misleading non-operational AI affordances. Backend V2 planning import routes (`/api/planning/v2/*`) are backend-operational but intentionally not exposed in writer-facing UI during pre-AI alignment; the backend handlers perform prompt generation, import mapping/validation, and commit logic while Planning Studio exposes no writer-facing AI affordances and remains manual-only.
+
+### Composition infrastructure implementation truth (first-pass serial backbone)
+
+- **New first-class schema entities** are defined in `src/novelwriter/models.py`:
+  - `CompositionSnapshotRecord` — immutable upstream-state capture taken at compose initiation.
+  - `CompositionRunRecord` — record of one Chapter Composition operation family 2 run (ADR 0003).
+  - `AIOperationReceiptRecord` — immutable receipt for any AI operation that produces or modifies manuscript text.
+  - `ManuscriptProvenanceBlockRecord` — immutable authorship record for a manuscript text range.
+  - All four are registered in `SCHEMA_MODEL_REGISTRY`.
+
+- **Backend composition endpoint (canonical initiation path)**:
+  - `POST /api/planning-studio/compose-chapter?project_id=<PROJECT_ID>` — initiates Chapter Composition. Enforces Blueprint lock, planning approval, and predraft gates. On success, creates all four first-class records (snapshot, run, receipt, provenance block) and lands the result as a new `ai_composition`-sourced chapter draft version in the normal chapter-draft/version system. On gate failure or composition error, records a `failed` run and receipt and returns a 200 response with `status: "failed"` — never a misleading 409 or fake success path.
+  - `GET /api/planning-studio/compose-runs/{run_id}?project_id=<PROJECT_ID>` — retrieves a composition run record with its embedded snapshot. Enforces project membership (403 if mismatched, 404 if absent).
+  - Implementation: `src/novelwriter/web/app.py` functions `_compose_chapter_from_planning_studio`, `_build_composition_snapshot`, `_save_composition_run`, `_load_composition_run`, `_load_composition_snapshot`, and helpers.
+
+- **Frontend shared contracts**:
+  - `ComposeChapterRequest`, `ComposeChapterResponse`, `CompositionSnapshotRecord`, `CompositionRunRecord` are defined in `frontend/src/types/api.ts`.
+  - `composeChapter(projectId, body)` and `getComposeRun(runId, projectId)` are defined in `frontend/src/api/client.ts`.
+
+- **Not yet implemented as part of this slice**: Flow Through / refresh (family 3), stale queue, automatic edit migration, partial-chapter composition, compose-chapter button enablement in Planning Studio UI, Writing Studio deep-link provenance panel UI.
+
 
 ### Writing Studio implementation truth
 - Writing Studio edits chapter prose/chapter drafts and does not expose normal editable Blueprint/Planning controls.

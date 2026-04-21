@@ -59,6 +59,9 @@ import type {
   ChildDocumentExportReadiness,
   GovernedSurfaceBundle,
   GovernedFrameworkRegistry,
+  ComposeChapterRequest,
+  ComposeChapterResponse,
+  CompositionRunRecord,
 } from '../types/api';
 
 import type { ChildDocumentType } from '../types/api';
@@ -1134,3 +1137,45 @@ export const v2GeneratePrompt = async (
     }),
   });
 };
+
+// ---------------------------------------------------------------------------
+// Planning Studio — Chapter Composition (first-pass serial backbone)
+// ADR 0003 / docs 13-15
+// ---------------------------------------------------------------------------
+
+/**
+ * Initiate a Chapter Composition run from Planning Studio.
+ *
+ * Planning Studio is the only canonical surface that may start composition.
+ * A failed gateway check or composition error is returned as a successful HTTP
+ * response with ``status: "failed"`` and an ``error`` field — never a hard
+ * HTTP error — so callers can always inspect the run record.
+ */
+export const composeChapter = (
+  projectId: string,
+  body: ComposeChapterRequest,
+): Promise<ComposeChapterResponse> => {
+  const endpoint = withProjectQuery('/api/planning-studio/compose-chapter', projectId);
+  return request<ComposeChapterResponse>(endpoint, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+};
+
+/**
+ * Retrieve a composition run record with its embedded snapshot.
+ *
+ * Returns the full run record plus the snapshot captured at initiation.
+ * Fails with 404 if the run does not exist or does not belong to the project.
+ */
+export const getComposeRun = (
+  runId: string,
+  projectId: string,
+): Promise<CompositionRunRecord> => {
+  const endpoint = withProjectQuery(
+    `/api/planning-studio/compose-runs/${encodeURIComponent(runId)}`,
+    projectId,
+  );
+  return request<CompositionRunRecord>(endpoint);
+};
+

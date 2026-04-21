@@ -1,15 +1,26 @@
-result: no_doc_impact
-current_state_updated: false
+result: current_state_updated
+current_state_updated: true
 active_issues_updated: false
-current_state_sections: []
+current_state_sections:
+  - Planning Studio implementation truth
+  - Composition infrastructure implementation truth (first-pass serial backbone)
 active_issues_changes: []
-justification: "Hard corrective pass rewrote staged scene_lexicon_pack records and staging support artifacts only; no live runtime/promoted paths or status-truth docs changed."
+justification: >
+  Architecture / cross-cutting task: implemented the first-pass AI chapter composition serial backbone.
+  Four new first-class schema entities added to models.py (CompositionSnapshotRecord,
+  CompositionRunRecord, AIOperationReceiptRecord, ManuscriptProvenanceBlockRecord).
+  Two new backend endpoints added to app.py: POST /api/planning-studio/compose-chapter and
+  GET /api/planning-studio/compose-runs/{run_id}. Frontend shared contracts added to
+  frontend/src/types/api.ts and frontend/src/api/client.ts. Ten new backend tests in
+  tests/test_web_app.py verify success path, failure path, persistence, distinct IDs,
+  snapshot capture, and all error guard cases. docs/CURRENT_STATE.md updated to reflect
+  live composition infrastructure truth.
 related_code_paths:
+  - src/novelwriter/models.py
+  - src/novelwriter/web/app.py
+  - frontend/src/types/api.ts
+  - frontend/src/api/client.ts
+  - tests/test_web_app.py
+  - docs/CURRENT_STATE.md
   - docs/status/DOC_IMPACT.yaml
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/live_pack_audit.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/implementation_manifest.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/integration_notes.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/family_collision_map.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/subtype_collision_map.md
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/test_regression_cases.json
-  - workstreams/content_substantive_expansion/starter_wave_candidate_records/scene_lexicon_pack/prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack
+

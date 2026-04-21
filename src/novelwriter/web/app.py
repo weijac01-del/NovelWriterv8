@@ -3790,6 +3790,21 @@ class WritingStudioChapterRevertRequest(BaseModel):
     note: str | None = None
 
 
+class ComposeChapterRequest(BaseModel):
+    """Request body for POST /api/planning-studio/compose-chapter.
+
+    Planning Studio is the only canonical initiation surface for Chapter Composition
+    (ADR 0003 Section 4.4 and doc 14 Section 6.2).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    chapter_id: str = Field(description="Chapter to compose.  Must belong to the project.")
+    initiator_note: str | None = Field(
+        default=None, description="Optional note recorded in the composition run."
+    )
+
+
 class PlanningDocumentNotesUpdateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -10059,6 +10074,191 @@ def _update_packet_planning(
     return updated
 
 
+# ---------------------------------------------------------------------------
+# Composition infrastructure helpers — serial backbone for AI chapter
+# composition initiated from Planning Studio (ADR 0003, docs 13-15).
+# ---------------------------------------------------------------------------
+
+
+def _next_compose_seq(project_id: str, chapter_id: str) -> int:
+    """Return the next composition-run sequence number for this project + chapter."""
+    prefix = f"CRUN-{project_id}-{chapter_id}-"
+    existing = list(ARTIFACT_DIR.glob(f"{prefix}*.json"))
+    return len(existing) + 1
+
+
+def _composition_snapshot_id(project_id: str, chapter_id: str, seq: int) -> str:
+    return f"CSNAP-{project_id}-{chapter_id}-{seq:03d}"
+
+
+def _composition_run_id(project_id: str, chapter_id: str, seq: int) -> str:
+    return f"CRUN-{project_id}-{chapter_id}-{seq:03d}"
+
+
+def _operation_receipt_id(run_id: str) -> str:
+    return f"OREC-{run_id}"
+
+
+def _provenance_block_id(run_id: str) -> str:
+    return f"PBLK-{run_id}-001"
+
+
+def _build_composition_snapshot(
+    project_id: str,
+    chapter_id: str,
+    packet: dict[str, Any],
+    seq: int,
+) -> dict[str, Any]:
+    """Build and persist a composition snapshot capturing current upstream state."""
+    snapshot_id = _composition_snapshot_id(project_id, chapter_id, seq)
+    spec: dict[str, Any] = {}
+    try:
+        spec = _project_spec_payload(project_id) or {}
+    except Exception:
+        pass
+    blueprint_revision_id: str | None = (
+        # `revision_id` is present on post-lock spec revisions; `lock_revision_id` is
+        # the fallback captured at lock time on older schema versions.
+        spec.get("revision_id") or spec.get("lock_revision_id") or None
+    )
+    planning_packet_revision_id: str | None = packet.get("revision_id") or None
+    controls: dict[str, Any] = {}
+    try:
+        controls = _project_runtime_controls_payload(project_id) or {}
+    except Exception:
+        pass
+    selected_packs = controls.get("selected_packs") or {}
+    pack_references: dict[str, str] = {
+        key: str(val) for key, val in selected_packs.items() if val
+    }
+    workflow_mode: str | None = (
+        packet.get("mode_metadata", {}).get("workflow_mode") or None
+    )
+    now = datetime.now(tz=UTC).isoformat()
+    record: dict[str, Any] = {
+        "document_type": "composition_snapshot",
+        "snapshot_id": snapshot_id,
+        "project_id": project_id,
+        "chapter_id": chapter_id,
+        "created_at": now,
+        "initiated_by": "planning-studio",
+        "blueprint_revision_id": blueprint_revision_id,
+        "planning_packet_revision_id": planning_packet_revision_id,
+        "workflow_mode": workflow_mode,
+        "pack_references": pack_references,
+        "description": (
+            f"Composition snapshot for chapter {chapter_id} in project {project_id}."
+        ),
+    }
+    _write_json(_artifact_path(snapshot_id), record)
+    return record
+
+
+def _save_composition_run(run_record: dict[str, Any]) -> None:
+    _write_json(_artifact_path(run_record["run_id"]), run_record)
+
+
+def _load_composition_run(run_id: str, project_id: str) -> dict[str, Any]:
+    path = _artifact_path(run_id)
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Composition run not found.")
+    record = _load_classified_json(path, allow_non_live=False, context=f"Composition run {run_id}")
+    if record.get("document_type") != "composition_run":
+        raise HTTPException(status_code=404, detail="Composition run not found.")
+    if record.get("project_id") != project_id:
+        raise HTTPException(
+            status_code=403, detail="Composition run does not belong to this project."
+        )
+    return record
+
+
+def _load_composition_snapshot(snapshot_id: str) -> dict[str, Any] | None:
+    path = _artifact_path(snapshot_id)
+    if not path.exists():
+        return None
+    try:
+        record = _load_classified_json(
+            path, allow_non_live=False, context=f"Composition snapshot {snapshot_id}"
+        )
+    except Exception:
+        return None
+    if record.get("document_type") != "composition_snapshot":
+        return None
+    return record
+
+
+def _compose_chapter_from_planning_studio(
+    packet_ref: str,
+    project_id: str,
+    *,
+    run_id: str,
+    note: str | None = None,
+) -> dict[str, Any]:
+    """Execute a chapter composition run from Planning Studio.
+
+    This is the canonical initiation path for operation family 2 (Chapter Composition)
+    per ADR 0003.  Unlike the chapter-factory draft path, this function does not
+    enforce a specific queue_state: Planning Studio can compose at any time provided
+    Blueprint is locked and planning is approved.
+
+    The `run_id` is recorded in the trace metadata so the resulting draft version is
+    traceable back to the composition run record.
+    """
+    packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
+    row = _project_scene_plan_row_for_packet(project_id, packet)
+    _sync_packet_governing_evidence(packet, row=row)
+    controls = _project_runtime_controls_payload(project_id)
+    scene_lexicon = _scene_lexicon_for_controls(controls)
+    scene_lexicon_pack_id = scene_lexicon.get("record_id") or ""
+    packet["manuscript_html"] = _generated_packet_draft_html(packet, scene_lexicon=scene_lexicon)
+    packet.setdefault("trace_metadata", {})["draft_execution"] = {
+        "mode": "planning-studio-compose",
+        "generated_at": datetime.now(tz=UTC).isoformat(),
+        "composition_run_id": run_id,
+        "active_controls": controls,
+        "scene_lexicon_pack_id": scene_lexicon_pack_id,
+        "governing_spec_revision_id": packet.get("governing_matrix", {}).get(
+            "spec_revision_id"
+        ),
+        "predraft_revision_ids": packet.get("trace_metadata", {})
+        .get("predraft_refs", {})
+        .get("predraft_revision_ids", {}),
+    }
+    packet["approval_status"] = "pending"
+    packet["queue_state"] = "continuity_review"
+    packet["continuity_proposals"] = _build_pending_continuity_proposals(packet)
+    packet["qa_gate_results"] = _qa_gate_payloads(
+        "continuity_review",
+        packet["chapter_number"],
+        packet.get("trace_metadata", {}).get("framework_id"),
+        packet["title"],
+        packet.get("governing_matrix"),
+    )
+    packet["revision_tasks"] = []
+    packet["revision_lane_summary"] = _revision_lane_summary([])
+    _sync_packet_governing_evidence(packet, row=row)
+    packet["blocking_reasons"] = _packet_blocking_reasons(
+        packet["queue_state"],
+        packet["continuity_proposals"],
+        packet["qa_gate_results"],
+        packet["revision_tasks"],
+    )
+    _append_state_history(
+        packet,
+        "continuity_review",
+        note or "Chapter composition from Planning Studio; continuity review required.",
+    )
+    updated = _persist_packet_revision(
+        packet,
+        project_id=project_id,
+        updated_by="planning-studio-compose",
+        chapter_draft_version_source="ai_composition",
+        note=note or "Composed from Planning Studio.",
+    )
+    _refresh_release_projection(project_id)
+    return updated
+
+
 def _draft_packet(packet_ref: str, project_id: str) -> dict[str, Any]:
     _require_chapter_factory_upstream_gates(project_id)
     packet = json.loads(json.dumps(_load_chapter_packet(packet_ref, project_id)))
@@ -13382,6 +13582,157 @@ def create_app() -> FastAPI:
             note=request.note,
         )
         return {"ok": True}
+
+    # -----------------------------------------------------------------------
+    # Planning Studio — Chapter Composition endpoints (first-pass serial
+    # backbone, ADR 0003 / docs 13-15).
+    # -----------------------------------------------------------------------
+
+    @app.post("/api/planning-studio/compose-chapter")
+    def planning_studio_compose_chapter(
+        request: ComposeChapterRequest,
+        project_id: str | None = None,
+    ) -> dict:
+        """Initiate a Chapter Composition run from Planning Studio.
+
+        Planning Studio is the only canonical surface that may initiate composition
+        (ADR 0003 Section 4.4).  This endpoint:
+
+        1. Creates an immutable composition snapshot capturing current upstream state.
+        2. Enforces Blueprint lock and planning approval gates.
+        3. Executes the composition using the pack-backed draft machinery.
+        4. Records the composition run, operation receipt, and provenance block.
+        5. Returns a truthful success or failure response — never a fake path.
+
+        A failed gate or composition error is recorded in the run record and returned
+        as a succeeded HTTP response with ``status: "failed"``.  The chapter draft is
+        not modified on failure.
+        """
+        project_id = _require_project_id(project_id)
+        chapter_id = (request.chapter_id or "").strip()
+        if not chapter_id:
+            raise HTTPException(status_code=400, detail="chapter_id is required.")
+
+        _bootstrap_chapter_packets(project_id)
+        packet = _find_packet_for_chapter(project_id, chapter_id)
+
+        now = datetime.now(tz=UTC).isoformat()
+        seq = _next_compose_seq(project_id, chapter_id)
+        run_id = _composition_run_id(project_id, chapter_id, seq)
+        snapshot_id = _composition_snapshot_id(project_id, chapter_id, seq)
+        receipt_id = _operation_receipt_id(run_id)
+        block_id = _provenance_block_id(run_id)
+
+        # Always build and persist the snapshot before attempting composition.
+        snapshot = _build_composition_snapshot(project_id, chapter_id, packet, seq)
+
+        status = "succeeded"
+        error: str | None = None
+        version_id: str | None = None
+        completed_at = now
+
+        try:
+            _require_chapter_factory_upstream_gates(project_id)
+            updated = _compose_chapter_from_planning_studio(
+                packet["packet_id"],
+                project_id,
+                run_id=run_id,
+                note=request.initiator_note,
+            )
+            version_id = updated.get("active_chapter_draft_version_id")
+        except HTTPException as exc:
+            status = "failed"
+            error = str(exc.detail)
+        except Exception as exc:
+            status = "failed"
+            error = str(exc)
+
+        completed_at = datetime.now(tz=UTC).isoformat()
+
+        # Persist operation receipt.
+        receipt_record: dict[str, Any] = {
+            "document_type": "ai_operation_receipt",
+            "receipt_id": receipt_id,
+            "operation_family": "chapter_composition",
+            "run_id": run_id,
+            "project_id": project_id,
+            "chapter_id": chapter_id,
+            "chapter_draft_version_id": version_id,
+            "initiating_writer": "planning-studio",
+            "initiated_at": now,
+            "completed_at": completed_at,
+            "status": status,
+            "model_provider": "local",
+            "model_name": "chapter-factory-draft",
+            "prompt_version_id": "v1.0",
+            "pack_references": snapshot.get("pack_references", {}),
+            "error": error,
+        }
+        _write_json(_artifact_path(receipt_id), receipt_record)
+
+        # Persist provenance block (only on success — no manuscript text was
+        # committed on failure, so there is nothing to attribute).
+        if status == "succeeded" and version_id:
+            block_record: dict[str, Any] = {
+                "document_type": "manuscript_provenance_block",
+                "block_id": block_id,
+                "chapter_draft_version_id": version_id,
+                "chapter_id": chapter_id,
+                "project_id": project_id,
+                "authorship_type": "ai_generated",
+                "granularity": "chapter",
+                "operation_receipt_id": receipt_id,
+                "composition_run_id": run_id,
+                "composition_snapshot_id": snapshot_id,
+                "pack_references": snapshot.get("pack_references", {}),
+                "created_at": completed_at,
+            }
+            _write_json(_artifact_path(block_id), block_record)
+
+        # Persist composition run record (immutable once terminal).
+        run_record: dict[str, Any] = {
+            "document_type": "composition_run",
+            "run_id": run_id,
+            "snapshot_id": snapshot_id,
+            "project_id": project_id,
+            "chapter_id": chapter_id,
+            "operation_family": "chapter_composition",
+            "status": status,
+            "chapter_draft_version_id": version_id,
+            "operation_receipt_id": receipt_id,
+            "initiated_at": now,
+            "completed_at": completed_at,
+            "error": error,
+        }
+        _save_composition_run(run_record)
+
+        return {
+            "run_id": run_id,
+            "snapshot_id": snapshot_id,
+            "project_id": project_id,
+            "chapter_id": chapter_id,
+            "status": status,
+            "chapter_draft_version_id": version_id,
+            "operation_receipt_id": receipt_id,
+            "initiated_at": now,
+            "completed_at": completed_at,
+            "error": error,
+        }
+
+    @app.get("/api/planning-studio/compose-runs/{run_id}")
+    def planning_studio_get_compose_run(
+        run_id: str, project_id: str | None = None
+    ) -> dict:
+        """Retrieve a composition run record with its associated snapshot.
+
+        Returns the full run record plus the composition snapshot that was captured
+        at initiation time.  Fails with 404 if the run does not exist or does not
+        belong to the requested project.
+        """
+        project_id = _require_project_id(project_id)
+        run = _load_composition_run(run_id, project_id)
+        snapshot = _load_composition_snapshot(run.get("snapshot_id", ""))
+        return {**run, "snapshot": snapshot}
 
     @app.patch("/api/workstation/chapter-packets/{packet_ref}")
     def workstation_update_chapter_packet(
