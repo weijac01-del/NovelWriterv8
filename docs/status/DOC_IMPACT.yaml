@@ -6,15 +6,8 @@ current_state_sections:
   - "Writing Studio implementation truth"
 active_issues_changes: []
 justification: >
-  Writing Studio refresh-review behavior was materially corrected: review state is
-  now chapter-scoped and explicitly cleared/finished, review preflight reads are
-  target-chapter scoped, and review provenance now compares both prior and refreshed
-  version contexts via version-scoped read contracts. CURRENT_STATE was updated
-  to reflect this repaired implementation truth.
+  This follow-up only updates Planning Studio V2 integration tests to match
+  already-documented current behavior (writer-facing V2 import controls remain
+  intentionally hidden during pre-AI alignment). No implementation truth changed.
 related_code_paths:
-  - frontend/src/pages/WorkstationPage.tsx
-  - frontend/src/api/client.ts
-  - frontend/src/types/api.ts
-  - frontend/src/test/workstation-page.test.tsx
-  - docs/CURRENT_STATE.md
-  - docs/status/DOC_IMPACT.yaml
+  - frontend/src/test/v2-planning-integration.test.tsx

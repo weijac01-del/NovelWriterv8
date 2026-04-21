@@ -63,11 +63,14 @@ import type {
   ComposeChapterResponse,
   ChapterComposeRunLookupResponse,
   CompositionRunRecord,
+  RefreshRunRecord,
+  ChapterRefreshRunLookupResponse,
   WritingStudioProvenanceSummaryResponse,
   WritingStudioProvenanceRecordsResponse,
   WritingStudioOperationReceiptResponse,
   ChapterStaleStateResponse,
   RefreshPreflightResponse,
+  PlanningStaleQueueResponse,
 } from '../types/api';
 
 import type { ChildDocumentType } from '../types/api';
@@ -1274,4 +1277,64 @@ export const getChapterComposeRun = (
     projectId,
   );
   return request<ChapterComposeRunLookupResponse>(endpoint);
+};
+
+export const refreshChapter = (
+  projectId: string,
+  body: ComposeChapterRequest,
+): Promise<ComposeChapterResponse> => {
+  const endpoint = withProjectQuery('/api/planning-studio/refresh-chapter', projectId);
+  return request<ComposeChapterResponse>(endpoint, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+};
+
+export const getRefreshPreflight = (
+  chapterId: string,
+  projectId: string,
+): Promise<RefreshPreflightResponse> => {
+  const endpoint = withProjectQuery(
+    `/api/planning-studio/chapters/${encodeURIComponent(chapterId)}/refresh-preflight`,
+    projectId,
+  );
+  return request<RefreshPreflightResponse>(endpoint);
+};
+
+export const getChapterStaleState = (
+  chapterId: string,
+  projectId: string,
+): Promise<ChapterStaleStateResponse> => {
+  const endpoint = withProjectQuery(
+    `/api/planning-studio/chapters/${encodeURIComponent(chapterId)}/stale-state`,
+    projectId,
+  );
+  return request<ChapterStaleStateResponse>(endpoint);
+};
+
+export const getPlanningStaleQueue = (projectId: string): Promise<PlanningStaleQueueResponse> => {
+  const endpoint = withProjectQuery('/api/planning-studio/stale-queue', projectId);
+  return request<PlanningStaleQueueResponse>(endpoint);
+};
+
+export const getRefreshRun = (
+  runId: string,
+  projectId: string,
+): Promise<RefreshRunRecord> => {
+  const endpoint = withProjectQuery(
+    `/api/planning-studio/refresh-runs/${encodeURIComponent(runId)}`,
+    projectId,
+  );
+  return request<RefreshRunRecord>(endpoint);
+};
+
+export const getChapterRefreshRun = (
+  chapterId: string,
+  projectId: string,
+): Promise<ChapterRefreshRunLookupResponse> => {
+  const endpoint = withProjectQuery(
+    `/api/planning-studio/chapters/${encodeURIComponent(chapterId)}/refresh-run`,
+    projectId,
+  );
+  return request<ChapterRefreshRunLookupResponse>(endpoint);
 };

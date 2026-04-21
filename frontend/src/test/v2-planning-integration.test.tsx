@@ -1,12 +1,12 @@
 /**
  * V2 Planning Studio integration tests — Wave 1 Chapter Packets.
  *
- * Tests that the V2 import and prompt-generation components are mounted
- * and reachable in the live Planning Studio ChapterPacketEditorPanel.
+ * Tests that backend V2 helpers remain available while writer-facing
+ * V2 import controls stay intentionally hidden in Planning Studio UI.
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { PlanningHubPage } from '../pages/PlanningHubPage';
@@ -96,6 +96,12 @@ vi.mock('../api/client', () => ({
     ],
     release_state: { ready: false, approved_count: 0, total_count: 1, blockers: [] },
   }),
+  getPlanningStaleQueue: vi.fn().mockResolvedValue({ project_id: 'PROJ-001', count: 0, chapters: [] }),
+  getRefreshPreflight: vi.fn().mockResolvedValue({ requires_manual_edit_loss_warning: false, reason: 'n/a', project_id: 'PROJ-001', chapter_id: 'CH-1', packet_id: 'CHPK-001', manual_word_count: 0 }),
+  composeChapter: vi.fn(),
+  refreshChapter: vi.fn(),
+  getChapterComposeRun: vi.fn(),
+  getChapterRefreshRun: vi.fn(),
   updatePlanningRow: vi.fn().mockResolvedValue({ ok: true }),
   updateChapterPacketPlanning: vi.fn().mockResolvedValue({ ok: true }),
   updatePlanningDocumentNotes: vi.fn().mockResolvedValue({ ok: true }),
@@ -120,31 +126,25 @@ vi.mock('../hooks/useProjectHandoffState', () => ({
 }));
 
 describe('V2 Planning Studio integration — Wave 1 Chapter Packets', () => {
-  it('shows the Import from AI button in the chapter packet editor', async () => {
+  it('does not show the Import from AI button in the chapter packet editor', async () => {
     const user = userEvent.setup();
     renderWithProviders(<PlanningHubPage />);
-    // Select a chapter packet
     await user.click(await screen.findByTestId('planning-document-item-chapter-packet:CHPK-001'));
-    // V2 Import button should be visible
-    expect(screen.getByTestId('v2-import-chapter-packet')).toBeInTheDocument();
+    expect(screen.queryByTestId('v2-import-chapter-packet')).not.toBeInTheDocument();
   });
 
-  it('shows the Create Import Prompt button in the chapter packet editor', async () => {
+  it('does not show the Create Import Prompt button in the chapter packet editor', async () => {
     const user = userEvent.setup();
     renderWithProviders(<PlanningHubPage />);
     await user.click(await screen.findByTestId('planning-document-item-chapter-packet:CHPK-001'));
-    expect(screen.getByTestId('v2-generate-prompt')).toBeInTheDocument();
+    expect(screen.queryByTestId('v2-generate-prompt')).not.toBeInTheDocument();
   });
 
-  it('opens the V2 import modal when Import from AI is clicked', async () => {
+  it('does not render the V2 import modal affordance in the chapter packet editor', async () => {
     const user = userEvent.setup();
     renderWithProviders(<PlanningHubPage />);
     await user.click(await screen.findByTestId('planning-document-item-chapter-packet:CHPK-001'));
-    await user.click(screen.getByTestId('v2-import-chapter-packet'));
-    // Modal should now be open with the import dialog title
-    await waitFor(() => {
-      expect(screen.getByText(/Import Planning Data/)).toBeInTheDocument();
-    });
+    expect(screen.queryByText(/Import Planning Data/i)).not.toBeInTheDocument();
   });
 
   it('commit button is disabled for non-acceptable review artifacts', async () => {

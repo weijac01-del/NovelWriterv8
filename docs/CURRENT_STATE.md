@@ -42,7 +42,10 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 
 ### Planning Studio implementation truth
 - Planning Studio is implemented as list-plus-editor planning workflow.
-- Planning Studio is the **canonical and only** initiation surface for Compose Chapter (ADR 0003). The backend composition endpoint `POST /api/planning-studio/compose-chapter` is live and enforces this contract. The Compose Chapter UI affordance in the Chapter Packet editor remains present-but-disabled with explanatory text until the full upstream gate conditions are met.
+- Planning Studio is the **canonical and only** initiation surface for Compose Chapter (ADR 0003). The backend composition endpoint `POST /api/planning-studio/compose-chapter` is live and enforces this contract, and Planning Studio now invokes it from the Chapter Packet composition controls to launch compose runs and route successful outcomes into Writing Studio.
+- Planning Studio now renders the live stale-chapters queue from `GET /api/planning-studio/stale-queue?project_id=<PROJECT_ID>` and surfaces impacted / stale / conflicting chapters, active AI version source, and changed upstream references for each queue row.
+- Planning Studio now uses chapter-scoped run recovery contracts for truthful non-clean run handling after initiation (`GET /api/planning-studio/chapters/{chapter_id}/compose-run` and `GET /api/planning-studio/chapters/{chapter_id}/refresh-run`) so initiation errors or non-clean initiation responses can recover durable run truth instead of collapsing to generic failure messaging.
+- Planning Studio now initiates Flow Through refresh from live backend contracts (`GET /api/planning-studio/chapters/{chapter_id}/refresh-preflight` and `POST /api/planning-studio/refresh-chapter`), shows backend-provided manual-edit-loss warnings before writer-triggered refresh when applicable, surfaces residual durable run states (including `committed_pending_finalization`) truthfully, and routes recoverable run outcomes into Writing Studio via backend `writing_studio_path`.
 - Canonical live planning types are present as editable planning documents: Chapter Packets, Scene Cards, Sequence Notes, Planning Notes.
 - Chapter Packets are treated as operational drafting briefs; lighter planning note types remain bounded to planning use.
 - Planning completeness/readiness semantics are type-aware with tighter semantic boundaries: Chapter Packets require non-trivial title AND >50 words of notes to be "ready" (title-only is "in_progress"); Scene Cards require scene intent/purpose content (title-only is "not_started"); Planning Notes surface a bounded-scope note when content exceeds 2000 words.
@@ -81,6 +84,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
   - `CompositionRunRecord.status` is `'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'`.
   - `ComposeChapterResponse.version_id` is the canonical stable version identifier (not `chapter_draft_version_id`).
 
+- **Not yet implemented as part of this slice**: automatic edit migration, partial-chapter composition, batch refresh execution, Writing Studio provenance panel UI.
 - **Not yet implemented as part of this slice**: automatic edit migration, partial-chapter composition, batch refresh execution, compose-chapter button enablement in Planning Studio UI.
 
 

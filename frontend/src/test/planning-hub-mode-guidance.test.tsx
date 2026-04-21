@@ -7,9 +7,16 @@ vi.mock('../api/client', () => ({
   getArtifacts: vi.fn().mockResolvedValue({ artifacts: [] }),
   getPlanningGrid: vi.fn().mockResolvedValue({ project_id: 'PROJ-001', spec_id: '', rows: [] }),
   getChapterPackets: vi.fn().mockResolvedValue({ project_id: 'PROJ-001', spec_id: '', packets: [], release_state: { ready: false, approved_count: 0, total_count: 0, blockers: [] } }),
+  getPlanningStaleQueue: vi.fn().mockResolvedValue({ project_id: 'PROJ-001', count: 0, chapters: [] }),
+  getRefreshPreflight: vi.fn().mockResolvedValue({ requires_manual_edit_loss_warning: false, reason: 'n/a', project_id: 'PROJ-001', chapter_id: 'CH-1', packet_id: 'PKT-1', manual_word_count: 0 }),
+  composeChapter: vi.fn(),
+  refreshChapter: vi.fn(),
+  getChapterComposeRun: vi.fn(),
+  getChapterRefreshRun: vi.fn(),
   bootstrapChapterPackets: vi.fn(),
   updatePlanningRow: vi.fn(),
   updateChapterPacketPlanning: vi.fn(),
+  updatePlanningDocumentNotes: vi.fn(),
 }));
 
 vi.mock('../hooks/useResolvedProject', () => ({

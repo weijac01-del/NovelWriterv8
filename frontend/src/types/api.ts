@@ -1729,3 +1729,72 @@ export interface CompositionRunRecord {
 export interface ChapterComposeRunLookupResponse extends CompositionRunRecord {
   lookup_mode: 'running' | 'latest_terminal';
 }
+
+export interface RefreshRunRecord {
+  document_type: 'composition_run';
+  run_id: string;
+  snapshot_id: string;
+  project_id: string;
+  chapter_id: string;
+  packet_id: string | null;
+  operation_family: 'chapter_refresh';
+  status: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'committed_pending_finalization';
+  version_id: string | null;
+  operation_receipt_id: string;
+  initiated_at: string;
+  completed_at: string | null;
+  error: string | null;
+  writing_studio_path: string | null;
+  snapshot: CompositionSnapshotRecord | null;
+}
+
+export interface ChapterRefreshRunLookupResponse extends RefreshRunRecord {
+  lookup_mode: 'running' | 'latest_terminal';
+}
+
+export interface RefreshPreflightResponse {
+  project_id: string;
+  chapter_id: string;
+  packet_id: string;
+  requires_manual_edit_loss_warning: boolean;
+  manual_word_count: number;
+  manual_added_words?: number;
+  active_version_source?: 'manual_authoring' | 'ai_composition' | 'ai_refresh' | 'revert' | string;
+  active_version_id?: string | null;
+  ai_base_version_id?: string | null;
+  reason: string;
+}
+
+export interface ChapterStaleStateResponse {
+  project_id: string;
+  chapter_id: string;
+  packet_id: string;
+  state: 'fresh' | 'impacted' | 'stale' | 'conflicting';
+  active_version: ChapterDraftVersionRecord | null;
+  changes: Array<{
+    key: string;
+    previous: string;
+    current: string;
+    impact: 'fresh' | 'impacted' | 'stale' | 'conflicting' | string;
+  }>;
+  current_upstream_versions: Record<string, string>;
+}
+
+export interface PlanningStaleQueueChapter {
+  chapter_id: string;
+  packet_id: string;
+  chapter_number: number;
+  title: string;
+  state: 'impacted' | 'stale' | 'conflicting';
+  active_version_id: string | null;
+  active_version_source: 'ai_composition' | 'ai_refresh' | string;
+  changes: ChapterStaleStateResponse['changes'];
+  queue_state: ChapterPacket['queue_state'];
+  approval_status: ChapterPacket['approval_status'];
+}
+
+export interface PlanningStaleQueueResponse {
+  project_id: string;
+  count: number;
+  chapters: PlanningStaleQueueChapter[];
+}
