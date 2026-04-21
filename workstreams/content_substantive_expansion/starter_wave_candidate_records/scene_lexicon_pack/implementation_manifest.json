@@ -1,12 +1,11 @@
 {
-  "manifest_version": "10.5-scene-lexicon-parity-truth-pass",
+  "manifest_version": "10.5-repo-truth-parity-pass",
   "package": "scene_lexicon_pack",
-  "status": "parity_truth_established",
+  "status": "parity_established_readiness_withheld",
   "record_count": 100,
-  "pass_type": "scene_lexicon_repo_truth_and_parity_pass",
-  "objective": "Establish staged/live parity truth and verify material difference for 100/100 records while keeping readiness withheld",
+  "pass_type": "repo_truth_and_parity_pass",
+  "objective": "establish exact repo truth for scene_lexicon_pack and eliminate ambiguity about staged-vs-live parity",
   "final_rewrite_completed": true,
-  "staged_live_parity_verified": true,
   "promotion_readiness": false,
   "integration_readiness": false,
   "human_review_required": true,
@@ -17,22 +16,38 @@
     "field_authoring_guide",
     "validator_design",
     "gold_exemplars",
-    "live_pack_audit.json"
+    "record_parity_classification"
   ],
   "parity_summary": {
-    "conclusion": "100/100 staged records are materially different from live library records",
-    "material_difference_basis": "Staged records incorporate specific scene causality and field-level architecture divergence that is absent in the current live pack."
+    "total_records": 100,
+    "materially_different": 100,
+    "identical": 0,
+    "missing_live": 0,
+    "missing_staged": 0
   },
-  "readiness_posture": {
-    "readiness": "withheld",
-    "reason": "Final rewrite is complete and parity truth is established, but readiness remains withheld pending independent validator rerun and manual audit for collision deltas.",
-    "unresolved_items": [
-      "Independent validator rerun to confirm rule compliance",
-      "Manual audit to confirm editorial distinctive quality"
+  "post_rewrite_summary": {
+    "record_count": 100,
+    "unresolved_blockers": [
+      "independent validator rerun pending",
+      "manual quality audit pending"
+    ],
+    "notes": [
+      "Repo-truth pass confirmed all 100 records in staged prepared_source_tree are materially different from live records.",
+      "Integration/promotion readiness remains withheld pending independent validator remeasure and human review."
     ]
   },
-  "notes": [
-    "This pass successfully established the ground truth that the 100 staged records are materially different from the live pack.",
-    "No integration or promotion should occur until the validator rerun and manual audit are complete."
+  "support_files_updated": [
+    "live_pack_audit.json",
+    "implementation_manifest.json",
+    "integration_notes.md",
+    "family_collision_map.md",
+    "subtype_collision_map.md",
+    "test_regression_cases.json",
+    "record_parity_classification.md",
+    "prepared_source_tree/libraries/editorial_packs/scene_lexicon_pack/**"
+  ],
+  "readiness_notes": [
+    "Staged source is materially updated (100/100).",
+    "Readiness remains withheld (fail-open) until validator rerun and manual audit reconfirm separation quality."
   ]
 }

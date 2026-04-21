@@ -5,10 +5,6 @@ This validator is designed to fail the two defect classes that mattered in the m
 - **same-severity cross-category shell reuse**
 
 It must also fail open whenever the evidence is close enough that an integration agent would otherwise have to rediscover the defect class manually.
-It now also emits explicit failures when:
-- the **severity label changed but the repair posture did not**
-- the **defect category changed but the repair logic did not**
-- **matrix-style noun-swapped pack behavior** persists across categories
 
 ## Normalization
 
@@ -184,16 +180,10 @@ Examples the validator is expected to reject:
 - the pre-fix PR #3 `PREC-DICT-HIGH-PUBLIC-V1` / `PREC-CONTR-HIGH-PUBLIC-V1` pair
 - the pre-fix PR #3 `PREC-RELN-MEDIUM-HOLDING-V1` / `PREC-WORLD-MEDIUM-HOLDING-V1` pair
 - the pre-fix PR #3 `PREC-CONT-HIGH2-CASCADE-V1` / `PREC-CONT-MEDIUM-HOLDING-V1` pair
-- a severity relabel that keeps the same repair posture
-- a category relabel that keeps the same repair logic
-- matrix-style noun-swapped template reuse across categories
 - any reused escalation scaffold
 - any reused validation-check scaffold
-- any reused repair-implication scaffold
-- any reused downstream-use scaffold
 - any reused provenance template scaffold
 - any reused linked-construct rationale scaffold
-- any promoted runtime summary/cue pair that collides and must fail open
 
 These are covered in `test_regression_cases.json` and exercised by `tests/test_repair_precedent_validator.py`.
 

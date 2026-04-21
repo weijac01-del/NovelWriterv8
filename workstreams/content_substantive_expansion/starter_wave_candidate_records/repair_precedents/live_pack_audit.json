@@ -3108,51 +3108,5 @@
       "when_regeneration_is_required": 0.375,
       "when_surgical_fix_is_enough": 0.321
     }
-  ],
-  "staged_live_parity": {
-    "result": "identical",
-    "comparison_scope": "prepared_source_tree/libraries/repair_precedents vs libraries/repair_precedents (excluding promoted_runtime)",
-    "comparison_method": "record-for-record file path and full-text equality",
-    "prepared_record_count": 50,
-    "live_record_count": 50,
-    "prepared_sha256": "28cd89f1515a826e6a4e2f18dee99808c917d287249306a2b2a4dbf2396ad739",
-    "live_sha256": "28cd89f1515a826e6a4e2f18dee99808c917d287249306a2b2a4dbf2396ad739",
-    "matching_relative_paths": true,
-    "differing_relative_paths": [],
-    "live_source_replacement_required": false
-  },
-  "validator_readiness": {
-    "status": "pack-local-validator-implemented",
-    "implemented_rules": [
-      "same-category cross-severity template reuse rejection",
-      "same-severity cross-category template reuse rejection",
-      "boilerplate escalation-rule reuse rejection",
-      "boilerplate validation-check reuse rejection",
-      "boilerplate repair-implication reuse rejection",
-      "boilerplate downstream-use reuse rejection",
-      "boilerplate provenance-template reuse rejection",
-      "boilerplate linked-construct/rationale reuse rejection",
-      "severity-label-changed-but-repair-posture-did-not failure",
-      "defect-category-changed-but-repair-logic-did-not failure",
-      "matrix-style noun-swapped pack behavior failure",
-      "runtime summary/cue fail-open collision checks"
-    ],
-    "shared_wiring_remaining": [
-      "Shared validator orchestration entrypoints remain intentionally untouched for the later central integration pass."
-    ]
-  },
-  "test_readiness": {
-    "status": "pack-local-regression-ready",
-    "pack_local_pytest": "tests/test_repair_precedent_validator.py",
-    "regression_case_count": 12,
-    "runtime_regression_case_count": 1,
-    "shared_wiring_remaining": [
-      "Shared integration tests remain intentionally untouched for the later central integration pass."
-    ]
-  },
-  "remaining_central_integration_work": [
-    "Central pass can treat this pack as parity-confirmed rather than source-replacement work unless a shared surface introduces a new issue.",
-    "Central pass still needs to wire shared orchestration/test surfaces that were blocked here."
-  ],
-  "live_source_replacement_required_later": false
+  ]
 }

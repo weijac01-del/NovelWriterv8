@@ -1,13 +1,9 @@
 {
-  "audit_version": "10.5-scene-lexicon-parity-truth-pass",
-  "scope": "scene_lexicon_pack_staged_live_parity_audit",
+  "audit_version": "10.5-repo-truth-parity-pass",
+  "scope": "scene_lexicon_pack_staged_vs_live_parity",
   "record_count": 100,
-  "method": "verification of material difference between staged source and live library records; confirmation of hotspot resolution",
-  "parity_summary": {
-    "staged_records_audited": 100,
-    "materially_different_count": 100,
-    "conclusion": "100/100 staged records are materially different from live records"
-  },
+  "parity_summary": "100/100 records materially different; 0/100 identical; 0 missing live; 0 missing staged. See record_parity_classification.md for details.",
+  "method": "record-for-record content comparison between staged prepared_source_tree and live library_content",
   "required_fields_audited": [
     "definition",
     "narrative_function",
@@ -20,53 +16,59 @@
     "downstream_uses",
     "provenance.notes"
   ],
-  "hotspot_resolution_status": [
+  "inherited_hotspot_rewrite_results": [
     {
       "pair": [
         "SLX-CERM-FALSE-REASSURANCE-V1",
         "SLX-TRNS-FALSE-REASSURANCE-V1"
       ],
-      "result": "field architecture split confirmed in staged"
+      "similarity_after": 0.25,
+      "result": "field architecture split"
     },
     {
       "pair": [
         "SLX-CERM-PUBLIC-MASKING-V1",
         "SLX-TRNS-PUBLIC-MASKING-V1"
       ],
-      "result": "field architecture split confirmed in staged"
+      "similarity_after": 0.369,
+      "result": "field architecture split"
     },
     {
       "pair": [
         "SLX-CERM-SURVEILLANCE-HANDOFF-V1",
         "SLX-TRNS-SURVEILLANCE-HANDOFF-V1"
       ],
-      "result": "field architecture split confirmed in staged"
+      "similarity_after": 0.379,
+      "result": "field architecture split"
     },
     {
       "pair": [
         "SLX-CERM-BAD-NEWS-WAIT-V1",
         "SLX-TRNS-BAD-NEWS-WAIT-V1"
       ],
-      "result": "field architecture split confirmed in staged"
+      "similarity_after": 0.397,
+      "result": "field architecture split"
     },
     {
       "pair": [
         "SLX-CERM-URGENT-INSTRUCTION-V1",
         "SLX-TRNS-URGENT-INSTRUCTION-V1"
       ],
-      "result": "field architecture split confirmed in staged"
+      "similarity_after": 0.382,
+      "result": "field architecture split"
     },
     {
       "pair": [
         "SLX-CERM-AFTERSHOCK-TRIAGE-V1",
         "SLX-CERM-FORCED-CONFESSION-V1"
       ],
-      "result": "same-family subtype-shell split confirmed in staged"
+      "similarity_after": 0.391,
+      "result": "same-family subtype-shell split"
     }
   ],
   "readiness": {
     "integration_readiness": false,
     "promotion_readiness": false,
-    "reason": "Parity truth established (100/100 materially different); readiness withheld pending independent validator rerun and final manual review."
+    "reason": "100/100 records confirmed materially update in staged source; readiness remains withheld until independent validator rerun confirms collision deltas."
   }
 }
