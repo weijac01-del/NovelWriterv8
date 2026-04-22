@@ -1869,9 +1869,28 @@ export interface BatchRefreshRunRecord {
   targets: BatchRefreshTargetRecord[];
 }
 
-/** Response from GET /api/planning-studio/batch-refresh-run (project-scoped recovery). */
-export interface ProjectBatchRefreshRunLookupResponse extends BatchRefreshRunRecord {
+export interface BatchRefreshPreflightRow {
+  chapter_id: string;
+  packet_id: string | null;
+  eligible: boolean;
+  reasons: string[];
+}
+
+export interface BatchRefreshPreflightResponse {
+  project_id: string;
+  requested_chapter_ids: string[];
+  eligible_chapter_ids: string[];
+  ineligible_chapter_ids: string[];
+  rows: BatchRefreshPreflightRow[];
+}
+
+export interface BatchRefreshLaunchResponse {
+  run: BatchRefreshRunRecord;
+}
+
+export interface BatchRefreshRunLookupResponse {
   lookup_mode: 'running' | 'latest_terminal';
+  run: BatchRefreshRunRecord;
 }
 
 export interface BatchRefreshReviewContext {

@@ -11,7 +11,7 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 
 ## Last verified
 
-- Branch: copilot/implement-serial-backbone-infrastructure
+- Branch: work
 - Verified on: 2026-04-22
 - Basis: direct repo inspection of `frontend/src`, `src/novelwriter`, `src/novelwriter/models.py`, `src/novelwriter/web/app.py`, `tests/test_web_app.py`, and active docs.
 - Includes: batch refresh (multi-chapter Flow Through) milestone implementation
@@ -105,7 +105,13 @@ Use it for what is live now. Do not use it as architecture canon or historical a
   - `CompositionRunRecord.status` is `'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled'`.
   - `ComposeChapterResponse.version_id` is the canonical stable version identifier (not `chapter_draft_version_id`).
 
-- **Still deferred**: automatic edit migration, partial-chapter composition/refresh, surgical propagation, and cross-chapter coherence regeneration. Batch refresh execution/recovery/review is live for the first-pass full-chapter Flow Through model only.
+- **Batch Flow Through (first-pass multi-chapter refresh) is now implemented with explicit batch contracts**:
+  - `POST /api/planning-studio/refresh-chapters/preflight` performs inspection-only eligibility checks and returns mixed eligible/ineligible rows with reasons.
+  - `POST /api/planning-studio/refresh-chapters` hard-rejects unknown/ineligible chapter IDs (no silent filtering), executes launchable targets only, and persists a distinct parent batch run (`BRRUN-*`) plus one target record per launched chapter.
+  - `GET /api/planning-studio/batch-refresh-runs/{run_id}` returns full run-with-targets retrieval shape.
+  - `GET /api/planning-studio/batch-refresh-run` returns project-scoped active/latest lookup with explicit `lookup_mode`.
+  - Parent batch status is truthful (`succeeded`, `failed`, `partially_succeeded`) from per-target outcomes; failed targets do not mutate active chapter truth because target execution delegates to existing no-mutation-on-failure single refresh behavior.
+- **Still deferred as part of this slice**: automatic edit migration, partial-chapter composition, cross-chapter coherence regeneration, and surgical propagation.
 - Deferred capabilities are explicitly surfaced in Planning Studio copy: Flow Through remains full-chapter replace/regenerate and does not imply automatic manual-edit migration; partial-chapter composition is called out as deferred.
 
 

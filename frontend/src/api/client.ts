@@ -65,12 +65,10 @@ import type {
   CompositionRunRecord,
   RefreshRunRecord,
   ChapterRefreshRunLookupResponse,
-  BatchRefreshPreflightRequest,
-  BatchRefreshPreflightResponse,
-  BatchRefreshLaunchRequest,
-  BatchRefreshLaunchResponse,
   BatchRefreshRunRecord,
-  ProjectBatchRefreshRunLookupResponse,
+  BatchRefreshLaunchResponse,
+  BatchRefreshPreflightResponse,
+  BatchRefreshRunLookupResponse,
   WritingStudioProvenanceSummaryResponse,
   WritingStudioProvenanceRecordsResponse,
   WritingStudioOperationReceiptResponse,
@@ -1345,50 +1343,6 @@ export const getChapterRefreshRun = (
   return request<ChapterRefreshRunLookupResponse>(endpoint);
 };
 
-// -----------------------------------------------------------------------
-// Batch Refresh (Multi-chapter Flow Through) API
-// -----------------------------------------------------------------------
-
-/**
- * Check batch refresh eligibility and warnings for multiple chapters.
- *
- * Returns per-chapter eligibility, manual-edit-loss warnings, and
- * aggregated confirmation requirements before batch execution.
- */
-export const getBatchRefreshPreflight = (
-  projectId: string,
-  chapterIds: string[],
-): Promise<BatchRefreshPreflightResponse> => {
-  const endpoint = withProjectQuery('/api/planning-studio/refresh-chapters/preflight', projectId);
-  return request<BatchRefreshPreflightResponse>(endpoint, {
-    method: 'POST',
-    body: JSON.stringify({ chapter_ids: chapterIds } satisfies BatchRefreshPreflightRequest),
-  });
-};
-
-/**
- * Execute batch refresh (Flow Through) across multiple chapters.
- *
- * Creates one parent batch run, executes refresh per target chapter,
- * and returns per-target success/failure truth with entry path.
- */
-export const launchBatchRefresh = (
-  projectId: string,
-  chapterIds: string[],
-  note?: string,
-): Promise<BatchRefreshLaunchResponse> => {
-  const endpoint = withProjectQuery('/api/planning-studio/refresh-chapters', projectId);
-  return request<BatchRefreshLaunchResponse>(endpoint, {
-    method: 'POST',
-    body: JSON.stringify({ chapter_ids: chapterIds, note } satisfies BatchRefreshLaunchRequest),
-  });
-};
-
-export const batchRefreshChapters = launchBatchRefresh;
-
-/**
- * Retrieve a batch refresh run by ID with all target details.
- */
 export const getBatchRefreshRun = (
   runId: string,
   projectId: string,
@@ -1400,14 +1354,31 @@ export const getBatchRefreshRun = (
   return request<BatchRefreshRunRecord>(endpoint);
 };
 
-/**
- * Project-scoped recovery: returns active running batch or latest terminal batch.
- *
- * Use this to recover batch state when a launch POST response was lost.
- */
 export const getProjectBatchRefreshRun = (
   projectId: string,
-): Promise<ProjectBatchRefreshRunLookupResponse> => {
+): Promise<BatchRefreshRunLookupResponse> => {
   const endpoint = withProjectQuery('/api/planning-studio/batch-refresh-run', projectId);
-  return request<ProjectBatchRefreshRunLookupResponse>(endpoint);
+  return request<BatchRefreshRunLookupResponse>(endpoint);
+};
+
+export const preflightRefreshChapters = (
+  projectId: string,
+  chapterIds: string[],
+): Promise<BatchRefreshPreflightResponse> => {
+  const endpoint = withProjectQuery('/api/planning-studio/refresh-chapters/preflight', projectId);
+  return request<BatchRefreshPreflightResponse>(endpoint, {
+    method: 'POST',
+    body: JSON.stringify({ chapter_ids: chapterIds }),
+  });
+};
+
+export const refreshChapters = (
+  projectId: string,
+  chapterIds: string[],
+): Promise<BatchRefreshLaunchResponse> => {
+  const endpoint = withProjectQuery('/api/planning-studio/refresh-chapters', projectId);
+  return request<BatchRefreshLaunchResponse>(endpoint, {
+    method: 'POST',
+    body: JSON.stringify({ chapter_ids: chapterIds }),
+  });
 };

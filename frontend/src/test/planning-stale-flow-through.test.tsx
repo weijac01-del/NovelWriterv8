@@ -131,6 +131,48 @@ vi.mock('../api/client', () => ({
     error: null,
     writing_studio_path: '/workstation?chapter_id=CH-1&refresh_run_id=RRUN-1&focus=provenance',
   }),
+  preflightRefreshChapters: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    requested_chapter_ids: ['CH-1'],
+    eligible_chapter_ids: ['CH-1'],
+    ineligible_chapter_ids: [],
+    rows: [{ chapter_id: 'CH-1', packet_id: 'CHPK-1', eligible: true, reasons: [] }],
+  }),
+  refreshChapters: vi.fn().mockResolvedValue({
+    run: {
+      document_type: 'batch_refresh_run',
+      run_id: 'BRRUN-1',
+      project_id: 'PROJ-001',
+      operation_family: 'batch_chapter_refresh',
+      status: 'succeeded',
+      initiated_at: '2026-04-21T00:00:00Z',
+      completed_at: '2026-04-21T00:00:01Z',
+      requested_chapter_ids: ['CH-1'],
+      requested_packet_ids: ['CHPK-1'],
+      target_ids: ['BRTGT-1'],
+      target_count: 1,
+      succeeded_count: 1,
+      failed_count: 0,
+      successful_targets: ['CH-1'],
+      failed_targets: [],
+      targets: [{
+        document_type: 'batch_refresh_target',
+        target_id: 'BRTGT-1',
+        run_id: 'BRRUN-1',
+        project_id: 'PROJ-001',
+        requested_order_index: 0,
+        chapter_id: 'CH-1',
+        packet_id: 'CHPK-1',
+        status: 'succeeded',
+        version_id: 'CDV-3',
+        operation_receipt_id: 'OREC-3',
+        prior_version_id: 'CDV-2',
+        compare_version_id: 'CDV-2',
+        writing_studio_path: '/workstation?chapter_id=CH-1&refresh_run_id=RRUN-1&compare_to=CDV-2',
+        error: null,
+      }],
+    },
+  }),
   getChapterComposeRun: vi.fn().mockResolvedValue({
     run_id: 'CRUN-1',
     snapshot_id: 'CSNAP-1',
@@ -690,5 +732,27 @@ describe('Planning Studio stale queue and Flow Through', () => {
 
     await waitFor(() => expect(vi.mocked(getChapterComposeRun)).toHaveBeenCalledWith('CH-1', 'PROJ-001'));
     await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
+  });
+
+  it('batch launches with only eligible chapters from latest preflight result', async () => {
+    const { preflightRefreshChapters, refreshChapters } = await import('../api/client');
+    vi.mocked(preflightRefreshChapters).mockResolvedValueOnce({
+      project_id: 'PROJ-001',
+      requested_chapter_ids: ['CH-1', 'CH-2'],
+      eligible_chapter_ids: ['CH-1'],
+      ineligible_chapter_ids: ['CH-2'],
+      rows: [
+        { chapter_id: 'CH-1', packet_id: 'CHPK-1', eligible: true, reasons: [] },
+        { chapter_id: 'CH-2', packet_id: 'CHPK-2', eligible: false, reasons: ['Chapter is not AI-composed or AI-refreshed.'] },
+      ],
+    } as never);
+    const user = userEvent.setup();
+    renderWithProviders(<PlanningHubPage />);
+
+    await user.click(await screen.findByLabelText('Select CH-1 for batch Flow Through'));
+    await user.click(screen.getByRole('button', { name: 'Batch Flow Through selected' }));
+
+    await waitFor(() => expect(vi.mocked(preflightRefreshChapters)).toHaveBeenCalled());
+    await waitFor(() => expect(vi.mocked(refreshChapters)).toHaveBeenCalledWith('PROJ-001', ['CH-1']));
   });
 });
