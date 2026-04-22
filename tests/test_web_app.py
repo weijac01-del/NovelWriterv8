@@ -2959,6 +2959,12 @@ def test_ai_draft_and_regenerate_write_truthful_version_sources(tmp_path: Path):
 
     bootstrap = client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params)
     assert bootstrap.status_code == 200
+    reviewed = client.patch(
+        "/api/workstation/checkpoints/planning",
+        params=ws_params,
+        json={"status": "approved", "note": "Planning is approved for chapter production."},
+    )
+    assert reviewed.status_code == 200
 
     drafted = client.post(
         "/api/workstation/chapter-packets/CHPK-ARCHIVE-003/draft",
@@ -4045,6 +4051,265 @@ def test_batch_refresh_parent_partial_success_truth(tmp_path: Path):
     assert loaded["failed_count"] == 1
     assert loaded["successful_targets"] == ["CH-201", "CH-203"]
     assert loaded["failed_targets"] == ["CH-202"]
+
+
+def _prepare_batch_refresh_stale_chapters(client: TestClient, monkeypatch):
+    import novelwriter.web.app as app_module
+
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/demo/seed").status_code == 200
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+    selected = chapters[:2]
+    for chapter in selected:
+        response = client.post(
+            "/api/planning-studio/compose-chapter",
+            params=ws_params,
+            json={"chapter_id": chapter["chapter_id"]},
+        )
+        assert response.status_code == 200
+        assert response.json()["status"] == "succeeded"
+
+    original_context = app_module._project_governing_context
+
+    def changed_context(project_id: str):
+        context = original_context(project_id)
+        context["governed_revision"] = "SPEC-BATCH-STALE-001"
+        context["predraft_refs"] = dict(context["predraft_refs"])
+        structure = dict(context["predraft_refs"]["structure_model"])
+        structure["revision_id"] = "STRUCT-BATCH-STALE-001"
+        context["predraft_refs"]["structure_model"] = structure
+        controls = dict(context["runtime_controls"])
+        selected_packs = dict(controls.get("selected_packs") or {})
+        selected_packs["voice_pack_id"] = "VP-BATCH-STALE-001"
+        controls["selected_packs"] = selected_packs
+        context["runtime_controls"] = controls
+        return context
+
+    monkeypatch.setattr(app_module, "_project_governing_context", changed_context)
+    planning_grid = client.get("/api/workstation/planning-grid", params=ws_params).json()
+    row_id = planning_grid["rows"][0]["id"]
+    assert (
+        client.patch(
+            f"/api/workstation/planning-grid/{row_id}",
+            params=ws_params,
+            json={"notes": "Trigger batch stale-state sync"},
+        ).status_code
+        == 200
+    )
+    return ws_params, selected
+
+
+def test_batch_refresh_preflight_route_preserves_order_and_unknown_truth(
+    tmp_path: Path, monkeypatch
+):
+    client = _build_client(tmp_path)
+    ws_params, selected = _prepare_batch_refresh_stale_chapters(client, monkeypatch)
+    requested = [selected[1]["chapter_id"], "CH-DOES-NOT-EXIST", selected[0]["chapter_id"]]
+
+    response = client.post(
+        "/api/planning-studio/refresh-chapters/preflight",
+        params=ws_params,
+        json={"chapter_ids": requested},
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["requested_chapter_ids"] == requested
+    assert [item["chapter_id"] for item in body["chapter_preflights"]] == requested
+    assert body["eligible_chapter_ids"] == [selected[1]["chapter_id"], selected[0]["chapter_id"]]
+    assert body["eligible_count"] == 2
+    assert body["ineligible_count"] == 1
+    assert body["ineligible"][0]["chapter_id"] == "CH-DOES-NOT-EXIST"
+
+
+def test_batch_refresh_rejects_duplicate_requested_chapters(tmp_path: Path, monkeypatch):
+    client = _build_client(tmp_path)
+    ws_params, selected = _prepare_batch_refresh_stale_chapters(client, monkeypatch)
+    chapter_id = selected[0]["chapter_id"]
+
+    response = client.post(
+        "/api/planning-studio/refresh-chapters/preflight",
+        params=ws_params,
+        json={"chapter_ids": [chapter_id, chapter_id]},
+    )
+
+    assert response.status_code == 400
+    assert "Duplicate chapter_ids" in response.json()["detail"]
+
+
+def test_batch_refresh_launch_retrieval_recovery_and_mixed_truth(
+    tmp_path: Path, monkeypatch
+):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    ws_params, selected = _prepare_batch_refresh_stale_chapters(client, monkeypatch)
+    first_chapter = selected[0]
+    second_chapter = selected[1]
+    second_packet_id = second_chapter["packet_id"]
+    before = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+    second_before = next(
+        chapter for chapter in before if chapter["chapter_id"] == second_chapter["chapter_id"]
+    )
+    second_active_before = second_before["active_version_id"]
+
+    original_prepare = app_module._prepare_packet_for_refresh
+
+    def fail_second_target(packet_ref: str, project_id: str, **kwargs):
+        if packet_ref == second_packet_id:
+            raise HTTPException(status_code=409, detail="Forced target failure.")
+        return original_prepare(packet_ref, project_id, **kwargs)
+
+    monkeypatch.setattr(app_module, "_prepare_packet_for_refresh", fail_second_target)
+
+    launch = client.post(
+        "/api/planning-studio/refresh-chapters",
+        params=ws_params,
+        json={"chapter_ids": [first_chapter["chapter_id"], second_chapter["chapter_id"]]},
+    )
+
+    assert launch.status_code == 200
+    body = launch.json()
+    assert body["run_id"].startswith("BRRUN-")
+    assert body["snapshot"]["snapshot_scope"] == "project"
+    assert body["status"] == "partially_succeeded"
+    assert body["writing_studio_path"]
+    assert f"batch_refresh_run_id={body['run_id']}" in body["writing_studio_path"]
+    assert body["successful_targets"] == [first_chapter["chapter_id"]]
+    assert body["failed_targets"] == [second_chapter["chapter_id"]]
+    assert [target["chapter_id"] for target in body["targets"]] == [
+        first_chapter["chapter_id"],
+        second_chapter["chapter_id"],
+    ]
+    success_target, failed_target = body["targets"]
+    assert success_target["status"] == "succeeded"
+    assert success_target["prior_version_id"] == success_target["compare_version_id"]
+    assert success_target["version_id"]
+    assert success_target["operation_receipt_id"]
+    assert failed_target["status"] == "failed"
+    assert failed_target["version_id"] is None
+    assert "Forced target failure" in failed_target["error"]
+
+    retrieved = client.get(
+        f"/api/planning-studio/batch-refresh-runs/{body['run_id']}",
+        params=ws_params,
+    )
+    assert retrieved.status_code == 200
+    assert retrieved.json()["status"] == "partially_succeeded"
+    recovered = client.get("/api/planning-studio/batch-refresh-run", params=ws_params)
+    assert recovered.status_code == 200
+    assert recovered.json()["lookup_mode"] == "latest_terminal"
+    assert recovered.json()["run_id"] == body["run_id"]
+
+    other_project = client.post(
+        "/api/projects",
+        json={"title": "Wrong Project", "workflow_mode": "hybrid", "context": {}},
+    )
+    assert other_project.status_code == 200
+    wrong_project = client.get(
+        f"/api/planning-studio/batch-refresh-runs/{body['run_id']}",
+        params={"project_id": other_project.json()["project_id"]},
+    )
+    assert wrong_project.status_code == 403
+
+    after = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+    second_after = next(
+        chapter for chapter in after if chapter["chapter_id"] == second_chapter["chapter_id"]
+    )
+    assert second_after["active_version_id"] == second_active_before
+
+
+def test_batch_refresh_snapshot_preserves_requested_ineligible_targets(
+    tmp_path: Path, monkeypatch
+):
+    client = _build_client(tmp_path)
+    ws_params, selected = _prepare_batch_refresh_stale_chapters(client, monkeypatch)
+    requested = [selected[0]["chapter_id"], "CH-DOES-NOT-EXIST"]
+
+    launch = client.post(
+        "/api/planning-studio/refresh-chapters",
+        params=ws_params,
+        json={"chapter_ids": requested},
+    )
+
+    assert launch.status_code == 200
+    body = launch.json()
+    assert body["status"] == "partially_succeeded"
+    assert body["requested_chapter_ids"] == requested
+    assert body["requested_packet_ids"] == [selected[0]["packet_id"]]
+    assert body["snapshot"]["snapshot_scope"] == "project"
+    assert body["snapshot"]["target_chapter_ids"] == requested
+    assert body["snapshot"]["target_packet_ids"] == [selected[0]["packet_id"]]
+    assert [target["chapter_id"] for target in body["targets"]] == requested
+    assert body["targets"][0]["status"] == "succeeded"
+    assert body["targets"][1]["status"] == "failed"
+    assert body["targets"][1]["packet_id"] is None
+    assert "unavailable" in body["targets"][1]["error"].lower()
+
+    recovered = client.get("/api/planning-studio/batch-refresh-run", params=ws_params)
+    assert recovered.status_code == 200
+    assert recovered.json()["snapshot"]["target_chapter_ids"] == requested
+    assert recovered.json()["targets"][1]["status"] == "failed"
+
+
+def test_batch_refresh_committed_pending_finalization_truth(
+    tmp_path: Path, monkeypatch
+):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    ws_params, selected = _prepare_batch_refresh_stale_chapters(client, monkeypatch)
+    chapter_id = selected[0]["chapter_id"]
+    original_write_json = app_module._write_json
+
+    def fail_committed_batch_block(path: Path, data: dict):
+        if (
+            data.get("document_type") == "manuscript_provenance_block"
+            and str(data.get("block_id") or "").startswith("PBLK-BRTGT-")
+            and data.get("commit_state") == "committed"
+        ):
+            raise OSError("simulated persistent batch provenance finalization failure")
+        return original_write_json(path, data)
+
+    monkeypatch.setattr(app_module, "_write_json", fail_committed_batch_block)
+
+    launch = client.post(
+        "/api/planning-studio/refresh-chapters",
+        params=ws_params,
+        json={"chapter_ids": [chapter_id]},
+    )
+
+    assert launch.status_code == 200
+    body = launch.json()
+    assert body["status"] == "committed_pending_finalization"
+    assert body["successful_targets"] == [chapter_id]
+    assert body["failed_targets"] == []
+    assert body["targets"][0]["status"] == "committed_pending_finalization"
+    assert body["targets"][0]["version_id"]
+    assert body["writing_studio_path"]
+
+    receipt = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/operation-receipt",
+        params=ws_params,
+    )
+    assert receipt.status_code == 200
+    assert receipt.json()["operation_receipt"]["status"] == "committed_pending_finalization"
+
+    records = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/provenance-records",
+        params=ws_params,
+    )
+    assert records.status_code == 200
+    assert records.json()["provenance_records"][-1]["commit_state"] == (
+        "committed_pending_finalization"
+    )
 
 
 def test_single_chapter_run_serialization_contract_unchanged(tmp_path: Path, monkeypatch):

@@ -1671,7 +1671,10 @@ export interface CompositionSnapshotRecord {
   document_type: 'composition_snapshot';
   snapshot_id: string;
   project_id: string;
-  chapter_id: string;
+  snapshot_scope?: 'chapter' | 'project';
+  chapter_id: string | null;
+  target_chapter_ids?: string[];
+  target_packet_ids?: string[];
   created_at: string;
   initiated_by: string;
   blueprint_revision_id: string | null;
@@ -1679,6 +1682,9 @@ export interface CompositionSnapshotRecord {
   workflow_mode: string | null;
   /** Pack IDs selected at snapshot time, keyed by pack family. */
   pack_references: Record<string, string>;
+  upstream_versions?: Record<string, string>;
+  load_health?: string;
+  load_warnings?: string[];
   description: string;
 }
 
@@ -1752,77 +1758,6 @@ export interface ChapterRefreshRunLookupResponse extends RefreshRunRecord {
   lookup_mode: 'running' | 'latest_terminal';
 }
 
-export interface BatchRefreshTargetRecord {
-  document_type: 'batch_refresh_target';
-  target_id: string;
-  run_id: string;
-  project_id: string;
-  requested_order_index: number;
-  chapter_id: string;
-  packet_id: string | null;
-  status: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'committed_pending_finalization';
-  version_id: string | null;
-  operation_receipt_id: string | null;
-  prior_version_id: string | null;
-  compare_version_id: string | null;
-  writing_studio_path: string | null;
-  error: string | null;
-}
-
-export interface BatchRefreshRunRecord {
-  document_type: 'batch_refresh_run';
-  run_id: string;
-  project_id: string;
-  operation_family: 'batch_chapter_refresh';
-  status:
-    | 'queued'
-    | 'running'
-    | 'succeeded'
-    | 'failed'
-    | 'cancelled'
-    | 'partially_succeeded'
-    | 'committed_pending_finalization';
-  initiated_at: string;
-  completed_at: string | null;
-  requested_chapter_ids: string[];
-  requested_packet_ids: string[];
-  target_ids: string[];
-  target_count: number;
-  succeeded_count: number;
-  failed_count: number;
-  successful_targets: string[];
-  failed_targets: string[];
-  targets: BatchRefreshTargetRecord[];
-}
-
-export interface RefreshPreflightResponse {
-  project_id: string;
-  chapter_id: string;
-  packet_id: string;
-  requires_manual_edit_loss_warning: boolean;
-  manual_word_count: number;
-  manual_added_words?: number;
-  active_version_source?: 'manual_authoring' | 'ai_composition' | 'ai_refresh' | 'revert' | string;
-  active_version_id?: string | null;
-  ai_base_version_id?: string | null;
-  reason: string;
-}
-
-export interface ChapterStaleStateResponse {
-  project_id: string;
-  chapter_id: string;
-  packet_id: string;
-  state: 'fresh' | 'impacted' | 'stale' | 'conflicting';
-  active_version: ChapterDraftVersionRecord | null;
-  changes: Array<{
-    key: string;
-    previous: string;
-    current: string;
-    impact: 'fresh' | 'impacted' | 'stale' | 'conflicting' | string;
-  }>;
-  current_upstream_versions: Record<string, string>;
-}
-
 export interface PlanningStaleQueueChapter {
   chapter_id: string;
   packet_id: string;
@@ -1841,3 +1776,111 @@ export interface PlanningStaleQueueResponse {
   count: number;
   chapters: PlanningStaleQueueChapter[];
 }
+
+// -----------------------------------------------------------------------
+// Batch Refresh (Multi-chapter Flow Through) Types
+// -----------------------------------------------------------------------
+
+/** Request body for batch refresh preflight check. */
+export interface BatchRefreshPreflightRequest {
+  chapter_ids: string[];
+}
+
+/** Request body for batch refresh launch. */
+export interface BatchRefreshLaunchRequest {
+  chapter_ids: string[];
+  note?: string;
+}
+
+/** Preflight result for a single chapter within a batch. */
+export interface BatchRefreshPreflightItem {
+  chapter_id: string;
+  packet_id: string;
+  eligible: boolean;
+  reason: string | null;
+  state?: string | null;
+  title?: string | null;
+  chapter_number?: number | null;
+  requires_manual_edit_loss_warning: boolean;
+  manual_word_count: number;
+  manual_added_words: number;
+  active_version_source: string | null;
+  active_version_id: string | null;
+  ai_base_version_id: string | null;
+}
+
+/** Response for batch refresh preflight check. */
+export interface BatchRefreshPreflightResponse {
+  project_id: string;
+  requested_chapter_ids: string[];
+  requested_count: number;
+  eligible_count: number;
+  ineligible_count: number;
+  eligible_chapter_ids: string[];
+  ineligible: Array<{ chapter_id: string; reason: string }>;
+  chapter_preflights: BatchRefreshPreflightItem[];
+  requires_confirmation: boolean;
+}
+
+/** Record of a single target chapter within a batch refresh run. */
+export interface BatchRefreshTargetRecord {
+  document_type: 'batch_refresh_target';
+  target_id: string;
+  run_id: string;
+  project_id: string;
+  requested_order_index: number;
+  chapter_id: string;
+  packet_id: string | null;
+  status: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'committed_pending_finalization';
+  version_id: string | null;
+  operation_receipt_id: string | null;
+  prior_version_id: string | null;
+  compare_version_id: string | null;
+  writing_studio_path: string | null;
+  error: string | null;
+}
+
+/** Record of a batch refresh (Flow Through) run. */
+export interface BatchRefreshRunRecord {
+  document_type: 'batch_refresh_run';
+  run_id: string;
+  snapshot_id: string | null;
+  project_id: string;
+  operation_family: 'batch_chapter_refresh';
+  status:
+    | 'queued'
+    | 'running'
+    | 'succeeded'
+    | 'failed'
+    | 'cancelled'
+    | 'partially_succeeded'
+    | 'committed_pending_finalization';
+  initiated_at: string;
+  completed_at: string | null;
+  requested_chapter_ids: string[];
+  target_ids: string[];
+  target_count: number;
+  succeeded_count: number;
+  failed_count: number;
+  successful_targets: string[];
+  failed_targets: string[];
+  writing_studio_path: string | null;
+  snapshot: CompositionSnapshotRecord | null;
+  targets: BatchRefreshTargetRecord[];
+}
+
+/** Response from GET /api/planning-studio/batch-refresh-run (project-scoped recovery). */
+export interface ProjectBatchRefreshRunLookupResponse extends BatchRefreshRunRecord {
+  lookup_mode: 'running' | 'latest_terminal';
+}
+
+export interface BatchRefreshReviewContext {
+  runId: string;
+  successfulChapterIds: string[];
+  currentIndex: number;
+  compareVersionByChapterId: Record<string, string>;
+  failedChapterIds: string[];
+}
+
+/** Response for batch refresh launch. */
+export type BatchRefreshLaunchResponse = BatchRefreshRunRecord;

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from './utils';
 import { PlanningHubPage } from '../pages/PlanningHubPage';
@@ -165,11 +165,232 @@ vi.mock('../api/client', () => ({
     snapshot: null,
     lookup_mode: 'latest_terminal',
   }),
+  getBatchRefreshPreflight: vi.fn().mockResolvedValue({
+    project_id: 'PROJ-001',
+    requested_chapter_ids: ['CH-1'],
+    requested_count: 1,
+    eligible_count: 1,
+    ineligible_count: 0,
+    eligible_chapter_ids: ['CH-1'],
+    ineligible: [],
+    chapter_preflights: [
+      {
+        chapter_id: 'CH-1',
+        packet_id: 'CHPK-1',
+        eligible: true,
+        reason: null,
+        requires_manual_edit_loss_warning: false,
+        manual_word_count: 0,
+        manual_added_words: 0,
+        active_version_source: 'ai_composition',
+        active_version_id: 'CDV-1',
+        ai_base_version_id: null,
+      },
+    ],
+    requires_confirmation: false,
+  }),
+  batchRefreshChapters: vi.fn().mockResolvedValue({
+    run_id: 'BRRUN-1',
+    project_id: 'PROJ-001',
+    status: 'succeeded',
+    initiated_at: '2026-04-21T00:00:00Z',
+    requested_chapter_ids: ['CH-1'],
+    requested_count: 1,
+    first_success_chapter_id: 'CH-1',
+    writing_studio_path: '/workstation?chapter_id=CH-1&batch_refresh_run_id=BRRUN-1&focus=provenance',
+    error: null,
+  }),
+  getProjectBatchRefreshRun: vi.fn().mockResolvedValue({
+    document_type: 'batch_refresh_run',
+    run_id: 'BRRUN-1',
+    project_id: 'PROJ-001',
+    operation_family: 'batch_chapter_refresh',
+    status: 'succeeded',
+    initiated_at: '2026-04-21T00:00:00Z',
+    completed_at: '2026-04-21T00:00:01Z',
+    requested_chapter_ids: ['CH-1'],
+    requested_packet_ids: ['CHPK-1'],
+    target_ids: ['BRTGT-1'],
+    target_count: 1,
+    succeeded_count: 1,
+    failed_count: 0,
+    successful_targets: ['BRTGT-1'],
+    failed_targets: [],
+    targets: [
+      {
+        document_type: 'batch_refresh_target',
+        target_id: 'BRTGT-1',
+        run_id: 'BRRUN-1',
+        project_id: 'PROJ-001',
+        requested_order_index: 0,
+        chapter_id: 'CH-1',
+        packet_id: 'CHPK-1',
+        status: 'succeeded',
+        version_id: 'CDV-10',
+        operation_receipt_id: 'OREC-BRTGT-1',
+        prior_version_id: 'CDV-1',
+        compare_version_id: 'CDV-1',
+        writing_studio_path: '/workstation?chapter_id=CH-1&batch_refresh_run_id=BRRUN-1&focus=provenance',
+        error: null,
+      },
+    ],
+    lookup_mode: 'latest_terminal',
+  }),
   bootstrapChapterPackets: vi.fn(),
   updatePlanningRow: vi.fn(),
   updateChapterPacketPlanning: vi.fn(),
   updatePlanningDocumentNotes: vi.fn(),
 }));
+
+function twoChapterStaleQueue() {
+  return {
+    project_id: 'PROJ-001',
+    count: 2,
+    chapters: [
+      {
+        chapter_id: 'CH-1',
+        packet_id: 'CHPK-1',
+        chapter_number: 1,
+        title: 'Opening Move',
+        state: 'stale',
+        active_version_id: 'CDV-1',
+        active_version_source: 'ai_composition',
+        changes: [
+          { key: 'blueprint_revision_id', previous: 'SPEC-1', current: 'SPEC-2', impact: 'stale' },
+        ],
+        queue_state: 'continuity_review',
+        approval_status: 'pending',
+      },
+      {
+        chapter_id: 'CH-2',
+        packet_id: 'CHPK-2',
+        chapter_number: 2,
+        title: 'Countermove',
+        state: 'impacted',
+        active_version_id: 'CDV-2',
+        active_version_source: 'ai_refresh',
+        changes: [
+          { key: 'planning_row_revision_id', previous: 'ROW-1', current: 'ROW-2', impact: 'impacted' },
+        ],
+        queue_state: 'revision_required',
+        approval_status: 'pending',
+      },
+    ],
+  };
+}
+
+function mixedBatchPreflight() {
+  return {
+    project_id: 'PROJ-001',
+    requested_chapter_ids: ['CH-1', 'CH-2'],
+    requested_count: 2,
+    eligible_count: 1,
+    ineligible_count: 1,
+    eligible_chapter_ids: ['CH-1'],
+    ineligible: [{ chapter_id: 'CH-2', reason: 'Chapter is already fresh.' }],
+    chapter_preflights: [
+      {
+        chapter_id: 'CH-1',
+        packet_id: 'CHPK-1',
+        eligible: true,
+        reason: null,
+        requires_manual_edit_loss_warning: true,
+        manual_word_count: 112,
+        manual_added_words: 44,
+        active_version_source: 'manual_authoring',
+        active_version_id: 'CDV-1',
+        ai_base_version_id: 'CDV-0',
+      },
+      {
+        chapter_id: 'CH-2',
+        packet_id: 'CHPK-2',
+        eligible: false,
+        reason: 'Chapter is already fresh.',
+        requires_manual_edit_loss_warning: false,
+        manual_word_count: 0,
+        manual_added_words: 0,
+        active_version_source: 'ai_refresh',
+        active_version_id: 'CDV-2',
+        ai_base_version_id: null,
+      },
+    ],
+    requires_confirmation: true,
+  };
+}
+
+function allEligibleBatchPreflight() {
+  return {
+    ...mixedBatchPreflight(),
+    eligible_count: 2,
+    ineligible_count: 0,
+    eligible_chapter_ids: ['CH-1', 'CH-2'],
+    ineligible: [],
+    chapter_preflights: mixedBatchPreflight().chapter_preflights.map((entry) => ({
+      ...entry,
+      eligible: true,
+      reason: null,
+      requires_manual_edit_loss_warning: false,
+      manual_added_words: 0,
+    })),
+    requires_confirmation: false,
+  };
+}
+
+function batchRun(status: 'succeeded' | 'partially_succeeded') {
+  const partial = status === 'partially_succeeded';
+  return {
+    document_type: 'batch_refresh_run',
+    run_id: 'BRRUN-1',
+    project_id: 'PROJ-001',
+    operation_family: 'batch_chapter_refresh',
+    status,
+    initiated_at: '2026-04-21T00:00:00Z',
+    completed_at: '2026-04-21T00:00:01Z',
+    requested_chapter_ids: ['CH-1', 'CH-2'],
+    requested_packet_ids: ['CHPK-1', 'CHPK-2'],
+    target_ids: ['BRTGT-1', 'BRTGT-2'],
+    target_count: 2,
+    succeeded_count: partial ? 1 : 2,
+    failed_count: partial ? 1 : 0,
+    successful_targets: partial ? ['BRTGT-1'] : ['BRTGT-1', 'BRTGT-2'],
+    failed_targets: partial ? ['BRTGT-2'] : [],
+    targets: [
+      {
+        document_type: 'batch_refresh_target',
+        target_id: 'BRTGT-1',
+        run_id: 'BRRUN-1',
+        project_id: 'PROJ-001',
+        requested_order_index: 0,
+        chapter_id: 'CH-1',
+        packet_id: 'CHPK-1',
+        status: 'succeeded',
+        version_id: 'CDV-10',
+        operation_receipt_id: 'OREC-BRTGT-1',
+        prior_version_id: 'CDV-1',
+        compare_version_id: 'CDV-1',
+        writing_studio_path: '/workstation?chapter_id=CH-1&batch_refresh_run_id=BRRUN-1&focus=provenance',
+        error: null,
+      },
+      {
+        document_type: 'batch_refresh_target',
+        target_id: 'BRTGT-2',
+        run_id: 'BRRUN-1',
+        project_id: 'PROJ-001',
+        requested_order_index: 1,
+        chapter_id: 'CH-2',
+        packet_id: 'CHPK-2',
+        status: partial ? 'failed' : 'succeeded',
+        version_id: partial ? null : 'CDV-11',
+        operation_receipt_id: partial ? null : 'OREC-BRTGT-2',
+        prior_version_id: partial ? null : 'CDV-2',
+        compare_version_id: partial ? null : 'CDV-2',
+        writing_studio_path: partial ? null : '/workstation?chapter_id=CH-2&batch_refresh_run_id=BRRUN-1&focus=provenance',
+        error: partial ? 'gate blocked' : null,
+      },
+    ],
+    lookup_mode: 'latest_terminal',
+  };
+}
 
 describe('Planning Studio stale queue and Flow Through', () => {
   beforeEach(() => {
@@ -181,6 +402,98 @@ describe('Planning Studio stale queue and Flow Through', () => {
     expect(await screen.findByTestId('planning-stale-queue-card')).toBeInTheDocument();
     expect(screen.getByTestId('stale-queue-item-CH-1')).toHaveTextContent('stale');
     expect(screen.getByText(/blueprint_revision_id: SPEC-1 → SPEC-2 \(stale\)/i)).toBeInTheDocument();
+  });
+
+  it('supports multi-select batch preflight with chapter-specific warnings and ineligible reasons', async () => {
+    const {
+      getPlanningStaleQueue,
+      getBatchRefreshPreflight,
+      batchRefreshChapters,
+    } = await import('../api/client');
+    vi.mocked(getPlanningStaleQueue).mockResolvedValueOnce(twoChapterStaleQueue() as never);
+    vi.mocked(getBatchRefreshPreflight).mockResolvedValueOnce(mixedBatchPreflight() as never);
+    const user = userEvent.setup();
+    renderWithProviders(<PlanningHubPage />);
+
+    await user.click(await screen.findByLabelText('Select Chapter 1 for batch Flow Through'));
+    await user.click(await screen.findByLabelText('Select Chapter 2 for batch Flow Through'));
+
+    const summary = screen.getByTestId('planning-batch-refresh-selection-summary');
+    expect(within(summary).getByText(/2 selected/i)).toBeInTheDocument();
+    await user.click(within(summary).getByRole('button', { name: 'Check selected' }));
+
+    await waitFor(() => expect(vi.mocked(getBatchRefreshPreflight)).toHaveBeenCalledWith('PROJ-001', ['CH-1', 'CH-2']));
+    expect(await screen.findByTestId('planning-batch-refresh-preflight')).toHaveTextContent(/1 eligible/i);
+    expect(screen.getByTestId('planning-batch-refresh-preflight-row-CH-1')).toHaveTextContent(/manual edit warning/i);
+    expect(screen.getByTestId('planning-batch-refresh-preflight-row-CH-1')).toHaveTextContent(/44 changed\/added words/i);
+    expect(screen.getByTestId('planning-batch-refresh-preflight-row-CH-2')).toHaveTextContent(/Chapter is already fresh/i);
+
+    await user.click(screen.getByRole('button', { name: 'Proceed with batch Flow Through' }));
+    await waitFor(() => expect(vi.mocked(batchRefreshChapters)).toHaveBeenCalledWith('PROJ-001', ['CH-1', 'CH-2']));
+  });
+
+  it('launches batch Flow Through and routes successful results into Writing Studio', async () => {
+    const {
+      getPlanningStaleQueue,
+      getBatchRefreshPreflight,
+      batchRefreshChapters,
+      getProjectBatchRefreshRun,
+    } = await import('../api/client');
+    vi.mocked(getPlanningStaleQueue).mockResolvedValueOnce(twoChapterStaleQueue() as never);
+    vi.mocked(getBatchRefreshPreflight).mockResolvedValueOnce(allEligibleBatchPreflight() as never);
+    vi.mocked(batchRefreshChapters).mockResolvedValueOnce({
+      run_id: 'BRRUN-1',
+      project_id: 'PROJ-001',
+      status: 'succeeded',
+      initiated_at: '2026-04-21T00:00:00Z',
+      requested_chapter_ids: ['CH-1', 'CH-2'],
+      requested_count: 2,
+      first_success_chapter_id: 'CH-1',
+      writing_studio_path: '/workstation?chapter_id=CH-1&batch_refresh_run_id=BRRUN-1&focus=provenance',
+      error: null,
+    } as never);
+    vi.mocked(getProjectBatchRefreshRun).mockResolvedValueOnce(batchRun('succeeded') as never);
+    const user = userEvent.setup();
+    renderWithProviders(<PlanningHubPage />);
+
+    await user.click(await screen.findByLabelText('Select Chapter 1 for batch Flow Through'));
+    await user.click(await screen.findByLabelText('Select Chapter 2 for batch Flow Through'));
+    await user.click(screen.getByRole('button', { name: 'Check selected' }));
+    await screen.findByTestId('planning-batch-refresh-preflight');
+    await user.click(screen.getByRole('button', { name: 'Flow Through selected' }));
+
+    await waitFor(() => expect(vi.mocked(batchRefreshChapters)).toHaveBeenCalledWith('PROJ-001', ['CH-1', 'CH-2']));
+    await waitFor(() => expect(vi.mocked(getProjectBatchRefreshRun)).toHaveBeenCalledWith('PROJ-001'));
+    expect(await screen.findByTestId('planning-operation-banner-batch-refresh')).toHaveTextContent(/Batch Flow Through succeeded/i);
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith(expect.stringContaining('batch_refresh_run_id=BRRUN-1')));
+  });
+
+  it('recovers batch Flow Through truth after launch trouble and shows mixed outcomes', async () => {
+    const {
+      getPlanningStaleQueue,
+      getBatchRefreshPreflight,
+      batchRefreshChapters,
+      getProjectBatchRefreshRun,
+    } = await import('../api/client');
+    vi.mocked(getPlanningStaleQueue).mockResolvedValueOnce(twoChapterStaleQueue() as never);
+    vi.mocked(getBatchRefreshPreflight).mockResolvedValueOnce(allEligibleBatchPreflight() as never);
+    vi.mocked(batchRefreshChapters).mockRejectedValueOnce(new Error('network lost'));
+    vi.mocked(getProjectBatchRefreshRun).mockResolvedValueOnce(batchRun('partially_succeeded') as never);
+    const user = userEvent.setup();
+    renderWithProviders(<PlanningHubPage />);
+
+    await user.click(await screen.findByLabelText('Select Chapter 1 for batch Flow Through'));
+    await user.click(await screen.findByLabelText('Select Chapter 2 for batch Flow Through'));
+    await user.click(screen.getByRole('button', { name: 'Check selected' }));
+    await screen.findByTestId('planning-batch-refresh-preflight');
+    await user.click(screen.getByRole('button', { name: 'Flow Through selected' }));
+
+    await waitFor(() => expect(vi.mocked(getProjectBatchRefreshRun)).toHaveBeenCalledWith('PROJ-001'));
+    const banner = await screen.findByTestId('planning-operation-banner-batch-refresh');
+    expect(banner).toHaveTextContent(/partially succeeded/i);
+    expect(banner).toHaveTextContent(/Chapter 1: Opening Move — succeeded/i);
+    expect(banner).toHaveTextContent(/Chapter 2: Countermove — failed: gate blocked/i);
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith(expect.stringContaining('batch_refresh_run_id=BRRUN-1')));
   });
 
   it('renders preflight warning before refresh and allows Flow Through', async () => {

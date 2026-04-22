@@ -210,3 +210,122 @@ def test_stale_flow_through_provenance_end_to_end_truthful_integration(
     assert revert_summary_body["version_source"] == "revert"
     assert revert_summary_body["authorship_mix"]["ai_generated"] == 1
     assert revert_summary_body["authorship_mix"]["human_authored"] == 0
+
+
+def test_batch_flow_through_multi_chapter_review_truth_integration(
+    tmp_path: Path, monkeypatch
+):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+
+    chapters = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+    first = chapters[0]
+    second = chapters[1]
+    for chapter in [first, second]:
+        composed = client.post(
+            "/api/planning-studio/compose-chapter",
+            params=ws_params,
+            json={"chapter_id": chapter["chapter_id"]},
+        )
+        assert composed.status_code == 200
+        assert composed.json()["status"] == "succeeded"
+
+    original_context = app_module._project_governing_context
+
+    def changed_context(project_id: str):
+        context = original_context(project_id)
+        context["governed_revision"] = "SPEC-BATCH-INTEGRATION-STALE-001"
+        context["predraft_refs"] = dict(context["predraft_refs"])
+        structure = dict(context["predraft_refs"]["structure_model"])
+        structure["revision_id"] = "STRUCT-BATCH-INTEGRATION-STALE-001"
+        context["predraft_refs"]["structure_model"] = structure
+        return context
+
+    monkeypatch.setattr(app_module, "_project_governing_context", changed_context)
+    planning_grid = client.get("/api/workstation/planning-grid", params=ws_params).json()
+    row_id = planning_grid["rows"][0]["id"]
+    assert (
+        client.patch(
+            f"/api/workstation/planning-grid/{row_id}",
+            params=ws_params,
+            json={"notes": "Trigger batch integration stale sync"},
+        ).status_code
+        == 200
+    )
+
+    second_active_before = next(
+        chapter
+        for chapter in client.get("/api/writing-studio/chapters", params=ws_params).json()[
+            "chapters"
+        ]
+        if chapter["chapter_id"] == second["chapter_id"]
+    )["active_version_id"]
+    original_prepare = app_module._prepare_packet_for_refresh
+
+    def fail_second_target(packet_ref: str, project_id: str, **kwargs):
+        if packet_ref == second["packet_id"]:
+            raise RuntimeError("Integration forced failed batch target.")
+        return original_prepare(packet_ref, project_id, **kwargs)
+
+    monkeypatch.setattr(app_module, "_prepare_packet_for_refresh", fail_second_target)
+
+    preflight = client.post(
+        "/api/planning-studio/refresh-chapters/preflight",
+        params=ws_params,
+        json={"chapter_ids": [first["chapter_id"], second["chapter_id"]]},
+    )
+    assert preflight.status_code == 200
+    assert preflight.json()["eligible_chapter_ids"] == [first["chapter_id"], second["chapter_id"]]
+
+    batch = client.post(
+        "/api/planning-studio/refresh-chapters",
+        params=ws_params,
+        json={"chapter_ids": [first["chapter_id"], second["chapter_id"]]},
+    )
+    assert batch.status_code == 200
+    body = batch.json()
+    assert body["status"] == "partially_succeeded"
+    assert body["successful_targets"] == [first["chapter_id"]]
+    assert body["failed_targets"] == [second["chapter_id"]]
+    assert f"batch_refresh_run_id={body['run_id']}" in body["writing_studio_path"]
+
+    recovered = client.get("/api/planning-studio/batch-refresh-run", params=ws_params)
+    assert recovered.status_code == 200
+    recovered_body = recovered.json()
+    assert recovered_body["run_id"] == body["run_id"]
+    successful_review_targets = [
+        target
+        for target in recovered_body["targets"]
+        if target["status"] in {"succeeded", "committed_pending_finalization"}
+    ]
+    assert [target["chapter_id"] for target in successful_review_targets] == [
+        first["chapter_id"]
+    ]
+    assert successful_review_targets[0]["compare_version_id"]
+    assert successful_review_targets[0]["operation_receipt_id"]
+
+    first_summary = client.get(
+        f"/api/writing-studio/chapters/{first['chapter_id']}/provenance-summary",
+        params=ws_params,
+    )
+    assert first_summary.status_code == 200
+    assert first_summary.json()["version_source"] == "ai_refresh"
+
+    second_after = next(
+        chapter
+        for chapter in client.get("/api/writing-studio/chapters", params=ws_params).json()[
+            "chapters"
+        ]
+        if chapter["chapter_id"] == second["chapter_id"]
+    )
+    assert second_after["active_version_id"] == second_active_before

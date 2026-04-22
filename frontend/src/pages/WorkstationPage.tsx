@@ -9,6 +9,7 @@ import {
   getChapterPackets,
   getPlanningStudioChapterStaleState,
   getPlanningStudioRefreshPreflight,
+  getBatchRefreshRun,
   getWritingStudioOperationReceipt,
   getWritingStudioChapters,
   getWritingStudioProvenanceRecords,
@@ -36,7 +37,14 @@ import {
 } from '../utils/workstationReferences';
 import { useGovernedContent } from '../hooks/useGovernedContentContext';
 import { extractWritingCues } from '../hooks/useGovernedContent';
-import type { WritingStudioChapter, WritingStudioProvenanceSummaryResponse, WritingStudioProvenanceRecord, WritingStudioOperationReceiptRecord } from '../types/api';
+import type {
+  BatchRefreshRunRecord,
+  BatchRefreshTargetRecord,
+  WritingStudioChapter,
+  WritingStudioProvenanceSummaryResponse,
+  WritingStudioProvenanceRecord,
+  WritingStudioOperationReceiptRecord,
+} from '../types/api';
 import { buildLegacyBlueprintSectionFallbacks } from '../utils/legacyBlueprintFallbacks';
 import { buildProjectPath } from '../utils/projectRoutes';
 
@@ -57,6 +65,24 @@ type RefreshReviewContext = {
   compareVersionId: string;
   refreshRunId: string | null;
 };
+
+type BatchRefreshReviewContext = {
+  runId: string;
+  successfulChapterIds: string[];
+  currentIndex: number;
+  compareVersionByChapterId: Record<string, string>;
+  failedChapterIds: string[];
+};
+
+function isSuccessfulBatchRefreshTarget(target: BatchRefreshTargetRecord): boolean {
+  return (target.status === 'succeeded' || target.status === 'committed_pending_finalization')
+    && Boolean(target.version_id)
+    && Boolean(target.compare_version_id ?? target.prior_version_id);
+}
+
+function compareVersionIdForBatchTarget(target: BatchRefreshTargetRecord): string | null {
+  return target.compare_version_id ?? target.prior_version_id ?? null;
+}
 
 function countWordsFromHtml(value: string): number {
   return value
@@ -149,6 +175,10 @@ function ChapterEditorPanel({
   reviewCurrentRecordCount,
   reviewPriorRecordCount,
   onFinishReview,
+  batchReviewProgress,
+  onBatchPrevious,
+  onBatchNext,
+  onFinishBatchReview,
 }: {
   chapter: WritingStudioChapter;
   projectId: string;
@@ -171,6 +201,14 @@ function ChapterEditorPanel({
   reviewCurrentRecordCount?: number;
   reviewPriorRecordCount?: number;
   onFinishReview?: () => void;
+  batchReviewProgress?: {
+    current: number;
+    total: number;
+    failedCount: number;
+  };
+  onBatchPrevious?: () => void;
+  onBatchNext?: () => void;
+  onFinishBatchReview?: () => void;
 }) {
   const [editorContent, setEditorContent] = useState(chapter.prose ?? '');
   const [lastSavedContent, setLastSavedContent] = useState(chapter.prose ?? '');
@@ -520,6 +558,55 @@ function ChapterEditorPanel({
             <h4 className="card-title">Refresh Review</h4>
           </div>
           <div className="card-body">
+            {batchReviewProgress ? (
+              <div
+                className="text-xs"
+                data-testid="writing-studio-batch-review-progress"
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '0.5rem',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  marginBottom: '0.6rem',
+                }}
+              >
+                <span>
+                  Batch review {batchReviewProgress.current} of {batchReviewProgress.total}
+                  {batchReviewProgress.failedCount > 0
+                    ? ` · ${batchReviewProgress.failedCount} failed target${batchReviewProgress.failedCount === 1 ? '' : 's'} excluded`
+                    : ''}
+                </span>
+                <span style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
+                  <button
+                    className="btn btn-ghost btn-sm"
+                    type="button"
+                    disabled={batchReviewProgress.current <= 1}
+                    onClick={onBatchPrevious}
+                    data-testid="writing-studio-batch-review-previous"
+                  >
+                    Previous
+                  </button>
+                  <button
+                    className="btn btn-ghost btn-sm"
+                    type="button"
+                    disabled={batchReviewProgress.current >= batchReviewProgress.total}
+                    onClick={onBatchNext}
+                    data-testid="writing-studio-batch-review-next"
+                  >
+                    Next
+                  </button>
+                  <button
+                    className="btn btn-secondary btn-sm"
+                    type="button"
+                    onClick={onFinishBatchReview}
+                    data-testid="writing-studio-finish-batch-review"
+                  >
+                    Finish batch review
+                  </button>
+                </span>
+              </div>
+            ) : null}
             <div className="text-xs text-muted">
               Compare refreshed draft ({chapter.active_version_id ?? 'active'}) against prior version ({reviewVersion.version_id}).
             </div>
@@ -735,12 +822,14 @@ export function WorkstationPage() {
   const [selectedReferenceId, setSelectedReferenceId] = useState<string | null>(null);
   const [deepLinkError, setDeepLinkError] = useState<string | null>(null);
   const [reviewContext, setReviewContext] = useState<RefreshReviewContext | null>(null);
+  const [batchReviewContext, setBatchReviewContext] = useState<BatchRefreshReviewContext | null>(null);
 
   const selectedChapter = chapters.find((chapter) => chapter.chapter_id === selectedChapterId) ?? null;
   const deepLinkedChapterId = searchParams.get('chapter_id');
   const deepLinkedPacketId = searchParams.get('packet_id');
   const deepLinkedArtifactId = searchParams.get('artifact_id');
   const refreshRunId = searchParams.get('refresh_run_id');
+  const batchRefreshRunId = searchParams.get('batch_refresh_run_id');
   const compareToVersionId = searchParams.get('compare_to');
   const requestedDeepLinkId = deepLinkedChapterId ?? deepLinkedPacketId ?? deepLinkedArtifactId;
   const requestedDeepLinkType = deepLinkedChapterId
@@ -751,6 +840,13 @@ export function WorkstationPage() {
         ? 'artifact_id'
         : null;
 
+  const batchRefreshRunQuery = useQuery<BatchRefreshRunRecord>({
+    queryKey: ['writing-studio-batch-refresh-run', currentProjectId, batchRefreshRunId],
+    queryFn: () => getBatchRefreshRun(batchRefreshRunId!, currentProjectId!),
+    enabled: Boolean(hasProject && currentProjectId && batchRefreshRunId),
+    retry: false,
+  });
+
   const clearReviewContext = useCallback(() => {
     setReviewContext(null);
     const next = new URLSearchParams(searchParams);
@@ -758,6 +854,32 @@ export function WorkstationPage() {
     next.delete('compare_to');
     setSearchParams(next, { replace: true });
   }, [searchParams, setSearchParams]);
+
+  const clearBatchReviewContext = useCallback(() => {
+    setBatchReviewContext(null);
+    setReviewContext(null);
+    const next = new URLSearchParams(searchParams);
+    next.delete('chapter_id');
+    next.delete('packet_id');
+    next.delete('artifact_id');
+    next.delete('refresh_run_id');
+    next.delete('compare_to');
+    next.delete('batch_refresh_run_id');
+    setSearchParams(next, { replace: true });
+  }, [searchParams, setSearchParams]);
+
+  const successfulBatchTargets = useMemo(
+    () => [...(batchRefreshRunQuery.data?.targets ?? [])]
+      .filter(isSuccessfulBatchRefreshTarget)
+      .sort((a, b) => a.requested_order_index - b.requested_order_index),
+    [batchRefreshRunQuery.data?.targets],
+  );
+  const failedBatchChapterIds = useMemo(
+    () => (batchRefreshRunQuery.data?.targets ?? [])
+      .filter((target) => !isSuccessfulBatchRefreshTarget(target))
+      .map((target) => target.chapter_id),
+    [batchRefreshRunQuery.data?.targets],
+  );
 
   const childDocsByType = useMemo(() => {
     const map = new Map<string, Record<string, unknown>>();
@@ -1035,6 +1157,122 @@ export function WorkstationPage() {
   });
 
   useEffect(() => {
+    if (!batchRefreshRunId) {
+      if (batchReviewContext) {
+        setBatchReviewContext(null);
+      }
+      if (reviewContext?.refreshRunId === null) {
+        setReviewContext(null);
+      }
+      return;
+    }
+
+    if (batchRefreshRunQuery.isError) {
+      setDeepLinkError(
+        `Writing Studio could not recover batch refresh run "${batchRefreshRunId}".`,
+      );
+      setBatchReviewContext(null);
+      setReviewContext(null);
+      return;
+    }
+
+    const batchRun = batchRefreshRunQuery.data;
+    if (!batchRun || chapters.length === 0) return;
+    if (batchReviewContext?.runId === batchRun.run_id) return;
+
+    if (successfulBatchTargets.length === 0) {
+      setDeepLinkError(
+        `Writing Studio could not start batch refresh review for run "${batchRun.run_id}" because it has no successful chapter targets.`,
+      );
+      setBatchReviewContext(null);
+      setReviewContext(null);
+      return;
+    }
+
+    const requestedBatchChapterId = deepLinkedChapterId ?? selectedChapterId;
+    const requestedIndex = requestedBatchChapterId
+      ? successfulBatchTargets.findIndex((target) => target.chapter_id === requestedBatchChapterId)
+      : -1;
+    const currentIndex = requestedIndex >= 0 ? requestedIndex : 0;
+    const target = successfulBatchTargets[currentIndex];
+    const chapter = target
+      ? chapters.find((candidate) => candidate.chapter_id === target.chapter_id)
+      : null;
+    const compareVersionId = target ? compareVersionIdForBatchTarget(target) : null;
+    const invalidSuccessfulTarget = successfulBatchTargets.find((successfulTarget) => {
+      const targetChapter = chapters.find((candidate) => candidate.chapter_id === successfulTarget.chapter_id);
+      const targetCompareVersionId = compareVersionIdForBatchTarget(successfulTarget);
+      return !targetChapter
+        || !targetCompareVersionId
+        || !targetChapter.versions.some((version) => version.version_id === targetCompareVersionId);
+    });
+
+    if (
+      !target
+      || !chapter
+      || !compareVersionId
+      || !chapter.versions.some((version) => version.version_id === compareVersionId)
+      || invalidSuccessfulTarget
+    ) {
+      setDeepLinkError(
+        `Writing Studio could not start batch refresh review for run "${batchRun.run_id}" because compare context is invalid or missing for a successful target.`,
+      );
+      setBatchReviewContext(null);
+      setReviewContext(null);
+      return;
+    }
+
+    const compareVersionByChapterId = successfulBatchTargets.reduce<Record<string, string>>((accumulator, successfulTarget) => {
+      const targetCompareVersionId = compareVersionIdForBatchTarget(successfulTarget);
+      if (targetCompareVersionId) {
+        accumulator[successfulTarget.chapter_id] = targetCompareVersionId;
+      }
+      return accumulator;
+    }, {});
+
+    setBatchReviewContext({
+      runId: batchRun.run_id,
+      successfulChapterIds: successfulBatchTargets.map((successfulTarget) => successfulTarget.chapter_id),
+      currentIndex,
+      compareVersionByChapterId,
+      failedChapterIds: failedBatchChapterIds,
+    });
+    setReviewContext({
+      targetChapterId: chapter.chapter_id,
+      compareVersionId,
+      refreshRunId: null,
+    });
+    setSelectedChapterId(chapter.chapter_id);
+    setSelectedReferenceId(null);
+    setDeepLinkError(null);
+
+    const next = new URLSearchParams(searchParams);
+    next.set('chapter_id', chapter.chapter_id);
+    next.delete('packet_id');
+    next.delete('artifact_id');
+    next.delete('refresh_run_id');
+    next.delete('compare_to');
+    next.set('batch_refresh_run_id', batchRun.run_id);
+    if (next.toString() !== searchParams.toString()) {
+      setSearchParams(next, { replace: true });
+    }
+  }, [
+    batchRefreshRunId,
+    batchRefreshRunQuery.data,
+    batchRefreshRunQuery.isError,
+    batchReviewContext,
+    chapters,
+    deepLinkedChapterId,
+    failedBatchChapterIds,
+    reviewContext,
+    searchParams,
+    selectedChapterId,
+    setSearchParams,
+    successfulBatchTargets,
+  ]);
+
+  useEffect(() => {
+    if (batchRefreshRunId) return;
     if (!requestedDeepLinkType || !requestedDeepLinkId || chapters.length === 0) return;
     const packetByPacketId = new Map(
       packets
@@ -1098,14 +1336,64 @@ export function WorkstationPage() {
     next.delete('refresh_run_id');
     next.delete('compare_to');
     setSearchParams(next, { replace: true });
-  }, [chapters, compareToVersionId, packets, refreshRunId, requestedDeepLinkId, requestedDeepLinkType, searchParams, setSearchParams]);
+  }, [batchRefreshRunId, chapters, compareToVersionId, packets, refreshRunId, requestedDeepLinkId, requestedDeepLinkType, searchParams, setSearchParams]);
 
   useEffect(() => {
     if (!selectedChapter || !reviewContext) return;
     if (selectedChapter.chapter_id !== reviewContext.targetChapterId) {
       setReviewContext(null);
+      if (batchReviewContext && !batchReviewContext.successfulChapterIds.includes(selectedChapter.chapter_id)) {
+        setBatchReviewContext(null);
+      }
     }
-  }, [selectedChapter, reviewContext]);
+  }, [batchReviewContext, selectedChapter, reviewContext]);
+
+  const goToBatchReviewIndex = useCallback((nextIndex: number) => {
+    if (!batchReviewContext) return;
+    const boundedIndex = Math.min(
+      Math.max(nextIndex, 0),
+      Math.max(batchReviewContext.successfulChapterIds.length - 1, 0),
+    );
+    const chapterId = batchReviewContext.successfulChapterIds[boundedIndex];
+    const compareVersionId = chapterId ? batchReviewContext.compareVersionByChapterId[chapterId] : null;
+    const chapter = chapterId
+      ? chapters.find((candidate) => candidate.chapter_id === chapterId)
+      : null;
+    if (!chapterId || !compareVersionId || !chapter || !chapter.versions.some((version) => version.version_id === compareVersionId)) {
+      setDeepLinkError('Writing Studio could not move batch review because compare context is invalid or missing for this target.');
+      return;
+    }
+    setBatchReviewContext({ ...batchReviewContext, currentIndex: boundedIndex });
+    setReviewContext({
+      targetChapterId: chapterId,
+      compareVersionId,
+      refreshRunId: null,
+    });
+    setSelectedChapterId(chapterId);
+    setSelectedReferenceId(null);
+    setDeepLinkError(null);
+
+    const next = new URLSearchParams(searchParams);
+    next.set('chapter_id', chapterId);
+    next.delete('packet_id');
+    next.delete('artifact_id');
+    next.delete('refresh_run_id');
+    next.delete('compare_to');
+    next.set('batch_refresh_run_id', batchReviewContext.runId);
+    if (next.toString() !== searchParams.toString()) {
+      setSearchParams(next, { replace: true });
+    }
+  }, [batchReviewContext, chapters, searchParams, setSearchParams]);
+
+  const goToPreviousBatchReviewTarget = useCallback(() => {
+    if (!batchReviewContext) return;
+    goToBatchReviewIndex(batchReviewContext.currentIndex - 1);
+  }, [batchReviewContext, goToBatchReviewIndex]);
+
+  const goToNextBatchReviewTarget = useCallback(() => {
+    if (!batchReviewContext) return;
+    goToBatchReviewIndex(batchReviewContext.currentIndex + 1);
+  }, [batchReviewContext, goToBatchReviewIndex]);
 
   const clearDeepLink = useCallback(() => {
     const next = new URLSearchParams(searchParams);
@@ -1114,9 +1402,11 @@ export function WorkstationPage() {
     next.delete('artifact_id');
     next.delete('refresh_run_id');
     next.delete('compare_to');
+    next.delete('batch_refresh_run_id');
     setSearchParams(next, { replace: true });
     setDeepLinkError(null);
     setReviewContext(null);
+    setBatchReviewContext(null);
   }, [searchParams, setSearchParams]);
 
   if (
@@ -1128,6 +1418,7 @@ export function WorkstationPage() {
     || artifactsQuery.isLoading
     || (!!specArtifact && specDetailQuery.isLoading)
     || legacyBlueprintQueriesLoading
+    || (!!batchRefreshRunId && batchRefreshRunQuery.isLoading)
   ) {
     return <LoadingSpinner message="Loading Writing Studio…" />;
   }
@@ -1255,6 +1546,14 @@ export function WorkstationPage() {
                         type="button"
                         className="writing-studio-chapter-row"
                         onClick={() => {
+                          if (batchReviewContext) {
+                            const batchIndex = batchReviewContext.successfulChapterIds.indexOf(chapter.chapter_id);
+                            if (batchIndex >= 0) {
+                              goToBatchReviewIndex(batchIndex);
+                              return;
+                            }
+                            setBatchReviewContext(null);
+                          }
                           if (reviewContext && reviewContext.targetChapterId !== chapter.chapter_id) {
                             setReviewContext(null);
                           }
@@ -1304,9 +1603,25 @@ export function WorkstationPage() {
                       reviewPriorOperationReceipt={reviewPriorOperationReceiptQuery.data?.operation_receipt ?? null}
                       reviewCurrentRecordCount={reviewCurrentProvenanceRecordsQuery.data?.provenance_records?.length ?? 0}
                       reviewPriorRecordCount={reviewPriorProvenanceRecordsQuery.data?.provenance_records?.length ?? 0}
-                      onFinishReview={reviewModeActive ? clearReviewContext : undefined}
+                      onFinishReview={reviewModeActive
+                        ? batchReviewContext
+                          ? batchReviewContext.currentIndex < batchReviewContext.successfulChapterIds.length - 1
+                            ? goToNextBatchReviewTarget
+                            : clearBatchReviewContext
+                          : clearReviewContext
+                        : undefined}
+                      batchReviewProgress={batchReviewContext && reviewModeActive ? {
+                        current: batchReviewContext.currentIndex + 1,
+                        total: batchReviewContext.successfulChapterIds.length,
+                        failedCount: batchReviewContext.failedChapterIds.length,
+                      } : undefined}
+                      onBatchPrevious={batchReviewContext ? goToPreviousBatchReviewTarget : undefined}
+                      onBatchNext={batchReviewContext ? goToNextBatchReviewTarget : undefined}
+                      onFinishBatchReview={batchReviewContext ? clearBatchReviewContext : undefined}
                       onClose={() => {
-                        if (reviewContext?.targetChapterId === selectedChapter.chapter_id) {
+                        if (batchReviewContext) {
+                          clearBatchReviewContext();
+                        } else if (reviewContext?.targetChapterId === selectedChapter.chapter_id) {
                           clearReviewContext();
                         }
                         setSelectedChapterId(null);
@@ -1317,7 +1632,9 @@ export function WorkstationPage() {
                         revertMutation
                           .mutateAsync({ chapterId: selectedChapter.chapter_id, versionId })
                           .then(() => {
-                            if (reviewContext?.targetChapterId === selectedChapter.chapter_id) {
+                            if (batchReviewContext) {
+                              clearBatchReviewContext();
+                            } else if (reviewContext?.targetChapterId === selectedChapter.chapter_id) {
                               clearReviewContext();
                             }
                           })}
