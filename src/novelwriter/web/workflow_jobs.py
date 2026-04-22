@@ -30,15 +30,15 @@ def _load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _load_json_with_health(path: Path) -> tuple[dict[str, Any], str]:
+def _load_json_with_health(path: Path) -> tuple[dict[str, Any] | None, str]:
     if not path.exists():
-        return {}, "absent"
+        return None, "missing"
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except Exception:
-        return {}, "corrupt"
+        return None, "unreadable"
     if not isinstance(payload, dict):
-        return {}, "invalid_root"
+        return None, "invalid_root"
     return payload, "loaded"
 
 
@@ -217,6 +217,11 @@ def execute_locked_spec_job(
 
     state_path = _workflow_state_path(checkpoint_dir, run_id)
     existing_state, existing_state_health = _load_json_with_health(state_path)
+    if existing_state_health in {"unreadable", "invalid_root"}:
+        raise RuntimeError(
+            "Workflow state is unreadable/invalid; refusing to proceed with non-authoritative state."
+        )
+    existing_state = existing_state or {}
     resolved_queue_mode = queue_mode if queue_mode is not None else existing_state.get("queue_mode")
     resolved_execution_mode = execution_mode or existing_state.get("execution_mode") or "unknown"
     resolved_runtime_origin = (
@@ -242,6 +247,8 @@ def execute_locked_spec_job(
 
         session_path = _session_path(checkpoint_dir, run_id)
         session, session_health = _load_json_with_health(session_path)
+        if session is None:
+            raise RuntimeError(f"Session state for {run_id} is unavailable ({session_health}); refusing to fabricate session authority.")
         session["status"] = "running"
         session["updated_at"] = _now()
         session["result"] = progress_result.model_dump(mode="json")
@@ -264,6 +271,8 @@ def execute_locked_spec_job(
 
     session_path = _session_path(checkpoint_dir, run_id)
     session, session_health = _load_json_with_health(session_path)
+    if session is None:
+        raise RuntimeError(f"Session state for {run_id} is unavailable ({session_health}); refusing to fabricate session authority.")
     session["status"] = "completed" if result.success else "failed"
     session["updated_at"] = _now()
     session["result"] = result.model_dump(mode="json")

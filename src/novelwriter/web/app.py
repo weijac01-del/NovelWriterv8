@@ -3686,6 +3686,132 @@ class GoldenPathSessionState(BaseModel):
     session_state_health: Literal["absent", "corrupt", "invalid_root", "loaded"] | None = None
 
 
+
+
+class _JsonFileHealth(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    state: Literal["missing", "unreadable", "invalid_root", "invalid_shape", "loaded"]
+    payload: dict[str, Any] | None = None
+    warnings: list[str] = Field(default_factory=list)
+
+
+def _load_json_file_health(
+    path: Path,
+    *,
+    allow_non_live: bool,
+    context: str,
+    validator: Callable[[dict[str, Any]], str | None] | None = None,
+) -> _JsonFileHealth:
+    if not path.exists():
+        return _JsonFileHealth(state="missing", warnings=[f"{context} file is missing."])
+    try:
+        payload = _load_classified_json(path, allow_non_live=allow_non_live, context=context)
+    except HTTPException as exc:
+        if exc.status_code == 500 and "document root" in str(exc.detail):
+            return _JsonFileHealth(
+                state="invalid_root",
+                warnings=[f"{context} has invalid JSON root type; expected object."],
+            )
+        return _JsonFileHealth(
+            state="unreadable",
+            warnings=[f"{context} could not be loaded: {exc.detail}"],
+        )
+    except (json.JSONDecodeError, OSError, ValueError) as exc:
+        return _JsonFileHealth(state="unreadable", warnings=[f"{context} unreadable: {exc}"])
+
+    if validator is not None:
+        shape_error = validator(payload)
+        if shape_error is not None:
+            return _JsonFileHealth(state="invalid_shape", warnings=[f"{context} invalid shape: {shape_error}"])
+
+    return _JsonFileHealth(state="loaded", payload=payload)
+
+
+def _validate_golden_path_session_shape(payload: dict[str, Any]) -> str | None:
+    try:
+        GoldenPathSessionState.model_validate(payload)
+        return None
+    except Exception as exc:  # noqa: BLE001 - surfaced through explicit load health
+        return str(exc)
+
+
+def _validate_workflow_state_shape(
+    payload: dict[str, Any], *, expected_run_id: str
+) -> str | None:
+    run_id = payload.get("run_id")
+    if not isinstance(run_id, str) or not run_id.strip():
+        return "field 'run_id' must be a non-empty string"
+    if run_id != expected_run_id:
+        return "field 'run_id' must match requested run id"
+
+    status = payload.get("status")
+    if not isinstance(status, str) or status not in {"pending", "running", "completed", "failed"}:
+        return "field 'status' must be one of pending|running|completed|failed"
+
+    if not isinstance(payload.get("updated_at"), str) or not str(payload.get("updated_at")).strip():
+        return "field 'updated_at' must be a non-empty string"
+
+    if not isinstance(payload.get("next_required_action"), str):
+        return "field 'next_required_action' must be a string"
+
+    required_list_fields = ("semantic_stages", "artifact_links", "warnings")
+    for field in required_list_fields:
+        value = payload.get(field)
+        if not isinstance(value, list):
+            return f"field '{field}' must be a list"
+
+    for idx, stage in enumerate(payload.get("semantic_stages", [])):
+        if not isinstance(stage, dict):
+            return f"semantic_stages[{idx}] must be an object"
+        for key in ("id", "label", "summary"):
+            if not isinstance(stage.get(key), str):
+                return f"semantic_stages[{idx}].{key} must be a string"
+        stage_status = stage.get("status")
+        if not isinstance(stage_status, str) or stage_status not in {
+            "pending",
+            "running",
+            "completed",
+            "failed",
+        }:
+            return f"semantic_stages[{idx}].status must be one of pending|running|completed|failed"
+
+    completion = payload.get("stage_completion")
+    if not isinstance(completion, dict):
+        return "field 'stage_completion' must be an object"
+    completed = completion.get("completed")
+    total = completion.get("total")
+    if not isinstance(completed, int) or isinstance(completed, bool) or completed < 0:
+        return "stage_completion.completed must be a non-negative integer"
+    if not isinstance(total, int) or isinstance(total, bool) or total < 0:
+        return "stage_completion.total must be a non-negative integer"
+    if completed > total:
+        return "stage_completion.completed must be <= stage_completion.total"
+
+    for idx, warning in enumerate(payload.get("warnings", [])):
+        if not isinstance(warning, str):
+            return f"warnings[{idx}] must be a string"
+
+    return None
+
+
+def _workflow_state_health(run_id: str) -> _JsonFileHealth:
+    return _load_json_file_health(
+        _workflow_state_path(run_id),
+        allow_non_live=(run_id == ARCHIVE_SIEGE_RUN_ID and _allow_archive_siege_non_live_opt_in()),
+        context=f"Workflow state {run_id}",
+        validator=lambda payload: _validate_workflow_state_shape(payload, expected_run_id=run_id),
+    )
+
+
+def _session_health(run_id: str) -> _JsonFileHealth:
+    return _load_json_file_health(
+        _golden_path_session_path(run_id),
+        allow_non_live=(run_id == ARCHIVE_SIEGE_RUN_ID and _allow_archive_siege_non_live_opt_in()),
+        context=f"Golden Path session {run_id}",
+        validator=_validate_golden_path_session_shape,
+    )
+
 class PlanningBoardReorderRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -4307,41 +4433,37 @@ def _load_golden_path_session(run_id: str) -> GoldenPathSessionState:
 
 
 def _load_golden_path_session_if_present(run_id: str) -> GoldenPathSessionState | None:
-    # Read-only: never auto-seeds.  Returns None when no session file exists.
-    path = _golden_path_session_path(run_id)
-    if not path.exists():
+    # Read-only: never auto-seeds. Only missing file maps to None.
+    health = _session_health(run_id)
+    if health.state == "missing":
         return None
-    try:
-        payload = _load_classified_json(
-            path,
-            allow_non_live=(
-                run_id == ARCHIVE_SIEGE_RUN_ID and _allow_archive_siege_non_live_opt_in()
-            ),
-            context=f"Golden Path session {run_id}",
+    if health.state != "loaded" or health.payload is None:
+        raise HTTPException(
+            status_code=409,
+            detail={
+                "code": "session_state_unavailable",
+                "run_id": run_id,
+                "session_state_health": health.state,
+                "warnings": health.warnings,
+            },
         )
-        return GoldenPathSessionState.model_validate(payload)
-    except Exception:  # noqa: BLE001 - best-effort runtime discovery
-        return None
+    return GoldenPathSessionState.model_validate(health.payload)
 
 
 def _list_golden_path_sessions() -> list[GoldenPathSessionState]:
     # Reads all persisted session files, including the Archive Siege demo
     # session if it was explicitly seeded.  No auto-seeding occurs here.
+    #
+    # Important: this helper returns only loadable sessions for callers that
+    # require validated session models.  Non-loadable session files are
+    # surfaced explicitly in run-list read paths.
     sessions: list[GoldenPathSessionState] = []
     for path in sorted(CHECKPOINT_DIR.glob("golden-path-session-*.json")):
         run_id = path.stem.replace("golden-path-session-", "")
-        try:
-            payload = _load_classified_json(
-                path,
-                allow_non_live=(
-                    run_id == ARCHIVE_SIEGE_RUN_ID and _allow_archive_siege_non_live_opt_in()
-                ),
-                context=f"Golden Path session {run_id}",
-            )
-            session = GoldenPathSessionState.model_validate(payload)
-        except Exception:  # noqa: BLE001 - best-effort runtime discovery
+        health = _session_health(run_id)
+        if health.state != "loaded" or health.payload is None:
             continue
-        sessions.append(session)
+        sessions.append(GoldenPathSessionState.model_validate(health.payload))
     return sessions
 
 
@@ -4603,11 +4725,14 @@ def _checkpoint_run_row(row: dict, cp) -> dict[str, Any]:
 
 def _golden_path_run_row(session: GoldenPathSessionState) -> dict[str, Any]:
     detail = _golden_path_detail_payload(session)
-    workflow_state = _workflow_state_payload(session.run_id)
+    health = _workflow_state_health(session.run_id)
+    workflow_state = health.payload if health.state == "loaded" and health.payload is not None else {}
     input_payload = detail.get("input") or {}
     stages = detail.get("stages", [])
     status = _normalize_run_status(detail["status"])
     project_label = _golden_path_session_project_title(session)
+    warning_count = len(workflow_state.get("warnings", [])) if isinstance(workflow_state, dict) else 0
+    warning_count += len(health.warnings)
     return {
         "checkpoint_id": session.run_id,
         "run_id": session.run_id,
@@ -4625,13 +4750,15 @@ def _golden_path_run_row(session: GoldenPathSessionState) -> dict[str, Any]:
         "token_total": 0,
         "cost_total": 0.0,
         "artifact_count": len(detail.get("artifact_ids", [])),
-        "warning_count": len(workflow_state.get("warnings", [])),
+        "warning_count": warning_count,
         "title": input_payload.get("title"),
         "genre": input_payload.get("genre"),
         "queue_mode": workflow_state.get("queue_mode"),
         "execution_mode": workflow_state.get("execution_mode"),
         "degraded_fallback_active": workflow_state.get("degraded_fallback_active", False),
         "queue_error": workflow_state.get("queue_error"),
+        "workflow_state_health": health.state,
+        "workflow_state_warnings": health.warnings,
     }
 
 
@@ -4656,8 +4783,43 @@ def _list_runtime_runs(
 
     # Only include persisted golden-path sessions (no unconditional demo injection).
     # The Archive Siege demo session appears here only after explicit POST /api/demo/seed.
-    for session in _list_golden_path_sessions():
-        enriched = _golden_path_run_row(session)
+    for path in sorted(CHECKPOINT_DIR.glob("golden-path-session-*.json")):
+        run_id = path.stem.replace("golden-path-session-", "")
+        health = _session_health(run_id)
+        if health.state == "loaded" and health.payload is not None:
+            session = GoldenPathSessionState.model_validate(health.payload)
+            enriched = _golden_path_run_row(session)
+        else:
+            enriched = {
+                "checkpoint_id": run_id,
+                "run_id": run_id,
+                "project_id": None,
+                "project_title": run_id,
+                "created_at": None,
+                "updated_at": None,
+                "step_count": 0,
+                "status": "failed",
+                "lifecycle_status": "unavailable",
+                "run_type": "golden_path_unavailable",
+                "runtime_origin": "golden_path_session_file",
+                "seeded": False,
+                "providers": [],
+                "token_total": 0,
+                "cost_total": 0.0,
+                "artifact_count": 0,
+                "warning_count": len(health.warnings),
+                "title": None,
+                "genre": None,
+                "queue_mode": None,
+                "execution_mode": None,
+                "degraded_fallback_active": False,
+                "queue_error": None,
+                "workflow_state_health": "unavailable",
+                "workflow_state_warnings": [],
+                "session_state_health": health.state,
+                "session_state_warnings": health.warnings,
+                "authoritative": False,
+            }
         if status and enriched["status"] != status and enriched["lifecycle_status"] != status:
             continue
         if project_id and enriched["project_id"] != project_id:
@@ -4922,72 +5084,31 @@ def _persist_planning_board(
 
 
 def _workflow_state_payload(run_id: str) -> dict:
-    if run_id == ARCHIVE_SIEGE_RUN_ID:
-        # Missing state fails open honestly: ordinary demo workflow reads must
-        # use the persisted workflow-state file written during explicit seeding.
-        if not _archive_siege_is_seeded():
-            raise HTTPException(
-                status_code=404,
-                detail=(
-                    "Archive Siege demo workflow state not found. "
-                    "Call POST /api/demo/seed before accessing demo run state."
-                ),
-            )
-        path = _workflow_state_path(run_id)
-        if path.exists():
-            try:
-                return _load_classified_json(
-                    path,
-                    allow_non_live=_allow_archive_siege_non_live_opt_in(),
-                    context="Archive Siege workflow state",
-                )
-            except (json.JSONDecodeError, ValueError):
-                raise HTTPException(
-                    status_code=404,
-                    detail="Archive Siege demo workflow state is unreadable.",
-                ) from None
+    if run_id == ARCHIVE_SIEGE_RUN_ID and not _archive_siege_is_seeded():
         raise HTTPException(
             status_code=404,
             detail=(
-                "Archive Siege demo workflow state file is missing. "
-                "Ordinary reads do not reconstruct demo workflow state in-memory."
+                "Archive Siege demo workflow state not found. "
+                "Call POST /api/demo/seed before accessing demo run state."
             ),
         )
-    path = _workflow_state_path(run_id)
-    session: GoldenPathSessionState | None = None
-    should_persist = not path.exists()
-    if path.exists():
-        try:
-            payload = _load_classified_json(
-                path,
-                allow_non_live=False,
-                context=f"Workflow state {run_id}",
-            )
-        except (json.JSONDecodeError, ValueError):
-            # Malformed/empty workflow-state JSON — fall through to
-            # rebuild from session state instead of crashing the stream.
-            payload = None
-    else:
-        payload = None
-    if payload is None:
-        should_persist = True
-        session = _load_golden_path_session(run_id)
-        payload = {
-            "run_id": run_id,
-            "status": session.status,
-            "semantic_stages": [],
-            "stage_completion": {"completed": 0, "total": 0},
-            "artifact_links": [],
-            "warnings": [],
-            "next_required_action": (
-                "Select a concept, review the generated spec, and lock it to continue."
-                if session.status != "completed"
-                else "Review final export artifacts."
-            ),
-            "updated_at": session.updated_at,
-        }
-    if session is None:
-        session = _load_golden_path_session(run_id)
+
+    session = _load_golden_path_session(run_id)
+    health = _workflow_state_health(run_id)
+    if health.state != "loaded" or health.payload is None:
+        status_code = 404 if health.state == "missing" else 409
+        raise HTTPException(
+            status_code=status_code,
+            detail={
+                "code": "workflow_state_unavailable",
+                "run_id": run_id,
+                "workflow_state_health": health.state,
+                "warnings": health.warnings,
+                "message": "Durable workflow-state authority is unavailable.",
+            },
+        )
+
+    payload = dict(health.payload)
     payload.setdefault("run_id", run_id)
     payload.setdefault("status", session.status)
     payload.setdefault("updated_at", session.updated_at)
@@ -5003,18 +5124,6 @@ def _workflow_state_payload(run_id: str) -> dict:
             else "Review final export artifacts."
         ),
     )
-    missing_runtime_keys = {
-        key
-        for key in {
-            "queue_mode",
-            "execution_mode",
-            "runtime_origin",
-            "seeded",
-            "degraded_fallback_active",
-            "queue_error",
-        }
-        if key not in payload
-    }
     payload.update(
         {
             key: payload.get(key, value)
@@ -5034,18 +5143,18 @@ def _workflow_state_payload(run_id: str) -> dict:
             ).items()
         }
     )
-    if should_persist or missing_runtime_keys:
-        _write_json(path, payload)
+    payload["workflow_state_health"] = "loaded"
     return payload
 
 
 def _workflow_events_response(run_id: str) -> StreamingResponse:
+    initial_state = _workflow_state_payload(run_id)
+
     def event_gen():
         event_path = _workflow_event_path(run_id)
         index = 0
         stream_started = time.monotonic()
         keepalive_at = time.monotonic()
-        initial_state = _workflow_state_payload(run_id)
         yield f"event: workflow_state\ndata: {json.dumps(initial_state)}\n\n"
         while True:
             if event_path.exists():
@@ -5069,7 +5178,25 @@ def _workflow_events_response(run_id: str) -> StreamingResponse:
 
 def _golden_path_run_detail(session: GoldenPathSessionState) -> dict[str, Any]:
     detail = _golden_path_detail_payload(session)
-    workflow_state = _workflow_state_payload(session.run_id)
+    workflow_health = _workflow_state_health(session.run_id)
+    if workflow_health.state == "loaded" and workflow_health.payload is not None:
+        workflow_state = dict(workflow_health.payload)
+        workflow_state["workflow_state_health"] = "loaded"
+    else:
+        workflow_state = {
+            "run_id": session.run_id,
+            "status": session.status,
+            "updated_at": session.updated_at,
+            "semantic_stages": [],
+            "stage_completion": {"completed": 0, "total": 0},
+            "artifact_links": [],
+            "warnings": [
+                *workflow_health.warnings,
+                "Durable workflow-state authority is unavailable.",
+            ],
+            "workflow_state_health": workflow_health.state,
+            "authoritative": False,
+        }
     stages = detail.get("stages", [])
 
     def _stage_number(stage: dict[str, Any], key: str) -> int | None:

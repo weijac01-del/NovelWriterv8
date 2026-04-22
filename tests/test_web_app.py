@@ -2433,12 +2433,10 @@ def test_workflow_state_survives_malformed_json(tmp_path: Path, monkeypatch):
     state_path.write_text("{bad json", encoding="utf-8")
 
     resp = client.get(f"/api/golden-path/runs/{run_id}/workflow-state")
-    assert resp.status_code == 200
-    body = resp.json()
+    assert resp.status_code == 409
+    body = resp.json()["detail"]
     assert body["run_id"] == run_id
-    body = resp.json()
-    assert body["run_id"] == run_id
-    assert body["status"] in {"completed", "running", "pending", "failed"}
+    assert body["workflow_state_health"] == "unreadable"
 
 
 def test_workflow_state_survives_empty_file(tmp_path: Path, monkeypatch):
@@ -2465,7 +2463,8 @@ def test_workflow_state_survives_empty_file(tmp_path: Path, monkeypatch):
     state_path.write_text("", encoding="utf-8")
 
     resp = client.get(f"/api/golden-path/runs/{run_id}/workflow-state")
-    assert resp.status_code == 200
+    assert resp.status_code == 409
+    assert resp.json()["detail"]["workflow_state_health"] == "unreadable"
 
 
 def test_project_handoff_state_exposes_semantic_phase_fields(tmp_path: Path):
@@ -2656,8 +2655,123 @@ def test_workflow_events_stream_survives_corrupt_state(tmp_path: Path, monkeypat
     state_path.write_text("NOT JSON AT ALL", encoding="utf-8")
 
     resp = client.get(f"/api/golden-path/runs/{run_id}/workflow-events")
-    assert resp.status_code == 200
-    assert "workflow_state" in resp.text
+    assert resp.status_code == 409
+    assert resp.json()["detail"]["code"] == "workflow_state_unavailable"
+
+
+def test_runs_listing_surfaces_corrupt_session_without_failing_listing(tmp_path: Path):
+    client = _build_client(tmp_path)
+
+    good_run_id = "GPRUN-GOOD"
+    bad_run_id = "GPRUN-BAD"
+    (web_app_module.CHECKPOINT_DIR / f"golden-path-session-{good_run_id}.json").write_text(
+        json.dumps(
+            {
+                "run_id": good_run_id,
+                "project_id": "PROJ-GOOD",
+                "project_title": "Good",
+                "status": "running",
+                "created_at": "2026-01-01T00:00:00Z",
+                "updated_at": "2026-01-01T00:00:00Z",
+                "prepared": {"input": {"title": "Good", "genre": "Drama"}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (web_app_module.CHECKPOINT_DIR / f"golden-path-session-{bad_run_id}.json").write_text(
+        "{bad-json",
+        encoding="utf-8",
+    )
+
+    runs_resp = client.get("/api/runs")
+    assert runs_resp.status_code == 200
+    runs = runs_resp.json()["runs"]
+
+    good_row = next((row for row in runs if row["run_id"] == good_run_id), None)
+    assert good_row is not None
+    assert good_row["run_type"] == "golden_path"
+
+    bad_row = next((row for row in runs if row["run_id"] == bad_run_id), None)
+    assert bad_row is not None
+    assert bad_row["run_type"] == "golden_path_unavailable"
+    assert bad_row["authoritative"] is False
+    assert bad_row["session_state_health"] == "unreadable"
+
+
+def test_workflow_state_rejects_mismatched_run_id_authority(tmp_path: Path):
+    client = _build_client(tmp_path)
+    run_id = "GPRUN-RUNID-MISMATCH"
+    (web_app_module.CHECKPOINT_DIR / f"golden-path-session-{run_id}.json").write_text(
+        json.dumps(
+            {
+                "run_id": run_id,
+                "project_id": "PROJ-A",
+                "project_title": "A",
+                "status": "running",
+                "created_at": "2026-01-01T00:00:00Z",
+                "updated_at": "2026-01-01T00:00:00Z",
+                "prepared": {"input": {"title": "A", "genre": "Thriller"}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (web_app_module.CHECKPOINT_DIR / f"workflow-state-{run_id}.json").write_text(
+        json.dumps(
+            {
+                "run_id": "OTHER-RUN",
+                "status": "running",
+                "semantic_stages": [],
+                "stage_completion": {"completed": 0, "total": 0},
+                "artifact_links": [],
+                "warnings": [],
+                "next_required_action": "wait",
+                "updated_at": "2026-01-01T00:00:00Z",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    resp = client.get(f"/api/golden-path/runs/{run_id}/workflow-state")
+    assert resp.status_code == 409
+    assert resp.json()["detail"]["workflow_state_health"] == "invalid_shape"
+
+
+def test_workflow_state_rejects_malformed_stage_completion_authority(tmp_path: Path):
+    client = _build_client(tmp_path)
+    run_id = "GPRUN-BAD-STAGE-COMPLETION"
+    (web_app_module.CHECKPOINT_DIR / f"golden-path-session-{run_id}.json").write_text(
+        json.dumps(
+            {
+                "run_id": run_id,
+                "project_id": "PROJ-B",
+                "project_title": "B",
+                "status": "running",
+                "created_at": "2026-01-01T00:00:00Z",
+                "updated_at": "2026-01-01T00:00:00Z",
+                "prepared": {"input": {"title": "B", "genre": "Mystery"}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    (web_app_module.CHECKPOINT_DIR / f"workflow-state-{run_id}.json").write_text(
+        json.dumps(
+            {
+                "run_id": run_id,
+                "status": "running",
+                "semantic_stages": [],
+                "stage_completion": {"completed": 3, "total": 1},
+                "artifact_links": [],
+                "warnings": [],
+                "next_required_action": "wait",
+                "updated_at": "2026-01-01T00:00:00Z",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    resp = client.get(f"/api/golden-path/runs/{run_id}/workflow-state")
+    assert resp.status_code == 409
+    assert resp.json()["detail"]["workflow_state_health"] == "invalid_shape"
 
 
 # --- Fix-2: Editor schema $ref completeness ---

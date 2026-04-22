@@ -13,6 +13,7 @@ from novelwriter.governance.propagation_engine import ImpactPropagationEngine
 from novelwriter.orchestrator import AgentRole, ExecutionEngine, StepDefinition
 from novelwriter.providers import MockProvider, ProviderRegistry
 from novelwriter.web import app as web_app
+from novelwriter.web import workflow_jobs
 from novelwriter.web.workflow_jobs import _load_json_with_health
 
 
@@ -206,8 +207,8 @@ def test_ai_persistence_failure_sets_audit_flag(tmp_path: Path) -> None:
 def test_workflow_json_health_loader() -> None:
     p = Path("/tmp/nonexistent-workflow-health.json")
     payload, status = _load_json_with_health(p)
-    assert payload == {}
-    assert status == "absent"
+    assert payload is None
+    assert status == "missing"
 
 
 def test_composition_snapshot_surfaces_degraded_required_load(monkeypatch, tmp_path: Path) -> None:
@@ -246,3 +247,158 @@ def test_golden_path_surfaces_analytics_degradation(monkeypatch, tmp_path: Path)
     selected = prepared.auto_selected_concept_id or prepared.concept_candidates[0].concept.metadata.id
     result = runner.complete_from_greenlight(prepared, selected)
     assert any("Pipeline analytics degraded" in warning for warning in result.warnings)
+
+
+def test_session_loader_distinguishes_invalid_payloads(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(web_app, "CHECKPOINT_DIR", tmp_path)
+
+    missing = web_app._load_golden_path_session_if_present("RUN-MISSING")
+    assert missing is None
+
+    invalid_json = tmp_path / "golden-path-session-RUN-BAD-JSON.json"
+    invalid_json.write_text("{broken", encoding="utf-8")
+    try:
+        web_app._load_golden_path_session_if_present("RUN-BAD-JSON")
+        assert False, "invalid json must not be treated as absent"
+    except web_app.HTTPException as exc:
+        assert exc.status_code == 409
+        assert exc.detail["session_state_health"] == "unreadable"
+
+    invalid_root = tmp_path / "golden-path-session-RUN-BAD-ROOT.json"
+    invalid_root.write_text("[]", encoding="utf-8")
+    try:
+        web_app._load_golden_path_session_if_present("RUN-BAD-ROOT")
+        assert False, "invalid root must not be treated as absent"
+    except web_app.HTTPException as exc:
+        assert exc.status_code == 409
+        assert exc.detail["session_state_health"] == "invalid_root"
+
+    invalid_shape = tmp_path / "golden-path-session-RUN-BAD-SHAPE.json"
+    invalid_shape.write_text(json.dumps({"run_id": "RUN-BAD-SHAPE", "status": "running"}), encoding="utf-8")
+    try:
+        web_app._load_golden_path_session_if_present("RUN-BAD-SHAPE")
+        assert False, "invalid shape must not be treated as absent"
+    except web_app.HTTPException as exc:
+        assert exc.status_code == 409
+        assert exc.detail["session_state_health"] == "invalid_shape"
+
+
+def test_run_detail_marks_workflow_state_unavailable_when_state_file_missing(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(web_app, "CHECKPOINT_DIR", tmp_path)
+    run_id = "RUN-NO-WS"
+    session_path = tmp_path / f"golden-path-session-{run_id}.json"
+    session_path.write_text(
+        json.dumps(
+            {
+                "run_id": run_id,
+                "project_id": "PROJ-1",
+                "project_title": "P",
+                "status": "running",
+                "created_at": "2026-01-01T00:00:00Z",
+                "updated_at": "2026-01-01T00:00:00Z",
+                "prepared": {"input": {"title": "P", "genre": "G"}},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    session = web_app._load_golden_path_session(run_id)
+    detail = web_app._golden_path_run_detail(session)
+    assert detail["workflow_state"]["authoritative"] is False
+    assert detail["workflow_state"]["workflow_state_health"] == "missing"
+
+
+def test_execute_locked_spec_job_fails_closed_on_unreadable_existing_workflow_state(
+    tmp_path: Path, monkeypatch
+) -> None:
+    run_id = "RUN-UNREADABLE-STATE"
+    state_path = tmp_path / f"workflow-state-{run_id}.json"
+    state_path.write_text("{broken", encoding="utf-8")
+    (tmp_path / f"golden-path-session-{run_id}.json").write_text("{}", encoding="utf-8")
+
+    monkeypatch.setattr(
+        workflow_jobs.PreparedSpecRun,
+        "model_validate",
+        staticmethod(lambda _payload: object()),
+    )
+
+    with __import__("pytest").raises(RuntimeError, match="Workflow state is unreadable/invalid"):
+        workflow_jobs.execute_locked_spec_job(
+            run_id=run_id,
+            checkpoint_dir=str(tmp_path),
+            output_dir=str(tmp_path),
+            spec_run_payload={},
+        )
+
+
+def test_execute_locked_spec_job_fails_closed_on_invalid_root_existing_workflow_state(
+    tmp_path: Path, monkeypatch
+) -> None:
+    run_id = "RUN-INVALID-ROOT-STATE"
+    state_path = tmp_path / f"workflow-state-{run_id}.json"
+    state_path.write_text("[]", encoding="utf-8")
+    (tmp_path / f"golden-path-session-{run_id}.json").write_text("{}", encoding="utf-8")
+
+    monkeypatch.setattr(
+        workflow_jobs.PreparedSpecRun,
+        "model_validate",
+        staticmethod(lambda _payload: object()),
+    )
+
+    with __import__("pytest").raises(RuntimeError, match="Workflow state is unreadable/invalid"):
+        workflow_jobs.execute_locked_spec_job(
+            run_id=run_id,
+            checkpoint_dir=str(tmp_path),
+            output_dir=str(tmp_path),
+            spec_run_payload={},
+        )
+
+
+def test_execute_locked_spec_job_allows_missing_existing_workflow_state(tmp_path: Path, monkeypatch) -> None:
+    run_id = "RUN-MISSING-STATE"
+    session_path = tmp_path / f"golden-path-session-{run_id}.json"
+    session_path.write_text(
+        json.dumps({"run_id": run_id, "status": "running", "updated_at": "2026-01-01T00:00:00Z"}),
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr(
+        workflow_jobs.PreparedSpecRun,
+        "model_validate",
+        staticmethod(lambda _payload: object()),
+    )
+
+    class _FakeRunner:
+        def __init__(self, output_dir):
+            self.output_dir = output_dir
+
+        def complete_from_locked_spec(self, _spec_run, progress_callback=None):
+            class _Result:
+                def __init__(self, rid: str):
+                    self.success = True
+                    self.error = None
+                    self.run_id = rid
+
+                def model_dump(self, mode="json"):
+                    return {"run_id": self.run_id, "success": True}
+
+            result = _Result(run_id)
+            if progress_callback is not None:
+                progress_callback(result)
+            return result
+
+    monkeypatch.setattr(workflow_jobs, "GoldenPathRunner", _FakeRunner)
+    monkeypatch.setattr(
+        workflow_jobs,
+        "_workflow_payload",
+        lambda *_args, **_kwargs: {"run_id": run_id, "status": "completed"},
+    )
+    monkeypatch.setattr(workflow_jobs, "_append_event", lambda *_args, **_kwargs: None)
+
+    out = workflow_jobs.execute_locked_spec_job(
+        run_id=run_id,
+        checkpoint_dir=str(tmp_path),
+        output_dir=str(tmp_path),
+        spec_run_payload={},
+    )
+    assert out["status"] == "completed"

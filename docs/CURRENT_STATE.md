@@ -147,6 +147,8 @@ Use it for what is live now. Do not use it as architecture canon or historical a
 - Golden Path analytics remains non-blocking, but analytics write failures now surface as explicit run warnings rather than being silently swallowed.
 - AI layer defaults now require explicit mock intent (`AILayerConfig.mode` defaults to `real`; `StageConfig.fallback_to_mock` defaults to `False`), real mode no longer auto-registers mock fallback, and missing prompt definitions in real mode fail explicitly instead of silently using generic inline prompts.
 - Governance persistence and pipeline analytics loading now expose explicit load-health states (missing vs loaded vs loaded_with_warnings vs corrupt/unreadable) with warnings so corrupt state is not silently represented as clean empty state.
+- Golden Path session/workflow-state reads now fail closed on missing/corrupt/invalid-root/invalid-shape persisted state and explicitly surface `session_state_health` / `workflow_state_health` instead of reconstructing healthy run truth from session-only fallback payloads.
+- `/api/runs` no longer fails wholesale when one persisted Golden Path session file is corrupt; it returns healthy rows plus an explicit non-authoritative `golden_path_unavailable` row for the bad run with surfaced session health/warnings.
 
 ### Project-context and state authority behavior
 - Project context resolution avoids treating string-only provisional project context as fully resolved project records.

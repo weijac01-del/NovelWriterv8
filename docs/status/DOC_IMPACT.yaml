@@ -1,3 +1,20 @@
+result: current_state_updated
+current_state_updated: true
+active_issues_updated: false
+current_state_sections:
+  - "Fail-closed and governance-safety behavior"
+active_issues_changes: []
+justification: "Runtime truthfulness behavior changed again in this follow-up: runs listing now survives mixed good/corrupt session files while surfacing explicit non-authoritative bad-run health, workflow-state structural validation now enforces authoritative identity/completion semantics, and workflow job start fails closed on unreadable/invalid persisted workflow-state."
+related_code_paths:
+  - "src/novelwriter/web/app.py"
+  - "src/novelwriter/web/workflow_jobs.py"
+  - "tests/test_web_app.py"
+  - "tests/test_truthfulness_guardrails.py"
+verification_summary:
+  - "pytest -q tests/test_truthfulness_guardrails.py tests/test_web_app.py -k 'runs_listing_surfaces_corrupt_session_without_failing_listing or workflow_state_rejects_mismatched_run_id_authority or workflow_state_rejects_malformed_stage_completion_authority or execute_locked_spec_job_fails_closed_on_unreadable_existing_workflow_state or execute_locked_spec_job_fails_closed_on_invalid_root_existing_workflow_state or execute_locked_spec_job_allows_missing_existing_workflow_state' (pass)"
+  - "pytest -q tests/test_truthfulness_guardrails.py tests/test_governance_load_status.py tests/guardrails/test_workflow_state_guardrails.py -q (pass with expected xfail)"
+  - "pytest -q tests/test_web_app.py -k 'workflow_state_survives_malformed_json or workflow_state_survives_empty_file or workflow_events_stream_survives_corrupt_state or workflow_state_and_sse_events or runs_listing_surfaces_corrupt_session_without_failing_listing or workflow_state_rejects_mismatched_run_id_authority or workflow_state_rejects_malformed_stage_completion_authority' (pass)"
+  - "python scripts/check_doc_impact.py (pass)"
 result: active_issues_updated
 current_state_updated: false
 active_issues_updated: true
