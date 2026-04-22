@@ -29,9 +29,7 @@ def _build_client(tmp_path: Path) -> TestClient:
     return TestClient(app)
 
 
-def test_stale_flow_through_provenance_end_to_end_truthful_integration(
-    tmp_path: Path, monkeypatch
-):
+def test_stale_flow_through_provenance_end_to_end_truthful_integration(tmp_path: Path, monkeypatch):
     import novelwriter.web.app as app_module
 
     client = _build_client(tmp_path)
@@ -159,9 +157,7 @@ def test_stale_flow_through_provenance_end_to_end_truthful_integration(
     refreshed_summary_body = refreshed_summary.json()
     assert refreshed_summary_body["version_source"] == "ai_refresh"
     assert refreshed_summary_body["operation_family"] == "chapter_refresh"
-    assert (
-        refreshed_summary_body["operation_receipt_id"] == refresh_body["operation_receipt_id"]
-    )
+    assert refreshed_summary_body["operation_receipt_id"] == refresh_body["operation_receipt_id"]
 
     receipt = client.get(
         f"/api/writing-studio/chapters/{chapter_id}/operation-receipt",
@@ -212,9 +208,7 @@ def test_stale_flow_through_provenance_end_to_end_truthful_integration(
     assert revert_summary_body["authorship_mix"]["human_authored"] == 0
 
 
-def test_batch_flow_through_multi_chapter_review_truth_integration(
-    tmp_path: Path, monkeypatch
-):
+def test_batch_flow_through_multi_chapter_review_truth_integration(tmp_path: Path, monkeypatch):
     import novelwriter.web.app as app_module
 
     client = _build_client(tmp_path)
@@ -308,9 +302,7 @@ def test_batch_flow_through_multi_chapter_review_truth_integration(
         for target in recovered_body["targets"]
         if target["status"] in {"succeeded", "committed_pending_finalization"}
     ]
-    assert [target["chapter_id"] for target in successful_review_targets] == [
-        first["chapter_id"]
-    ]
+    assert [target["chapter_id"] for target in successful_review_targets] == [first["chapter_id"]]
     assert successful_review_targets[0]["compare_version_id"]
     assert successful_review_targets[0]["operation_receipt_id"]
 
@@ -329,3 +321,114 @@ def test_batch_flow_through_multi_chapter_review_truth_integration(
         if chapter["chapter_id"] == second["chapter_id"]
     )
     assert second_after["active_version_id"] == second_active_before
+
+
+def test_surgical_flow_through_migration_review_read_model_available(tmp_path: Path, monkeypatch):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert (
+        client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code
+        == 200
+    )
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *_a, **_k: None
+    )
+
+    chapter_id = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0][
+        "chapter_id"
+    ]
+    compose = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    )
+    assert compose.status_code == 200
+    source_version_id = compose.json()["version_id"]
+
+    chapter = next(
+        item
+        for item in client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"]
+        if item["chapter_id"] == chapter_id
+    )
+    active_version_id = chapter["active_version_id"]
+    for idx, segment_id in enumerate(["SEG-INTRO-A", "SEG-SETUP-B", "SEG-TARGET-C", "SEG-TAIL-D"]):
+        block = app_module.build_provenance_block_record(
+            block_id=f"PBLK-INTEG-{active_version_id}-{segment_id}",
+            version_id=active_version_id,
+            chapter_id=chapter_id,
+            project_id=ARCHIVE_SIEGE_DEMO_PROJECT_ID,
+            receipt_id=f"OREC-INTEG-{active_version_id}",
+            run_id="RRUN-INTEG",
+            snapshot_id="CSNAP-INTEG",
+            pack_references={},
+            created_at="2026-04-22T00:00:00+00:00",
+            authorship_type="ai_generated",
+            granularity="block",
+            operation_family="chapter_refresh",
+            source_version_id=source_version_id,
+            source_segment_id=segment_id,
+            target_version_id=active_version_id,
+            target_segment_id=segment_id,
+            segment={
+                "segment_id": segment_id,
+                "chapter_id": chapter_id,
+                "version_id": active_version_id,
+                "block_index": idx,
+                "start_offset": 0,
+                "end_offset": 40,
+                "upstream_driver_keys": ["predraft:structure_model"],
+            },
+            ancestry=[
+                {
+                    "source_version_id": source_version_id,
+                    "source_segment_id": segment_id,
+                    "target_version_id": active_version_id,
+                    "target_segment_id": segment_id,
+                    "relation": "copied",
+                }
+            ],
+            migration_state="not_applicable",
+            conflict_state="none",
+        )
+        app_module._write_json(app_module._artifact_path(block["block_id"]), block)
+
+    original_context = app_module._project_governing_context
+
+    def changed_context(project_id: str):
+        context = original_context(project_id)
+        context["predraft_refs"] = dict(context["predraft_refs"])
+        structure = dict(context["predraft_refs"]["structure_model"])
+        structure["revision_id"] = "STRUCT-MIGRATION-REVIEW-001"
+        context["predraft_refs"]["structure_model"] = structure
+        return context
+
+    monkeypatch.setattr(app_module, "_project_governing_context", changed_context)
+    planning_grid = client.get("/api/workstation/planning-grid", params=ws_params).json()
+    row_id = planning_grid["rows"][0]["id"]
+    assert (
+        client.patch(
+            f"/api/workstation/planning-grid/{row_id}",
+            params=ws_params,
+            json={"notes": "trigger surgical stale"},
+        ).status_code
+        == 200
+    )
+
+    propagate = client.post(
+        f"/api/planning-studio/chapters/{chapter_id}/flow-through-propagation",
+        params=ws_params,
+        json={"note": "integration migration review"},
+    )
+    assert propagate.status_code == 200
+
+    review = client.get(
+        f"/api/writing-studio/chapters/{chapter_id}/migration-review",
+        params=ws_params,
+    )
+    assert review.status_code == 200
+    payload = review.json()
+    assert payload["selected_version_id"] == propagate.json()["version_id"]
+    assert "migration_summary" in payload

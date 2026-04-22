@@ -3,14 +3,6 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "Forensic CI audit only: added evidence report under docs/audits without changing runtime/product behavior or status-authority claims."
-related_code_paths:
-  - "docs/audits/CI_FORENSIC_AUDIT_2026-04-22.md"
-  - "docs/status/DOC_IMPACT.yaml"
-verification_summary:
-  - "python scripts/check_doc_impact.py"
-  - "scripts/test/python.sh"
-  - "pytest -q tests/test_truth_guardrails_backend.py"
-  - "npm test --prefix frontend"
-  - "cd frontend && npx tsc -b --noEmit"
-  - "cd frontend && npx vite build"
+justification: "This repair pass fixes backend implementation correctness for already-introduced surgical propagation/migration routes (durable segment identity consumption, fail-open ambiguous mapping handling, and truthful preserved-range provenance); it does not introduce new product surfaces or change route inventory beyond existing PR scope."
+related_code_paths: ["src/novelwriter/composition/migration.py", "src/novelwriter/composition/propagation.py", "src/novelwriter/web/app.py", "tests/test_edit_migration.py", "tests/test_surgical_flow_through.py", "tests/test_stale_flow_integration.py", "tests/test_web_app.py"]
+verification_summary: ["pytest -q tests/test_edit_migration.py (pass)", "pytest -q tests/test_surgical_flow_through.py (pass)", "pytest -q tests/test_stale_flow_integration.py -k surgical_flow_through_migration_review_read_model_available (pass)", "pytest -q tests/test_web_app.py -k full_refresh_behavior_non_regression_still_available_when_surgery_unsafe (pass)"]

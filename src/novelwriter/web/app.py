@@ -49,6 +49,10 @@ from novelwriter.composition.provenance import (
     build_operation_receipt_record,
     build_provenance_block_record,
 )
+from novelwriter.composition.propagation import (
+    build_propagation_preflight,
+    derive_segment_change_evidence,
+)
 from novelwriter.composition.read_models import (
     authorship_mix_for_provenance_records,
     batch_refresh_launch_response,
@@ -61,9 +65,15 @@ from novelwriter.composition.read_models import (
     derive_authorship_mix,
     derive_provenance_record_for_version,
     operation_receipt_detail_response,
+    migration_review_response,
     provenance_records_response,
     provenance_summary_response,
     summarized_granularity,
+)
+from novelwriter.composition.migration import (
+    align_segments_to_known_ids,
+    migrate_manual_edits,
+    resolve_segments_by_reference,
 )
 from novelwriter.composition.runs import (
     build_batch_refresh_run_record,
@@ -3686,8 +3696,6 @@ class GoldenPathSessionState(BaseModel):
     session_state_health: Literal["absent", "corrupt", "invalid_root", "loaded"] | None = None
 
 
-
-
 class _JsonFileHealth(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -3723,7 +3731,9 @@ def _load_json_file_health(
     if validator is not None:
         shape_error = validator(payload)
         if shape_error is not None:
-            return _JsonFileHealth(state="invalid_shape", warnings=[f"{context} invalid shape: {shape_error}"])
+            return _JsonFileHealth(
+                state="invalid_shape", warnings=[f"{context} invalid shape: {shape_error}"]
+            )
 
     return _JsonFileHealth(state="loaded", payload=payload)
 
@@ -3736,9 +3746,7 @@ def _validate_golden_path_session_shape(payload: dict[str, Any]) -> str | None:
         return str(exc)
 
 
-def _validate_workflow_state_shape(
-    payload: dict[str, Any], *, expected_run_id: str
-) -> str | None:
+def _validate_workflow_state_shape(payload: dict[str, Any], *, expected_run_id: str) -> str | None:
     run_id = payload.get("run_id")
     if not isinstance(run_id, str) or not run_id.strip():
         return "field 'run_id' must be a non-empty string"
@@ -3811,6 +3819,7 @@ def _session_health(run_id: str) -> _JsonFileHealth:
         context=f"Golden Path session {run_id}",
         validator=_validate_golden_path_session_shape,
     )
+
 
 class PlanningBoardReorderRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -4024,6 +4033,12 @@ class BatchRefreshLaunchRequest(BaseModel):
 
     chapter_ids: list[str] = Field(default_factory=list)
     note: str | None = None
+
+
+class FlowThroughPropagationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    note: str | None = Field(default=None)
 
 
 class PlanningDocumentNotesUpdateRequest(BaseModel):
@@ -4726,12 +4741,16 @@ def _checkpoint_run_row(row: dict, cp) -> dict[str, Any]:
 def _golden_path_run_row(session: GoldenPathSessionState) -> dict[str, Any]:
     detail = _golden_path_detail_payload(session)
     health = _workflow_state_health(session.run_id)
-    workflow_state = health.payload if health.state == "loaded" and health.payload is not None else {}
+    workflow_state = (
+        health.payload if health.state == "loaded" and health.payload is not None else {}
+    )
     input_payload = detail.get("input") or {}
     stages = detail.get("stages", [])
     status = _normalize_run_status(detail["status"])
     project_label = _golden_path_session_project_title(session)
-    warning_count = len(workflow_state.get("warnings", [])) if isinstance(workflow_state, dict) else 0
+    warning_count = (
+        len(workflow_state.get("warnings", [])) if isinstance(workflow_state, dict) else 0
+    )
     warning_count += len(health.warnings)
     return {
         "checkpoint_id": session.run_id,
@@ -10633,6 +10652,14 @@ def _retry_refresh_authoritative_writes(
             for write_name, write in writes:
                 write()
             return
+        except HTTPException:
+            raise
+        except HTTPException:
+            raise
+        except HTTPException:
+            raise
+        except HTTPException:
+            raise
         except Exception as exc:
             last_exc = exc
             logger.warning(
@@ -10792,9 +10819,7 @@ def _current_downstream_driving_upstream_versions(
 ) -> dict[str, str]:
     versions: dict[str, str] = {}
     project_id = str(
-        packet.get("trace_metadata", {}).get("project_id")
-        or packet.get("project_id")
-        or ""
+        packet.get("trace_metadata", {}).get("project_id") or packet.get("project_id") or ""
     )
     context: dict[str, Any] = {}
     if project_id:
@@ -10803,11 +10828,7 @@ def _current_downstream_driving_upstream_versions(
         except Exception:
             context = {}
 
-    governed_revision = (
-        context.get("governed_revision")
-        if isinstance(context, dict)
-        else None
-    )
+    governed_revision = context.get("governed_revision") if isinstance(context, dict) else None
     blueprint_revision = (
         governed_revision
         or packet.get("governed_by_spec_revision_id")
@@ -10950,9 +10971,8 @@ def _committed_refresh_version_for_run(run: dict[str, Any]) -> dict[str, Any] | 
     except HTTPException:
         return None
     for version in reversed(list(packet.get("chapter_draft_versions") or [])):
-        if (
-            version.get("source") == "ai_refresh"
-            and version.get("composition_run_id") == run.get("run_id")
+        if version.get("source") == "ai_refresh" and version.get("composition_run_id") == run.get(
+            "run_id"
         ):
             return version
     return None
@@ -10975,8 +10995,7 @@ def _normalize_refresh_run_truth(run: dict[str, Any]) -> dict[str, Any]:
         "completed_at": committed_version.get("created_at"),
         "error": "Chapter version committed; lifecycle finalization incomplete.",
         "writing_studio_path": (
-            f"/workstation?chapter_id={chapter_id}"
-            f"&refresh_run_id={run_id}&focus=provenance"
+            f"/workstation?chapter_id={chapter_id}" f"&refresh_run_id={run_id}&focus=provenance"
         ),
     }
 
@@ -11143,7 +11162,9 @@ def _prepare_packet_for_refresh(
 
 def _refresh_manual_edit_preflight(packet: dict[str, Any]) -> dict[str, Any]:
     versions = list(packet.get("chapter_draft_versions") or [])
-    by_id = {str(version.get("version_id")): version for version in versions if version.get("version_id")}
+    by_id = {
+        str(version.get("version_id")): version for version in versions if version.get("version_id")
+    }
     active_id = packet.get("active_chapter_draft_version_id")
     active = next((v for v in versions if v.get("version_id") == active_id), None)
     if not isinstance(active, dict):
@@ -11165,7 +11186,9 @@ def _refresh_manual_edit_preflight(packet: dict[str, Any]) -> dict[str, Any]:
             ai_ancestor = candidate
             break
         cursor = str(candidate.get("parent_version_id") or "")
-    ai_ancestor_id = str(ai_ancestor.get("version_id") or "") if isinstance(ai_ancestor, dict) else ""
+    ai_ancestor_id = (
+        str(ai_ancestor.get("version_id") or "") if isinstance(ai_ancestor, dict) else ""
+    )
     active_words = " ".join(prose.split()).split()
     ai_base_words: list[str] = []
     if isinstance(ai_ancestor, dict):
@@ -11202,10 +11225,254 @@ def _refresh_manual_edit_preflight(packet: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _ai_base_version_for_manual_layer(packet: dict[str, Any]) -> dict[str, Any] | None:
+    versions = list(packet.get("chapter_draft_versions") or [])
+    by_id = {str(v.get("version_id")): v for v in versions if v.get("version_id")}
+    active_id = str(packet.get("active_chapter_draft_version_id") or "")
+    cursor = active_id
+    while cursor:
+        current = by_id.get(cursor)
+        if not isinstance(current, dict):
+            return None
+        if str(current.get("source") or "") in {"ai_composition", "ai_refresh"}:
+            return current
+        cursor = str(current.get("parent_version_id") or "")
+    return None
+
+
+def _flow_through_propagation_preflight(
+    *, project_id: str, packet: dict[str, Any]
+) -> dict[str, Any]:
+    stale_payload = _chapter_stale_state_payload(packet)
+    active = stale_payload.get("active_version") or {}
+    active_source = str(active.get("source") or "")
+    base_version = (
+        _ai_base_version_for_manual_layer(packet) if active_source == "manual_authoring" else None
+    )
+    changed_drivers = list(stale_payload.get("changes") or [])
+    if not changed_drivers and base_version is not None:
+        base_snapshot = _load_composition_snapshot(
+            str(base_version.get("composition_snapshot_id") or "")
+        )
+        base_stale = _STALE_STATE_CLASSIFIER.classify(
+            draft_source=str(base_version.get("source") or "ai_refresh"),
+            snapshot=base_snapshot,
+            current_upstream_versions={
+                str(key): str(value)
+                for key, value in dict(stale_payload.get("current_upstream_versions") or {}).items()
+                if value
+            },
+        )
+        changed_drivers = list(base_stale.get("changes") or [])
+    active_version_id = str(active.get("version_id") or "")
+    segment_records = [
+        record
+        for record in _list_provenance_blocks_for_version(
+            project_id=project_id,
+            chapter_id=str(packet.get("chapter_id") or ""),
+            version_id=active_version_id,
+        )
+        if str(record.get("granularity") or "") in {"block", "span"}
+    ]
+    versions = list(packet.get("chapter_draft_versions") or [])
+    source_snapshot_upstream_versions: dict[str, dict[str, str]] = {}
+    for version in versions:
+        version_id = str(version.get("version_id") or "")
+        snapshot_id = str(version.get("composition_snapshot_id") or "")
+        if not version_id or not snapshot_id:
+            continue
+        snapshot = _load_composition_snapshot(snapshot_id)
+        if not isinstance(snapshot, dict):
+            continue
+        upstream_versions = snapshot.get("upstream_versions")
+        if not isinstance(upstream_versions, dict) or not upstream_versions:
+            continue
+        source_snapshot_upstream_versions[version_id] = {
+            str(key): str(value) for key, value in upstream_versions.items() if value
+        }
+    segment_change_evidence, unresolved_evidence = derive_segment_change_evidence(
+        segment_provenance_records=segment_records,
+        source_snapshot_upstream_versions=source_snapshot_upstream_versions,
+        current_upstream_versions={
+            str(key): str(value)
+            for key, value in dict(stale_payload.get("current_upstream_versions") or {}).items()
+            if value
+        },
+    )
+    preflight = build_propagation_preflight(
+        stale_changes=changed_drivers,
+        segment_change_evidence=segment_change_evidence,
+        unresolved_segment_evidence=unresolved_evidence,
+        active_version_source=active_source,
+        has_ai_ancestor_for_manual=base_version is not None,
+    )
+    return {
+        "project_id": project_id,
+        "chapter_id": packet.get("chapter_id"),
+        "packet_id": packet.get("packet_id"),
+        "state": stale_payload.get("state"),
+        "active_version_id": active.get("version_id"),
+        "active_version_source": active_source,
+        "ai_base_version_id": (base_version or {}).get("version_id"),
+        "segment_evidence_count": len(segment_change_evidence),
+        "unresolved_segment_evidence": unresolved_evidence,
+        **preflight.as_dict(),
+    }
+
+
+def _segment_block_id(base_block_id: str, segment_id: str) -> str:
+    return f"{base_block_id}-{segment_id.upper()}"
+
+
+def _build_propagation_provenance_blocks(
+    *,
+    base_block_id: str,
+    version_id: str,
+    chapter_id: str,
+    project_id: str,
+    receipt_id: str,
+    run_id: str,
+    snapshot_id: str,
+    pack_references: dict[str, str],
+    migration_records: list[dict[str, Any]],
+    active_version_id: str | None,
+    ai_base_version_id: str | None,
+    targeted_segment_ids: set[str],
+    prior_segment_blocks: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    created_at = datetime.now(tz=UTC).isoformat()
+    blocks: list[dict[str, Any]] = []
+    for index, record in enumerate(migration_records):
+        segment_id = str(record.get("segment_id") or "").strip()
+        if not segment_id:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "Migration record missing durable segment_id; "
+                    "surgical propagation must fail open to full refresh."
+                ),
+            )
+        migration_state = str(record.get("migration_state") or "not_migrated")
+        prior_block = prior_segment_blocks.get(segment_id)
+        if not prior_block:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    f"Cannot resolve prior provenance for segment {segment_id}; "
+                    "surgical propagation must fail open to full refresh."
+                ),
+            )
+
+        if segment_id in targeted_segment_ids:
+            if migration_state == "conflicted":
+                authorship_type = str(prior_block.get("authorship_type") or "unknown")
+                source_version_id = active_version_id or str(prior_block.get("version_id") or "")
+                source_segment_id = str(prior_block.get("target_segment_id") or "") or str(
+                    (prior_block.get("segment") or {}).get("segment_id") or ""
+                )
+                relation = "derived"
+                conflict_state = "detected"
+                persisted_migration_state = "conflicted"
+            elif migration_state == "migrated_with_transformation":
+                authorship_type = "human_authored"
+                source_version_id = active_version_id or str(prior_block.get("version_id") or "")
+                source_segment_id = str(prior_block.get("target_segment_id") or "") or str(
+                    (prior_block.get("segment") or {}).get("segment_id") or ""
+                )
+                relation = "rewritten"
+                conflict_state = "none"
+                persisted_migration_state = "migrated_with_transformation"
+            elif migration_state == "migrated_cleanly":
+                authorship_type = str(prior_block.get("authorship_type") or "unknown")
+                source_version_id = (
+                    ai_base_version_id
+                    or active_version_id
+                    or str(prior_block.get("version_id") or "")
+                )
+                source_segment_id = (
+                    str(prior_block.get("source_segment_id") or "")
+                    or str(prior_block.get("target_segment_id") or "")
+                    or str((prior_block.get("segment") or {}).get("segment_id") or "")
+                )
+                relation = "copied"
+                conflict_state = "none"
+                persisted_migration_state = "migrated_cleanly"
+            else:
+                authorship_type = "ai_generated"
+                source_version_id = active_version_id or str(prior_block.get("version_id") or "")
+                source_segment_id = str(prior_block.get("target_segment_id") or "") or str(
+                    (prior_block.get("segment") or {}).get("segment_id") or ""
+                )
+                relation = "rewritten"
+                conflict_state = "none"
+                persisted_migration_state = "not_migrated"
+        else:
+            authorship_type = str(prior_block.get("authorship_type") or "unknown")
+            source_version_id = active_version_id or str(prior_block.get("version_id") or "")
+            source_segment_id = str(prior_block.get("target_segment_id") or "") or str(
+                (prior_block.get("segment") or {}).get("segment_id") or ""
+            )
+            relation = "copied"
+            conflict_state = "none"
+            persisted_migration_state = "not_migrated"
+
+        if not source_version_id or not source_segment_id:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    f"Cannot resolve source lineage for segment {segment_id}; "
+                    "surgical propagation must fail open to full refresh."
+                ),
+            )
+        ancestry = [
+            {
+                "source_version_id": source_version_id,
+                "source_segment_id": source_segment_id,
+                "target_version_id": version_id,
+                "target_segment_id": segment_id,
+                "relation": relation,
+            }
+        ]
+        block = build_provenance_block_record(
+            block_id=_segment_block_id(base_block_id, segment_id),
+            version_id=version_id,
+            chapter_id=chapter_id,
+            project_id=project_id,
+            receipt_id=receipt_id,
+            run_id=run_id,
+            snapshot_id=snapshot_id,
+            pack_references=pack_references,
+            created_at=created_at,
+            authorship_type=authorship_type,
+            granularity="block",
+            operation_family=REFRESH_OPERATION_FAMILY,
+            source_version_id=source_version_id,
+            source_segment_id=source_segment_id,
+            target_version_id=version_id,
+            target_segment_id=segment_id,
+            segment={
+                "segment_id": segment_id,
+                "chapter_id": chapter_id,
+                "version_id": version_id,
+                "block_index": index,
+                "start_offset": 0,
+                "end_offset": max(0, len(str(record.get("resolved_segment") or ""))),
+            },
+            ancestry=ancestry,
+            migration_state=persisted_migration_state,
+            conflict_state=conflict_state,
+            commit_state="committed",
+        )
+        blocks.append(block)
+    return blocks
+
+
 def _validate_batch_chapter_ids(chapter_ids: list[str]) -> list[str]:
     requested = [str(chapter_id or "").strip() for chapter_id in chapter_ids]
     if not requested:
-        raise HTTPException(status_code=400, detail="chapter_ids must include at least one chapter.")
+        raise HTTPException(
+            status_code=400, detail="chapter_ids must include at least one chapter."
+        )
     if any(not chapter_id for chapter_id in requested):
         raise HTTPException(status_code=400, detail="chapter_ids cannot include blank values.")
     duplicates = sorted({chapter_id for chapter_id in requested if requested.count(chapter_id) > 1})
@@ -11308,7 +11575,8 @@ def _batch_refresh_preflight_for_chapters(
             manual_added_words=int(preflight.get("manual_added_words") or 0),
             active_version_source=preflight.get("active_version_source")
             or active_version.get("source"),
-            active_version_id=preflight.get("active_version_id") or active_version.get("version_id"),
+            active_version_id=preflight.get("active_version_id")
+            or active_version.get("version_id"),
             ai_base_version_id=preflight.get("ai_base_version_id"),
         )
         item["state"] = state
@@ -11466,7 +11734,10 @@ def _execute_batch_refresh_target(
         try:
             _retry_refresh_authoritative_writes(
                 writes=[
-                    ("failed receipt", lambda: _write_json(_artifact_path(receipt_id), failed_receipt))
+                    (
+                        "failed receipt",
+                        lambda: _write_json(_artifact_path(receipt_id), failed_receipt),
+                    )
                 ],
                 failure_detail="Batch target lifecycle staging failure rewrite failed",
             )
@@ -11546,9 +11817,7 @@ def _execute_batch_refresh_target(
         )
 
     success_completed_at = datetime.now(tz=UTC).isoformat()
-    writing_studio_path = _batch_review_entry_path(
-        chapter_id=chapter_id, batch_run_id=batch_run_id
-    )
+    writing_studio_path = _batch_review_entry_path(chapter_id=chapter_id, batch_run_id=batch_run_id)
     success_receipt_record = build_operation_receipt_record(
         receipt_id=receipt_id,
         run_id=batch_run_id,
@@ -15077,6 +15346,44 @@ def create_app() -> FastAPI:
             provenance_records=records,
         )
 
+    @app.get("/api/writing-studio/chapters/{chapter_id}/migration-review")
+    def writing_studio_chapter_migration_review(
+        chapter_id: str,
+        project_id: str | None = None,
+        version_id: str | None = None,
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        packet = _find_packet_for_chapter(project_id, chapter_id)
+        _selected_version, selected_version_id = _select_chapter_version(
+            packet, version_id=version_id
+        )
+        records = _list_provenance_blocks_for_version(
+            project_id=project_id,
+            chapter_id=chapter_id,
+            version_id=selected_version_id,
+        )
+        migration_records = [
+            record
+            for record in records
+            if str(record.get("migration_state") or "not_migrated") != "not_applicable"
+        ]
+        summary = {
+            "migrated_cleanly": 0,
+            "migrated_with_transformation": 0,
+            "conflicted": 0,
+            "not_migrated": 0,
+        }
+        for record in migration_records:
+            state = str(record.get("migration_state") or "not_migrated")
+            summary[state] = summary.get(state, 0) + 1
+        return migration_review_response(
+            project_id=project_id,
+            chapter_id=chapter_id,
+            selected_version_id=selected_version_id,
+            migration_summary=summary,
+            records=migration_records,
+        )
+
     @app.get("/api/writing-studio/chapters/{chapter_id}/operation-receipt")
     def writing_studio_chapter_operation_receipt(
         chapter_id: str,
@@ -15623,7 +15930,10 @@ def create_app() -> FastAPI:
         )
         _retry_refresh_authoritative_writes(
             writes=[
-                ("committed block", lambda: _write_json(_artifact_path(block_id), success_block_record)),
+                (
+                    "committed block",
+                    lambda: _write_json(_artifact_path(block_id), success_block_record),
+                ),
                 (
                     "succeeded receipt",
                     lambda: _write_json(_artifact_path(receipt_id), success_receipt_record),
@@ -15693,6 +16003,331 @@ def create_app() -> FastAPI:
             "packet_id": packet.get("packet_id"),
             **preflight,
         }
+
+    @app.post("/api/planning-studio/chapters/{chapter_id}/flow-through-propagation/preflight")
+    def planning_studio_flow_through_propagation_preflight(
+        chapter_id: str, project_id: str | None = None
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        packet = _find_packet_for_chapter(project_id, chapter_id)
+        return _flow_through_propagation_preflight(project_id=project_id, packet=packet)
+
+    @app.post("/api/planning-studio/chapters/{chapter_id}/flow-through-propagation")
+    def planning_studio_flow_through_propagation(
+        chapter_id: str,
+        request: FlowThroughPropagationRequest,
+        project_id: str | None = None,
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        _require_chapter_factory_upstream_gates(project_id)
+        packet = _find_packet_for_chapter(project_id, chapter_id)
+        preflight = _flow_through_propagation_preflight(project_id=project_id, packet=packet)
+        if not preflight.get("surgical_safe"):
+            raise HTTPException(
+                status_code=409,
+                detail={
+                    "error": "surgical_propagation_unsafe",
+                    "preflight": preflight,
+                    "fallback": {
+                        "route": "/api/planning-studio/refresh-chapter",
+                        "body": {"chapter_id": chapter_id, "note": request.note},
+                    },
+                },
+            )
+
+        packet_id = str(packet.get("packet_id") or "")
+        now = datetime.now(tz=UTC).isoformat()
+        seq = _next_refresh_seq(project_id, chapter_id)
+        run_id = _refresh_run_id(project_id, chapter_id, seq)
+        snapshot = _build_composition_snapshot(
+            project_id=project_id,
+            chapter_id=chapter_id,
+            packet=packet,
+            seq=seq,
+            operation_family=REFRESH_OPERATION_FAMILY,
+        )
+        snapshot_id = str(snapshot.get("snapshot_id") or "")
+        receipt_id = _operation_receipt_id(run_id)
+        base_block_id = _provenance_block_id(run_id)
+        running_run = build_running_run_record(
+            run_id=run_id,
+            snapshot_id=snapshot_id,
+            project_id=project_id,
+            chapter_id=chapter_id,
+            packet_id=packet_id,
+            receipt_id=receipt_id,
+            initiated_at=now,
+            operation_family=REFRESH_OPERATION_FAMILY,
+        )
+        _save_composition_run(running_run)
+
+        prior_version_id = packet.get("active_chapter_draft_version_id")
+        provenance_link_segment_id = str(
+            (preflight.get("affected_target_segments") or [{}])[0].get("segment_id")
+            or "segment-unknown"
+        )
+        comp_meta = {
+            "composition_run_id": run_id,
+            "composition_snapshot_id": snapshot_id,
+            "operation_receipt_id": receipt_id,
+            "provenance_block_id": _segment_block_id(base_block_id, provenance_link_segment_id),
+        }
+        try:
+            prepared_packet = _prepare_packet_for_refresh(
+                packet_id,
+                project_id,
+                run_id=run_id,
+                note=request.note,
+                composition_metadata=comp_meta,
+            )
+            regenerated_html = str(prepared_packet.get("manuscript_html") or "")
+            active_html = str(packet.get("manuscript_html") or "")
+            versions = list(packet.get("chapter_draft_versions") or [])
+            active_version = next(
+                (
+                    v
+                    for v in versions
+                    if v.get("version_id") == packet.get("active_chapter_draft_version_id")
+                ),
+                None,
+            )
+            active_segment_blocks = [
+                record
+                for record in _list_provenance_blocks_for_version(
+                    project_id=project_id,
+                    chapter_id=chapter_id,
+                    version_id=str((active_version or {}).get("version_id") or ""),
+                )
+                if str(record.get("granularity") or "") in {"block", "span"}
+            ]
+            prior_segment_blocks = {
+                str(
+                    record.get("target_segment_id")
+                    or (record.get("segment") or {}).get("segment_id")
+                    or ""
+                ): record
+                for record in active_segment_blocks
+                if str(
+                    record.get("target_segment_id")
+                    or (record.get("segment") or {}).get("segment_id")
+                    or ""
+                )
+            }
+            active_segment_refs = [
+                {
+                    "segment_id": str(
+                        record.get("target_segment_id")
+                        or (record.get("segment") or {}).get("segment_id")
+                        or ""
+                    ),
+                    "block_index": (record.get("segment") or {}).get("block_index"),
+                }
+                for record in active_segment_blocks
+                if str(
+                    record.get("target_segment_id")
+                    or (record.get("segment") or {}).get("segment_id")
+                    or ""
+                )
+            ]
+            active_segments, ordered_segment_ids, active_map_error = resolve_segments_by_reference(
+                html=active_html,
+                segment_references=active_segment_refs,
+            )
+            if active_map_error:
+                raise HTTPException(
+                    status_code=409,
+                    detail={
+                        "error": "surgical_mapping_ambiguous",
+                        "reason": active_map_error,
+                        "fallback": {
+                            "route": "/api/planning-studio/refresh-chapter",
+                            "body": {"chapter_id": chapter_id, "note": request.note},
+                        },
+                    },
+                )
+            regenerated_segments, regen_map_error = align_segments_to_known_ids(
+                html=regenerated_html,
+                ordered_segment_ids=ordered_segment_ids,
+            )
+            if regen_map_error:
+                raise HTTPException(
+                    status_code=409,
+                    detail={
+                        "error": "surgical_mapping_ambiguous",
+                        "reason": regen_map_error,
+                        "fallback": {
+                            "route": "/api/planning-studio/refresh-chapter",
+                            "body": {"chapter_id": chapter_id, "note": request.note},
+                        },
+                    },
+                )
+            ai_base = (
+                _ai_base_version_for_manual_layer(packet)
+                if preflight.get("migration_required")
+                else None
+            )
+            ai_base_segments: dict[str, str] | None = None
+            if ai_base is not None:
+                ai_base_segments, base_map_error = align_segments_to_known_ids(
+                    html=str(ai_base.get("manuscript_html") or ""),
+                    ordered_segment_ids=ordered_segment_ids,
+                )
+                if base_map_error:
+                    raise HTTPException(
+                        status_code=409,
+                        detail={
+                            "error": "surgical_mapping_ambiguous",
+                            "reason": base_map_error,
+                            "fallback": {
+                                "route": "/api/planning-studio/refresh-chapter",
+                                "body": {"chapter_id": chapter_id, "note": request.note},
+                            },
+                        },
+                    )
+            targeted_segment_ids = {
+                str(item.get("segment_id") or "")
+                for item in list(preflight.get("affected_target_segments") or [])
+                if item.get("segment_id")
+            }
+            migration_result = migrate_manual_edits(
+                ordered_segment_ids=ordered_segment_ids,
+                active_segments=active_segments,
+                regenerated_segments=regenerated_segments,
+                ai_base_segments=ai_base_segments,
+                targeted_segment_ids=targeted_segment_ids,
+            )
+            prepared_packet["manuscript_html"] = migration_result["manuscript_html"]
+            expected_version_id = _precompute_refresh_version_id(prepared_packet, packet_id)
+            _persist_packet_revision(
+                prepared_packet,
+                project_id=project_id,
+                updated_by="planning-studio-propagation",
+                chapter_draft_version_source="ai_refresh",
+                note=request.note or "Flow Through propagation applied surgically.",
+                composition_metadata=comp_meta,
+                force_new_version=True,
+            )
+        except HTTPException:
+            raise
+        except Exception as exc:
+            completed = datetime.now(tz=UTC).isoformat()
+            failed_receipt = build_operation_receipt_record(
+                receipt_id=receipt_id,
+                run_id=run_id,
+                project_id=project_id,
+                chapter_id=chapter_id,
+                version_id=None,
+                initiated_at=now,
+                completed_at=completed,
+                status="failed",
+                pack_references=snapshot.get("pack_references", {}),
+                error=str(exc),
+                operation_family=REFRESH_OPERATION_FAMILY,
+                prior_version_id=prior_version_id if prior_version_id else None,
+            )
+            failed_run = build_terminal_run_record(
+                running_record=running_run,
+                status="failed",
+                version_id=None,
+                completed_at=completed,
+                error=str(exc),
+                writing_studio_path=None,
+            )
+            _retry_refresh_authoritative_writes(
+                writes=[
+                    (
+                        "failed receipt",
+                        lambda: _write_json(_artifact_path(receipt_id), failed_receipt),
+                    ),
+                    ("failed run", lambda: _save_composition_run(failed_run)),
+                ],
+                failure_detail="Surgical propagation failure finalization failed",
+            )
+            raise HTTPException(
+                status_code=500, detail=f"Surgical propagation failed: {exc}"
+            ) from exc
+
+        provenance_blocks = _build_propagation_provenance_blocks(
+            base_block_id=base_block_id,
+            version_id=expected_version_id,
+            chapter_id=chapter_id,
+            project_id=project_id,
+            receipt_id=receipt_id,
+            run_id=run_id,
+            snapshot_id=snapshot_id,
+            pack_references=snapshot.get("pack_references", {}),
+            migration_records=list(migration_result.get("migration_records") or []),
+            active_version_id=(active_version or {}).get("version_id"),
+            ai_base_version_id=(ai_base or {}).get("version_id"),
+            targeted_segment_ids=targeted_segment_ids,
+            prior_segment_blocks=prior_segment_blocks,
+        )
+        completed_at = datetime.now(tz=UTC).isoformat()
+        writing_studio_path = (
+            f"/workstation?chapter_id={chapter_id}"
+            f"&refresh_run_id={run_id}&focus=provenance&compare_to={prior_version_id or ''}"
+        )
+        success_receipt = build_operation_receipt_record(
+            receipt_id=receipt_id,
+            run_id=run_id,
+            project_id=project_id,
+            chapter_id=chapter_id,
+            version_id=expected_version_id,
+            initiated_at=now,
+            completed_at=completed_at,
+            status="succeeded",
+            pack_references=snapshot.get("pack_references", {}),
+            error=None,
+            operation_family=REFRESH_OPERATION_FAMILY,
+            prior_version_id=prior_version_id if prior_version_id else None,
+        )
+        success_run = build_terminal_run_record(
+            running_record=running_run,
+            status="succeeded",
+            version_id=expected_version_id,
+            completed_at=completed_at,
+            error=None,
+            writing_studio_path=writing_studio_path,
+        )
+        writes: list[tuple[str, Callable[[], None]]] = []
+        for block in provenance_blocks:
+            writes.append(
+                (
+                    f"provenance {block['block_id']}",
+                    lambda b=block: _write_json(_artifact_path(str(b["block_id"])), b),
+                )
+            )
+        writes.extend(
+            [
+                (
+                    "succeeded receipt",
+                    lambda: _write_json(_artifact_path(receipt_id), success_receipt),
+                ),
+                ("succeeded run", lambda: _save_composition_run(success_run)),
+            ]
+        )
+        _retry_refresh_authoritative_writes(
+            writes=writes,
+            failure_detail="Surgical propagation success finalization failed",
+        )
+        try:
+            _refresh_release_projection(project_id)
+        except Exception as exc:
+            logger.warning("Release projection update failed after surgical propagation: %s", exc)
+        return compose_chapter_response(
+            run_id=run_id,
+            snapshot_id=snapshot_id,
+            project_id=project_id,
+            chapter_id=chapter_id,
+            packet_id=packet_id,
+            status="succeeded",
+            version_id=expected_version_id,
+            operation_receipt_id=receipt_id,
+            initiated_at=now,
+            completed_at=completed_at,
+            error=None,
+            writing_studio_path=writing_studio_path,
+        )
 
     @app.get("/api/planning-studio/chapters/{chapter_id}/stale-state")
     def planning_studio_get_chapter_stale_state(
@@ -15774,11 +16409,17 @@ def create_app() -> FastAPI:
             load_classified_json=_load_classified_json,
         )
         if batch_run is None:
-            raise HTTPException(status_code=404, detail="No batch refresh run exists for this project.")
+            raise HTTPException(
+                status_code=404, detail="No batch refresh run exists for this project."
+            )
         run_id = str(batch_run.get("run_id") or "")
         full_payload = _load_batch_refresh_run_with_targets(run_id, project_id)
         return batch_refresh_run_lookup_response(
-            batch_run={key: value for key, value in full_payload.items() if key not in {"targets", "snapshot"}},
+            batch_run={
+                key: value
+                for key, value in full_payload.items()
+                if key not in {"targets", "snapshot"}
+            },
             targets=list(full_payload.get("targets") or []),
             snapshot=full_payload.get("snapshot"),
             lookup_mode="running" if batch_run.get("status") == "running" else "latest_terminal",
@@ -15814,17 +16455,25 @@ def create_app() -> FastAPI:
             project_id=project_id,
             requested_chapter_ids=requested_chapter_ids,
         )
-        ineligible_items = [item for item in list(preflight.get("chapter_preflights", [])) if not item.get("eligible")]
+        ineligible_items = [
+            item
+            for item in list(preflight.get("chapter_preflights", []))
+            if not item.get("eligible")
+        ]
         if ineligible_items:
             raise HTTPException(
                 status_code=422,
                 detail={
                     "error": "ineligible_chapters",
-                    "ineligible_chapter_ids": [str(item.get("chapter_id") or "") for item in ineligible_items],
+                    "ineligible_chapter_ids": [
+                        str(item.get("chapter_id") or "") for item in ineligible_items
+                    ],
                     "ineligible": [
                         {
                             "chapter_id": str(item.get("chapter_id") or ""),
-                            "reason": str(item.get("reason") or "Chapter is not eligible for batch refresh."),
+                            "reason": str(
+                                item.get("reason") or "Chapter is not eligible for batch refresh."
+                            ),
                         }
                         for item in ineligible_items
                     ],
@@ -15852,9 +16501,7 @@ def create_app() -> FastAPI:
             packets_by_chapter[chapter_id] = packet
             snapshot_packets.append(packet)
         requested_packet_ids = [
-            str(item.get("packet_id") or "")
-            for item in preflight_items
-            if item.get("packet_id")
+            str(item.get("packet_id") or "") for item in preflight_items if item.get("packet_id")
         ]
         snapshot = _build_batch_refresh_snapshot(
             project_id=project_id,
@@ -15963,8 +16610,7 @@ def create_app() -> FastAPI:
 
         completed_at = datetime.now(tz=UTC).isoformat()
         pending_finalization = any(
-            target.get("status") == "committed_pending_finalization"
-            for target in target_records
+            target.get("status") == "committed_pending_finalization" for target in target_records
         )
         if not successful_targets:
             batch_status = "failed"

@@ -6271,3 +6271,52 @@ def test_writing_studio_provenance_manual_authoring_no_stored_block_returns_huma
     # Endpoints must be consistent.
     assert summary["authorship_mix"]["human_authored"] == 1
     assert derived["authorship_type"] == "human_authored"
+
+
+def test_full_refresh_behavior_non_regression_still_available_when_surgery_unsafe(
+    tmp_path: Path, monkeypatch
+):
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code == 200
+    monkeypatch.setattr(web_app_module, "_require_chapter_factory_upstream_gates", lambda *_a, **_k: None)
+
+    chapter_id = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0]["chapter_id"]
+    compose = client.post(
+        "/api/planning-studio/compose-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    )
+    assert compose.status_code == 200
+
+    original_context = web_app_module._project_governing_context
+
+    def blocking_context(project_id: str):
+        context = original_context(project_id)
+        context["governed_revision"] = "SPEC-UNSAFE-BLOCKING-001"
+        return context
+
+    monkeypatch.setattr(web_app_module, "_project_governing_context", blocking_context)
+    planning_grid = client.get("/api/workstation/planning-grid", params=ws_params).json()
+    row_id = planning_grid["rows"][0]["id"]
+    assert client.patch(
+        f"/api/workstation/planning-grid/{row_id}",
+        params=ws_params,
+        json={"notes": "trigger blocking stale"},
+    ).status_code == 200
+
+    surgical = client.post(
+        f"/api/planning-studio/chapters/{chapter_id}/flow-through-propagation",
+        params=ws_params,
+        json={"note": "should fallback"},
+    )
+    assert surgical.status_code == 409
+
+    refresh = client.post(
+        "/api/planning-studio/refresh-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    )
+    assert refresh.status_code == 200
+    assert refresh.json()["status"] in {"succeeded", "committed_pending_finalization"}

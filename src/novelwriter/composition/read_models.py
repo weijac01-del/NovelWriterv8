@@ -219,6 +219,23 @@ def operation_receipt_detail_response(
     }
 
 
+def migration_review_response(
+    *,
+    project_id: str,
+    chapter_id: str,
+    selected_version_id: str,
+    migration_summary: dict[str, int],
+    records: list[dict[str, Any]],
+) -> dict[str, Any]:
+    return {
+        "project_id": project_id,
+        "chapter_id": chapter_id,
+        "selected_version_id": selected_version_id,
+        "migration_summary": migration_summary,
+        "records": records,
+    }
+
+
 def compose_run_lookup_response(
     *,
     run: dict[str, Any],
