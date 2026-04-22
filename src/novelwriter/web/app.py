@@ -48,6 +48,8 @@ from novelwriter.composition.provenance import (
 )
 from novelwriter.composition.read_models import (
     authorship_mix_for_provenance_records,
+    batch_refresh_launch_response,
+    batch_refresh_lookup_response,
     batch_refresh_run_response,
     compose_chapter_response,
     compose_run_lookup_response,
@@ -3876,6 +3878,18 @@ class RefreshChapterRequest(BaseModel):
     chapter_id: str | None = Field(default=None)
     packet_id: str | None = Field(default=None)
     note: str | None = Field(default=None)
+
+
+class BatchRefreshPreflightRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    chapter_ids: list[str] = Field(default_factory=list)
+
+
+class BatchRefreshLaunchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    chapter_ids: list[str] = Field(default_factory=list)
 
 
 class PlanningDocumentNotesUpdateRequest(BaseModel):
@@ -10443,6 +10457,79 @@ def _load_batch_refresh_run_with_targets(run_id: str, project_id: str) -> dict[s
     return batch_refresh_run_response(batch_run=run, targets=targets)
 
 
+def _batch_refresh_active_or_latest_run(project_id: str) -> dict[str, Any] | None:
+    prefix = f"BRRUN-{project_id}-"
+    runs: list[tuple[int, dict[str, Any]]] = []
+    for path in ARTIFACT_DIR.glob(f"{prefix}*.json"):
+        run_id = path.stem
+        match = re.fullmatch(rf"{re.escape(prefix)}(\d+)", run_id)
+        if not match:
+            continue
+        try:
+            run = _load_batch_refresh_run(run_id, project_id)
+        except HTTPException:
+            continue
+        runs.append((int(match.group(1)), run))
+    if not runs:
+        return None
+    runs.sort(key=lambda item: item[0])
+    ordered = [run for _, run in runs]
+    running = [run for run in ordered if run.get("status") == "running"]
+    return running[-1] if running else ordered[-1]
+
+
+def _batch_refresh_preflight_rows(
+    *,
+    project_id: str,
+    requested_chapter_ids: list[str],
+) -> dict[str, Any]:
+    seen: set[str] = set()
+    normalized: list[str] = []
+    for chapter_id in requested_chapter_ids:
+        cid = str(chapter_id or "").strip()
+        if not cid or cid in seen:
+            continue
+        seen.add(cid)
+        normalized.append(cid)
+
+    packets_by_chapter = {
+        str(packet.get("chapter_id") or ""): packet for packet in _list_chapter_packets(project_id)
+    }
+    rows: list[dict[str, Any]] = []
+    eligible: list[str] = []
+    ineligible: list[str] = []
+    for chapter_id in normalized:
+        reasons: list[str] = []
+        packet = packets_by_chapter.get(chapter_id)
+        if not packet:
+            reasons.append("Unknown chapter_id for this project.")
+        else:
+            active_source = str(packet.get("active_chapter_draft_version_source") or "")
+            if active_source not in {"ai_composition", "ai_refresh"}:
+                reasons.append("Chapter is not AI-composed or AI-refreshed.")
+            if str(packet.get("chapter_freshness_state") or "fresh") == "fresh":
+                reasons.append("Chapter is not stale, impacted, or conflicting.")
+        row = {
+            "chapter_id": chapter_id,
+            "packet_id": packet.get("packet_id") if isinstance(packet, dict) else None,
+            "eligible": len(reasons) == 0,
+            "reasons": reasons,
+        }
+        rows.append(row)
+        if row["eligible"]:
+            eligible.append(chapter_id)
+        else:
+            ineligible.append(chapter_id)
+
+    return {
+        "project_id": project_id,
+        "requested_chapter_ids": normalized,
+        "eligible_chapter_ids": eligible,
+        "ineligible_chapter_ids": ineligible,
+        "rows": rows,
+    }
+
+
 def _load_composition_snapshot(snapshot_id: str) -> dict[str, Any] | None:
     path = _artifact_path(snapshot_id)
     if not path.exists():
@@ -14582,7 +14669,6 @@ def create_app() -> FastAPI:
         if not chapter_id and not packet_id_hint:
             raise HTTPException(status_code=400, detail="chapter_id or packet_id is required.")
 
-        _bootstrap_chapter_packets(project_id)
         if chapter_id:
             packet = _find_packet_for_chapter(project_id, chapter_id)
         else:
@@ -14941,7 +15027,6 @@ def create_app() -> FastAPI:
     @app.get("/api/planning-studio/chapters/{chapter_id}/refresh-preflight")
     def planning_studio_refresh_preflight(chapter_id: str, project_id: str | None = None) -> dict:
         project_id = _require_project_id(project_id)
-        _bootstrap_chapter_packets(project_id)
         packet = _find_packet_for_chapter(project_id, chapter_id)
         preflight = _refresh_manual_edit_preflight(packet)
         return {
@@ -14950,6 +15035,137 @@ def create_app() -> FastAPI:
             "packet_id": packet.get("packet_id"),
             **preflight,
         }
+
+    @app.post("/api/planning-studio/refresh-chapters/preflight")
+    def planning_studio_refresh_chapters_preflight(
+        request: BatchRefreshPreflightRequest,
+        project_id: str | None = None,
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        return _batch_refresh_preflight_rows(
+            project_id=project_id,
+            requested_chapter_ids=request.chapter_ids,
+        )
+
+    @app.post("/api/planning-studio/refresh-chapters")
+    def planning_studio_refresh_chapters(
+        request: BatchRefreshLaunchRequest,
+        project_id: str | None = None,
+    ) -> dict:
+        project_id = _require_project_id(project_id)
+        preflight = _batch_refresh_preflight_rows(
+            project_id=project_id,
+            requested_chapter_ids=request.chapter_ids,
+        )
+        requested_ids = list(preflight["requested_chapter_ids"])
+        eligible_ids = list(preflight["eligible_chapter_ids"])
+        ineligible_ids = list(preflight["ineligible_chapter_ids"])
+        if not requested_ids:
+            raise HTTPException(status_code=422, detail="At least one chapter_id is required.")
+        if ineligible_ids:
+            raise HTTPException(
+                status_code=422,
+                detail={
+                    "error": "ineligible_chapters",
+                    "ineligible_chapter_ids": ineligible_ids,
+                    "rows": preflight["rows"],
+                },
+            )
+        if not eligible_ids:
+            raise HTTPException(status_code=422, detail="No eligible chapters available for batch refresh.")
+
+        now = datetime.now(tz=UTC).isoformat()
+        run_id = _batch_refresh_run_id(project_id, _next_batch_refresh_seq(project_id))
+        run_target_ids = [_batch_refresh_target_id(run_id, idx + 1) for idx, _ in enumerate(eligible_ids)]
+        requested_packets: list[str] = []
+        for row in preflight["rows"]:
+            if row["chapter_id"] in eligible_ids and row.get("packet_id"):
+                requested_packets.append(str(row["packet_id"]))
+        _save_batch_refresh_run(
+            build_batch_refresh_run_record(
+                run_id=run_id,
+                project_id=project_id,
+                status="running",
+                initiated_at=now,
+                requested_chapter_ids=eligible_ids,
+                requested_packet_ids=requested_packets,
+                target_ids=run_target_ids,
+            )
+        )
+
+        target_results: list[dict[str, Any]] = []
+        for idx, chapter_id in enumerate(eligible_ids):
+            row = next(item for item in preflight["rows"] if item["chapter_id"] == chapter_id)
+            target_id = run_target_ids[idx]
+            try:
+                refresh_result = planning_studio_refresh_chapter(
+                    RefreshChapterRequest(chapter_id=chapter_id, packet_id=row.get("packet_id")),
+                    project_id=project_id,
+                )
+                target_status = str(refresh_result.get("status") or "failed")
+                target_record = build_batch_refresh_target_record(
+                    target_id=target_id,
+                    run_id=run_id,
+                    project_id=project_id,
+                    requested_order_index=idx,
+                    chapter_id=chapter_id,
+                    packet_id=row.get("packet_id"),
+                    status=target_status,
+                    prior_version_id=None,
+                    compare_version_id=(refresh_result.get("writing_studio_path") or "").split("compare_to=")[-1] or None,
+                    version_id=refresh_result.get("version_id"),
+                    operation_receipt_id=refresh_result.get("operation_receipt_id"),
+                    writing_studio_path=refresh_result.get("writing_studio_path"),
+                    error=refresh_result.get("error"),
+                )
+            except HTTPException as exc:
+                target_record = build_batch_refresh_target_record(
+                    target_id=target_id,
+                    run_id=run_id,
+                    project_id=project_id,
+                    requested_order_index=idx,
+                    chapter_id=chapter_id,
+                    packet_id=row.get("packet_id"),
+                    status="failed",
+                    error=str(exc.detail),
+                )
+            _save_batch_refresh_target(target_record)
+            target_results.append(target_record)
+
+        successful = [t["chapter_id"] for t in target_results if t.get("status") in {"succeeded", "committed_pending_finalization"}]
+        failed = [t["chapter_id"] for t in target_results if t.get("status") not in {"succeeded", "committed_pending_finalization"}]
+        parent_status = "succeeded" if len(successful) == len(target_results) else "failed" if len(successful) == 0 else "partially_succeeded"
+        completed_at = datetime.now(tz=UTC).isoformat()
+        final_run = build_batch_refresh_run_record(
+            run_id=run_id,
+            project_id=project_id,
+            status=parent_status,
+            initiated_at=now,
+            completed_at=completed_at,
+            requested_chapter_ids=eligible_ids,
+            requested_packet_ids=requested_packets,
+            target_ids=run_target_ids,
+            successful_targets=successful,
+            failed_targets=failed,
+        )
+        _save_batch_refresh_run(final_run)
+        return batch_refresh_launch_response(run=_load_batch_refresh_run_with_targets(run_id, project_id))
+
+    @app.get("/api/planning-studio/batch-refresh-runs/{run_id}")
+    def planning_studio_get_batch_refresh_run(run_id: str, project_id: str | None = None) -> dict:
+        project_id = _require_project_id(project_id)
+        return _load_batch_refresh_run_with_targets(run_id, project_id)
+
+    @app.get("/api/planning-studio/batch-refresh-run")
+    def planning_studio_get_project_batch_refresh_run(project_id: str | None = None) -> dict:
+        project_id = _require_project_id(project_id)
+        run = _batch_refresh_active_or_latest_run(project_id)
+        if run is None:
+            raise HTTPException(status_code=404, detail="No batch refresh run exists for this project.")
+        return batch_refresh_lookup_response(
+            lookup_mode="running" if run.get("status") == "running" else "latest_terminal",
+            run=_load_batch_refresh_run_with_targets(str(run.get("run_id") or ""), project_id),
+        )
 
     @app.get("/api/planning-studio/chapters/{chapter_id}/stale-state")
     def planning_studio_get_chapter_stale_state(

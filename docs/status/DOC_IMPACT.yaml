@@ -1,8 +1,25 @@
-result: no_doc_impact
-current_state_updated: false
-active_issues_updated: false
-current_state_sections: []
-active_issues_changes: []
-justification: "Correction pass for Prompt 1 batch durable contract truth: adds self-identifying/ordered batch target fields (`target_id`, `requested_order_index`), parent-owned ordered target membership (`target_ids`), strict fail-open target load validation against parent run/project/order, and expanded regression tests while preserving existing single-chapter compose/refresh contracts and routes."
-related_code_paths: ["docs/status/DOC_IMPACT.yaml", "src/novelwriter/composition/runs.py", "src/novelwriter/models.py", "src/novelwriter/web/app.py", "frontend/src/types/api.ts", "tests/test_web_app.py"]
-verification_summary: ["pytest tests/test_web_app.py -q -k \"batch_refresh_parent_record_serialization or batch_refresh_target_record_serialization or batch_refresh_parent_preserves_requested_target_order or batch_refresh_parent_partial_success_truth or batch_refresh_target_loader_surfaces_malformed_target or batch_refresh_target_loader_rejects_mismatched_run_id or batch_refresh_target_loader_rejects_mismatched_project_id or single_chapter_run_serialization_contract_unchanged or single_chapter_refresh_run_serialization_contract_unchanged\" (fails in this environment: missing httpx)", "python -m compileall src/novelwriter/composition src/novelwriter/models.py src/novelwriter/web/app.py tests/test_web_app.py"]
+result: current_state_updated
+current_state_updated: true
+active_issues_updated: true
+current_state_sections:
+  - "Composition infrastructure implementation truth (batch Flow Through contracts and routes)"
+active_issues_changes:
+  - "Added open Golden Path session-load validation breakage issue."
+  - "Added open frontend TypeScript baseline breakage issue."
+justification: "PR 50 repair updated live behavior and contract truth for batch Flow Through, and required status-ledger updates to reflect real remaining branch breakages discovered during validation."
+related_code_paths:
+  - "src/novelwriter/web/app.py"
+  - "src/novelwriter/composition/read_models.py"
+  - "frontend/src/api/client.ts"
+  - "frontend/src/types/api.ts"
+  - "frontend/src/pages/PlanningHubPage.tsx"
+  - "tests/test_web_app.py"
+  - "frontend/src/test/planning-stale-flow-through.test.tsx"
+  - "docs/CURRENT_STATE.md"
+  - "docs/ACTIVE_ISSUES.md"
+  - "docs/status/DOC_IMPACT.yaml"
+verification_summary:
+  - "pytest -q tests/test_web_app.py -k \"batch_refresh or refresh_chapters\" (pass)"
+  - "npm test --prefix frontend -- planning-stale-flow-through.test.tsx workstation-page.test.tsx (pass)"
+  - "pytest -q tests/test_web_app.py tests/test_stale_flow_integration.py (fails: pre-existing Golden Path/session validation and draft-route baseline failures)"
+  - "(cd frontend && npx tsc -b --noEmit && npx vite build) (fails: pre-existing frontend TypeScript baseline errors)"

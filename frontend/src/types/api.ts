@@ -1795,32 +1795,28 @@ export interface BatchRefreshRunRecord {
   targets: BatchRefreshTargetRecord[];
 }
 
-export interface RefreshPreflightResponse {
-  project_id: string;
+export interface BatchRefreshPreflightRow {
   chapter_id: string;
-  packet_id: string;
-  requires_manual_edit_loss_warning: boolean;
-  manual_word_count: number;
-  manual_added_words?: number;
-  active_version_source?: 'manual_authoring' | 'ai_composition' | 'ai_refresh' | 'revert' | string;
-  active_version_id?: string | null;
-  ai_base_version_id?: string | null;
-  reason: string;
+  packet_id: string | null;
+  eligible: boolean;
+  reasons: string[];
 }
 
-export interface ChapterStaleStateResponse {
+export interface BatchRefreshPreflightResponse {
   project_id: string;
-  chapter_id: string;
-  packet_id: string;
-  state: 'fresh' | 'impacted' | 'stale' | 'conflicting';
-  active_version: ChapterDraftVersionRecord | null;
-  changes: Array<{
-    key: string;
-    previous: string;
-    current: string;
-    impact: 'fresh' | 'impacted' | 'stale' | 'conflicting' | string;
-  }>;
-  current_upstream_versions: Record<string, string>;
+  requested_chapter_ids: string[];
+  eligible_chapter_ids: string[];
+  ineligible_chapter_ids: string[];
+  rows: BatchRefreshPreflightRow[];
+}
+
+export interface BatchRefreshLaunchResponse {
+  run: BatchRefreshRunRecord;
+}
+
+export interface BatchRefreshRunLookupResponse {
+  lookup_mode: 'running' | 'latest_terminal';
+  run: BatchRefreshRunRecord;
 }
 
 export interface PlanningStaleQueueChapter {

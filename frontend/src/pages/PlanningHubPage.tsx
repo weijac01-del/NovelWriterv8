@@ -11,6 +11,8 @@ import {
   getPlanningStaleQueue,
   getRefreshPreflight,
   getPlanningGrid,
+  preflightRefreshChapters,
+  refreshChapters,
   refreshChapter,
   updateChapterPacketPlanning,
   updatePlanningDocumentNotes,
@@ -539,6 +541,11 @@ export function PlanningHubPage() {
   const [selectedManualWarningChapter, setSelectedManualWarningChapter] = useState<string | null>(null);
   const [refreshConfirmationTarget, setRefreshConfirmationTarget] = useState<{ chapterId: string; packetId: string } | null>(null);
   const [operationBanner, setOperationBanner] = useState<OperationBannerState | null>(null);
+  const [batchSelectedChapterIds, setBatchSelectedChapterIds] = useState<string[]>([]);
+  const [batchPreflight, setBatchPreflight] = useState<{
+    rows: Array<{ chapter_id: string; eligible: boolean; reasons: string[] }>;
+    eligible_chapter_ids: string[];
+  } | null>(null);
 
   const groupedDocuments = useMemo<PlanningDocGroup[]>(() => {
     const grouped = new Map<PlanningGroupKey, PlanningDocumentItem[]>();
@@ -651,6 +658,31 @@ export function PlanningHubPage() {
       addToast('Flow Through initiation did not return a clean result. Recovering durable run truth…', 'warning');
     },
   });
+
+  const batchRefreshMutation = useMutation({
+    mutationFn: (chapterIds: string[]) => refreshChapters(currentProjectId ?? '', chapterIds),
+    onSuccess: (response) => {
+      const succeededTarget = response.run.targets.find((target) => target.status === 'succeeded' && target.writing_studio_path);
+      addToast(`Batch Flow Through ${response.run.status.replaceAll('_', ' ')}.`, response.run.status === 'failed' ? 'error' : 'success');
+      if (succeededTarget?.writing_studio_path) {
+        navigate(buildProjectPath(`${succeededTarget.writing_studio_path}&batch_refresh_run_id=${encodeURIComponent(response.run.run_id)}`, currentProjectId));
+      }
+      queryClient.invalidateQueries({ queryKey: ['planning-studio-stale-queue', currentProjectId] });
+      setBatchSelectedChapterIds([]);
+      setBatchPreflight(null);
+    },
+    onError: (error: Error) => addToast(describeApiError(error, 'Batch Flow Through failed.'), 'error'),
+  });
+
+  const runBatchPreflightAndLaunch = async () => {
+    const preflight = await preflightRefreshChapters(currentProjectId ?? '', batchSelectedChapterIds);
+    setBatchPreflight(preflight);
+    if (preflight.eligible_chapter_ids.length === 0) {
+      addToast('No eligible chapters selected for batch Flow Through.', 'warning');
+      return;
+    }
+    await batchRefreshMutation.mutateAsync(preflight.eligible_chapter_ids);
+  };
 
   const preflightQuery = useQuery({
     queryKey: ['planning-studio-refresh-preflight', currentProjectId, selectedManualWarningChapter],
@@ -873,10 +905,40 @@ export function PlanningHubPage() {
             </p>
           ) : (
             <div style={{ display: 'grid', gap: 8 }}>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => runBatchPreflightAndLaunch().catch((error: Error) => addToast(describeApiError(error, error.message), 'error'))}
+                  disabled={batchSelectedChapterIds.length === 0 || batchRefreshMutation.isPending}
+                >
+                  Batch Flow Through selected
+                </button>
+                <span className="text-xs text-muted">{batchSelectedChapterIds.length} selected</span>
+              </div>
+              {batchPreflight ? (
+                <div data-testid="batch-refresh-preflight-results">
+                  {batchPreflight.rows.map((row) => (
+                    <p key={row.chapter_id} className="text-xs">
+                      {row.chapter_id}: {row.eligible ? 'eligible' : `ineligible — ${row.reasons.join('; ')}`}
+                    </p>
+                  ))}
+                </div>
+              ) : null}
               {(staleQueueQuery.data?.chapters ?? []).map((chapter) => (
                 <div key={chapter.chapter_id} className="card" data-testid={`stale-queue-item-${chapter.chapter_id}`}>
                   <div className="card-body" style={{ padding: 12 }}>
                     <div className="flex items-center gap-2 flex-wrap">
+                      <input
+                        type="checkbox"
+                        aria-label={`Select ${chapter.chapter_id} for batch Flow Through`}
+                        checked={batchSelectedChapterIds.includes(chapter.chapter_id)}
+                        onChange={(event) => {
+                          setBatchSelectedChapterIds((current) => (event.target.checked
+                            ? [...current, chapter.chapter_id]
+                            : current.filter((id) => id !== chapter.chapter_id)));
+                        }}
+                      />
                       <strong>Chapter {chapter.chapter_number}: {chapter.title}</strong>
                       <Badge label={chapter.state} variant={chapter.state === 'conflicting' ? 'danger' : chapter.state === 'stale' ? 'warning' : 'info'} />
                       <span className="text-xs text-muted">Source: {chapter.active_version_source}</span>

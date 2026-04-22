@@ -4209,6 +4209,90 @@ def test_batch_refresh_target_loader_rejects_mismatched_project_id(tmp_path: Pat
     assert "does not belong to project" in str(exc.value.detail)
 
 
+def test_batch_refresh_preflight_is_inspection_only_and_does_not_bootstrap(tmp_path: Path):
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    project_id = ARCHIVE_SIEGE_DEMO_PROJECT_ID
+    artifact_dir = tmp_path / "artifacts"
+    before_packets = list(artifact_dir.glob(f"CPKT-{project_id}-*.json"))
+
+    response = client.post(
+        "/api/planning-studio/refresh-chapters/preflight",
+        params={"project_id": project_id},
+        json={"chapter_ids": ["CH-1"]},
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["eligible_chapter_ids"] == []
+    assert body["ineligible_chapter_ids"] == ["CH-1"]
+    assert body["rows"][0]["reasons"]
+
+    after_packets = list(artifact_dir.glob(f"CPKT-{project_id}-*.json"))
+    assert len(after_packets) == len(before_packets)
+
+
+def test_batch_refresh_launch_strictly_rejects_unknown_or_ineligible_chapters(tmp_path: Path):
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    project_id = ARCHIVE_SIEGE_DEMO_PROJECT_ID
+    response = client.post(
+        "/api/planning-studio/refresh-chapters",
+        params={"project_id": project_id},
+        json={"chapter_ids": ["CH-UNKNOWN"]},
+    )
+    assert response.status_code == 422
+    detail = response.json()["detail"]
+    assert detail["error"] == "ineligible_chapters"
+    assert detail["ineligible_chapter_ids"] == ["CH-UNKNOWN"]
+
+
+def test_batch_refresh_run_retrieval_and_project_lookup_contracts(tmp_path: Path):
+    import novelwriter.web.app as app_module
+
+    _build_client(tmp_path)
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    project_id = ARCHIVE_SIEGE_DEMO_PROJECT_ID
+    run_id = app_module._batch_refresh_run_id(project_id, app_module._next_batch_refresh_seq(project_id))
+    target_id = app_module._batch_refresh_target_id(run_id, 1)
+    app_module._save_batch_refresh_run(
+        app_module.build_batch_refresh_run_record(
+            run_id=run_id,
+            project_id=project_id,
+            status="succeeded",
+            initiated_at="2026-04-22T00:00:00+00:00",
+            completed_at="2026-04-22T00:01:00+00:00",
+            requested_chapter_ids=["CH-1"],
+            requested_packet_ids=["CPKT-1"],
+            target_ids=[target_id],
+            successful_targets=["CH-1"],
+            failed_targets=[],
+        )
+    )
+    app_module._save_batch_refresh_target(
+        app_module.build_batch_refresh_target_record(
+            target_id=target_id,
+            run_id=run_id,
+            project_id=project_id,
+            requested_order_index=0,
+            chapter_id="CH-1",
+            packet_id="CPKT-1",
+            status="succeeded",
+            version_id="VER-1",
+            operation_receipt_id="OREC-1",
+        )
+    )
+    by_id = client.get(f"/api/planning-studio/batch-refresh-runs/{run_id}", params={"project_id": project_id})
+    assert by_id.status_code == 200
+    assert by_id.json()["run_id"] == run_id
+
+    lookup = client.get("/api/planning-studio/batch-refresh-run", params={"project_id": project_id})
+    assert lookup.status_code == 200
+    lookup_body = lookup.json()
+    assert lookup_body["lookup_mode"] == "latest_terminal"
+    assert lookup_body["run"]["run_id"] == run_id
+
+
 def test_refresh_preflight_warns_for_manual_content_layered_on_ai(tmp_path: Path, monkeypatch):
     import novelwriter.web.app as app_module
 

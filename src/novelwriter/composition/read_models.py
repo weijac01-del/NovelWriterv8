@@ -262,3 +262,11 @@ def batch_refresh_run_response(
         **batch_run,
         "targets": targets,
     }
+
+
+def batch_refresh_launch_response(*, run: dict[str, Any]) -> dict[str, Any]:
+    return {"run": run}
+
+
+def batch_refresh_lookup_response(*, lookup_mode: str, run: dict[str, Any]) -> dict[str, Any]:
+    return {"lookup_mode": lookup_mode, "run": run}
