@@ -153,20 +153,17 @@ def build_batch_refresh_run_record(
     status: str,
     initiated_at: str,
     requested_chapter_ids: list[str],
-    snapshot_id: str | None = None,
     requested_packet_ids: list[str] | None = None,
     target_ids: list[str] | None = None,
     completed_at: str | None = None,
     successful_targets: list[str] | None = None,
     failed_targets: list[str] | None = None,
-    writing_studio_path: str | None = None,
 ) -> dict[str, Any]:
     successful = list(successful_targets or [])
     failed = list(failed_targets or [])
     return {
         "document_type": BATCH_REFRESH_RUN_DOCUMENT_TYPE,
         "run_id": run_id,
-        "snapshot_id": snapshot_id,
         "project_id": project_id,
         "operation_family": BATCH_REFRESH_OPERATION_FAMILY,
         "status": status,
@@ -180,7 +177,6 @@ def build_batch_refresh_run_record(
         "failed_count": len(failed),
         "successful_targets": successful,
         "failed_targets": failed,
-        "writing_studio_path": writing_studio_path,
     }
 
 
@@ -238,60 +234,6 @@ def load_batch_refresh_run_record(
             status_code=403, detail="Batch refresh run does not belong to this project."
         )
     return record
-
-
-def list_batch_refresh_runs_for_project(
-    *,
-    artifact_dir: Path,
-    project_id: str,
-    load_classified_json: Callable[..., dict[str, Any]],
-) -> list[dict[str, Any]]:
-    """List all batch refresh runs for a project, sorted by sequence number."""
-    prefix = f"BRRUN-{project_id}-"
-    records: list[tuple[int, dict[str, Any]]] = []
-    for path in artifact_dir.glob(f"{prefix}*.json"):
-        run_id = path.stem
-        seq_match = re.fullmatch(rf"{re.escape(prefix)}(\d+)", run_id)
-        if not seq_match:
-            continue
-        try:
-            record = load_classified_json(
-                path,
-                allow_non_live=False,
-                context=f"Batch refresh run {run_id}",
-            )
-        except Exception:
-            continue
-        if (
-            record.get("document_type") == BATCH_REFRESH_RUN_DOCUMENT_TYPE
-            and record.get("project_id") == project_id
-        ):
-            records.append((int(seq_match.group(1)), record))
-    records.sort(key=lambda item: item[0])
-    return [record for _, record in records]
-
-
-def project_active_or_latest_batch_refresh_run(
-    *,
-    artifact_dir: Path,
-    project_id: str,
-    load_classified_json: Callable[..., dict[str, Any]],
-) -> dict[str, Any] | None:
-    """Return the currently running batch refresh run, or the latest terminal run.
-
-    Follows the same pattern as chapter_active_or_latest_run for consistency.
-    """
-    runs = list_batch_refresh_runs_for_project(
-        artifact_dir=artifact_dir,
-        project_id=project_id,
-        load_classified_json=load_classified_json,
-    )
-    if not runs:
-        return None
-    running = [run for run in runs if run.get("status") == "running"]
-    if running:
-        return running[-1]
-    return runs[-1]
 
 
 def list_batch_refresh_targets_for_run(

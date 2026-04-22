@@ -2489,21 +2489,7 @@ class CompositionSnapshotRecord(BaseModel):
     document_type: Literal["composition_snapshot"] = "composition_snapshot"
     snapshot_id: str = Field(description="Stable snapshot identifier.")
     project_id: str = Field(description="Project this snapshot belongs to.")
-    snapshot_scope: Literal["chapter", "project"] = Field(
-        default="chapter",
-        description="Whether this snapshot captures one chapter or a project-scoped batch.",
-    )
-    chapter_id: str | None = Field(
-        default=None, description="Target chapter for chapter-scoped snapshots."
-    )
-    target_chapter_ids: list[str] = Field(
-        default_factory=list,
-        description="Target chapters for project-scoped batch snapshots.",
-    )
-    target_packet_ids: list[str] = Field(
-        default_factory=list,
-        description="Target packets for project-scoped batch snapshots.",
-    )
+    chapter_id: str = Field(description="Target chapter for this snapshot.")
     created_at: str = Field(description="ISO 8601 creation timestamp.")
     initiated_by: str = Field(description="Surface that triggered the snapshot.")
     blueprint_revision_id: str | None = Field(
@@ -2587,9 +2573,6 @@ class BatchRefreshRunRecord(BaseModel):
 
     document_type: Literal["batch_refresh_run"] = "batch_refresh_run"
     run_id: str = Field(description="Stable batch refresh run identifier.")
-    snapshot_id: str | None = Field(
-        default=None, description="Project-scoped composition snapshot for this batch run."
-    )
     project_id: str = Field(description="Project this batch run belongs to.")
     operation_family: Literal["batch_chapter_refresh"] = Field(
         default="batch_chapter_refresh",
@@ -2630,10 +2613,6 @@ class BatchRefreshRunRecord(BaseModel):
     failed_targets: list[str] = Field(
         default_factory=list,
         description="Chapter IDs for failed targets.",
-    )
-    writing_studio_path: str | None = Field(
-        default=None,
-        description="Writing Studio entry path for the first successful target, when available.",
     )
 
 
