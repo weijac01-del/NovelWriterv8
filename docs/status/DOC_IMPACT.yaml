@@ -1,19 +1,12 @@
-result: current_state_updated
-current_state_updated: true
+result: no_doc_impact
+current_state_updated: false
 active_issues_updated: false
-justification: "Merge-reconciliation changed runtime behavior/contracts for AI executor default mode inheritance, orchestrator step warning signaling, governance persistence/load-status truthfulness, governance API load-status freshness, and Golden Path project-id propagation, so CURRENT_STATE was updated to keep contributor-truth accurate."
+justification: "Correction pass for governance load-status freshness added non-mutating persisted-state inspection and switched API status reads to fresh disk truth; this narrows internal status computation but does not change the documented external contributor-truth claims already captured in CURRENT_STATE."
 related_code_paths:
-  - "src/novelwriter/ai/executor.py"
-  - "src/novelwriter/orchestrator.py"
   - "src/novelwriter/governance/persistence.py"
   - "src/novelwriter/governance/api.py"
-  - "src/novelwriter/golden_path.py"
   - "tests/test_truthfulness_guardrails.py"
-  - "tests/test_governance_load_status.py"
-  - "docs/CURRENT_STATE.md"
 verification_summary:
-  - "pytest tests/test_ai_layer.py -q"
   - "pytest tests/test_truthfulness_guardrails.py -q"
-  - "pytest tests/guardrails -q"
+  - "pytest tests/guardrails/test_governance_persistence_guardrails.py -q"
   - "pytest tests/test_governance_load_status.py -q"
-  - "pytest tests/test_golden_path.py -q"

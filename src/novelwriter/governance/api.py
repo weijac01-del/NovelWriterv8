@@ -89,7 +89,7 @@ def _get_load_status(project_id: str) -> GovernanceLoadStatus:
     adapter = _adapters.get(project_id)
     if adapter is None:
         return GovernanceLoadStatus(state="missing")
-    return adapter.last_load_status
+    return adapter.inspect_persisted_status(update_last_status=True)
 
 
 def _save_engine(project_id: str) -> None:

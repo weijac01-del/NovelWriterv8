@@ -105,6 +105,62 @@ def test_governance_api_load_status_recovers_after_successful_save(tmp_path: Pat
     assert governance_api._get_load_status(project_id).state == "loaded"
 
 
+def test_governance_api_load_status_refreshes_after_external_repair(tmp_path: Path) -> None:
+    project_id = "P3"
+    governance_api._engines.clear()
+    governance_api._graphs.clear()
+    governance_api._adapters.clear()
+
+    state_file = tmp_path / project_id / "governance_state.json"
+    state_file.parent.mkdir(parents=True, exist_ok=True)
+    state_file.write_text("{broken", encoding="utf-8")
+
+    governance_api._get_or_create_engine(project_id, data_dir=tmp_path)
+    assert governance_api._get_load_status(project_id).state == "corrupt"
+
+    state_file.write_text(
+        json.dumps(
+            {
+                "project_id": project_id,
+                "dependency_edges": [],
+                "impact_reports": {},
+                "reconcile_records": {},
+                "record_meta": {},
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert governance_api._get_load_status(project_id).state == "loaded"
+
+
+def test_governance_api_load_status_refreshes_after_external_corruption(tmp_path: Path) -> None:
+    project_id = "P4"
+    governance_api._engines.clear()
+    governance_api._graphs.clear()
+    governance_api._adapters.clear()
+
+    state_file = tmp_path / project_id / "governance_state.json"
+    state_file.parent.mkdir(parents=True, exist_ok=True)
+    state_file.write_text(
+        json.dumps(
+            {
+                "project_id": project_id,
+                "dependency_edges": [],
+                "impact_reports": {},
+                "reconcile_records": {},
+                "record_meta": {},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    governance_api._get_or_create_engine(project_id, data_dir=tmp_path)
+    assert governance_api._get_load_status(project_id).state == "loaded"
+
+    state_file.write_text("{broken", encoding="utf-8")
+    assert governance_api._get_load_status(project_id).state == "corrupt"
+
+
 def test_ai_real_mode_no_implicit_mock_fallback_and_prompt_failure() -> None:
     cfg = AILayerConfig(mode=AIMode.real, persist_records=False)
     assert cfg.mode == AIMode.real
