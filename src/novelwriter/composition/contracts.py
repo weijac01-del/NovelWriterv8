@@ -30,6 +30,10 @@ def composition_snapshot_id(project_id: str, chapter_id: str, seq: int) -> str:
     return f"CSNAP-{project_id}-{chapter_id}-{seq:03d}"
 
 
+def batch_composition_snapshot_id(project_id: str, seq: int) -> str:
+    return f"CSNAP-{project_id}-BATCH-{seq:03d}"
+
+
 def composition_run_id(project_id: str, chapter_id: str, seq: int) -> str:
     return f"CRUN-{project_id}-{chapter_id}-{seq:03d}"
 
@@ -52,3 +56,11 @@ def operation_receipt_id(run_id: str) -> str:
 
 def provenance_block_id(run_id: str) -> str:
     return f"PBLK-{run_id}-001"
+
+
+def batch_operation_receipt_id(target_id: str) -> str:
+    return f"OREC-{target_id}"
+
+
+def batch_provenance_block_id(target_id: str) -> str:
+    return f"PBLK-{target_id}-001"

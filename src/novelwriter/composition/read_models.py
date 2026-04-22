@@ -257,8 +257,87 @@ def batch_refresh_run_response(
     *,
     batch_run: dict[str, Any],
     targets: list[dict[str, Any]],
+    snapshot: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     return {
         **batch_run,
+        "snapshot": snapshot,
         "targets": targets,
     }
+
+
+def batch_refresh_preflight_item(
+    *,
+    chapter_id: str,
+    packet_id: str,
+    eligible: bool,
+    reason: str | None,
+    requires_manual_edit_loss_warning: bool,
+    manual_word_count: int,
+    manual_added_words: int,
+    active_version_source: str | None,
+    active_version_id: str | None,
+    ai_base_version_id: str | None,
+) -> dict[str, Any]:
+    return {
+        "chapter_id": chapter_id,
+        "packet_id": packet_id,
+        "eligible": eligible,
+        "reason": reason,
+        "requires_manual_edit_loss_warning": requires_manual_edit_loss_warning,
+        "manual_word_count": manual_word_count,
+        "manual_added_words": manual_added_words,
+        "active_version_source": active_version_source,
+        "active_version_id": active_version_id,
+        "ai_base_version_id": ai_base_version_id,
+    }
+
+
+def batch_refresh_preflight_response(
+    *,
+    project_id: str,
+    requested_chapter_ids: list[str],
+    requested_count: int,
+    eligible_count: int,
+    ineligible_count: int,
+    eligible_chapter_ids: list[str],
+    ineligible: list[dict[str, str]],
+    chapter_preflights: list[dict[str, Any]],
+    requires_confirmation: bool,
+) -> dict[str, Any]:
+    return {
+        "project_id": project_id,
+        "requested_chapter_ids": requested_chapter_ids,
+        "requested_count": requested_count,
+        "eligible_count": eligible_count,
+        "ineligible_count": ineligible_count,
+        "eligible_chapter_ids": eligible_chapter_ids,
+        "ineligible": ineligible,
+        "chapter_preflights": chapter_preflights,
+        "requires_confirmation": requires_confirmation,
+    }
+
+
+def batch_refresh_launch_response(*, run: dict[str, Any]) -> dict[str, Any]:
+    return {"run": run}
+
+
+def batch_refresh_lookup_response(*, lookup_mode: str, run: dict[str, Any]) -> dict[str, Any]:
+    return {"lookup_mode": lookup_mode, "run": run}
+
+
+def batch_refresh_run_lookup_response(
+    *,
+    batch_run: dict[str, Any],
+    targets: list[dict[str, Any]],
+    snapshot: dict[str, Any] | None = None,
+    lookup_mode: str | None = None,
+) -> dict[str, Any]:
+    payload = batch_refresh_run_response(
+        batch_run=batch_run,
+        targets=targets,
+        snapshot=snapshot,
+    )
+    if lookup_mode is not None:
+        payload["lookup_mode"] = lookup_mode
+    return payload
