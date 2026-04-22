@@ -11,7 +11,7 @@
  * - No regressions to Blueprint, Writing Studio, or demoted routes
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import { Route, Routes } from 'react-router-dom';
 import { ExportPage } from '../pages/ExportPage';
 import { DashboardPage } from '../pages/DashboardPage';

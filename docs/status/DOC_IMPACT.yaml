@@ -1,8 +1,10 @@
-result: no_doc_impact
+result: active_issues_updated
 current_state_updated: false
-active_issues_updated: false
+active_issues_updated: true
 current_state_sections: []
-active_issues_changes: []
-justification: "This follow-up repair enforces the same already-documented batch Flow Through contracts with an explicit two-step Planning preflight-then-launch UX; CURRENT_STATE and ACTIVE_ISSUES truth statements remain accurate."
-related_code_paths: ["src/novelwriter/web/app.py", "src/novelwriter/composition/read_models.py", "frontend/src/pages/PlanningHubPage.tsx", "frontend/src/types/api.ts", "frontend/src/test/planning-stale-flow-through.test.tsx", "tests/test_batch_refresh.py", "tests/test_web_app.py", "tests/test_stale_flow_integration.py"]
-verification_summary: ["pytest -q tests/test_batch_refresh.py (pass)", "pytest -q tests/test_web_app.py (pass)", "pytest -q tests/test_stale_flow_integration.py (pass)", "npm test --prefix frontend -- planning-stale-flow-through.test.tsx workstation-page.test.tsx (pass)", "(cd frontend && npx tsc -b --noEmit) (fails due pre-existing unrelated frontend baseline errors in ExportPage/V2ImportModal/export-release-flow)", "(cd frontend && npx vite build) (pass)", "python scripts/check_doc_impact.py (pass)"]
+active_issues_changes:
+  - "Removed resolved Golden Path session-load contract blocker entry after model/test repair."
+  - "Removed resolved frontend TypeScript baseline blocker entry after typecheck/build repairs."
+justification: "This change set resolves two previously open blocker-ledger items and updates ACTIVE_ISSUES to match live repo truth; CURRENT_STATE implementation claims remain accurate without additional edits."
+related_code_paths: ["src/novelwriter/web/app.py", "tests/test_web_app.py", "frontend/src/pages/ExportPage.tsx", "frontend/src/features/imports/v2/V2ImportModal.tsx", "frontend/src/test/export-release-flow.test.tsx", "docs/ACTIVE_ISSUES.md"]
+verification_summary: ["pytest -q tests/test_web_app.py -k \"session_load_accepts_modeled_session_state_health or session_load_rejects_invalid_session_state_health\" (pass)", "cd frontend && npm test -- export-release-flow.test.tsx (pass)", "pytest -q tests/test_web_app.py (pass)", "cd frontend && npx tsc -b --noEmit (initial fail on missing V2ImportError import, then pass after fix)", "cd frontend && npx vite build (pass)", "python scripts/check_doc_impact.py (pass)"]

@@ -8,7 +8,6 @@ import {
   getWorkstationGraph,
 } from '../api/client';
 import { Badge } from '../components/shared/Badge';
-import { DetailsDisclosure } from '../components/shared/DetailsDisclosure';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { EmptyState } from '../components/shared/EmptyState';
 import ModeAwareGuidance from '../components/shared/ModeAwareGuidance';
@@ -23,7 +22,7 @@ import {
 } from '../utils/exportBlockerModel';
 import type { ExportBlockerEntry } from '../utils/exportBlockerModel';
 import { STATUS_ICONS } from '../lib/icons/uiIcons';
-import { normalizeExportActionLabel } from '../utils/displayLabels';
+import { formatSpecLockLabel, normalizeExportActionLabel } from '../utils/displayLabels';
 
 type ProgressState = 'meaningful' | 'not_ready' | 'loading' | 'unavailable';
 type ExportReadinessStatus =
@@ -112,6 +111,7 @@ export function ExportPage() {
     exportAllowed,
     primarySurface,
     resolvePath,
+    isSpecLocked,
   } = useProjectHandoffState(currentProjectId);
 
   const graphQuery = useQuery({
@@ -351,18 +351,6 @@ export function ExportPage() {
     }
     return [...grouped.entries()];
   }, [structuredBlockers]);
-  const topBlockerSummary = useMemo(() => {
-    if (blockersByCategory.length === 0) return 'No blockers are currently recorded.';
-    return blockersByCategory
-      .map(([, group]) => {
-        const leadBlocker = group[0];
-        if (!leadBlocker) return null;
-        return blockerGroupSummary(leadBlocker.category, group.length);
-      })
-      .filter((item): item is string => Boolean(item))
-      .slice(0, 3)
-      .join(' ');
-  }, [blockersByCategory]);
   const showPrimaryExportAction =
     readinessModel.canExport
     && primaryExportAction !== null

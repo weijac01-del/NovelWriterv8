@@ -674,6 +674,52 @@ def test_non_demo_project_routes_do_not_require_demo_assumptions(tmp_path: Path)
     )
 
 
+def test_golden_path_session_load_accepts_modeled_session_state_health(tmp_path: Path):
+    _build_client(tmp_path)
+    run_id = "GPRUN-HEALTH-VALID"
+    web_app_module._write_json(
+        web_app_module._golden_path_session_path(run_id),
+        {
+            "run_id": run_id,
+            "project_id": "PROJ-HEALTH-1",
+            "project_title": "Health Contract",
+            "status": "completed",
+            "created_at": "2026-04-22T00:00:00Z",
+            "updated_at": "2026-04-22T00:00:00Z",
+            "prepared": {"input": {"title": "Health Contract"}},
+            "spec_review": {},
+            "result": {"stages": []},
+            "session_state_health": "loaded",
+        },
+    )
+
+    session = web_app_module._load_golden_path_session(run_id)
+    assert session.session_state_health == "loaded"
+
+
+def test_golden_path_session_load_rejects_invalid_session_state_health(tmp_path: Path):
+    _build_client(tmp_path)
+    run_id = "GPRUN-HEALTH-INVALID"
+    web_app_module._write_json(
+        web_app_module._golden_path_session_path(run_id),
+        {
+            "run_id": run_id,
+            "project_id": "PROJ-HEALTH-2",
+            "project_title": "Health Contract",
+            "status": "completed",
+            "created_at": "2026-04-22T00:00:00Z",
+            "updated_at": "2026-04-22T00:00:00Z",
+            "prepared": {"input": {"title": "Health Contract"}},
+            "spec_review": {},
+            "result": {"stages": []},
+            "session_state_health": "healthy",
+        },
+    )
+
+    with pytest.raises(web_app_module.ValidationError):
+        web_app_module._load_golden_path_session(run_id)
+
+
 def test_workstation_route_cluster_matches_frontend_contracts(tmp_path: Path):
     client = _build_client(tmp_path)
 

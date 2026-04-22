@@ -3683,7 +3683,7 @@ class GoldenPathSessionState(BaseModel):
     spec_review: dict | None = None
     result: dict | None = None
     structure_model_id: str | None = None
-    session_state_health: str | None = None
+    session_state_health: Literal["absent", "corrupt", "invalid_root", "loaded"] | None = None
 
 
 class PlanningBoardReorderRequest(BaseModel):

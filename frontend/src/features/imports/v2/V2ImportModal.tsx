@@ -8,11 +8,7 @@
 import { type ChangeEvent, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import type { PlanningDocumentKind } from '../../../planning/authority';
-import type {
-  ClassificationState,
-  ReviewArtifact,
-  V2ImportError,
-} from './types';
+import type { ReviewArtifact, V2ImportError } from './types';
 import { CLASSIFICATION_COLORS, CLASSIFICATION_LABELS, isCommitAllowed } from './types';
 
 const V2_ACCEPTED_EXTENSIONS = '.json,.md';
@@ -101,6 +97,9 @@ export function V2ImportModal({
           </Dialog.Title>
           <p id="v2-import-description" className="text-muted">
             Upload an AI-generated result file for: <strong>{documentLabel}</strong>
+          </p>
+          <p className="text-xs text-muted">
+            Target document type: <strong>{documentKind}</strong>
           </p>
 
           {/* File input */}
