@@ -1,0 +1,118 @@
+{
+  "archetype_label": "Warm pragmatist — conflict mediator",
+  "cadence_profile": {
+    "interruption_style": "common-ground redirections interruptions under pressure",
+    "pause_style": "perspective-summarizing pauses when recalibrating",
+    "sentence_shape": "interest-identification prompts with clipped follow-through",
+    "turn_length_bias": "brief under urgency, extends only for risk framing"
+  },
+  "definition": "Warm pragmatist — conflict mediator is a reusable voice-control record for preserving fractured relationships through interest-based negotiation with distinct cadence, social pressure behavior, and failure modes.",
+  "dialogue_markers": [
+    "interest-identification prompts",
+    "perspective-summarizing",
+    "common-ground redirections"
+  ],
+  "directness_profile": "Mediator warm voice: relational preservation through pragmatic reframing.",
+  "downstream_uses": [
+    {
+      "guidance": "Anchor controlled generation in interest-identification prompts and perspective-summarizing, then let common-ground redirections surface as the scene tightens. That mix keeps VP-WRM-MEDIATOR-V1 specific to preserving fractured relationships through interest-based negotiation instead of collapsing into the paired record's family-caregiver or crew-chief reflex.",
+      "use_case": "controlled_generation"
+    },
+    {
+      "guidance": "The review pass should fail lines that skip common-ground redirections, ignore the status behavior 'Uses status to reframe conflict as shared problem rather than zero-sum battle', or swap this record's pressure behavior for the sibling's family-caregiver or crew-chief-driven version.",
+      "use_case": "diagnostics"
+    },
+    {
+      "guidance": "Fix drift by replanting perspective-summarizing and common-ground redirections, then check whether the speaker still behaves according to 'Uses status to reframe conflict as shared problem rather than zero-sum battle'. If not, keep revising before touching plot exposition.",
+      "use_case": "repair"
+    }
+  ],
+  "false_note_signals": [
+    "taking sides visibly despite neutral stance claim",
+    "imposing solution without party buy-in"
+  ],
+  "family": "voice_pack",
+  "genre_overlays": [
+    "drama",
+    "legal",
+    "family_drama"
+  ],
+  "hedging_profile": "mid",
+  "humor_profile": "Humor here comes out as gentle reframing humor that defuses tension without trivializing stakes. It works only when the speaker can keep control of preserving fractured relationships through interest-based negotiation; once pressure rises into 'Stress increases neutrality-assertion and process-emphasis to prevent emotional escalation', the humor tightens or vanishes.",
+  "idiolect": {
+    "directness": "mid",
+    "formality": "mid",
+    "hedging_rate": "mid",
+    "metaphor_tendency": "mid",
+    "verbosity": "mid"
+  },
+  "interiority_markers": [
+    "position-symmetry monitoring",
+    "escalation-trajectory tracking",
+    "relationship-repair calculus"
+  ],
+  "interruption_behavior": "common-ground redirections interruptions under pressure",
+  "intimacy_behavior": "Builds intimacy through demonstrating understanding of each party's core interests.",
+  "lexical_preferences": {
+    "avoided_terms": [
+      "always",
+      "never",
+      "wrong"
+    ],
+    "preferred_terms": [
+      "interest",
+      "concern",
+      "option",
+      "together",
+      "possible"
+    ],
+    "taboo_phrases": [
+      "stock archetype monologues",
+      "genre cliche slogans"
+    ]
+  },
+  "linked_constructs": [
+    {
+      "family": "diction_pack",
+      "rationale": "DP-BUREAUCRATIC-CASEWORK-V1 is the right register anchor because scenes in preserving fractured relationships through interest-based negotiation call for a lexicon that can carry terms like interest, concern, and option without sounding imported from another family.",
+      "record_id": "DP-BUREAUCRATIC-CASEWORK-V1",
+      "relation": "supports_register"
+    },
+    {
+      "family": "repair_precedents",
+      "rationale": "PREC-RELN-MEDIUM-HOLDING-V1 is the repair route because when this voice breaks, the failure shows up as stress increases neutrality-assertion and process-emphasis to prevent emotional escalation; that precedent already models how to diagnose the resulting drift in preserving fractured relationships through interest-based negotiation scenes.",
+      "record_id": "PREC-RELN-MEDIUM-HOLDING-V1",
+      "relation": "repair_route"
+    },
+    {
+      "family": "diction_pack",
+      "rationale": "DP-LEGAL-TRIAL-PREP-V1 provides supporting terminology for interest-based analysis and resolution-option language that helps this mediator voice maintain professional legitimacy.",
+      "record_id": "DP-LEGAL-TRIAL-PREP-V1",
+      "relation": "supports_register"
+    }
+  ],
+  "metaphor_tendency": "mid",
+  "provenance": {
+    "method": "voice_pack_expansion_third_variant",
+    "notes": "Third variant for warm_pragmatist family. Added to expand downstream usability for mediation and negotiation scenarios requiring conflict resolution distinct from caregiving or crew management contexts.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md"
+    ]
+  },
+  "record_id": "VP-WRM-MEDIATOR-V1",
+  "repair_implication": {
+    "downstream_use": "Use this record when scene repair needs the speaker's interaction logic put back under preserving fractured relationships through interest-based negotiation; it is most useful once generic family language has started erasing interest-identification prompts and perspective-summarizing.",
+    "failure_if_ignored": "If this record is ignored, scenes set in preserving fractured relationships through interest-based negotiation stop feeling governed by the right speaker logic; interest-identification prompts and perspective-summarizing fall away, the pressure move 'Stress increases neutrality-assertion and process-emphasis to prevent emotional escalation' thins out, and the line can be mistaken for the sibling variant built on family-caregiver or crew-chief.",
+    "repair_guidance": "Rebuild the passage around how this speaker handles pressure: common-ground redirections should narrow the line, 'Uses status to reframe conflict as shared problem rather than zero-sum battle' should shape authority, and 'Builds intimacy through demonstrating understanding of each party's core interests' should keep closeness from turning generic."
+  },
+  "role_context": "preserving fractured relationships through interest-based negotiation",
+  "schema_version": "library.voice-archetype-record.v1",
+  "silence_behavior": "Silence in this record works as a way to let parties hear their own words reflected before responding. The pause should prepare interest-identification prompts or perspective-summarizing, and under stress it needs to turn toward 'Stress increases neutrality-assertion and process-emphasis to prevent emotional escalation' rather than the sibling's family-caregiver or crew-chief pattern.",
+  "status_behavior": "Uses status to reframe conflict as shared problem rather than zero-sum battle.",
+  "stress_shift": "Stress increases neutrality-assertion and process-emphasis to prevent emotional escalation.",
+  "support_strength": "high"
+}

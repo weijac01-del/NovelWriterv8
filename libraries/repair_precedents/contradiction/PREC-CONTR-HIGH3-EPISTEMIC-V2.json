@@ -1,0 +1,91 @@
+{
+  "continuity_risks": [
+    "Epistemic contradiction repair can flatten character knowledge hierarchies if not carefully staged.",
+    "Knowledge-state corrections may leak information to characters who should remain ignorant."
+  ],
+  "defect_category": "contradiction",
+  "definition": "Epistemic layering: This HIGH3-EPISTEMIC variant addresses contradictions in character knowledge states—when what characters know, believe, or suspect becomes internally inconsistent across scenes, creating impossible inference chains or violated epistemic boundaries.",
+  "detection_signals": [
+    "Epistemic layering: Character A demonstrates knowledge in scene 3 that they could not have acquired given their scene 1 experience and the narrative's information flow.",
+    "A character's stated beliefs in one scene contradict actions they take in another based on those same beliefs.",
+    "Knowledge gaps that should exist have been accidentally bridged, collapsing dramatic irony or suspense mechanisms."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Epistemic layering: Map character knowledge states scene-by-scene to identify impossible knowledge acquisition or violated ignorance boundaries.",
+      "use_case": "knowledge_state_audit"
+    },
+    {
+      "guidance": "Repair knowledge contradictions by adjusting either the acquisition event or the demonstrating scene to preserve epistemic integrity.",
+      "use_case": "knowledge_repair"
+    },
+    {
+      "guidance": "Validate that dramatic irony mechanisms remain intact after epistemic corrections.",
+      "use_case": "irony_preservation_check"
+    }
+  ],
+  "escalation_rule": "Epistemic layering: Escalate when knowledge-state correction requires restructuring multiple information-revelation scenes or when mystery plot solutions become visible too early as a result of repair.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [
+    "Mystery and thriller genres depend heavily on controlled epistemic boundaries.",
+    "Multi-POV narratives with unreliable narrators require sophisticated epistemic tracking."
+  ],
+  "human_review_trigger": "Human review is required when epistemic repair affects mystery solution timing or when unreliable narrator reliability levels must be adjusted.",
+  "likely_cause": "character knowledge tracked independently per scene without cross-scene epistemic boundary validation",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Use this scene context to test whether repaired knowledge states function correctly under dramatic pressure without information leakage.",
+      "record_id": "SLX-INST-INFORMATION-ASYM-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "diction_pack",
+      "rationale": "Supports encoding knowledge-state signals through linguistic markers of certainty, speculation, and inference.",
+      "record_id": "DP-EPISTEMIC-MODALITY-V1",
+      "relation": "repair_alignment_reference"
+    }
+  ],
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Epistemic layering variant: Adds coverage for character knowledge-state contradictions at high severity, addressing epistemic boundary violations in multi-scene information flow.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-CONTR-HIGH3-EPISTEMIC-V2",
+  "repair_implication": {
+    "downstream_use": "Epistemic layering: Enables targeted repair of knowledge-state contradictions while preserving dramatic irony and suspense mechanisms.",
+    "failure_if_ignored": "Readers will detect impossible knowledge or violated ignorance boundaries, breaking immersion and collapsing suspense.",
+    "repair_guidance": "Epistemic layering: Audit knowledge states systematically, preserve epistemic boundaries, and validate dramatic irony remains functional."
+  },
+  "repair_steps": [
+    "Catalog all explicit and implicit knowledge claims by character and scene.",
+    "Trace information flow to identify legitimate versus impossible knowledge acquisition paths.",
+    "Identify violated ignorance boundaries where characters know what they shouldn't.",
+    "Repair by adjusting either acquisition events or knowledge-demonstrating scenes.",
+    "Validate that dramatic irony and suspense mechanisms remain intact."
+  ],
+  "repair_strategy": "patch_text",
+  "scene_specific_notes": [
+    "Knowledge revelation scenes require special attention to preserve their structural role.",
+    "Ignorance boundaries are often as important as knowledge states for plot mechanics."
+  ],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "multi-scene epistemic integrity collapse affecting suspense, dramatic irony, and character agency with category emphasis on knowledge-state tracking, information-flow validation, and ignorance-boundary preservation.",
+  "severity": "high",
+  "support_strength": "high",
+  "validation_checks": [
+    "Verify that every knowledge claim can be traced to a legitimate acquisition path.",
+    "Check that ignorance boundaries remain intact where required for plot mechanics.",
+    "Confirm that dramatic irony mechanisms still function correctly after repair."
+  ],
+  "voice_specific_notes": [
+    "Knowledge-state repairs should preserve each character's distinctive patterns of certainty and speculation."
+  ],
+  "when_regeneration_is_required": "Epistemic layering: Regeneration is required when knowledge-state corrections force restructuring multiple revelation scenes or when mystery plot logic becomes unsalvageable.",
+  "when_surgical_fix_is_enough": "Epistemic layering: Surgical fix is sufficient when individual knowledge claims can be adjusted without affecting the information-revelation structure or suspense timing."
+}

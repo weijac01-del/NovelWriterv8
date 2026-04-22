@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-MEDC-FORCED-CONFESSION-V1",
+  "definition": "Medical forced confession is the extraction of admission—of noncompliance, of concealed symptoms, of dangerous behavior, or of prohibited relationships—under the pressure of clinical authority, where treatment access becomes contingent on truth-telling.",
+  "scene_family": "medical_clinical",
+  "subtype": "forced_confession",
+  "environment_type": "Examination rooms, psychiatric consultation spaces, and addiction treatment settings where the power imbalance between clinician and patient enables coercive inquiry; the space is defined by the patient's vulnerability and the clinician's diagnostic authority.",
+  "narrative_function": "Use when the story requires the collision between medical authority and patient autonomy. Irreversible change occurs when confession extracted under pressure transforms the therapeutic relationship into surveillance, or when withheld truth becomes the basis for denied care.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with a clinician who suspects concealment and a patient who has something to hide; the pressure comes from the asymmetry of knowledge, vulnerability, and access to care.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when the clinician makes treatment contingent on disclosure—no prescription without admission, no referral without confession.",
+      "The scene escalates when the patient confesses under pressure but the confession is incomplete, misleading, or strategically crafted to satisfy the clinician while preserving the secret.",
+      "Escalation comes when a third party is present—family member, institutional representative, legal authority—who complicates the confidentiality and coercion dynamics."
+    ],
+    "release_valves": [
+      "Relief emerges when the clinician shifts from interrogation to genuine therapeutic alliance, making confession voluntary rather than coerced.",
+      "A release valve appears when the patient finds a way to disclose through a different channel—another clinician, a written statement, an intermediary."
+    ]
+  },
+  "sensory_channels": [
+    "The sterility of the examination room that emphasizes the patient's exposure and the clinician's institutional authority",
+    "The physical positioning: patient on the examining table, clinician standing or seated in the position of power",
+    "The silence that follows a direct question, filled with the weight of what is being decided"
+  ],
+  "action_affordances": [
+    "Open with the clinical suspicion that something is being withheld, establishing the stakes of the concealment.",
+    "First failure is a direct accusation that triggers defensive denial rather than voluntary disclosure.",
+    "Close with the confession, its consequences for care, and the transformation of the relationship."
+  ],
+  "interaction_affordances": [
+    "Clinicians hold the power of diagnosis, treatment access, and institutional authority; their inquiry may be therapeutic or coercive.",
+    "Patients occupy a position of physical and informational vulnerability; they may confess, resist, or deceive.",
+    "Institutional contexts—addiction treatment, psychiatric hold, mandated reporting—may legitimate or constrain coercive inquiry."
+  ],
+  "continuity_risks": [
+    "Confessions extracted under coercion may be legally or ethically problematic if used in subsequent proceedings.",
+    "The therapeutic alliance is transformed by coercive inquiry; future care may be compromised.",
+    "Information disclosed may trigger mandatory reporting obligations that the patient did not anticipate."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where the clinician's coercion is always justified by the patient's own good, erasing the ethical complexity.",
+    "Use the family swap test: if the confession extraction works the same in a police interrogation, the medical specificity is lost.",
+    "Do not drift toward the patient who simply complies without any struggle or strategic response to coercion."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-CONFESS-DERAIL-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Medical forced confession often follows patterns of confession derailment where the patient resists disclosure; this pattern guides authentic resistance dynamics."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-RELATIONAL-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "When coercive medical inquiry is portrayed without relational consequences, this precedent guides repair toward authentic therapeutic alliance impact."
+    },
+    {
+      "family": "voice_pack",
+      "record_id": "VP-CLIPPED-PROCEDURAL-V1",
+      "relation": "voice_support",
+      "rationale": "Clinicians conducting coercive inquiry often adopt clipped procedural voices that emphasize authority and limit emotional engagement."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when medical confession is extracted without showing the power dynamics, patient resistance, or therapeutic consequences.",
+    "failure_if_ignored": "Subsequent therapeutic relationships read unearned because the scene established coercion without its natural costs.",
+    "repair_guidance": "Insert the power dynamics, the patient's strategic response, and the lasting transformation of the therapeutic relationship."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the power asymmetry and the patient's strategic position, not just the clinical need for information."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that coerced confessions have appropriate consequences—damaged trust, altered care, potential legal exposure."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether the confession was dramatized as an interaction or merely reported as an event."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_medical_clinical",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill medical/clinical coverage gap. Focuses on the power dynamics of clinical inquiry and the ethics of coercive disclosure."
+  },
+  "genre_overlays": [
+    "medical_drama",
+    "literary_realism",
+    "crime",
+    "psychological_thriller"
+  ],
+  "time_of_day_bias": "often during scheduled appointments where the power dynamic is formalized",
+  "weather_bias": "irrelevant to the controlled clinical environment",
+  "crowding_profile": "intimate, controlled spaces: examination rooms, consultation offices; the closeness of physical examination and questioning",
+  "class_or_institutional_signal": "private versus public care settings, institutional review boards, patient rights advocacy",
+  "threat_profile": "professional ethics violations, patient autonomy infringement, malpractice exposure, institutional discipline",
+  "dialogue_effect": "Keep dialogue clinically framed but carry the subtext of power; questions should sound like inquiry but function as demand.",
+  "pacing_effect": "Pacing should slow around the moment of confession, then accelerate into its consequences; the rhythm mirrors the weight of disclosure and its aftermath."
+}

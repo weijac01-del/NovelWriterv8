@@ -1,0 +1,129 @@
+{
+  "record_id": "DP-FINANCIAL-TRADING-FLOOR-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "financial",
+  "subdomain": "trading_floor_and_liquidity_pressure",
+  "register_scope": "lean urgent register for position sizing, market impact, and order flow under time and capital pressure",
+  "reader_facing_goal": "Keep trading-floor language specific to liquidity, risk thresholds, and execution timing without collapsing into generic business jargon.",
+  "definition": "Financial-trading diction for scenes where participants size positions, read order flow, and manage real capital risk under time pressure rather than through abstract market commentary.",
+  "core_terms": [
+    "bid-ask",
+    "spread",
+    "position",
+    "stop-loss",
+    "liquidity",
+    "fill"
+  ],
+  "support_terms": [
+    "depth",
+    "slippage",
+    "delta",
+    "margin call",
+    "tape",
+    "size"
+  ],
+  "confusable_terms": [
+    "economic punditry vs executable position",
+    "corporate strategy talk vs real-time sizing decision"
+  ],
+  "terms_to_translate_for_reader": [
+    "delta hedge",
+    "gamma exposure"
+  ],
+  "terms_to_avoid_or_limit": [
+    "vague market metaphor",
+    "generic motivational business speech"
+  ],
+  "insider_usage_pattern": [
+    "Insiders compress risk, time, and capital into single utterances that assume shared position knowledge.",
+    "Disagreement surfaces through price levels and size, not through abstract opinion.",
+    "Urgency is real but the register stays numeric and executable rather than emotional."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should translate trading shorthand through visible capital consequence and bodily stress.",
+    "Keep attention on screens, numbers, margin lines, and the ticking clock of execution windows.",
+    "Show what happens if the position moves against them rather than explaining financial theory."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should move in clipped fragments with prices, sizes, and stop levels surfacing faster than sentiment labels.",
+    "Questions target executable levels, liquidity available, and margin cushion rather than market direction opinion.",
+    "Disagreement sounds like number correction and size dispute, not debate rhetoric."
+  ],
+  "density_guidance": "lean",
+  "false_note_signals": [
+    "trading scenes rely on generic market wisdom while never naming position size, entry price, or stop level",
+    "financial dialogue sounds like CNBC commentary with directional opinions but no executable specifics"
+  ],
+  "authenticity_rules": [
+    "Tie every financial term to a position size, price level, or risk threshold that could be executed now.",
+    "Avoid urgency that lacks specific margin, liquidity, or timing constraints; keep it concrete."
+  ],
+  "collocations": [
+    "take the offer",
+    "watch the print",
+    "you're filled"
+  ],
+  "status_markers": [
+    "position flat",
+    "margin breached"
+  ],
+  "tone_variants": [
+    "cold-urgent",
+    "controlled-panic"
+  ],
+  "genre_bias": [
+    "financial_thriller",
+    "wall_street_drama"
+  ],
+  "historical_or_period_notes": [
+    "Contemporary trading-floor and electronic execution diction; not a stand-in for corporate strategy or economic theory discourse."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-CLP-DETECTIVE-V1",
+      "relation": "tone_alignment",
+      "rationale": "Clipped procedural voice supports the compressed, fact-first cadence that moves trading dialogue by numbers rather than speeches."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-MEDIUM-HOLDING-V1",
+      "relation": "repair_route",
+      "rationale": "Medium-holding diction repair fits trading scenes that remain structurally intact but need restoration of numeric precision."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to recover position language, liquidity specificity, and executable decision pressure in financial scenes.",
+    "failure_if_ignored": "Trading scenes collapse into generic market commentary and the capital risk becomes abstract rather than embodied.",
+    "repair_guidance": "Rebuild through position size, price level, and stop threshold first; financial stakes must be numeric to feel real."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt trading scenes through position entry, liquidity pressure, and margin consequence so every line knows what can be lost or gained."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject 'financial' dialogue that could pass as cocktail-party market opinion because it lacks executable position language."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "If trading dialogue loses executable precision, reinsert bid-ask spread, fill price, and exact dollar consequence of the next tick."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "content_expansion_diction_financial_trading",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "New domain addition filling financial trading gap with real executable-position language distinct from corporate strategy or economic punditry."
+  }
+}

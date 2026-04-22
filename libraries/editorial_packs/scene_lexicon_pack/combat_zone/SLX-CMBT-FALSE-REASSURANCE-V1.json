@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CMBT-FALSE-REASSURANCE-V1",
+  "definition": "Combat false reassurance is the maintenance of unit confidence, civilian cooperation, or command authority through optimistic framing of dangerous situations, where the performance of confidence becomes a tactical necessity that may cost those who believe it.",
+  "scene_family": "combat_zone",
+  "subtype": "false_reassurance",
+  "environment_type": "Unit positions, civilian interaction spaces, and command briefings where morale and cooperation depend on perceived confidence in outcomes; the space is defined by the gap between what is known and what is projected.",
+  "narrative_function": "Use when the story requires the collision between tactical necessity and honesty. Irreversible change occurs when maintained confidence is revealed as false, or when the performance of confidence prevents necessary caution.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with knowledge of danger, uncertainty, or failure that must be concealed to maintain unit cohesion, civilian cooperation, or command legitimacy.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when subordinates or civilians act on false confidence in ways that expose them to the very dangers being concealed.",
+      "The scene escalates when the gap between projection and reality becomes visible to those being reassured.",
+      "Escalation comes when the one providing reassurance must decide whether to maintain the fiction or acknowledge the risk."
+    ],
+    "release_valves": [
+      "Relief emerges when circumstances improve, validating the optimism that was maintained as performance.",
+      "A release valve appears when someone reveals they recognized the reassurance as performance and acted with appropriate caution regardless."
+    ]
+  },
+  "sensory_channels": [
+    "The too-confident tone in voices that have learned to project certainty regardless of assessment",
+    "The physical environment that may contradict the optimism—positions exposed, equipment inadequate, signs of enemy presence",
+    "The reactions of those receiving reassurance, which may range from genuine belief to recognition of performance"
+  ],
+  "action_affordances": [
+    "Open with the knowledge of danger or uncertainty and the decision to project confidence regardless.",
+    "First failure is reassurance that serves the projector's need for authority rather than the audience's need for accurate assessment.",
+    "Close with the revelation, the consequences of maintained confidence, or the gap between projection and outcome."
+  ],
+  "interaction_affordances": [
+    "Those projecting confidence hold positional authority but risk credibility when the gap between projection and reality becomes visible.",
+    "Those receiving reassurance occupy a position of dependent trust; they may believe, doubt, or strategically respond to performance.",
+    "The context of combat gives false reassurance tactical stakes—believed optimism may lead to overexposure, while acknowledged risk may erode necessary cooperation."
+  ],
+  "continuity_risks": [
+    "False reassurance that is believed creates expectations and actions that may lead to preventable harm.",
+    "Discovery of the gap between projection and reality erodes trust in the source and may generalize to other authorities.",
+    "The performance of confidence may prevent necessary tactical adaptation or evacuation."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where false reassurance is always tactical necessity and never personal ego or institutional pressure.",
+    "Use the family swap test: if the false reassurance works the same in any leadership context, the combat specificity is lost.",
+    "Do not drift toward the leader who is either purely manipulative or purely selfless in maintaining confidence."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-FALSE-ALIGN-RUPTURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Combat false reassurance often functions as false alignment between leaders and led; this pattern guides authentic dynamics of maintained optimism."
+    },
+    {
+      "family": "voice_pack",
+      "record_id": "VP-COMMANDING-V1",
+      "relation": "voice_support",
+      "rationale": "Combat false reassurance is often delivered through commanding voice archetypes that project confidence and authority."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when combat false reassurance is portrayed as always necessary or always wrong, without showing the tactical and ethical complexity.",
+    "failure_if_ignored": "Subsequent unit cohesion and leadership trust read unearned because the scene established reassurance without its natural costs.",
+    "repair_guidance": "Insert the tactical necessity, the ethical complexity, and the consequences for those who believe and those who project."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the collision between tactical necessity and honesty, not just the confidence or the danger."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that false reassurance has appropriate consequences—overexposure, trust erosion, necessary cooperation maintained or lost."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether reassurance was dramatized as performance or merely stated as leadership."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on the tactical necessity and ethical complexity of maintained confidence in combat."
+  },
+  "genre_overlays": [
+    "war_fiction",
+    "thriller",
+    "literary_realism",
+    "historical_fiction"
+  ],
+  "time_of_day_bias": "reassurance occurs when doubt emerges, often during preparation periods or after setbacks",
+  "weather_bias": "weather may be used metaphorically or literally to underscore the gap between optimism and conditions",
+  "crowding_profile": "unit spaces: positions, briefing areas, civilian interaction zones; the proximity of those projecting and receiving confidence",
+  "class_or_institutional_signal": "rank, command authority, morale programs, public affairs doctrine, operational security",
+  "threat_profile": "morale collapse, civilian non-cooperation, command legitimacy erosion, overexposure from false confidence",
+  "dialogue_effect": "Keep dialogue confident but carry the subtext of what is not being said; military reassurance should sound like leadership but reveal the difficulty of projection.",
+  "pacing_effect": "Pacing should be steady and confident on the surface with tension underneath; the rhythm mirrors the labor of maintained optimism."
+}

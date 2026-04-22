@@ -1,0 +1,129 @@
+{
+  "record_id": "DP-MARITIME-BRIDGE-WATCH-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "maritime",
+  "subdomain": "bridge_watch_and_navigation_safety",
+  "register_scope": "lean procedural register for position fixing, collision avoidance, and watch handoff under navigation rules",
+  "reader_facing_goal": "Keep bridge-watch language specific to position, CPA, and navigation-rule compliance without collapsing into generic nautical romance.",
+  "definition": "Maritime-bridge diction for scenes where watchstanders fix position, monitor CPA, and coordinate collision avoidance under COLREGs rather than through generic sea adventure or romantic sailing prose.",
+  "core_terms": [
+    "bearing",
+    "range",
+    "CPA",
+    "fix",
+    "stand on",
+    "give way"
+  ],
+  "support_terms": [
+    "relative motion",
+    "radar contact",
+    "plot",
+    "log entry",
+    "relieve the watch",
+    "close quarters"
+  ],
+  "confusable_terms": [
+    "nautical romance vs navigation procedure",
+    "general seafaring talk vs rule-based watchstanding"
+  ],
+  "terms_to_translate_for_reader": [
+    "CPA",
+    "stand-on vessel"
+  ],
+  "terms_to_avoid_or_limit": [
+    "romantic sea metaphors",
+    "pirate-story speechifying"
+  ],
+  "insider_usage_pattern": [
+    "Insiders communicate in position and motion parameters that assume shared navigation-rule awareness.",
+    "Authority flows through the watch hierarchy and the responsibility to maintain safe CPA.",
+    "Urgency appears as close-quarters situation and collision risk rather than weather spectacle."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should make the navigation situation visible through bearing, range, and relative-motion analysis.",
+    "Show bridge shorthand through the CPA calculation and rule-based maneuver decision.",
+    "Keep emphasis on the procedural and the geometric rather than the romantic or the dramatic."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should coordinate position fixing, CPA monitoring, and maneuver authorization.",
+    "Questions target position certainty, contact classification, and rule-compliance rather than general concern.",
+    "Maneuver calls sound like rule-based stand-on/give-way decisions and course-speed adjustments."
+  ],
+  "density_guidance": "lean",
+  "false_note_signals": [
+    "maritime scenes rely on romantic sea description while never showing position fixing and CPA calculation",
+    "bridge dialogue sounds like adventure-story command or weather observation rather than navigation-rule procedure"
+  ],
+  "authenticity_rules": [
+    "Tie each bridge communication to a specific position parameter, CPA concern, or COLREG maneuver decision.",
+    "State urgency through close-quarters geometry and collision risk rather than generic storm drama."
+  ],
+  "collocations": [
+    "bearing zero-nine-zero",
+    "range two miles",
+    "stand on"
+  ],
+  "status_markers": [
+    "CPA safe",
+    "watch relieved"
+  ],
+  "tone_variants": [
+    "procedurally-calm",
+    "urgently-precise"
+  ],
+  "genre_bias": [
+    "maritime_thriller",
+    "nautical_drama"
+  ],
+  "historical_or_period_notes": [
+    "Modern bridge-watch diction built around COLREGs and radar navigation; distinct from romantic sailing or historical sea adventure."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-CLP-DISPATCH-V1",
+      "relation": "tone_alignment",
+      "rationale": "Clipped-dispatch voice supports the controlled, bandwidth-managed cadence that marks professional bridge communication."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-LOW-LOCAL-V1",
+      "relation": "repair_route",
+      "rationale": "Low-local diction repair fits bridge scenes that lose their navigation-specific precision but remain structurally intact."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to recover position-fixing, CPA-monitoring, and COLREG-compliance language in maritime scenes.",
+    "failure_if_ignored": "Bridge scenes collapse into romantic sea adventure or generic command drama, losing the specific navigation-rule procedure that distinguishes watchstanding.",
+    "repair_guidance": "Begin reconstruction with bearing, range, CPA calculation, and stand-on/give-way decision before introducing weather or conflict."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt bridge scenes through position fix, CPA check, and maneuver authorization so navigation stays procedurally specific."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject 'maritime' passages that could pass as romantic sea description because they lack position and CPA language."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "If bridge dialogue loses navigation precision, reinsert relative-motion analysis, CPA calculation, and rule-based maneuver call."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "content_expansion_diction_maritime_bridge",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "New domain addition filling maritime bridge-watch gap with real position-fixing and collision-avoidance language distinct from romantic sailing or sea adventure."
+  }
+}

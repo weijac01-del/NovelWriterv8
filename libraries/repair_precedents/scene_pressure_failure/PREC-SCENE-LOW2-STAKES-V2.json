@@ -1,0 +1,91 @@
+{
+  "continuity_risks": [
+    "Stakes recalibration can expose insufficient consequence architecture throughout the scene.",
+    "Pressure repair focused on stakes may ignore obstacle weakness that undermines pressure generation."
+  ],
+  "defect_category": "scene_pressure_failure",
+  "definition": "Stakes clarity: This LOW2-STAKES variant addresses subtle scene pressure failure where stakes exist but are poorly communicated—when characters have meaningful things to lose, but the narrative fails to make those stakes legible and emotionally resonant to the reader.",
+  "detection_signals": [
+    "Stakes clarity: Characters act as if under pressure, but readers cannot clearly articulate what is at risk.",
+    "Consequences are intellectually comprehensible but fail to generate emotional engagement.",
+    "Scene analysis reveals present stakes that were not effectively communicated through the narrative rendering."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Stakes clarity: Audit scenes for the gap between existing stakes and their narrative communication effectiveness.",
+      "use_case": "stakes_legibility_audit"
+    },
+    {
+      "guidance": "Enhance stakes communication through sensory rendering, character interiority, or structural emphasis.",
+      "use_case": "stakes_rendering"
+    },
+    {
+      "guidance": "Validate that readers can now clearly articulate scene stakes without external knowledge.",
+      "use_case": "legibility_validation"
+    }
+  ],
+  "escalation_rule": "Stakes clarity: Escalate to MEDIUM-HOLDING when stakes communication failure is systemic across multiple scenes or when discovered stakes require structural consequence revision.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [
+    "High-stakes genres like thrillers and horror depend heavily on stakes clarity for effectiveness.",
+    "Quiet literary fiction often requires subtle stakes rendering that rewards close attention."
+  ],
+  "human_review_trigger": null,
+  "likely_cause": "assumption that implicit stakes will be automatically legible to readers without explicit narrative communication",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Use this scene context to verify that enhanced stakes communication generates appropriate reader response under dramatic conditions.",
+      "record_id": "SLX-TRNS-STAKES-RENDER-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "phrase_pattern_pack",
+      "rationale": "Supports stakes communication through templates for consequence foreshadowing and risk realization.",
+      "record_id": "PPP-STAKES-CONCRETIZATION-V1",
+      "relation": "repair_alignment_reference"
+    }
+  ],
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Stakes clarity variant: Adds coverage for subtle scene pressure failure through stakes communication problems at low severity, addressing legibility and emotional resonance of existing stakes.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-SCENE-LOW2-STAKES-V2",
+  "repair_implication": {
+    "downstream_use": "Stakes clarity: Enables targeted enhancement of stakes communication without requiring fundamental consequence restructuring.",
+    "failure_if_ignored": "Readers will experience scenes as flat or unmotivated despite intellectually present stakes, undermining emotional engagement.",
+    "repair_guidance": "Stakes clarity: Ensure existing stakes are communicated through sensory, emotional, and structural channels that make them legible and resonant."
+  },
+  "repair_steps": [
+    "Identify existing stakes through scene and character analysis.",
+    "Determine communication gap between existing stakes and their narrative rendering.",
+    "Enhance stakes communication through sensory detail, interiority, or structural emphasis.",
+    "Validate that readers can now articulate stakes without external knowledge.",
+    "Ensure enhanced rendering preserves rather than distorts original stake architecture."
+  ],
+  "repair_strategy": "rebuild_scene_pressure",
+  "scene_specific_notes": [
+    "Stakes should be rendered through multiple channels: dialogue, action, interiority, and consequence demonstration.",
+    "Different genres require different stakes rendering intensities."
+  ],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "stakes communication effectiveness affecting reader emotional engagement with category emphasis on stakes legibility, emotional resonance, and consequence clarity.",
+  "severity": "low",
+  "support_strength": "medium",
+  "validation_checks": [
+    "Verify that readers can articulate scene stakes without external knowledge.",
+    "Check that stakes generate appropriate emotional engagement.",
+    "Confirm that enhanced rendering preserves original stake architecture."
+  ],
+  "voice_specific_notes": [
+    "Some narrative voices employ indirect stakes communication; repair should respect voice-established patterns."
+  ],
+  "when_regeneration_is_required": "Stakes clarity: Regeneration is rarely required for this variant; surgical fixes are usually sufficient.",
+  "when_surgical_fix_is_enough": "Stakes clarity: Surgical fix is sufficient when stakes communication can be enhanced through local rendering improvements without consequence restructuring."
+}

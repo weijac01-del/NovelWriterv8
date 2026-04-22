@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-CMBT-SURVEILLANCE-HANDOFF-V1",
+  "definition": "Combat surveillance handoff is the transfer of observation responsibility across units, shifts, or national contingents in contested environments, where the exchange of situational awareness becomes vulnerable to information loss, miscommunication, and enemy exploitation of the transition moment.",
+  "scene_family": "combat_zone",
+  "subtype": "surveillance_handoff",
+  "environment_type": "Observation posts, checkpoint transitions, unit boundary zones, and the spaces where responsibility for watching contested terrain passes from one party to another; the space is defined by its liminal quality and the critical importance of maintained vigilance.",
+  "narrative_function": "Use when the story requires the vulnerability inherent in transferring situational awareness in dangerous environments. Irreversible change occurs when the handoff fails, when information is lost, or when enemy action exploits the transition.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with the approaching end of one watch period and the beginning of another, with the accumulated situational awareness that must be transmitted; the pressure comes from the gap between what was observed and what can be conveyed, and the danger of the interval.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when the handoff is interrupted by enemy contact, equipment failure, or environmental event that prevents complete transfer.",
+      "The scene escalates when incoming personnel lack the context or expertise to interpret what is being transmitted, creating dangerous gaps.",
+      "Escalation comes when the handoff reveals that something critical was missed by outgoing personnel—enemy movement, equipment malfunction, changed conditions."
+    ],
+    "release_valves": [
+      "Relief emerges when both parties confirm complete transfer and validate shared understanding before separation.",
+      "A release valve appears when overlapping coverage—electronic surveillance, aerial observation, adjacent unit—compensates for handoff gaps."
+    ]
+  },
+  "sensory_channels": [
+    "The ambient sounds of the observation environment—wind, distant activity, equipment hum—that incoming personnel must learn to interpret",
+    "The visual landscape that outgoing personnel have learned to read and incoming personnel must rapidly understand",
+    "The physical positioning as outgoing and incoming personnel share observation equipment, reference points, and documentation"
+  ],
+  "action_affordances": [
+    "Open with the preparation for handoff, establishing the accumulated observations and the constraints on their transmission.",
+    "First failure is incomplete, interrupted, or misunderstood handoff that creates dangerous gaps in situational awareness.",
+    "Close with the handoff completed, failed, or exploited, and its immediate consequences for security and awareness."
+  ],
+  "interaction_affordances": [
+    "Outgoing personnel possess accumulated observation and interpretation but are losing authority; they may transmit comprehensively, selectively, or incompletely.",
+    "Incoming personnel hold future responsibility but lack current context; they must absorb, question, or accept what is transmitted.",
+    "Enemy forces, if present, may observe and exploit the transition moment as a window of vulnerability."
+  ],
+  "continuity_risks": [
+    "Information lost in handoff becomes the basis for subsequent failures to detect, interpret, or respond to enemy activity.",
+    "Relationships between outgoing and incoming personnel are shaped by the quality of handoff and its consequences.",
+    "Institutional patterns of handoff quality shape overall vigilance and security effectiveness."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where handoffs always go smoothly or always fail catastrophically, without the genuine complexity of partial success.",
+    "Use the family swap test: if the surveillance handoff works the same in any security context, the combat specificity is lost.",
+    "Do not drift toward the incoming personnel who are either perfectly prepared or hopelessly incompetent."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-REPAIR-REENTRY-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Combat surveillance handoffs often require repair and reentry when information is missing or incorrect; this pattern guides authentic recovery dynamics."
+    },
+    {
+      "family": "diction_pack",
+      "record_id": "DP-MILITARY-COMMAND-BRIEF-V1",
+      "relation": "terminology_support",
+      "rationale": "Combat surveillance handoffs require military terminology—sector coverage, observation protocols, challenge and password—that distinguishes military operations."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when combat surveillance handoffs are portrayed as purely procedural without operational stakes or awareness gaps.",
+    "failure_if_ignored": "Subsequent security failures read unearned because the scene established handoff without its natural vulnerability.",
+    "repair_guidance": "Insert the information that matters, the risk of transition, and the consequences of gaps or errors in the transfer."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the vulnerability of the handoff moment and the gap between accumulated and transferred awareness, not just the surveillance or the transition."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that handoffs have appropriate consequences—awareness gaps, security failures, relationship effects."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether the handoff was dramatized as a moment of risk or merely reported as procedure."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_combat_zone",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill combat/active conflict coverage gap. Focuses on the vulnerability of situational awareness transfer in contested environments."
+  },
+  "genre_overlays": [
+    "war_fiction",
+    "thriller",
+    "literary_realism",
+    "spy_fiction"
+  ],
+  "time_of_day_bias": "handoffs cluster around shift changes—dawn, dusk, midnight—when visibility and activity patterns change",
+  "weather_bias": "weather affects visibility, equipment function, and the difficulty of observation during handoff",
+  "crowding_profile": "isolated, exposed positions: observation posts, checkpoints, sector boundaries; the isolation of handoff participants in contested space",
+  "class_or_institutional_signal": "watch schedules, standard operating procedures, challenge and response protocols, national caveats",
+  "threat_profile": "enemy exploitation of handoff interval, information loss, miscommunication, equipment failure during transition",
+  "dialogue_effect": "Keep dialogue compressed, military-technical, and observation-specific; handoff communication should carry the subtext of accumulated knowledge and its transfer difficulty.",
+  "pacing_effect": "Pacing should be deliberate during handoff with tension underneath; the rhythm mirrors the careful transfer of critical information under time pressure and danger."
+}

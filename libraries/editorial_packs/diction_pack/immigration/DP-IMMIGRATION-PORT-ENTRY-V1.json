@@ -1,0 +1,129 @@
+{
+  "record_id": "DP-IMMIGRATION-PORT-ENTRY-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "immigration",
+  "subdomain": "port_of_entry_inspection_and_status_determination",
+  "register_scope": "mid procedural register for credential verification, admissibility inspection, and secondary referral",
+  "reader_facing_goal": "Keep immigration inspection specific to credential verification, admissibility law, and status determination without collapsing into generic border drama.",
+  "definition": "Immigration-port-of-entry diction for scenes where officers inspect credentials, apply admissibility law, and refer to secondary rather than through generic security threat language or bureaucratic cruelty.",
+  "core_terms": [
+    "admissible",
+    "inspection",
+    "secondary",
+    "waiver",
+    "status",
+    "purpose"
+  ],
+  "support_terms": [
+    "passport",
+    "visa class",
+    "I-94",
+    "inspection lane",
+    "referral",
+    "inspection complete"
+  ],
+  "confusable_terms": [
+    "generic security threat vs admissibility determination",
+    "bureaucratic cruelty vs procedural inspection"
+  ],
+  "terms_to_translate_for_reader": [
+    "inadmissible",
+    "expedited removal"
+  ],
+  "terms_to_avoid_or_limit": [
+    "generic border threat language",
+    "excessive officer discretion without legal reference"
+  ],
+  "insider_usage_pattern": [
+    "Insiders communicate in credential and admissibility categories that apply immigration law.",
+    "Authority flows from inspection protocols and legal admissibility standards rather than personal power.",
+    "Urgency appears as documentation gaps and admissibility doubt rather than dramatic confrontation."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should make the inspection architecture visible through the lane, the questioning sequence, and the documentation checks.",
+    "Show inspection shorthand through the specific visa class, purpose-of-visit probe, and consequence of secondary referral.",
+    "Keep emphasis on the procedural and the legal rather than the dramatic or the political."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should verify credentials, probe purpose of visit, and communicate inspection outcomes.",
+    "Questions target travel history, purpose, and documentation completeness rather than personal worth.",
+    "Referral sounds like procedural next-step and legal option rather than punishment."
+  ],
+  "density_guidance": "balanced",
+  "false_note_signals": [
+    "immigration scenes rely on generic border threat while never showing credential verification and admissibility law",
+    "inspection dialogue sounds like security interrogation or bureaucratic abuse rather than procedural inspection"
+  ],
+  "authenticity_rules": [
+    "Tie each inspection statement to a specific credential check, admissibility criterion, or legal referral.",
+    "Quantify urgency through documentation gaps and legal admissibility rather than generic threat."
+  ],
+  "collocations": [
+    "purpose of your visit",
+    "inspection complete",
+    "please step to secondary"
+  ],
+  "status_markers": [
+    "admitted",
+    "referred secondary"
+  ],
+  "tone_variants": [
+    "procedurally-neutral",
+    "controlled-suspicious"
+  ],
+  "genre_bias": [
+    "immigration_drama",
+    "procedural"
+  ],
+  "historical_or_period_notes": [
+    "Modern port-of-entry diction built around inspection protocols and admissibility law; distinct from generic border security or bureaucratic villainy."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-CLP-DISPATCH-V1",
+      "relation": "tone_alignment",
+      "rationale": "Clipped-dispatch voice supports the controlled, protocol-driven cadence that marks professional inspection work."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-LOW-LOCAL-V1",
+      "relation": "repair_route",
+      "rationale": "Low-local diction repair fits inspection scenes that lose their credential-specific and legal precision but remain structurally intact."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to recover credential-verification, admissibility-law application, and inspection-protocol language in immigration scenes.",
+    "failure_if_ignored": "Immigration scenes collapse into generic border threat or bureaucratic cruelty, losing the specific procedural inspection that distinguishes port-of-entry work.",
+    "repair_guidance": "Begin with passport check, visa class, purpose probe, and legal referral before introducing dramatic confrontation."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt immigration scenes through credential presentation, admissibility inspection, and status determination so procedure stays legally specific."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject 'immigration' passages that could pass as generic border threat because they lack credential and admissibility-law language."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "If immigration dialogue loses procedural specificity, reinsert passport check, visa class, purpose probe, and legal referral."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "content_expansion_diction_immigration_inspection",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "New domain addition filling immigration port-of-entry gap with real credential-verification and admissibility-law language distinct from generic border security or bureaucratic cruelty."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "record_id": "DP-DIPLOMATIC-BACKCHANNEL-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "diplomatic",
+  "subdomain": "backchannel_negotiation_and_protocol",
+  "register_scope": "high controlled register for off-record positioning, face-saving formulation, and incremental commitment testing",
+  "reader_facing_goal": "Keep diplomatic language precise on protocol tiers, incremental commitment, and face-saving formulation without collapsing into generic political speech.",
+  "definition": "Diplomatic-backchannel diction for scenes where negotiators test positions, preserve deniability, and manage face through protocol-aware phrasing rather than through open bargaining or courtroom argument.",
+  "core_terms": [
+    "backchannel",
+    "without prejudice",
+    "framework",
+    "confidence",
+    "face",
+    "draft language"
+  ],
+  "support_terms": [
+    "talking points",
+    "red line",
+    "walk-back",
+    "trial balloon",
+    "authorized leak",
+    "protocol breach"
+  ],
+  "confusable_terms": [
+    "public campaign speech vs backchannel positioning",
+    "legal argument vs diplomatic formulation"
+  ],
+  "terms_to_translate_for_reader": [
+    "without prejudice",
+    "non-paper"
+  ],
+  "terms_to_avoid_or_limit": [
+    "direct threat language that eliminates deniability",
+    "campaign rhetoric masquerading as negotiation"
+  ],
+  "insider_usage_pattern": [
+    "Insiders speak in formulations that allow denial, walk-back, and incremental commitment testing.",
+    "Disagreement surfaces through framework objections and red-line marking rather than open refusal.",
+    "Authority is maintained through protocol adherence and the power to authorize or deny a formulation."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should make the negotiation architecture visible through venue choice, attendee tier, and the gap between public and private position.",
+    "Translate diplomatic shorthand by showing what face is at risk and what commitment would be irrevocable.",
+    "Keep emphasis on the incremental dance rather than dramatic breakthrough moments."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should move through exploratory formulation, face-saving adjustment, and incremental concession testing.",
+    "Questions probe position flexibility without demanding open commitment that could not be walked back.",
+    "Disagreement sounds like framework incompatibility or protocol concern rather than direct refusal."
+  ],
+  "density_guidance": "layered",
+  "false_note_signals": [
+    "diplomatic scenes rely on open direct bargaining while never showing the deniability-preserving formulation dance",
+    "negotiation dialogue sounds like campaign stump speech or courtroom argument rather than protocol-aware positioning"
+  ],
+  "authenticity_rules": [
+    "Tie each position statement to its commitment tier and deniability-preserving formulation.",
+    "Keep the gap between public posture and private flexibility the operative tension of the scene."
+  ],
+  "collocations": [
+    "explore a framework",
+    "without committing",
+    "preserve your flexibility"
+  ],
+  "status_markers": [
+    "red line approached",
+    "formulation accepted"
+  ],
+  "tone_variants": [
+    "cautiously-exploratory",
+    "formally-correct"
+  ],
+  "genre_bias": [
+    "political_thriller",
+    "historical_drama"
+  ],
+  "historical_or_period_notes": [
+    "Contemporary and modern diplomatic diction built around protocol, deniability, and incremental commitment; distinct from public political speech."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-CHR-POLITICIAN-V1",
+      "relation": "tone_alignment",
+      "rationale": "Charismatic-politician voice supports the public positioning that creates pressure for the backchannel to resolve."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-RELN-HIGH-PUBLIC-V1",
+      "relation": "repair_route",
+      "rationale": "High-public relational repair fits diplomatic scenes where face-management and public positioning collapse."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to recover protocol-aware formulation, deniability preservation, and incremental commitment testing in diplomatic scenes.",
+    "failure_if_ignored": "Diplomatic scenes collapse into open bargaining or public speech, losing the specific register of backchannel negotiation.",
+    "repair_guidance": "Begin with backchannel venue, without-prejudice formulation, and face-saving adjustment before layering position pressure."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt diplomatic scenes through protocol tier, exploratory formulation, and face-saving constraint so negotiation stays deniable and incremental."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject 'diplomatic' passages that could pass as campaign speech or courtroom argument because they lack protocol and deniability language."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "If diplomatic language loses deniability, reinsert backchannel venue, flexibility-preserving formulation, and face at stake in each position."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "content_expansion_diction_diplomatic_backchannel",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "New domain addition filling diplomatic backchannel gap with real protocol-aware, deniability-preserving formulation distinct from public political speech or legal argument."
+  }
+}

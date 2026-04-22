@@ -1,0 +1,129 @@
+{
+  "record_id": "DP-JOURNALISTIC-SOURCE-CULTIVATION-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "journalistic",
+  "subdomain": "investigative_source_cultivation_and_verification",
+  "register_scope": "balanced persistent register for source development, document verification, and story threshold decisions",
+  "reader_facing_goal": "Keep journalistic process legible through source relationship, verification steps, and editorial gatekeeping rather than heroic reporter myth.",
+  "definition": "Journalistic-investigative diction for scenes where reporters develop sources, verify claims, and navigate the boundary between suspicion and publishable fact rather than through courtroom proof or conspiracy theory.",
+  "core_terms": [
+    "on background",
+    "on record",
+    "document chain",
+    "corroboration",
+    "story threshold",
+    "news hook"
+  ],
+  "support_terms": [
+    "deep background",
+    "paper trail",
+    "primary source",
+    "attribution",
+    "kill fee",
+    "fact-check"
+  ],
+  "confusable_terms": [
+    "conspiracy theory vs verified investigation",
+    "legal proof vs journalistic threshold"
+  ],
+  "terms_to_translate_for_reader": [
+    "deep background",
+    "double-source rule"
+  ],
+  "terms_to_avoid_or_limit": [
+    "heroic reporter cliché",
+    "vague 'truth-seeking' rhetoric without method"
+  ],
+  "insider_usage_pattern": [
+    "Insiders speak in source-relationship tiers and document states that signal how much protection and verification each claim carries.",
+    "Disagreement centers on sufficiency: how many sources, what documents, what the editor will greenlight.",
+    "Urgency appears as deadline pressure and competing publication risk rather than physical danger language."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should make the source relationship visible through meeting location, confirmation call, and the incremental trust built over time.",
+    "Translate verification shorthand by showing what document just arrived and what hole still exists in the chain.",
+    "Keep the emphasis on process patience and the gap between suspicion and publishable fact."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should negotiate source protection, confirm specific claims, and test whether the story meets the threshold yet.",
+    "Questions probe document authenticity, source motive, and editorial risk rather than demanding dramatic confession.",
+    "Source conversations should show the incremental disclosure dance rather than immediate revelation."
+  ],
+  "density_guidance": "balanced",
+  "false_note_signals": [
+    "investigative scenes rely on dramatic confrontation while never showing the patient source cultivation and verification steps",
+    "journalistic dialogue sounds like legal cross-examination or conspiracy monologue rather than professional threshold testing"
+  ],
+  "authenticity_rules": [
+    "Tie each source claim to its protection tier and verification state showing process position.",
+    "Keep visible tension in the gap between suspicion and publishable fact rather than collapsing it instantly."
+  ],
+  "collocations": [
+    "can you go on record",
+    "we need a second source",
+    "the document chain"
+  ],
+  "status_markers": [
+    "source burned",
+    "threshold cleared"
+  ],
+  "tone_variants": [
+    "persistent-diplomatic",
+    "skeptical-patient"
+  ],
+  "genre_bias": [
+    "political_thriller",
+    "newsroom_drama"
+  ],
+  "historical_or_period_notes": [
+    "Contemporary investigative journalism diction built around source-protection ethics and verification methodology."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-EVS-WITNESS-V1",
+      "relation": "tone_alignment",
+      "rationale": "Evasive-witness voice fits the source who must disclose carefully while protecting themselves, mirroring the incremental disclosure dynamic."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-MEDIUM2-CADENCE-V2",
+      "relation": "repair_route",
+      "rationale": "Cadence-focused diction repair fits investigation scenes where source-verification rhythm needs restoration."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to recover source-protection tier language, verification sequence, and editorial threshold logic in journalistic scenes.",
+    "failure_if_ignored": "Investigative scenes collapse into conspiracy thriller or courtroom drama, losing the professional methodology that distinguishes journalism.",
+    "repair_guidance": "Reestablish source tier, document verification step, and the gap between suspicion and publishable fact before adding confrontation tension."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt investigation scenes through source relationship tier, verification step, and editorial threshold so the method stays visible."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject 'investigative' passages that could pass as legal interrogation or conspiracy theory because they lack source-protection and verification language."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "If journalistic language loses verification methodology, reinsert on-background negotiation, document chain check, and distance from suspicion to publishable."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "content_expansion_diction_journalistic_investigation",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "New domain addition filling journalistic investigation gap with real source-cultivation and verification methodology distinct from legal or conspiracy registers."
+  }
+}

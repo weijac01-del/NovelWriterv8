@@ -1,0 +1,129 @@
+{
+  "record_id": "DP-ATHLETIC-COACHING-PERFORMANCE-V1",
+  "schema_version": "library.diction-domain-record.v1",
+  "family": "diction_pack",
+  "domain": "athletic",
+  "subdomain": "coaching_cues_and_competition_pressure",
+  "register_scope": "lean urgent register for biomechanical cueing, tactical adjustment, and performance threshold management",
+  "reader_facing_goal": "Keep athletic coaching specific to biomechanical cues, tactical reads, and performance thresholds without collapsing into generic motivational speech.",
+  "definition": "Athletic-coaching diction for scenes where coaches deliver biomechanical corrections, tactical adjustments, and performance-management cues under training and competition pressure rather than through generic pep talks or military command.",
+  "core_terms": [
+    "load",
+    "mechanics",
+    "read",
+    "edge",
+    "recovery",
+    "zone"
+  ],
+  "support_terms": [
+    "activation",
+    "rotation",
+    "taper",
+    "split",
+    "ruck",
+    "set piece"
+  ],
+  "confusable_terms": [
+    "generic motivational speech vs biomechanical cue",
+    "military command bark vs tactical coaching"
+  ],
+  "terms_to_translate_for_reader": [
+    "proprioception",
+    "VO2 max"
+  ],
+  "terms_to_avoid_or_limit": [
+    "vague 'dig deep' rhetoric",
+    "generic sports-movie speechifying"
+  ],
+  "insider_usage_pattern": [
+    "Insiders communicate in biomechanical and tactical shorthand that assumes shared kinesthetic vocabulary.",
+    "Correction targets specific mechanics and reads rather than general effort or attitude.",
+    "Urgency appears as split-second tactical adjustment and fatigue threshold rather than volume or emotion."
+  ],
+  "narrator_usage_pattern": [
+    "Narration should make the body and the tactical space visible through specific mechanic references and spatial reads.",
+    "Show coaching shorthand through the physical adjustment and its performance consequence.",
+    "Keep emphasis on the kinesthetic and the tactical rather than the motivational abstract."
+  ],
+  "dialogue_usage_pattern": [
+    "Dialogue should deliver specific biomechanical cues, tactical reads, and threshold warnings.",
+    "Questions target readiness state, mechanical feel, and tactical recognition rather than generic effort.",
+    "Correction sounds like mechanic adjustment and tactical redirection rather than general encouragement."
+  ],
+  "density_guidance": "lean",
+  "false_note_signals": [
+    "athletic scenes rely on generic motivational speeches while never showing specific biomechanical cues or tactical reads",
+    "coaching dialogue sounds like military command or pep rally rather than technical performance guidance"
+  ],
+  "authenticity_rules": [
+    "Tie each coaching cue to a specific biomechanical adjustment or tactical read the athlete can execute.",
+    "Limit urgency to performance thresholds and split-second decision windows rather than generic intensity."
+  ],
+  "collocations": [
+    "load the back foot",
+    "read the rotation",
+    "taper week"
+  ],
+  "status_markers": [
+    "split held",
+    "mechanics broke down"
+  ],
+  "tone_variants": [
+    "technical-urgent",
+    "corrective-precise"
+  ],
+  "genre_bias": [
+    "sports_drama",
+    "coming_of_age"
+  ],
+  "historical_or_period_notes": [
+    "Contemporary athletic coaching diction built around biomechanics and tactical analysis; distinct from generic motivational or military command registers."
+  ],
+  "linked_constructs": [
+    {
+      "family": "voice_pack",
+      "record_id": "VP-WRM-CREW-CHIEF-V1",
+      "relation": "tone_alignment",
+      "rationale": "Warm-crew-chief voice supports the corrective, task-focused cadence that turns coaching into executable guidance rather than speech."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-DICT-LOW-LOCAL-V1",
+      "relation": "repair_route",
+      "rationale": "Low-local diction repair fits coaching scenes that lose their technical specificity but remain structurally intact."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Use to recover biomechanical cueing, tactical read language, and performance-threshold management in athletic scenes.",
+    "failure_if_ignored": "Athletic scenes collapse into generic sports-movie motivation or military boot-camp bark, losing the specific technical guidance that distinguishes coaching.",
+    "repair_guidance": "Begin with mechanic reference, tactical read, and performance threshold before layering emotional intensity."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "prompt_shaping",
+      "guidance": "Prompt athletic scenes through biomechanical cue, tactical read, and performance threshold so coaching stays technically specific."
+    },
+    {
+      "use_case": "constraint_enforcement",
+      "guidance": "Reject 'coaching' passages that could pass as generic motivational speech or military command because they lack biomechanical and tactical specificity."
+    },
+    {
+      "use_case": "repair",
+      "guidance": "If coaching language loses technical precision, reinsert mechanic correction, tactical adjustment, and split-second decision window."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "repo_authored",
+    "rights": "owned",
+    "method": "content_expansion_diction_athletic_coaching",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "workstreams/content_system_expansion/02_RICHNESS_BENCHMARK.md",
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "workstreams/content_system_expansion/04_BUILD_ORDER_AND_ACCEPTANCE_CRITERIA.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "New domain addition filling athletic coaching gap with real biomechanical cueing and tactical analysis distinct from generic motivation or military command."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-LIML-BAD-NEWS-WAIT-V1",
+  "definition": "Liminal bad-news wait is the interval between awareness of a threshold passage—border denial, deportation, medical result, legal verdict—and its communication to the person whose status will change, where the transit environment creates both urgency and obstruction to disclosure.",
+  "scene_family": "liminal_transitional",
+  "subtype": "bad_news_wait",
+  "environment_type": "Waiting areas in transit facilities—airports, borders, processing centers, court holding areas—where persons are physically present but socially suspended, and where news of status change must be delivered in constrained circumstances.",
+  "narrative_function": "Use when the story requires the collision between the need to communicate status change and the constraints of transitional space. Irreversible change occurs when the news is delivered or withheld, and the liminal environment shapes both the transmission and reception.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with the knowledge of a status determination—approved or denied, cleared or flagged, proceeding or returning—and the physical proximity of the affected person in a constrained transit environment.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when the transit environment constrains disclosure—noise, crowding, lack of privacy, imminent departure.",
+      "The scene escalates when the affected person must continue transit immediately after receiving news, without time to process or respond.",
+      "Escalation comes when third parties—family members, legal representatives, officials from other jurisdictions—demand or obstruct disclosure."
+    ],
+    "release_valves": [
+      "Relief emerges when the transit environment provides unexpected resources for processing news—private space, support personnel, time buffer.",
+      "A release valve appears when the affected person reveals they already suspected the outcome, shifting the dynamic from revelation to confirmation."
+    ]
+  },
+  "sensory_channels": [
+    "The ambient sounds of transit—announcements, movement, equipment—that create acoustic competition for the disclosure moment",
+    "The visual markers of suspended status—seating areas, cordoned zones, processing counters—that materialize the condition of being between states",
+    "The physical constriction of waiting areas that limits movement and creates forced proximity"
+  ],
+  "action_affordances": [
+    "Open with the determination and the constraint, establishing the gap between knowledge and the circumstances for its transmission.",
+    "First failure is disclosure that ignores the constraints of the liminal environment, producing additional harm through poor circumstances.",
+    "Close with the transmission completed and its immediate consequences for the person's transit, status, and subsequent trajectory."
+  ],
+  "interaction_affordances": [
+    "Disclosure authorities hold knowledge and the power to transmit it, but are constrained by environment, protocol, and competing demands.",
+    "Persons awaiting news occupy a position of physical presence but social suspension; they depend on others for information about their own status.",
+    "Transit environment mediates the interaction—acoustics, crowding, time pressure, physical barriers—that shape how disclosure occurs."
+  ],
+  "continuity_risks": [
+    "The manner and circumstances of disclosure become a lasting memory that shapes the person's response to the determination.",
+    "Disclosure in constrained circumstances may prevent adequate understanding or response, creating subsequent confusion or grievance.",
+    "Witnesses to disclosure—other travelers, officials, family—may remember and report the event differently."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where disclosure in transit is always brief and impersonal, erasing the genuine difficulty of transmitting bad news in constrained circumstances.",
+    "Use the family swap test: if the bad-news wait works the same in any waiting context, the liminal specificity is lost.",
+    "Do not drift toward the affected person who receives devastating news with simple stoicism or immediate action."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-DISCLOSURE-RESISTANCE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Liminal bad-news transmission often meets resistance from recipients who cannot fully process in the constrained environment; this pattern guides authentic dynamics."
+    },
+    {
+      "family": "voice_pack",
+      "record_id": "VP-CLIPPED-PROCEDURAL-V1",
+      "relation": "voice_support",
+      "rationale": "Liminal disclosure authorities often adopt clipped procedural voices that manage emotional labor in high-volume environments."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when liminal bad-news transmission is portrayed as purely procedural without showing the constraints and their impact.",
+    "failure_if_ignored": "Subsequent character responses read unearned because the scene established disclosure without its natural circumstances and consequences.",
+    "repair_guidance": "Insert the environmental constraints, the difficulty of transmission under those constraints, and the consequences for reception and response."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the collision between the need to communicate and the constraints of liminal environment, not just the news or the transit."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that liminal disclosure has appropriate consequences—response trajectories, memory of circumstances, subsequent actions."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether disclosure was dramatized as constrained communication or merely reported as notification."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on status communication in constrained transit environments."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "immigration_drama",
+    "thriller",
+    "family_saga"
+  ],
+  "time_of_day_bias": "transit disclosures occur according to operational schedules—flight arrivals, shift changes, processing completions—rather than recipient readiness",
+  "weather_bias": "weather may affect transit conditions and the urgency of processing, indirectly affecting disclosure circumstances",
+  "crowding_profile": "dense, temporary aggregation with varying status—awaiting processing, awaiting departure, awaiting accompaniment; the proximity of strangers in shared suspension",
+  "class_or_institutional_signal": "processing categories, documentation requirements, official uniforms, multilingual signage, security barriers",
+  "threat_profile": "misunderstanding due to environmental constraints, emotional escalation in public space, missed connections due to processing delays, family separation",
+  "dialogue_effect": "Keep dialogue constrained by environment—compressed, sometimes multilingual, competing with ambient noise; the difficulty of transmission should be audible.",
+  "pacing_effect": "Pacing should stretch during the wait, compress around disclosure, and then accelerate into the transit consequence; the rhythm mirrors the suspension and sudden transition of liminal experience."
+}

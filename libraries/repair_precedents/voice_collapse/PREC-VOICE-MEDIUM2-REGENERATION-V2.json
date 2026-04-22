@@ -1,0 +1,92 @@
+{
+  "continuity_risks": [
+    "Voice regeneration repair can produce technically consistent but emotionally hollow voice patterns.",
+    "Idiolect reconstruction may privilege markers over the deeper habits of mind that generate them."
+  ],
+  "defect_category": "voice_collapse",
+  "definition": "Voice regeneration: This MEDIUM2-REGENERATION variant addresses voice collapse where the voice has degraded beyond repairable range—when idiolect markers, cadence patterns, and interiority signatures have become so corrupted or inconsistent that they must be regenerated from foundational character psychology rather than repaired incrementally.",
+  "detection_signals": [
+    "Voice regeneration: Idiolect markers are technically present but feel like costume rather than expression.",
+    "Cadence patterns are consistent but mechanical, lacking the organic variation of authentic speech.",
+    "Interiority signatures are present but generic, failing to capture distinctive habits of mind.",
+    "Incremental repair attempts have repeatedly failed to restore authentic voice presence."
+  ],
+  "downstream_uses": [
+    {
+      "guidance": "Voice regeneration: Characterize the distinctive habits of mind that should generate the voice rather than cataloguing surface markers.",
+      "use_case": "psychological_foundation"
+    },
+    {
+      "guidance": "Regenerate voice from psychological foundations, deriving idiolect, cadence, and interiority from character cognition patterns.",
+      "use_case": "voice_rebuild"
+    },
+    {
+      "guidance": "Validate that regenerated voice expresses authentic character psychology rather than merely displaying markers.",
+      "use_case": "authenticity_validation"
+    }
+  ],
+  "escalation_rule": "Voice regeneration: Escalate to HIGH tiers when voice regeneration requires major character re-conceptualization or when multiple character voices must be simultaneously regenerated to maintain narrative contrast.",
+  "family": "repair_precedents",
+  "genre_specific_notes": [
+    "First-person narratives require especially rigorous voice authenticity since readers inhabit the voice throughout.",
+    "Multi-POV narratives depend on voice contrast that may be affected by individual voice regeneration."
+  ],
+  "human_review_trigger": "Human review is warranted when voice regeneration affects a primary viewpoint character or when narrative voice patterns must be preserved.",
+  "likely_cause": "incremental voice repairs that addressed symptoms without reaching underlying psychological foundations",
+  "linked_constructs": [
+    {
+      "family": "scene_lexicon_pack",
+      "rationale": "Use this scene context to verify that regenerated voice expresses authentic character psychology under dramatic pressure.",
+      "record_id": "SLX-INST-VOICE-PRESSURE-V1",
+      "relation": "situational_context"
+    },
+    {
+      "family": "diction_pack",
+      "rationale": "Supports voice regeneration through vocabulary and register patterns derived from character psychology.",
+      "record_id": "DP-CHARACTER-COGNITION-V1",
+      "relation": "repair_alignment_reference"
+    }
+  ],
+  "provenance": {
+    "method": "repair_precedents_expansion_pass_v1",
+    "notes": "Voice regeneration variant: Adds coverage for voice collapse requiring foundational regeneration at medium severity, addressing voice reconstruction from psychological foundations rather than surface markers.",
+    "rights": "owned",
+    "source": "repo_authored",
+    "source_refs": [
+      "workstreams/content_system_expansion/01_TARGET_RECORD_CONTRACTS.md",
+      "docs/content_pipeline.md"
+    ]
+  },
+  "record_id": "PREC-VOICE-MEDIUM2-REGENERATION-V2",
+  "repair_implication": {
+    "downstream_use": "Voice regeneration: Enables foundational voice reconstruction when incremental repair has failed.",
+    "failure_if_ignored": "Voice will remain technically present but hollow, failing to generate authentic reader connection.",
+    "repair_guidance": "Voice regeneration: Rebuild from psychological foundations, derive markers from cognition patterns, validate authenticity."
+  },
+  "repair_steps": [
+    "Document failed incremental repair attempts and their limitations.",
+    "Characterize the target character's distinctive habits of mind and cognition patterns.",
+    "Derive voice characteristics—idiolect, cadence, interiority—from psychological foundations.",
+    "Regenerate voice across representative passages.",
+    "Validate that regenerated voice expresses authentic psychology rather than displaying markers."
+  ],
+  "repair_strategy": "rebuild_voice",
+  "scene_specific_notes": [
+    "Voice should vary organically with emotional state while maintaining psychological consistency.",
+    "Pressure scenes reveal whether voice is generated from psychology or assembled from markers."
+  ],
+  "schema_version": "library.repair-precedent-record.v1",
+  "scope_of_damage": "voice authenticity affecting reader connection and character believability with category emphasis on psychological foundation, organic voice generation, and marker authenticity.",
+  "severity": "medium",
+  "support_strength": "high",
+  "validation_checks": [
+    "Verify that regenerated voice expresses authentic character psychology.",
+    "Check that voice varies organically while maintaining consistency.",
+    "Confirm that pressure scenes reveal genuine voice rather than marker assembly."
+  ],
+  "voice_specific_notes": [
+    "Voice regeneration must preserve narrative voice contrast if multiple characters are present."
+  ],
+  "when_regeneration_is_required": "Voice regeneration: Regeneration is required when incremental repair has failed to restore authentic voice presence and psychological expression.",
+  "when_surgical_fix_is_enough": "Voice regeneration: Surgical fixes have already been attempted and failed; this variant represents the escalation to regeneration."
+}

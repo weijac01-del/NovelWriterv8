@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-MEDC-SURVEILLANCE-HANDOFF-V1",
+  "definition": "Medical surveillance handoff is the transfer of monitoring responsibility for a patient—whether clinical observation, legal custody, or protective watch—from one party to another, where the exchange itself becomes a moment of vulnerability, accountability negotiation, and potential information loss.",
+  "scene_family": "medical_clinical",
+  "subtype": "surveillance_handoff",
+  "environment_type": "Handoff spaces—nursing stations at shift change, security checkpoints, custody transfer rooms, and the threshold spaces where responsibility moves between individuals or institutions; the space is defined by its transitional nature and the documentation that attempts to make accountability visible.",
+  "narrative_function": "Use when the story requires the vulnerability inherent in transferring responsibility. Irreversible change occurs when information is lost, when the handoff fails, or when the exchange reveals what was hidden from the transferring party.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with the responsibility transfer—one party preparing to relinquish control, another preparing to assume it; the pressure comes from the gap between what can be documented and what matters, and the trust required to bridge that gap.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when critical information is discovered to be missing, incorrect, or deliberately withheld during the handoff.",
+      "The scene escalates when the patient or subject of surveillance resists the transfer, attempts escape, or reveals information that complicates the exchange.",
+      "Escalation comes when the parties to the handoff have conflicting agendas—one protecting the patient, another investigating, a third seeking to exploit access."
+    ],
+    "release_valves": [
+      "Relief emerges when a third party—patient advocate, family member, colleague—provides the missing information or validates the transfer.",
+      "A release valve appears when the handoff is paused for clarification rather than forced to completion despite uncertainty."
+    ]
+  },
+  "sensory_channels": [
+    "The rustle of paperwork being signed, initialed, and exchanged as tangible markers of responsibility transfer",
+    "The physical positioning as one party steps back and another steps forward around the patient or subject",
+    "The ambient sounds of the institution continuing around the concentrated intensity of the handoff moment"
+  ],
+  "action_affordances": [
+    "Open with the preparation for handoff, establishing what is known, what is documented, and what is at risk in the transfer.",
+    "First failure is a rushed or incomplete handoff that leaves gaps in information, authority, or care.",
+    "Close with the handoff completed, refused, or failed, and the immediate consequences for responsibility and patient welfare."
+  ],
+  "interaction_affordances": [
+    "Transferring parties hold current knowledge and established relationships but are losing authority; they may share generously, selectively, or obstructively.",
+    "Receiving parties hold future responsibility but lack current context; they must trust, verify, or challenge what they are told.",
+    "Patients or subjects occupy a position of being passed between powers; they may facilitate, resist, or exploit the handoff moment."
+  ],
+  "continuity_risks": [
+    "Information lost or distorted in the handoff becomes the basis for subsequent errors or missed opportunities.",
+    "The patient experiences the handoff as a disruption in care or relationship; their trust may be affected.",
+    "Responsibility gaps between handoff completion and full assumption create liability and care vulnerabilities."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where the handoff always goes smoothly or always fails completely, without the complexity of partial success.",
+    "Use the family swap test: if the surveillance handoff works the same in any custody or responsibility transfer, the medical specificity is lost.",
+    "Do not drift toward the handoff as purely procedural without emotional or clinical stakes."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-REPAIR-REENTRY-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Medical handoffs often require repair and re-entry when information is missing or incorrect; this pattern guides authentic recovery dynamics."
+    },
+    {
+      "family": "diction_pack",
+      "record_id": "DP-MEDICAL-COMMAND-BRIEF-V1",
+      "relation": "terminology_support",
+      "rationale": "Medical handoffs have specific terminology—SBAR, handoff protocols, sign-out procedures—that distinguishes clinical transfers."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-CONT-LOW-LOCAL-V1",
+      "relation": "failure_repair",
+      "rationale": "When handoff failures are portrayed without consequences for patient care or information integrity, this precedent guides repair toward authentic impact."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when medical handoffs are portrayed as purely administrative without clinical or emotional stakes.",
+    "failure_if_ignored": "Subsequent care errors or information gaps read unearned because the scene established handoff without its natural vulnerability.",
+    "repair_guidance": "Insert the information that matters, the trust required, and the consequences of gaps or errors in the transfer."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the vulnerability of the handoff moment and the gap between documentation and full knowledge, not just the procedural exchange."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that handoffs have appropriate consequences—information gaps, responsibility conflicts, patient experience of transition."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether the handoff was dramatized as a moment of risk or merely reported as procedure."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_medical_clinical",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill medical/clinical coverage gap. Focuses on the vulnerability and accountability of clinical responsibility transfer."
+  },
+  "genre_overlays": [
+    "medical_drama",
+    "thriller",
+    "crime",
+    "literary_realism"
+  ],
+  "time_of_day_bias": "often at shift changes—7am, 3pm, 11pm—when institutional schedules mandate handoffs",
+  "weather_bias": "irrelevant to the controlled institutional environment",
+  "crowding_profile": "threshold spaces: nursing stations, handoff rooms, security checkpoints; the presence of multiple parties to the transfer",
+  "class_or_institutional_signal": "handoff protocols, electronic record systems, custody documentation, professional liability frameworks",
+  "threat_profile": "information loss, patient harm during responsibility gaps, legal liability, professional discipline",
+  "dialogue_effect": "Keep dialogue procedurally precise but carry the subtext of what is not being said; handoff conversations should sound like clinical sign-out but reveal power dynamics and knowledge gaps.",
+  "pacing_effect": "Pacing should be brisk and procedural on the surface with tension underneath; the rhythm mirrors the efficiency required and the risks concealed."
+}

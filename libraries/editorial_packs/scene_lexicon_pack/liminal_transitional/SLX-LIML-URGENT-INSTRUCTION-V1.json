@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-LIML-URGENT-INSTRUCTION-V1",
+  "definition": "Liminal urgent instruction is the transmission of critical direction to persons in transit when normal communication channels are disrupted, when recipients are in states of exhaustion or disorientation, or when the instruction itself determines whether transition succeeds or fails.",
+  "scene_family": "liminal_transitional",
+  "subtype": "urgent_instruction",
+  "environment_type": "Transit crisis points—missed connections, boarding gates, customs checkpoints—where time pressure and disrupted state create extreme conditions for communication; the space is defined by the urgency of movement and the fragility of successful transition.",
+  "narrative_function": "Use when the story requires the collision between critical information and the degraded conditions for its reception in transit contexts. Irreversible change occurs when instruction is understood, misunderstood, followed, or failed in execution with consequences for transition outcome.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with a critical juncture in transit—a connection at risk, a deadline approaching, a requirement not yet met—and the need to communicate urgent direction to a person who may be exhausted, disoriented, or linguistically limited.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when the instruction is ambiguous, lost in translation, or given to someone who cannot execute due to exhaustion, confusion, or lack of resources.",
+      "The scene escalates when multiple authorities—airline, immigration, security—give conflicting instructions, leaving the traveler paralyzed.",
+      "Escalation comes when time pressure prevents closed-loop confirmation and the instruction must be acted upon without verification."
+    ],
+    "release_valves": [
+      "Relief emerges when a companion, translator, or fellow traveler assists with comprehension and execution.",
+      "A release valve appears when the deadline extends or requirement waives, reducing the cost of instruction failure."
+    ]
+  },
+  "sensory_channels": [
+    "The competing sounds of transit environments—announcements in multiple languages, equipment alarms, crowd noise—that degrade communication",
+    "The visual compression of crisis points—departure boards showing final calls, queue lengths, distance to gates—that create urgency",
+    "The physical signs of travel stress—exhaustion, confusion, luggage burden—that affect reception and execution capacity"
+  ],
+  "action_affordances": [
+    "Open with the critical juncture and the formulation of instruction, establishing what must be communicated under degraded conditions.",
+    "First failure is unclear, conflicting, or unexecutable instruction that wastes critical time or leads to wrong action.",
+    "Close with the execution or failure of instruction and its consequences for transition success and person welfare."
+  ],
+  "interaction_affordances": [
+    "Instruction givers hold authoritative information but are constrained by time, channel, and the recipient's capacity; they may repeat, simplify, or abandon.",
+    "Instruction recipients hold the need to act but may lack comprehension, capacity, or confirmation; they must trust, request clarification, or guess.",
+    "Fellow travelers may assist or impede comprehension and execution; their involvement may be welcomed or resented."
+  ],
+  "continuity_risks": [
+    "Instructions followed or failed become the basis for subsequent transition outcomes—success or failure, new direction, alternative routing.",
+    "The experience of instruction reception shapes the person's trust in transit authorities and their self-efficacy.",
+    "Mistaken execution of instruction may create new problems—wrong destination, missed requirements, security incidents."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where clear instruction is always given and always understood despite stress, erasing the genuine friction of transit communication.",
+    "Use the family swap test: if the urgent instruction works the same in any emergency, the liminal specificity is lost.",
+    "Do not drift toward the heroic airline agent who saves the day through force of personality rather than clear communication."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-INSTRUCT-CLOCK-PRESSURE-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Liminal urgent instruction exemplifies instruction under time pressure; this record provides transit instantiation of the abstract pattern."
+    },
+    {
+      "family": "diction_pack",
+      "record_id": "DP-BUREAUCRATIC-COMMAND-BRIEF-V1",
+      "relation": "terminology_support",
+      "rationale": "Liminal urgent instruction requires transit terminology—boarding procedures, connection protocols, documentation requirements—that distinguishes institutional communication."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when liminal urgent instruction is portrayed as always clear and effective without showing the friction of communication under transit stress.",
+    "failure_if_ignored": "Subsequent transition outcomes and person experiences read unearned because the scene established perfect communication without its natural challenges.",
+    "repair_guidance": "Insert the challenges of clarity, the risk of misunderstanding, the conditions of transit stress, and the consequences of communication friction."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should emphasize the friction of communication under transit stress, not just the instruction or the urgency."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that urgent instruction has appropriate consequences—transition outcomes, trust effects, subsequent actions."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether instruction was dramatized as communication under stress or merely reported as direction given."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_liminal_transitional",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md"
+    ],
+    "notes": "Created as part of v8 expansion to fill liminal/transitional coverage gap. Focuses on the communication dynamics of urgent direction in degraded transit conditions."
+  },
+  "genre_overlays": [
+    "comedy",
+    "thriller",
+    "literary_realism",
+    "family_drama"
+  ],
+  "time_of_day_bias": "urgent instruction occurs when transit crises happen, often at connection points and deadlines regardless of time",
+  "weather_bias": "weather disruptions may create the conditions requiring urgent instruction—cancellations, rerouting, delays",
+  "crowding_profile": "compressed crisis points with high density of persons in various states of transit stress; the proximity of multiple simultaneous urgencies",
+  "class_or_institutional_signal": "transit authority uniforms, multilingual signage, assistance services, priority boarding protocols",
+  "threat_profile": "missed connections, deportation, family separation, loss of documentation, exhaustion-related harm",
+  "dialogue_effect": "Keep dialogue compressed, potentially multilingual, and marked by the urgency of transit; instruction should compete with ambient noise and stress.",
+  "pacing_effect": "Pacing should accelerate toward the deadline, compress around instruction transmission, and then resolve into success or failure; the rhythm mirrors the urgency of transit and the weight of outcome."
+}

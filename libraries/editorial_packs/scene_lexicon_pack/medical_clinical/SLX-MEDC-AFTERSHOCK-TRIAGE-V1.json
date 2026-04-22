@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "family": "scene_lexicon_pack",
+  "record_id": "SLX-MEDC-AFTERSHOCK-TRIAGE-V1",
+  "definition": "Medical aftershock triage is the forced allocation of limited clinical resources after a mass casualty event, where medical necessity collides with institutional protocol, personal relationships, and hidden agendas among staff and patients.",
+  "scene_family": "medical_clinical",
+  "subtype": "aftershock_triage",
+  "environment_type": "Emergency departments, trauma bays, operating theaters, and makeshift treatment areas where sterile protocol meets human chaos; the space is defined by monitoring equipment, supply scarcity, and the visible hierarchy of who gets access to what care when.",
+  "narrative_function": "Use when the story requires moral calculus under medical pressure. Irreversible change occurs when treatment order becomes a verdict on worth, and the ledger of who was saved and who was deferred creates ripples through character relationships and institutional trust.",
+  "emotional_pressure_profile": {
+    "baseline": "The scene opens with the gap between clinical training and the impossibility of treating everyone at once, compounded by equipment alarms, time-critical decisions, and the silent knowledge that protocol does not match need.",
+    "escalation_triggers": [
+      "Pressure turns irreversible when medical staff must choose between a VIP patient with survivable injuries and a stranger with critical but treatable wounds.",
+      "The scene escalates when a staff member recognizes someone in the triage queue—a relative, a former patient, an enemy—and must decide whether to disclose the connection or recuse themselves.",
+      "Escalation comes when the actual scale of the disaster exceeds the hospital's capacity, forcing staff to implement battlefield triage protocols in a civilian setting for the first time."
+    ],
+    "release_valves": [
+      "Relief emerges when an unexpected resource arrives—a specialist who was off-duty, a critical supply that was misfiled, a protocol waiver from administration.",
+      "A release valve appears when someone challenges the triage decision not with anger but with new medical information that changes the calculation."
+    ]
+  },
+  "sensory_channels": [
+    "The rhythmic beep of monitors that suddenly flatline, creating acoustic punctuation to decisions made in haste",
+    "The smell of antiseptic failing to cover the metallic scent of blood and the human smell of fear-sweat",
+    "The visual chaos of colored triage tags attached to patients in impossible priority conflicts"
+  ],
+  "action_affordances": [
+    "Open with the triage officer making the first impossible choice while a family member watches the decision being recorded.",
+    "First failure is a protocol violation that saves a life but creates administrative exposure and moral complexity.",
+    "Close with a patient who was deferred returning to confront the decision-maker, or the deferred patient's outcome becoming known."
+  ],
+  "interaction_affordances": [
+    "Power lies with those authorized to make and document triage decisions; others can only advocate, plead, or subvert.",
+    "Medical hierarchy creates interaction constraints: nurses cannot override attending physicians, but they control information flow and access.",
+    "Patients and families occupy the bottom of the hierarchy but can disrupt through refusal, violence, or public exposure."
+  ],
+  "continuity_risks": [
+    "A deferred patient who dies creates a grief plotline that must be honored; survivors remember who was chosen over their loved one.",
+    "Staff who violated protocol to save someone carry that secret and its potential exposure.",
+    "The triage decisions become evidence in later inquiries, malpractice suits, or professional review boards."
+  ],
+  "cliche_or_taboo_signals": [
+    "A polished variant where the protagonist doctor saves everyone through heroic effort, erasing the scarcity that made triage meaningful.",
+    "Use the family swap test: if the scene works the same in a non-medical setting, the medical specificity has been lost.",
+    "Do not drift toward the doctor who 'plays God' without showing the institutional and personal costs of those decisions."
+  ],
+  "linked_constructs": [
+    {
+      "family": "phrase_pattern_pack",
+      "record_id": "PPP-REASSURE-STATUS-ASYMMETRY-V1",
+      "relation": "interaction_pattern",
+      "rationale": "Medical triage creates status asymmetries between treaters and treated; this phrase pattern captures how reassurance under medical authority functions as both comfort and control."
+    },
+    {
+      "family": "repair_precedents",
+      "record_id": "PREC-CONT-HIGH-PUBLIC-V1",
+      "relation": "failure_repair",
+      "rationale": "When triage decisions are portrayed as neutral logistics without emotional and continuity consequences, this precedent guides repair toward consequential decision-making with memory and cost."
+    },
+    {
+      "family": "diction_pack",
+      "record_id": "DP-MEDICAL-COMMAND-BRIEF-V1",
+      "relation": "terminology_support",
+      "rationale": "Medical diction provides the precise terminology that distinguishes authentic clinical triage from generic crisis management."
+    }
+  ],
+  "repair_implication": {
+    "downstream_use": "Repair when medical triage is portrayed as purely technical with no emotional or institutional fallout.",
+    "failure_if_ignored": "Subsequent character conflicts around trust in medical authority read unearned because the triage decision carried no visible cost.",
+    "repair_guidance": "Insert documented triage criteria, visible emotional response from decision-makers, and at least one consequence that persists beyond the immediate scene."
+  },
+  "downstream_uses": [
+    {
+      "use_case": "scene_engine_prompt_shaping",
+      "guidance": "Prompt shaping should preserve the tension between medical protocol and human relationship, ensuring the scene dramatizes who decides and who is deferred rather than focusing only on heroic treatment."
+    },
+    {
+      "use_case": "continuity_diagnostics",
+      "guidance": "Continuity review should verify that deferred patients or their families appear in later scenes, even if only as mentions, to honor the scene's moral weight."
+    },
+    {
+      "use_case": "editorial_revision_targeting",
+      "guidance": "Editorial revision should inspect whether the triage decision was dramatized or merely reported; dramatization requires showing the decision process, not just its outcome."
+    },
+    {
+      "use_case": "voice_pack_archetype_selection",
+      "guidance": "Medical triage scenes pair well with clipped procedural, exhausted caretaker, or commanding voice archetypes; avoid charismatic performer or evasive archetypes that undermine the gravity of allocation decisions."
+    }
+  ],
+  "support_strength": "high",
+  "provenance": {
+    "source": "scene_lexicon_pack_v8_expansion_medical_clinical",
+    "rights": "owned",
+    "method": "manual_authoring_against_coverage_matrix",
+    "source_refs": [
+      "workstreams/content_system_expansion/03_COVERAGE_MATRICES.md",
+      "docs/repo_pack_intake.md",
+      "docs/content_pipeline.md",
+      "existing_scene_lexicon_exemplars/"
+    ],
+    "notes": "Created as part of v8 expansion to fill medical/clinical coverage gap. Modeled on ceremonial_formal aftershock_triage but differentiated through medical specificity, clinical terminology, and healthcare institutional dynamics."
+  },
+  "genre_overlays": [
+    "literary_realism",
+    "thriller",
+    "medical_drama",
+    "horror",
+    "mystery"
+  ],
+  "time_of_day_bias": "emergency rooms never close; peak pressure during night shifts when staffing is reduced",
+  "weather_bias": "weather visible only through ambulance bay doors and patient stories; internal climate is controlled but strained",
+  "crowding_profile": "controlled chaos with defined zones of access: treatment areas restricted, waiting rooms overflowing, corridors repurposed",
+  "class_or_institutional_signal": "insurance status indicators on wristbands, private rooms versus bay treatment, VIP protocols that violate triage equity",
+  "threat_profile": "medical error liability, infection exposure, violence from distressed families, professional reputation risk",
+  "dialogue_effect": "Keep lines clinically precise under pressure; dialogue should carry subtext of who has authority to make decisions, who is asking for exceptions, and what is not being said about relationships or stakes.",
+  "pacing_effect": "Pacing should accelerate toward decision points and slow for the aftermath; the rhythm is dictated by monitor alarms, code calls, and the inexorable approach of treatment windows closing."
+}
