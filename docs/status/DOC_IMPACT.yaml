@@ -3,10 +3,14 @@ current_state_updated: false
 active_issues_updated: false
 current_state_sections: []
 active_issues_changes: []
-justification: "This repair pass tightens shared provenance substrate integrity (granularity and linkage validation) and seam tests only; no route/UI/product-surface behavior claims changed."
+justification: "Forensic CI audit only: added evidence report under docs/audits without changing runtime/product behavior or status-authority claims."
 related_code_paths:
-  - "src/novelwriter/models.py"
-  - "src/novelwriter/composition/provenance.py"
-  - "tests/test_composition_seams.py"
+  - "docs/audits/CI_FORENSIC_AUDIT_2026-04-22.md"
+  - "docs/status/DOC_IMPACT.yaml"
 verification_summary:
-  - "pytest -q tests/test_composition_seams.py (pass)"
+  - "python scripts/check_doc_impact.py"
+  - "scripts/test/python.sh"
+  - "pytest -q tests/test_truth_guardrails_backend.py"
+  - "npm test --prefix frontend"
+  - "cd frontend && npx tsc -b --noEmit"
+  - "cd frontend && npx vite build"
