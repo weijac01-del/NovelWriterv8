@@ -3807,6 +3807,11 @@ def test_batch_refresh_parent_record_serialization(tmp_path: Path):
     _build_client(tmp_path)
     project_id = "PROJ-BATCH-001"
     run_id = app_module._batch_refresh_run_id(project_id, app_module._next_batch_refresh_seq(project_id))
+    target_ids = [
+        app_module._batch_refresh_target_id(run_id, 1),
+        app_module._batch_refresh_target_id(run_id, 2),
+        app_module._batch_refresh_target_id(run_id, 3),
+    ]
     record = app_module.build_batch_refresh_run_record(
         run_id=run_id,
         project_id=project_id,
@@ -3814,8 +3819,21 @@ def test_batch_refresh_parent_record_serialization(tmp_path: Path):
         initiated_at="2026-04-22T00:00:00+00:00",
         requested_chapter_ids=["CH-001", "CH-002", "CH-003"],
         requested_packet_ids=["CPKT-001", "CPKT-002", "CPKT-003"],
+        target_ids=target_ids,
     )
     app_module._save_batch_refresh_run(record)
+    for index, target_id in enumerate(target_ids):
+        app_module._save_batch_refresh_target(
+            app_module.build_batch_refresh_target_record(
+                target_id=target_id,
+                run_id=run_id,
+                project_id=project_id,
+                requested_order_index=index,
+                chapter_id=f"CH-00{index + 1}",
+                packet_id=f"CPKT-00{index + 1}",
+                status="queued",
+            )
+        )
 
     loaded = app_module._load_batch_refresh_run_with_targets(run_id, project_id)
     assert loaded["document_type"] == "batch_refresh_run"
@@ -3823,8 +3841,9 @@ def test_batch_refresh_parent_record_serialization(tmp_path: Path):
     assert loaded["operation_family"] == BATCH_REFRESH_OPERATION_FAMILY
     assert loaded["requested_chapter_ids"] == ["CH-001", "CH-002", "CH-003"]
     assert loaded["requested_packet_ids"] == ["CPKT-001", "CPKT-002", "CPKT-003"]
+    assert loaded["target_ids"] == target_ids
     assert loaded["target_count"] == 3
-    assert loaded["targets"] == []
+    assert [target["target_id"] for target in loaded["targets"]] == target_ids
 
 
 def test_batch_refresh_target_record_serialization(tmp_path: Path):
@@ -3833,6 +3852,8 @@ def test_batch_refresh_target_record_serialization(tmp_path: Path):
     _build_client(tmp_path)
     project_id = "PROJ-BATCH-002"
     run_id = app_module._batch_refresh_run_id(project_id, app_module._next_batch_refresh_seq(project_id))
+    target_1 = app_module._batch_refresh_target_id(run_id, 1)
+    target_2 = app_module._batch_refresh_target_id(run_id, 2)
     run_record = app_module.build_batch_refresh_run_record(
         run_id=run_id,
         project_id=project_id,
@@ -3840,14 +3861,17 @@ def test_batch_refresh_target_record_serialization(tmp_path: Path):
         initiated_at="2026-04-22T00:00:00+00:00",
         completed_at="2026-04-22T00:01:00+00:00",
         requested_chapter_ids=["CH-010", "CH-011"],
+        target_ids=[target_1, target_2],
         successful_targets=["CH-010"],
         failed_targets=["CH-011"],
     )
     app_module._save_batch_refresh_run(run_record)
 
     first_target = app_module.build_batch_refresh_target_record(
+        target_id=target_1,
         run_id=run_id,
         project_id=project_id,
+        requested_order_index=0,
         chapter_id="CH-010",
         packet_id="CPKT-010",
         status="succeeded",
@@ -3858,8 +3882,10 @@ def test_batch_refresh_target_record_serialization(tmp_path: Path):
         writing_studio_path="/workstation?chapter_id=CH-010&refresh_run_id=RRUN-CH-010",
     )
     second_target = app_module.build_batch_refresh_target_record(
+        target_id=target_2,
         run_id=run_id,
         project_id=project_id,
+        requested_order_index=1,
         chapter_id="CH-011",
         packet_id="CPKT-011",
         status="failed",
@@ -3867,23 +3893,21 @@ def test_batch_refresh_target_record_serialization(tmp_path: Path):
         compare_version_id="VER-110",
         error="Upstream gate blocked refresh.",
     )
-    app_module._save_batch_refresh_target(
-        first_target,
-        target_id=app_module._batch_refresh_target_id(run_id, 1),
-    )
-    app_module._save_batch_refresh_target(
-        second_target,
-        target_id=app_module._batch_refresh_target_id(run_id, 2),
-    )
+    app_module._save_batch_refresh_target(first_target)
+    app_module._save_batch_refresh_target(second_target)
 
     loaded = app_module._load_batch_refresh_run_with_targets(run_id, project_id)
     assert len(loaded["targets"]) == 2
+    assert loaded["targets"][0]["target_id"] == target_1
     assert loaded["targets"][0]["chapter_id"] == "CH-010"
+    assert loaded["targets"][0]["requested_order_index"] == 0
     assert loaded["targets"][0]["status"] == "succeeded"
     assert loaded["targets"][0]["version_id"] == "VER-010"
     assert loaded["targets"][0]["operation_receipt_id"] == "OREC-RRUN-CH-010"
     assert loaded["targets"][0]["compare_version_id"] == "VER-009"
+    assert loaded["targets"][1]["target_id"] == target_2
     assert loaded["targets"][1]["chapter_id"] == "CH-011"
+    assert loaded["targets"][1]["requested_order_index"] == 1
     assert loaded["targets"][1]["status"] == "failed"
     assert loaded["targets"][1]["error"] == "Upstream gate blocked refresh."
 
@@ -3894,6 +3918,11 @@ def test_batch_refresh_parent_preserves_requested_target_order(tmp_path: Path):
     _build_client(tmp_path)
     project_id = "PROJ-BATCH-003"
     run_id = app_module._batch_refresh_run_id(project_id, app_module._next_batch_refresh_seq(project_id))
+    target_ids = [
+        app_module._batch_refresh_target_id(run_id, 1),
+        app_module._batch_refresh_target_id(run_id, 2),
+        app_module._batch_refresh_target_id(run_id, 3),
+    ]
     requested_chapters = ["CH-100", "CH-090", "CH-110"]
     requested_packets = ["CPKT-100", "CPKT-090", "CPKT-110"]
     app_module._save_batch_refresh_run(
@@ -3904,11 +3933,47 @@ def test_batch_refresh_parent_preserves_requested_target_order(tmp_path: Path):
             initiated_at="2026-04-22T00:00:00+00:00",
             requested_chapter_ids=requested_chapters,
             requested_packet_ids=requested_packets,
+            target_ids=target_ids,
+        )
+    )
+    app_module._save_batch_refresh_target(
+        app_module.build_batch_refresh_target_record(
+            target_id=target_ids[1],
+            run_id=run_id,
+            project_id=project_id,
+            requested_order_index=1,
+            chapter_id="CH-090",
+            packet_id="CPKT-090",
+            status="queued",
+        )
+    )
+    app_module._save_batch_refresh_target(
+        app_module.build_batch_refresh_target_record(
+            target_id=target_ids[0],
+            run_id=run_id,
+            project_id=project_id,
+            requested_order_index=0,
+            chapter_id="CH-100",
+            packet_id="CPKT-100",
+            status="queued",
+        )
+    )
+    app_module._save_batch_refresh_target(
+        app_module.build_batch_refresh_target_record(
+            target_id=target_ids[2],
+            run_id=run_id,
+            project_id=project_id,
+            requested_order_index=2,
+            chapter_id="CH-110",
+            packet_id="CPKT-110",
+            status="queued",
         )
     )
     loaded = app_module._load_batch_refresh_run_with_targets(run_id, project_id)
     assert loaded["requested_chapter_ids"] == requested_chapters
     assert loaded["requested_packet_ids"] == requested_packets
+    assert loaded["target_ids"] == target_ids
+    assert [target["target_id"] for target in loaded["targets"]] == target_ids
 
 
 def test_batch_refresh_parent_partial_success_truth(tmp_path: Path):
@@ -3917,6 +3982,11 @@ def test_batch_refresh_parent_partial_success_truth(tmp_path: Path):
     _build_client(tmp_path)
     project_id = "PROJ-BATCH-004"
     run_id = app_module._batch_refresh_run_id(project_id, app_module._next_batch_refresh_seq(project_id))
+    target_ids = [
+        app_module._batch_refresh_target_id(run_id, 1),
+        app_module._batch_refresh_target_id(run_id, 2),
+        app_module._batch_refresh_target_id(run_id, 3),
+    ]
     app_module._save_batch_refresh_run(
         app_module.build_batch_refresh_run_record(
             run_id=run_id,
@@ -3925,8 +3995,47 @@ def test_batch_refresh_parent_partial_success_truth(tmp_path: Path):
             initiated_at="2026-04-22T00:00:00+00:00",
             completed_at="2026-04-22T00:03:00+00:00",
             requested_chapter_ids=["CH-201", "CH-202", "CH-203"],
+            target_ids=target_ids,
             successful_targets=["CH-201", "CH-203"],
             failed_targets=["CH-202"],
+        )
+    )
+    app_module._save_batch_refresh_target(
+        app_module.build_batch_refresh_target_record(
+            target_id=target_ids[0],
+            run_id=run_id,
+            project_id=project_id,
+            requested_order_index=0,
+            chapter_id="CH-201",
+            packet_id="CPKT-201",
+            status="succeeded",
+            version_id="VER-201",
+            operation_receipt_id="OREC-201",
+        )
+    )
+    app_module._save_batch_refresh_target(
+        app_module.build_batch_refresh_target_record(
+            target_id=target_ids[1],
+            run_id=run_id,
+            project_id=project_id,
+            requested_order_index=1,
+            chapter_id="CH-202",
+            packet_id="CPKT-202",
+            status="failed",
+            error="failed target",
+        )
+    )
+    app_module._save_batch_refresh_target(
+        app_module.build_batch_refresh_target_record(
+            target_id=target_ids[2],
+            run_id=run_id,
+            project_id=project_id,
+            requested_order_index=2,
+            chapter_id="CH-203",
+            packet_id="CPKT-203",
+            status="succeeded",
+            version_id="VER-203",
+            operation_receipt_id="OREC-203",
         )
     )
     loaded = app_module._load_batch_refresh_run_with_targets(run_id, project_id)
@@ -3972,6 +4081,132 @@ def test_single_chapter_run_serialization_contract_unchanged(tmp_path: Path, mon
     assert run["completed_at"] is not None
     assert "writing_studio_path" in run
     assert chapter_lookup["lookup_mode"] in {"running", "latest_terminal"}
+
+
+def test_single_chapter_refresh_run_serialization_contract_unchanged(tmp_path: Path, monkeypatch):
+    import novelwriter.web.app as app_module
+
+    client = _build_client(tmp_path)
+    assert client.post("/api/demo/seed").status_code == 200
+    ws_params = {"project_id": ARCHIVE_SIEGE_DEMO_PROJECT_ID}
+    assert client.post("/api/workstation/chapter-packets/bootstrap", params=ws_params).status_code == 200
+    chapter_id = client.get("/api/writing-studio/chapters", params=ws_params).json()["chapters"][0][
+        "chapter_id"
+    ]
+    monkeypatch.setattr(
+        app_module, "_require_chapter_factory_upstream_gates", lambda *a, **kw: None
+    )
+    refreshed = client.post(
+        "/api/planning-studio/refresh-chapter",
+        params=ws_params,
+        json={"chapter_id": chapter_id},
+    ).json()
+    run = client.get(
+        f"/api/planning-studio/refresh-runs/{refreshed['run_id']}",
+        params=ws_params,
+    ).json()
+    chapter_lookup = client.get(
+        f"/api/planning-studio/chapters/{chapter_id}/refresh-run",
+        params=ws_params,
+    ).json()
+    assert run["run_id"].startswith("RRUN-")
+    assert run["operation_family"] == "chapter_refresh"
+    assert run["initiated_at"] is not None
+    assert run["completed_at"] is not None
+    assert "writing_studio_path" in run
+    assert chapter_lookup["lookup_mode"] in {"running", "latest_terminal"}
+
+
+def test_batch_refresh_target_loader_surfaces_malformed_target(tmp_path: Path):
+    import novelwriter.web.app as app_module
+
+    _build_client(tmp_path)
+    project_id = "PROJ-BATCH-005"
+    run_id = app_module._batch_refresh_run_id(project_id, app_module._next_batch_refresh_seq(project_id))
+    target_id = app_module._batch_refresh_target_id(run_id, 1)
+    app_module._save_batch_refresh_run(
+        app_module.build_batch_refresh_run_record(
+            run_id=run_id,
+            project_id=project_id,
+            status="running",
+            initiated_at="2026-04-22T00:00:00+00:00",
+            requested_chapter_ids=["CH-301"],
+            target_ids=[target_id],
+        )
+    )
+    app_module._write_json(app_module._artifact_path(target_id), {"document_type": "batch_refresh_target"})
+    with pytest.raises(HTTPException) as exc:
+        app_module._load_batch_refresh_run_with_targets(run_id, project_id)
+    assert exc.value.status_code == 500
+    assert "could not be loaded" in str(exc.value.detail) or "mismatched" in str(exc.value.detail)
+
+
+def test_batch_refresh_target_loader_rejects_mismatched_run_id(tmp_path: Path):
+    import novelwriter.web.app as app_module
+
+    _build_client(tmp_path)
+    project_id = "PROJ-BATCH-006"
+    run_id = app_module._batch_refresh_run_id(project_id, app_module._next_batch_refresh_seq(project_id))
+    target_id = app_module._batch_refresh_target_id(run_id, 1)
+    app_module._save_batch_refresh_run(
+        app_module.build_batch_refresh_run_record(
+            run_id=run_id,
+            project_id=project_id,
+            status="running",
+            initiated_at="2026-04-22T00:00:00+00:00",
+            requested_chapter_ids=["CH-401"],
+            target_ids=[target_id],
+        )
+    )
+    app_module._save_batch_refresh_target(
+        app_module.build_batch_refresh_target_record(
+            target_id=target_id,
+            run_id="BRRUN-WRONG-001",
+            project_id=project_id,
+            requested_order_index=0,
+            chapter_id="CH-401",
+            packet_id="CPKT-401",
+            status="queued",
+        )
+    )
+    with pytest.raises(HTTPException) as exc:
+        app_module._load_batch_refresh_run_with_targets(run_id, project_id)
+    assert exc.value.status_code == 500
+    assert "does not belong to run" in str(exc.value.detail)
+
+
+def test_batch_refresh_target_loader_rejects_mismatched_project_id(tmp_path: Path):
+    import novelwriter.web.app as app_module
+
+    _build_client(tmp_path)
+    project_id = "PROJ-BATCH-007"
+    run_id = app_module._batch_refresh_run_id(project_id, app_module._next_batch_refresh_seq(project_id))
+    target_id = app_module._batch_refresh_target_id(run_id, 1)
+    app_module._save_batch_refresh_run(
+        app_module.build_batch_refresh_run_record(
+            run_id=run_id,
+            project_id=project_id,
+            status="running",
+            initiated_at="2026-04-22T00:00:00+00:00",
+            requested_chapter_ids=["CH-501"],
+            target_ids=[target_id],
+        )
+    )
+    app_module._save_batch_refresh_target(
+        app_module.build_batch_refresh_target_record(
+            target_id=target_id,
+            run_id=run_id,
+            project_id="PROJ-WRONG-999",
+            requested_order_index=0,
+            chapter_id="CH-501",
+            packet_id="CPKT-501",
+            status="queued",
+        )
+    )
+    with pytest.raises(HTTPException) as exc:
+        app_module._load_batch_refresh_run_with_targets(run_id, project_id)
+    assert exc.value.status_code == 500
+    assert "does not belong to project" in str(exc.value.detail)
 
 
 def test_refresh_preflight_warns_for_manual_content_layered_on_ai(tmp_path: Path, monkeypatch):

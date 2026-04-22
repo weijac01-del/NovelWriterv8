@@ -10366,7 +10366,10 @@ def _save_batch_refresh_run(run_record: dict[str, Any]) -> None:
     _write_json(_artifact_path(run_record["run_id"]), run_record)
 
 
-def _save_batch_refresh_target(target_record: dict[str, Any], *, target_id: str) -> None:
+def _save_batch_refresh_target(target_record: dict[str, Any]) -> None:
+    target_id = str(target_record.get("target_id") or "")
+    if not target_id:
+        raise HTTPException(status_code=500, detail="Batch refresh target is missing target_id.")
     _write_json(_artifact_path(target_id), target_record)
 
 
@@ -10420,8 +10423,20 @@ def _load_batch_refresh_run(run_id: str, project_id: str) -> dict[str, Any]:
 
 def _load_batch_refresh_run_with_targets(run_id: str, project_id: str) -> dict[str, Any]:
     run = _load_batch_refresh_run(run_id, project_id)
+    target_ids = [str(target_id) for target_id in list(run.get("target_ids") or []) if target_id]
+    if len(target_ids) != int(run.get("target_count") or 0):
+        raise HTTPException(
+            status_code=500,
+            detail=(
+                f"Batch refresh run {run_id} target_count does not match target_ids length "
+                f"({run.get('target_count')} vs {len(target_ids)})."
+            ),
+        )
     targets = list_batch_refresh_targets_for_run(
-        artifact_dir=ARTIFACT_DIR,
+        artifact_path=_artifact_path,
+        parent_run_id=run_id,
+        project_id=project_id,
+        target_ids=target_ids,
         run_id=run_id,
         load_classified_json=_load_classified_json,
     )

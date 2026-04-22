@@ -2599,6 +2599,10 @@ class BatchRefreshRunRecord(BaseModel):
         default_factory=list,
         description="Requested target packets in writer-selected order (when known).",
     )
+    target_ids: list[str] = Field(
+        default_factory=list,
+        description="Durable per-target record IDs in requested order.",
+    )
     target_count: int = Field(description="Total requested targets.")
     succeeded_count: int = Field(description="Number of targets that succeeded.")
     failed_count: int = Field(description="Number of targets that failed.")
@@ -2618,8 +2622,12 @@ class BatchRefreshTargetRecord(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     document_type: Literal["batch_refresh_target"] = "batch_refresh_target"
+    target_id: str = Field(description="Stable batch-refresh target identifier.")
     run_id: str = Field(description="Parent batch refresh run identifier.")
     project_id: str = Field(description="Project this target belongs to.")
+    requested_order_index: int = Field(
+        description="Zero-based position of this target in the requested target order."
+    )
     chapter_id: str = Field(description="Target chapter identifier.")
     packet_id: str | None = Field(default=None, description="Target packet identifier.")
     status: Literal[

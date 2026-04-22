@@ -1754,8 +1754,10 @@ export interface ChapterRefreshRunLookupResponse extends RefreshRunRecord {
 
 export interface BatchRefreshTargetRecord {
   document_type: 'batch_refresh_target';
+  target_id: string;
   run_id: string;
   project_id: string;
+  requested_order_index: number;
   chapter_id: string;
   packet_id: string | null;
   status: 'queued' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'committed_pending_finalization';
@@ -1784,6 +1786,7 @@ export interface BatchRefreshRunRecord {
   completed_at: string | null;
   requested_chapter_ids: string[];
   requested_packet_ids: string[];
+  target_ids: string[];
   target_count: number;
   succeeded_count: number;
   failed_count: number;

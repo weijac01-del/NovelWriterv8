@@ -154,6 +154,7 @@ def build_batch_refresh_run_record(
     initiated_at: str,
     requested_chapter_ids: list[str],
     requested_packet_ids: list[str] | None = None,
+    target_ids: list[str] | None = None,
     completed_at: str | None = None,
     successful_targets: list[str] | None = None,
     failed_targets: list[str] | None = None,
@@ -170,6 +171,7 @@ def build_batch_refresh_run_record(
         "completed_at": completed_at,
         "requested_chapter_ids": list(requested_chapter_ids),
         "requested_packet_ids": list(requested_packet_ids or []),
+        "target_ids": list(target_ids or []),
         "target_count": len(requested_chapter_ids),
         "succeeded_count": len(successful),
         "failed_count": len(failed),
@@ -180,8 +182,10 @@ def build_batch_refresh_run_record(
 
 def build_batch_refresh_target_record(
     *,
+    target_id: str,
     run_id: str,
     project_id: str,
+    requested_order_index: int,
     chapter_id: str,
     packet_id: str | None,
     status: str,
@@ -194,8 +198,10 @@ def build_batch_refresh_target_record(
 ) -> dict[str, Any]:
     return {
         "document_type": BATCH_REFRESH_TARGET_DOCUMENT_TYPE,
+        "target_id": target_id,
         "run_id": run_id,
         "project_id": project_id,
+        "requested_order_index": requested_order_index,
         "chapter_id": chapter_id,
         "packet_id": packet_id,
         "status": status,
@@ -232,26 +238,60 @@ def load_batch_refresh_run_record(
 
 def list_batch_refresh_targets_for_run(
     *,
-    artifact_dir: Path,
+    artifact_path: Callable[[str], Path],
+    parent_run_id: str,
+    project_id: str,
+    target_ids: list[str],
     run_id: str,
     load_classified_json: Callable[..., dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    prefix = f"BRTGT-{run_id}-"
-    records: list[tuple[int, dict[str, Any]]] = []
-    for path in artifact_dir.glob(f"{prefix}*.json"):
-        target_id = path.stem
-        seq_match = re.fullmatch(rf"{re.escape(prefix)}(\d+)", target_id)
-        if not seq_match:
-            continue
+    records: list[dict[str, Any]] = []
+    for expected_index, target_id in enumerate(target_ids):
+        path = artifact_path(target_id)
+        if not path.exists():
+            raise HTTPException(
+                status_code=500,
+                detail=f"Batch refresh target artifact missing for target_id {target_id}.",
+            )
         try:
             record = load_classified_json(
                 path,
                 allow_non_live=False,
                 context=f"Batch refresh target {target_id}",
             )
-        except Exception:
-            continue
-        if record.get("document_type") == BATCH_REFRESH_TARGET_DOCUMENT_TYPE:
-            records.append((int(seq_match.group(1)), record))
-    records.sort(key=lambda item: item[0])
-    return [record for _, record in records]
+        except Exception as exc:
+            raise HTTPException(
+                status_code=500,
+                detail=f"Batch refresh target {target_id} could not be loaded: {exc}",
+            ) from exc
+
+        if record.get("document_type") != BATCH_REFRESH_TARGET_DOCUMENT_TYPE:
+            raise HTTPException(
+                status_code=500,
+                detail=f"Batch refresh target {target_id} has invalid document_type.",
+            )
+        if record.get("target_id") != target_id:
+            raise HTTPException(
+                status_code=500,
+                detail=f"Batch refresh target {target_id} has mismatched target_id payload.",
+            )
+        if record.get("run_id") != parent_run_id or run_id != parent_run_id:
+            raise HTTPException(
+                status_code=500,
+                detail=f"Batch refresh target {target_id} does not belong to run {parent_run_id}.",
+            )
+        if record.get("project_id") != project_id:
+            raise HTTPException(
+                status_code=500,
+                detail=f"Batch refresh target {target_id} does not belong to project {project_id}.",
+            )
+        if int(record.get("requested_order_index", -1)) != expected_index:
+            raise HTTPException(
+                status_code=500,
+                detail=(
+                    f"Batch refresh target {target_id} has inconsistent requested_order_index "
+                    f"(expected {expected_index})."
+                ),
+            )
+        records.append(record)
+    return records
