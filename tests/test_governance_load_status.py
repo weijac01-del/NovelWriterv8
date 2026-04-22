@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import json
+
 from fastapi.testclient import TestClient
 
 from novelwriter.governance import api as governance_api
+from novelwriter.governance.persistence import GovernancePersistenceAdapter
 from novelwriter.web import app as web_app_module
 
 
@@ -45,3 +48,46 @@ def test_governance_load_status_endpoint_returns_persistence_status(tmp_path) ->
     assert response.status_code == 200
     payload = response.json()
     assert payload["state"] == "missing"
+
+
+def test_inspect_persisted_status_marks_valid_json_array_root_as_corrupt(tmp_path) -> None:
+    project_id = "PROJ-GOV-ARRAY-ROOT"
+    state_path = tmp_path / project_id / "governance_state.json"
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    state_path.write_text(json.dumps([]), encoding="utf-8")
+
+    adapter = GovernancePersistenceAdapter(project_id, data_dir=tmp_path)
+    status = adapter.inspect_persisted_status()
+
+    assert status.state == "corrupt"
+    assert status.error_message is not None
+    assert "root type" in status.error_message.lower()
+
+
+def test_inspect_persisted_status_marks_valid_json_scalar_root_as_corrupt(tmp_path) -> None:
+    project_id = "PROJ-GOV-SCALAR-ROOT"
+    state_path = tmp_path / project_id / "governance_state.json"
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    state_path.write_text(json.dumps("x"), encoding="utf-8")
+
+    adapter = GovernancePersistenceAdapter(project_id, data_dir=tmp_path)
+    status = adapter.inspect_persisted_status()
+
+    assert status.state == "corrupt"
+    assert status.error_message is not None
+    assert "root type" in status.error_message.lower()
+
+
+def test_governance_load_status_surfaces_corrupt_for_non_object_json_roots(tmp_path) -> None:
+    _reset_governance_globals()
+    project_id = "PROJ-GOV-NON-OBJECT-ROOT"
+    state_path = tmp_path / project_id / "governance_state.json"
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+
+    governance_api._get_or_create_engine(project_id, data_dir=tmp_path)
+
+    state_path.write_text(json.dumps([]), encoding="utf-8")
+    assert governance_api._get_load_status(project_id).state == "corrupt"
+
+    state_path.write_text(json.dumps(123), encoding="utf-8")
+    assert governance_api._get_load_status(project_id).state == "corrupt"

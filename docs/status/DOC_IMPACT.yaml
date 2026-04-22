@@ -1,12 +1,8 @@
-result: no_doc_impact
-current_state_updated: false
+result: doc_and_runtime_impact
+current_state_updated: true
 active_issues_updated: false
-justification: "Correction pass for governance load-status freshness added non-mutating persisted-state inspection and switched API status reads to fresh disk truth; this narrows internal status computation but does not change the documented external contributor-truth claims already captured in CURRENT_STATE."
-related_code_paths:
-  - "src/novelwriter/governance/persistence.py"
-  - "src/novelwriter/governance/api.py"
-  - "tests/test_truthfulness_guardrails.py"
-verification_summary:
-  - "pytest tests/test_truthfulness_guardrails.py -q"
-  - "pytest tests/guardrails/test_governance_persistence_guardrails.py -q"
-  - "pytest tests/test_governance_load_status.py -q"
+current_state_sections: ["What is true now -> Fail-closed and governance-safety behavior"]
+active_issues_changes: []
+justification: "This PR changes documented implementation truth in docs/CURRENT_STATE.md and ships runtime behavior fixes across governance load-status handling plus AI/golden-path/runtime code paths. Receipt now reflects the actual branch-level changed-file set rather than a governance-only no-impact delta."
+related_code_paths: ["docs/CURRENT_STATE.md", "src/novelwriter/ai/executor.py", "src/novelwriter/golden_path.py", "src/novelwriter/governance/api.py", "src/novelwriter/governance/persistence.py", "tests/test_governance_load_status.py", "tests/test_truthfulness_guardrails.py"]
+verification_summary: ["pytest tests/test_governance_load_status.py -q", "pytest tests/test_truthfulness_guardrails.py -q", "python scripts/check_doc_impact.py"]

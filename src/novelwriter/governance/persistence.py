@@ -80,6 +80,16 @@ class GovernancePersistenceAdapter:
             )
             return self._set_last_load_status(status) if update_last_status else status
 
+        if not isinstance(raw, dict):
+            status = GovernanceLoadStatus(
+                state="corrupt",
+                warnings=[
+                    "Governance state file exists but has an invalid root JSON type; expected an object."
+                ],
+                error_message=f"Invalid governance state root type: {type(raw).__name__}",
+            )
+            return self._set_last_load_status(status) if update_last_status else status
+
         warning_count = 0
 
         for edata in raw.get("dependency_edges", []):
