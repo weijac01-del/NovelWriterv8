@@ -4176,7 +4176,7 @@ def test_batch_refresh_launch_retrieval_recovery_and_mixed_truth(
     )
 
     assert launch.status_code == 200
-    body = launch.json()
+    body = launch.json()["run"]
     assert body["run_id"].startswith("BRRUN-")
     assert body["snapshot"]["snapshot_scope"] == "project"
     assert body["status"] == "partially_succeeded"
@@ -4239,24 +4239,15 @@ def test_batch_refresh_snapshot_preserves_requested_ineligible_targets(
         json={"chapter_ids": requested},
     )
 
-    assert launch.status_code == 200
-    body = launch.json()
-    assert body["status"] == "partially_succeeded"
-    assert body["requested_chapter_ids"] == requested
-    assert body["requested_packet_ids"] == [selected[0]["packet_id"]]
-    assert body["snapshot"]["snapshot_scope"] == "project"
-    assert body["snapshot"]["target_chapter_ids"] == requested
-    assert body["snapshot"]["target_packet_ids"] == [selected[0]["packet_id"]]
-    assert [target["chapter_id"] for target in body["targets"]] == requested
-    assert body["targets"][0]["status"] == "succeeded"
-    assert body["targets"][1]["status"] == "failed"
-    assert body["targets"][1]["packet_id"] is None
-    assert "unavailable" in body["targets"][1]["error"].lower()
+    assert launch.status_code == 422
+    detail = launch.json()["detail"]
+    assert detail["error"] == "ineligible_chapters"
+    assert detail["ineligible_chapter_ids"] == ["CH-DOES-NOT-EXIST"]
+    assert detail["chapter_preflights"][1]["chapter_id"] == "CH-DOES-NOT-EXIST"
+    assert detail["chapter_preflights"][1]["eligible"] is False
 
     recovered = client.get("/api/planning-studio/batch-refresh-run", params=ws_params)
-    assert recovered.status_code == 200
-    assert recovered.json()["snapshot"]["target_chapter_ids"] == requested
-    assert recovered.json()["targets"][1]["status"] == "failed"
+    assert recovered.status_code == 404
 
 
 def test_batch_refresh_committed_pending_finalization_truth(
@@ -4287,7 +4278,7 @@ def test_batch_refresh_committed_pending_finalization_truth(
     )
 
     assert launch.status_code == 200
-    body = launch.json()
+    body = launch.json()["run"]
     assert body["status"] == "committed_pending_finalization"
     assert body["successful_targets"] == [chapter_id]
     assert body["failed_targets"] == []
@@ -4489,8 +4480,8 @@ def test_batch_refresh_preflight_is_inspection_only_and_does_not_bootstrap(tmp_p
     assert response.status_code == 200
     body = response.json()
     assert body["eligible_chapter_ids"] == []
-    assert body["ineligible_chapter_ids"] == ["CH-1"]
-    assert body["rows"][0]["reasons"]
+    assert body["ineligible"][0]["chapter_id"] == "CH-1"
+    assert body["chapter_preflights"][0]["reason"]
 
     after_packets = list(artifact_dir.glob(f"CPKT-{project_id}-*.json"))
     assert len(after_packets) == len(before_packets)
@@ -4509,6 +4500,7 @@ def test_batch_refresh_launch_strictly_rejects_unknown_or_ineligible_chapters(tm
     detail = response.json()["detail"]
     assert detail["error"] == "ineligible_chapters"
     assert detail["ineligible_chapter_ids"] == ["CH-UNKNOWN"]
+    assert detail["chapter_preflights"][0]["eligible"] is False
 
 
 def test_batch_refresh_run_retrieval_and_project_lookup_contracts(tmp_path: Path):
@@ -4555,7 +4547,7 @@ def test_batch_refresh_run_retrieval_and_project_lookup_contracts(tmp_path: Path
     assert lookup.status_code == 200
     lookup_body = lookup.json()
     assert lookup_body["lookup_mode"] == "latest_terminal"
-    assert lookup_body["run"]["run_id"] == run_id
+    assert lookup_body["run_id"] == run_id
 
 
 def test_refresh_preflight_warns_for_manual_content_layered_on_ai(tmp_path: Path, monkeypatch):

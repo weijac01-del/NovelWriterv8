@@ -13,6 +13,7 @@ from novelwriter.composition.read_models import (
     batch_refresh_preflight_item,
     batch_refresh_preflight_response,
     batch_refresh_run_lookup_response,
+    batch_refresh_run_response,
 )
 from novelwriter.composition.runs import (
     build_batch_refresh_run_record,
@@ -80,44 +81,20 @@ class TestBatchRefreshReadModels:
         assert item["manual_added_words"] == 50
         assert item["active_version_source"] == "manual_authoring"
 
-    def test_batch_refresh_launch_response_success(self) -> None:
-        """Test building a successful batch refresh launch response."""
-        response = batch_refresh_launch_response(
+    def test_batch_refresh_launch_response_wraps_run_payload(self) -> None:
+        """Launch response wraps the canonical run payload."""
+        run = build_batch_refresh_run_record(
             run_id="BRRUN-proj-123-1",
             project_id="proj-123",
             status="succeeded",
             initiated_at="2024-01-15T10:00:00Z",
             requested_chapter_ids=["ch-1", "ch-2"],
-            requested_count=2,
-            first_success_chapter_id="ch-1",
-            writing_studio_path="/workstation?chapter_id=ch-1&batch_refresh_run_id=BRRUN-proj-123-1",
-            error=None,
+            successful_targets=["ch-1", "ch-2"],
+            failed_targets=[],
         )
-
-        assert response["run_id"] == "BRRUN-proj-123-1"
-        assert response["status"] == "succeeded"
-        assert response["first_success_chapter_id"] == "ch-1"
-        assert response["writing_studio_path"] is not None
-        assert response["error"] is None
-
-    def test_batch_refresh_launch_response_failure(self) -> None:
-        """Test building a failed batch refresh launch response."""
-        response = batch_refresh_launch_response(
-            run_id="BRRUN-proj-123-2",
-            project_id="proj-123",
-            status="failed",
-            initiated_at="2024-01-15T10:00:00Z",
-            requested_chapter_ids=["ch-1", "ch-2"],
-            requested_count=2,
-            first_success_chapter_id=None,
-            writing_studio_path=None,
-            error="All targets failed to refresh.",
-        )
-
-        assert response["status"] == "failed"
-        assert response["first_success_chapter_id"] is None
-        assert response["writing_studio_path"] is None
-        assert response["error"] == "All targets failed to refresh."
+        response = batch_refresh_launch_response(run=run)
+        assert response["run"]["run_id"] == "BRRUN-proj-123-1"
+        assert response["run"]["status"] == "succeeded"
 
     def test_batch_refresh_run_lookup_response(self) -> None:
         """Test building a batch refresh run lookup response."""
@@ -129,15 +106,32 @@ class TestBatchRefreshReadModels:
             requested_chapter_ids=["ch-1", "ch-2"],
         )
 
-        response = batch_refresh_run_lookup_response(
-            batch_run=batch_run,
-            targets=[],
-            lookup_mode="running",
-        )
-
+        response = batch_refresh_run_lookup_response(batch_run=batch_run, targets=[], lookup_mode="running")
         assert response["run_id"] == "BRRUN-proj-123-1"
         assert response["status"] == "running"
         assert response["lookup_mode"] == "running"
+
+    def test_batch_refresh_run_response_embeds_targets(self) -> None:
+        run = build_batch_refresh_run_record(
+            run_id="BRRUN-proj-123-9",
+            project_id="proj-123",
+            status="partially_succeeded",
+            initiated_at="2024-01-15T10:00:00Z",
+            requested_chapter_ids=["ch-1", "ch-2"],
+            successful_targets=["ch-1"],
+            failed_targets=["ch-2"],
+        )
+        target = build_batch_refresh_target_record(
+            target_id="BRTGT-BRRUN-9-1",
+            run_id="BRRUN-proj-123-9",
+            project_id="proj-123",
+            requested_order_index=0,
+            chapter_id="ch-1",
+            packet_id="pkt-1",
+            status="succeeded",
+        )
+        response = batch_refresh_run_response(batch_run=run, targets=[target], snapshot=None)
+        assert response["targets"][0]["target_id"] == "BRTGT-BRRUN-9-1"
 
 
 class TestBatchRefreshRuns:

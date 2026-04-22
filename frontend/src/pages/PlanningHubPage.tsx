@@ -17,8 +17,6 @@ import {
   updateChapterPacketPlanning,
   updatePlanningDocumentNotes,
   updatePlanningRow,
-  getBatchRefreshPreflight,
-  batchRefreshChapters,
   getProjectBatchRefreshRun,
 } from '../api/client';
 import { Badge } from '../components/shared/Badge';
@@ -45,7 +43,6 @@ import type {
   PlanningStaleQueueChapter,
   RefreshPreflightResponse,
   BatchRefreshPreflightResponse,
-  BatchRefreshLaunchResponse,
   BatchRefreshRunRecord,
 } from '../types/api';
 import { describeApiError } from '../utils/apiErrors';
@@ -115,7 +112,7 @@ type OperationBannerState = {
   severity: 'info' | 'warning' | 'error' | 'success';
 };
 
-type BatchRefreshRunForUi = (BatchRefreshRunRecord | BatchRefreshLaunchResponse) & {
+type BatchRefreshRunForUi = BatchRefreshRunRecord & {
   targets?: BatchRefreshRunRecord['targets'];
   writing_studio_path?: string | null;
   error?: string | null;
@@ -636,10 +633,9 @@ export function PlanningHubPage() {
   const [refreshConfirmationTarget, setRefreshConfirmationTarget] = useState<{ chapterId: string; packetId: string } | null>(null);
   const [operationBanner, setOperationBanner] = useState<OperationBannerState | null>(null);
   const [batchSelectedChapterIds, setBatchSelectedChapterIds] = useState<string[]>([]);
-  const [batchPreflight, setBatchPreflight] = useState<{
-    rows: Array<{ chapter_id: string; eligible: boolean; reasons: string[] }>;
-    eligible_chapter_ids: string[];
-  } | null>(null);
+  const [batchPreflight, setBatchPreflight] = useState<BatchRefreshPreflightResponse | null>(null);
+  const [batchPreflightError, setBatchPreflightError] = useState<string | null>(null);
+  const [batchOperationBanner, setBatchOperationBanner] = useState<BatchOperationBannerState | null>(null);
 
   const groupedDocuments = useMemo<PlanningDocGroup[]>(() => {
     const grouped = new Map<PlanningGroupKey, PlanningDocumentItem[]>();
@@ -669,10 +665,6 @@ export function PlanningHubPage() {
   const selectedDocument = planningDocuments.find((item) => item.identity.uiSelectionId === activeDocumentId) ?? null;
   const selectedPacketChapterId = selectedDocument?.kind === 'chapter_packet' ? selectedDocument.packet.chapter_id : null;
   const staleQueueChapters = staleQueueQuery.data?.chapters ?? [];
-  const selectedBatchChapterIdSet = new Set(selectedBatchChapterIds);
-  const orderedSelectedBatchChapterIds = staleQueueChapters
-    .filter((chapter) => selectedBatchChapterIdSet.has(chapter.chapter_id))
-    .map((chapter) => chapter.chapter_id);
   const selectedStaleQueueEntry = useMemo(
     () => (selectedPacketChapterId
       ? staleQueueChapters.find((chapter) => chapter.chapter_id === selectedPacketChapterId) ?? null
@@ -684,7 +676,7 @@ export function PlanningHubPage() {
   const shouldShowGroupFilters = !notesOnlyStudio && groupedDocuments.length > 1;
 
   const toggleBatchChapterSelection = (chapterId: string) => {
-    setSelectedBatchChapterIds((current) => (
+    setBatchSelectedChapterIds((current) => (
       current.includes(chapterId)
         ? current.filter((candidate) => candidate !== chapterId)
         : [...current, chapterId]
@@ -772,14 +764,10 @@ export function PlanningHubPage() {
   const batchRefreshMutation = useMutation({
     mutationFn: (chapterIds: string[]) => refreshChapters(currentProjectId ?? '', chapterIds),
     onSuccess: (response) => {
-      const succeededTarget = response.run.targets.find((target) => target.status === 'succeeded' && target.writing_studio_path);
-      addToast(`Batch Flow Through ${response.run.status.replaceAll('_', ' ')}.`, response.run.status === 'failed' ? 'error' : 'success');
-      if (succeededTarget?.writing_studio_path) {
-        navigate(buildProjectPath(`${succeededTarget.writing_studio_path}&batch_refresh_run_id=${encodeURIComponent(response.run.run_id)}`, currentProjectId));
-      }
+      applyBatchRunTruth(response.run);
       queryClient.invalidateQueries({ queryKey: ['planning-studio-stale-queue', currentProjectId] });
       setBatchSelectedChapterIds([]);
-      setBatchPreflight(null);
+      setBatchPreflightError(null);
     },
     onError: (error: Error) => addToast(describeApiError(error, 'Batch Flow Through failed.'), 'error'),
   });
@@ -787,11 +775,32 @@ export function PlanningHubPage() {
   const runBatchPreflightAndLaunch = async () => {
     const preflight = await preflightRefreshChapters(currentProjectId ?? '', batchSelectedChapterIds);
     setBatchPreflight(preflight);
+    setBatchPreflightError(null);
     if (preflight.eligible_chapter_ids.length === 0) {
-      addToast('No eligible chapters selected for batch Flow Through.', 'warning');
+      const message = 'No eligible chapters selected for batch Flow Through.';
+      setBatchPreflightError(message);
+      addToast(message, 'warning');
       return;
     }
-    await batchRefreshMutation.mutateAsync(preflight.eligible_chapter_ids);
+    try {
+      const response = await batchRefreshMutation.mutateAsync(preflight.eligible_chapter_ids);
+      const recovered = await resolveRecoveredBatchRefreshRun();
+      if (!recovered) {
+        applyBatchRunTruth(response.run);
+      }
+    } catch (error) {
+      const recovered = await resolveRecoveredBatchRefreshRun();
+      if (!recovered) {
+        const message = describeApiError(error as Error, 'Batch Flow Through failed and no durable batch run was found.');
+        setBatchOperationBanner({
+          status: 'initiation_error',
+          message,
+          severity: 'error',
+          targets: [],
+        });
+        addToast(message, 'error');
+      }
+    }
   };
 
   const preflightQuery = useQuery({
@@ -799,14 +808,6 @@ export function PlanningHubPage() {
     queryFn: () => getRefreshPreflight(selectedManualWarningChapter ?? '', currentProjectId ?? ''),
     enabled: hasProject && Boolean(selectedManualWarningChapter),
   });
-
-  const runBatchPreflight = async () => {
-    if (orderedSelectedBatchChapterIds.length === 0) {
-      setBatchPreflightError('Select at least one stale chapter for batch Flow Through.');
-      return;
-    }
-    await batchPreflightMutation.mutateAsync(orderedSelectedBatchChapterIds);
-  };
 
   const applyBatchRunTruth = (run: BatchRefreshRunForUi) => {
     const targets = run.targets ?? [];
@@ -838,41 +839,6 @@ export function PlanningHubPage() {
       return true;
     } catch {
       return false;
-    }
-  };
-
-  const runBatchRefreshWithRecovery = async () => {
-    const chapterIds = orderedSelectedBatchChapterIds;
-    if (chapterIds.length === 0) {
-      const message = 'No chapters are selected for batch Flow Through.';
-      setBatchOperationBanner({
-        status: 'failed',
-        message,
-        severity: 'error',
-        targets: [],
-      });
-      addToast(message, 'error');
-      return;
-    }
-
-    try {
-      const response = await batchRefreshMutation.mutateAsync(chapterIds);
-      const recovered = await resolveRecoveredBatchRefreshRun();
-      if (!recovered) {
-        applyBatchRunTruth(response);
-      }
-    } catch (error) {
-      const recovered = await resolveRecoveredBatchRefreshRun();
-      if (!recovered) {
-        const message = describeApiError(error as Error, 'Batch Flow Through failed and no durable batch run was found.');
-        setBatchOperationBanner({
-          status: 'initiation_error',
-          message,
-          severity: 'error',
-          targets: [],
-        });
-        addToast(message, 'error');
-      }
     }
   };
 
@@ -1100,13 +1066,26 @@ export function PlanningHubPage() {
                 >
                   Batch Flow Through selected
                 </button>
-                <span className="text-xs text-muted">{batchSelectedChapterIds.length} selected</span>
+                <span className="text-xs text-muted" data-testid="planning-batch-refresh-selection-summary">{batchSelectedChapterIds.length} selected</span>
               </div>
+              {batchPreflightError ? <p className="text-xs text-danger">{batchPreflightError}</p> : null}
+              {batchOperationBanner ? (
+                <div className={`operation-banner operation-banner-${batchOperationBanner.severity}`} data-testid="planning-operation-banner-batch-refresh">
+                  <p className="text-sm">{batchOperationBanner.message}</p>
+                  {(batchOperationBanner.targets ?? []).map((target) => (
+                    <p key={target.target_id} className="text-xs">
+                      Chapter {target.chapter_id}: {batchTargetStatusLabel(target.status)}{target.error ? `: ${target.error}` : ''}
+                    </p>
+                  ))}
+                </div>
+              ) : null}
               {batchPreflight ? (
-                <div data-testid="batch-refresh-preflight-results">
-                  {batchPreflight.rows.map((row) => (
-                    <p key={row.chapter_id} className="text-xs">
-                      {row.chapter_id}: {row.eligible ? 'eligible' : `ineligible — ${row.reasons.join('; ')}`}
+                <div data-testid="planning-batch-refresh-preflight">
+                  <p className="text-xs">{batchPreflight.eligible_count} eligible / {batchPreflight.ineligible_count} ineligible</p>
+                  {batchPreflight.chapter_preflights.map((row) => (
+                    <p key={row.chapter_id} className="text-xs" data-testid={`planning-batch-refresh-preflight-row-${row.chapter_id}`}>
+                      {row.chapter_id}: {row.eligible ? 'eligible' : `ineligible — ${row.reason ?? 'not eligible'}`}
+                      {row.requires_manual_edit_loss_warning ? ` (manual edit warning: ${row.manual_added_words} changed/added words)` : ''}
                     </p>
                   ))}
                 </div>
@@ -1119,11 +1098,7 @@ export function PlanningHubPage() {
                         type="checkbox"
                         aria-label={`Select ${chapter.chapter_id} for batch Flow Through`}
                         checked={batchSelectedChapterIds.includes(chapter.chapter_id)}
-                        onChange={(event) => {
-                          setBatchSelectedChapterIds((current) => (event.target.checked
-                            ? [...current, chapter.chapter_id]
-                            : current.filter((id) => id !== chapter.chapter_id)));
-                        }}
+                        onChange={() => toggleBatchChapterSelection(chapter.chapter_id)}
                       />
                       <strong>Chapter {chapter.chapter_number}: {chapter.title}</strong>
                       <Badge label={chapter.state} variant={chapter.state === 'conflicting' ? 'error' : chapter.state === 'stale' ? 'warning' : 'info'} />

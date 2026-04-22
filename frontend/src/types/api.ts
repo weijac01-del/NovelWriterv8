@@ -1869,28 +1869,37 @@ export interface BatchRefreshRunRecord {
   targets: BatchRefreshTargetRecord[];
 }
 
-export interface BatchRefreshPreflightRow {
-  chapter_id: string;
-  packet_id: string | null;
-  eligible: boolean;
-  reasons: string[];
-}
-
-export interface BatchRefreshPreflightResponse {
-  project_id: string;
-  requested_chapter_ids: string[];
-  eligible_chapter_ids: string[];
-  ineligible_chapter_ids: string[];
-  rows: BatchRefreshPreflightRow[];
-}
-
 export interface BatchRefreshLaunchResponse {
   run: BatchRefreshRunRecord;
 }
 
 export interface BatchRefreshRunLookupResponse {
+  document_type: 'batch_refresh_run';
+  run_id: string;
+  snapshot_id: string | null;
+  project_id: string;
+  operation_family: 'batch_chapter_refresh';
+  status:
+    | 'queued'
+    | 'running'
+    | 'succeeded'
+    | 'failed'
+    | 'cancelled'
+    | 'partially_succeeded'
+    | 'committed_pending_finalization';
+  initiated_at: string;
+  completed_at: string | null;
+  requested_chapter_ids: string[];
+  target_ids: string[];
+  target_count: number;
+  succeeded_count: number;
+  failed_count: number;
+  successful_targets: string[];
+  failed_targets: string[];
+  writing_studio_path: string | null;
+  snapshot: CompositionSnapshotRecord | null;
+  targets: BatchRefreshTargetRecord[];
   lookup_mode: 'running' | 'latest_terminal';
-  run: BatchRefreshRunRecord;
 }
 
 export interface BatchRefreshReviewContext {
@@ -1900,6 +1909,3 @@ export interface BatchRefreshReviewContext {
   compareVersionByChapterId: Record<string, string>;
   failedChapterIds: string[];
 }
-
-/** Response for batch refresh launch. */
-export type BatchRefreshLaunchResponse = BatchRefreshRunRecord;

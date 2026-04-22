@@ -293,7 +293,7 @@ def test_batch_flow_through_multi_chapter_review_truth_integration(
         json={"chapter_ids": [first["chapter_id"], second["chapter_id"]]},
     )
     assert batch.status_code == 200
-    body = batch.json()
+    body = batch.json()["run"]
     assert body["status"] == "partially_succeeded"
     assert body["successful_targets"] == [first["chapter_id"]]
     assert body["failed_targets"] == [second["chapter_id"]]
