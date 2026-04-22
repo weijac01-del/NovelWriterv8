@@ -2874,6 +2874,45 @@ class ManuscriptProvenanceBlockRecord(BaseModel):
         description="Conflict state associated with migration/propagation attempts.",
     )
 
+    @model_validator(mode="after")
+    def _validate_segment_linkage(self) -> ManuscriptProvenanceBlockRecord:
+        resolved_target_version_id = self.target_version_id or self.version_id
+        if self.target_version_id is None:
+            self.target_version_id = resolved_target_version_id
+
+        if self.segment is None:
+            if self.granularity != "chapter":
+                raise ValueError("block/span granularity requires a segment reference.")
+            if self.target_segment_id is not None:
+                raise ValueError("chapter granularity cannot carry target_segment_id.")
+            if self.ancestry:
+                raise ValueError("chapter granularity cannot carry segment ancestry.")
+            return self
+
+        if self.granularity == "chapter":
+            raise ValueError("segment-aware provenance cannot declare chapter granularity.")
+
+        if resolved_target_version_id != self.segment.version_id:
+            raise ValueError("target_version_id must match segment.version_id.")
+
+        resolved_target_segment_id = self.target_segment_id or self.segment.segment_id
+        if self.target_segment_id is None:
+            self.target_segment_id = resolved_target_segment_id
+        if resolved_target_segment_id != self.segment.segment_id:
+            raise ValueError("target_segment_id must match segment.segment_id.")
+
+        for ancestry_entry in self.ancestry:
+            if ancestry_entry.target_version_id != resolved_target_version_id:
+                raise ValueError(
+                    "ancestry target_version_id must match the provenance target_version_id."
+                )
+            if ancestry_entry.target_segment_id != resolved_target_segment_id:
+                raise ValueError(
+                    "ancestry target_segment_id must match the provenance target_segment_id."
+                )
+
+        return self
+
 
 SCHEMA_MODEL_REGISTRY = {
     "seed_packet": SeedPacket,

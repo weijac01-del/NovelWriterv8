@@ -60,6 +60,7 @@ def build_provenance_block_record(
     created_at: str,
     authorship_type: str = "ai_generated",
     commit_state: str = "committed",
+    granularity: str | None = None,
     operation_family: str = COMPOSITION_OPERATION_FAMILY,
     source_version_id: str | None = None,
     source_segment_id: str | None = None,
@@ -78,6 +79,17 @@ def build_provenance_block_record(
         "unknown",
     }:
         operation_family = "unknown"
+    inferred_granularity = granularity
+    has_segment_truth = segment is not None or target_segment_id is not None or bool(ancestry)
+    if inferred_granularity is None:
+        inferred_granularity = "block" if has_segment_truth else "chapter"
+    if has_segment_truth and inferred_granularity == "chapter":
+        raise ValueError("segment-aware provenance cannot be emitted with chapter granularity.")
+
+    resolved_target_segment_id = target_segment_id
+    if resolved_target_segment_id is None and isinstance(segment, dict):
+        resolved_target_segment_id = segment.get("segment_id")
+
     return {
         "document_type": MANUSCRIPT_PROVENANCE_BLOCK_DOCUMENT_TYPE,
         "block_id": block_id,
@@ -85,7 +97,7 @@ def build_provenance_block_record(
         "chapter_id": chapter_id,
         "project_id": project_id,
         "authorship_type": authorship_type,
-        "granularity": "chapter",
+        "granularity": inferred_granularity,
         "operation_receipt_id": receipt_id,
         "operation_family": operation_family,
         "composition_run_id": run_id,
@@ -96,7 +108,7 @@ def build_provenance_block_record(
         "source_version_id": source_version_id,
         "source_segment_id": source_segment_id,
         "target_version_id": target_version_id or version_id,
-        "target_segment_id": target_segment_id,
+        "target_segment_id": resolved_target_segment_id,
         "segment": segment,
         "ancestry": list(ancestry or []),
         "migration_state": migration_state,
